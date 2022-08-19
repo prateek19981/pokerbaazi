@@ -104,9 +104,9 @@ function processUserJoinGame(this: TableConnector, response: any) {
     handStrengthMeterState.gameHandId = this.parseInt(source.playGroupId)
     handStrengthMeterState.timestamp = source.timestamp
 
-    this.fireDataEvent('table-join-game-update', gameState)
-    this.fireDataEvent('table-join-seat', joinSeat)
-    this.fireDataEvent('table-update-user-notes', userNotes)
+    this.gameState.setState(gameState)
+    this.gameState.updateGameState('table-join-seat', joinSeat)
+    this.gameState.updateGameState('table-update-user-notes', userNotes)
 
     // Animation events
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
@@ -144,8 +144,8 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   handStrengthMeterState.timestamp = source.timestamp
 
   // Data event
-  this.fireDataEvent('table-join-seat', joinSeatDetails)
-  this.fireDataEvent('table-update-user-notes', userNotes)
+  this.gameState.updateGameState('table-join-seat', joinSeatDetails)
+  this.gameState.updateGameState('table-update-user-notes', userNotes)
 
   // Animation events
   this.fireAnimationEvent('table-player-show', joinSeatDetails)

@@ -15,7 +15,7 @@ async function processResetData(this:RoomHandler, params) {
   this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
   // Data event
-  this.fireDataEvent('table-reset', result)
+  this.gameState.updateGameState('table-reset', result)
 
   this.setSeatAnimShown(false)
   // Animation events

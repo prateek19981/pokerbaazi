@@ -24,7 +24,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const { gameState, table } = props
 
   const fetchLeaderBoardData = async () => {
-    const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, gameState?.state?.gameBigBlind)
+    const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, gameState?.gameBigBlind)
     const { paidPlaces, userRank, promotionName } = data || {}
     if (userRank) {
       table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
@@ -40,13 +40,13 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
-        bigBlind: gameState.state?.gameBigBlind,
-        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-        isFreeRollTourney: gameState.state?.isFreeRollTourney,
-        isPracticeGame: gameState.state?.isPracticeGame,
-        isPrivateTable: gameState.state?.isPrivateTable,
-        isSng: gameState.state?.isSng,
-        isTournament: gameState.state?.isTourney
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney
       },
     )
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -54,7 +54,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     if (leaderboardData?.leaderboardId) {
       const { leaderboardId } = leaderboardData
       navigation.navigate('LeaderboardInfo', {
-        gameType: gameState.state?.isTourney ? 'tournament' : 'cash',
+        gameType: gameState?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',
         isIntervalActive: true,
         isAfterStartTime: true,
@@ -72,7 +72,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   }, [table])
 
-  if (!Device.isFull || gameState.state?.isTourney || table.isTableClosed) {
+  if (!Device.isFull || gameState?.isTourney || table.isTableClosed) {
     return null
   } else {
     return (

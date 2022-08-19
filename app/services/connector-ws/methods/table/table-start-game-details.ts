@@ -423,11 +423,11 @@ function processStartGame(this: TableConnector, response: any) {
   shiftSeats.timestamp = response.classObj.timestamp
 
   // Data events
-  this.fireDataEvent('table-bet-chips', betChips)
-  this.fireDataEvent('table-start-game', gameState)
+  this.gameState.updateGameState('table-bet-chips', betChips)
+  this.gameState.setState(gameState)
 
   if (this.isTourney) {
-    this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
+    this.gameState.setState(details) // In tournaments blinds keep updating after some regular interval
   }
 
   this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
@@ -455,7 +455,7 @@ function processStartGame(this: TableConnector, response: any) {
   }
 
   if (finalTableDetails.isFinalTable) {
-    this.fireDataEvent('table-final-table', finalTableDetails)
+    this.gameState.updateGameState('table-final-table', finalTableDetails)
     this.fireAnimationEvent('table-final-table', finalTableDetails)
   }
 

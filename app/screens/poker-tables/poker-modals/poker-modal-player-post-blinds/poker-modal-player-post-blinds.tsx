@@ -3,8 +3,6 @@ import { Animated, Easing, Text, View } from 'react-native'
 
 import { CheckboxButtonGlow } from '@components'
 
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
-
 import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
 import { styles } from './poker-modal-player-post-blinds.styles'
 
@@ -16,7 +14,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   const opacity = useRef(new Animated.Value(0)).current
   const [isChecked, setChecked] = useState(false)
 
-  const gameState = useGameState(table.roomId)
+  const gameState = table?.c?.gameState
 
   const start = useCallback(
     (show: boolean) => {
@@ -51,9 +49,9 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const onPostBlindPress = useCallback(async () => {
-    await table.c.setWaitForBigBlindState(!isChecked, gameState.state?.userSeatId)
+    await table.c.setWaitForBigBlindState(!isChecked, gameState?.userSeatId)
     setChecked(!isChecked)
-  }, [isChecked, gameState.state])
+  }, [isChecked, gameState])
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>

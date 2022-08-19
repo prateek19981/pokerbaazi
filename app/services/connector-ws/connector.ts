@@ -3,9 +3,8 @@ import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
 import { Buffer } from 'buffer'
 
-import { Device, hash } from '@utils'
-
 import { Logger } from '@baazi-games/rn-services-logger'
+import { Device, hash } from '@utils'
 
 import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
@@ -94,6 +93,7 @@ import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
 import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user-registration-status'
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
+import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 
 export const RESPONSE_TIMEOUT = 15000
 
@@ -589,6 +589,7 @@ export class TableConnector extends BaseConnector {
   private readonly _lobbyId: number
   private readonly _serverId: string
   private readonly _serverUrl: string
+  public gameState = new GameState()
 
   constructor(config, lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl?) {
     super(config)

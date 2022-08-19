@@ -42,6 +42,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
+  ActiveBadge: {
+    minWidth: 120,
+    minHeight: 20,
+    position: 'absolute',
+    top: -10,
+    left: 80,
+    borderRadius: 4,
+    overflow: 'hidden',
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center'
+  } as ViewStyle,
+
   CardView: {
     marginHorizontal: CARD_MARGIN_HORIZONTAL,
     marginVertical: 12,
@@ -83,6 +96,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.regular,
+  } as TextStyle,
+
+  ActiveBadgeText: {
+    lineHeight: 12,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   PlaceholderContent: {

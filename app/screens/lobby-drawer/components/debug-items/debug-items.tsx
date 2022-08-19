@@ -1,15 +1,18 @@
-import { Text } from 'react-native'
+import { Text, NativeModules } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+
+
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, images } from '@utils'
-import { Logger } from '@services'
+import { Logger, UpdateAppIcon } from '@services'
 
 import { makeStyles } from './debug-items.styles'
+import { SnackbarStatus } from '@constants'
 
 export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => {
   const store = useStores()
@@ -17,10 +20,12 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const {setDefaultIcon, setNewIcon} = UpdateAppIcon
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig } = store.AppStaticConfigStore
 
   const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
+  const [imageChanged, setImagechanged] = useState(false)
 
   const openChatBot = useRef(() => {
     closeDrawer?.()
@@ -32,9 +37,22 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     setLogsEnabled(Logger.logsEnabled)
   }).current
 
+  const onChangeIconPress = async () => {
+    let res: {[key: string]: any} | null = null
+    res = imageChanged ? await setDefaultIcon() : await setNewIcon()
+    if(res?.error && !res?.data){
+      return store.ToasterStore.showSnackbar({
+        status: SnackbarStatus.ERROR, 
+        error: res?.error,
+        translate: false 
+      })
+    }
+    return setImagechanged(!imageChanged)
+  }
+
   const onPressPokerSchoolIntro = () => {
     navigateToScreen('PokerSchoolIntro', {})
-  }
+  }  
 
   const onPressMoM3 = () => {
     store?.AppStateStore?.isM0M3User
@@ -71,6 +89,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleAllinOrFoldGame}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <Text style={styles.MenuItemText}>{allinOrFoldGameConfig.allinOrFoldGameEnabled ? 'Disable All-in or Fold Game' : 'Enable All-in or Fold Game'}</Text>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={onChangeIconPress}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <Text style={styles.MenuItemText}>{'change icon'}</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />

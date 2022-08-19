@@ -2,10 +2,9 @@ import * as SFS2X from 'sfs2x-api'
 import { Buffer } from 'buffer'
 import EventEmitter from 'events'
 
+import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import { hash } from '@utils'
-
-import { Logger } from '@baazi-games/rn-services-logger'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
@@ -70,6 +69,7 @@ import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
 import { Sentry } from '../sentry'
 import joinGameRequest from './methods/game-table/join-game-request'
+import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -297,6 +297,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected findingOpponentTimeout = null
   protected tableInitialized = false
   protected previousUserSeatId = null
+  protected gameState = new GameState()
 
   get roomProperties(): any {
     return this._roomProperties

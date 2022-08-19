@@ -139,11 +139,11 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    Logger.info('onPlayerImagePress seatId: ', seatId, gameStateRef.current.state.userSeats)
-    const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
-    Logger.info('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.state.userSeats)
+    Logger.info('onPlayerImagePress seatId: ', seatId, gameStateRef.current.userSeats)
+    const seatInfo = gameStateRef.current.userSeats.find((user: any) => user.seatId === seatId)
+    Logger.info('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.userSeats)
     if (!seatInfo) {
-      if (!table.userSeated && !gameStateRef.current.state.isTourney) {
+      if (!table.userSeated && !gameStateRef.current.isTourney) {
         modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
       }
     } else {
@@ -152,7 +152,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
-    if (table.userSeated && gameStateRef.current.state.userSeatId === seatId) {
+    if (table.userSeated && gameStateRef.current.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
       return true
     } else {
@@ -195,7 +195,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   useEffect(() => {
     gameStateRef.current = gameState
-  }, [gameState?.state])
+  }, [gameState])
 
   const cachedBlocks = useMemo(() => {
     return table.pointsReady && (
@@ -203,7 +203,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} isZoom={gameState.state?.isZoomGame}/>}
+        {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} isZoom={gameState?.isZoomGame}/>}
         {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={currentTableIndex}/>}
         {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
@@ -212,8 +212,8 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.throwingObjects && <BlockThrowObjects ref={blocks.throwObjects} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} points={points} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.bountyChips && gameState.state?.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} points={points} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.bountyChips && gameState?.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>}
       </Animated.View>
     )
   }, [table.pointsReady])

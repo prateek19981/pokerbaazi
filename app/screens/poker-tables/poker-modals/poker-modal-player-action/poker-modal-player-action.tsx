@@ -7,7 +7,6 @@ import { useStores } from '@models'
 
 import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { images } from '@utils'
 
@@ -26,7 +25,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
   forwardRef((props, ref) => {
     const { table, onRaisePress } = props
     const store = useStores()
-    const gameState = useGameState(table?.roomId)
+    const gameState = table?.c?.gameState || {}
     const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
     const actionsContainerRef = useRef<View>(null)
@@ -148,8 +147,8 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
             <Button
               title={`Call ${store.PokerTables.getFormattedBalance(
                 actionData.callAmount,
-                gameState.state?.gameBigBlind,
-                gameState.state?.isTourney,
+                gameState?.gameBigBlind,
+                gameState?.isTourney,
               )}`}
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonCall}

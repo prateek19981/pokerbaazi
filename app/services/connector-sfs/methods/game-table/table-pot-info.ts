@@ -38,7 +38,7 @@ async function processPotInfo(this:RoomHandler, params) {
   advanceAction.timestamp = params.timestamp
 
   // Data event
-  this.fireDataEvent('table-update-pot', totalPot)
+  this.gameState.setState(totalPot)
 
   // Animation events
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)

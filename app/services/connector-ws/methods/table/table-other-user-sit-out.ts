@@ -49,12 +49,12 @@ function processUserSitAction(this: TableConnector, response: any) {
       }
     }
 
-    this.fireDataEvent('table-state-update', gameState)
+    this.gameState.setState(gameState)
 
   }
 
   // Data event
-  this.fireDataEvent('table-user-sit-out', userState)
+  this.gameState.updateGameState('table-user-sit-out', userState)
 
   // Animation event
   this.fireAnimationEvent('table-player-status', userState)

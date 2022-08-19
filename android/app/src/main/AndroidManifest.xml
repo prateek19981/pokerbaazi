@@ -94,12 +94,21 @@
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
 
-        <data
-          android:host="@string/BranchDomain"
-          android:scheme="https" />
+        <data android:scheme="https" android:host="@string/BranchDomain"/>
       </intent-filter>
     </activity>
 
+		<activity-alias
+			android:name="com.baazigames.pokerbaazi.MainActivityAlias"
+			android:enabled="false"
+			android:icon="@mipmap/newlogo"
+      android:roundIcon="@mipmap/newlogo"
+      android:targetActivity=".MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
     <activity
       android:name="com.zoontek.rnbootsplash.RNBootSplashActivity"
       android:exported="true"
@@ -169,7 +178,6 @@
         <action android:name="com.google.firebase.MESSAGING_EVENT"/>
       </intent-filter>
     </service>
-
   </application>
   <queries>
     <intent>

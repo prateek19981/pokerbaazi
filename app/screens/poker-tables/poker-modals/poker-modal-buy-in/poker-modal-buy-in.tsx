@@ -455,34 +455,34 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
   const unReserveSeat = useRef(async () => {
     if (!joinGameInPressed.current) {
-      table.unReserveSeat(currGameState.current.state.reservedSeatId)
-      await table.c.reserveSeat(currGameState.current.state.reservedSeatId, false)
+      table.unReserveSeat(currGameState.current.reservedSeatId)
+      await table.c.reserveSeat(currGameState.current.reservedSeatId, false)
     }
   }).current
 
   const joinGame = useRef(async (buyIn: number, extraParam) => {
     joinGameInPressed.current = true
 
-    if (buyIn < currGameState.current.state.gameMinBuyIn) {
-      buyIn = currGameState.current.state.gameMinBuyIn
-    } else if (buyIn > currGameState.current.state.gameMaxBuyIn) {
-      buyIn = currGameState.current.state.gameMaxBuyIn
+    if (buyIn < currGameState.current.gameMinBuyIn) {
+      buyIn = currGameState.current.gameMinBuyIn
+    } else if (buyIn > currGameState.current.gameMaxBuyIn) {
+      buyIn = currGameState.current.gameMaxBuyIn
     }
 
-    const isSuccess = await table.c.joinGame(currGameState.current.state.reservedSeatId, buyIn, extraParam)
+    const isSuccess = await table.c.joinGame(currGameState.current.reservedSeatId, buyIn, extraParam)
     if (isSuccess) {
       store.PokerTables.setCashGamesRecentlyPlayedFrequency(
-        currGameState.current.state.gameId || 0,
-        currGameState.current.state.gameSmallBlind || 0,
-        currGameState.current.state.gameBigBlind || 0
+        currGameState.current.gameId || 0,
+        currGameState.current.gameSmallBlind || 0,
+        currGameState.current.gameBigBlind || 0
       )
       let eventName
       if (Device.isFree) {
-        eventName = currGameState.current.state.isTourney
+        eventName = currGameState.current.isTourney
           ? TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN
           : TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN
       } else {
-        eventName = currGameState.current.state.isTourney
+        eventName = currGameState.current.isTourney
           ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN
           : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
       }
@@ -567,19 +567,19 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     try {
       if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
         await table.c.reserveSeatRequest(seatId, false, true)
-        const maxBuyIn = gameState.state.gameMaxBuyIn
-        if (gameState.state.userStake > maxBuyIn) {
+        const maxBuyIn = gameState.gameMaxBuyIn
+        if (gameState.userStake > maxBuyIn) {
           table.c.takeSeatRequest(seatId, maxBuyIn)
           return
         }
       }
-      gameState.setState(table.roomId, { isBuyInOpen: true })
+      gameState.setState({ isBuyInOpen: true })
       sharedComponents.tabs.current?.toggleTabTimer(tableIndex.current, true, 75)
       sharedComponents.tabs.current?.setTabTimer(tableIndex.current, '!')
       StatusBar.setHidden(false)
       currGameState.current = gameState
 
-      const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
+      const { gameBigBlind, gameSmallBlind, gameId } = gameState
       setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
 
       buyInModalRef.current?.setIsLoading(true)
@@ -587,14 +587,14 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
       joinGameInPressed.current = false
       buyInModalRef.current?.setReserveSeatMessage('')
-      if (gameState.state?.isPrivateTable) {
+      if (gameState.isPrivateTable) {
         buyInModalRef.current?.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
       } else {
         buyInModalRef.current?.setPromoBalanceText('')
       }
 
       const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
-      const key = `${gameState.state?.gameId}_${gameState.state?.gameBigBlind}`
+      const key = `${gameState.gameId}_${gameState.gameBigBlind}`
       const buyInPercent = cashGameBuyInPercent[key] ?? 100
 
       if (!autoOpen && seatId >= 0 && table.lobbyId !== LOBBY_ID.ALL_IN_OR_FOLD) {
@@ -604,8 +604,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
           updateBuyInData(buyInData)
         }
       } else {
-        gameState.state.initialBuyIn = getInitialBuyIn(gameState.state, buyInPercent)
-        updateBuyInData({ ...gameState.state, ...(messageCode && { messageCode }) })
+        gameState.initialBuyIn = getInitialBuyIn(gameState, buyInPercent)
+        updateBuyInData({ ...gameState, ...(messageCode && { messageCode }) })
       }
 
     } catch (e) {

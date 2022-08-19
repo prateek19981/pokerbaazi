@@ -8,8 +8,6 @@ import { useStores } from '@models'
 import { config } from '@config'
 import { Logger } from '@services'
 
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
-
 import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
 import { styles } from './poker-modal-player-raise-action.styles'
 
@@ -29,20 +27,20 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       return isPLO() ? 'Max' : 'All in'
     }
 
-    const gameState = useGameState(table?.roomId)
-    const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
+    const gameState = table?.c?.gameState
+    const user = gameState?.userSeats.filter(user => gameState?.userSeatId === user.seatId)
     const userBalance = user[0]?.stake
     const isRaiseVisible = useRef(false)
 
     const [raiseValue, setRaiseValue] = useState(0)
     const [callAmount, setCallAmount] = useState(0)
 
-    const step = useRef(0.2 * (gameState.state?.gameBigBlind || 1))
+    const step = useRef(0.2 * (gameState?.gameBigBlind || 1))
     const values = useRef({
       min: 0,
       max: 1,
-      roundMaxBet: (callAmount || 0) + (gameState.state?.currentBetAmount || 0),
-      totalPotAmount: gameState.state?.gameTotalPotAmount || 0
+      roundMaxBet: (callAmount || 0) + (gameState?.currentBetAmount || 0),
+      totalPotAmount: gameState?.gameTotalPotAmount || 0
     }).current
     let prevSliderValue = useRef(0).current
 
@@ -60,15 +58,15 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         if (roundMaxBet) {
           values.roundMaxBet = roundMaxBet
         } else {
-          values.roundMaxBet = (callAmount || 0) + (gameState.state?.currentBetAmount || 0)
+          values.roundMaxBet = (callAmount || 0) + (gameState?.currentBetAmount || 0)
         }
         if (totalPotAmount) {
           values.totalPotAmount = totalPotAmount
         } else {
-          values.totalPotAmount = gameState.state?.gameTotalPotAmount
+          values.totalPotAmount = gameState?.gameTotalPotAmount
         }
         prevSliderValue = 0
-        step.current = 0.2 * (gameState.state?.gameBigBlind || 1)
+        step.current = 0.2 * (gameState?.gameBigBlind || 1)
         setRaiseValue(min)
       }
       setCallAmount(callAmount)
@@ -104,16 +102,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       if (callAmount) {
         return true
       } else {
-        return gameState.state?.flopState === 'preFlop'
+        return gameState?.flopState === 'preFlop'
       }
     }
 
     const validateRaiseValue = (value: number) => {
-      const checkVal = (val) => table.newGameEngine ? val : val - gameState.state?.currentBetAmount
-
-      if (value < (checkVal(values.min))) {
+      if (value < values.min) {
         value = values.min
-      } else if (value > (checkVal(values.max))) {
+      } else if (value > values.max) {
         value = values.max
       }
 
@@ -121,7 +117,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onRaiseRequest = async () => {
-      const raiseAmount = table.newGameEngine ? validateRaiseValue(raiseValue) : validateRaiseValue(raiseValue - gameState.state?.currentBetAmount)
+      const raiseAmount = validateRaiseValue(raiseValue)
       await table.c.gameRaiseAction(raiseAmount)
       hide()
     }
@@ -156,12 +152,12 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onSliderIncrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue + (0.5 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue + (0.5 * gameState?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
     const onSliderDecrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue - (0.5 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue - (0.5 * gameState?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
@@ -235,7 +231,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       containerStyle={styles.InputContainer}
                       value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
                         ? getStatusText()
-                        : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind, gameState.state?.isTourney)}`}
+                        : store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)}`}
                       inputStyle={styles.InputText}
                       onChangeText={onChangeText}
                       underlineColorAndroid={null}

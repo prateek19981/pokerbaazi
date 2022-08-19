@@ -6,7 +6,6 @@ import { useStores } from '@models'
 import { Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 
-import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
 import Preset from './tourney-header.presets'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { styles } from './tourney-header.styles'
@@ -39,7 +38,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
 
   const store = useStores()
   const table = store.PokerTables.activeTable
-  const gameState = useGameState(table?.roomId)
+  const gameState = table?.c?.gameState || {}
 
   const { isAddOnAvailable, gameLevel } = props || { }
 
@@ -58,13 +57,13 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
   const lateRegValue = lateRegAvailable ? `Late registration ends in ${lateRegEndTime}m` : 'Late registration closed'
 
   const formattedLargestStake = largestStake
-    ? store.PokerTables.getFormattedBalance(largestStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+    ? store.PokerTables.getFormattedBalance(largestStake, gameState?.gameBigBlind, gameState?.isTourney)
     : '-'
   const formattedAverageStake = averageStake
-    ? store.PokerTables.getFormattedBalance(averageStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+    ? store.PokerTables.getFormattedBalance(averageStake, gameState?.gameBigBlind, gameState?.isTourney)
     : '-'
   const formattedSmallestStake = smallestStake
-    ? store.PokerTables.getFormattedBalance(smallestStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+    ? store.PokerTables.getFormattedBalance(smallestStake, gameState?.gameBigBlind, gameState?.isTourney)
     : '-'
 
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]

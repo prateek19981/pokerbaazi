@@ -55,8 +55,8 @@ function processUserCallAction(this: TableConnector, response: any) {
   stopSpinner.timestamp = source.timestamp
 
   // Data events
-  this.fireDataEvent('table-bet-chips', betChips)
-  this.fireDataEvent('table-update-pot', totalPot)
+  this.gameState.updateGameState('table-bet-chips', betChips)
+  this.gameState.setState(totalPot)
 
   // Animation events
   if (this.parseInt(source.userId) === session.USER_ID) {

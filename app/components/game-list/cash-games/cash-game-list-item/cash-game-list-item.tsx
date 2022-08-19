@@ -11,6 +11,7 @@ import { colors, useTheme } from '@theme'
 import Presets from './cash-game-list-item.presets'
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
+import { PulsatingDot } from '../../../pulsating-dot'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -67,6 +68,23 @@ const GameTypeBadge = (props:any) => {
   )
 }
 
+const LeaderBoardActiveBadge = (props:any) => {
+  const { styles } = props
+  const gradient = [colors.palette.green2FC, colors.palette.green44A]
+  return (
+    <CustomGradient
+      colors={gradient}
+      useAngle={true}
+      angle={120}
+      style={styles.ActiveBadge}
+      locations={[0.1, 1]}
+    >
+      <PulsatingDot />
+      <Text style={styles.ActiveBadgeText}>Leaderboards Active</Text>
+    </CustomGradient>
+  )
+}
+
 const PracticeGameBadge = (props:any) => {
   const { styles } = props
   return (
@@ -117,7 +135,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0 } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
 
   const isZoomGame = listType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
@@ -189,6 +207,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           </View>
 
         </View>
+
+        {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null}
 
         { isZoomGame ? <ZoomBadge isRit={isRit} styles={styles}/> : null}
 

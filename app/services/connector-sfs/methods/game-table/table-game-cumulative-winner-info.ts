@@ -53,7 +53,7 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
     stopSpinner.timestamp = response.timestamp
 
     // Data event
-    this.fireDataEvent('table-winner-state-update', gameState)
+    this.gameState.setState(gameState)
 
     // Animation events
     this.fireAnimationEvent('table-player-action-hide', hideState)

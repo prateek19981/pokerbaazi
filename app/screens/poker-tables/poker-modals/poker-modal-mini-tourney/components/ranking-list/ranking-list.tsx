@@ -5,8 +5,6 @@ import { FlatList } from 'react-native-gesture-handler'
 import { CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
-import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
-
 import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
 
@@ -17,7 +15,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const { isBounty, playerEntriesList } = props
   const store = useStores()
   const table = store.PokerTables.activeTable
-  const gameState = useGameState(table?.roomId)
+  const gameState = table?.c?.gameState || {}
 
   const ListHeader = () => {
     return (
@@ -42,7 +40,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       <CustomTouchableOpacity style={styles.SubContainer} activeOpacity={1}>
         <Text style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</Text>
         <Text style={[styles.UsernameLabel, isHighlight && styles.HighlightText]}>{item.userName || '-'}</Text>
-        <Text style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney) || '-'}</Text>
+        <Text style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState?.gameBigBlind, gameState?.isTourney) || '-'}</Text>
         {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
       </CustomTouchableOpacity>
     )

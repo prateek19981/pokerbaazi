@@ -11,7 +11,6 @@ import { config } from '@config'
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import Preset from './poker-modal-player-details.presets'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -84,6 +83,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const store = useStores()
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
+  const table = store.PokerTables.activeTable
 
   // Emojis Sorting
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
@@ -111,7 +111,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
   const commonModal = useRef(null)
-  const { playerUserNotes } = useGameState()
+  const { playerUserNotes } = table?.c?.gameState || {}
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
@@ -215,12 +215,12 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     trackCustomEventFirebase(TRACK_EVENTS.GAME_THROWABLE_CLICKED, store.AuthStore, { emojiId: objectId })
     store.PokerTables.setThrowableFrequency(objectId)
     hide()
-    const userSeatId = currGameState.current.state.userSeatId
+    const userSeatId = currGameState.current.userSeatId
     store.PokerTables.activeTable.c.throwObject(userSeatId, currentUserSeatId.current, objectId)
   }, [store.PokerTables.activeTable])
 
   const setData = async (seatId) => {
-    const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame = false } = currGameState.current.state
+    const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame = false } = currGameState.current
 
     const userInfo = userSeats.find(user => user.seatId === seatId)
 
