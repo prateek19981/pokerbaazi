@@ -128,6 +128,9 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
       }
 
+      // console.log('event:', event)
+      // console.log('isAnimationShiftSeats:', table.isAnimationShiftSeats, '\n')
+
       // Case - When game started event comes after Table is Ready and before executing Event queue
       // this causes invisible player issue, so adding events table-zoom-players-show and table-hide-finding-opponents
       // in event queue if event queue is not executed

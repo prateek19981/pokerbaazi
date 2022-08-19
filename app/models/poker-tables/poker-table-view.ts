@@ -286,6 +286,7 @@ const pokerTableSetActions = (self) => ({
 
 const pokerTableEventActions = (self) => ({
   setShiftSeats: (value: number) => {
+    console.log('setShiftSeats', self.shiftSeatsProgress, value)
     self.shiftSeatsProgress = value
   },
 
