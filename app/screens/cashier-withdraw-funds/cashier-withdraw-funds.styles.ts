@@ -137,7 +137,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingLeft: 13,
   } as ViewStyle,
   WithdrawalButton: {
-    marginTop: 10,
+    marginTop: 14,
     backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
     borderRadius: 5,
     paddingVertical: 16,
@@ -483,5 +483,44 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
   },
   FeePopUpRightContainer: { width: '95%', paddingTop: 2, paddingBottom: 30 },
-
+  FeeAlertContainer: {
+    marginHorizontal: 8
+  },
+  AlertContainer: {
+    marginTop: 3,
+    flexDirection: 'row'
+  },
+  AlertImage: {
+    height: 16,
+    width: 16,
+    backgroundColor: isDark ? colors.palette.red4E : colors.palette.redA80,
+    borderRadius: 8,
+    transform: [{'rotate': '180deg'}]
+  },
+  AlertText: {
+    fontSize: 12,
+    lineHeight: 15,
+    color: isDark ? colors.palette.red4E :  colors.palette.redA80,
+    marginLeft: 8,
+  },
+  RemoveFeeContainer: {
+    marginTop: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  RemoveFeeText: {
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
+    fontSize: 12,
+    fontFamily: fonts.medium
+  },
+  RemoveFeeSubText: {
+    color: colors.palette.grey909,
+    fontSize: 12,
+    marginTop: 4
+  },
+  RightArrowIcon: {
+    height: 24,
+    width: 24,
+  }
 })

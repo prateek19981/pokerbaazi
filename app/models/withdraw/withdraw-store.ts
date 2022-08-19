@@ -33,7 +33,10 @@ export const WithdrawModel = types
     dailyTransactionAmountLimitUsedCommission: 0,
     showCashierRafModal: false,
     lastWithdrawTxnId: null,
-    withdrawProcessedBy: ''
+    withdrawProcessedBy: '',
+    depositBalance: 0,
+    feePercentage: 0,
+    winBalance: 0
   }))
   .actions(self => ({
 
@@ -63,6 +66,9 @@ export const WithdrawModel = types
       self.dailyTransactionAmountLimitCommission = data.commisionLimits.daily_transaction_amount_limit_commision
       self.dailyTransactionAmountLimitUsedCommission = data.commisionLimits.daily_transaction_amount_limit_used_commision
       self.withdrawProcessedBy = data.withdraw_processed_by
+      self.depositBalance = data.deposit_balance
+      self.feePercentage = data.fee_percentage
+      self.winBalance = data.win_balance
     }
 
   }))
