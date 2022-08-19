@@ -6,7 +6,34 @@ import { RootStore } from '@models'
 
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { MultiCallback, MultiGetCallback } from '@react-native-async-storage/async-storage/src/types'
 
+function createPromise(getValue: () => any, callback?: any): Promise<any> {
+  return new Promise((resolve, reject) => {
+    try {
+      const value = getValue()
+      callback?.(null, value)
+      resolve(value)
+    } catch (err) {
+      callback?.(err)
+      reject(err)
+    }
+  })
+}
+
+function createPromiseAll(promises: Promise<any>[], callback?: MultiCallback | MultiGetCallback, processResult?: any): Promise<any> {
+  return Promise.all(promises).then(
+    (result) => {
+      const value = processResult?.(result) ?? null
+      callback?.(null, value)
+      return Promise.resolve(value)
+    },
+    (errors) => {
+      callback?.(errors)
+      return Promise.reject(errors)
+    }
+  )
+}
 // Teach TypeScript about the bad things we want to do.
 declare global {
   interface Console {
@@ -24,6 +51,7 @@ declare global {
  */
 export class Reactotron {
   config: ReactotronConfig
+  asyncStorage: any
 
   /**
    * Create the Reactotron service.
@@ -42,6 +70,101 @@ export class Reactotron {
         ...(config && config.state),
       },
     }
+  }
+
+  private setUpAsyncStorage = () => {
+    const localStorage = Storage.getStorage()
+
+    this.asyncStorage = {
+
+      /**
+       * Fetches `key` value.
+       */
+      getItem: (key, callback) => {
+        return createPromise(() => localStorage.getString(key), callback)
+      },
+
+      /**
+       * Sets `value` for `key`.
+       */
+      setItem: (key, value, callback) => {
+        return createPromise(() => localStorage.set(key, value), callback)
+      },
+
+      /**
+       * Removes a `key`
+       */
+      removeItem: (key, callback) => {
+        return createPromise(() => localStorage.delete(key), callback)
+      },
+
+      /**
+       * Merges existing value with input value, assuming they are stringified JSON.
+       */
+      mergeItem: (key, value, callback) => {
+        return createPromise(() => null, callback)
+      },
+
+      /**
+       * Erases *all* AsyncStorage for the domain.
+       */
+      clear: (callback) => {
+        return createPromise(() => localStorage.clearAll(), callback)
+      },
+
+      /**
+       * Gets *all* keys known to the app, for all callers, libraries, etc.
+       */
+      getAllKeys: (callback) => {
+        return createPromise(() => localStorage.getAllKeys(), callback)
+      },
+
+      /**
+       * (stub) Flushes any pending requests using a single batch call to get the data.
+       */
+      flushGetRequests: () => undefined,
+
+      /**
+       * multiGet resolves to an array of key-value pair arrays that matches the
+       * input format of multiSet.
+       *
+       *   multiGet(['k1', 'k2']) -> [['k1', 'val1'], ['k2', 'val2']]
+       */
+      multiGet: (keys, callback) => {
+        const promises = keys.map((key) => localStorage.getString(key))
+        const processResult = (result: string[]) =>
+          result.map((value, i) => [keys[i], value])
+        return createPromiseAll(promises, callback, processResult)
+      },
+
+      /**
+       * Takes an array of key-value array pairs.
+       *   multiSet([['k1', 'val1'], ['k2', 'val2']])
+       */
+      multiSet: (keyValuePairs, callback) => {
+        const promises = keyValuePairs.map((item) => localStorage.set(item[0], item[1]))
+        return createPromiseAll(promises, callback)
+      },
+
+      /**
+       * Delete all the keys in the `keys` array.
+       */
+      multiRemove: (keys, callback) => {
+        const promises = keys.map((key) => localStorage.delete(key))
+        return createPromiseAll(promises, callback)
+      },
+
+      /**
+       * Takes an array of key-value array pairs and merges them with existing
+       * values, assuming they are stringified JSON.
+       *
+       *   multiMerge([['k1', 'val1'], ['k2', 'val2']])
+       */
+      multiMerge: (keyValuePairs, callback) => {
+        return createPromiseAll(keyValuePairs.map(() => null), callback)
+      },
+    }
+
   }
 
   private setupMSTStore(rootStore) {
@@ -99,21 +222,19 @@ export class Reactotron {
   async setup(rootStore: RootStore) {
     // only run this in dev... metro bundler will ignore this block: 🎉
     if (Device.isDebug) {
-      // configure reactotron
-      Tron.configure({
+      const config = {
         name: this.config.name || require('../../../package.json').name,
         host: this.config.host,
-      })
-
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      Tron.useReactNative({})
-
+      }
       this.setupMSTStore(rootStore)
-
-      // connect to the app
-      Tron.connect()
-
+      this.setUpAsyncStorage()
       this.setupCommands()
+      // configure reactotron
+      Tron
+        .configure(config)
+        .setAsyncStorageHandler(this.asyncStorage)
+        .useReactNative({})
+        .connect()
 
       // clear if we should
       if (this.config.clearOnLoad) {

@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
@@ -14,7 +14,7 @@ import {
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { ImageStyle } from 'react-native-fast-image'
-import { autorun } from 'mobx'
+import { observer } from 'mobx-react-lite'
 
 import {
   AudioPlayerComponent,
@@ -54,17 +54,20 @@ import { Sentry } from '@services'
 
 import SectionRedirection from './assets/section-redirection.svg'
 
-import { HOME_BANNERS_MARGIN_H, makeStyles } from './lobby-home-new.styles'
+import { HOME_BANNERS_MARGIN_H, makeStyles } from './lobby-home.styles'
 import { LangToggle } from './components/lang-toggle/lang-toggle'
+import { Logger } from '@baazi-games/rn-services-logger'
 
-export interface LobbyHomeNewProps {
+export interface LobbyHomeProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
 
 const SCROLL_THRESHOLD = 300
 
-export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = memo(() => {
+Logger.logsEnabled = false
+
+export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
@@ -136,6 +139,33 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = memo(() => {
   )
 
   useEffect(() => {
+    if (isFocused) {
+      getRequiredDetails(isInitialDataFetched.current)
+      isInitialDataFetched.current = true
+    }
+  }, [isFocused])
+
+  useEffect(() => {
+    StatusBar.setBarStyle(
+      isFocused
+        ? (isDark ? 'light-content' : 'dark-content')
+        : 'light-content',
+      false
+    )
+  }, [isFocused, isDark])
+
+  useEffect(() => {
+    if (isLoaded) {
+      Animated.timing(animatedHeight, {
+        delay: 1000,
+        duration: 500,
+        toValue: showFtdTile ? 1 : 0,
+        useNativeDriver: false,
+      }).start()
+    }
+  }, [isLoaded, showFtdTile])
+
+  useEffect(() => {
     (async () => {
       store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
@@ -172,48 +202,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = memo(() => {
       setLoaded(true)
     })()
 
-    const disposer1 = autorun(() => {
-      ((_) => {
-        if (isFocused) {
-          getRequiredDetails(isInitialDataFetched.current)
-          isInitialDataFetched.current = true
-        }
-      })(`${isFocused}`)
-    })
-
-    const disposer2 = autorun(() => {
-      ((_) => {
-        StatusBar.setBarStyle(
-          isFocused
-            ? (isDark ? 'light-content' : 'dark-content')
-            : 'light-content',
-          false
-        )
-      })(`${isFocused},${isDark}`)
-    })
-
-    const disposer3 = autorun(() => {
-      ((_) => {
-        if (isLoaded) {
-          Animated.timing(animatedHeight, {
-            delay: 1000,
-            duration: 500,
-            toValue: showFtdTile ? 1 : 0,
-            useNativeDriver: false,
-          }).start()
-        }
-      })(`${showFtdTile},${isLoaded}`)
-    })
-
     return () => {
-
-      // Dispose autorun listeners
-      disposer1()
-      disposer2()
-      disposer3()
-
       branchUnsubscribe.current && branchUnsubscribe.current()
-
     }
 
   }, [])

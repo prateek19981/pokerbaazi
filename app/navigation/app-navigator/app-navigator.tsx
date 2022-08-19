@@ -103,7 +103,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
 
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      <LobbyTabs.Screen name='Home' component={Screens.LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
+      <LobbyTabs.Screen name='Home' component={Screens.LobbyHome} options={getTabOptions('footer-home', 'Home')} />
       {
         store.AppStaticConfigStore.rewardsConfig.rewardsEnabled
           ? <LobbyTabs.Screen name='Rewards' component={Screens.LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
@@ -156,7 +156,7 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
 
   return (
     <LobbyFreeTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      <LobbyFreeTabs.Screen name='Home' component={Screens.LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
+      <LobbyFreeTabs.Screen name='Home' component={Screens.LobbyHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbyFreeTabs.Screen name='DrawerMyInfo' component={Screens.DrawerMyInfo} options={getTabOptions('footer-profile', 'Profile')}/>
       {!playStoreHideDetails && <LobbyFreeTabs.Screen name='Winners' component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />}
       <LobbyFreeTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
@@ -234,7 +234,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
   }, [colors, isDark])
 
   const schoolTabBarListeners = (screenName) => ({
-    tabPress: (e) => {
+    tabPress: () => {
       const eventData = { footerValue: screenName + '_clicked' }
       trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, store.AuthStore, eventData)
     },
