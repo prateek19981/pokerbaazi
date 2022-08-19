@@ -301,7 +301,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
       }
 
-      // console.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
+      Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
 
