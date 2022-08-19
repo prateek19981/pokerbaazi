@@ -92,7 +92,7 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onChangeIconPress}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{'change icon'}</Text>
+          <Text style={styles.MenuItemText}>{'Change icon'}</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />

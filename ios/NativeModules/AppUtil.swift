@@ -14,8 +14,7 @@ class AppUtil: NSObject {
         return false
     }
 
-    @objc(setDefaultIcon:withResolver:withRejecter:)
-    func setDefaultIcon(resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) -> Void {
+    @objc func setDefaultIcon(_ resolve: @escaping RCTPromiseResolveBlock, rejecter reject: @escaping RCTPromiseRejectBlock) -> Void {
       let iconName = "AppIcon"
          DispatchQueue.main.async {
             if !UIApplication.shared.supportsAlternateIcons {
@@ -32,8 +31,7 @@ class AppUtil: NSObject {
         }
     }
   
-    @objc(setNewIcon:withResolver:withRejecter:)
-    func setNewIcon(resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) -> Void {
+    @objc func setNewIcon(_ resolve: @escaping RCTPromiseResolveBlock, rejecter reject: @escaping RCTPromiseRejectBlock) -> Void {
       let iconName = "chip"
          DispatchQueue.main.async {
             if !UIApplication.shared.supportsAlternateIcons {
