@@ -51,7 +51,6 @@ export const BoxBody = ({ header, children }: BoxProps) => {
 export const Box = (props: BoxProps) => {
   return (
     <View style={styles.Container}>
-      {/* eslint-disable-next-line no-mixed-operators */}
       { props.header && isElement(props.header) || props.header !== null && (<BoxHeader {...props} />) }
       { props.children && (<BoxBody {...props}/>) }
     </View>

@@ -267,11 +267,11 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   const show = useRef((gameState) => {
     StatusBar.setHidden(false)
     currGameState.current = gameState
-    const currentUser = gameState.state.userSeats.find((user) => user.username === sfsLoginDetails.username)
-    if (currentUser?.stake <= gameState.state.gameMinBuyIn) {
-      currentUser.stake = gameState.state.gameMinBuyIn
+    const currentUser = gameState.userSeats.find((user) => user.username === sfsLoginDetails.username)
+    if (currentUser?.stake <= gameState.gameMinBuyIn) {
+      currentUser.stake = gameState.gameMinBuyIn
     }
-    updateBuyInData({ ...gameState.state, currentUser })
+    updateBuyInData({ ...gameState, currentUser })
     removeChipsModalRef.current?.show()
   }).current
 

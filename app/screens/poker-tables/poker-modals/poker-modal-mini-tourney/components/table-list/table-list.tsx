@@ -6,7 +6,6 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { FlatList, images } from '@utils'
 
-import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
 
 import { TableListProps } from './table-list.props'
 import { styles } from './table-list.styles'
@@ -18,7 +17,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
   const { tableList, onTablePress } = props
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const table = store.PokerTables.activeTable
-  const gameState = useGameState(table?.roomId)
+  const gameState = table?.c?.gameState || {}
 
   const renderItems = ({ item }) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
@@ -46,7 +45,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
           <View style={styles.TableContentIcon}>
             <CustomImage source={images['image_chips']} style={styles.MR5} />
             <Text style={styles.TableDetails}>
-              {store.PokerTables.getFormattedBalance(item.maxStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)}
+              {store.PokerTables.getFormattedBalance(item.maxStake, gameState?.gameBigBlind, gameState?.isTourney)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState?.gameBigBlind, gameState?.isTourney)}
             </Text>
           </View>
         </View>

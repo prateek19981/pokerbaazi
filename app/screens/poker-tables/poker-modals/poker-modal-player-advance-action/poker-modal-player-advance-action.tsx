@@ -4,8 +4,6 @@ import { Animated, Easing, View } from 'react-native'
 import { Button, CheckboxButtonGlow } from '@components'
 import { useStores } from '@models'
 
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
-
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '../../../../services/connector-sfs/constants'
@@ -34,7 +32,7 @@ const NEW_SERVER_ADVANCE_OPTIONS = {
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
   const { table } = props
   const store = useStores()
-  const gameState = useGameState(table?.roomId)
+  const gameState = table?.c?.gameState || {}
   const zoomButtonOpacity = useRef(new Animated.Value(0)).current
   const opacity = useRef(new Animated.Value(0)).current
   const containerRef = useRef(null)
@@ -180,8 +178,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
                   ? ' ' +
                     store.PokerTables.getFormattedBalance(
                       button.amount,
-                      gameState.state?.gameBigBlind,
-                      gameState.state?.isTourney,
+                      gameState?.gameBigBlind,
+                      gameState?.isTourney,
                     )
                   : ''
               }`

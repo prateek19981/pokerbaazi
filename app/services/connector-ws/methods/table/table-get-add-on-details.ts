@@ -17,7 +17,7 @@ function processAutoAddOn(this: TableConnector, response: any) {
   addOnState.gameHandId = this.parseInt(source.playGroupId)
   addOnState.timestamp = null
 
-  this.fireDataEvent('table-show-add-on', gameState)
+  this.gameState.setState(gameState)
 
   // Show/Hide addOn button
   if (gameAddOn) {

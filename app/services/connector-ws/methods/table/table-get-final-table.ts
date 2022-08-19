@@ -12,7 +12,7 @@ async function processFinalTable(this: TableConnector, response: any) {
     }
 
     // Data event
-    this.fireDataEvent('table-final-table', tableDetails)
+    this.gameState.updateGameState('table-final-table', tableDetails)
 
     // Animation event
     this.fireAnimationEvent('table-final-table', tableDetails)

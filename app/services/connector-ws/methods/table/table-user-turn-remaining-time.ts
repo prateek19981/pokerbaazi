@@ -156,7 +156,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
       gameState.timestamp = null
 
       // Data event
-      this.fireDataEvent('table-user-turn-remaining-time', gameState)
+      this.gameState.setState(gameState)
 
       // Animation events
 

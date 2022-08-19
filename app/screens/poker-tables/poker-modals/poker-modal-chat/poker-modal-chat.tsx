@@ -512,7 +512,7 @@ const PokerModalChatComponent = memo(
     }).current
 
     const show = useRef((gameState) => {
-      const { isChatBlocked } = gameState?.state || {}
+      const { isChatBlocked } = gameState || {}
       StatusBar.setHidden(false)
       gameModalRef?.current && gameModalRef.current.show()
       showChatBlock(isChatBlocked)
@@ -1131,8 +1131,8 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const addMessage = useRef(gameState => {
     setData({
       loaded: true,
-      chatMessages: gameState?.state?.chatMessages || [],
-      users: gameState?.state?.userSeats.filter(seat => seat.seatId !== gameState?.state?.userSeatId) || [],
+      chatMessages: gameState.chatMessages || [],
+      users: gameState.userSeats.filter(seat => seat.seatId !== gameState.userSeatId) || [],
     })
   }).current
 

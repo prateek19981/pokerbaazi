@@ -31,7 +31,7 @@ function processUserBackAction(this: TableConnector, response: any) {
   reJoinHideState.timestamp = null
 
   // Data event
-  this.fireDataEvent('table-player-rejoin-state-update', gameState)
+  this.gameState.setState(gameState)
 
   // Animation events
   this.fireAnimationEvent('table-player-status', userState)

@@ -33,11 +33,11 @@ async function processReserveSeat(this: RoomHandler, response: any) {
 
   if (!source.calledFromWaitList) {
     // Data Event
-    this.fireDataEvent('table-reserve-seat', gameState)
+    this.gameState.setState(gameState)
   } else if (pendingGameState?.reserveSeatTimer) {
     gameState.reserveSeatTimer = pendingGameState.reserveSeatTimer
 
-    this.fireDataEvent('table-reserve-seat', gameState)
+    this.gameState.setState(gameState)
 
     this.fireAnimationEvent('table-buy-in-open', buyInState)
     pendingGameState = null

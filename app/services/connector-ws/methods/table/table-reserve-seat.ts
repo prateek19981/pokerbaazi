@@ -60,12 +60,12 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
 
     if (!source.calledFromWaitList) {
       // Data Event
-      this.fireDataEvent('table-reserve-seat', gameState)
+    this.gameState.setState(gameState)
     } else if (pendingGameState?.reserveSeatTimer || ([101, 103].includes(source.header))) {
 
       gameState.reserveSeatTimer = pendingGameState?.reserveSeatTimer ?? 0
 
-      this.fireDataEvent('table-reserve-seat', gameState)
+      this.gameState.setState(gameState)
 
       this.fireAnimationEvent('table-buy-in-open', buyInState)
       pendingGameState = null
@@ -114,7 +114,7 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
         gameState.gameMaxBuyIn = pendingGameState.gameMaxBuyIn
         gameState.reservedSeatId = pendingGameState.reservedSeatId
 
-        this.fireDataEvent('table-wait-list-reserve-seat', gameState)
+        this.gameState.setState(gameState)
 
         this.fireAnimationEvent('table-buy-in-open', hideState)
 
