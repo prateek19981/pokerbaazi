@@ -15,6 +15,9 @@ import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackag
 import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
 import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage;
+import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
+import com.baazigames.pokerbaazi.utils.Logger;
+import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler;
 import com.baazigames.pokerbaazi.newarchitecture.MainApplicationReactNativeHost;
 import com.clevertap.android.sdk.ActivityLifecycleCallback;
 import com.clevertap.android.sdk.CleverTapAPI;
@@ -70,6 +73,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
         packages.add(new TruecallerAuthPackage());
         packages.add(new HaptikChatBotPackage());
         packages.add(new CTNativeDisplayPackage());
+        packages.add(new AppUtilPackage());
 
         return packages;
       }
@@ -97,7 +101,8 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
   private final ReactNativeHost mNewArchitectureNativeHost = new MainApplicationReactNativeHost(this);
 
   /**
-   * Loads Flipper in React Native templates. Call this in the onCreate method with something like
+   * Loads Flipper in React Native templates. Call this in the onCreate method
+   * with something like
    * initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
    *
    * @param context Application Context
@@ -107,9 +112,9 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     if (BuildConfig.DEBUG) {
       try {
         /*
-         We use reflection here to pick up the class that initializes Flipper,
-        since Flipper library is not available in release mode
-        */
+         * We use reflection here to pick up the class that initializes Flipper,
+         * since Flipper library is not available in release mode
+         */
         Class<?> aClass = Class.forName("com.pokerbaazi.ReactNativeFlipper");
         aClass
             .getMethod("initializeFlipper", Context.class, ReactInstanceManager.class)
@@ -151,6 +156,13 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
   public void onConfigurationChanged(@NonNull Configuration newConfig) {
     super.onConfigurationChanged(newConfig);
     ApplicationLifecycleDispatcher.onConfigurationChanged(this, newConfig);
+  }
+
+  protected List<ReactPackage> getPackages() {
+    return Arrays.asList(
+        new MainReactPackage(),
+        new RNFSPackage(),
+        new CleverTapPackage());
   }
 
   @Override
