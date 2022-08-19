@@ -31,6 +31,7 @@ export interface GameListProps {
   openTablesConfigIds?
   filterDetails?
   banners: any
+  activeLeaderboards?
 }
 
 const FreeHowToPlayPoker = () => (
@@ -40,17 +41,21 @@ const FreeHowToPlayPoker = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners } = props
-
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
   const renderListItem = useCallback(
     ({ item }) => {
+      const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
+      item = {
+        ...item,
+        isActiveLeaderBoard
+      }
       if (Device.isFull) {
         return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
       } else {
         return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
       }
     },
-    [onItemPress, openTablesConfigIds],
+    [onItemPress, openTablesConfigIds, activeLeaderboards],
   )
 
   const headerComponent = () => {

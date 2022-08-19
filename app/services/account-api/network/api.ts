@@ -144,6 +144,7 @@ import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
 import { GetAppRemotePokerSchoolConfig } from '../api-invokes/get-app-remote-poker-school-config'
 import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
+import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
 
@@ -1176,6 +1177,10 @@ export class Api {
     */
   static async getAppRemotePokerSchoolConfig() {
     return new GetAppRemotePokerSchoolConfig().invoke()
+  }
+
+  static async getActiveLeaderboards(payload) {
+    return new GetActiveLeaderboards().invoke(payload)
   }
 
   /**
