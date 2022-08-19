@@ -7,6 +7,7 @@
 # - App Type    - school | free    |
 
 if [[ $1 == 'ios' ]]; then
+  SET_ARCH='arch -x86_64'
   COMMAND='run-ios'
 
   if [[ $2 == 'release' ]];
@@ -67,5 +68,5 @@ elif [[ $1 == 'android' ]]; then
 
 fi
 
-echo "npx react-native $COMMAND"
-eval "npx react-native $COMMAND"
+echo "$SET_ARCH npx react-native $COMMAND"
+eval "$SET_ARCH npx react-native $COMMAND"
