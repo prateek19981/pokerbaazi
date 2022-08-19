@@ -9,7 +9,7 @@ import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { AudioPlayer, images } from '@utils'
+import { images } from '@utils'
 
 const onPressInOut = (animatedButtonScale, isPressed) => {
   Animated.timing(animatedButtonScale, {
@@ -91,7 +91,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const onAllIn = async () => {
-      AudioPlayer.playSoundNew('allinVoice', false).then(() => {})
       hide()
       await table.c.gameAllInAction()
     }

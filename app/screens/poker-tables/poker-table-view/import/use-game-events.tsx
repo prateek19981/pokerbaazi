@@ -307,6 +307,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         table.getPlayerStats(gameState.state?.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
+        if (params.status === 'allin' && gameState?.state?.isAllInFold) {
+          play('allinVoice')
+        }
 
         if (params.status === 'waitingForBlinds') {
           // Here we have put check because we cannot limit this event at connector

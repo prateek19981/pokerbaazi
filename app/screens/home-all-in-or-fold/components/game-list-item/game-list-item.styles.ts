@@ -175,7 +175,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       position: 'absolute',
       top: 12,
       left: 8,
-      color: isDark ? colors.inverseWhiteBlackColor : colors.inverseBlackWhiteColor,
+      color: colors.inverseBlackWhiteColor,
     } as TextStyle,
 
     CardViewCustomPractice: {

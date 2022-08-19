@@ -4,6 +4,7 @@ export interface HomeAllInOrFoldGamesItemInterface {
   roomName?: string
   isRit?: boolean
   id?: number,
+  configId?: number
   listType?: string,
   gameId?: number,
   coinType?: number,

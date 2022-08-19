@@ -80,6 +80,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     imageHeight,
     listType,
     isRit,
+    configId,
     roomName,
   } = item
 
@@ -116,7 +117,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       type: 'default',
       imageSource: images['image_cash_games_buy_in_icon'],
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
-      label: 'Min Buy-in',
+      label: 'Buy-in',
       containerStyle: styles.BottomContent,
       activeTableCount,
     },
@@ -125,7 +126,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   return (
     <View style={styles.Container}>
       <CardView isTouchable={true} shadowRatio={0.1} onPress={onItemPress} onLongPress={onItemLongPress} style={styles.CardView}>
-        {!Device.isRelease ? <Text style={styles.TestLabel}>{roomName}</Text> : null}
+        {!Device.isRelease ? <Text style={styles.TestLabel}>Config Id: {configId}</Text> : null}
 
         <View style={styles.Row}>
           <View style={styles.ContentContainer}>
