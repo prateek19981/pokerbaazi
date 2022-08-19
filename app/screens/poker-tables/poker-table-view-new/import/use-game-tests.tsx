@@ -143,59 +143,38 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
     return seatId.current
   }, [])
 
-  const handleTestShiftSeatsNone = useCallback(async () => {
+  const shiftSeats = useCallback(async (type: SeatShiftAnimationType = null) => {
     try {
       table && table.setShiftSeats(1)
 
       await Promise.all([
         blocks.dealCards.current.hidePercentage(),
-        ...blocks.emoji?.current?.getAll().map(emoji => emoji.hide()) as any [],
-        ...blocks.chatBubble.current?.getAll().map(bubble => bubble.hide()) as any []
-      ])
+      ].concat(
+        blocks.emoji?.current?.getAll().map(emoji => emoji.hide())
+      ).concat(
+        blocks.chatBubble.current?.getAll().map(bubble => bubble.hide())
+      ))
 
-      await points.shiftSeats(getNextShiftedSeatId())
+      await points.shiftSeats(getNextShiftedSeatId(), type)
 
       table && table.setShiftSeats(2)
 
     } catch (err) {
       console.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
+  }, [table])
 
-  }, [])
-
-  const handleTestShiftSeatsStandard = useCallback(async () => {
-    blocks.emoji?.current?.getAll().forEach(emoji => emoji.hide())
-    blocks.chatBubble.current?.getAll().forEach(bubble => bubble.hide())
-    await points.shiftSeats(getNextShiftedSeatId(), SeatShiftAnimationType.Standard)
-  }, [])
-
-  const handleTestShiftSeatsOrbiting = useCallback(async () => {
-    blocks.emoji?.current?.getAll().forEach(emoji => emoji.hide())
-    blocks.chatBubble.current?.getAll().forEach(bubble => bubble.hide())
-    await points.shiftSeats(getNextShiftedSeatId(), SeatShiftAnimationType.Orbiting)
-  }, [])
-
-  const handleTestShiftSeatsCentered = useCallback(async () => {
-    blocks.emoji?.current?.getAll().forEach(emoji => emoji.hide())
-    blocks.chatBubble.current?.getAll().forEach(bubble => bubble.hide())
-    await points.shiftSeats(getNextShiftedSeatId(), SeatShiftAnimationType.Centered)
-  }, [])
-
-  const handleTestShiftSeatsCombined = useCallback(async () => {
-    blocks.emoji?.current?.getAll().forEach(emoji => emoji.hide())
-    blocks.chatBubble.current?.getAll().forEach(bubble => bubble.hide())
-    await points.shiftSeats(getNextShiftedSeatId(), SeatShiftAnimationType.Combined)
-  }, [])
+  const handleTestShiftSeats = useCallback((type?: SeatShiftAnimationType) => () => shiftSeats(type), [])
 
   const cachedButtons = useMemo(() => {
     return (
       <>
         <View style={styles.TestContainer}>
-          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeatsNone} title="Shift #1" />
-          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeatsStandard} title="Shift #2" />
-          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeatsOrbiting} title="Shift #3" />
-          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeatsCentered} title="Shift #4" />
-          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeatsCombined} title="Shift #5" />
+          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
+          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" />
+          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
+          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" />
+          <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
         </View>
         {/* <TestStaticPoints points={pointsNew.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={pointsNew.dealerPoints} color={'red'} /> */}

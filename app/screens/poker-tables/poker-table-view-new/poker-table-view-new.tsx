@@ -106,26 +106,15 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         return
 
       }
-
+      // console.log(`Event - ${event}`)
       if (
-        (
-          table.isEventQueueEnabled &&
-          table.isReady &&
-          !state.state.isTableActive &&
-          !store.PokerTables.isJoinSimilarInProgress
-        ) || (
-          table.isReady &&
-          state.state.isTableActive &&
-          table.isAnimationShiftSeatsFinished
-        )
+        table.isEventQueueEnabled &&
+        table.isReady &&
+        !state.state.isTableActive &&
+        !store.PokerTables.isJoinSimilarInProgress
       ) {
         // console.log('Execute Event Queue')
         table.eventQueueManager.executeEventQueue(true)
-
-        if (table.isAnimationShiftSeatsFinished) {
-          table.setShiftSeats(0)
-        }
-
       }
 
       // console.log('event:', event)
@@ -140,7 +129,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
         (table.isEventQueueEnabled && (!state.state.isTableActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
       ) {
-        // console.log('Add Event To Queue', event)
+        console.log('Add Event To Queue', event)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
@@ -288,6 +277,23 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
     })
 
+    const disposer4 = autorun(() => {
+      ((_) => {
+        if (
+          table.isReady &&
+          state.state.isTableActive &&
+          table.isAnimationShiftSeatsFinished
+        ) {
+          console.log('Execute Event Queue')
+          table.eventQueueManager.executeEventQueue(true)
+
+          if (table.isAnimationShiftSeatsFinished) {
+            table.setShiftSeats(0)
+          }
+        }
+      })(`${table.isAnimationShiftSeatsFinished}`)
+    })
+
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
@@ -296,6 +302,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       disposer1()
       disposer2()
       disposer3()
+      disposer4()
 
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks().then(() => {})
