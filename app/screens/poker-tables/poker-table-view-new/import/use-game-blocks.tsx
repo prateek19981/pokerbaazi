@@ -48,8 +48,8 @@ const styles = StyleSheet.create({
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const blocksRef = useRef(null)
-  const gameStateRef = useRef(gameState)
-  const currentTableIndex = useRef(tableIndex)
+  // const gameStateRef = useRef(gameState)
+  // const currentTableIndex = useRef(tableIndex)
 
   const blocksVisibility = useSharedValue(0)
 
@@ -73,20 +73,20 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    Logger.error('onPlayerImagePress seatId: ', seatId, gameStateRef.current.state.userSeats)
-    const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
-    Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.state.userSeats)
+    Logger.error('onPlayerImagePress seatId: ', seatId, gameState.state.userSeats)
+    const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatId)
+    Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.state.userSeats)
     if (!seatInfo) {
-      if (!table.userSeated && !gameStateRef.current.state.isTourney) {
-        modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
+      if (!table.userSeated && !gameState.state.isTourney) {
+        modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, tableIndex)
       }
     } else {
-      sharedComponents?.playerDetails?.current.show(seatId, gameStateRef.current)
+      sharedComponents?.playerDetails?.current.show(seatId, gameState)
     }
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
-    if (table.userSeated && gameStateRef.current.state.userSeatId === seatId) {
+    if (table.userSeated && gameState.state.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
       return true
     } else {
@@ -120,13 +120,13 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     opacity: points.emergenceTimeline.value
   }))
 
-  useEffect(() => {
-    currentTableIndex.current = tableIndex
-  }, [tableIndex])
+  // useEffect(() => {
+  //   currentTableIndex.current = tableIndex
+  // }, [tableIndex])
 
-  useEffect(() => {
-    gameStateRef.current = gameState
-  }, [gameState?.state])
+  // useEffect(() => {
+  //   gameState = gameState
+  // }, [gameState?.state])
 
   const cachedBlocks = useMemo(() => {
     return (
