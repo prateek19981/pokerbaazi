@@ -57,7 +57,6 @@ import SectionRedirection from './assets/section-redirection.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './lobby-home.styles'
 import { LangToggle } from './components/lang-toggle/lang-toggle'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -65,8 +64,6 @@ export interface LobbyHomeProps {
 }
 
 const SCROLL_THRESHOLD = 300
-
-Logger.logsEnabled = false
 
 export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const navigation = useNavigation()
@@ -161,7 +158,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isLoaded, showFtdTile])
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
