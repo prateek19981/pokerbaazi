@@ -22,7 +22,7 @@ import {
   setRootNavigation,
   Storage,
   useBackButtonHandler,
-  checkBiometrics,
+  Biometrics,
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS
 } from '@utils'
@@ -124,7 +124,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     AppState.addEventListener('change', appStateListener)
     CleverTap.createNotificationChannel()
     CleverTap.registerForPush()
-
+    Biometrics.initBiometrics(true)
     Logger.init()
 
     return true
@@ -164,7 +164,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     } else if (isBiometricsEnabledForUser) {
       starterRef.current?.updateInitStatus('Authenticating Biometrics')
       try {
-        const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
+        const biometricsResponse: BIOMETRICS_RESPONSE = await Biometrics.checkBiometrics()
         allowAutoLogin = biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS
       } catch (err) {
         allowAutoLogin = false

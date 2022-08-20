@@ -39,9 +39,9 @@
     android:roundIcon="@mipmap/ic_launcher"
     android:supportsRtl="false"
     android:theme="@style/AppTheme"
+    android:usesCleartextTraffic="false"
     tools:ignore="GoogleAppIndexingWarning"
     tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic"
-    android:usesCleartextTraffic="false"
     tools:targetApi="28"
     >
     <meta-data android:name="com.truecaller.android.sdk.PartnerKey" android:value="@string/truecaller_partnerKey"/>
@@ -94,16 +94,18 @@
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
 
-        <data android:scheme="https" android:host="@string/BranchDomain"/>
+        <data android:host="@string/BranchDomain" android:scheme="https"/>
       </intent-filter>
     </activity>
 
 		<activity-alias
 			android:name="com.baazigames.pokerbaazi.MainActivityAlias"
 			android:enabled="false"
-			android:icon="@mipmap/newlogo"
+			android:exported="true"
+      android:icon="@mipmap/newlogo"
       android:roundIcon="@mipmap/newlogo"
-      android:targetActivity=".MainActivity">
+      android:targetActivity=".MainActivity"
+    >
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
 				<category android:name="android.intent.category.LAUNCHER" />

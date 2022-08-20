@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { addLoginEvent, Device, FlowType, getSignInParams, isEmail, MfaType, enableBiometricsOnLogin, SignInMethods } from '@utils'
+import { addLoginEvent, FlowType, getSignInParams, isEmail, MfaType, Biometrics, SignInMethods } from '@utils'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {
@@ -38,7 +38,7 @@ export const useLoginCredentials = () => {
           await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent(SignInMethods.SignInCredentials)
           const { biometricsConfig } = store.AppStaticConfigStore
-          biometricsConfig?.enabled && enableBiometricsOnLogin(onEnableBiometrics)
+          biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(onEnableBiometrics)
         } else {
           setLoading(false)
         }
