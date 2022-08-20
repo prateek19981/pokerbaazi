@@ -2,13 +2,12 @@ import React, { memo, useRef } from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView, CustomImage } from '@components'
-import { COIN_TYPE, GameVariants } from '@constants'
+import { COIN_TYPE, GameVariants, GameVariantColorPresets } from '@constants'
 import { useTheme } from '@theme'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 
-import Presets from './game-list-item.presets'
-import { ListItemProps } from './game-list-item.props'
-import { makeStyles, AOF_SVG_HEIGHT, AOF_SVG_WIDTH } from './game-list-item.styles'
+import { AofListItemProps } from './aof-game-list-item.props'
+import { makeStyles, AOF_SVG_HEIGHT, AOF_SVG_WIDTH } from './aof-game-list-item.styles'
 import AofBg from './assets/aof-bg.svg'
 import AofDarkBg from './assets/aof-dark-bg.svg'
 
@@ -60,13 +59,13 @@ const GameTypeBadge = (props: any) => {
   const label = (GameVariants[gameId] || GameVariants[1]).toUpperCase()
 
   return (
-    <View style={[styles.GameTypeBadge, Presets[gameId]]}>
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
       <Text style={styles.GameTypeBadgeText}>{label}</Text>
     </View>
   )
 }
 
-const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
+const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -149,4 +148,4 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   )
 }
 
-export const GameListItem = memo(GameListItemComponent)
+export const AofGameListItem = memo(GameListItemComponent)

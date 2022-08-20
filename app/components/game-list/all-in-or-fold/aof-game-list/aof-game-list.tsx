@@ -1,16 +1,17 @@
 import React, { memo, useCallback } from 'react'
-import { View, ViewStyle } from 'react-native'
+import { View } from 'react-native'
 
-import { AnimatedList, GenericErrorLottie, LoadProgress } from '@components'
-import { Device, images, countOccurrences } from '@utils'
+import { AnimatedList, CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, TinyCarousel } from '@components'
+import { images, countOccurrences } from '@utils'
 import { translate } from '@translate'
 
-import { GameListItem } from '../game-list-item/game-list-item'
-import { styles } from './game-list.styles'
+import { AofGameListItem } from '../aof-game-list-item/aof-game-list-item'
+import { styles } from './aof-game-list.styles'
+import { GAME_LIST_TYPE } from '@constants'
 
-const ITEM_HEIGHT = 108
+const ITEM_HEIGHT = 125
 
-export interface GameListProps {
+export interface AofGameListProps {
   isLoading: boolean
   isRefreshing: boolean
   list
@@ -21,14 +22,15 @@ export interface GameListProps {
   flatListStyle?,
   keyExtractor?
   openTablesConfigIds?
+  banners?: any
 }
 
-const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onItemLongPress, isRefreshing, showEmptyFooter, flatListStyle, openTablesConfigIds } = props
+const GameListComponent: React.FunctionComponent<AofGameListProps> = (props) => {
+  const { isLoading, list = [], onRefresh, onItemPress, onItemLongPress, isRefreshing, showEmptyFooter, flatListStyle, openTablesConfigIds, banners } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
-      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onItemLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onItemLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     },
     [onItemPress, openTablesConfigIds],
   )
@@ -37,7 +39,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     <View style={styles.Container}>
       {
         (isLoading || isRefreshing) ? (
-          <LoadProgress visible={true} />
+          <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
         ) : (
         <AnimatedList
           isEmptyList={!list.length}
@@ -62,11 +64,15 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
             />
           }
           scrollEventThrottle={16}
-          ListHeaderComponentStyle={
-            [
-              styles.FlatListHeader,
-              Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
-            ] as ViewStyle
+          ListHeaderComponent={
+            banners
+              ? <TinyCarousel
+                  tournamentBanners={banners}
+                  from={GAME_LIST_TYPE.All_IN_OR_FOLD}
+                  showHowToPlay={false}
+                  showLb={false}
+                />
+              : null
           }
           ListFooterComponent={showEmptyFooter ? <View style={styles.FlatListFooter}/> : null}
         />
@@ -76,4 +82,4 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   )
 }
 
-export const GameList = memo(GameListComponent)
+export const AofGameList = memo(GameListComponent)

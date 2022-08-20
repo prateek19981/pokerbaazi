@@ -5,10 +5,9 @@ import { CardView } from '../../../card-view/card-view'
 import { CustomGradient } from '../../../custom-gradient/custom-gradient'
 import { CustomImage } from '../../../custom-image/custom-image'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
-import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GameVariants, GAME_LIST_TYPE, GameVariantColorPresets } from '@constants'
 import { colors, useTheme } from '@theme'
 
-import Presets from './cash-game-list-item.presets'
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
 import { PulsatingDot } from '../../../pulsating-dot'
@@ -62,7 +61,7 @@ const GameTypeBadge = (props:any) => {
   const label = (GameVariants[gameId] || GameVariants[1]).toUpperCase()
 
   return (
-    <View style={[styles.GameTypeBadge, Presets[gameId]]}>
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
       <Text style={styles.GameTypeBadgeText}>{label}</Text>
     </View>
   )

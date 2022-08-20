@@ -30,7 +30,7 @@ export interface GameListProps {
   keyExtractor?
   openTablesConfigIds?
   filterDetails?
-  banners: any
+  banners?: any
   activeLeaderboards?
 }
 

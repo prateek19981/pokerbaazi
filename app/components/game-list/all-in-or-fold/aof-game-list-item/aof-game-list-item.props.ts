@@ -18,7 +18,7 @@ export interface HomeAllInOrFoldGamesItemInterface {
   imageHeight?: number
 }
 
-export interface ListItemProps {
+export interface AofListItemProps {
   onPress?: (item: object) => void
   onLongPress?:(item: object) => void
   item?: HomeAllInOrFoldGamesItemInterface

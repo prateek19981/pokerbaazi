@@ -8,11 +8,10 @@ import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@util
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { GameVariants } from '@constants'
+import { GameVariants, GameVariantColorPresets } from '@constants'
 
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
-import Presets from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 
 import { makeStyles } from './cash-game.styles'
@@ -44,7 +43,7 @@ const CashGameItem = (props) => {
     <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
         <View style={styles.HeaderIconView}>
-        <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</Text>
+        <Text style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</Text>
           {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomImage} />}
         </View>
         <View style={styles.TimeContainer}>

@@ -3,13 +3,12 @@ import { InteractionManager, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, ScreenHeader, TinyCarousel } from '@components'
+import { GenericErrorLottie, ScreenHeader, AofGameList } from '@components'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { images, parseBool } from '@utils'
 
-import { GameList } from './components/game-list/game-list'
 import { makeStyles } from './home-all-in-or-fold.styles'
 import { GAME_LIST_TYPE } from '@constants'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
@@ -101,10 +100,6 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
     <View style={styles.Container}>
       <ScreenHeader title={'All-in or Fold'} showTitleDropDown onBackButtonPress={onBackButtonPress} />
       <FilterButtons filterDetails={filterDetails} />
-      {allinOrFoldListBanners && (
-        <TinyCarousel tournamentBanners={allinOrFoldListBanners} from={GAME_LIST_TYPE.All_IN_OR_FOLD} />
-      )}
-
       <View style={styles.ListContainer}>
         {isFailed ? (
           <GenericErrorLottie
@@ -116,7 +111,7 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
             onPress={fetchData}
           />
         ) : (
-          <GameList
+          <AofGameList
             isLoading={isFetchingData || isLoading}
             isRefreshing={isRefreshing}
             list={filteredList}
@@ -125,6 +120,7 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
             onItemLongPress={onLongPress}
             showEmptyFooter={false}
             openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+            banners={allinOrFoldListBanners}
           />
         )}
       </View>
