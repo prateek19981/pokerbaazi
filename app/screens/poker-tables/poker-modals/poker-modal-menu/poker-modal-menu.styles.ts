@@ -27,6 +27,7 @@ export const styles = StyleSheet.create({
 
   Divider: {
     backgroundColor: colors.palette.greyDivider,
+    opacity: 0.3,
   } as ViewStyle,
 
   UserInfoContainer: {
