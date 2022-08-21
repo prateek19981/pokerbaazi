@@ -65,7 +65,7 @@ export const PopUpForDepositLimitChanges = observer(() => {
           editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
         <View style={styles.PopUpRowView}>
           <View style={styles.PopUpFirstColumnHeader}>
-            <Text style={styles.PopUpHeaderText}>Limit/Day</Text>
+            <Text style={styles.PopUpHeaderText}>Limit/Month</Text>
           </View>
           {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
             <View style={styles.PopUpSecondColumnHeader}>
