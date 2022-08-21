@@ -429,7 +429,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
 
   const onTopUpPress = useRef(async topUpAmount => {
     const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
-    currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
+    currGameState.current.setState({ isTopUpSuccess: false, isTopUpPending: true })
     await table.topUpUserChips(topUpAmount)
     topUpModalRef.current?.hide()
   }).current
