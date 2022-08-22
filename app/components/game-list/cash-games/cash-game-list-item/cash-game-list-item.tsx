@@ -1,4 +1,4 @@
-import React, { memo, useRef } from 'react'
+import React, { memo, useCallback } from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView } from '../../../card-view/card-view'
@@ -124,10 +124,10 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
 
-  const onItemPress = useRef(() => {
+  const onItemPress = useCallback(() => {
     AudioPlayer.playClickSound()
     onPress(item)
-  }).current
+  }, [item])
 
   const dataItems = [
     {

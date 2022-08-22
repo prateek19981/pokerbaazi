@@ -180,7 +180,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
-    const isTurbo = item.isTurbo
 
     return (
       <CardView
@@ -372,8 +371,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['player_logo_icon']} height={18} width={18} />
                 <Text style={styles.ContentValue}>
-                  {item && item.playersCount}
-                  {item && item.playersCount > 0}
+                  {item?.playersCount || 0}
                 </Text>
               </View>
               <Text style={styles.ContentText}>Playing</Text>

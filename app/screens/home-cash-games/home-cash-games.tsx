@@ -145,6 +145,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const onBackButtonPress = async () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
+      navigation.setParams({ goBackRoute: null, goBackRouteParams: null } as never)
     } else {
       navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
       navigation.navigate('LobbyNavigator')
@@ -175,12 +176,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     (async () => {
-      if (store.isLobbyConnected) {
+      if (store.isLobbyConnected && isFocused) {
         await fetchData()
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected])
+  }, [store.isLobbyConnected, isFocused])
 
   useEffect(() => {
     if (applyFilters) {
