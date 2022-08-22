@@ -9,6 +9,7 @@ import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { LOBBY_TYPE } from '@constants'
 
 import { SngListCompactItem } from '../sng-list-compact-item'
+import { CustomScrollBar } from '../../custom-scroll-bar'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
 import { CustomHorizontalList } from '../../custom-horizontal-list'
@@ -98,7 +99,12 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
         scrollEnabled={sngList?.length > 1}
         data={sngList}
         renderItem={renderSitAndGoItem}
-        ListEmptyComponent={<CustomShimmerPlaceholder style={styles.Shimmer} count={2} containerStyle={styles.ShimmerContainer} />}
+        ListEmptyComponent={
+          <View style={{ flexDirection: 'row' }}>
+            <View style={styles.ShimmerContainer} />
+            <View style={styles.ShimmerContainer} />
+          </View>
+        }
         ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
         showIndicator={showCustomScrollbar}
     />

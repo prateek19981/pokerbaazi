@@ -1,8 +1,9 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.268+staging-test.hard",
-  "hyperSdkIOSVersion": "2.1.15",
+  "version": "2.2.272+release.soft.force",
+  "main": "node_modules/expo/AppEntry.js",
+  "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
     "start": "npm-run-all watchman:clean && npx react-native start --reset-cache",
     "android": "./bin/run.sh android",
