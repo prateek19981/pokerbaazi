@@ -430,6 +430,7 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
   }
   else {
+    // showing leaderboard data only for cash game
     this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
   }
 
