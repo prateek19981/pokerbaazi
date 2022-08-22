@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, FlatList, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -117,24 +117,26 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (item?.isPrivate) {
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
-      navigation.goBack()
 
-      navigation.navigate('PokerTableMain',
-        {
-          openTableIds: [item && {
-            id: item.id,
-            roomId: item.roomId,
-            serverId: item.serverId,
-            tourneyId: item.tourneyId,
-            gameType: item.gameType,
-            lobbyId: lobbyId.cashGames,
-            serverUrl: item.serverUrl,
-            numberOfSeats: item.maxPlayersCount,
-            gameId,
-            gameTitle
-          }],
-          disableAnimation: true,
-        })
+      navigation.navigate('PokerTableMain', {
+        openTableIds: [item && {
+          id: item.id,
+          roomId: item.roomId,
+          serverId: item.serverId,
+          tourneyId: item.tourneyId,
+          gameType: item.gameType,
+          lobbyId: lobbyId.cashGames,
+          serverUrl: item.serverUrl,
+          numberOfSeats: item.maxPlayersCount,
+          gameId,
+          gameTitle
+        }],
+        disableAnimation: true,
+      })
+
+      InteractionManager.runAfterInteractions(() => {
+        navigation.goBack()
+      })
     }
   }
 

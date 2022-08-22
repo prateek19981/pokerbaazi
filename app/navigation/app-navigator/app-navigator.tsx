@@ -3,6 +3,7 @@ import { StatusBar, Text, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import { createAppNativeStackNavigator } from './app-native-stack'
 import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 
@@ -38,7 +39,7 @@ export const canExit = (route: string) => exitRoutes.includes(route)
 const lightBlurType = Device.isIOS ? "xlight" : "light"
 const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
-const MainStack = createNativeStackNavigator()
+const MainStack = createAppNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
@@ -624,7 +625,7 @@ const MainStackNavigator = observer((props) => {
   else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
 
   return (
-    <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+    <MainStack.Navigator initialRouteName={'AppDebug'} screenOptions={{ headerShown: false }} {...props}>
       {!Device.isRelease && <>
         <MainStack.Screen name='AppDebug' component={Screens.AppDebug} options={styles.mainScreenConfig}/>
         <MainStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/>
