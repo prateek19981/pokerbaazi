@@ -14,7 +14,6 @@ import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
 
 import { makeStyles } from './cashier-add-cash.styles'
-import { Loader } from './components/loader/loader'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -351,7 +350,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const navigation = useNavigation()
   const store = useStores()
-  const [isLoading, setLoadingStatus] = useState(true)
+  const [isLoading, setLoadingStatus] = useState(false)
 
   const { isValidateDepositAmountLoading, lastTransaction } = store.PaymentStore
   const { personalInformation, isUpdatingProfileDetails, kycRemainingSteps } = store.UserStore
@@ -420,7 +419,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
       {
         showLoader
-          ? <Loader />
+          ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
           : userFirstNameAvailable
             ? <AddCashView amount={amount}/>
             : <UserNameInput/>

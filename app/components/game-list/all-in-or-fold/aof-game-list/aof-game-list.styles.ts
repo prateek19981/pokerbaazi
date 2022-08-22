@@ -43,6 +43,16 @@ export const styles = StyleSheet.create({
 
   FlatListFooter: {
     height: Device.isIOS ? 280 : 420
-  }
+  },
+
+  ShimmerPlaceholderContainer: {
+    marginHorizontal: 20
+  } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    width: Device.screenWidth - 40,
+    borderRadius: 16,
+    marginVertical: 8,
+  } as ViewStyle,
 
 })

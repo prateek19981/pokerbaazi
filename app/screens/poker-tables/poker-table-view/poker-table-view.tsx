@@ -1,10 +1,11 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useCallback, useRef } from 'react'
 import { View } from 'react-native'
+import { useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomImage, CustomImageBackground } from '@components'
-import { Device, Logger, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -12,15 +13,16 @@ import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
+import { tableBackgrounds, tableDesks } from './assets'
+
+import { PokerTableViewProps } from './poker-table-view.props'
+import { styles } from './poker-table-view.styles'
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
-
-import { tableBackgrounds, tableDesks } from './assets'
-import { PokerTableViewProps } from './poker-table-view.props'
-import { styles } from './poker-table-view.styles'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -40,6 +42,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
+
+  useFocusEffect(useCallback(() => {
+    store.PokerTables.setActiveTable(table)
+  }, []))
 
   useEffect(() => {
     prevRoomId.current = table?.roomId
@@ -86,6 +92,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
       }
 
+      if (event === 'table-init' && !table.initialized) {
+        table.setInitialized(true)
+        if (table.newGameEngine) {
+          table.setShiftingTable(false)
+        }
+      }
+
       if (event === 'table-closed') {
         table.eventQueueManager.emit('model', event, params)
         return
@@ -93,10 +106,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // Ignore any events before table-init is received.
       if (event !== 'table-init' && !table.initialized) {
-        table.setInitialized(true)
-        if (table.newGameEngine) {
-          table.setShiftingTable(false)
-        }
         return
       }
       // Reset event queue upon receiving table-reset

@@ -431,8 +431,8 @@ export const images = {
   'image_aof_allin_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-allin-button.webp')),
   'image_aof_fold_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button.webp')),
   'image_aof_button_shadow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-button-shadow.webp')),
-  'image_aof_allin_tile': getSource(require('../../screens/home-all-in-or-fold/components/game-list-item/assets/aof-tile-allin.webp')),
-  'image_aof_fold_tile': getSource(require('../../screens/home-all-in-or-fold/components/game-list-item/assets/aof-tile-fold.webp')),
+  'image_aof_allin_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-allin.webp')),
+  'image_aof_fold_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-fold.webp')),
 
   'image_big_paytm': getSource(require('../../screens/cashier-add-cash-method/assets/Paytm-big/paytm.png')),
   'image_rupay_logo': getSource(require('../../screens/cashier-add-cash-method/assets/Rupay-Logo/Rupay-Logo.png')),
@@ -812,5 +812,5 @@ export const images = {
   'poker_school_intro_bg': getSource(require('../../screens/poker-school-intro/assets/poker-school-intro-bg.png')),
   'poker_school_icon': getSource(require('../../screens/poker-school-intro/assets/poker-school-icon.png')),
   'arrow_right_circle': getSource(require('../../screens/cashier-withdraw-funds/assets/arrow-right-circle.webp')),
-  'withdraw_icon': getSource(require('../../screens/cashier-withdraw-funds/assets/withdraw-icon.webp')) 
+  'withdraw_icon': getSource(require('../../screens/cashier-withdraw-funds/assets/withdraw-icon.webp'))
 }

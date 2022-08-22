@@ -617,7 +617,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
   const hide = useRef(() => {
     resetTimer()
-    currGameState.current?.setState(table.roomId, { isBuyInOpen: false })
+    currGameState.current?.setState({ isBuyInOpen: false })
 
     const tableIndex = store.PokerTables.openTables.findIndex((currTable) => currTable === table)
     if (tableIndex >= 0) {

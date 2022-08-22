@@ -111,7 +111,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
   const commonModal = useRef(null)
-  const { playerUserNotes } = table?.c?.gameState || {}
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
@@ -196,7 +195,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const getPlayerNote = useCallback(() => {
     const table = store.PokerTables.activeTable
     const userInfo = table?.newGameEngine ? currentUserName.current : currentUserId.current
-    const note = playerUserNotes[userInfo]
+    const note = currGameState?.current?.playerUserNotes[userInfo]
     const { message = '', color = colorLiterals[0] } = note || {}
     initialPlayerNote.current = message || ''
     setPlayerNote(message)

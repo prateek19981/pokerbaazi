@@ -1,20 +1,21 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, View, Text } from 'react-native'
+import { Animated, View } from 'react-native'
 
 import { AnimatedFastImage, Button, CustomImage, CustomTouchableOpacity } from '@components'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
-import { styles } from './poker-modal-player-action.styles'
+import { styles, AOF_BUTTON_TRANSLATE_Y } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { images } from '@utils'
+import { LOBBY_ID } from '@constants'
 
 const onPressInOut = (animatedButtonScale, isPressed) => {
   Animated.timing(animatedButtonScale, {
-    toValue: isPressed ? 6 : 0,
+    toValue: isPressed ? AOF_BUTTON_TRANSLATE_Y : 0,
     useNativeDriver: true,
-    duration: 150,
+    duration: 200,
   }).start()
 }
 
@@ -95,38 +96,35 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const AoFActionButtons = () => (
-        <>
-          <PokerModalCommon ref={commonModalRef} />
-          <View ref={actionsContainerRef} style={styles.AofContainer}>
-            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={() => onPressInOut(animatedButtonFoldScale, true)} onPressOut={() => onPressInOut(animatedButtonFoldScale, false)}>
-              <CustomImage
-                resizeMode={'contain'}
-                source={images['image_aof_button_shadow']}
-                style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
-              />
-              <AnimatedFastImage
-                resizeMode={'contain'}
-                source={images['image_aof_fold_button']}
-                style={[styles.ButtonCommonAof, styles.ButtonAofFold, { transform: [{ translateY: animatedButtonFoldScale }] }]}
-              />
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={() => onPressInOut(animatedButtonAllinScale, true)} onPressOut={() => onPressInOut(animatedButtonAllinScale, false)}>
-              <CustomImage
-                resizeMode={'contain'}
-                source={images['image_aof_button_shadow']}
-                style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
-              />
-              <AnimatedFastImage
-                resizeMode={'contain'}
-                source={images['image_aof_allin_button']}
-                style={[styles.ButtonCommonAof, styles.ButtonAofAllin, { transform: [{ translateY: animatedButtonAllinScale }] }]}
-              />
-            </CustomTouchableOpacity>
-          </View>
-        </>
+      <Animated.View ref={actionsContainerRef} style={[styles.AofContainer, { opacity }]}>
+        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={() => onPressInOut(animatedButtonFoldScale, true)} onPressOut={() => onPressInOut(animatedButtonFoldScale, false)}>
+          <CustomImage
+            resizeMode={'contain'}
+            source={images['image_aof_button_shadow']}
+            style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
+          />
+          <AnimatedFastImage
+            resizeMode={'contain'}
+            source={images['image_aof_fold_button']}
+            style={[styles.ButtonCommonAof, styles.ButtonAofFold, { transform: [{ translateY: animatedButtonFoldScale }] }]}
+          />
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={() => onPressInOut(animatedButtonAllinScale, true)} onPressOut={() => onPressInOut(animatedButtonAllinScale, false)}>
+          <CustomImage
+            resizeMode={'contain'}
+            source={images['image_aof_button_shadow']}
+            style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
+          />
+          <AnimatedFastImage
+            resizeMode={'contain'}
+            source={images['image_aof_allin_button']}
+            style={[styles.ButtonCommonAof, styles.ButtonAofAllin, { transform: [{ translateY: animatedButtonAllinScale }] }]}
+          />
+        </CustomTouchableOpacity>
+      </Animated.View>
     )
 
-    if (table?.lobbyId === 12) {
+    if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       return <AoFActionButtons />
     }
 

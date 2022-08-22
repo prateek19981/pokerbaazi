@@ -38,18 +38,13 @@ target 'PokerBaazi' do
     :hermes_enabled => true,
     :fabric_enabled => false,
     # An absolute path to your application root.
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :flipper_configuration => FlipperConfiguration.enabled(['DebugTest','DebugProd','DebugTestSchool','DebugProdSchool'])
   )
 
   target 'CleverTapNotification' do
     pod 'CTNotificationService'
   end
-
-  # Enables Flipper.
-  #
-  # Note that if you have use_frameworks! enabled, Flipper will not work and
-  # you should disable the next line.
-  use_flipper!(configurations: ['DebugTest','DebugProd','DebugTestSchool','DebugProdSchool'])
 
   post_install do |installer|
     react_native_post_install(installer)

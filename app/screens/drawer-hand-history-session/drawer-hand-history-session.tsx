@@ -7,11 +7,10 @@ import { CardView, CustomImage, GenericErrorLottie, LoadProgress, OverlapCardHol
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { GameVariants } from '@constants'
+import { GameVariants, GameVariantColorPresets } from '@constants'
 
 import UpArrow from './assets/up-arrow.svg'
 import DownArrow from './assets/down-arrow.svg'
-import Presets from '../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 
 import { makeStyles } from './drawer-hand-history-session.styles'
 
@@ -120,7 +119,7 @@ export const DrawerHandHistorySession = observer(() => {
               {isTournament ? (
                 <Text style={styles.TournamentNameText}>{tournamentName}</Text>
               ) : (
-                <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId]?.toUpperCase()}</Text>
+                <Text style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId]?.toUpperCase()}</Text>
               )}
               <Text style={styles.HeaderRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
             </View>

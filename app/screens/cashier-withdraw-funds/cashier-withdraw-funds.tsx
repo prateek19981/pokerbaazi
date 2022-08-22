@@ -3,17 +3,7 @@ import { Animated, Easing, FlatList, InteractionManager, Keyboard, ScrollView, T
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomButton,
-  CustomImage,
-  CustomTouchableOpacity,
-  LinearProgress,
-  LoadProgress,
-  OtpModal,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, CardView, CustomButton, CustomImage, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, images, trackCustomEventFirebase, TRACK_EVENTS, transformDateTime } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -29,7 +19,7 @@ import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { makeStyles } from './cashier-withdraw-funds.styles'
-import { WithdrawBreakupModal } from './components/withdraw-breakup-modal/withdraw-breakup-modal'
+import { WithdrawBreakupModal } from './components/withdraw-breakup-modal'
 
 const screenId = 'Withdraw.main'
 
@@ -64,9 +54,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [isLoading, setLoading] = useState(true)
   const timeoutRef = useRef(null)
 
-  const animatedValue = useRef(new Animated.Value(0)).current;
-  const showAlert = Number(withdrawalAmount) > Number(winBalance) && (Number(withdrawalAmount) <= Number(withdrawableAmount)) 
-  const height =  70
+  const animatedValue = useRef(new Animated.Value(0)).current
+  const showAlert = Number(withdrawalAmount) > Number(winBalance) && (Number(withdrawalAmount) <= Number(withdrawableAmount))
+  const height = 70
 
   useFocusEffect(useCallback(() => {
     (async () => {
@@ -78,7 +68,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       setLoading(false)
     })()
   }, []))
-  
+
   useEffect(() => {
     (async () => {
       await store.WithDrawStore.getWithdrawLimits()
@@ -94,7 +84,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       duration: 300,
       easing: Easing.out(Easing.ease),
       useNativeDriver: false
-    }).start();  
+    }).start()
   }, [showAlert])
 
   const withdrawAmount = async () => {
@@ -395,9 +385,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       </CardView>
     )
   }
-  
+
   const handleRemoveFeePress = useRef(() => {
-    navigation.navigate('HomeCashGames', {gameListType: GAME_LIST_TYPE.CASH_GAME})
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: 'CashierWithdrawFunds' })
   }).current
 
   const tab = (params) => {
@@ -464,25 +454,19 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     <View style={styles.FeeAlertContainer}>
       <View style={styles.AlertContainer}>
         <CustomImage source={images['image_info']} tintColor={isDark ? colors.palette.black00 : colors.palette.white} style={styles.AlertImage} />
-        <Text style={styles.AlertText}>
-          {`${feePercentage}% Withdrawal fee applicable`}
-        </Text>
+        <Text style={styles.AlertText}>{`${feePercentage}% Withdrawal fee applicable`}</Text>
       </View>
       <View style={styles.RemoveFeeContainer}>
         <View>
-          <Text style={styles.RemoveFeeText}>
-            {translate("accountApi.cashierWithdrawRemoveFeeText")}
-          </Text>
-          <Text style={styles.RemoveFeeSubText}>
-            {translate("accountApi.cashierWithdrawRemoveFeeSubText")} 
-          </Text>
+          <Text style={styles.RemoveFeeText}>{translate("accountApi.cashierWithdrawRemoveFeeText")}</Text>
+          <Text style={styles.RemoveFeeSubText}>{translate("accountApi.cashierWithdrawRemoveFeeSubText")}</Text>
         </View>
         <CustomTouchableOpacity onPress={handleRemoveFeePress}>
           <CustomImage source={images['arrow_right_circle']} tintColor={isDark ? colors.palette.whiteEA : colors.palette.black} style={styles.RightArrowIcon} />
         </CustomTouchableOpacity>
       </View>
     </View>
-  )  
+  )
 
   return (
     <View style={styles.Container}>
@@ -526,10 +510,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   autoFocus={false}
                 />
                 <View style={styles.SeparatorView} />
-                <Animated.View style={{height: animatedValue, opacity: animatedValue}}>
-                    <WithdrawFeeAlert /> 
+                <Animated.View style={{ height: animatedValue, opacity: animatedValue }}>
+                  <WithdrawFeeAlert />
                 </Animated.View>
-                <Animated.View style={{marginTop: Animated.multiply(animatedValue, height)}}>
+                <Animated.View style={{ marginTop: Animated.multiply(animatedValue, height) }}>
                   <CustomTouchableOpacity style={styles.WithdrawalButton} onPress={onWithdraw} >
                     <Text style={styles.WithdrawalButtonText}>WITHDRAW</Text>
                   </CustomTouchableOpacity>
@@ -606,9 +590,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           />
         </>
       )}
-      {isTDSDialogOpen ? 
-      <WithdrawBreakupModal 
-      isVisible={isTDSDialogOpen} 
+      {isTDSDialogOpen
+        ? <WithdrawBreakupModal
+      isVisible={isTDSDialogOpen}
       setIsVisible={(status: boolean) => { store.WithDrawStore.toggleTDSDialog(status) }}
       data={[
         { info: 'Amount Eligible Without Tax', value: addCommasToNumber(nonTaxableAmount) },
