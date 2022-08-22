@@ -676,6 +676,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           player.getStatus().showExtraBadge(null),
           player.getStatus().showPlayerTurn(null),
           player.getStatus().showBlackout(false),
+          player.getStatus().setNoteVisibility(false),
           player.setVisibility(false),
           player.getSeat().setVisibility(true),
           blocks.winner.current.getByIndex(params.seatId).hide(true)
@@ -937,9 +938,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
           formattedProfit = [0, '0', '0BB'].includes(formattedProfit) ? '' : `+${formattedProfit}`
 
-          const userIndex = gameState.state.userSeats.findIndex(userInfo => userInfo.seatId === winner.seatId)
+          const visibility = blocks.player.current.getByIndex(winner.seatId).getVisibility()
 
-          if (userIndex === -1) {
+          if (!visibility) {
             return null
           }
 
@@ -1321,7 +1322,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.commonMessage.current?.hide()
       }
     } catch (e) {
-      // console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)
+      console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
   }, [table, gameState])
