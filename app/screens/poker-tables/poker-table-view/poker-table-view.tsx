@@ -86,6 +86,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
       }
 
+      if (event === 'table-init' && !table.initialized) {
+        table.setInitialized(true)
+        if (table.newGameEngine) {
+          table.setShiftingTable(false)
+        }
+      }
+
       if (event === 'table-closed') {
         table.eventQueueManager.emit('model', event, params)
         return
@@ -93,10 +100,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // Ignore any events before table-init is received.
       if (event !== 'table-init' && !table.initialized) {
-        table.setInitialized(true)
-        if (table.newGameEngine) {
-          table.setShiftingTable(false)
-        }
         return
       }
       // Reset event queue upon receiving table-reset

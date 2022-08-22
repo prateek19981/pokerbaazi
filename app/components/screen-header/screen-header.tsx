@@ -132,8 +132,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   return (
     <Header
       barStyle={barStyle}
-      containerStyle={[styles.Container, containerStyle]}
-      edges={Device.isIOS && isModal ? ['left', 'right'] : null}
+      containerStyle={[
+        styles.Container,
+        Device.isAndroid ? styles.AndroidContainer : isModal ? styles.IosModalContainer : null,
+        containerStyle
+      ]}
       leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}

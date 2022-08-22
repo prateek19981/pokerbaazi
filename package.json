@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.267+staging-test.hard",
+  "version": "2.2.268+staging-test.hard",
   "hyperSdkIOSVersion": "2.1.15",
   "scripts": {
     "start": "npm-run-all watchman:clean && npx react-native start --reset-cache",
@@ -93,7 +93,7 @@
     "react-native-code-push": "7.0.5",
     "react-native-codegen": "0.71.0",
     "react-native-device-info": "10.0.2",
-    "react-native-elements": "3.4.2",
+    "react-native-elements": "2.3.2",
     "react-native-fast-image": "8.5.11",
     "react-native-fbsdk-next": "4.6.0",
     "react-native-file-logger": "0.3.0",
