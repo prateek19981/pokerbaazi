@@ -1,5 +1,17 @@
 [
   {
+    "time": "2022-08-22T12:50:58.915Z",
+    "version": "2.2.272+release.soft.force",
+    "changes": [
+      "Fixed a bug where clicking on Back To Lobby on the game table would work",
+      "Now you quickly join our fast paced Sit & Go’s from home and tournaments screen",
+      "Fixed a bug where menu options would not open on the table",
+      "Several other bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.272.apk"
+  },
+  {
     "time": "2022-08-22T11:22:35.715Z",
     "version": "2.2.271+staging-prod.soft",
     "changes": [
