@@ -295,8 +295,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const renderTable = useRef(({ item, index }) => {
     const { newBlocksEnabled } = store.AppStaticConfigStore
+
     return (newBlocksEnabled)
-      ? <PokerTableViewNew key={item.id} tableIndex={index} sharedComponents={sharedComponents.componentsRef} />
+      ? <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
       : <PokerTableView key={item.id} tableIndex={index} sharedComponents={sharedComponents.componentsRef} />
   }).current
 
@@ -319,6 +320,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
       />
     )
+
   }, [store.PokerTables.openTables.length])
 
   return (

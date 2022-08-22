@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useMemo, useEffect } from 'react'
+import React, { useCallback, useRef, useMemo } from 'react'
 import { StyleSheet, ViewStyle } from 'react-native'
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { config } from '@config'
@@ -45,12 +45,9 @@ const styles = StyleSheet.create({
 
 })
 
-export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
 
   const blocksRef = useRef(null)
-  // const gameStateRef = useRef(gameState)
-  // const currentTableIndex = useRef(tableIndex)
-
   const blocksVisibility = useSharedValue(0)
 
   const blocks = {
@@ -78,7 +75,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.state.userSeats)
     if (!seatInfo) {
       if (!table.userSeated && !gameState.state.isTourney) {
-        modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, tableIndex)
+        modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
       }
     } else {
       sharedComponents?.playerDetails?.current.show(seatId, gameState)
@@ -119,14 +116,6 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const shiftSeatsContainerStyle = useAnimatedStyle(() => ({
     opacity: points.emergenceTimeline.value
   }))
-
-  // useEffect(() => {
-  //   currentTableIndex.current = tableIndex
-  // }, [tableIndex])
-
-  // useEffect(() => {
-  //   gameState = gameState
-  // }, [gameState?.state])
 
   const cachedBlocks = useMemo(() => {
     return (

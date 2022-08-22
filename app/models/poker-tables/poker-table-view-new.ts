@@ -59,6 +59,7 @@ const pokerTableInitState = () => ({
   userKickedOut: false,
   numberOfSeats: 0,
   shiftSeatsProgress: 0,
+
 })
 
 const pokerTableGameState = (self) => ({
@@ -900,6 +901,11 @@ const pokerTableEventActions = (self) => ({
 })
 
 const pokerTableViews = (self) => ({
+
+  get tableIndex () {
+    return self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+  },
+
   get isAnimationShiftSeats() {
     return self.shiftSeatsProgress === 1
   },
