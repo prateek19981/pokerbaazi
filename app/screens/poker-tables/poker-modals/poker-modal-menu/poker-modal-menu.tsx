@@ -1,18 +1,9 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, Text, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CustomImage,
-  CustomImageRef,
-  CustomTouchableOpacity,
-  Divider,
-  HeaderAddCashButton,
-  HowToPlayTile,
-  IconAvatar,
-  SwipeModal,
-} from '@components'
-import { Device, AppHaptics, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, IconAvatar, SwipeModal } from '@components'
+import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -293,9 +284,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       exitTableHandler()
     } else {
       hide()
-      InteractionManager.runAfterInteractions(() => {
-        goBack()
-      })
+      goBack()
     }
   }
 
@@ -691,9 +680,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   const exitZoomTable = useRef(() => {
     commonModal.current?.hide()
-    InteractionManager.runAfterInteractions(() => {
-      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
-    })
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide, exitZoomTable }))

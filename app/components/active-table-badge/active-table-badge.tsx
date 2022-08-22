@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Animated, Easing, InteractionManager, Text } from 'react-native'
+import { Animated, Easing, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -59,10 +59,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen
 
   const openGameTables = useCallback(() => {
-    InteractionManager.runAfterInteractions(() => {
-      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
-      trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
-    })
+    navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
+    trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
   }, [])
 
   useEffect(() => {
