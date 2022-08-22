@@ -241,7 +241,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
     clearGameState()
     if (store.PokerTables.openTables.length === 1) {
-      navigation.goBack()
+      navigation.navigate('HomeNavigator')
     }
   }
 
@@ -251,7 +251,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     } else {
       hide()
       InteractionManager.runAfterInteractions(() => {
-        navigation.goBack()
+        navigation.navigate('HomeNavigator')
       })
     }
   }

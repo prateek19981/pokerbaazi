@@ -318,18 +318,21 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       // initialized is set to false for the above case
       table.setInitialized(false)
 
-      // Resetting state from custom state management
-      state.resetGameState(table.roomId)
-
-      // Destroy table data on JS/UI threads
-      points.destroy(table.roomId)
-
       // Hide blocker
       table.setHideBlocker(false)
 
       // Destroy if player left this table
       if (table.willDestroy) {
+
+        // Resetting state from custom state management
+        state.resetGameState(table.roomId)
+
+        // Destroy table data on JS/UI threads
+        points.destroy(table.roomId)
+
+        // Destroy detached table model
         table.destroy()
+
       }
 
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
