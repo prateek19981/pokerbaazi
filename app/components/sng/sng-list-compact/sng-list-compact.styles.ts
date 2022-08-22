@@ -21,6 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 200,
     marginBottom: 16,
     borderRadius: 12,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyEC
   } as ViewStyle,
 
   FooterContainer: {
