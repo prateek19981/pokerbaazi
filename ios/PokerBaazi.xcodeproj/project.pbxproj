@@ -686,7 +686,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = full;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-prod";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
@@ -739,7 +739,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = full;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-release";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
@@ -851,7 +851,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = full;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging-test";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
@@ -968,7 +968,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = school;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-school-debug-prod";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
@@ -1165,7 +1165,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = school;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-school-debug-test";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
@@ -1358,7 +1358,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = school;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-school-release";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
@@ -1503,7 +1503,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = school;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-school-staging-test";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
@@ -1648,7 +1648,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = school;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-school-staging-prod";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
@@ -2298,7 +2298,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APP_TYPE = full;
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug-test";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging-prod";
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
