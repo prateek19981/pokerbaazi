@@ -29,19 +29,20 @@ const PERIMETER_POINTS_COUNT = 100
 
 export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> = memo(props => {
 
-  const { tableIndex, sharedComponents } = props
-
+  const { roomId, sharedComponents } = props
   const store = useStores()
-  const table = store.PokerTables.openTables[tableIndex]
-  const state = useGameState(table.roomId)
+  const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+  const state = useGameState(roomId)
 
   const prevRoomId = useRef<number>(null)
 
   const points = useGamePoints(table.roomId, state.state.gameNumberOfSeats || 6, state.state.gameNumberOfCards || 2, PERIMETER_POINTS_COUNT)
   const modals = useGameModals(table, sharedComponents)
-  const blocks = useGameBlocks(table, state, points, modals, sharedComponents, tableIndex)
-  const events = useGameEvents(table, state, points, blocks, modals, sharedComponents, tableIndex)
+  const blocks = useGameBlocks(table, state, points, modals, sharedComponents)
+  const events = useGameEvents(table, state, points, blocks, modals, sharedComponents)
   const tests = useGameTests(points, blocks, table)
+
+  console.log('PokerTableViewNew', roomId)
 
   const trackTableOpened = useCallback(() => {
 
@@ -129,7 +130,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
         (table.isEventQueueEnabled && (!state.state.isTableActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
       ) {
-        console.log('Add Event To Queue', event)
+        // console.log('Add Event To Queue', event)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
@@ -284,7 +285,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
           state.state.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
-          console.log('Execute Event Queue')
+          // console.log('Execute Event Queue')
           table.eventQueueManager.executeEventQueue(true)
 
           if (table.isAnimationShiftSeatsFinished) {
@@ -343,7 +344,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     <View style={styles.Container}>
 
       <CustomFastImage
-        ref={(ref) => { sharedComponents.background.current[tableIndex] = ref }}
+        ref={(ref) => { sharedComponents.background.current[roomId] = ref }}
         source={tableBackgrounds['classic']}
         style={StyleSheet.absoluteFill}
       />
@@ -355,7 +356,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <View style={styles.TableContainer}>
 
         <CustomFastImage
-          ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}
+          ref={(ref) => { sharedComponents.desk.current[roomId] = ref }}
           source={tableDesks['classic']}
           style={styles.TableBackground}
           resizeMode={'contain'}

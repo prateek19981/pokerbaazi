@@ -20,11 +20,9 @@ import { autorun } from 'mobx'
 
 const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
-export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameState, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameState, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
 
   const store = useStores()
-  // const currentTableIndex = useRef(tableIndex)
-
   const potsRef = useRef([])
   const potsRitRef = useRef([])
   const chipsRef = useRef([])
@@ -190,10 +188,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
             if (!isFinalGame && !tableThemeId) {
               // Updating Desk image
-              sharedComponents.desk.current[tableIndex] && sharedComponents.desk.current[tableIndex]?.setNativeProps({ source: tableDesks[deskType] })
+              sharedComponents.desk.current[table.roomId] && sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[deskType] })
 
               // Updating Background image
-              sharedComponents.background.current[tableIndex] && sharedComponents.background.current[tableIndex]?.setNativeProps({ source: tableBackgrounds[backgroundType] })
+              sharedComponents.background.current[table.roomId] && sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[backgroundType] })
             }
 
             // Updating table and deal cards front and back
@@ -246,29 +244,29 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       })(`${store.PokerTables.isBBTourneySelected} ${store.PokerTables.isBBCashGameSelected} ${gameState.state?.gameBigBlind}`)
     })
 
+    const disposer3 = autorun(() => {
+      (async (_) => {
+        const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
+        if (currentUser?.cards && currentUser?.cards?.length > 0) {
+          sharedComponents.tabs.current.showTabCards(table.tableIndex, currentUser.cards, 0)
+        } else {
+          sharedComponents.tabs.current.hideTabCards(table.tableIndex, 0)
+        }
+        if ((gameState.state.turnSeatId || gameState.state.turnSeatId === 0) && (gameState.state.turnSeatId === gameState.state.userSeatId)) {
+          sharedComponents.tabs.current.toggleTabTimer(table.tableIndex, true, 0)
+        } else {
+          sharedComponents.tabs.current.toggleTabTimer(table.tableIndex, false, 0)
+        }
+      })(`${table.tableIndex}`)
+    })
+
     return () => {
       disposer1()
       disposer2()
+      disposer3()
     }
 
   }, [])
-
-  useEffect(() => {
-    const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
-
-    if (currentUser?.cards && currentUser?.cards?.length > 0) {
-      sharedComponents.tabs.current.showTabCards(tableIndex, currentUser.cards, 0)
-    } else {
-      sharedComponents.tabs.current.hideTabCards(tableIndex, 0)
-    }
-
-    if ((gameState.state.turnSeatId || gameState.state.turnSeatId === 0) && (gameState.state.turnSeatId === gameState.state.userSeatId)) {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, true, 0)
-    } else {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 0)
-    }
-
-  }, [tableIndex])
 
   let flipCardResp = []
 
@@ -575,8 +573,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           )
           table?.setTableClosed(true)
           modals.tourneyMessage.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
-          sharedComponents.tabs.current?.hideTabCards(tableIndex, null)
-          sharedComponents.tabs.current?.toggleTabTimer(tableIndex, false, 0)
+          sharedComponents.tabs.current?.hideTabCards(table.tableIndex, null)
+          sharedComponents.tabs.current?.toggleTabTimer(table.tableIndex, false, 0)
           // blocks.timing.current?.hideExtraTimer()
           await blocks.timeExtra.current?.hide(true)
           await blocks.dealer.current?.getByIndex().hide(true)
@@ -605,7 +603,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               play('timeEnding', true).then(() => {})
 
             if (sharedComponents.tabs.current)
-              sharedComponents.tabs.current.setTabTimer(tableIndex, currentTime)
+              sharedComponents.tabs.current.setTabTimer(table.tableIndex, currentTime)
 
             if (params.isExtraTimer)
               blocks.timeExtra.current?.tick(currentTime)
@@ -960,7 +958,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         play('cardsDeal').then(() => {})
         const setTableTabCards = () => {
           if (params.userCards.length) {
-            sharedComponents.tabs.current?.showTabCards(tableIndex, params.userCards, 75)
+            sharedComponents.tabs.current?.showTabCards(table.tableIndex, params.userCards, 75)
           }
         }
 
@@ -1229,7 +1227,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-details-set-data') {
         await blocks.details.current?.setData(params)
       } else if (event === 'table-buy-in-open') {
-        modals.buyIn.current?.show(gameState, null, true, tableIndex)
+        modals.buyIn.current?.show(gameState, null, true, table.tableIndex)
       } else if (event === 'table-buy-in-hide') {
         modals.buyIn.current?.hide()
       } else if (event === 'table-zoom-buy-in-open') {
@@ -1265,17 +1263,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-deal-making-message-hide') {
         modals.dealMessage.current?.hide()
       } else if (event === 'table-player-tab-timer-show') {
-        sharedComponents.tabs.current?.toggleTabTimer(tableIndex, true)
+        sharedComponents.tabs.current?.toggleTabTimer(table.tableIndex, true)
         table.setTableTabTimer(true)
       } else if (event === 'table-player-tab-timer-hide') {
         if (!gameState.state?.isBuyInOpen) {
-          sharedComponents.tabs.current?.toggleTabTimer(tableIndex, false)
+          sharedComponents.tabs.current?.toggleTabTimer(table.tableIndex, false)
         }
         table.setTableTabTimer(false)
       } else if (event === 'table-player-tab-cards-show') {
-        sharedComponents.tabs.current?.showTabCards(tableIndex, params.userCards, 75)
+        sharedComponents.tabs.current?.showTabCards(table.tableIndex, params.userCards, 75)
       } else if (event === 'table-player-tab-cards-hide') {
-        sharedComponents.tabs.current?.hideTabCards(tableIndex, 75)
+        sharedComponents.tabs.current?.hideTabCards(table.tableIndex, 75)
       } else if (event === 'table-chat-message') { // Confirm this logic
         const { userId } = store.AuthStore
         if ((userId === params.chatMessage.userId) ||
@@ -1288,12 +1286,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         table.setUserSeated(params.userSeated)
       } else if (event === 'table-final-table') {
         const finalTableThemeId = gameState.state?.finalTableThemeId || 0
-        sharedComponents.desk.current[tableIndex]?.setNativeProps({ source: tableDesks[`tourneyDesk${finalTableThemeId}`] })
-        sharedComponents.background.current[tableIndex]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${finalTableThemeId}`] })
+        sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${finalTableThemeId}`] })
+        sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${finalTableThemeId}`] })
       } else if (event === 'table-update-theme') {
         const { tableThemeId } = params
-        sharedComponents.desk.current[tableIndex]?.setNativeProps({ source: tableDesks[`tourneyDesk${tableThemeId}`] })
-        sharedComponents.background.current[tableIndex]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
+        sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${tableThemeId}`] })
+        sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
       } else if (event === 'table-throw-objects-show') {
         await blocks.emoji.current?.getByIndex(params.fromSeatId).throw(params.toSeatId, params.objectId)
       } else if (event === 'table-throw-objects-hide') {
@@ -1323,7 +1321,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.commonMessage.current?.hide()
       }
     } catch (e) {
-      console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)
+      // console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
   }, [table, gameState])

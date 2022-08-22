@@ -1,6 +1,6 @@
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 export interface PokerTableViewNewProps {
-  tableIndex: number
+  roomId: number
   sharedComponents: SharedComponentsRef,
 }
