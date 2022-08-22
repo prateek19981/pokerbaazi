@@ -64,11 +64,12 @@ import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-
 import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 import removeUserChips from './methods/game-table/remove-chips-request'
+import joinGameRequest from './methods/game-table/join-game-request'
+import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
 import { Sentry } from '../sentry'
-import joinGameRequest from './methods/game-table/join-game-request'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 
 const RESPONSE_TIMEOUT = 5000
@@ -537,6 +538,7 @@ export class SfsConnector extends SfSBaseConnector {
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod
   joinGameRequest = joinGameRequest.requestMethod
+  getLobbyBalance = getLobbyBalance.requestMethod
 
   get isConnected() {
     return this.connected
@@ -663,6 +665,7 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.LOBBY_TOPUP_REQUEST]: topUp,
       [CONSTANTS.ZOOM_LOBBY_SITOUT_REQUEST]: sitOut,
+      [CONSTANTS.LOBBY_BALANCE_REFRESH]: getLobbyBalance,
       [CONSTANTS.LOBBY_JOIN_GAME_TABLE]: joinGameRequest
     }
   }

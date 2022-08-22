@@ -42,6 +42,7 @@ export const ZOOM_JOIN_SIMILAR_TABLE = 'zoomlobby.join_similar_table'
 export const QUIT_TABLE_RESPONSE_ACK = 'lobby.response_ack'
 export const LOBBY_JOIN_GAME = 'lobby.join_game'
 export const LOBBY_JOIN_GAME_TABLE = 'lobby.join_game_table'
+export const LOBBY_BALANCE_REFRESH = 'lobby.balance_refresh'
 
 /** Auto responses from server **/
 

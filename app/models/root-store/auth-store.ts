@@ -165,7 +165,7 @@ const authSessionActions = (self) => ({
   joinMainLobby: flow(function*() {
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
       const sfsConnector = self.env.getSfsLobbyConnector()
-      self.rootStore.setSfsLobbyConnector(sfsConnector)
+      self.rootStore.setSfsMainLobbyConnector(sfsConnector)
       try {
         yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
         if (sfsConnector.listeners('lobby-auto-logout').length === 0) {

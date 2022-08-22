@@ -41,32 +41,14 @@ async function processJoinTable(this: SfsConnector, response) {
 
 async function processJoinGame(this: SfsConnector, response) {
   const result = {
-    zoomTable: null,
     errorCode: null,
     message: null,
-    isJoinSimilar: response.isJoinSimilar,
-    prevUniquePlayerId: response.prevUniquePlayerId,
   }
-  if (response.isSuccess) {
-    result.zoomTable = {
-      roomId: String(response.uniquePlayerId),
-      serverAddress: '',
-      newGameEngine: true,
-      gameId: response.miniGameTypeId,
-      id: response.uniquePlayerId + uuid(),
-      lobbyId: 11,
-      uniquePlayerId: response.uniquePlayerId,
-      zoomConfigId: response.zoomConfigId,
-      isZoom: true,
-      isDummy: true,
-      startingPlayerChips: response.playerChips || 0,
-    }
-  } else {
+  if (!response.isSuccess) {
     result.errorCode = response.errorCode
     result.message = response.message
+    this.fireLobbyDataEvent('join-zoom-game', result)
   }
-
-  // this.fireLobbyDataEvent('join-zoom-game', result)
 
   return result
 }
@@ -90,15 +72,11 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
       [
         {
           triggerAction: LOBBY_JOIN_GAME,
-          processMethod: (response) =>
-            processJoinGame.call(this, {
-              ...response,
-            }),
-        },
+          processMethod: processJoinGame
+        }
       ],
       10000,
     )
-    console.log(response[LOBBY_JOIN_GAME], 'JOIN GAME')
     return response[LOBBY_JOIN_GAME]
   } catch (err) {
     Logger.error(err)

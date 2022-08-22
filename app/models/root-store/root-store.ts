@@ -159,7 +159,7 @@ const rootAppStateActions = (self) => {
     reInitializeZoomLobby: () => {
       self.zoomLobbyConnector = {}
     },
-    setSfsLobbyConnector: (value) => {
+    setSfsMainLobbyConnector: (value) => {
       if (self.sfsMainLobbyConnector !== value) {
         self.sfsMainLobbyConnector = value
         if (value) {
@@ -193,7 +193,7 @@ const rootAppStateActions = (self) => {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsMainLobbyConnector?.onReconnect()
             } else {
-              self.setSfsLobbyConnector(null)
+              self.setSfsMainLobbyConnector(null)
             }
           })
           self.sfsMainLobbyConnector?.on('restore-zoom-lobby', (data) => {

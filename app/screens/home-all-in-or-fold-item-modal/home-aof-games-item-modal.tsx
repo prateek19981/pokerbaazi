@@ -122,7 +122,7 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack
     const currentPlayersCount = item.joinedUserCount
-    const maxPlayersCount = item.maxPlayersCount
+    const maxPlayersCount = item.tableSize
     const isRIT = item.runItTwice
     const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous
@@ -178,8 +178,7 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
           </View>
           <View style={styles.TableDetailsContainer}>
             <Text style={styles.TableDetails}>
-              {item && currentPlayersCount}
-              {/* /{item && maxPlayersCount} */}
+              {item && currentPlayersCount}/{item && maxPlayersCount}
             </Text>
             <Text style={styles.TableDetailsValues}>Players</Text>
           </View>

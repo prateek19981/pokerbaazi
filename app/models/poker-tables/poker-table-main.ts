@@ -508,7 +508,7 @@ const pokerTableSettingsActions = self => ({
 
 })
 
-const zoomTableMainActions = (self) => ({
+const newServerTableMainActions = (self) => ({
 
   setZoomLobby: function (name, address) {
     self.zoomLobbyAddress = address
@@ -596,6 +596,12 @@ const zoomTableMainActions = (self) => ({
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
     self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
     yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+  }),
+
+  getUserBalance: flow(function*() {
+    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+    const { balance } = yield sfsConnector.getLobbyBalance()
+    return balance
   })
 })
 
@@ -609,6 +615,6 @@ export const PokerTableMainModel = types
   .actions(pokerTableMainActions)
   .props(pokerTableModalProps)
   .actions(pokerTableSettingsActions)
-  .actions(zoomTableMainActions)
+  .actions(newServerTableMainActions)
 
 export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}
