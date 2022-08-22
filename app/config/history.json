@@ -1,6 +1,6 @@
 [
   {
-    "time": "2022-08-22T13:22:21.199Z",
+    "time": "2022-08-22T13:50:33.267Z",
     "version": "2.2.274+release.soft.force",
     "changes": [
       "Fixed a bug where clicking on Back To Lobby on the game table would work",
