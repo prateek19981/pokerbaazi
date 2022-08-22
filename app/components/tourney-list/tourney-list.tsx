@@ -10,7 +10,6 @@ import { useStores } from '@models'
 import { TourneyListItem } from '../tourney-list-item'
 import { CustomFlashList } from '../custom-flash-list'
 import { SngListCompact } from '../sng'
-import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { TinyCarousel } from '../tiny-carousel'
 import SectionRedirection from '../common-assets/section-redirection.svg'
@@ -221,7 +220,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
         ListHeaderComponent={() => (<ListHeader/>)}
-        loaderComponent={<CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />}
       />
     </View>
   )

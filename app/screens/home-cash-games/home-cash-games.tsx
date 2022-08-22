@@ -145,6 +145,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const onBackButtonPress = async () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
+      navigation.setParams({ goBackRoute: null, goBackRouteParams: null } as never)
     } else {
       navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
       navigation.navigate('LobbyNavigator')

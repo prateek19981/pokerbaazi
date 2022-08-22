@@ -152,7 +152,6 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
         onRefresh={onRefresh}
         emptyListTitle={translate(`emptyStateMessages.noSitAndGosAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
-        loaderComponent={<CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />}
       />
     </View>
   )

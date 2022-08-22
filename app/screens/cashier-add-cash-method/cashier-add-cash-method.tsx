@@ -4,14 +4,14 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, Device, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Juspay } from '@services'
 import { useTheme } from '@theme'
 
-import { AddedCardList, AddNewButton, Loader, PayOption } from './compoennts'
+import { AddedCardList, AddNewButton, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
 
@@ -348,7 +348,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     <View style={styles.Container}>
       <ScreenHeader title={'Payment Method'} />
       {isLoading ? (
-        <Loader />
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       ) : (
         <>
           {depositInProcess && (

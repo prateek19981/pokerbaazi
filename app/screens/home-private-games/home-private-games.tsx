@@ -4,7 +4,6 @@ import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CustomShimmerPlaceholder,
   CustomTouchableOpacity,
   GenericErrorLottie,
   HeaderAddCashButton,
@@ -12,6 +11,7 @@ import {
   ScreenHeader,
   TinyCarousel,
   Tooltip,
+  LoadProgress,
 } from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
@@ -275,7 +275,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         </CustomTouchableOpacity>
       </View>
       {isLoading && !isRefreshing
-        ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+        ? <LoadProgress visible={true} />
         : isFailed
           ? <GenericErrorLottie
             detail={translate(`emptyStateMessages.noInternetAvailable`)}

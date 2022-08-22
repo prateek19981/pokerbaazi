@@ -7,7 +7,6 @@ import { observer } from 'mobx-react-lite'
 
 import { SngListCompactItem } from '../sng-list-compact-item'
 import { CustomScrollBar } from '../../custom-scroll-bar'
-import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
 import { makeStyles } from './sng-list-compact.styles'
@@ -116,7 +115,12 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
         )}
         data={sngList}
         renderItem={renderSitAndGoItem}
-        ListEmptyComponent={<CustomShimmerPlaceholder style={styles.ShimmerContainer} count={2} containerStyle={{ flexDirection: 'row' }} />}
+        ListEmptyComponent={
+          <View style={{ flexDirection: 'row' }}>
+            <View style={styles.ShimmerContainer} />
+            <View style={styles.ShimmerContainer} />
+          </View>
+        }
         ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng}/>}
       />
       { showCustomScrollbar && (
