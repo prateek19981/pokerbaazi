@@ -295,7 +295,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
     return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('connected', hide)
         store.lobbyConnector.off('disconnect', show)
       }
     }
@@ -426,7 +426,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
 
     return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('connected', hide)
         store.lobbyConnector.off('disconnect', show)
       }
     }
@@ -496,7 +496,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
 
     return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('connected', hide)
         store.lobbyConnector.off('disconnect', show)
       }
     }

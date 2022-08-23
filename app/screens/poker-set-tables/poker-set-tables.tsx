@@ -142,10 +142,11 @@ export const PokerSetTables = observer(() => {
         store.lobbyConnector.on('connector', handleTourneyStarting)
         // Automatically open game tables, where user is currently playing.
         store.lobbyConnector.isConnected && (await store.PokerTables.fetchAutoOpenTables())
-      } else {
-        store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleTourneyStarting)
       }
     })()
+    return () => {
+      store.lobbyConnector && store.lobbyConnector.off('connector', handleTourneyStarting)
+    }
   }, [store.AuthStore.isLoggedIn, store.isLobbyConnected])
 
   useEffect(() => {
