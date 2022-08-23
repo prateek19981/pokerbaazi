@@ -584,6 +584,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           modals.findingOpponents.current?.hide()
         }
       } else if (event === 'table-spinner-timing-show') {
+        if (params.spinnerInfo.timerTime === 0) return
 
         const selfTimer = params.spinnerInfo.turnSeatId === gameState.state?.userSeatId
 
