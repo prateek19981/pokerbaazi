@@ -348,6 +348,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         title={gameTitle}
         containerStyle={styles.HeaderContainer}
         isModal={true}
+        centerContainerStyle={styles.HeaderCenter}
+        rightContainerStyle={styles.HeaderCenter}
       />
       <View style={styles.ContentContainer}>
         <View style={styles.ModalWrapper}>

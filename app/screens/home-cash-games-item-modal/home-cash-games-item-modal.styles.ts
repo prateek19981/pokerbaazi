@@ -19,6 +19,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     zIndex: 3,
   } as ViewStyle,
 
+  HeaderCenter: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
   HeaderContainer: {
     backgroundColor: colors.headerColor,
   } as ViewStyle,

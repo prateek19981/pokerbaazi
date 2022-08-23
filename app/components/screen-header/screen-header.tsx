@@ -2,6 +2,7 @@ import React, { memo } from 'react'
 import { StatusBar, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { palette, commonStyles, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -33,11 +34,15 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     backButtonColor = palette.white,
     titleColor = palette.white,
     barStyle = 'light-content',
-    isModal = false
+    isModal = false,
+    centerContainerStyle,
+    rightContainerStyle,
+
   } = props
 
   const navigation = useNavigation()
   const store = useStores()
+  const insets = useSafeAreaInsets()
   const { userNickname, totalPlayers } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
 
@@ -136,12 +141,14 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
         paddingTop: StatusBar.currentHeight,
         height: 50 + StatusBar.currentHeight,
       }, Device.isIOS && isModal && {
-        paddingTop: 0,
-        height: 60,
+        marginTop: -insets.top,
+        height: 50 + insets.top,
       }, containerStyle]}
       leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
+      centerContainerStyle={centerContainerStyle}
+      rightContainerStyle={rightContainerStyle}
     />
   )
 })
