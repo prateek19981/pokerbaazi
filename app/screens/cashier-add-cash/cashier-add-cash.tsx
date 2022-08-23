@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomTouchableOpacity, ScreenHeader, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
