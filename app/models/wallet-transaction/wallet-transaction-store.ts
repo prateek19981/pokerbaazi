@@ -19,7 +19,10 @@ const getTransformedData = (list = []) => {
       depositCode: item.deposit_code,
       isFraud: item.is_fraud === 'true',
       transType: item.txn_type || '',
-      tournament: item.tournament || ''
+      tournament: item.tournament || '',
+      feeDeducted: item.fee_deducted > 0 ? item.fee_deducted : 0,
+      tdsDeducted: item.tds_deducted > 0 ? item.tds_deducted : 0,
+      creditedAmount: item.credited_amount > 0 ? item.credited_amount : 0
     })
   })
   return dataList
