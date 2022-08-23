@@ -680,11 +680,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           player.getStatus().setNoteVisibility(false),
           player.setVisibility(false),
           player.getSeat().setVisibility(true),
-          points.winners.map(async (point, index) => {
+          Promise.all(points.winners.map(async (point, index) => {
             if (point.seatId === params.seatId) {
               await blocks.winner.current.getByIndex(index).hide(true)
             }
-          })
+          }))
         ])
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
