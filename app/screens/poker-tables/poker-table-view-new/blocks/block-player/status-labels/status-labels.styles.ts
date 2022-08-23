@@ -32,11 +32,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.lighterGrey,
     borderRadius: 2.5 * Device.tableScale,
     position: 'absolute',
-    transform: [{ translateY: PLAYER_WIDTH * 1.04 }, { translateX: PLAYER_WIDTH * -0.49 }],
     height: 16 * Device.tableScale,
     width: 16 * Device.tableScale,
     textAlign: 'center',
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
+
+    top: (PLAYER_HEIGHT / 2)
   },
 
   FontSmall: {

@@ -2,6 +2,7 @@ import React, { useEffect, useCallback, useRef, memo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { autorun } from 'mobx'
+import { detach } from 'mobx-state-tree'
 
 import { useStores } from '@models'
 import { CustomFastImage } from './../../../components/custom-fast-image/custom-fast-image'

@@ -273,7 +273,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
   const handleMain = useCallback(async (event: string, params: any) => {
 
     // Prevent crashing on exiting table
-    // if (!table.isAlive) return
+    if (!table.isAlive) return
 
     try {
       const theme = store.PokerTables.pokerTableSettings.currentTheme
@@ -674,11 +674,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const player = blocks.player.current?.getByIndex(params.seatId)
         const winnerIndex = points.winners.findIndex((point) => point.seatId === params.seatId)
         await Promise.all([
-          player.getStatus().showSitout(false),
-          player.getStatus().showExtraBadge(null),
-          player.getStatus().showPlayerTurn(null),
-          player.getStatus().showBlackout(false),
-          player.getStatus().setNoteVisibility(false),
+          player.getStatus().hide(),
           player.setVisibility(false),
           player.getSeat().setVisibility(true),
           winnerIndex !== -1 && blocks.winner.current.getByIndex(winnerIndex).hide(true)
@@ -833,9 +829,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             const player = blocks.player.current?.getByIndex(seatId)
             return Promise.all([
               player.getStatus().showSitout(false),
-              player.getStatus().showExtraBadge(null),
-              player.getStatus().showPlayerTurn(null),
-              player.getStatus().showBlackout(false),
               player.setVisibility(false),
               player.getSeat().setVisibility(true),
             ])

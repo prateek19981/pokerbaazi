@@ -183,8 +183,8 @@ const pokerTableMainActions = (self) => ({
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
     if (quitTable) yield openTable.exit()
-    detach(openTable)
     openTable.setWillDestroy(true)
+    detach(openTable)
     return null
   }),
 

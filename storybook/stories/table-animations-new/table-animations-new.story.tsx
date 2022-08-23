@@ -953,7 +953,7 @@ export const NewTableAnimationStory = () => {
 
     const timing = (userPositionId = Math.round(Math.random() * 7)) => async () => {
       const seconds = 5000
-      await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds, false)
+      await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds, () => {})
     }
 
     const timingExtra = () => async () => {
@@ -1194,17 +1194,22 @@ export const NewTableAnimationStory = () => {
     }
 
     const hide = () => {
-      blocks.players.current.getAll().forEach(async (player) => {
-        await player.getSeat().setVisibility(false, false)
-        await player.setVisibility(false)
-        await player.getSeat().setVisibility(true)
-      })
+      Promise.all(
+        blocks.players.current.getAll().map((player) => Promise.all([
+          player.getSeat().setVisibility(false, false),
+          player.setVisibility(false),
+          player.getSeat().setVisibility(true),
+          player.getStatus().hide(),
+        ]))
+      )
 
-      blocks.winner.current.getByIndex(0).hide(true)
+      // .concat([
+      //   blocks.winner.current.getByIndex(0).hide()
+      // ])
+
     }
     return (
       <UseCase text="Reset  animation">
-
         <View style={styles.Column}>
           <Button
             title="Reset"
@@ -1256,13 +1261,13 @@ export const NewTableAnimationStory = () => {
         <View style={styles.Buttons}>
           <ScrollView>
             <ResetUseCase/>
+            <StatusesUseCase/>
             <PlayerUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
             <BankUseCase/>
-            <StatusesUseCase/>
             <DealCardsUseCase/>
             <OpenCardsUseCase/>
             <SeatsSpinUseCase/>

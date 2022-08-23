@@ -1,8 +1,8 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming, SharedValue, withSequence, useAnimatedProps, runOnJS } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, useAnimatedProps, runOnJS } from 'react-native-reanimated'
 import { ReanimatedFastImage } from '../../../../../../components/custom-fast-image'
-import { styles } from './status-labels.styles'
+import { styles, PLAYER_WIDTH } from './status-labels.styles'
 import { images } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
 import { animateTiming } from '../../common/common'
@@ -62,6 +62,7 @@ export interface StatusLabelsRef {
   resetPlayerTurn: (animation?: boolean) => Promise<void>
   resetExtraBadge: (animation?: boolean) => Promise<void>
   reset: (animation?: boolean) => Promise<void>
+  hide: (animate?: boolean)=> Promise<void>
 }
 
 export interface StatusLabelsProps {
@@ -96,6 +97,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const actionParallelProgress = useSharedValue(0)
   const blackoutProgress = useSharedValue(0)
   const sitoutProgress = useSharedValue(0)
+  const visibilityProgress = useSharedValue(1)
 
   const inputValue = useSharedValue({ title: '', status: '', style: {} })
   const inputParallelValue = useSharedValue({ title: '', status: '', style: {} })
@@ -110,14 +112,22 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
   const actionContainerStyle = useAnimatedStyle(() => {
+    const scale = interpolate(actionProgress.value, [0, 1], [0.75, 1])
     return {
-      opacity: actionProgress.value
+      opacity: actionProgress.value,
+      transform: [
+        { scale },
+      ]
     }
   })
 
   const parallelContainerStyle = useAnimatedStyle(() => {
+    const scale = interpolate(actionParallelProgress.value, [0, 1], [0.75, 1])
     return {
       opacity: actionParallelProgress.value,
+      transform: [
+        { scale },
+      ]
     }
   })
 
@@ -146,9 +156,15 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   }, [])
 
   const noteIndicatorStyle = useAnimatedStyle(() => {
+    const scale = interpolate(noteIndicatorValue.value, [0, 1], [0.75, 1])
     return {
       opacity: noteIndicatorValue.value,
-      backgroundColor: noteIndicatorColor.value
+      backgroundColor: noteIndicatorColor.value,
+      transform: [
+        { scale },
+        { translateY: (PLAYER_WIDTH * 0.3), },
+        { translateX: (PLAYER_WIDTH * -0.49) },
+      ],
     }
   })
 
@@ -212,6 +228,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     },
 
     resetNote: async (animate = true) => {
+
       noteIndicatorColor.value = colors.palette.lighterGrey
       await animateTiming(noteIndicatorValue, 0, animate && { duration: DURATION.RESET })
     },
@@ -250,6 +267,23 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       playerTurnValue.current = null
       noteIndicatorColor.value = colors.palette.lighterGrey
 
+    },
+
+    hide: async (animate = true) => {
+
+      const timingConfig = animate && { duration: DURATION.PLAYER_IMAGE_HIDE }
+
+      await Promise.all([
+        animateTiming(actionParallelProgress, 0, timingConfig),
+        animateTiming(actionProgress, 0, timingConfig),
+        animateTiming(blackoutProgress, 0, timingConfig),
+        animateTiming(sitoutProgress, 0, timingConfig),
+        animateTiming(noteIndicatorValue, 0, timingConfig)
+      ])
+
+      extraBadgeValue.current = null
+      playerTurnValue.current = null
+      noteIndicatorColor.value = colors.palette.lighterGrey
     },
 
   }))
