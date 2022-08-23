@@ -24,7 +24,7 @@ import {
   BlockChatsBubble, BlockChatsBubbleRef,
   BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerExtraBadge, BlockPlayerTurnsBadge,
-
+  BlockTimeExtra, BlockTimeExtraRef
 } from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
@@ -75,6 +75,7 @@ interface GameBlocks {
   dealer: React.MutableRefObject<BlockDealersRef>,
   winner: React.MutableRefObject<BlockWinnersRef>,
   timing: React.MutableRefObject<BlockTimingsRef>,
+  timeExtra: React.MutableRefObject<BlockTimeExtraRef>,
   players: React.MutableRefObject<BlockPlayersRef>,
   rit: React.MutableRefObject<BlockRitRef>,
   details: React.MutableRefObject<BlockDetailsRef>,
@@ -100,6 +101,7 @@ export const NewTableAnimationStory = () => {
     dealer: useRef(null),
     winner: useRef(null),
     timing: useRef(null),
+    timeExtra: useRef(null),
     players: useRef(null),
     details: useRef(null),
     rit: useRef(null),
@@ -951,7 +953,21 @@ export const NewTableAnimationStory = () => {
 
     const timing = (userPositionId = Math.round(Math.random() * 7)) => async () => {
       const seconds = 5000
-      await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds)
+      await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds, false)
+    }
+
+    const timingExtra = () => async () => {
+      // const seconds = 5000
+      // await blocks.timeExtra.current?.show(true, seconds)
+
+      await blocks.timing.current?.getByIndex().show(
+        true,
+        0,
+        5000,
+        function(currentTime) {
+          console.log(currentTime)
+        }
+      )
     }
 
     const hide = async () => {
@@ -973,6 +989,14 @@ export const NewTableAnimationStory = () => {
           ))}
         </View>
         <View style={styles.Column}>
+          <Button
+            key={`spin-extra`}
+            title={'Extra'}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.SpinButton}
+            onPress={timingExtra()}
+            containerStyle={styles.ButtonContainer}
+          />
           <Button
             title="Reset"
             titleStyle={styles.TableButtonTitle}
@@ -1195,6 +1219,7 @@ export const NewTableAnimationStory = () => {
         <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
         <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} />
         <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} />
+        <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />
         <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} />
         <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />
         <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} />
@@ -1214,11 +1239,11 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <TimingUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
             <ResetUseCase/>
             <BankUseCase/>
-            <TimingUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
             <DealCardsUseCase/>
