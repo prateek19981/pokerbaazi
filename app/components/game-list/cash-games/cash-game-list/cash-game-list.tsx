@@ -15,6 +15,7 @@ import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list
 import { FlashGameListCompact } from '../../flash'
 import { TinyCarousel } from '../../../tiny-carousel'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+import { FlashList } from '@shopify/flash-list'
 
 const ITEM_HEIGHT = 108
 
@@ -68,16 +69,17 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         (isLoading || isRefreshing) ? (
           <CustomShimmerPlaceholder count={4} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
         ) : (
-        <AnimatedList
-          isEmptyList={!list.length}
-          shouldAnimate={!isLoading && !isRefreshing}
-          itemHeight={ITEM_HEIGHT}
-          layoutMargin={12}
-          contentContainerStyle={[styles.FlatList, flatListStyle]}
+        <FlashList
+          // isEmptyList={!list.length}
+          // shouldAnimate={!isLoading && !isRefreshing}
+          // itemHeight={ITEM_HEIGHT}
+          estimatedItemSize={ITEM_HEIGHT}
+          // layoutMargin={12}
+          // contentContainerStyle={[styles.FlatList, flatListStyle]}
           data={list}
           bounces={true}
           overScrollMode={'always'}
-          scrollPosition={null}
+          // scrollPosition={null}
           scrollEnabled={!(isRefreshing || isLoading)}
           renderItem={renderListItem}
           refreshing={isRefreshing}
