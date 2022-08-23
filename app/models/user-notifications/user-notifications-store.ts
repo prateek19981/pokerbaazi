@@ -47,9 +47,9 @@ export const UserNotificationsModel = types
         self.isNewNotificationsAvailable = data?.msg?.isNewNotificationsAvailable || false
         self.isLoading = false
       } catch (error) {
-        const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
+        // const snackbarData = { id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
         self.isLoading = false
-        Sentry.log(`Get notifications status error: ${JSON.stringify({ ErrorOnGettingNotificationsStatus: snackbarData })}`)
+        // Sentry.log(`Get notifications status error: ${JSON.stringify({ ErrorOnGettingNotificationsStatus: snackbarData })}`)
       }
     }),
 

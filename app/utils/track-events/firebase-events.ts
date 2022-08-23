@@ -32,7 +32,7 @@ export const trackCustomEventFirebase = async (eventName = "customEvent", authDe
     if (authDetails?.userId) {
       analytics().setUserId(parseString((authDetails.userId)))
     }
-    Logger.log(`trackCustomEventFirebase - ${eventName} - params - ${JSON.stringify(data)} `)
+    // Logger.log(`trackCustomEventFirebase - ${eventName} - params - ${JSON.stringify(data)} `)
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
