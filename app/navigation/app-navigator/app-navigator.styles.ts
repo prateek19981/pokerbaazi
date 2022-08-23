@@ -6,7 +6,8 @@ import { DrawerNavigationOptions } from '@react-navigation/drawer'
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const mainScreenConfig: NativeStackNavigationOptions = {
-  animation: Device.isIOS ? 'default' : 'fade',
+  // animation: Device.isIOS ? 'default' : 'fade',
+  animation: 'fade',
 }
 
 export const modalConfig: NativeStackNavigationOptions = {

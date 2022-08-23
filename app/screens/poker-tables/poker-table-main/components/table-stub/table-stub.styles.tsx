@@ -27,27 +27,9 @@ export const styles = StyleSheet.create({
     height: Device.tableHeight,
   },
 
-  // Container: {
-  //   width: Device.screenWidth,
-  //   height: Device.screenHeight,
-  //   backgroundColor: colors.palette.black1A,
-  //   zIndex: 0,
-  // } as ViewStyle,
-  //
-  // TableBackgroundContainer: {
-  //   position: 'absolute',
-  //   top: Device.tableShift,
-  // } as ImageStyle,
-  //
-  // TableBackground: {
-  //   width: Device.tableWidth,
-  //   height: Device.tableHeight,
-  // } as ImageStyle,
-  //
   TableContentContainer: {
     color: colors.palette.white,
-    position: 'relative',
-    top: 200,
+    top: -230,
     bottom: 0,
     left: 0,
     right: 0,

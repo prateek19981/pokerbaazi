@@ -31,39 +31,28 @@ const AppNativeStackRouter = (options: StackRouterOptions) => {
     getStateForAction(state, action, options) {
 
       const routes = [...state.routes]
+      let index = state.index
 
       if (action.type === 'NAVIGATE') {
 
         const pokerTableMainIndex = state.routes.findIndex(s => s.name === 'PokerTableMain')
-        const isPokerTableMainActive = pokerTableMainIndex === state.index
-        const isPokerTableMainCached = pokerTableMainIndex === 0
-        const isPokerTableMainRendered = pokerTableMainIndex >= 0
-
-        // console.log('routes: ', routes, pokerTableMainIndex)
-
-        if (isPokerTableMainActive && action.payload.name !== 'PokerTableMain') {
-          routes.unshift(routes.pop())
-          // console.log('CACHE: ', routes.map(r => r.name))
-        }
-
-        if (isPokerTableMainCached && action.payload.name === 'PokerTableMain') {
-          routes.push(routes.shift())
-          // console.log('ACTIVATE: ', routes.map(r => r.name))
-        }
+        const isPokerTableMainRendered = (pokerTableMainIndex >= 0)
 
         if (!isPokerTableMainRendered && action.payload.name === 'HomeNavigator') {
-          routes.unshift({ name: 'PokerTableMain', key: 'PokerTableMain' })
-          // console.log('PRELOAD: ', routes.map(r => r.name))
+          routes.push({ name: 'PokerTableMain', key: 'PokerTableMain' })
+          index = routes.length - 2
+          // console.log('PRELOAD: ', routes.map(r => r.name), index)
         }
 
         if (isPokerTableMainRendered && (action.payload.name === 'GuestStack' || action.payload.name === 'AppDebug')) {
           routes.splice(pokerTableMainIndex, 1)
-          // console.log('UNLOAD: ', routes.map(r => r.name))
+          index = routes.length - 1
+          // console.log('UNLOAD: ', routes.map(r => r.name), index)
         }
 
       }
 
-      return router.getStateForAction({ ...state, routes, index: routes.length - 1 }, action, options)
+      return router.getStateForAction({ ...state, routes, index }, action, options)
 
     },
 
