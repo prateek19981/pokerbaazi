@@ -1193,6 +1193,15 @@ export const NewTableAnimationStory = () => {
       ])
     }
 
+    const hide = () => {
+      blocks.players.current.getAll().forEach(async (player) => {
+        await player.getSeat().setVisibility(false, false)
+        await player.setVisibility(false)
+        await player.getSeat().setVisibility(true)
+      })
+
+      blocks.winner.current.getByIndex(0).hide(true)
+    }
     return (
       <UseCase text="Reset  animation">
 
@@ -1202,6 +1211,13 @@ export const NewTableAnimationStory = () => {
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => reset()}
+            containerStyle={styles.ButtonContainer}
+          />
+         <Button
+            title="hide"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => hide()}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -1239,15 +1255,15 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <ResetUseCase/>
+            <PlayerUseCase/>
+            <WinnerUseCase/>
             <TimingUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
-            <ResetUseCase/>
             <BankUseCase/>
-            <PlayerUseCase/>
             <StatusesUseCase/>
             <DealCardsUseCase/>
-            <WinnerUseCase/>
             <OpenCardsUseCase/>
             <SeatsSpinUseCase/>
             <ChipsUseCase/>

@@ -115,7 +115,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     return {
       transform: [
-        { scale: interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
+        { scale: interpolate(visibilityProgress.value, [0, 1], [0.75, 1]) },
       ],
       opacity: visibilityProgress.value,
     }
