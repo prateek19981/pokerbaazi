@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Button } from '@components'
 import { colors } from '@theme'

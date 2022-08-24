@@ -243,7 +243,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     if (store.PokerTables.openTables.length === 1) {
       setTimeout(() => {
         InteractionManager.runAfterInteractions(() => {
-          console.log('runAfterInteractions')
           navigation.navigate('HomeNavigator')
         })
       }, 0)
@@ -257,7 +256,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       hide()
       setTimeout(() => {
         InteractionManager.runAfterInteractions(() => {
-          console.log('runAfterInteractions')
           navigation.navigate('HomeNavigator')
         })
       }, 0)
