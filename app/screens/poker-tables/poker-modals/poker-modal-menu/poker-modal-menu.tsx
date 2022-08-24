@@ -241,7 +241,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
     clearGameState()
     if (store.PokerTables.openTables.length === 1) {
-      navigation.navigate('HomeNavigator')
+      setTimeout(() => {
+        InteractionManager.runAfterInteractions(() => {
+          console.log('runAfterInteractions')
+          navigation.navigate('HomeNavigator')
+        })
+      }, 0)
     }
   }
 
@@ -250,9 +255,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       exitTableHandler()
     } else {
       hide()
-      InteractionManager.runAfterInteractions(() => {
-        navigation.navigate('HomeNavigator')
-      })
+      setTimeout(() => {
+        InteractionManager.runAfterInteractions(() => {
+          console.log('runAfterInteractions')
+          navigation.navigate('HomeNavigator')
+        })
+      }, 0)
     }
   }
 

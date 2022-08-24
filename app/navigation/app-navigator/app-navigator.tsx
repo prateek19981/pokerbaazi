@@ -625,6 +625,7 @@ const MainStackNavigator = observer((props) => {
   return (
     <MainTabs.Navigator
       screenOptions={{ lazy: false, headerShown: false }}
+      detachInactiveScreens={false}
       backBehavior={'history'}
       tabBar={() => null}
       {...props}
