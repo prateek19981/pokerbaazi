@@ -63,7 +63,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       table.setShiftSeats(2)
 
     } catch (err) {
-      console.log(`Shift Seats: ${JSON.stringify({ err })}`)
       Sentry.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
   }, [table])
