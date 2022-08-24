@@ -1,7 +1,7 @@
-import React, { memo, useCallback } from 'react'
-import { View } from 'react-native'
+import React, { memo, useCallback, useEffect, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 
-import { AnimatedList } from '../../../animated-list/animated-list'
+// import { AnimatedList } from '../../../animated-list/animated-list'
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
 import { HowToPlayTile } from '../../../how-to-play-tile-view/how-to-play-tile-view'
@@ -43,6 +43,8 @@ const FreeHowToPlayPoker = () => (
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners } = props
 
+  const [loaded, setLoaded] = useState(false)
+
   const renderListItem = useCallback(
     ({ item }) => {
       if (Device.isFull) {
@@ -65,49 +67,46 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
 
   return (
     <View style={styles.Container}>
-      {
-        (isLoading || isRefreshing) ? (
-          <CustomShimmerPlaceholder count={4} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
-        ) : (
-        <FlashList
-          // isEmptyList={!list.length}
-          // shouldAnimate={!isLoading && !isRefreshing}
-          // itemHeight={ITEM_HEIGHT}
-          estimatedItemSize={ITEM_HEIGHT}
-          // layoutMargin={12}
-          // contentContainerStyle={[styles.FlatList, flatListStyle]}
-          data={list}
-          bounces={true}
-          overScrollMode={'always'}
-          // scrollPosition={null}
-          scrollEnabled={!(isRefreshing || isLoading)}
-          renderItem={renderListItem}
-          refreshing={isRefreshing}
-          onRefresh={onRefresh}
-          ListEmptyComponent={
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noGamesAvailable`)}
-              lottieSource={images['image_no_results']}
-              isLottie={false}
-              isImage={true}
-            />
-          }
-          scrollEventThrottle={16}
-          ListHeaderComponent={headerComponent()}
-          // ListHeaderComponentStyle={
-          //   [
-          //     styles.FlatListHeader,
-          //     Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
-          //   ] as ViewStyle
-          // }
-          ListFooterComponent={
-            Device.isFull
-              ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null
-              : <FreeHowToPlayPoker />
-          }
-        />
-        )
-      }
+      {loaded || <LoadProgress visible={true} containerStyle={{ ...StyleSheet.absoluteFillObject, zIndex: 100, backgroundColor: '#FFFFFF' }} />}
+      <FlashList
+        // isEmptyList={!list.length}
+        // shouldAnimate={!isLoading && !isRefreshing}
+        // itemHeight={ITEM_HEIGHT}
+        estimatedItemSize={ITEM_HEIGHT}
+        // layoutMargin={12}
+        // contentContainerStyle={[styles.FlatList, flatListStyle]}
+        data={list}
+        bounces={true}
+        overScrollMode={'always'}
+        // scrollPosition={null}
+        scrollEnabled={!(isRefreshing || isLoading)}
+        renderItem={renderListItem}
+        refreshing={isRefreshing}
+        onRefresh={onRefresh}
+        onLoad={() => setLoaded(true)}
+        // ListEmptyComponent={<LoadProgress visible={true} containerStyle={{ top: '200%' }} />}
+        ListEmptyComponent={
+          <GenericErrorLottie
+            detail={translate(`emptyStateMessages.noGamesAvailable`)}
+            lottieSource={images['image_no_results']}
+            isLottie={false}
+            isImage={true}
+          />
+        }
+        scrollEventThrottle={16}
+        ListHeaderComponent={list.length === 0 ? null : headerComponent()}
+        // ListHeaderComponentStyle={
+        //   [
+        //     styles.FlatListHeader,
+        //     Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
+        //   ] as ViewStyle
+        // }
+        ListFooterComponent={
+          Device.isFull
+            ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null
+            : <FreeHowToPlayPoker />
+        }
+      />
     </View>
   )
 }
