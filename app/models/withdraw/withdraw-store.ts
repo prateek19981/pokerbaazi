@@ -36,7 +36,8 @@ export const WithdrawModel = types
     withdrawProcessedBy: '',
     depositBalance: 0,
     feePercentage: 0,
-    winBalance: 0
+    winBalance: 0,
+    tdsPercentage: 0
   }))
   .actions(self => ({
 
@@ -69,6 +70,7 @@ export const WithdrawModel = types
       self.depositBalance = data.deposit_balance
       self.feePercentage = data.fee_percentage
       self.winBalance = data.win_balance
+      self.tdsPercentage = data.tds_percent
     }
 
   }))

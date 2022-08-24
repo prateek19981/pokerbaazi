@@ -44,11 +44,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     withdrawLimits,
     withdrawProcessedBy,
     feePercentage,
-    winBalance
+    winBalance,
+    tdsPercentage
   } = store.WithDrawStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
-  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsStore
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0, amount = 0 } = tdsStore
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)
@@ -598,10 +599,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         { info: 'Amount Eligible Without Tax', value: addCommasToNumber(nonTaxableAmount) },
         { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
         { info: `Fee Deductions @${feePercentage}%`, value: addCommasToNumber(fee) },
-        { info: 'TDS on winnings @30%', value: addCommasToNumber(tds) },
+        { info: `TDS on winnings @${tdsPercentage}%`, value: addCommasToNumber(tds) },
       ]}
       onConfirm={onTdsProceed}
-      netPayAmount={addCommasToNumber(parseInt(withdrawalAmount) - (fee + tds))}
+      netPayAmount={addCommasToNumber(amount)}
       withdrawalAmount={parseInt(withdrawalAmount)}
       /> : null }
     </View>

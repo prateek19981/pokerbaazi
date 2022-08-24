@@ -56,7 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    height: 24
+    minHeight: 24
   } as ViewStyle,
 
   LeftTextStatus: {

@@ -11,7 +11,7 @@ type WithdrawBreakupModalProps = {
     setIsVisible: (status: boolean) => void
     data: Array<{[info: string]: string | number}>
     onConfirm: () => void
-    netPayAmount: string | number
+    netPayAmount: string
     withdrawalAmount: number
 }
 
