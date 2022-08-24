@@ -33,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     color: colors.palette.greyB3,
-    marginBottom: 53,
+    marginBottom: 20,
   } as TextStyle,
 
   CoinAccumulatedText: {
@@ -83,7 +83,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     color: colors.palette.red,
-    marginBottom: 53,
+    marginBottom: 33,
   } as TextStyle,
 
   PickerContainer: {
@@ -108,6 +108,56 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CoinsIcon: {
     alignSelf: 'center',
-    marginVertical: 20,
+    marginVertical: 10,
   },
+  FilterIconContainer: {
+    flexDirection: 'row',
+    width: 66,
+    height: 32,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    borderRadius: 4,
+    marginBottom: 63,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  FilterIcon: {
+    width: 13.5,
+    height: 13.5,
+    marginRight: 5,
+  },
+  FilterText: {
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.palette.blue04,
+  },
+  DateFilterContainer: {
+    flexDirection: 'row',
+    backgroundColor: colors.inverseWhiteBlackColor,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    borderWidth: 1,
+    borderColor: colors.palette.greyD3D,
+    marginTop: 9,
+    marginRight: 23
+  },
+
+  DateFilterScreenContainer: {
+    paddingHorizontal: 16,
+    paddingTop: 24,
+  } as ViewStyle,
+
+  DateFromText: {
+    fontSize: 14,
+    lineHeight: 17,
+    color: colors.palette.black00
+  } as TextStyle,
+
+  DateToContainer: {
+    marginTop: 24
+  } as ViewStyle,
+
+
+
 })

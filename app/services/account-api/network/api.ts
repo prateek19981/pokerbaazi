@@ -147,6 +147,7 @@ import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
 import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
+import { GetCoinSummaryBBList } from '../api-invokes/get-coin-summary-bb-list'
 
 /**
  * Manages all requests to the API.
@@ -1195,4 +1196,12 @@ export class Api {
    */
   static async getTableList(payload): Promise<Types.APIResult> {
     return new GetTableList().invoke(payload)
-  }}
+  }
+
+  /**
+   * get coin summary BB list
+   */
+  static async getCoinSummaryBBList() {
+    return new GetCoinSummaryBBList().invoke()
+  }
+}

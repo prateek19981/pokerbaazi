@@ -137,7 +137,8 @@ export const userInitialData = {
   isUpdateUsernameLoading: false,
   isUpdateUsernameModalVisible: true,
   newUsername: '',
-  usernameErrorMessage: ''
+  usernameErrorMessage: '',
+  coinSummaryBBList: []
 }
 
 export const UserStoreData = {
@@ -213,7 +214,8 @@ export const UserStoreData = {
   isUpdateUsernameLoading: false,
   isUpdateUsernameModalVisible: true,
   newUsername: '',
-  usernameErrorMessage: ''
+  usernameErrorMessage: '',
+  coinSummaryBBList: []
 }
 
 export const KycStep = {

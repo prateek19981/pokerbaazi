@@ -10,6 +10,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { getQueryString } from '@utils'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { CoinSummaryFilterType } from '../../screens/cashier-coin-summary/cashier-coin-enquiry'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -488,13 +489,24 @@ export const UserModel = types
       }
     }),
 
-    postUserCoinSummary: flow(function* (screenId: string, startDate: string, endDate: string) {
+    postUserCoinSummary: flow(function* (screenId: string, filterParams: CoinSummaryFilterType) {
+      const {startDate, endDate, gameTypes, tournamentTypes, stakeFrom, stakeTo} = filterParams
       try {
         self.isLoadingCoinsEnquiry = true
         const params = [
           { key: 'from_date', value: startDate },
-          { key: 'to_date', value: endDate },
+          { key: 'to_date', value: endDate }
         ]
+        if(stakeFrom && stakeTo) {
+          params.push({key: 'stake_from', value: stakeFrom.toString()})
+          params.push({key: 'stake_to', value: stakeTo.toString()})
+        }
+        if(gameTypes?.length) {
+          params.push({key: 'game_types', value: gameTypes.join(",")});
+        }
+        if(tournamentTypes?.length) {
+          params.push({key: 'tournament_types', value: tournamentTypes.join(",")});
+        }
         const data = yield Api.postUserCoinsEnquiry(params)
         self.totalCoins = data.msg.totalCoins
         self.isLoadingCoinsEnquiry = false
@@ -506,6 +518,19 @@ export const UserModel = types
           defaultError: 'userCoinEnquiryFailed',
           sentryLogText: 'postUserCoinsEnquiry',
         })
+      }
+    }),
+
+    getCoinSummaryBBList: flow(function* () {
+      try{
+        const result = yield Api.getCoinSummaryBBList()
+        const data = result?.msg || {stakes: []}
+        self.coinSummaryBBList = data?.stakes || []
+        return data
+      }
+      catch(error) {
+        self.rootStore.showApiError({ error, defaultError: 'getCoinSummaryBBListFailed', sentryLogText: 'getCoinSummaryBBList' })
+        return false
       }
     }),
 

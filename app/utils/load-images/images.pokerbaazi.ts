@@ -812,5 +812,6 @@ export const images = {
   'poker_school_intro_bg': getSource(require('../../screens/poker-school-intro/assets/poker-school-intro-bg.png')),
   'poker_school_icon': getSource(require('../../screens/poker-school-intro/assets/poker-school-icon.png')),
   'arrow_right_circle': getSource(require('../../screens/cashier-withdraw-funds/assets/arrow-right-circle.webp')),
-  'withdraw_icon': getSource(require('../../screens/cashier-withdraw-funds/assets/withdraw-icon.webp'))
+  'withdraw_icon': getSource(require('../../screens/cashier-withdraw-funds/assets/withdraw-icon.webp')) ,
+  'filter_icon': getSource(require('../../screens/cashier-coin-summary/assets/filter.webp'))
 }

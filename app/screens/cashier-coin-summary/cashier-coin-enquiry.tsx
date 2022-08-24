@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
+  CustomImage,
   CustomSafeAreaView,
   CustomTouchableOpacity,
   GenericErrorLottie,
@@ -19,8 +20,18 @@ import CoinsAccumulated from './assets/coins-accumulated.svg'
 
 import { makeStyles } from './cashier-coin-enquiry.styles'
 import { useTheme } from '@theme'
+import { CoinFilterModal } from './components/coin-filter-modal/coin-filter-modal'
 
 export interface CashierCoinEnquiryProps {}
+
+export type CoinSummaryFilterType = {
+  startDate: string
+  endDate: string
+  gameTypes?: Array<number> 
+  tournamentTypes?: Array<number>, 
+  stakeFrom?: number, 
+  stakeTo?: number
+}
 
 const screenId = 'Cashier.CoinEnquiry'
 
@@ -33,10 +44,17 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
   const [endDate, setEndDate] = useState(formatDate(null, DATE_FORMAT.YYYY_MM_DD))
   const [isStartDatePickerVisible, setStartDatePickerVisibility] = useState(false)
   const [isEndDatePickerVisible, setEndDatePickerVisibility] = useState(false)
+  const [isFilterModalVisible, setIsFilterModalVisible] = useState(false)
+  
   const { postUserCoinSummary, totalCoins, isLoadingCoinsEnquiry } = rootStore.UserStore
 
+  const filterParams: CoinSummaryFilterType = {
+    startDate,
+    endDate
+  }
+
   useEffect(() => {
-    postUserCoinSummary(screenId, startDate, endDate)
+    postUserCoinSummary(screenId, filterParams)
   }, [])
 
   const hideStartDatePicker = () => {
@@ -45,17 +63,17 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
   const hideEndDatePicker = () => {
     setEndDatePickerVisibility(false)
-  }
+  }  
 
   const handleStartDateConfirm = (date) => {
-
     const selectedStartDate = formatDate(date, DATE_FORMAT.YYYY_MM_DD)
     hideStartDatePicker()
     const selectedEndDate = selectedStartDate > endDate ? selectedStartDate : endDate
     setEndDate(selectedEndDate)
     setStartDate(selectedStartDate)
-    postUserCoinSummary(screenId, selectedStartDate, selectedEndDate)
+    postUserCoinSummary(screenId, filterParams)
   }
+  
 
   const handleEndDateConfirm = (date) => {
 
@@ -64,8 +82,10 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
     const selectedStartDate = selectedEndDate < startDate ? selectedEndDate : startDate
     setEndDate(selectedEndDate)
     setStartDate(selectedStartDate)
-    postUserCoinSummary(screenId, selectedStartDate, selectedEndDate)
+    postUserCoinSummary(screenId, filterParams)
   }
+
+  const handleShowFilterModal = useRef(() => setIsFilterModalVisible(true)).current
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
@@ -88,14 +108,20 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
             </View>
           </View>
 
-          <Text style={totalCoins.length > 0 ? styles.DescriptionText : styles.ErrorDescriptionText}>
+          <Text style={totalCoins? styles.DescriptionText : styles.ErrorDescriptionText}>
             Select start and end date to view your accumulated coins
           </Text>
+          <CustomTouchableOpacity onPress={handleShowFilterModal} style={styles.FilterIconContainer}>
+            <CustomImage source={images['filter_icon']} tintColor={colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
+            <Text style={styles.FilterText}>
+              Filter
+            </Text>
+          </CustomTouchableOpacity>
         </View>
 
         <ScrollView style={styles.DetailsContainer} scrollEnabled={(Device.windowHeight <= 740)} showsVerticalScrollIndicator={false}>
           {isLoadingCoinsEnquiry ? (<LoadProgress visible={true} />) : (<>
-            {totalCoins.length > 0
+            {totalCoins
               ? <>
                 <CoinsAccumulated style={styles.CoinsIcon} />
                 <Text style={styles.CoinAccumulatedText}>
@@ -144,6 +170,14 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         maximumDate={new Date()}
         onConfirm={handleEndDateConfirm}
         onCancel={hideEndDatePicker}
+      />
+      <CoinFilterModal 
+        startDate={startDate} 
+        setStartDate={setStartDate} 
+        endDate={endDate} 
+        setEndDate={setEndDate} 
+        setFilterModalVisible={setIsFilterModalVisible} 
+        isFilterModalVisible={isFilterModalVisible} 
       />
     </CustomSafeAreaView>
 

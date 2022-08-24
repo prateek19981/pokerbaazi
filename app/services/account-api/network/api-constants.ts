@@ -92,6 +92,7 @@ export const API_PATH = {
   OFFLINE_IS_REBUY_ALLOWED: '/user/is-rebuy-allowed',
   RETRIEVE_WINNERS_DETAIL: '/v2/tournament/winner-detail',
   RETRIEVE_COINS_SUMMARY: '/user/coin',
+  GET_COIN_SUMMARY_BB_LIST: 'user/coin/filters',
   RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
   RETRIEVE_AMOUNT_SUGGESTION: '/user/payment/deposit-amount-suggestion',
   REDEEM_GIFT_CARD: '/user/voucher/redeem',
