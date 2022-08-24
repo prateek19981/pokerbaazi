@@ -11,6 +11,8 @@ import { useTheme } from '@theme'
 
 const filters = [
   { title: 'mySng', name: 'My Sit&Gos', key: 'mySng' },
+  { title: 'holdem', name: 'Hold\'em', key: 'holdem' },
+  { title: 'plo', name: 'PLO', key: 'plo' },
   { title: 'lowBuyIn', name: 'Low (<= ₹100)', key: 'lowBuyIn' },
   { title: 'midBuyIn', name: 'Mid (₹101-500)', key: 'midBuyIn' },
   { title: 'highBuyIn', name: 'High (> ₹500)', key: 'highBuyIn' },
@@ -79,6 +81,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       InteractionManager.runAfterInteractions(() => {
         if (['hyperTurbo', 'turbo'].includes(key) && newValue) {
           filterDetails.applyFilter({ hyperTurbo: false, turbo: false, [key]: newValue })
+        } else if (['holdem', 'plo'].includes(key) && newValue) {
+          filterDetails.applyFilter({ holdem: false, plo: false, [key]: newValue })
         } else {
           filterDetails.applyFilter({ [key]: newValue })
         }
