@@ -138,6 +138,8 @@ export class GameState {
   
   removeChips= true
 
+  setGameState = this.setState
+
   updatePlayerUserNotes(params) {
     Object.keys(params).forEach((key) => {
       this.playerUserNotes[key] = params[key]
