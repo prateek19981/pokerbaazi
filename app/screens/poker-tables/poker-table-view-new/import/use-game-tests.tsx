@@ -160,7 +160,7 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
       table && table.setShiftSeats(2)
 
     } catch (err) {
-      console.log(`Shift Seats: ${JSON.stringify({ err })}`)
+      Sentry.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
   }, [table])
 
