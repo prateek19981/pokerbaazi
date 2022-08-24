@@ -6,6 +6,7 @@ function processResetGameTable(this: TableConnector, response: any) {
     gameHandId: this.parseInt(response.classObj.playGroupId),
     timestamp: null
   }
+  const handId = { timestamp: null, message: '' }
 
   result.turnSeatId = null
   result.timestamp = response.classObj.timestamp
@@ -16,6 +17,8 @@ function processResetGameTable(this: TableConnector, response: any) {
   // Aniamtion events
   this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
   this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+
+  this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
   this.fireAnimationEvent('table-reset', result)
 }

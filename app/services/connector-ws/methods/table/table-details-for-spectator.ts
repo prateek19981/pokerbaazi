@@ -314,6 +314,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const finalTableDetails = getFinalTableDetails.call(this, response)
   const freeRollTourneyDetail = getFreeRollTourneyDetails.call(this, response)
   const shiftSeats = { userSeatId: null, timestamp: 0 }
+  const handId = { timestamp: null, message: '' }
 
   const { isFolded, isSitOut } = getUserState.call(this, response)
 
@@ -357,6 +358,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   shiftSeats.userSeatId = userSeatId
   shiftSeats.timestamp = response.classObj.timestamp
+
+  handId.message = userSeats.gameHandId ? `New Hand: ${userSeats.gameHandId}` : ''
 
   // Data events
   this.gameState.setState(gameState)
@@ -402,6 +405,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
   this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
+  this.fireAnimationEvent('table-zoom-update-hand-id', handId)
+
 }
 
 export default {
