@@ -23,7 +23,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 interface AppSettingsMainProps {}
 
-Logger.logsEnabled = false
+Logger.logsEnabled = true
 export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()

@@ -29,8 +29,11 @@ const DetailRow = (props) => {
 
   const { action, bet, position, username, userId } = props
   const backgroundColor = actionThemeColor(action)
-  
+
   const store = useStores()
+  const { handsHistory: { blinds } } = store.GamingHistoryStore
+  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+
   const navigation = useNavigation()
 
   const handlePress = () => {
@@ -54,7 +57,7 @@ const DetailRow = (props) => {
         <Text style={[styles.UserActionText, { backgroundColor }]}>{action}</Text>
       </View>
       <Chip height={12} width={12}/>
-      <Text style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)}</Text>
+      <Text style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)} ({store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})</Text>
     </View>
   )
 }
@@ -84,7 +87,7 @@ export const Detail = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
-  const { handHistoryDetail, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
+  const { handHistoryDetail, isHandHistoryDetailLoading, handsHistory } = rootStore.GamingHistoryStore
   const { flop, preFlop, river, turn } = handHistoryDetail
 
   return (

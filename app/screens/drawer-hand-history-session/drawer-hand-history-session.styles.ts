@@ -124,6 +124,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
+  BbInfoText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
   CardInfoDescText: {
     fontFamily: fonts.regular,
     fontSize: 10,

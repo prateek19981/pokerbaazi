@@ -19,9 +19,8 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, bigBlind, rit = false, lastItem = false } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
-
   const store = useStores()
   const navigation = useNavigation()
 
@@ -64,7 +63,7 @@ const HandRecord = props => {
         <OverlapCardHolder cards={[playerCards]} />
         <View>
           <View style={styles.AmountTextContainer}>
-            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)} <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text></Text>
             <SVG />
           </View>
           <Text style={styles.PostionText}>{getWinType()}</Text>
@@ -77,6 +76,7 @@ const HandRecord = props => {
 const HandRitRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
   const {
     playerCards,
@@ -90,13 +90,13 @@ const HandRitRecord = props => {
     openRoundTwo,
     roundOne,
     roundTwo,
+    bigBlind
   } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const animatedValue = useRef(new Animated.Value(0)).current
   const DATA = round === 1 ? roundOne : roundTwo
-
   const renderItem = useCallback(({ item, index }) => {
-    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} />
+    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} bigBlind={bigBlind}/>
   }, [])
 
   const getItemLayout = useCallback(
@@ -151,7 +151,7 @@ const HandRitRecord = props => {
           <OverlapCardHolder cards={[playerCards]} />
           <View>
             <View style={styles.AmountTextContainer}>
-              <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+              <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)} <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text></Text>
               <SVG />
               <AnimatedArrow />
             </View>
@@ -184,6 +184,8 @@ export const Summary = observer(() => {
   const roundTwo = handHistorySummaryList.filter(({ round }) => round === 2)
   const [openRoundOne, setRoundOne] = useState(false)
   const [openRoundTwo, setRoundTwo] = useState(false)
+  const { blinds } = handsHistory
+  const [sb, bb] = (blinds || '').split("/")
 
   const onPress = selectedRound => {
     if (selectedRound === 1) {
@@ -203,9 +205,10 @@ export const Summary = observer(() => {
           openRoundTwo={openRoundTwo}
           roundOne={roundOne}
           roundTwo={roundTwo}
+          bigBlind={bb}
         />
       ) : (
-        <HandRecord {...item} />
+        <HandRecord {...item} bigBlind={bb}/>
       )
     },
     [openRoundOne, openRoundTwo],
