@@ -51,7 +51,7 @@ export default class AsyncQueue extends Queue {
     try {
       // TODO: REMOVE THIS ONCE JOIN ROOM RESOLVED PROMISE NOT REACHING HERE
       this.timer = setTimeout(() => {
-        throw new Error('Timeout')
+        item.reject(new Error('Timeout'))
       }, 5000)
       this.pendingPromise = true
       const payload = await item.action()
