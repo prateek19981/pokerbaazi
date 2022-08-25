@@ -106,7 +106,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       visibility.value = 0
       tickCallback.current = callback
 
-      const rrr = await Promise.all([
+      await Promise.all([
         animateTiming(spinning, 1000 - DURATION.TIMING_HIDE, {
           duration: milliseconds,
           easing: Easing.linear,

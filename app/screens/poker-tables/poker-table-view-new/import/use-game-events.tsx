@@ -211,7 +211,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             return { seatId: user.seatId, balance }
           })
 
-          if (blocks.bankChips.current && blocks.userChips.current) {
+          if (blocks.bankChips?.current && blocks.userChips?.current) {
 
             const userChips = chipsRef?.current?.map(user => {
               const amount = store.PokerTables.getFormattedBalance(user.amount, gameState.state?.gameBigBlind, gameState.state?.isTourney)

@@ -164,13 +164,14 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setAvatar: (avatar: AvatarType | typeof RANDOM) => {
-      if (avatar === RANDOM) {
-        const allAvatars = ALL_AVATARS.filter(item => item !== avatarValueRef.current)
-        avatar = allAvatars[Math.round(Math.random() * (allAvatars.length - 1))] as AvatarType
-      }
-      if (imageRef.current && (avatar !== avatarValueRef.current)) {
-        avatarValueRef.current = avatar
-        imageRef.current?.setNativeProps({ source: avatars[avatar] })
+      // if (avatar === RANDOM) {
+      //   const allAvatars = ALL_AVATARS.filter(item => item !== avatarValueRef.current)
+      //   avatar = allAvatars[Math.round(Math.random() * (allAvatars.length - 1))] as AvatarType
+      // }
+      const avatarId = `0${avatar}`.slice(-2)
+      if (imageRef.current && (avatarId !== avatarValueRef.current)) {
+        avatarValueRef.current = avatarId as AvatarType
+        imageRef.current?.setNativeProps({ source: avatars[avatarId] })
       }
     },
 
