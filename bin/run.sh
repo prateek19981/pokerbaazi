@@ -8,6 +8,7 @@
 
 if [[ $1 == 'ios' ]]; then
   COMMAND='run-ios'
+  SET_ARCH='arch -x86_64'
 
   if [[ $2 == 'release' ]];
     then SCHEME='Release'
@@ -67,5 +68,5 @@ elif [[ $1 == 'android' ]]; then
 
 fi
 
-echo "npx react-native $COMMAND"
-eval "npx react-native $COMMAND"
+echo "$SET_ARCH npx react-native $COMMAND"
+eval "$SET_ARCH npx react-native $COMMAND"

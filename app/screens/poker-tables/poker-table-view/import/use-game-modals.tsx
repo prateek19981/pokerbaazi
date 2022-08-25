@@ -27,7 +27,7 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalHandId,
-  PokerModalRemoveChips
+  // PokerModalRemoveChips
 } from '../../poker-modals'
 import { ZoomModalBuyIn } from '../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { Device } from '@baazi-games/rn-utils-device'
@@ -95,7 +95,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
   const cachedModals = useMemo(() => (
     <>
       {config.ENABLED_MODALS.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
-      {config.ENABLED_MODALS.userActionRaise && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
+      {config.ENABLED_MODALS.userActionRaise && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} isTourney={isTourney} />}
       {config.ENABLED_MODALS.userActionAdvance && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {config.ENABLED_MODALS.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} />}
@@ -105,7 +105,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.userPostBlinds && !isTourney && !isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !isTourney && !isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
       {config.ENABLED_MODALS.pokerModalBuyIn && !isTourney && !isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
-      
+
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
       {config.ENABLED_MODALS.pokerModalDeal && isTourney && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}

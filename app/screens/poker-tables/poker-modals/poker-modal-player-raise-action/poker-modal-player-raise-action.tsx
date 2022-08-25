@@ -18,7 +18,7 @@ const POT_LABEL = `Pot`
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
-    const { table, onCloseModal } = props
+    const { table, isTourney, onCloseModal } = props
     const store = useStores()
 
     const isPLO = () => {
@@ -50,6 +50,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const raiseSliderRef = useRef(null)
     const raiseInputRef = useRef(null)
 
+    const updateRaiseValue = (value) => {
+      setRaiseValue(isTourney ? parseInt(value) : value)
+    }
+
     const setData = useRef((data) => {
       Logger.info('raise data', data)
       const { raise, callAmount } = data
@@ -69,7 +73,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         }
         prevSliderValue = 0
         step.current = 0.2 * (gameState.state?.gameBigBlind || 1)
-        setRaiseValue(min)
+        updateRaiseValue(min)
       }
       setCallAmount(callAmount)
     }).current
@@ -138,7 +142,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         modifiedValues = value
       }
 
-      setRaiseValue(modifiedValues)
+      updateRaiseValue(modifiedValues)
 
     }
 
@@ -152,16 +156,16 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         play('raiseBar').then(() => {})
         prevSliderValue = newValue
       }
-      setRaiseValue(newValue)
+      updateRaiseValue(newValue)
     }
 
     const onSliderIncrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue + (0.5 * gameState.state?.gameBigBlind)))
+      updateRaiseValue(validateRaiseValue(raiseValue + (0.5 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
     const onSliderDecrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue - (0.5 * gameState.state?.gameBigBlind)))
+      updateRaiseValue(validateRaiseValue(raiseValue - (0.5 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
@@ -214,7 +218,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       buttonStyle={styles.ButtonRaiseCommon}
                       titleStyle={styles.TableButtonTitle}
                       onPress={() => {
-                        setRaiseValue(value)
+                        updateRaiseValue(value)
                         play('raiseBar').then(() => {})
                       }}
                       disabled={disabled}

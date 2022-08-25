@@ -176,12 +176,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     (async () => {
-      if (store.isLobbyConnected && isFocused) {
+      if (store.isLobbyConnected) {
         await fetchData()
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected, isFocused])
+  }, [store.isLobbyConnected])
 
   useEffect(() => {
     if (applyFilters) {
