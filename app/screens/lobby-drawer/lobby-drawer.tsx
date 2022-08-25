@@ -128,13 +128,14 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         )}
         {Device.isSchool && (
           <>
-            <CustomTouchableOpacity
-              style={styles.Button}
-              onPress={() => onPressNavigateToScreen('Cashier')}
-            >
-              <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} />
-              <Text style={styles.MenuItemText}>Cashier</Text>
-            </CustomTouchableOpacity>
+            {/* TODO: revert when require cashier in school */}
+            {/* <CustomTouchableOpacity */}
+            {/*  style={styles.Button} */}
+            {/*  onPress={() => onPressNavigateToScreen('Cashier')} */}
+            {/* > */}
+            {/*  <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} /> */}
+            {/*  <Text style={styles.MenuItemText}>Cashier</Text> */}
+            {/* </CustomTouchableOpacity> */}
             <CustomTouchableOpacity
               style={styles.Button}
               onPress={() => onPressNavigateToScreen('PokerSchoolCourses')}

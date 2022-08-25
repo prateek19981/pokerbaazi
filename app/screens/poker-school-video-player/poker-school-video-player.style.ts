@@ -249,7 +249,7 @@ export const styles = StyleSheet.create({
     marginRight: 5,
   } as ViewStyle,
 
-  GameCardImage: { borderRadius: 8, overflow: 'hidden' } as ViewStyle,
+  GameCardImage: { borderRadius: 16, overflow: 'hidden' } as ViewStyle,
 
   GameCardImageContainer: { marginTop: 16 },
 

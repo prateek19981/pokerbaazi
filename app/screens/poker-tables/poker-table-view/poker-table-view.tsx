@@ -251,13 +251,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         table.setHideBlocker(true)
         let eventName
-        if (Device.isFree) {
+        if (Device.isFree || Device.isSchool) {
           eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
         } else {
           eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
         trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-        !Device.isFree && !gameState?.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
+        trackEventCleverTap(eventName, store.AuthStore)
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
 
