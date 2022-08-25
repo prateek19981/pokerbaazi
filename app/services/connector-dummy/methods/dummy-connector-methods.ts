@@ -1,0 +1,38 @@
+/** Game table requests **/
+
+export const LEAVE_SEAT_REQUEST = 'game.leave_Seat'
+export const TOPUP_LOAD_REQUEST = 'zoomlobby.topup_load'
+export const LOBBY_TOPUP_REQUEST = 'zoomlobby.topup'
+export const TOPUP_REQUEST = 'game.topup'
+export const SMILY_REQUEST = 'game.smily'
+export const SITOUT_REQUEST = 'zoomlobby.sitout'
+export const AUTO_POST_BB_REQUEST = 'game.auto_post_bb'
+export const PLAYER_NOTES_REQUEST = 'game.player_notes'
+export const ADVANCE_PLAYER_ACTION_REQUEST = 'game.advance_player_action'
+export const JOIN_GAME_REQUEST = 'game.join'
+export const ZOOM_LEAVE_GAME_REQUEST = 'zoomgame.leave_game'
+export const THROW_OBJECT = 'game.throw_object'
+export const POKER_ODDS = 'game.poker_odds'
+export const DEALER_CHAT = 'game.dealer_chat'
+
+/** Auto responses from server **/
+
+export const ROOM_DETAILS_REQUEST = 'lobby.room_details'
+export const GAME_INIT_REQUEST = 'game.game_init'
+export const SEAT_INFO_REQUEST = 'game.seatInfo'
+export const POT_INFO_REQUEST = 'game.potInfo'
+export const SEAT_REQUEST = 'game.seat'
+export const GAME_START_REQUEST = 'game.game_start'
+export const HOLE_CARDS_REQUEST = 'game.hole_cards'
+export const USER_TURN_REQUEST = 'game.user_turn'
+export const DEALER_CARDS_REQUEST = 'game.dealer_cards'
+export const WINNER_INFO_REQUEST = 'game.winnerInfo'
+export const CUMULATIVE_WINNER_INFO = 'game.cumulativeWinnerInfo'
+export const GAME_READY_REQUEST = 'game.game_ready'
+export const HAND_STRENGTH_REQUEST = 'game.hand_strength'
+export const PLAYER_INFO_REQUEST = 'game.player_info'
+export const SHOW_HOLE_CARDS_REQUEST = 'game.show_hole_cards'
+export const TABLE_QUIT_REQUEST = 'game.quit_table'
+export const TABLE_RESET = 'game.reset_data'
+export const ZOOM_LOBBY_PLAYER_STATUS = 'zoomlobby.player_status'
+export const ZOOM_LOBBY_QUIT = "zoomlobby.quit_game"
