@@ -1,4 +1,4 @@
-import CameraRoll from '@react-native-community/cameraroll'
+import { CameraRoll } from '@react-native-camera-roll/camera-roll'
 
 const save = (uri: string) => {
   return new Promise((resolve, reject) => {

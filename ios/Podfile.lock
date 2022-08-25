@@ -506,7 +506,7 @@ PODS:
   - react-native-branch (5.5.0):
     - Branch (= 1.43.1)
     - React-Core
-  - react-native-cameraroll (4.1.2):
+  - react-native-cameraroll (5.0.0):
     - React-Core
   - react-native-fbsdk-next (4.6.0):
     - React-Core
@@ -781,7 +781,7 @@ DEPENDENCIES:
   - react-native-biometrics (from `../node_modules/react-native-biometrics`)
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
   - react-native-branch (from `../node_modules/react-native-branch`)
-  - "react-native-cameraroll (from `../node_modules/@react-native-community/cameraroll`)"
+  - "react-native-cameraroll (from `../node_modules/@react-native-camera-roll/camera-roll`)"
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-mmkv (from `../node_modules/react-native-mmkv`)
@@ -978,7 +978,7 @@ EXTERNAL SOURCES:
   react-native-branch:
     :path: "../node_modules/react-native-branch"
   react-native-cameraroll:
-    :path: "../node_modules/@react-native-community/cameraroll"
+    :path: "../node_modules/@react-native-camera-roll/camera-roll"
   react-native-fbsdk-next:
     :path: "../node_modules/react-native-fbsdk-next"
   react-native-image-picker:
@@ -1170,7 +1170,7 @@ SPEC CHECKSUMS:
   react-native-biometrics: 3b95f2eb074d537d3a8b05d853c17778f6685c4a
   react-native-blur: 3e9c8e8e9f7d17fa1b94e1a0ae9fd816675f5382
   react-native-branch: a655936d3cb08e238ace630f7067a3a7058c06a5
-  react-native-cameraroll: 2957f2bce63ae896a848fbe0d5352c1bd4d20866
+  react-native-cameraroll: 4989cc00dda5e96a716befe0acfc76c31548d49f
   react-native-fbsdk-next: a0dd8905af573ec4d21b7bc398423ccaa2ce2b07
   react-native-image-picker: ebb7ad7f6ac50248989d6560e8aa07c412a32241
   react-native-mmkv: 1265a348a4711097ba29c8bcefd5971f48220f2b
