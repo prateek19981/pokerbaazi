@@ -216,10 +216,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
           </View>
           <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>
           <AnimatedTextInput animatedProps={balanceProps} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null}/>
-          <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef}/>
         </Animated.View>
       </AnimatedPress>
-      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION} />
+      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION}>
+        <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef}/>
+      </StatusLabels>
     </>
   )
 

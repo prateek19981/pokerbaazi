@@ -3,8 +3,8 @@ import Animated, { SharedValue, useAnimatedStyle, useSharedValue, interpolate, E
 
 import { cards, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-card.assets'
 import { styles, CARD_HEIGHT, CARD_WIDTH, DEAL_CARD_OFFSET_HORIZONTAL } from './block-deal-cards.styles'
-import { Device } from '@utils'
-import { CustomFastImage, FastImageProps } from '../../../../../components/custom-fast-image'
+// import { Device } from '@utils'
+import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
 import { StaticPoint } from '../../import/use-game-points'
 
 export interface BlockDealCardRef {
@@ -31,7 +31,7 @@ export interface BlockDealCardProps {
 
 export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
-const AnimatedImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<FastImageProps, unknown>)
+const AnimatedImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
 
 export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwardRef((props, ref) => {
   const {
@@ -71,27 +71,18 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   const to = from + speed + impositionOfCard
 
   const containerStyle = useAnimatedStyle(() => {
-    const centerY = positionY.value * -1
-    const centerX = positionX.value * -1
 
     const open = opening.value * seatOpen.value
-
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
-
     const scale = interpolate(open, [0, 0.5, 1], [0.4, 0, isUserCurrent.value ? 1.15 : 1], Extrapolate.CLAMP)
-
     const rotate = (open <= 0.5 ? dealAngle : 0)
-
     const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
-
     const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
-
     const angleOffset = (CARD_HEIGHT / 2) * scale
-
     const badgeY = 25 - (CARD_HEIGHT * scale) / 2
 
-    const translateY = centerY * (1 - move) + (open * badgeY)
-    const translateX = (centerX * (1 - move)) + offsetPointCard
+    const translateY = -1 * positionY.value * (1 - move) + (open * badgeY)
+    const translateX = -1 * positionX.value * (1 - move) + offsetPointCard
 
     return {
       opacity,

@@ -14,7 +14,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
 import { TinyCarousel } from '../../../tiny-carousel'
-import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+// import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { FlashList } from '@shopify/flash-list'
 
 const ITEM_HEIGHT = 108
@@ -67,7 +67,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
 
   return (
     <View style={styles.Container}>
-      {loaded || <LoadProgress visible={true} containerStyle={{ ...StyleSheet.absoluteFillObject, zIndex: 100, backgroundColor: '#FFFFFF' }} />}
+      {loaded || <LoadProgress visible={true} containerStyle={{ ...StyleSheet.absoluteFillObject }} />}
       <FlashList
         // isEmptyList={!list.length}
         // shouldAnimate={!isLoading && !isRefreshing}

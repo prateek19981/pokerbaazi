@@ -1196,8 +1196,9 @@ export const NewTableAnimationStory = () => {
     const hide = () => {
       Promise.all(
         blocks.players.current.getAll().map((player) => Promise.all([
-          player.getSeat().setVisibility(false, false),
           player.setVisibility(false),
+          player.getBountyChip().hide(false),
+          player.getSeat().setVisibility(false, false),
           player.getSeat().setVisibility(true),
           player.getStatus().hide(),
         ]))
@@ -1209,7 +1210,7 @@ export const NewTableAnimationStory = () => {
 
     }
     return (
-      <UseCase text="Reset  animation">
+      <UseCase text="Reset animation">
         <View style={styles.Column}>
           <Button
             title="Reset"

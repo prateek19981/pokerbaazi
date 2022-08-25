@@ -358,7 +358,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       />
     ])
 
-    return (<Animated.View pointerEvents={'none'} key={key} style={[styles.wrapper, values.style]}>{cards}</Animated.View>)
+    return (<Animated.View pointerEvents={'none'} key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
   })
 
   return (<>{components}</>)

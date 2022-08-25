@@ -1,4 +1,4 @@
-import React, { forwardRef, Ref, useRef, useImperativeHandle, useMemo } from 'react'
+import React, { forwardRef, Ref, useImperativeHandle } from 'react'
 import { TextInput } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps } from 'react-native-reanimated'
 import { images } from '@utils'

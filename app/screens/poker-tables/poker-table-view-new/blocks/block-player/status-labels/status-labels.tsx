@@ -70,6 +70,7 @@ export interface StatusLabelsProps {
   style?: StyleProp<ViewStyle>
   duration: DURATION_TYPE
   ref: Ref<StatusLabelsRef>
+  children?: React.ReactNode
 }
 
 const badges = [
@@ -295,6 +296,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       <AnimatedTextInput animatedProps={inputParallelProps} ref={inputParallelRef} style={[styles.Badge, parallelContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
       <AnimatedTextInput animatedProps={inputProps} ref={inputRef} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
+      {props.children}
     </Animated.View>
   )
 })

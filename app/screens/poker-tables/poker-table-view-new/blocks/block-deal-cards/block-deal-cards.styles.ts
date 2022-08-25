@@ -8,11 +8,12 @@ export const CARD_HEIGHT = 49 * Device.tableScale
 
 export const DEAL_CARD_OFFSET_HORIZONTAL = (CARD_WIDTH / 2)
 
-export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 20 * Device.tableScale
+export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 26 * Device.tableScale
 export const DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL = 12 * Device.tableScale
 
 export const styles = StyleSheet.create({
-  wrapper: {
+
+  Wrapper: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
     width: CARD_WIDTH,
