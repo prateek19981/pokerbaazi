@@ -1,6 +1,7 @@
 export * from '@baazi-games/rn-services-logger'
 export * from './connector-sfs'
 export * from './connector-ws'
+export * from './connector-dummy'
 export * from './reactotron'
 export * from './updater'
 export * from './juspay-payment'

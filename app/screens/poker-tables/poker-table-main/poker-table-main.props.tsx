@@ -9,7 +9,8 @@ export interface PokerTableMainProps {
         gameType?: number
         lobbyId?: number
         serverUrl?: string
-        isFromTourney?: false
+        isFromTourney?: false,
+        showTutorial?: false
       }[]
       blockerType?: any
     },

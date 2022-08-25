@@ -38,6 +38,7 @@ import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
 import { privateTableConfig } from './private-table-config'
+import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 
@@ -73,6 +74,8 @@ export const AppStaticConfigData = {
   freeAppConfig,
   responsibleGamingConfig,
   privateTableConfig,
+  tutorialConfig,
+  tutorialUsersData,
   myCareerConfig
 }
 
@@ -123,6 +126,8 @@ export const AppStaticConfigModel = types
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
+    tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
+    tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
     myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig)
   })
   .extend(withRootStore)
@@ -255,6 +260,10 @@ export const AppStaticConfigModel = types
 
           if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
+          if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
+
+          if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
+          
           if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
 
           if (homeConfig) {
