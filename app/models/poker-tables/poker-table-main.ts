@@ -9,6 +9,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNewModel } from './poker-table-view-new'
+import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 
 interface BetOptionValue {numerator:number, denominator:number}
 
@@ -152,7 +153,14 @@ const pokerTableMainActions = (self) => ({
       // Check if new table instance can be created
       if (!self.canJoinTables) return null
       // Create new table instance
-      const table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      
+      let table
+      if(tableInfo.showTutorial){
+        table = PokerTableViewTutorialModel.create(tableInfo)
+      }
+      else {
+        table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      }
       table.setNumberOfSeats(tableInfo.numberOfSeats)
       self.openTables.push(table)
       return table
@@ -399,8 +407,8 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel))),
-  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel)),
+  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel))),
+  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel)),
 }
 
 const pokerTableMainInstances = () => ({
