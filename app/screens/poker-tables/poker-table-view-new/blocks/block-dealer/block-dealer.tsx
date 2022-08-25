@@ -55,7 +55,7 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
   useImperativeHandle(ref, () => ({
 
     show: async (animated: boolean, seatId?: number) => {
-      if (seatId) { point.seatId = seatId }
+      if (seatId > -1) { point.seatId = seatId }
       await animateTiming(visibility, 1, animated && { duration: DURATION.DEALER_HIDE })
     },
 
