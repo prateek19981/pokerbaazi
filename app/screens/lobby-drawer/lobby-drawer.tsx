@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useRef, useEffect } from 'react'
-import { Linking, ScrollView, Text, View } from 'react-native'
+import { InteractionManager, Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { useDrawerStatus } from '@react-navigation/drawer'
 import { observer } from 'mobx-react-lite'
@@ -246,7 +246,9 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       </CustomTouchableOpacity>
       <CustomTouchableOpacity onPress={() => {
         navigation.dispatch(DrawerActions.closeDrawer())
-        navigation.navigate('AppDebug')
+        InteractionManager.runAfterInteractions(() => {
+          navigation.navigate('AppDebug')
+        })
       }}>
         <View style={styles.AppVersionContainer}>
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
