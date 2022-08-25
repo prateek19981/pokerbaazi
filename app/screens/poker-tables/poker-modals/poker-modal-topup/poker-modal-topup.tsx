@@ -421,7 +421,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
 
   const overrideTopUp = useRef(async () => {
     const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
-    const data = await table.c.getUserTopUpAvailability(currGameState.current.userSeatId, 1)
+    const data = await table.getUserTopUpAvailability(currGameState.current.userSeatId, 1)
     if (data.success) {
       updateModalUI(data)
     }
