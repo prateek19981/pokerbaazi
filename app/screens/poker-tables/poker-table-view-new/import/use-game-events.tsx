@@ -58,7 +58,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         ...blocks.chatBubble.current?.getAll().map(bubble => bubble.hide(animation)) as any []
       ])
 
-      await points.shiftSeats(seatId, animationType)
+      await points.shiftSeats(seatId, (animation && animationType) || null)
 
       table.setShiftSeats(2)
 
