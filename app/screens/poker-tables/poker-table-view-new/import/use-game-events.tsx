@@ -12,7 +12,7 @@ import { PokerTableView } from '../../../../models/poker-tables/poker-table-view
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 // import { DURATION_BLOCKS } from '../poker-table-view-new.config'
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
+// import { useGameState } from '../../poker-table-main/poker-table-main-state'
 // import { useGameState } from './use-game-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
