@@ -230,7 +230,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
               }
               barStyle={isDark ? 'light-content' : 'dark-content'}
             />
-            {!Device.isRelease && (
+            {!Device.isRelease && Device.isAndroid && (
               <View>
                 <ClevertapNativeDisplay />
               </View>

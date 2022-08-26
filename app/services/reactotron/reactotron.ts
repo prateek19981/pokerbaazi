@@ -221,7 +221,7 @@ export class Reactotron {
    */
   async setup(rootStore: RootStore) {
     // only run this in dev... metro bundler will ignore this block: 🎉
-    if (Device.isDebug) {
+    if (!Device.isDebug) {
       const config = {
         name: this.config.name || require('../../../package.json').name,
         host: this.config.host,

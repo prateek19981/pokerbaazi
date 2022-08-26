@@ -1,20 +1,32 @@
-import React, { FunctionComponent, useEffect, useRef } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
 import { Animated, View } from 'react-native'
 
-import { styles } from './pulsating-dot.styles'
+import { useTheme } from '@theme'
+
+import { makeStyles } from './pulsating-dot.styles'
 
 export interface PulsatingDotProps {
+  dotSize?: number,
+  dotColor?:number
+  pulseSize?: number
+  pulseColor?: number
 }
 
 export const Dot: FunctionComponent<PulsatingDotProps> = (props) => {
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { dotSize = 6, dotColor = colors.palette.white, pulseSize = 12, pulseColor = colors.palette.white03 } = props
+
   const activeScaleValue = useRef(new Animated.Value(1)).current
+
   useEffect(() => {
-    Animated.loop(
+    const animation = Animated.loop(
       Animated.sequence([
         Animated.timing(activeScaleValue, {
           duration: 650,
-          toValue: 2,
+          toValue: pulseSize / dotSize,
           useNativeDriver: true,
         }),
         Animated.timing(activeScaleValue, {
@@ -23,21 +35,39 @@ export const Dot: FunctionComponent<PulsatingDotProps> = (props) => {
           useNativeDriver: true,
         }),
       ]),
-    ).start()
+    )
+    animation.start()
+
+    return () => {
+      animation.stop()
+    }
+
   }, [])
+
+  const animatedStyle = useMemo(() => {
+    return {
+      dot: {
+        height: dotSize,
+        width: dotSize,
+        backgroundColor: dotColor,
+        borderRadius: dotSize
+      },
+      pulse: {
+        position: 'absolute',
+        height: dotSize,
+        width: dotSize,
+        backgroundColor: pulseColor,
+        borderRadius: dotSize,
+        transform: [{ scale: activeScaleValue }]
+      }
+    }
+  }, [dotSize, dotColor])
+
   return (
-    <>
-        <View style={styles.AnimatedActiveIndicatorView}>
-          <View style={styles.ActiveIndicator} />
-          <Animated.View
-            style={[
-              styles.ActiveIndicator,
-              styles.AnimatedActiveIndicator,
-              { transform: [{ scale: activeScaleValue }] },
-            ]}
-          />
-          </View>
-    </>
+    <View style={styles.Container}>
+      <View style={animatedStyle.dot} />
+      <Animated.View style={animatedStyle.pulse as any} />
+    </View>
   )
 }
 
