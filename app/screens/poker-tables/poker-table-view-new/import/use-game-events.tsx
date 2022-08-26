@@ -964,7 +964,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           .filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
           .map((info) => ({ ...info, cards: info.cards.map(normalizeCard) }))
 
-        await blocks.dealCards?.current?.dealCards(table.isActive, userSeats, params.userSeatId, setTableTabCards)
+        await blocks.dealCards?.current?.dealCards(table.isActive, userSeats, params.userSeatId)
         // await blocks.dealCards?.current?.openCards(table.isActive, userSeats, params.userSeatId, setTableTabCards)
 
       } else if (event === 'table-deal-cards-remove-cards') {
