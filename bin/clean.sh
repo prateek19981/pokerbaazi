@@ -28,6 +28,12 @@ eval "rm -rf node_modules"
 echo -e " - Cleaning pods"
 eval "rm -rf ios/Pods"
 
+echo -e " - Cleaning ios build"
+eval "rm -rf ios/build"
+
+echo -e " - Cleaning gradle"
+eval "rm -rf android/.gradle"
+
 echo -e " - Cleaning android build"
 eval "rm -rf android/app/build"
 eval "rm -rf android/build"

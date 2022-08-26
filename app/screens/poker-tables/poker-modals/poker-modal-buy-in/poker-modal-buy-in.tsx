@@ -478,11 +478,11 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       )
       let eventName
       if (Device.isFree) {
-        eventName = currGameState.current.isTourney
+        eventName = table?.isTourney
           ? TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN
           : TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN
       } else {
-        eventName = currGameState.current.isTourney
+        eventName = table?.isTourney
           ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN
           : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
       }

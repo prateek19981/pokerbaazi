@@ -42,20 +42,20 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   useEffect(() => {
     const usersBalance = gameState?.userSeats.map(user => {
-      const balance = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+      const balance = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, table.isTourney)
       return { seatId: user.seatId, balance }
     })
 
     if (blocks.moveChips.current) {
       const userChips = blocks.moveChips.current.currentChipsArr.current.map(user => {
-        const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, gameState?.isTourney)
+        const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, table.isTourney)
         return { ...user, amount }
       })
       const potsInfo = {
-        pots: [...blocks.moveChips.current.currentPots.current].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)),
-        potsRit: [...blocks.moveChips.current.currentPotsRit.current].map(potRit => store.PokerTables.getFormattedBalance(potRit, gameState?.gameBigBlind, gameState?.isTourney))
+        pots: [...blocks.moveChips.current.currentPots.current].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, table.isTourney)),
+        potsRit: [...blocks.moveChips.current.currentPotsRit.current].map(potRit => store.PokerTables.getFormattedBalance(potRit, gameState?.gameBigBlind, table.isTourney))
       }
-      const totalPotAmount = store.PokerTables.getFormattedBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
+      const totalPotAmount = store.PokerTables.getFormattedBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table.isTourney)
       const hideTotalPot = gameState?.gameTotalPotAmount === 0
 
       blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
@@ -148,7 +148,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
           // Formatting users balances
           const seats = params.userSeats.map(user => {
-            const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+            const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, table.isTourney)
             return { ...user, stake }
           })
           blocks.commonValues.current?.setZoomGame(params.isZoomGame)
@@ -164,34 +164,34 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         // Formatting users balances
         const seats = params.userSeats.map(user => {
-          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, table.isTourney)
           return { ...user, stake }
         })
 
         // Formatting pots amount
-        const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney))
-        const potsRit = [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney))
+        const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, table.isTourney))
+        const potsRit = [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, table.isTourney))
 
         // Formatting chips amount
         const userChips = params.gameChips.map(user => {
-          const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, gameState?.isTourney)
+          const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, table.isTourney)
           return { ...user, amount }
         })
 
         // Formatting total pot amount
-        const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
+        const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table.isTourney)
         const hideTotalPot = params.gameTotalPotAmount === 0
 
         // Setting seats with no player to cross or empty icon
         if (blocks.commonValues.current) {
           blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
-          blocks.commonValues.current.setTourney(gameState?.isTourney)
+          blocks.commonValues.current.setTourney(table.isTourney)
           blocks.commonValues.current.setZoomGame(gameState?.isZoomGame)
           blocks.commonValues.current.setAnonymousTable(gameState?.gameAnonymous)
           blocks.commonValues.current.setPLO6(gameState?.gameNumberOfCards === 6)
         }
 
-        if (gameState?.isTourney) {
+        if (table.isTourney) {
           blocks.bountyChips.current?.hide()
           modals.bounty.current?.setTournamentName(params.gameName)
         }
@@ -234,7 +234,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
         blocks.details.current?.setData(params)
 
-        table.getPlayerStats(gameState?.isTourney, params.userSeats.map(user => user.userId))
+        table.getPlayerStats(table.isTourney, params.userSeats.map(user => user.userId))
         // modals.removeChips?.current?.show(gameState)
 
       } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
@@ -298,12 +298,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.commonValues.current?.setCurrentUserSeated(true)
         }
 
-        const stake = store.PokerTables.getFormattedBalance(params.joinSeat.stake, gameState?.gameBigBlind, gameState?.isTourney)
+        const stake = store.PokerTables.getFormattedBalance(params.joinSeat.stake, gameState?.gameBigBlind, table.isTourney)
         const joinSeat = { ...params.joinSeat, stake }
 
         blocks.player.current?.show(time, joinSeat, gameState.userNotes)
 
-        table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
+        table.getPlayerStats(table.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
         if (params.status === 'allin' && gameState?.isAllInFold) {
@@ -326,7 +326,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.player.current?.hide(time, params.seatId)
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
-          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, table.isTourney)
           return { ...user, stake }
         })
 
@@ -337,21 +337,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.throwObjects?.current?.hide()
         points.shiftSeats(shiftSeatId, 0, true, true)
         const seats = params.seats.map(user => {
-          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, table.isTourney)
           return { ...user, stake }
         })
 
         blocks.player.current?.init(null, seats, gameState.userNotes, true)
       } else if (event === 'table-player-update') {
         const seats = params.seats.map(user => {
-          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, table.isTourney)
           return { ...user, stake }
         })
 
         blocks.player.current?.update(time, seats)
       } else if (event === 'table-zoom-players-show') {
         const seats = params.seats.map(user => {
-          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, table.isTourney)
           return { ...user, stake }
         })
 
@@ -377,7 +377,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-balance') {
 
         const userChips = params.betChipsInfo.map(user => {
-          const balance = store.PokerTables.getFormattedBalance(user.balance, gameState?.gameBigBlind, gameState?.isTourney)
+          const balance = store.PokerTables.getFormattedBalance(user.balance, gameState?.gameBigBlind, table.isTourney)
           return { ...user, balance }
         })
 
@@ -391,7 +391,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-update-balance') {
         const userChips = params.betChipsInfo.map(betChipUser => {
           const userCurrentBalance = gameState?.userSeats.find(user => user.seatId === betChipUser.seatId)?.stake || 0
-          const balance = store.PokerTables.getFormattedBalance(betChipUser.balance + userCurrentBalance, gameState?.gameBigBlind, gameState?.isTourney)
+          const balance = store.PokerTables.getFormattedBalance(betChipUser.balance + userCurrentBalance, gameState?.gameBigBlind, table.isTourney)
           return { ...betChipUser, balance }
         })
 
@@ -409,7 +409,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           }
         })
         const userChips = params.betChipsInfo.map(user => {
-          const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, gameState?.isTourney)
+          const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, table.isTourney)
           return { ...user, amount }
         })
 
@@ -424,12 +424,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-move-chips-update-pot-amounts') {
         blocks.moveChips.current.currentPots.current = params.gamePots ? [...params.gamePots] : []
         blocks.moveChips.current.currentPotsRit.current = params.gamePotsRit ? [...params.gamePotsRit] : []
-        const pots = params.gamePots ? [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)) : []
-        const potsRit = params.gamePotsRit ? [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)) : []
+        const pots = params.gamePots ? [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, table.isTourney)) : []
+        const potsRit = params.gamePotsRit ? [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, table.isTourney)) : []
 
         blocks.moveChips.current?.updatePotsAmounts(time, { pots, potsRit })
       } else if (event === 'table-move-chips-update-total-pot-amount') {
-        const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
+        const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table.isTourney)
         const hideTotalPot = params.gameTotalPotAmount === 0
         blocks.moveChips.current?.updateTotalPotAmount(totalPotAmount, hideTotalPot)
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
@@ -437,7 +437,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
         blocks.chatBubble.current?.show(params.chatMessage.seatId, message)
       } else if (event === 'table-emoji-show') {
-        if (params.showOnAllPlayers && gameState?.isTourney) {
+        if (params.showOnAllPlayers && table.isTourney) {
           gameState?.userSeats?.forEach(user => {
             blocks.emoji.current?.show(user.seatId, params.emojiId, params.emojiSeatId === gameState.userSeatId)
           })
@@ -447,7 +447,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-winner-show') {
         const winners = [...params.winnerInfo]
         params.winnerInfo = winners.map(winner => {
-          winner.winnerProfit = store.PokerTables.getFormattedBalance(winner.winnerProfit, gameState?.gameBigBlind, gameState?.isTourney)
+          winner.winnerProfit = store.PokerTables.getFormattedBalance(winner.winnerProfit, gameState?.gameBigBlind, table.isTourney)
           return winner
         })
         blocks.winner.current?.show(time, params.winnerInfo)

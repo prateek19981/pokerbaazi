@@ -957,6 +957,14 @@ const pokerTableViews = (self) => ({
   get isTableAllInFold() {
     return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
   },
+
+  get isTourney() {
+    return ![LOBBY_ID.CASH_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
+  },
+
+  get isZoom() {
+    return LOBBY_ID.ZOOM_GAME === self.lobbyId
+  }
 })
 
 export const PokerTableViewNewModel = types
