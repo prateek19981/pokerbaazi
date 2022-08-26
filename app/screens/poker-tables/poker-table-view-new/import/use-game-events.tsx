@@ -573,12 +573,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           sharedComponents.tabs.current?.hideTabCards(table.tableIndex, null)
           sharedComponents.tabs.current?.toggleTabTimer(table.tableIndex, false, 0)
           // blocks.timing.current?.hideExtraTimer()
-          await blocks.timeExtra.current?.hide(table.isActive)
-          await blocks.dealer.current?.getByIndex().hide(table.isActive)
           modals.handStrengthMeter.current?.hide()
           modals.reJoin.current?.hide()
           modals.zoomBuyIn.current?.hide()
           modals.findingOpponents.current?.hide()
+
+          await blocks.timeExtra.current?.hide(table.isActive)
+          await blocks.dealer.current?.getByIndex().hide(table.isActive)
+
         }
       } else if (event === 'table-spinner-timing-show') {
         if (params.spinnerInfo.timerTime === 0) return
