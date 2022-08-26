@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Button } from '@components'
 import { colors } from '@theme'
@@ -160,7 +160,7 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
       table && table.setShiftSeats(2)
 
     } catch (err) {
-      console.log(`Shift Seats: ${JSON.stringify({ err })}`)
+      Sentry.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
   }, [table])
 

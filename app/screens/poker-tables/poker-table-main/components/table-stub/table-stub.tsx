@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { InteractionManager, StyleSheet, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
 import { CustomFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity } from '@components'
@@ -16,7 +16,11 @@ export const TableStub: React.FunctionComponent = () => {
   const navigation = useNavigation()
 
   const onButtonPress = useRef(() => {
-    navigation.navigate('HomeNavigator')
+    setTimeout(() => {
+      InteractionManager.runAfterInteractions(() => {
+        navigation.navigate('HomeNavigator')
+      })
+    }, 0)
   }).current
 
   return (

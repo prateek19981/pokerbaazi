@@ -29,6 +29,7 @@ export interface BlockWinnerRef {
 
 const VISIBILITY_SCALE = 0.75
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+const ReanimatedLottieView = Animated.createAnimatedComponent(CustomLottieView)
 
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
@@ -59,6 +60,14 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       ],
     }
   })
+
+  const lottieStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        { scale: theButton.value ? 0.96 : 1.15 }
+      ],
+    }
+  }, [])
 
   const backerStyle = useAnimatedStyle(() => {
     return {
@@ -97,7 +106,10 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
       theButton.value = isWinTheButton
 
-      lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(isWinTheButton ? lottieWinButton : lottieWinNormal) })
+      lottieRef.current?.setNativeProps({
+        sourceJson: JSON.stringify(isWinTheButton ? lottieWinButton : lottieWinNormal),
+        style: isWinTheButton ? {} : { transform: [{ scale: 1.25 }] },
+      })
 
       point.seatId = seatId
 
@@ -133,8 +145,8 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   return (
     <Animated.View animatedProps={containerProps} style={[styles.Container, containerStyle]} pointerEvents={'none'}>
       <AnimatedTextInput style={styles.Amount} animatedProps={amountProps} editable={false} underlineColorAndroid={null}/>
-      <ReanimatedFastImage style={[backerStyle, styles.Backer]} resizeMode={'contain'} source={images['image_winner_top_glow']} />
-      <CustomLottieView style={styles.LottieContainer} ref={lottieRef} source={undefined} loop={true} />
+      <ReanimatedFastImage style={[styles.Backer, backerStyle]} resizeMode={'contain'} source={images['image_winner_top_glow']} />
+      <ReanimatedLottieView style={[styles.LottieContainer, lottieStyle]} ref={lottieRef} source={undefined} loop={true} />
     </Animated.View>
   )
 

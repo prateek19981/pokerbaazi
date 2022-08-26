@@ -188,6 +188,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
           isUnderline && styles.Underline,
           isUnderline && { borderBottomColor: color },
         ]}
+        autoCompleteType={null}
         inputStyle={[styles.Input, style]}
         inputContainerStyle={styles.InputContainer}
         underlineColorAndroid={colors.palette.transparent}

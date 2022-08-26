@@ -99,7 +99,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         {
           text: "Lobby",
           style: "default",
-          onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
+          onPress: () => {
+            navigation.navigate('HomeNavigator', {
+              screen: 'HomeCashGames',
+              params: {
+                gameListType: GAME_LIST_TYPE.CASH_GAME,
+                from: 'PokerTable',
+              }
+            })
+          }
         }
       ]
     )

@@ -79,7 +79,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         [0, 1],
         [
           DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
-          interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
+          isUserCurrent.value * interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
         ]
       )
 
@@ -100,7 +100,9 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   })
 
   useImperativeHandle(ref, () => ({
+
     dealCards: (animation, userSeats = [], userCurrentSeatId, onFinished) => {
+
       const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
 
       if (!seatIds.length) return null
@@ -134,13 +136,13 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
           const coords = getPointCoordinates(
             point.params.value,
-            point.points.seatShiftActual,
-            point.points.seatShiftTarget,
-            point.points.seatShiftTimeline,
-            point.points.spreadingTimeline,
+            points.seatShiftActual,
+            points.seatShiftTarget,
+            points.seatShiftTimeline,
+            points.spreadingTimeline,
           )
 
-          if (!cardRef || !point) return
+          // if (!cardRef || !point) return
 
           cardRef.setCard('CB')
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
@@ -155,9 +157,11 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         dealing.value = 1
         end()
       }
+
     },
 
     openCards: async (animation = true, userSeats = [], userCurrentSeatId = -1, onFinished) => {
+
       if (opening.value) return
 
       const duration = DURATION.DEAL_CARDS_OPEN + DURATION.DEAL_CARDS_OPEN
@@ -166,18 +170,23 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
         const seat = seatValues[info.seatId]
 
-        if (!seat) return
+        // if (!seat) return
 
         if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) {
           seat.isUserCurrent.value = 1
         }
 
+        const numberOfCards = info.cards.length
+        const numberOfBacks = info.cards.filter((card) => (card === 'CB')).length
+        if (numberOfCards === numberOfBacks)
+          return
+
+        seat.open.value = 1
+        seat.visible.value = 1
+
         info.cards.forEach((card, index) => {
 
-          if (card === 'CB') return
-
-          seat.open.value = 1
-          seat.visible.value = 1
+          // if (card === 'CB') return
 
           const cardId = info.seatId + index * points.numberOfSeats
           const cardRef = cardRefs.current[cardId]
@@ -185,13 +194,13 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
           const coords = getPointCoordinates(
             point.params.value,
-            point.points.seatShiftActual,
-            point.points.seatShiftTarget,
-            point.points.seatShiftTimeline,
-            point.points.spreadingTimeline,
+            points.seatShiftActual,
+            points.seatShiftTarget,
+            points.seatShiftTimeline,
+            points.spreadingTimeline,
           )
 
-          if (!cardRef || !point) return
+          // if (!cardRef || !point) return
 
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
         })
@@ -205,7 +214,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             const cardId = info.seatId + index * points.numberOfSeats
             const cardRef = cardRefs.current[cardId]
 
-            if (!cardRef) return
+            // if (!cardRef) return
 
             cardRef.setCard(card)
           })
@@ -226,6 +235,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     bump: async (animate = true, userSeats = []): Promise<void> => {
+
       const duration = 1000
       const delay = DURATION.BANK_CHIPS_WIN * 0.6
 
@@ -240,9 +250,11 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           await animateTiming(seat.scaleProgress, 1, animate && { delay, duration, easing: Easing.bounce })
         })
       )
+
     },
 
     removeCards: (animation = true, seatId: number) => {
+
       const duration = DURATION.DEAL_CARDS_REMOVE
       const seat = seatValues[seatId]
 
@@ -260,9 +272,11 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.visible.value = 0
         end()
       }
+
     },
 
     reset: async (animation = true) => {
+
       const duration = DURATION.RESET
       await Promise.all(
         seatValues.map((seat) => new Promise<void>((resolve) => {
@@ -286,6 +300,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       )
       dealing.value = 0
       opening.value = 0
+
     },
 
     dimCards: (animation = true, seatId) => {
@@ -358,7 +373,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       />
     ])
 
-    return (<Animated.View pointerEvents={'none'} key={key} style={[styles.wrapper, values.style]}>{cards}</Animated.View>)
+    return (<Animated.View pointerEvents={'none'} key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
   })
 
   return (<>{components}</>)

@@ -20,6 +20,7 @@ import { GameVariants } from '@constants'
 
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { makeStyles } from './home-cash-games-item-modal.styles'
+import { FlashList } from '@shopify/flash-list'
 
 const arrFilters = [
   // { title: 'Heads Up', key: 'headsUp' },
@@ -118,6 +119,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
 
+      navigation.goBack()
+
+      // InteractionManager.runAfterInteractions(() => {
       navigation.navigate('PokerTableMain', {
         openTableIds: [item && {
           id: item.id,
@@ -133,10 +137,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         }],
         disableAnimation: true,
       })
-
-      InteractionManager.runAfterInteractions(() => {
-        navigation.goBack()
-      })
+      // })
     }
   }
 
@@ -243,9 +244,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       return (
         <>
           <View style={styles.ListContainer}>
-            <FlatList
+            <FlashList
               ref={scrollViewRef}
-              contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
+              estimatedItemSize={ITEM_HEIGHT}
+              // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
               style={styles.FlatListStyle}
               data={itemTables}
               bounces={true}
@@ -257,7 +259,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               ListFooterComponent={() => <View style={styles.FooterContainer} />}
               keyExtractor={item => item.id.toString()}
               extraData={item}
-              getItemLayout={getItemLayout}
+              // getItemLayout={getItemLayout}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
                   <Text style={styles.TextCaption}>

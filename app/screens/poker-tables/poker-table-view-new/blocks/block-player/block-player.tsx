@@ -164,13 +164,14 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setAvatar: (avatar: AvatarType | typeof RANDOM) => {
-      if (avatar === RANDOM) {
-        const allAvatars = ALL_AVATARS.filter(item => item !== avatarValueRef.current)
-        avatar = allAvatars[Math.round(Math.random() * (allAvatars.length - 1))] as AvatarType
-      }
-      if (imageRef.current && (avatar !== avatarValueRef.current)) {
-        avatarValueRef.current = avatar
-        imageRef.current?.setNativeProps({ source: avatars[avatar] })
+      // if (avatar === RANDOM) {
+      //   const allAvatars = ALL_AVATARS.filter(item => item !== avatarValueRef.current)
+      //   avatar = allAvatars[Math.round(Math.random() * (allAvatars.length - 1))] as AvatarType
+      // }
+      const avatarId = `0${avatar}`.slice(-2)
+      if (imageRef.current && (avatarId !== avatarValueRef.current)) {
+        avatarValueRef.current = avatarId as AvatarType
+        imageRef.current?.setNativeProps({ source: avatars[avatarId] })
       }
     },
 
@@ -216,10 +217,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
           </View>
           <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>
           <AnimatedTextInput animatedProps={balanceProps} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null}/>
-          <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef}/>
         </Animated.View>
       </AnimatedPress>
-      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION} />
+      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION}>
+        <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef}/>
+      </StatusLabels>
     </>
   )
 

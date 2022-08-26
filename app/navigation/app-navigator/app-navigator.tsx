@@ -3,7 +3,6 @@ import { StatusBar, Text, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import { createAppNativeStackNavigator } from './app-native-stack'
 import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 
@@ -39,7 +38,7 @@ export const canExit = (route: string) => exitRoutes.includes(route)
 const lightBlurType = Device.isIOS ? "xlight" : "light"
 const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
-const MainStack = createAppNativeStackNavigator()
+const MainTabs = createBottomTabNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
@@ -49,7 +48,6 @@ const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
 const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
-const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
@@ -625,19 +623,25 @@ const MainStackNavigator = observer((props) => {
   else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
 
   return (
-    <MainStack.Navigator initialRouteName={'AppDebug'} screenOptions={{ headerShown: false }} {...props}>
+    <MainTabs.Navigator
+      screenOptions={{ lazy: false, headerShown: false }}
+      detachInactiveScreens={false}
+      backBehavior={'history'}
+      tabBar={() => null}
+      {...props}
+    >
       {!Device.isRelease && <>
-        <MainStack.Screen name='AppDebug' component={Screens.AppDebug} options={styles.mainScreenConfig}/>
-        <MainStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/>
+        <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
+        <MainTabs.Screen name='Storybook' component={Storybook} />
       </>}
       {!store.AuthStore.isLoggedIn ? (
-        <MainStack.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} options={styles.fadeScreenConfig}/>
+        <MainTabs.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} />
       ) : (<>
-        <MainStack.Screen name='HomeNavigator' component={stackNavigatorComponent} options={styles.mainScreenConfig}/>
-        <MainStack.Screen name='PokerTableMain' component={Screens.PokerTableMain} options={styles.mainScreenConfig}/>
+        <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
+        <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
       </>
       )}
-    </MainStack.Navigator>
+    </MainTabs.Navigator>
   )
 })
 

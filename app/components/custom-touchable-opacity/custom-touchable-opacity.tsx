@@ -57,7 +57,7 @@ export const CustomTouchableOpacity = forwardRef((props:CustomTouchableOpacityPr
   }
 
   if (isAnimated) {
-    return (<AnimatedCustomTouchableOpacity ref={ref} activeOpacity={activeOpacity} onPress={onPress && onPressDebounce} {...rest}/>)
+    return (<AnimatedCustomTouchableOpacity ref={ref} activeOpacity={activeOpacity} onPress={onPress && onPressDebounce} delayPressIn={0} {...rest}/>)
   }
-  return (<TouchableOpacity ref={ref} activeOpacity={activeOpacity} onPress={onPress && onPressDebounce} {...rest}/>)
+  return (<TouchableOpacity ref={ref} activeOpacity={activeOpacity} onPress={onPress && onPressDebounce} delayPressIn={0} {...rest}/>)
 })

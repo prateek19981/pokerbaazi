@@ -1,8 +1,8 @@
-import React, { memo } from 'react'
+import React, { memo, ReactNode } from 'react'
 import { StatusBar, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { palette, commonStyles, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -118,7 +118,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const getRightComponent = () => (
     <View style={styles.ContainerRight}>
-      {rightComponent}
+      {rightComponent as ReactNode}
     </View>
   )
 

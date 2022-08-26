@@ -6,6 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomWidth: 0,
     paddingHorizontal: 21,
     backgroundColor: colors.headerColor,
+    minHeight: 100,
   } as ViewStyle,
 
   ContainerRight: {

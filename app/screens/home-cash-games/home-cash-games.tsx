@@ -74,7 +74,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isFetchingData, setFetchingData] = useState(true)
+  // const [isFetchingData, setFetchingData] = useState(true)
 
   const tooltipRef = useRef(null)
 
@@ -174,7 +174,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     (async () => {
       if (store.isLobbyConnected && isFocused) {
         await fetchData()
-        setFetchingData(false)
+        // setFetchingData(false)
       }
     }) ()
   }, [store.isLobbyConnected, isFocused])
@@ -255,7 +255,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             />
           ) : (
               <CashGameList
-                isLoading={isFetchingData || isLoading}
+                isLoading={isLoading}
                 isRefreshing={isRefreshing}
                 list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
                 onRefresh={onRefresh}
@@ -269,7 +269,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           )}
         </View>
       </CustomImageBackground>
-      {!isFetchingData &&
+      {!isLoading &&
         store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled &&
         <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
 

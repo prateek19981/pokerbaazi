@@ -224,7 +224,7 @@ const ZoomModalBuyInComponent = memo(
                   ref={inputRef}
                   style={styles.BuyInInput}
                   onChangeText={changeText}
-                  onBlur={validateBuyInAmount}
+                  onBlur={() => validateBuyInAmount()}
                   keyboardType={'number-pad'}
                   maxLength={7}
                   returnKeyType={'done'}

@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: TIMING_WIDTH * 0.5,
+    fontSize: 25,
     includeFontPadding: false,
     textAlign: 'center',
   },
