@@ -115,7 +115,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 66,
     height: 32,
     borderWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.grey9E : colors.palette.blue04,
     borderRadius: 4,
     marginBottom: 63,
     justifyContent: 'center',
@@ -129,7 +129,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FilterText: {
     fontSize: 12,
     lineHeight: 16,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.grey9E : colors.palette.blue04,
   },
   DateFilterContainer: {
     flexDirection: 'row',
@@ -157,7 +157,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DateToContainer: {
     marginTop: 24
   } as ViewStyle,
-
-
 
 })

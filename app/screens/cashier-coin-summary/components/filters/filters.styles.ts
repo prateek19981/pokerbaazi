@@ -4,7 +4,8 @@ import { StyleSheet, TextStyle, ViewStyle } from "react-native";
 export const styles = StyleSheet.create({
     BlindContainer: {
         paddingHorizontal: 16,
-        paddingTop: 24
+        paddingTop: 24,
+        height: "100%"
     } as ViewStyle,
 
     BlindFromText: {
@@ -27,6 +28,7 @@ export const styles = StyleSheet.create({
     DropDownContentContainer: {
         borderWidth: 1,
         borderColor: colors.palette.greyE9E,
+        maxHeight: 294
     } as ViewStyle,
 
     DropDownContainer: {
