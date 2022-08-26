@@ -303,6 +303,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopRightRadius: CARD_BORDER_RADIUS,
   } as ImageStyle,
 
+  PlayingCountContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
   PlayingIconWrapper: {
     backgroundColor: colors.palette.green35,
     height: 18,

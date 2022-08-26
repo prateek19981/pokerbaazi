@@ -56,7 +56,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    minHeight: 24
+    minHeight: 24,
+    width: 110
   } as ViewStyle,
 
   LeftTextStatus: {
@@ -64,10 +65,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,
-
-  DataSection: {
-    flex: 2.2,
-  } as ViewStyle,
 
   DepositCodeContainer: {
     flex: 1.4,

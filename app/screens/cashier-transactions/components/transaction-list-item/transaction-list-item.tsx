@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Text, View } from 'react-native'
 
 import { CardView, CustomButton, CustomTouchableOpacity } from '@components'
-import { addCommasToNumber, addKLCToNumber, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, TransactionType } from '@constants'
-import { fonts, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -143,7 +143,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
           <Text numberOfLines={1} style={styles.RightText}>{getFormattedDate(transaction.date, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</Text>
         </View>
         <View style={styles.CardContent}>
-          <View style={styles.DataSection}>
+          <View>
             <Text numberOfLines={1} style={styles.LeftTextType}>{transaction.subType}</Text>
             <CustomTouchableOpacity
               disabled={!statusConfig.isStatusTouchable || !transaction.isFraud}
@@ -162,20 +162,22 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               isStatusDetailVisible={isStatusDetailVisible}
               onPress={handleViewDetailsOnPress}
             />
-            {
+          </View>
+
+          <View>
+            <View style={styles.AmountContainer}>
+              {isReward ? <RewardsStar width={14} height={14} /> : null}
+              <Text style={isReward ? styles.RewardBalanceText : styles.BalanceText}>
+                {'\u20B9'}{convertNumberToCommasKLC(transaction.amount, false, true)}
+              </Text>
+            </View>
+            { 
               (statusConfig.showRevert && !transaction.isFraud) &&
               <CustomButton
                 onPress={() => onRevertPress(transaction.transId)}
                 title={'Revert'}
               />
             }
-          </View>
-
-          <View style={styles.AmountContainer}>
-            {isReward ? <RewardsStar width={14} height={14} /> : null}
-            <Text style={isReward ? styles.RewardBalanceText : styles.BalanceText}>
-              {'\u20B9'}{convertNumberToCommasKLC(transaction.amount, false, true)}
-            </Text>
           </View>
         </View>
         {

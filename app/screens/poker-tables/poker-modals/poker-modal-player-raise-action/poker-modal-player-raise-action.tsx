@@ -16,7 +16,7 @@ const POT_LABEL = `Pot`
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
-    const { table, isTourney, onCloseModal } = props
+    const { table, onCloseModal } = props
     const store = useStores()
 
     const isPLO = () => {
@@ -49,7 +49,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const raiseInputRef = useRef(null)
 
     const updateRaiseValue = (value) => {
-      setRaiseValue(isTourney ? parseInt(value) : value)
+      setRaiseValue(table?.isTourney ? parseInt(value) : value)
     }
 
     const setData = useRef((data) => {

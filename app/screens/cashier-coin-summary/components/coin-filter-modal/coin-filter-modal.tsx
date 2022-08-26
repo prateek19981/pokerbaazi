@@ -3,7 +3,7 @@ import {View, Text} from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomButton, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
-import { images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { FilterList } from './filter-list'
 import { BlindsFilter } from '../filters/blinds'
 import { GameTypeFilter } from '../filters/gameType'
@@ -48,12 +48,24 @@ export const CoinFilterModal = observer((props: CoinFilterModal) => {
         getCoinSummaryBBList()
     } ,[])
 
+    const filterBlindList = () => {
+        const tempPickerItems = coinSummaryBBList.length ? coinSummaryBBList.map(item => convertNumberToCommasKLC(item.bigBlind)) : []
+        const sortedPickerItems = tempPickerItems.sort()
+        const uniqueFilterItem = {}
+        if(tempPickerItems?.length){
+            for(let i = 0; i< sortedPickerItems?.length; i++) {
+                uniqueFilterItem[sortedPickerItems[i]] = true
+            }
+        }
+        const filteredItemList = Object.keys(uniqueFilterItem)?.length ? Object.keys(uniqueFilterItem) : []
+        setBlindsList(filteredItemList)
+    }
+
     useEffect(() => {
         if(coinSummaryBBList) {
-            const tempPickerItems = coinSummaryBBList.length ? coinSummaryBBList.map(item => item.bigBlind) : []
-            setBlindsList(tempPickerItems)
+            filterBlindList()
         }
-    }, [coinSummaryBBList])    
+    }, [coinSummaryBBList])
 
     const filterMapping = {
         [FILTERS.GAME_TYPE]: {

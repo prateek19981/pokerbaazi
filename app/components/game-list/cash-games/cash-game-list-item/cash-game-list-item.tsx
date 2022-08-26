@@ -38,16 +38,17 @@ const DataItem = (props:any) => {
     return (
       <View style={containerStyle}>
         <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
-        <View style={{ flexDirection: 'row' }}>
+        <View style={styles.PlayingCountContainer}>
           <Text style={styles.ContentValue}>{value}</Text>
-          { showActiveTableBadge
-            ? (
+          {
+            showActiveTableBadge
+              ? (
                 <View style={styles.PlayingIconWrapper} >
                   <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
                   <Text style={styles.PlayingIconValue}>{activeTableCount}</Text>
                 </View>
-              )
-            : null
+                )
+              : null
           }
         </View>
         <Text style={styles.ContentText}>{label}</Text>
@@ -69,7 +70,7 @@ const GameTypeBadge = (props:any) => {
 
 const LeaderBoardActiveBadge = (props:any) => {
   const { styles } = props
-  const gradient = [colors.palette.green2FC, colors.palette.green44A]
+  const gradient = [colors.palette.green44A, colors.palette.green2FC]
   return (
     <CustomGradient
       colors={gradient}

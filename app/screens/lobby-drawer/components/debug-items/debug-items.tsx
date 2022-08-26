@@ -1,9 +1,7 @@
-import { Text, NativeModules } from 'react-native'
+import { Text } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-
-
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
@@ -20,7 +18,7 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const {setDefaultIcon, setNewIcon} = UpdateAppIcon
+  const { setDefaultIcon, setNewIcon } = UpdateAppIcon
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig } = store.AppStaticConfigStore
 
@@ -38,21 +36,16 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
   }).current
 
   const onChangeIconPress = async () => {
-    let res: {[key: string]: any} | null = null
-    res = imageChanged ? await setDefaultIcon() : await setNewIcon()
-    if(res?.error && !res?.data){
-      return store.ToasterStore.showSnackbar({
-        status: SnackbarStatus.ERROR, 
-        error: res?.error,
-        translate: false 
-      })
+    const res: {[key: string]: any} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
+    if (res?.error && !res?.data) {
+      return store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
     }
     return setImagechanged(!imageChanged)
   }
 
   const onPressPokerSchoolIntro = () => {
     navigateToScreen('PokerSchoolIntro', {})
-  }  
+  }
 
   const onPressMoM3 = () => {
     store?.AppStateStore?.isM0M3User

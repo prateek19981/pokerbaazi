@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomButton, CustomImage, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, images, trackCustomEventFirebase, TRACK_EVENTS, transformDateTime } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, TRACK_EVENTS, transformDateTime } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -596,10 +596,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       isVisible={isTDSDialogOpen}
       setIsVisible={(status: boolean) => { store.WithDrawStore.toggleTDSDialog(status) }}
       data={[
-        { info: 'Amount Eligible Without Tax', value: addCommasToNumber(nonTaxableAmount) },
-        { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
-        { info: `Fee Deductions @${feePercentage}%`, value: addCommasToNumber(fee) },
-        { info: `TDS on winnings @${tdsPercentage}%`, value: addCommasToNumber(tds) },
+        { info: 'Amount Eligible Without Tax', value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, false, nonTaxableAmount % 1 == 0 ? false : true)) },
+        { info: 'Taxable Amount', value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, false, taxableAmount % 1 == 0 ? false : true)) },
+        { info: `Fee Deductions @${feePercentage}%`, value: addCommasToNumber(fixedToDecimal(fee, 2, false, fee % 1 == 0 ? false : true)) },
+        { info: `TDS on winnings @${tdsPercentage || 30}%`, value: addCommasToNumber(fixedToDecimal(tds, 2, false, tds % 1 == 0 ? false : true)) },
       ]}
       onConfirm={onTdsProceed}
       netPayAmount={addCommasToNumber(amount)}

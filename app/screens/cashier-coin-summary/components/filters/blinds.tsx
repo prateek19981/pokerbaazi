@@ -4,6 +4,7 @@ import DropDownPicker from 'react-native-dropdown-picker';
 import { observer } from 'mobx-react-lite';
 
 import { styles } from './filters.styles';
+import { CustomTouchableOpacity } from '@components';
 
 type FilterItem = {
     value: string,
@@ -13,9 +14,9 @@ type FilterItem = {
 type FilterProps = {
     blinds: Array<string>
     fromValue: string,
-    setFromValue: Dispatch<SetStateCallback<null | any>>
+    setFromValue: Dispatch<SetStateCallback<null | any>> | any
     toValue: string
-    setToValue: Dispatch<SetStateCallback<null | any>>
+    setToValue: Dispatch<SetStateCallback<null | any>> | any
 }
 
 type SetStateCallback<S> = ((prevState: S) => S);
@@ -23,21 +24,71 @@ type SetStateCallback<S> = ((prevState: S) => S);
 
 export const BlindsFilter = observer((props: FilterProps) => {
     const {blinds, fromValue, setFromValue, toValue, setToValue} = props
-    const [pickerItems, setPickerItems] = useState([])
+    const [fromPickerItems, setFromPickerItems] = useState([])
+    const [toPickerItems, setToPickerItems] = useState([])
     const [fromStake, setFromStake] = useState<FilterItem>()
     const [isFromActive, setIsFromActive] = useState(false)
     const [toStake, setToStake] = useState<FilterItem>()
     const [isToActive, setIsToActive] = useState(false)
 
-    useEffect(() => {
-        const tempPickerItems = blinds.map(item => {
+    const getPickerItems = (blindList: Array<string> = [], setPickerItems: (list: Array<FilterItem>) => void ) => {
+        const tempPickerItems = blindList.map(item => {
             return {
                 value: item,
                 label: item
             }
         })
         setPickerItems(tempPickerItems)
+    }
+
+    const setBothPickerItems = () => {
+        getPickerItems(blinds, setFromPickerItems)
+        getPickerItems(blinds, setToPickerItems)
+    }
+
+    useEffect(() => {
+        setBothPickerItems
     }, [blinds])
+
+    useEffect(() => {
+        if(!fromValue && !toValue) {
+            setBothPickerItems()
+        }
+    }, [fromValue, toValue])
+
+
+    useEffect(() => {
+        if(fromValue) {
+            filterToStakeBlindList()
+        }
+    }, [fromValue])
+
+    useEffect(() => {
+        if(toValue) {
+            filterFromStakeBlindList()
+        }
+    }, [toValue])
+
+    const filterToStakeBlindList = () => {
+        const fromValueIndex = blinds.findIndex(item => item === fromValue)
+        const filterdBlindList = [...blinds].slice(fromValueIndex)
+        getPickerItems(filterdBlindList, setToPickerItems)
+    }
+
+    const filterFromStakeBlindList = () => {
+        const toValueIndex = blinds.findIndex(item => item === toValue)
+        const filterdBlindList = [...blinds].slice(0, toValueIndex + 1)
+        getPickerItems(filterdBlindList, setFromPickerItems)
+    }
+
+    const handleBackgroundPress = () => {
+        if(isToActive) {
+            setOpenTo()
+        }
+        if(isFromActive) {
+            setOpenFrom()
+        }
+    }
 
     const setOpenFrom = () => {
         if(isToActive) {
@@ -51,7 +102,7 @@ export const BlindsFilter = observer((props: FilterProps) => {
         <DropDownPicker
         open={isFromActive}
         value={fromValue}
-        items={pickerItems}
+        items={fromPickerItems}
         setOpen={setOpenFrom}
         setValue={setFromValue}
         onSelectItem={(item ) => setFromStake(item)}
@@ -68,23 +119,23 @@ export const BlindsFilter = observer((props: FilterProps) => {
         <DropDownPicker
         open={isToActive}
         value={toValue}
-        items={pickerItems}
+        items={toPickerItems}
         setOpen={setOpenTo}
         setValue={setToValue}
         onSelectItem={(item ) => setToStake(item)}
         showTickIcon={false}
         closeOnBackPressed={true}
-        dropDownContainerStyle={styles.DropDownContentContainer}
+        dropDownContainerStyle={[styles.DropDownContentContainer]}
         style={styles.DropDownContainer}
         listItemContainerStyle={styles.ListItemContainer}
         labelStyle={styles.LabelText}
         />
     )
-    
+
     return(
-        <View style={styles.BlindContainer}>
+        <CustomTouchableOpacity activeOpacity={1} onPress={handleBackgroundPress} style={styles.BlindContainer}>
             {
-                pickerItems?.length ?
+                fromPickerItems?.length && toPickerItems?.length ?
                 <>
                     <View>
                         <Text style={styles.BlindFromText}>
@@ -104,6 +155,6 @@ export const BlindsFilter = observer((props: FilterProps) => {
                     </View>
                 </> : null
             }
-        </View>
+        </CustomTouchableOpacity>
     )
 });
