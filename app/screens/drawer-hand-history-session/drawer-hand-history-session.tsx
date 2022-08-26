@@ -24,7 +24,10 @@ const HandItem = (props) => {
   const store = useStores()
 
   const navigation = useNavigation()
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, setSelectedHandIndex, index, bigBlind } = props
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, setSelectedHandIndex, index } = props
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
 
@@ -73,7 +76,7 @@ export const DrawerHandHistorySession = observer(() => {
 
   const { handsHistory, isHandHistoryLoading, gameType, isHandSessionHistoryAppending } = store.GamingHistoryStore
   const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
-  const [sb, bb] = (blinds || '').split("/")
+  const [sb, bb] = (blinds || '').toString().split("/")
 
   useEffect(() => {
     store.GamingHistoryStore.getHandHistory()
