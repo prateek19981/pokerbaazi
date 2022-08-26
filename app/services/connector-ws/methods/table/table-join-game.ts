@@ -62,7 +62,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
     userId: this.parseInt(source.userId),
     avatarId: this.parseInt(source.avatarNumber),
     level: this.parseString(source.tierLevelName),
-    location: location,
+    location,
     device: this.parseString(source.deviceType),
     cards: [],
     userNotes
@@ -191,5 +191,8 @@ export default {
   responseHandlers: [{
     triggerAction: 'UserJoinActionResponse',
     processMethod: processAutoUserJoinGame
+  }, {
+    triggerAction: 'JoinTableResponse',
+    processMethod: processUserJoinGame
   }]
 }

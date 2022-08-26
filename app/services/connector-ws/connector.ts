@@ -635,6 +635,7 @@ export class TableConnector extends BaseConnector {
       'StartGameResponse': tableStartGameDetails,
       'TimeRemainResponse': tableUserTurnRemainingTime,
       'UserJoinActionResponse': tableJoinGame,
+      'JoinTableResponse': tableJoinGame,
       'WaitingListResponse': tableJoinWaitingList,
       'UserStandActionResponse': tableLeaveSeat,
       'ChatMessageResponse': tableSendChatMessage,
