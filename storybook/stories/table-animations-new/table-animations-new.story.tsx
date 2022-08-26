@@ -244,11 +244,11 @@ export const NewTableAnimationStory = () => {
 
     const onReset = () => {
       timerIds.current.forEach(id => clearTimeout(id))
-      blocks.bankChips.current.reset()
+      blocks.bankChips.current.reset(true)
     }
 
     const updateTotalPotAmount = () => {
-      blocks.bankChips.current.updateTotalPotAmount(Math.round(Math.random() * 1000), false)
+      blocks.bankChips.current.updateTotalPotAmount(true, Math.round(Math.random() * 1000), false)
     }
 
     return (
@@ -432,8 +432,34 @@ export const NewTableAnimationStory = () => {
   }
 
   const DealCardsUseCase = () => {
+    const dealAndOpen = async (animation = true) => {
+      const user = USERS.map((user, i) => ({
+        ...user,
+        cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+      }))
+
+      await blocks.dealCards.current.dealCards(animation, user, 0)
+      await blocks.dealCards.current.openCards(animation, user, 0)
+    }
     return (
       <UseCase text="Should play deal cards animation">
+         <View style={styles.Column}>
+          <Button
+            title={'Deal AND Open'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => dealAndOpen(true)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+
+          <Button
+            title={'NULL'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => dealAndOpen(false)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
         <View style={styles.Column}>
           <Button
             title={'Deal'}
@@ -498,6 +524,22 @@ export const NewTableAnimationStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
+            title={'Dim'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.dimCards(true, 0)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'NULL'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.dimCards(false, 0)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
             title={'Remove'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.removeCards(true, 3)}
@@ -512,20 +554,23 @@ export const NewTableAnimationStory = () => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <Button
-          title={'Reset'}
-          titleStyle={styles.TableButtonTitle}
-          onPress={() => blocks.dealCards.current.reset(true)}
-          buttonStyle={styles.Button}
-          containerStyle={styles.ButtonContainer}
-        />
-        <Button
-          title={'Dim'}
-          titleStyle={styles.TableButtonTitle}
-          onPress={() => blocks.dealCards.current.dimCards(true, 0)}
-          buttonStyle={styles.Button}
-          containerStyle={styles.ButtonContainer}
-        />
+        <View style={styles.Column}>
+          <Button
+            title={'Reset'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.reset(true)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'NULL'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.reset(false)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+      </View>
+
       </UseCase>
     )
   }
@@ -971,7 +1016,7 @@ export const NewTableAnimationStory = () => {
     }
 
     const hide = async () => {
-      await blocks.timing.current?.getByIndex().hide()
+      await blocks.timing.current?.getByIndex().hide(true)
     }
 
     return (
@@ -1260,6 +1305,7 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <DealCardsUseCase/>
             <ResetUseCase/>
             <StatusesUseCase/>
             <PlayerUseCase/>
@@ -1268,7 +1314,6 @@ export const NewTableAnimationStory = () => {
             <OpenCardsUseCase/>
             <RitUseCase/>
             <BankUseCase/>
-            <DealCardsUseCase/>
             <OpenCardsUseCase/>
             <SeatsSpinUseCase/>
             <ChipsUseCase/>

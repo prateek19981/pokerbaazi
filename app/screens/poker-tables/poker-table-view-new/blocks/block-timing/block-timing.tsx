@@ -18,7 +18,7 @@ export interface BlockTimingProps {
 
 export interface BlockTimingRef {
   show: (animated: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => Promise<void>
-  hide: () => Promise<void>
+  hide: (animated: boolean) => Promise<void>
   reset: (animation?: boolean) => Promise<void>
 }
 
@@ -97,6 +97,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   useImperativeHandle(ref, () => ({
 
     show: async (animated: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => {
+      if (!animated) return null
 
       point.seatId = seatId
 
@@ -112,7 +113,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
           easing: Easing.linear,
         }),
         new Promise(async (resolve) => { // eslint-disable-line no-async-promise-executor
-          await animateTiming(visibility, 1, animated && { duration: DURATION.TIMING_SHOW })
+          await animateTiming(visibility, 1, { duration: DURATION.TIMING_SHOW })
           await animateTiming(visibility, 0, { duration: animated ? 2 * DURATION.TIMING_HIDE : 0, delay: milliseconds - DURATION.TIMING_SHOW - DURATION.TIMING_HIDE })
           finishing.value = 0
           resolve(null)
@@ -121,14 +122,14 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
     },
 
-    hide: async () => {
+    hide: async (animated = true) => {
       finishing.value = 0
-      await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
+      await animateTiming(visibility, 0, animated && { duration: DURATION.TIMING_HIDE })
     },
 
-    reset: async () => {
+    reset: async (animated = true) => {
       finishing.value = 0
-      await animateTiming(visibility, 0, { duration: DURATION.RESET })
+      await animateTiming(visibility, 0, animated && { duration: DURATION.RESET })
       tickCallback.current = null
     },
 

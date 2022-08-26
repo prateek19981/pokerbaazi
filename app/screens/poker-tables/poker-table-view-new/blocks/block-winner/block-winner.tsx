@@ -88,6 +88,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   useImperativeHandle(ref, () => ({
 
     show: async (animated: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
+      if (!animated) return null
 
       // Sync with player bump animation
       const delay = DURATION.BANK_CHIPS_WIN * 0.6
@@ -104,7 +105,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
       visibility.value = 0
 
-      await animateTiming(visibility, 1, animated && { delay, duration: DURATION.WINNER_SHOW })
+      await animateTiming(visibility, 1, { delay, duration: DURATION.WINNER_SHOW })
       await animateTiming(visibility, 0, { duration: animated ? DURATION.WINNER_HIDE : 0, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW })
 
       resetSpinningState()
