@@ -19,11 +19,9 @@ import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { Device } from '@baazi-games/rn-utils-device'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 interface AppSettingsMainProps {}
 
-Logger.logsEnabled = true
 export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
