@@ -665,7 +665,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const [gameState, setGameState] = useState<any>({})
 
   const show = useRef((currGameState) => {
-    store.CashierStore.getCashierData('poker-modal-menu', false, false)
+    store.CashierStore.getCashierData(false, false)
     setGameState({ ...currGameState })
     gameMenuModalRef.current?.show()
   }).current

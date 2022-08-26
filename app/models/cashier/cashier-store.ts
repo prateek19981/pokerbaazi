@@ -103,7 +103,7 @@ export const CashierModel = types
     },
   }))
   .actions(self => ({
-    getCashierData: flow(function*(screenId: string, recalculateCoinCriteria = false, showFailedError = true) {
+    getCashierData: flow(function*(recalculateCoinCriteria = false, showFailedError = true) {
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
@@ -115,7 +115,6 @@ export const CashierModel = types
           self.updateCashierDetails(data.msg.response.data)
         } else {
           self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
             status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.getCashierBalancesFailed',
           })
@@ -159,7 +158,7 @@ export const CashierModel = types
     }),
   }))
   .actions(self => ({
-    claimPracticeChips: flow(function*(screenId: string) {
+    claimPracticeChips: flow(function*() {
       try {
         if (Device.isFree) {
           trackEventCleverTap(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
@@ -171,13 +170,12 @@ export const CashierModel = types
           message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
         }
         self.rootStore.ToasterStore.showDialog({
-          id: screenId,
           status: DIALOG_STATE.SUCCESS,
           header: 'accountApi.practiceChipsClaimedHeader',
           message: 'accountApi.practiceChipsClaimedMessage',
           dynamicValues,
         })
-        yield self.getCashierData(screenId)
+        yield self.getCashierData()
         self.isClaimingPracticeChips = false
       } catch (error) {
         if (error.code === ERROR_CODES.PRACTICE_CHIPS_ALREADY_CLAIMED) {
@@ -186,7 +184,6 @@ export const CashierModel = types
             message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
           }
           self.rootStore.ToasterStore.showDialog({
-            id: screenId,
             status: DIALOG_STATE.FAILURE,
             header: 'accountApi.practiceChipsAlreadyClaimedHeader',
             message: 'accountApi.practiceChipsClaimedMessage',
@@ -204,5 +201,3 @@ export const CashierModel = types
       }
     }),
   }))
-
-export type CashierStoreType = typeof CashierModel.Type;

@@ -189,8 +189,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OthersTitleWrapper: {
     flex: 0.5,
     alignItems: 'flex-start',
-    // marginHorizontal: 15,
-    // marginBottom: 8
   } as ViewStyle,
 
   CashBalanceValue: {

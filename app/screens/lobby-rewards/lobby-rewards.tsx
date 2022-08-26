@@ -35,25 +35,13 @@ interface LobbyRewardsProps {
 const screenId = 'LobbyRewards'
 
 export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer((props) => {
-  const rootStore = useStores()
-  const authDetails = rootStore.AuthStore
+  const store = useStores()
+
+  const authDetails = store.AuthStore
+  const { isLoading, isDialogOpen, successModalMessage, rewardDiamondBalance, isUserEligible, powerUpModalState } = store.MyRewardStore
+
   const scrollViewRef = useRef<ScrollView>()
 
-  const {
-    postRewardClaimDetails,
-    isLoading,
-    toggleDialog,
-    isDialogOpen,
-    successModalMessage,
-    openSuccessModal,
-    rewardDiamondBalance,
-    isUserEligible,
-    powerUpModalState,
-    updatePowerUpModalState,
-    postActivatePowerUp
-  } = rootStore.MyRewardStore
-
-  // Pull in navigation via hook
   const [worksModal, setWorksModal] = useState(false)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
@@ -66,14 +54,14 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
   const [modalSubmitButtonLoader, setModalSubmitButtonLoader] = useState(false)
 
   const showModal = (modalData, modalType) => {
-    toggleDialog(screenId, true)
+    store.MyRewardStore.toggleDialog(screenId, true)
     setData(modalData)
     setModalType(modalType)
   }
 
   const hideModal = () => {
-    toggleDialog(screenId, false)
-    openSuccessModal(screenId, '')
+    store.MyRewardStore.toggleDialog(screenId, false)
+    store.MyRewardStore.openSuccessModal(screenId, '')
   }
 
   useEffect(() => {
@@ -87,10 +75,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
   }, [rewardDiamondBalance])
 
   const onSubmit = async (productId) => {
-    const payload = {
-      'reward_id': productId,
-    }
-    await postRewardClaimDetails(screenId, payload)
+    await store.MyRewardStore.postRewardClaimDetails({ reward_id: productId })
   }
 
   const howItWorksModalHandler = (value) => {
@@ -121,7 +106,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
   }
 
   const handleHidePowerUpModal = () => {
-    updatePowerUpModalState(false)
+    store.MyRewardStore.updatePowerUpModalState(false)
   }
 
   const tabs = {
@@ -169,7 +154,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
 
   const handleActivatePowerUp = async() => {
     await setModalSubmitButtonLoader(true)
-    await postActivatePowerUp(screenId)
+    await store.MyRewardStore.postActivatePowerUp()
     setModalSubmitButtonLoader(false)
   }
 

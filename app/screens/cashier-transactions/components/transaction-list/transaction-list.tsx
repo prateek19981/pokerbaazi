@@ -44,7 +44,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
       await store.WalletTransactionStore.fetchTransactions(transactionType, 0)
 
       if (transactionType === 'WITHDRAWALS') {
-        const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(transactionType, lastWithdrawTxnId) : ''
+        const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId) : ''
         store.WithDrawStore.toggleShowCashierRafModal(paymentStatus === 'success')
       }
 

@@ -363,7 +363,7 @@ export const UserModel = types
         return profileDetails
       } catch (error) {
         self.isUpdatingProfileDetails = false
-        if (error?.code === 422003) {
+        if (error?.code === ERROR_CODES.INVALID_USER_NAME) {
           return { error: error?.message }
         }
         self.rootStore.showApiError({
@@ -490,22 +490,22 @@ export const UserModel = types
     }),
 
     postUserCoinSummary: flow(function* (screenId: string, filterParams: CoinSummaryFilterType) {
-      const {startDate, endDate, gameTypes, tournamentTypes, stakeFrom, stakeTo} = filterParams
+      const { startDate, endDate, gameTypes, tournamentTypes, stakeFrom, stakeTo } = filterParams
       try {
         self.isLoadingCoinsEnquiry = true
         const params = [
           { key: 'from_date', value: startDate },
           { key: 'to_date', value: endDate }
         ]
-        if(stakeFrom && stakeTo) {
-          params.push({key: 'stake_from', value: stakeFrom.toString()})
-          params.push({key: 'stake_to', value: stakeTo.toString()})
+        if (stakeFrom && stakeTo) {
+          params.push({ key: 'stake_from', value: stakeFrom.toString() })
+          params.push({ key: 'stake_to', value: stakeTo.toString() })
         }
-        if(gameTypes?.length) {
-          params.push({key: 'game_types', value: gameTypes.join(",")});
+        if (gameTypes?.length) {
+          params.push({ key: 'game_types', value: gameTypes.join(",") })
         }
-        if(tournamentTypes?.length) {
-          params.push({key: 'tournament_types', value: tournamentTypes.join(",")});
+        if (tournamentTypes?.length) {
+          params.push({ key: 'tournament_types', value: tournamentTypes.join(",") })
         }
         const data = yield Api.postUserCoinsEnquiry(params)
         self.totalCoins = data.msg.totalCoins
@@ -522,13 +522,13 @@ export const UserModel = types
     }),
 
     getCoinSummaryBBList: flow(function* () {
-      try{
+      try {
         const result = yield Api.getCoinSummaryBBList()
-        const data = result?.msg || {stakes: []}
+        const data = result?.msg || { stakes: [] }
         self.coinSummaryBBList = data?.stakes || []
         return data
       }
-      catch(error) {
+      catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getCoinSummaryBBListFailed', sentryLogText: 'getCoinSummaryBBList' })
         return false
       }

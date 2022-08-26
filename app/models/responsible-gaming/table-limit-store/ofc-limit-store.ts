@@ -6,6 +6,7 @@ import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 export const OFCLimitModel = types
   .model('OFCLimitStore')
@@ -85,7 +86,7 @@ export const OFCLimitModel = types
         const snackbarMessage = self.isIncreasedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
       } catch (error) {
-        if (error.code === 422025) {
+        if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
           self.rootStore.ToasterStore.showDialog({
             id: screenId,
             status: DIALOG_STATE.FAILURE,

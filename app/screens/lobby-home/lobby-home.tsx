@@ -63,7 +63,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const branchUnsubscribe = useRef(null)
 
   const getRequiredDetails = async (isInitialDataFetched) => {
-    store.CashierStore.getCashierData('balance-home', false, false)
+    store.CashierStore.getCashierData(false, false)
     const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code']
     if (ftdHomeTileConfig?.showBannerOnHome) {
       params.push('ftd_details')

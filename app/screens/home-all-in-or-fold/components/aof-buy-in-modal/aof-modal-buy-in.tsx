@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, Keyboard, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -12,8 +12,6 @@ import { useStores } from '@models'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
 import { makeStyles } from './aof-modal-buy-in.styles'
-
-const screenId = 'PokerModalTopup'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {
@@ -88,7 +86,7 @@ const AOFModalBuyInComponent = memo(
 
     const goToAddCash = () => {
       if (Device.isFree) {
-        store.CashierStore.claimPracticeChips(screenId)
+        store.CashierStore.claimPracticeChips()
       } else {
         closeModal()
         navigation.navigate('CashierAddCash')

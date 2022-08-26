@@ -4,24 +4,22 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
+import { translate } from '@translate'
+import { useTheme } from '@theme'
+import { DIALOG_STATE, SnackbarStatus } from '@constants'
 
 import paymentFailed from './assets/payment-failed.json'
 import paymentSuccess from './assets/payment-success.json'
 import paymentPending from './assets/payment-pending.json'
 import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
-import { makeStyles } from './cashier-payment-status.styles'
-import { translate } from '@translate'
-import { DIALOG_STATE, SnackbarStatus } from '@constants'
-import { useTheme } from '@theme'
 import { BrowserView } from '../browser-view'
-import { Device } from '@baazi-games/rn-utils-device'
 import { Ticket } from './components/ticket'
 
-const screenId = 'Cashier.PaymentStatus'
+import { makeStyles } from './cashier-payment-status.styles'
 
 enum PAYMENT_STATUS {
   SUCCESS = 'success',
@@ -50,19 +48,10 @@ export const CashierPaymentStatus = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
-  const {
-    amount,
-    fetchPaymentStatus,
-    isGettingPaymentStatus,
-    paymentStatusInfo,
-    preFetchPaymentStatus,
-    paymentParameters,
-    lastTransaction,
-    updateAppliedDepositCode
-  } = store.PaymentStore
+  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction } = store.PaymentStore
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const { depositCode, totalAmount, depositCodeDesc, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo
+  const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
@@ -70,7 +59,7 @@ export const CashierPaymentStatus = observer(() => {
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
   const onTryAgainPress = () => {
-    updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
+    store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
     navigation.navigate('CashierAddCash')
   }
 
@@ -109,8 +98,7 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   useEffect(() => {
-    preFetchPaymentStatus()
-    fetchPaymentStatus(screenId)
+    store.PaymentStore.getPaymentStatus()
   }, [])
 
   useEffect(() => {

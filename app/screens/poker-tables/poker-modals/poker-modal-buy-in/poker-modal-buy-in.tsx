@@ -14,8 +14,6 @@ import { Logger, Sentry } from '@services'
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
 
-const screenId = 'PokerModalBuyIn'
-
 const items = [
   { name: 'Auto Top-up', isActive: false },
   { name: 'Auto Re-buy', isActive: false },
@@ -232,7 +230,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
       resetTimer()
       buyChips()
     } else {
-      store.CashierStore.claimPracticeChips(screenId)
+      store.CashierStore.claimPracticeChips()
     }
   }
 
@@ -241,7 +239,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     if (Device.isFull) {
       buyChips()
     } else {
-      store.CashierStore.claimPracticeChips(screenId)
+      store.CashierStore.claimPracticeChips()
     }
   }
 

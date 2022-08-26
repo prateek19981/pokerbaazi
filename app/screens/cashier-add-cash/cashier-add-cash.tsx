@@ -113,7 +113,7 @@ const AddCashCardView = observer(({ amount }: any) => {
         dynamicValues: { AMOUNT: Math.max(minDepositForAppliedCode, minimumDeposit) },
       })
     } else {
-      const isValid = await store.PaymentStore.validateDepositAmount(ScreenId)
+      const isValid = await store.PaymentStore.validateDepositAmount()
       if (isValid) {
         trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore)
         appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
@@ -391,7 +391,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       if (!kycRemainingSteps.activeMethod) {
         await store.UserStore.getCashierRelatedData()
       }
-      await store.PaymentStore.getAddCashAmountSuggestions(ScreenId)
+      await store.PaymentStore.getAddCashAmountSuggestions()
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
       setLoadingStatus(false)
     })()
