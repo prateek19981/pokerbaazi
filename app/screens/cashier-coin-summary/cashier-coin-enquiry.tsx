@@ -47,13 +47,13 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false)
 
   const { postUserCoinSummary, totalCoins, isLoadingCoinsEnquiry } = rootStore.UserStore
-
-  const filterParams: CoinSummaryFilterType = {
-    startDate,
-    endDate
-  }
+  
 
   useEffect(() => {
+    const filterParams: CoinSummaryFilterType = {
+      startDate,
+      endDate
+    }
     postUserCoinSummary(screenId, filterParams)
   }, [])
 
@@ -71,17 +71,24 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
     const selectedEndDate = selectedStartDate > endDate ? selectedStartDate : endDate
     setEndDate(selectedEndDate)
     setStartDate(selectedStartDate)
+    const filterParams: CoinSummaryFilterType = {
+      startDate: selectedStartDate,
+      endDate: selectedEndDate
+    }
     postUserCoinSummary(screenId, filterParams)
   }
 
 
   const handleEndDateConfirm = (date) => {
-
     const selectedEndDate = formatDate(date, DATE_FORMAT.YYYY_MM_DD)
     hideEndDatePicker()
     const selectedStartDate = selectedEndDate < startDate ? selectedEndDate : startDate
     setEndDate(selectedEndDate)
     setStartDate(selectedStartDate)
+    const filterParams: CoinSummaryFilterType = {
+      startDate: selectedStartDate,
+      endDate: selectedEndDate
+    }
     postUserCoinSummary(screenId, filterParams)
   }
 
