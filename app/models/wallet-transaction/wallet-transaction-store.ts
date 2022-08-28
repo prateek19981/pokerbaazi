@@ -49,11 +49,10 @@ export const WalletTransactionModel = types
       self.totalPages[transactionType] = totalPages
     },
 
-    // make account-api-invokes call with different offset and limit
     updateTransactionData: (transactionType, transactionItems) => {
 
       if (self.offset[transactionType] === 0 || !self.transactions[transactionType]) {
-        self.transactions[transactionType] = transactionItems
+        self.transactions[transactionType] = [...transactionItems]
       } else {
         self.transactions[transactionType] = [...self.transactions[transactionType], ...transactionItems]
       }
@@ -104,15 +103,10 @@ export const WalletTransactionModel = types
     }),
   }))
   .actions(self => ({
-
-    // revert transaction account-api-invokes call
-    revertTransaction: flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number) {
+    revertTransaction: flow(function* (screenId: string, transactionType: string, transactionId: string, type: string, otp: number) {
       self.toggleRevertStatus(true)
-      const payload = {
-        'txn_id': transactionId,
-        'otp': otp,
-        'type': transactionType || 'cash',
-      }
+      const payload = { txn_id: transactionId, otp, type: type || 'cash' }
+
       self.rootStore.OtpStore.setOtpError(false)
       self.isRevertWalletTransactionLoading = true
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
@@ -139,5 +133,3 @@ export const WalletTransactionModel = types
       }
     })
   }))
-
-export type WalletTransactionStoreType = typeof WalletTransactionModel.Type;

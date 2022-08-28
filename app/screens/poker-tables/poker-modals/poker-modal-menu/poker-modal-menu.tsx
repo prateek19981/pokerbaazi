@@ -452,7 +452,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           {/* </View> */}
         </View>
         <View style={styles.ProfileArrow}>
-          <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
+          <Icon name={'more-arrow'} color={colors.palette.white} size={16} />
         </View>
       </CustomTouchableOpacity>
 

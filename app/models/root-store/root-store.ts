@@ -28,7 +28,7 @@ import { PaymentModel } from '../payment'
 import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel } from '../responsible-gaming'
-import { UserModel, UserStoreData } from '../user'
+import { UserModel } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
@@ -76,7 +76,7 @@ const rootStoreProps = {
   InstalledAppsStore: types.optional(InstalledAppsModel, {}),
 
   AuthStore: types.optional(AuthStoreModel, {}),
-  UserStore: types.optional(UserModel, UserStoreData),
+  UserStore: types.optional(UserModel, {}),
 
   HomeTourneysListStore: types.optional(HomeTourneyListModel, {}),
   HomePrivateGamesStore: types.optional(HomePrivateGamesModel, {}),

@@ -39,7 +39,7 @@ const otherSectionItems = [
     title: translate('accountApi.cashierCoinsEnquiryTitle'),
     description: translate('accountApi.cashierCoinsEnquirySubText'),
     icon: 'image_coins_summary',
-    navigateTo: 'CashierCoinEnquiry'
+    navigateTo: 'CashierCoinsEnquiry'
   },
   {
     title: translate('accountApi.cashierAccountSecurity'),

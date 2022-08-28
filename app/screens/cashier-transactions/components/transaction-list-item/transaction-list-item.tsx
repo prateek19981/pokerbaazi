@@ -61,20 +61,15 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const [isFooterActive, setIsFooterActive] = useState(false);
+  const [isFooterActive, setIsFooterActive] = useState(false)
 
-  const {
-    transaction,
-    transactionType,
-    onRevertPress
-  } = props
+  const { transaction, transactionType, onRevertPress } = props
 
   const [isStatusDetailVisible, setStatusDetailVisible] = useState(false)
 
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType)
   const isReward = transactionType === 'REWARDS'
   const animatedValue = useRef(new Animated.Value(0)).current
-
 
   const onStatusPress = useRef(() => {
     store.ToasterStore.showDialog({
@@ -88,8 +83,8 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
 
   const handleViewDetailsOnPress = () => {
     setStatusDetailVisible(!isStatusDetailVisible)
-    const {feeDeducted, tdsDeducted, creditedAmount} = transaction
-    if(feeDeducted || tdsDeducted || creditedAmount) {
+    const { feeDeducted, tdsDeducted, creditedAmount } = transaction
+    if (feeDeducted || tdsDeducted || creditedAmount) {
       setIsFooterActive(!isFooterActive)
     }
   }
@@ -133,7 +128,6 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
       </View>
     </View>
   )
-  
 
   return (
     <CardView key={transaction.transId} style={styles.CardContainer}>
@@ -171,12 +165,9 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
                 {'\u20B9'}{convertNumberToCommasKLC(transaction.amount, false, true)}
               </Text>
             </View>
-            { 
+            {
               (statusConfig.showRevert && !transaction.isFraud) &&
-              <CustomButton
-                onPress={() => onRevertPress(transaction.transId)}
-                title={'Revert'}
-              />
+              <CustomButton onPress={() => onRevertPress(transaction.transId, transactionType)} title={'Revert'} />
             }
           </View>
         </View>
@@ -186,9 +177,9 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
             : null
         }
       </View>
-      <Animated.View style={{height: animatedValue, opacity: animatedValue}}>
+      <Animated.View style={{ height: animatedValue, opacity: animatedValue }}>
         <TransactionItemFooter />
-      </Animated.View> 
+      </Animated.View>
     </CardView>
   )
 }

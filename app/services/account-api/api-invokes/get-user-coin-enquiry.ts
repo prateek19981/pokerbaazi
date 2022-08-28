@@ -4,7 +4,7 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 import { API_PATH } from '../network/api-constants'
 import { getQueryString } from '@utils'
 
-export class PostUserCoinEnquiry implements BaseApiHandler {
+export class GetUserCoinEnquiry implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_COINS_SUMMARY}?${queryString}`, {
@@ -19,5 +19,5 @@ export class PostUserCoinEnquiry implements BaseApiHandler {
     const { data } = response
     const totalCoins = data.total_coins
     return { totalCoins }
-  };
+  }
 }
