@@ -60,6 +60,7 @@ const DefaultConfig = {
   FAILED: {
     backgroundColor: colors.palette.redC5,
     showDropDown: false,
+    dropDownLabel: 'View Details',
     statusLabel: 'Failed',
     dropDownList: []
   },
