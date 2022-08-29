@@ -158,7 +158,8 @@ export const userInitialData = {
   },
   coinEnquiryFiltersEdited: {
     ...defaultFilterValues
-  }
+  },
+  coinsFetched: false
 }
 
 export const KycStep = {

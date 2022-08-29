@@ -543,10 +543,11 @@ const coinEnquiryActions = self => ({
       areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
     })
 
-    if (!areFiltersUnchanged) {
+    if (!areFiltersUnchanged || !self.coinsFetched) {
       try {
         const { startDate, endDate, blindsFrom, blindsTo, gameTypeTexas, gameTypePlo4, gameTypePlo5, gameTypePlo6, gameFormatCashGame, gameFormatZoom } = self.coinEnquiryFiltersEdited
         self.coinEnquiryFilters = { ...self.coinEnquiryFiltersEdited }
+        self.coinsFetched = false
         self.isLoadingCoinsEnquiry = true
         const params: any = {
           from_date: formatDate(startDate, DATE_FORMAT.YYYY_MM_DD),
@@ -574,6 +575,7 @@ const coinEnquiryActions = self => ({
 
         self.totalCoins = data.msg.totalCoins
         self.isLoadingCoinsEnquiry = false
+        self.coinsFetched = true
         return data.msg
       } catch (error) {
         self.isLoadingCoinsEnquiry = false

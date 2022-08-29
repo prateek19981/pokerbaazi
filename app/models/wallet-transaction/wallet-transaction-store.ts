@@ -46,7 +46,7 @@ export const WalletTransactionModel = types
     },
 
     updateTotalPages: (transactionType, totalPages) => {
-      self.totalPages[transactionType] = totalPages
+      self.totalPages = { ...self.totalPages, [transactionType]: totalPages }
     },
 
     updateTransactionData: (transactionType, transactionItems) => {
@@ -56,7 +56,7 @@ export const WalletTransactionModel = types
       } else {
         self.transactions[transactionType] = [...self.transactions[transactionType], ...transactionItems]
       }
-
+      self.transactions = { ...self.transactions }
     },
 
     clearTransactionsData: () => {
