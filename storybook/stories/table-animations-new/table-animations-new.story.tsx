@@ -221,10 +221,12 @@ export const NewTableAnimationStory = () => {
       ])
     }
 
-    const onStacks = () => {
-      blocks.bankChips.current.updatePotsAmounts(true, {
-        pots: new Array(7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
-        potsRit: new Array(2).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+    const onStacks = (animation = true, multiplier = 1) => {
+      const length = 2
+      const ritLength = 2
+      blocks.bankChips.current.updatePotsAmounts(animation, {
+        pots: new Array(length).fill(0).map((_, i) => Math.round((i + multiplier) * 1000)),
+        potsRit: new Array(ritLength).fill(0).map((_, i) => Math.round((i + multiplier) * 1000)),
       })
     }
 
@@ -258,7 +260,7 @@ export const NewTableAnimationStory = () => {
             title="Stacks"
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
-            onPress={onStacks }
+            onPress={() => onStacks(true, random(1, 10))}
             containerStyle={styles.ButtonContainer}
           />
          <Button
@@ -268,24 +270,29 @@ export const NewTableAnimationStory = () => {
             onPress={onStacksInTurn}
             containerStyle={styles.ButtonContainer}
           />
-           <Button
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => onStacks(false)}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+        <Button
             title="Win"
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={onWin}
             containerStyle={styles.ButtonContainer}
           />
-        </View>
-        <View style={styles.Column}>
           <Button
-            title="Update Total Pot Amount"
+            title="Update Total"
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={updateTotalPotAmount}
             containerStyle={styles.ButtonContainer}
           />
-        </View>
-        <View style={styles.Column}>
           <Button
             title="Reset"
             titleStyle={styles.TableButtonTitle}
@@ -1306,6 +1313,7 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <BankUseCase/>
             <DealCardsUseCase/>
             <ResetUseCase/>
             <StatusesUseCase/>
@@ -1314,7 +1322,6 @@ export const NewTableAnimationStory = () => {
             <TimingUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
-            <BankUseCase/>
             <OpenCardsUseCase/>
             <SeatsSpinUseCase/>
             <ChipsUseCase/>

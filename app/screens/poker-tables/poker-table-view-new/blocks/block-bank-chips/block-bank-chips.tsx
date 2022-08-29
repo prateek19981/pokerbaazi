@@ -127,7 +127,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
     if (total[section][column] === undefined) total[section][column] = 0
 
-    total[section][column] += amount
+    total[section][column] += Number(amount)
 
     return total
 
