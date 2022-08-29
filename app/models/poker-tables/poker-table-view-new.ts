@@ -811,7 +811,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async reJoinTable() {
-    if (self.isZoom) {
+    if (self.c.roomProperties.gameType === 'Zoom') {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
 
       if (self.sitOutAmount === 0 || self.userKickedOut) {
@@ -857,7 +857,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getProfitLossDetails() {
-    if (self.isZoom) {
+    if (self.c.roomProperties.gameType === 'Zoom') {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -866,7 +866,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getUserStatistics() {
-    if (self.isZoom) {
+    if (self.c.roomProperties.gameType === 'Zoom') {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -875,7 +875,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getGameHandHistory() {
-    if (self.isZoom) {
+    if (self.c.roomProperties.gameType === 'Zoom') {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -884,7 +884,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async userSitOut(doSitOut, sitOutType) {
-    if (self.isZoom) {
+    if (self.c.roomProperties.gameType === 'Zoom') {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -963,10 +963,6 @@ const pokerTableViews = (self) => ({
 
   get lobbyRoomName() {
     return joinedZoomLobby.get(self.zoomConfigId)?.lobbyName
-  },
-
-  get isZoom() {
-    return LOBBY_ID.ZOOM_GAME === self.lobbyId
   },
 
   get isTableAllInFold() {
