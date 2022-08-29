@@ -39,11 +39,24 @@ export interface BlockBankChipsProps {
 }
 
 interface BlockBankChipsInternalChips extends BlockBankChipRef {
+  row: number
+  section: number
+  column: any
   zIndex: number
 }
 
 const POT_SECTION = 7
 const POT_ROW = 3
+const MARGIN_VERTICAL = 4 * Device.tableScale
+const MARGIN_HORIZONTAL = 5 * Device.tableScale
+const MARGIN_EDGE_VERTICAL = 15 * Device.tableScale
+const COLUMN_WIDTH = BET_CHIP_WIDTH + MARGIN_HORIZONTAL
+const COLUMN_GRID = [
+  [0],
+  [-COLUMN_WIDTH / 2, COLUMN_WIDTH / 2],
+  [-COLUMN_WIDTH, 0, COLUMN_WIDTH],
+]
+
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forwardRef((props, ref) => {
@@ -97,9 +110,28 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
   const getPotInfo = (index: number) => {
     const section = Math.floor(index / POT_SECTION)
-    const row = Math.floor((index - section * POT_SECTION) / POT_ROW) + section * POT_ROW
-    return { section, row }
+    const sectionIndex = index - section * POT_SECTION
+    const row = Math.floor(sectionIndex / POT_ROW)
+    const column = sectionIndex - row * POT_ROW
+
+    return { section, sectionIndex, row, column }
   }
+
+  const sum = (amounts) => amounts.reduce((total, amount, index) => {
+
+    if (!amount) return total
+
+    const { column, section } = getPotInfo(index)
+
+    if (!total[section]) total[section] = []
+
+    if (total[section][column] === undefined) total[section][column] = 0
+
+    total[section][column] += amount
+
+    return total
+
+  }, [])
 
   const getChipType = (index: number) => {
     switch (index % 7) {
@@ -163,94 +195,96 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     updatePotsAmounts: async (animation = true, potsInfo) => {
       const { pots = [], potsRit = [] } = potsInfo || {}
 
-      const amounts = pots.slice(0, 7).concat(potsRit.slice(0, 7))
-      const countAmount = amounts.length
+      const amounts = []
 
-      if (!countAmount) return null
+      for (let i = 0; i < 7; i++) amounts.push(pots[i])
+      if (potsRit.length) { for (let i = 0; i < 7; i++) amounts.push(potsRit[i]) }
+
+      const total = sum(amounts)
 
       potChips.forEach(async (chip, chipId) => {
-        // removed
-        if (amounts[chipId] || !chip.getVisibility()) return null
+        const isRowFirst = chip.row === 0
+        const amount = isRowFirst ? total[chip.section][chip.column] : amounts[chipId]
 
-        const duration = DURATION.BANK_CHIPS_COLLECTION
-        const position = {
-          x: points.bank.x - (BET_CHIP_AMOUNT_WIDTH / 2),
-          y: points.bank.y,
-        }
+        if (!amount) {
+          if (!chip.getVisibility()) return null
 
-        await Promise.all([
-          chip.setVisibility(1, false),
-          chip.setPosition(position, animation && { duration }),
-          chip.setVisibility(false, animation && { duration }, BlockBankChipVisibilityAnimationType.Move),
-        ])
+          // Removed
 
-        chip.reset()
-      })
-
-      const rows = amounts.reduce((rows, amount, index) => {
-        if (!amount) return rows
-
-        const { row, section } = getPotInfo(index)
-
-        if (!rows[row]) rows[row] = []
-
-        rows[row].push([index, amount, section, row])
-
-        return rows
-      }, [])
-
-      rows.forEach((columns, rowIndex) => {
-
-        const marginVertical = 4 * Device.tableScale
-        const marginHorizontal = 5 * Device.tableScale
-        const columnWidth = BET_CHIP_WIDTH + marginHorizontal
-        const columnGrid = [
-          [0],
-          (rowIndex === 1 || rowIndex === 4 ? [-columnWidth, columnWidth] : [-columnWidth / 2, columnWidth / 2]),
-          [-columnWidth, 0, columnWidth],
-        ]
-
-        columns.forEach(async ([chipId, amount, section], colIndex) => {
-          const chip = potChips[chipId]
-          const type = getChipType(countAmount < 2 ? 1 : chipId)
-          const currentAmount = chip.getAmount()
-          const columnCount = chip?.zIndex === 3 ? columns.length - 1 : 2
-          const chipOffsetX = columnGrid[columnCount][colIndex]
-          const chipOffsetY = ((BET_CHIP_HEIGHT + marginVertical) - (section * (BET_CHIP_HEIGHT + marginVertical))) + (chipId < 7 ? interpolate(
-            chipOffsetX,
-            [-columnWidth, -columnWidth / 2, 0, columnWidth / 2, columnWidth],
-            [15 * Device.tableScale, 0, 0, 0, 15 * Device.tableScale],
-            Extrapolate.CLAMP
-          ) : 0)
-          const position = { x: points.bank.x + chipOffsetX, y: points.bank.y + chipOffsetY }
-
-          chip.setType(type)
-
-          if (!currentAmount) {
-            // create
-            const animationConfig = animation && { duration: DURATION.BANK_CHIPS_SHOW }
-            await Promise.all([
-              chip.setScale(0, false),
-              chip.setPosition(points.bank, false),
-            ])
-            chip.setAmount(amount)
-            await Promise.all([
-              chip.setScale(1, animationConfig),
-              chip.setPosition(position, animationConfig),
-              chip?.zIndex === 3 ? chip.setVisibility(true, animationConfig) : (async () => {
-                await chip.setVisibility(true, animation && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
-                await chip.setVisibility(false, animation && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
-                const firstChip = potChips[(section * 7) + chipId % 7 % 3]
-                await firstChip.setScale(1.20, animationConfig)
-                firstChip.setAmount(amount + firstChip.getAmount())
-                await firstChip.setScale(1, animationConfig)
-              })()
-            ])
-            return null
+          const animationConfig = animation && { duration: DURATION.BANK_CHIPS_COLLECTION }
+          const position = {
+            x: points.bank.x - (BET_CHIP_AMOUNT_WIDTH / 2),
+            y: points.bank.y,
           }
 
-          await chip.setPosition(position, animation && { duration: DURATION.BANK_CHIPS_UPDATE })
-        })
+          await Promise.all([
+            chip.setVisibility(1, false),
+            chip.setPosition(position, animationConfig),
+            chip.setVisibility(false, animationConfig, BlockBankChipVisibilityAnimationType.Move),
+          ])
+
+          chip.reset()
+
+          return
+        }
+
+        const chipLength = chip.section ? potsRit.length : pots.length
+        const type = getChipType(chipLength < 2 ? 1 : chipId)
+
+        const chipOffsetX = COLUMN_GRID[chipLength < 3 ? (chipLength - 1) : 2][chip.column]
+        const chipRitOffsetY = (BET_CHIP_HEIGHT + MARGIN_VERTICAL) - (chip.section * (BET_CHIP_HEIGHT + MARGIN_VERTICAL))
+        const chipNotOffsetY = chip.section === 0 && interpolate(chipOffsetX, [-COLUMN_WIDTH, 0, COLUMN_WIDTH], [MARGIN_EDGE_VERTICAL, 0, MARGIN_EDGE_VERTICAL])
+        const position = {
+          x: points.bank.x + chipOffsetX,
+          y: points.bank.y + chipRitOffsetY + chipNotOffsetY
+        }
+
+        if (!chip.getAmount()) {
+
+          // Create
+
+          const animationConfig = animation && { duration: DURATION.BANK_CHIPS_SHOW }
+
+          await Promise.all([
+            chip.setScale(0, false),
+            chip.setPosition(points.bank, false),
+          ])
+
+          chip.setType(type)
+          chip.setAmount(amount)
+
+          const visibility = async () => {
+            if (isRowFirst) {
+              return chip.setVisibility(true, animationConfig)
+            }
+            await chip.setVisibility(true, animation && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
+            await chip.setVisibility(false, animation && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
+          }
+
+          Promise.all([
+            chip.setScale(1, animationConfig),
+            chip.setPosition(position, animationConfig),
+            visibility(),
+          ])
+
+          return
+        }
+
+        if (isRowFirst) {
+          // Update
+
+          const animationConfig = animation && { duration: DURATION.BANK_CHIPS_UPDATE }
+
+          await chip.setScale(1.20, animationConfig)
+
+          chip.setType(type)
+          chip.setAmount(amount)
+
+          await Promise.all([
+            chip.setScale(1, animationConfig),
+            chip.setPosition(position, animationConfig)
+          ])
+        }
       })
     },
 
@@ -308,6 +342,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     Array(14).fill(0).map((_, index) => {
       const key = `block-bet-pot-${index}`
       const type = getChipType(index)
+      const { section, sectionIndex, row, column } = getPotInfo(index)
       const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW)
 
       return (
@@ -315,7 +350,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           key={key}
           type={type}
           visibility={false}
-          ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex }) }}
+          ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex, section, sectionIndex, row, column }) }}
           style={{ zIndex }}
         />
       )
