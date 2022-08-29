@@ -271,7 +271,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
   const handleMain = useCallback(async (event: string, params: any) => {
 
-   // console.log(`[${table.roomId}] ${table.isActive} ${table.forceActive} \n`)
+    // console.log(`[${table.roomId}] ${table.isActive} ${table.forceActive} \n`)
 
     if (!table.isAlive) return
 
