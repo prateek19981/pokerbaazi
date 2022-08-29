@@ -377,8 +377,11 @@ const pokerTableViews = (self) => ({
 
   get isZoom() {
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
-  }
+  },
 
+  get isTableAllInFold() {
+    return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+  },
 })
 
 export const PokerTableViewModel = types

@@ -23,8 +23,8 @@ const pokerTableProps = {
   id: types.identifier,
   lobbyId: types.integer,
   uniquePlayerId: types.integer,
-  zoomConfigId: types.integer,
-  startingPlayerChips: types.frozen(0),
+  zoomConfigId: types.optional(types.integer, 0),
+  startingPlayerChips: types.optional(types.integer, 0),
   isSitOutDummyTable: types.optional(types.boolean, false),
   isDummy: types.optional(types.boolean, false)
 }

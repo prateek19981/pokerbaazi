@@ -153,9 +153,9 @@ const pokerTableMainActions = (self) => ({
       // Check if new table instance can be created
       if (!self.canJoinTables) return null
       // Create new table instance
-      
+
       let table
-      if(tableInfo.showTutorial){
+      if (tableInfo.showTutorial) {
         table = PokerTableViewTutorialModel.create(tableInfo)
       }
       else {
@@ -540,7 +540,7 @@ const newServerTableMainActions = (self) => ({
   }),
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled || self.rootStore.AppStaticConfigStore.allinOrFoldGameConfig.allinOrFoldGameEnabled) {
       Logger.info('going to call joinZoomLobbyServer')
       const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
       Logger.info('joinZoomLobbyServer joined')
@@ -602,7 +602,6 @@ const newServerTableMainActions = (self) => ({
 
   joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount, gameType) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
     yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
   }),
 
