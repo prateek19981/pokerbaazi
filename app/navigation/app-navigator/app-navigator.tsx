@@ -377,7 +377,8 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierUpiList' component={Screens.CashierUpiList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='SpecialSeries' component={Screens.SpecialSeries} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='SpecialSeriesLeaderboardDetails' component={Screens.SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='CashierCoinEnquiry' component={Screens.CashierCoinEnquiry} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierCoinsEnquiry' component={Screens.CashierCoinsEnquiry} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierCoinsEnquiryFilterModal' component={Screens.CashierCoinsEnquiryFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='CashierCommission' component={Screens.CashierCommission} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='StoreRewardAddressScreen' component={Screens.StoreRewardAddressScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='StoreRewardSelectAddressScreen' component={Screens.StoreRewardSelectAddressScreen} options={styles.mainScreenConfig}/>

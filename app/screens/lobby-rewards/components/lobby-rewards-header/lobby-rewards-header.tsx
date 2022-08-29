@@ -141,7 +141,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
         </View>
         <CustomTouchableOpacity style={CommonStyles.RowCenter} onPress={() => setActiveTab('store')}>
           <Text style={styles.TotalDiamondsText}>Total Diamonds</Text>
-          <Icon name={'lobby-drawer-arrow'} size={14} color={colors.palette.white} />
+          <Icon name={'more-arrow'} size={14} color={colors.palette.white} />
         </CustomTouchableOpacity>
       </View>
       <CustomImage source={images['image_ellipse_reward_icon']}

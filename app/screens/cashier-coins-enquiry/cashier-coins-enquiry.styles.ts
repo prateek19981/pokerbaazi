@@ -32,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.greyB3,
+    color: colors.palette.grey70,
     marginBottom: 20,
   } as TextStyle,
 
@@ -130,32 +130,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     color: isDark ? colors.palette.grey9E : colors.palette.blue04,
-  },
-  DateFilterContainer: {
-    flexDirection: 'row',
-    backgroundColor: colors.inverseWhiteBlackColor,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    borderWidth: 1,
-    borderColor: colors.palette.greyD3D,
-    marginTop: 9,
-    marginRight: 23
-  },
-
-  DateFilterScreenContainer: {
-    paddingHorizontal: 16,
-    paddingTop: 24,
-  } as ViewStyle,
-
-  DateFromText: {
-    fontSize: 14,
-    lineHeight: 17,
-    color: colors.palette.black00
-  } as TextStyle,
-
-  DateToContainer: {
-    marginTop: 24
-  } as ViewStyle,
-
+  }
 })

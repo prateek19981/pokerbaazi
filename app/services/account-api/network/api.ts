@@ -68,7 +68,7 @@ import { PostAccountDetails } from '../api-invokes/post-account-details'
 import { PostDocDetails } from '../api-invokes/post-doc-details'
 import { PostUploadDetails } from '../api-invokes/post-upload-details'
 import { PutUploadDocs } from '../api-invokes/put-upload-docs'
-import { PostUserCoinEnquiry } from '../api-invokes/post-user-coin-enquiry'
+import { GetUserCoinEnquiry } from '../api-invokes/get-user-coin-enquiry'
 import { GetAppBanner } from '../api-invokes/get-app-banner'
 import { GetAppConfig } from '../api-invokes/get-app-config'
 import { GetAppStaticConfig } from '../api-invokes/get-app-static-config'
@@ -147,7 +147,7 @@ import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
 import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
-import { GetCoinSummaryBBList } from '../api-invokes/get-coin-summary-bb-list'
+import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
 
 /**
  * Manages all requests to the API.
@@ -770,8 +770,8 @@ export class Api {
   /**
    * Coins Enquiry
    */
-  static async postUserCoinsEnquiry(params) {
-    return new PostUserCoinEnquiry().invoke(params)
+  static async getUserCoinsEnquiry(params) {
+    return new GetUserCoinEnquiry().invoke(params)
   }
 
   /**
@@ -1201,7 +1201,7 @@ export class Api {
   /**
    * get coin summary BB list
    */
-  static async getCoinSummaryBBList() {
-    return new GetCoinSummaryBBList().invoke()
+  static async getCoinsEnquiryFiltersList() {
+    return new GetCoinsEnquiryFiltersList().invoke()
   }
 }

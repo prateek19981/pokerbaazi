@@ -16,6 +16,7 @@ export const AppStateModel = types
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
+    showHowToUnlockFtd: types.optional(types.boolean, true)
   })
   .volatile(() => ({
     isSplashVisible: true,
@@ -76,5 +77,12 @@ export const AppStateModel = types
           screenName: self.rootStore?.NavigationState.currentRouteName
         }
       )
+    },
+    hideHowToUnlockFtdBonus: () => {
+      self.showHowToUnlockFtd = false
+    },
+    clearAppData: () => {
+      self.showHowToUnlockFtd = true
     }
+
   }))

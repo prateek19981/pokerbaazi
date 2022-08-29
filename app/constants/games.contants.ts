@@ -114,3 +114,8 @@ export enum LOBBY_QUIT_REASON {
 export enum ROOM_JOIN_ERROR {
   ALREADY_JOINED = 19
 }
+
+export enum TOURNEY_TYPE {
+  CASH = 6,
+  ZOOM = 13
+}

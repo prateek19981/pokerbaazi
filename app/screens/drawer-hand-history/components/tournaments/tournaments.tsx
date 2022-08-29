@@ -35,7 +35,7 @@ const TournamentListItem = (props) => {
   return (
     <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
       <View style={styles.ItemHeader}>
-        <Text numberOfLines={1} style={styles.HeaderLeftText}>{tournamentName.repeat(20)}</Text>
+        <Text numberOfLines={1} style={styles.HeaderLeftText}>{tournamentName}</Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
           <Text style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>

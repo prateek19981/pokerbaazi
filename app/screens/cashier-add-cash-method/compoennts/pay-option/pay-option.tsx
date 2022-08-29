@@ -34,7 +34,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
   const options = optionList?.map((option, index) => {
     return (
-      <CustomTouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageConatiner}>
+      <CustomTouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageContainer}>
         <CustomImage source={images[payOptionImageName(option.name, type)]} style={styles.BankLogo} />
         <Text numberOfLines={1} style={styles.BankNameText}>{option.name}</Text>
       </CustomTouchableOpacity>
@@ -43,7 +43,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
   return (
     <View style={styles.NetBankingContainer}>
-      <View style={styles.BanksWraper}>{options}</View>
+      <View style={styles.BanksWrapper}>{options}</View>
       {Boolean(blockedOptionText) && (
         <View style={styles.NoteContainer}>
           <Text style={styles.NoteBold}>NOTE:</Text>

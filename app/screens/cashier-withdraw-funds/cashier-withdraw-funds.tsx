@@ -64,7 +64,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       if (fetchData) {
         setLoading(true)
         await store.UserStore.getCashierRelatedData()
-        await store.CashierStore.getCashierData(screenId, true)
+        await store.CashierStore.getCashierData(true)
       }
       setLoading(false)
     })()
@@ -591,20 +591,25 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           />
         </>
       )}
-      {isTDSDialogOpen
-        ? <WithdrawBreakupModal
-      isVisible={isTDSDialogOpen}
-      setIsVisible={(status: boolean) => { store.WithDrawStore.toggleTDSDialog(status) }}
-      data={[
-        { info: 'Amount Eligible Without Tax', value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, false, nonTaxableAmount % 1 == 0 ? false : true)) },
-        { info: 'Taxable Amount', value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, false, taxableAmount % 1 == 0 ? false : true)) },
-        { info: `Fee Deductions @${feePercentage}%`, value: addCommasToNumber(fixedToDecimal(fee, 2, false, fee % 1 == 0 ? false : true)) },
-        { info: `TDS on winnings @${tdsPercentage || 30}%`, value: addCommasToNumber(fixedToDecimal(tds, 2, false, tds % 1 == 0 ? false : true)) },
-      ]}
-      onConfirm={onTdsProceed}
-      netPayAmount={addCommasToNumber(amount)}
-      withdrawalAmount={parseInt(withdrawalAmount)}
-      /> : null }
+
+      {
+        isTDSDialogOpen
+          ? (
+            <WithdrawBreakupModal
+              isVisible={isTDSDialogOpen}
+              setIsVisible={(status: boolean) => { store.WithDrawStore.toggleTDSDialog(status) }}
+              data={[
+                { info: 'Amount Eligible Without Tax', value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, true, true)) },
+                { info: 'Taxable Amount', value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, true, true)) },
+                { info: `Fee Deductions @${feePercentage}%`, value: addCommasToNumber(fixedToDecimal(fee, 2, true, true)) },
+                { info: `TDS on winnings @${tdsPercentage || 30}%`, value: addCommasToNumber(fixedToDecimal(tds, 2, true, true)) },
+              ]}
+              onConfirm={onTdsProceed}
+              netPayAmount={addCommasToNumber(amount)}
+              withdrawalAmount={parseInt(withdrawalAmount)}
+            />
+            ) : null
+      }
     </View>
   )
 })
