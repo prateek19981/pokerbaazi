@@ -1,6 +1,6 @@
-import React, { memo, forwardRef, useImperativeHandle, useRef } from 'react'
+import React, { memo, forwardRef, useImperativeHandle, useRef, useEffect } from 'react'
 import { Animated, Easing, Text, TextInput, View } from 'react-native'
-
+import uniq from 'lodash/uniq'
 import { IconCard, CustomLottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
@@ -36,6 +36,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     openTables = [],
     position,
     absolutePosition,
+    onActiveScreenChange,
   } = props
 
   const activeTabsCount = useRef(0)
@@ -186,6 +187,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const setGameId = useRef((index: number, gameId: number, isZoom = false) => {
+
     const tabInfo = tabsInfo[index]
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
       if (isZoom) {
@@ -216,6 +218,40 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     absolutePosition && absolutePosition.setValue(tableIndex)
   }
 
+  useEffect(() => {
+    const listener = ({ value }) => {
+      function limit(v) {
+        v = Math.max(v, 0)
+        v = Math.min(activeTabsCount.current - 1, v)
+        return v
+      }
+
+      const progress = value % 1
+      const start = 0.1
+      let result = []
+
+      if (progress >= start && progress <= (1 - start)) {
+        const tableOne = Math.floor(value)
+        const tableTwo = Math.ceil(value)
+
+        result.push(limit(tableOne))
+        result.push(limit(tableTwo))
+        console.log(result)
+        result = uniq(result)
+      } else {
+        result.push(limit(value))
+      }
+
+      onActiveScreenChange(result)
+    }
+
+    const animatedListenerId = position.addListener(listener)
+
+    return () => {
+      position.removeListener(animatedListenerId)
+    }
+  }, [onActiveScreenChange])
+
   useImperativeHandle(ref, () => ({
     insertButton,
     removeButton,
@@ -230,7 +266,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   return (
     <View style={styles.TableTabs}>
-
       {tabsInfo.map((tabInfo, index: number) => {
 
         return (
