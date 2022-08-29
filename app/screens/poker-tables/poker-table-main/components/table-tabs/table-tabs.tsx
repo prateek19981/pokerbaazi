@@ -12,7 +12,7 @@ import { TabsRef } from '../tabs/tabs.props'
 import { styles } from './table-tabs.styles'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwardRef((props: TableTabsProps, ref) => {
-  const { position, handleOpenTable, handleJoinSimilarTable, maximumTabs = MAX_OPEN_TABLES, absolutePosition } = props
+  const { position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = MAX_OPEN_TABLES, absolutePosition } = props
   const store = useStores()
 
   const openTables = store.PokerTables.openTables
@@ -79,6 +79,7 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
         openTables={openTables}
         position={position}
         absolutePosition={absolutePosition}
+        onActiveScreenChange={onActiveScreenChange}
       />
     </View>
   )
