@@ -139,7 +139,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     },
 
     showPlayerTurn: async (status?: BlockPlayerTurnsBadge, animate = true) => {
-      if (!status) {
+      if (!status || status === 'waitingForBlinds') {
         playerTurnValue.current = null
         await animateTiming(actionProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
         return
