@@ -532,30 +532,32 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         table.getPlayerStats(gameState?.isTourney, params.userSeats.map(user => user.userId))
 
       } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
-        let resetTime = time
+
+        let shouldAnimate = true
         flipCardResp = []
 
         if (event === 'table-connect' || syncTable) {
-          resetTime = null
-          await blocks.openCards?.current?.reset(false)
+          shouldAnimate = false
           modals.dealAction?.current?.hide()
           modals.deal?.current?.hide()
         }
 
+        // await blocks.openCards?.current?.reset(shouldAnimate)
+
         await Promise.all([
-          blocks.openCards?.current?.reset(false),
-          blocks.dealCards?.current?.reset(false),
-          blocks.userChips?.current?.reset(false),
-          blocks.bankChips?.current?.reset(false),
-          blocks.rit?.current?.reset(false),
-          blocks.timing?.current?.getByIndex().reset(false),
-          Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(false))),
+          blocks.openCards?.current?.reset(shouldAnimate),
+          blocks.dealCards?.current?.reset(shouldAnimate),
+          blocks.userChips?.current?.reset(shouldAnimate),
+          blocks.bankChips?.current?.reset(shouldAnimate),
+          blocks.rit?.current?.reset(shouldAnimate),
+          blocks.timing?.current?.getByIndex().reset(shouldAnimate),
+          Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimate))),
           Promise.all(blocks.player?.current?.getAll().map(async (player) => {
             const status = player.getStatus()
             await Promise.all([
-              status.resetSitout(false),
-              status.resetPlayerTurn(false),
-              status.resetBlackout(false),
+              status.resetSitout(shouldAnimate),
+              status.resetPlayerTurn(shouldAnimate),
+              status.resetBlackout(shouldAnimate),
             ])
           }))
         ])
