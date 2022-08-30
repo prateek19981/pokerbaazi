@@ -58,8 +58,6 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {
 
-    // console.log('handleEvent', { type, event })
-
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
 
@@ -107,35 +105,35 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         return
 
       }
-      // console.log(`Event - ${event}`)
+
       if (
+        // table.isReady &&
+        // !table.isActive &&
+        // !store.PokerTables.isJoinSimilarInProgress
         table.isEventQueueEnabled &&
         table.isReady &&
         !state.isTableActive &&
         !store.PokerTables.isJoinSimilarInProgress
       ) {
-        // console.log('Execute Event Queue')
         table.eventQueueManager.executeEventQueue(true)
       }
-
-      // console.log('event:', event)
-      // console.log('isAnimationShiftSeats:', table.isAnimationShiftSeats, '\n')
 
       // Case - When game started event comes after Table is Ready and before executing Event queue
       // this causes invisible player issue, so adding events table-zoom-players-show and table-hide-finding-opponents
       // in event queue if event queue is not executed
       if (
+        // (!table.isReady ||
+        // (table.lobbyId === 11 && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
+        // (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
         (!table.isReady) ||
         (table.isAnimationShiftSeats) ||
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
         (table.isEventQueueEnabled && (!state.isTableActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
       ) {
-        // console.log('Add Event To Queue', event)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
       }
-      // points
     }
   }, [])
 
@@ -335,8 +333,6 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         table.destroy()
 
       }
-
-      console.log(8)
 
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.
