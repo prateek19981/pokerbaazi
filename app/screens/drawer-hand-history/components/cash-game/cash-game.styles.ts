@@ -12,7 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ItemContainer: {
-    marginHorizontal: 15,
+    marginHorizontal: 10,
     marginTop: 14
   } as ViewStyle,
 
@@ -71,10 +71,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemBody: {
     paddingVertical: 13,
-    paddingHorizontal: 15,
+    paddingHorizontal: 7,
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    alignItems: 'center'
   } as ViewStyle,
 
   CardContentHeader: {
@@ -83,14 +83,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  BlindsTextInfoWrapper: {
+    flex: 0.8
+  } as TextStyle,
+
   TextInfoWrapper: {
-    // flex: 1
+    flex: 1.1,
+    marginLeft: 7,
   } as TextStyle,
 
   CardInfoText: {
     fontFamily: fonts.medium,
     fontSize: 16,
     lineHeight: 23,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  BbInfoText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 

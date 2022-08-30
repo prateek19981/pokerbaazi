@@ -1,11 +1,10 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, BackHandler, FlatList, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View, Alert } from 'react-native'
+import { Animated, BackHandler, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View, Alert } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   CustomImage,
-  CustomScrollBar,
   CustomTouchableOpacity,
   HeaderAddCashButton,
   HeaderSection,
@@ -17,7 +16,8 @@ import {
   ScreenHeader,
   SwipeModal,
   UpdateUsernameTileView,
-  HowToPlayTile
+  HowToPlayTile,
+  CustomHorizontalList,
 } from '@components'
 import {
   AppHaptics,
@@ -50,7 +50,6 @@ import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 export interface SchoolHomeProps {}
 
 const screenId = 'PokerSchoolHome'
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() => {
   const store = useStores()
@@ -79,7 +78,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage, userNickname = '' } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
-  const { appSessionCount } = store.AppStateStore
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -102,7 +100,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.resetCourseFilters()
       store.PokerSchoolStore.Courses.resetCurrentCourseId()
-      store.CashierStore.getCashierData('balance-home', false, false)
+      store.CashierStore.getCashierData(false, false)
     }
   }, [isFocused])
 
@@ -258,49 +256,19 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }, [isDark])
 
-  const indicators = useRef({}).current
-  const wholeWidth = useRef({}).current
-  const visibleWidth = useRef({}).current
-
   const renderScrollSection = (section) => {
-
-    const { showCustomScrollbar } = section
-    if (showCustomScrollbar && !indicators[section.key]) {
-      indicators[section.key] = new Animated.Value(0)
-      wholeWidth[section.key] = new Animated.Value(1)
-      visibleWidth[section.key] = new Animated.Value(0)
-    }
 
     if (section.isHorizontal) {
 
       return (
-        <View style={styles.SectionBannerContainer}>
-          <AnimatedFlatList
-            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-            data={section.items}
-            renderItem={(item) => renderItem(item, section)}
-            contentContainerStyle={styles.SectionBannersScrollableView}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-            onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth[section.key].setValue(width) })}
-            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => { visibleWidth[section.key].setValue(width) })}
-            scrollEventThrottle={16}
-            onScroll={showCustomScrollbar && Animated.event(
-              [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
-              { useNativeDriver: true }
-            )}
-          />
-          { showCustomScrollbar && (
-            <CustomScrollBar
-              indicator={indicators[section.key]}
-              visibleWidth={visibleWidth[section.key]}
-              wholeWidth={wholeWidth[section.key]}
-              containerWidth={50}
-              indicatorWidth={15}
-            />
-          )}
-        </View>
+        <CustomHorizontalList
+          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+          data={section.items}
+          renderItem={(item) => renderItem(item, section)}
+          containerStyle={styles.SectionBannerContainer}
+          contentContainerStyle={styles.SectionBannersScrollableView}
+          showIndicator={section.showCustomScrollbar}
+        />
       )
     } else {
       const width = `${100 / (section.itemsPerRow || 1)}%`
@@ -589,7 +557,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       switch (section.key) {
 
         case "HOW_TO_PLAY_POKER_TILE":
-          if (!Device.isFull || appSessionCount <= 3) {
+          if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
             return (
               <View key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}

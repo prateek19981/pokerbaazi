@@ -15,7 +15,6 @@ import { PrizeList } from './components/prize-list/prize-list'
 import { TableList } from './components/table-list/table-list'
 import { BlindList } from './components/blind-list/blind-list'
 import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../../poker-table-main/poker-table-main-state.props'
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
 
 import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { styles } from './poker-modal-mini-tourney.styles'
@@ -127,7 +126,8 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
 
   const store = useStores()
   const navigation = useNavigation()
-  const gameState = useGameState(store.PokerTables.activeTable?.roomId)
+  const table = store.PokerTables.activeTable
+  const gameState = table?.c?.gameState || {}
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const [data, setData] = useState<MiniTourneyData>
@@ -191,7 +191,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
 
     if (gameMiniTourney.success) {
-      const { gameTourneyStakeDetails } = gameState.state
+      const { gameTourneyStakeDetails } = gameState
       setData({ loaded: true, gameMiniTourney: gameMiniTourney.data, gameTourneyStakeDetails, roomId: table.roomId, error: false })
     } else {
       setData({ loaded: true, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: table.roomId, error: true })
@@ -227,7 +227,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     <PokerModalMiniTourneyComponent
       ref={miniTourneyRef}
       data={data.gameMiniTourney}
-      stakeDetails={gameState.state?.gameTourneyStakeDetails}
+      stakeDetails={gameState?.gameTourneyStakeDetails || []}
       onTablePress={onTablePress}
       renderContent={data.loaded}
       error={data.error}

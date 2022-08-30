@@ -21,6 +21,7 @@ export const sounds = {
   turn: { file: require('./sounds/card-deal-community.mp3'), title: 'Turn', icon: '', count: 1 },
   river: { file: require('./sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
   raiseBar: { file: require('./sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
+  allinVoice: { file: require('./sounds/player-action-all-in-voice.mp3'), title: 'All In', icon: '', count: 1 },
 
   specialThemeAnthem: { file: require('./sounds/card-deal-community.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
 }

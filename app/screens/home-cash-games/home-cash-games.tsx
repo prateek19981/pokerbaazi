@@ -54,8 +54,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails } = store.HomeCashGamesGroupsStore
-
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, activeLeaderboards } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
@@ -114,17 +113,17 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }
 
   const onPress = useRef((item) => {
+    trackCustomEventFirebase(
+      item.coinType === COIN_TYPE.CASH || item.coinTypeId === COIN_TYPE.CASH
+        ? TRACK_EVENTS.CASH_STAKE_SELECTED
+        : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),
+      store.AuthStore,
+      { ...item },
+    )
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
       handleJoinZoomLobby(item)
     }
     else {
-      trackCustomEventFirebase(
-        item.coinType === COIN_TYPE.CASH
-          ? TRACK_EVENTS.CASH_STAKE_SELECTED
-          : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),
-        store.AuthStore,
-        { ...item },
-      )
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
   }).current
@@ -142,6 +141,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const onBackButtonPress = async () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
+      navigation.setParams({ goBackRoute: null, goBackRouteParams: null } as never)
     } else {
       navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
       navigation.navigate('LobbyNavigator')
@@ -172,12 +172,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     (async () => {
-      if (store.isLobbyConnected && isFocused) {
+      if (store.isLobbyConnected) {
         await fetchData()
         // setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected, isFocused])
+  }, [store.isLobbyConnected])
 
   useEffect(() => {
     if (applyFilters) {
@@ -189,6 +189,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Device.isFree) {
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
+    store.HomeCashGamesGroupsStore.getActiveLeaderboards()
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
@@ -265,6 +266,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
                 filterDetails={filterDetails}
                 banners={(listBanners && showBanners) ? listBanners : null}
+                activeLeaderboards={activeLeaderboards}
               />
           )}
         </View>

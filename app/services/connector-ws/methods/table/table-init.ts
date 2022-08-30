@@ -804,6 +804,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     timestamp: response.classObj.timestamp
   }
 
+  const handId = { timestamp: null, message: '' }
+
   extraTime.availableExtraTime = availableExtraTime
   extraTime.timestamp = null
 
@@ -885,8 +887,10 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   timerDetails.timerTournamentRemainingLevel = timerTournamentRemainingLevel
   timerDetails.timestamp = response.classObj.timestamp
 
-  this.fireDataEvent('table-init', gameState)
-  this.fireDataEvent('table-update-user-notes', allUserNotes)
+  handId.message = userSeats.gameHandId ? `New Hand: ${userSeats.gameHandId}` : ''
+
+  this.gameState.setState(gameState)
+  this.gameState.updateGameState('table-update-user-notes', allUserNotes)
 
   // Animation events
   this.fireAnimationEvent('table-init', gameState)
@@ -1030,12 +1034,14 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   if (this.isTourney) {
     if (finalTableDetails.isFinalTable) {
-      this.fireDataEvent('table-final-table', finalTableDetails)
+      this.gameState.updateGameState('table-final-table', finalTableDetails)
       this.fireAnimationEvent('table-final-table', finalTableDetails)
     } else if (tableThemeInfo.tableThemeId) {
       this.fireAnimationEvent('table-update-theme', tableThemeInfo)
     }
   }
+
+  this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
   if (isShiftingTable) { // Show shifting message on shifting table in tourneys
     const tableShiftingMessage = {

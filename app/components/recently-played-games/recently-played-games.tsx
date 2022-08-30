@@ -1,16 +1,18 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, Text, View } from 'react-native'
-import { useTheme } from '@theme'
-import { useStores } from '@models'
+import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
+import { Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { CustomScrollBar } from '../custom-scroll-bar'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-import { makeStyles } from './recently-played-games.styles'
+import { useTheme } from '@theme'
+import { useStores } from '@models'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
+
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomHorizontalList } from '../custom-horizontal-list'
 import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item'
+
+import { makeStyles } from './recently-played-games.styles'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
@@ -30,7 +32,6 @@ const FooterComponent = (props: any) => {
   )
 }
 
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 const recentlyPlayedCache = {}
 
 export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = observer((props) => {
@@ -110,10 +111,6 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
     )
   }, [list])
 
-  const indicator = new Animated.Value(0)
-  const wholeWidth = new Animated.Value(1)
-  const visibleWidth = new Animated.Value(0)
-
   const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
   if (!slicedRecentlyPlayedCashGames.length)
     return null
@@ -124,36 +121,15 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   }
 
   return (
-    <View style={styles.SectionBannerContainer}>
-      <AnimatedFlatList
-        horizontal={true}
-        keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
-        contentContainerStyle={styles.RecentlyPlayedScrollableView}
-        showsHorizontalScrollIndicator={false}
-        showsVerticalScrollIndicator={false}
-        scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
-        onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth.setValue(width) })}
-        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => visibleWidth.setValue(width))}
-        scrollEventThrottle={16}
-        onScroll={showCustomScrollbar && Animated.event(
-          [{ nativeEvent: { contentOffset: { x: indicator } } }],
-          {
-            useNativeDriver: true
-          }
-        )}
-        data={slicedRecentlyPlayedCashGames}
-        renderItem={renderRecentlyPlayedItem}
-        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
-      />
-      { showCustomScrollbar && (
-        <CustomScrollBar
-          indicator={indicator}
-          visibleWidth={visibleWidth}
-          wholeWidth={wholeWidth}
-          containerWidth={50}
-          indicatorWidth={15}
-        />
-      )}
-    </View>
+    <CustomHorizontalList
+      keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
+      containerStyle={styles.SectionBannerContainer}
+      contentContainerStyle={styles.RecentlyPlayedScrollableView}
+      scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
+      data={slicedRecentlyPlayedCashGames}
+      renderItem={renderRecentlyPlayedItem}
+      ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
+      showIndicator={showCustomScrollbar}
+    />
   )
 })

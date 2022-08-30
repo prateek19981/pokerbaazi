@@ -1,5 +1,5 @@
 const QA_SERVER : 'qa' | 'qa2' = 'qa'
-const ENABLE_UAT = false
+const ENABLE_UAT = true
 
 export const coreEnv = {
 
@@ -112,6 +112,8 @@ export const coreEnv = {
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
   POKER_GAME_LOBBY_BASE_URL: ENABLE_UAT ? 'https://nxtgenapiqa.alphabetabox.com/zm-uat' : 'https://nxtgenapiqa.alphabetabox.com/zm',
+
+  POKER_NEW_GAME_BASE_URL: "https://nxtgenapiqa.alphabetabox.com/ngv1",
 
   SFS_SERVER: {
     address: ENABLE_UAT ? 'zoomain.alphabetabox.com:8080' : '3.6.194.29:8080',

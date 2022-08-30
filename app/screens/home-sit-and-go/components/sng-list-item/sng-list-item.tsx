@@ -4,7 +4,7 @@ import { Text, View } from 'react-native'
 import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
 import { Device, convertNumberToCommasKLC, images, getSplitDateTime } from '@utils'
 import { useTheme } from '@theme'
-import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
+import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets, GAME_ID, GameVariantColorPresets } from '@constants'
 
 import { SngListItemProps } from './sng-list-item.props'
 import { makeStyles } from './sng-list-item.styles'
@@ -79,8 +79,8 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
 
   return (
     <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
-      {[2, 17, 20].includes(gameId) && (
-        <View style={styles.GameTypeBadge}>
+      {[GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId) && (
+        <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
           <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</Text>
         </View>
       )}

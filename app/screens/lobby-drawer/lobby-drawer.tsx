@@ -69,7 +69,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           }
         </View>
         <View style={styles.ProfileArrow}>
-          <Icon name={'lobby-drawer-arrow'} size={16} color={colors.palette.white} />
+          <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
         </View>
       </CustomTouchableOpacity>
 
@@ -133,13 +133,14 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         )}
         {Device.isSchool && (
           <>
-            <CustomTouchableOpacity
-              style={styles.MenuItem}
-              onPress={() => onPressNavigateToScreen('Cashier')}
-            >
-              <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} />
-              <Text style={styles.MenuItemText}>Cashier</Text>
-            </CustomTouchableOpacity>
+            {/* TODO: revert when require cashier in school */}
+            {/* <CustomTouchableOpacity */}
+            {/*   style={styles.MenuItem} */}
+            {/*   onPress={() => onPressNavigateToScreen('Cashier')} */}
+            {/* > */}
+            {/*   <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} /> */}
+            {/*   <Text style={styles.MenuItemText}>Cashier</Text> */}
+            {/* </CustomTouchableOpacity> */}
             <CustomTouchableOpacity
               style={styles.MenuItem}
               onPress={() => onPressNavigateToScreen('PokerSchoolCourses')}
@@ -241,7 +242,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.HelpText}>Helpdesk</Text>
-          <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
+          <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
         </View>
       </CustomTouchableOpacity>
       <CustomTouchableOpacity onPress={() => {

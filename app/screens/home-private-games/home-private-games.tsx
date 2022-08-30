@@ -1,9 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View, FlatList, RefreshControl, Text, Alert, InteractionManager } from 'react-native'
+import { View, FlatList, RefreshControl, Text, Alert } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, LoadProgress, ScreenHeader, TinyCarousel, Tooltip } from '@components'
+import {
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  IconHeader,
+  ScreenHeader,
+  TinyCarousel,
+  Tooltip,
+  LoadProgress,
+} from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { images } from '@utils'
@@ -56,9 +65,10 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const privateTablesListBanners = store?.AppConfigStore?.privateTablesList
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, list, maxTableCount } = store.HomePrivateGamesStore
+  const { isFailed, list, maxTableCount } = store.HomePrivateGamesStore
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const self = useRef({
     isLoading,
@@ -70,7 +80,9 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async () => {
+    if (!isRefreshing) setIsLoading(true)
     await store.HomePrivateGamesStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+    if (isLoading) setIsLoading(false)
   }).current
 
   const getTableList = async() => {
@@ -156,37 +168,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       Alert.alert('Info', translate(`privateTable.maxTableCreatedMsg`))
     }
   }
-
-  useEffect(() => {
-    if (store.PokerTables.isTransitionComplete) {
-
-      // Wait till modal dialog completes hiding.
-      InteractionManager.runAfterInteractions(() => {
-        // Disable stack navigation animations.
-        navigation.setOptions({ stackAnimation: 'none' })
-
-        // Wait till animations actually disable.
-        requestAnimationFrame(() => {
-
-          // Go back to lobby home, so that when we
-          // choose to 'Go back to Lobby', we don't
-          // have to animate navigation through an
-          // already open 'Cash Games'.
-          navigation.goBack()
-
-          // Re-enable stack navigator animations.
-          navigation.setOptions({ stackAnimation: 'default' })
-
-        })
-      })
-    }
-  }, [store.PokerTables.isTransitionComplete])
-
-  useEffect(() => {
-    if (store.PokerTables.isTransitionComplete) {
-      store.PokerTables.setTransitionComplete(false)
-    }
-  }, [])
 
   useEffect(() => {
     if (store.isLobbyConnected) {
@@ -290,7 +271,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           </View>
         </CustomTouchableOpacity>
       </View>
-      {isLoading
+      {isLoading && !isRefreshing
         ? <LoadProgress visible={true} />
         : isFailed
           ? <GenericErrorLottie

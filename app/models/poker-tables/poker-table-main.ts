@@ -9,6 +9,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNewModel } from './poker-table-view-new'
+import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 
 interface BetOptionValue {numerator:number, denominator:number}
 
@@ -152,7 +153,14 @@ const pokerTableMainActions = (self) => ({
       // Check if new table instance can be created
       if (!self.canJoinTables) return null
       // Create new table instance
-      const table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      
+      let table
+      if(tableInfo.showTutorial){
+        table = PokerTableViewTutorialModel.create(tableInfo)
+      }
+      else {
+        table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      }
       table.setNumberOfSeats(tableInfo.numberOfSeats)
       self.openTables.push(table)
       return table
@@ -244,10 +252,6 @@ const pokerTableMainActions = (self) => ({
 
   setFocused: (value: boolean) => {
     if (self.isFocused !== value) self.isFocused = value
-  },
-
-  setTransitionComplete: (value: boolean) => {
-    if (self.isTransitionComplete !== value) self.isTransitionComplete = value
   },
 
   setJoinSimilarInProgress: (value: boolean) => {
@@ -399,12 +403,11 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel))),
-  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel)),
+  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel))),
+  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel)),
 }
 
 const pokerTableMainInstances = () => ({
-  isTransitionComplete: false,
   isJoinSimilarInProgress: false,
   isFocused: false,
   loadUserTables: false,
@@ -508,7 +511,7 @@ const pokerTableSettingsActions = self => ({
 
 })
 
-const zoomTableMainActions = (self) => ({
+const newServerTableMainActions = (self) => ({
 
   setZoomLobby: function (name, address) {
     self.zoomLobbyAddress = address
@@ -534,11 +537,13 @@ const zoomTableMainActions = (self) => ({
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
       Logger.info('going to call joinZoomLobbyServer')
-      const zoomLobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
+      const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
       Logger.info('joinZoomLobbyServer joined')
       Logger.info('going to call joinRoomRequest')
-      yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      const joinRoomResponse = yield lobbyConnector.joinRoomRequest(zoomLobbyName)
+      Logger.log(`${joinRoomResponse} -joinZoomLobby function`)
       Logger.info('joinRoomRequest called successfully')
+      return { lobbyConnector, joinRoomResponse }
     }
   }),
 
@@ -566,9 +571,9 @@ const zoomTableMainActions = (self) => ({
         })
       } else {
       // Join the Zoom lobby before sending the request for game table in case of bust out
-        const onRoomJoined = ({ _roomName }) => {
+        const onRoomJoined = async ({ _roomName }) => {
           if (_roomName === roomName) {
-            zoomLobbyConnector.joinZoomGameRequest({
+            const v = await zoomLobbyConnector.joinZoomGameRequest({
               buyInAmount,
               roomName,
               reJoin,
@@ -576,15 +581,30 @@ const zoomTableMainActions = (self) => ({
               joinSimilar,
               prevUniquePlayerId,
             })
+            console.log(`value returned here ${v} - onRoomJoined called joinZoomGameRequest`)
           }
         }
         zoomLobbyConnector.once('room_joined', onRoomJoined)
-        yield zoomLobbyConnector.joinRoomRequest(roomName)
+        console.log(`JOINZOOMGAMEREQUEST - sending request for joining room again - ${roomName}`)
+        const value = yield zoomLobbyConnector.joinRoomRequest(roomName)
+        console.log(`${value} - value in JOINZOOMGAMEREQUEST`)
       }
     } catch (e) {
       Logger.log(e, 'Error in Joining game')
       return { errorMessage: 'Error in Joining game' }
     }
+  }),
+
+  joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount, gameType) {
+    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+    self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
+    yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+  }),
+
+  getUserBalance: flow(function*() {
+    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+    const { balance } = yield sfsConnector.getLobbyBalance()
+    return balance
   })
 })
 
@@ -598,6 +618,6 @@ export const PokerTableMainModel = types
   .actions(pokerTableMainActions)
   .props(pokerTableModalProps)
   .actions(pokerTableSettingsActions)
-  .actions(zoomTableMainActions)
+  .actions(newServerTableMainActions)
 
 export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}

@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -7,6 +7,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 21,
     backgroundColor: colors.headerColor,
     minHeight: 100,
+  } as ViewStyle,
+
+  AndroidContainer: {
+    paddingTop: StatusBar.currentHeight,
+    height: 50 + StatusBar.currentHeight,
+  } as ViewStyle,
+
+  IosModalContainer: {
+    paddingTop: 0,
+    height: 60,
   } as ViewStyle,
 
   ContainerRight: {

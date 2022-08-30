@@ -24,7 +24,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   return result
 }
-function getGameStateInfo(this: RoomHandler, response: any) {
+function getGameStateInfo(this: RoomHandler) {
   const gameId = this.parseInt(this.roomProperties.gameId)
 
   const currentUser = this.userList.filter((user) => user.username === sfsLoginDetails.username)
@@ -63,6 +63,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     const dealerState: any = {}
     const userSeatedState: any = {}
     const extraTime: any = {}
+    const hideState: any = { }
 
     const {
       userSeated,
@@ -79,6 +80,11 @@ async function processGameStartDetails(this: RoomHandler, params) {
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
 
     const dealSeatId = getDealerSeatIdInfo.call(this, params)
+
+    const reJoinState = {
+      isAutoSitout,
+      timestamp: null
+    }
 
     gameState.userSeatId = userSeatId
     gameState.userSeated = userSeated
@@ -103,11 +109,18 @@ async function processGameStartDetails(this: RoomHandler, params) {
     extraTime.availableExtraTime = availableExtraTime
     extraTime.timestamp = params.timestamp
 
-    this.fireDataEvent('table-start-game', gameState)
+    this.gameState.setState(gameState)
     this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
     this.fireAnimationEvent('table-dealer-show', dealerState)
     if (userInGame && isExtraTimeEnabled) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
+    }
+
+    if (isSitOut) {
+      this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
+      this.fireAnimationEvent('table-rejoin-show', reJoinState)
+    } else {
+      this.fireAnimationEvent('table-rejoin-hide', hideState)
     }
   } catch (err) {
     Logger.error('Error in start details', err)

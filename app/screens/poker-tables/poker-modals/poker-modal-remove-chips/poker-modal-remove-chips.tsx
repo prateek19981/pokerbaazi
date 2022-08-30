@@ -12,8 +12,6 @@ import { GameVariants } from '@constants'
 import { sfsLoginDetails } from '@services'
 import { translate } from '@translate'
 
-const screenId = 'PokerModalRemoveChips'
-
 const RemoveChipsModalComponent = memo(
   forwardRef((props: RemoveChipsModalProps, ref) => {
     const { onModalHide, removeChipsData, onPress } = props
@@ -97,7 +95,7 @@ const RemoveChipsModalComponent = memo(
 
     const handleOkButton = () => {
       if (!removeChipsState) {
-        const maxChips = +sliderData.sliderContent - sliderData.gameMinBuyIn
+        const maxChips = userStake - (+sliderData.sliderContent - sliderData.gameMinBuyIn)
         onPress(removeChipsState, maxChips)
       }
       hide()
@@ -124,7 +122,7 @@ const RemoveChipsModalComponent = memo(
         modalStyle={styles.Modal}
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
-        enableSwipe={false}
+        enableSwipe={true}
       >
         <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
@@ -165,7 +163,7 @@ const RemoveChipsModalComponent = memo(
                 debounceDelay={0}
                 sliderMin={sliderData.gameMinBuyIn}
                 sliderMax={userStake}
-                disabled={removeChipsState || userStake <= sliderData.gameMinBuyIn }
+                disabled={removeChipsState || userStake <= sliderData.gameMinBuyIn}
               />
               <View style={styles.BuyInLabelContainer}>
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
@@ -269,13 +267,12 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   const show = useRef((gameState) => {
     StatusBar.setHidden(false)
     currGameState.current = gameState
-    const currentUser = gameState.state.userSeats.find((user) => user.username === sfsLoginDetails.username)
-    if (currentUser?.stake <= gameState.state.gameMinBuyIn) {
-      currentUser.stake = gameState.state.gameMinBuyIn
+    const currentUser = gameState.userSeats.find((user) => user.username === sfsLoginDetails.username)
+    if (currentUser?.stake <= gameState.gameMinBuyIn) {
+      currentUser.stake = gameState.gameMinBuyIn
     }
-    updateBuyInData({ ...gameState.state, currentUser })
+    updateBuyInData({ ...gameState, currentUser })
     removeChipsModalRef.current?.show()
-
   }).current
 
   const hide = useRef(() => {

@@ -162,11 +162,11 @@ def reactNativeArchitectures() {
 }
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 46
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 48
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "2.2.217"
+  return project.hasProperty('versionName') ? versionName : "2.2.236"
 }
 
 def isNewArchitectureEnabled() {
@@ -376,9 +376,9 @@ android {
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-      debuggable false
+      debuggable true
       signingConfig signingConfigs.debug
-      minifyEnabled enableProguardInReleaseBuilds
+      minifyEnabled false
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
       applicationIdSuffix ".pokerbaaziqa.new"
       buildConfigField 'String', 'MODE', '"test"'
@@ -623,7 +623,9 @@ dependencies {
   implementation 'com.shield.android:shield-fraud:1.5.+'
   //Mandatory for haptik chatbot
   implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
-  implementation ("com.truecaller.android.sdk:truecaller-sdk:2.6.0")
+  implementation 'com.truecaller.android.sdk:truecaller-sdk:2.6.0'
+  // Required for animated webp support
+  implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!

@@ -19,10 +19,9 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
+  const store = useStores()
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = rootStore.PaymentStore
-  const { walletStore } = paymentMethods
+  const { amount, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
@@ -31,7 +30,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
@@ -46,7 +45,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod('wallet')
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: 'Search for Wallet',
         selected_amount: amount,
@@ -80,7 +79,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   }, [])
 
   const onChangeText = (text) => {
-    walletStore.searchWallet(text)
+    store.PaymentStore.searchWallet(text)
   }
 
   const getItemLayout = useCallback((data, index) => {
@@ -98,13 +97,13 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={walletStore.searchedText} style={styles.SearchInput} placeholder={'Search for Wallet'} placeholderTextColor={colors.palette.grey70} onChangeText={onChangeText} />
-        <CustomTouchableOpacity onPress={walletStore.clearWalletSearch}>
+        <TextInput value={store.PaymentStore.searchedWalletText} style={styles.SearchInput} placeholder={'Search for Wallet'} placeholderTextColor={colors.palette.grey70} onChangeText={onChangeText} />
+        <CustomTouchableOpacity onPress={store.PaymentStore.clearWalletSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>
       </View>
       <FlatList
-        data={walletStore.searchedWalletList()}
+        data={store.PaymentStore.searchedWalletList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}

@@ -1,0 +1,92 @@
+import React, { FunctionComponent, memo, useCallback } from 'react'
+import { CustomHorizontalList } from '../../custom-horizontal-list'
+import { RecentlyPlayedGames } from '../../recently-played-games'
+import { SngListCompact } from '../../sng/sng-list-compact/sng-list-compact'
+import { View } from 'react-native'
+import { HomeScreenSectionItem } from '../home-screen-section-item/home-screen-section-item'
+import { useTheme } from '@theme'
+import { makeStyles } from './home-screen-section-body.styles'
+
+export interface HomeScreenSectionBodyProps {
+  section: any
+  screenMargin: number
+  customButtonTextStyle: any
+  navigateTo: FunctionType
+  appLanguage: any
+  bannerStore: any
+}
+
+const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyProps> = (props) => {
+  const {
+    section,
+    screenMargin,
+    customButtonTextStyle,
+    navigateTo,
+    appLanguage,
+    bannerStore,
+  } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const renderItem = useCallback(({ item }, section) => {
+    return (
+        <HomeScreenSectionItem
+          item={item}
+          section={section}
+          appLanguage={appLanguage}
+          screenMargin={screenMargin}
+          customButtonTextStyle={customButtonTextStyle}
+          navigateTo={navigateTo}
+        />
+    )
+  },
+  [isDark, appLanguage],
+  )
+
+  const RenderSectionBody = (props: any) => {
+    const { section } = props
+    if (section.isHorizontal) {
+      return (
+        <CustomHorizontalList
+          containerStyle={styles.SectionBannerContainer}
+          keyExtractor={(item, index) => `${String(section.key)}-${String(index)}`}
+          data={section.items}
+          showIndicator={section.showCustomScrollbar}
+          renderItem={(item) => renderItem(item, section)}
+          contentContainerStyle={styles.SectionBannersScrollableView}
+        />
+      )
+    } else {
+      const width = `${100 / (section.itemsPerRow || 1)}%`
+      return (
+        <View style={styles.SectionBannersScrollableVerticalView}>
+          {section?.items?.map((item, index) => {
+            return (
+              <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
+                {renderItem({ item }, section)}
+              </View>
+            )
+          })}
+        </View>
+      )
+    }
+  }
+
+  if (section.key) {
+    switch (section.key) {
+      case 'RECENTLY_PLAYED':
+        return <RecentlyPlayedGames />
+      case 'SIT_AND_GO':
+        return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar} />
+      default:
+        if (section.itemsKey) {
+          section.items = bannerStore[section.itemsKey]
+        }
+        return <RenderSectionBody section={section} />
+    }
+  }
+  return null
+}
+
+export const HomeScreenSectionBody = memo(HomeScreenSectionBodyComponent)

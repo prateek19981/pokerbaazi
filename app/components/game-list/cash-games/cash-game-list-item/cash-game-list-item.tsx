@@ -1,16 +1,16 @@
-import React, { memo, useRef } from 'react'
+import React, { memo, useCallback } from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView } from '../../../card-view/card-view'
 import { CustomGradient } from '../../../custom-gradient/custom-gradient'
 import { CustomImage } from '../../../custom-image/custom-image'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
-import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GameVariants, GAME_LIST_TYPE, GameVariantColorPresets } from '@constants'
 import { colors, useTheme } from '@theme'
 
-import Presets from './cash-game-list-item.presets'
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
+import { PulsatingDot } from '../../../pulsating-dot'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -38,16 +38,17 @@ const DataItem = (props:any) => {
     return (
       <View style={containerStyle}>
         <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
-        <View style={{ flexDirection: 'row' }}>
+        <View style={styles.PlayingCountContainer}>
           <Text style={styles.ContentValue}>{value}</Text>
-          { showActiveTableBadge
-            ? (
+          {
+            showActiveTableBadge
+              ? (
                 <View style={styles.PlayingIconWrapper} >
                   <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
                   <Text style={styles.PlayingIconValue}>{activeTableCount}</Text>
                 </View>
-              )
-            : null
+                )
+              : null
           }
         </View>
         <Text style={styles.ContentText}>{label}</Text>
@@ -61,9 +62,26 @@ const GameTypeBadge = (props:any) => {
   const label = (GameVariants[gameId] || GameVariants[1]).toUpperCase()
 
   return (
-    <View style={[styles.GameTypeBadge, Presets[gameId]]}>
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
       <Text style={styles.GameTypeBadgeText}>{label}</Text>
     </View>
+  )
+}
+
+const LeaderBoardActiveBadge = (props:any) => {
+  const { styles } = props
+  const gradient = [colors.palette.green44A, colors.palette.green2FC]
+  return (
+    <CustomGradient
+      colors={gradient}
+      useAngle={true}
+      angle={120}
+      style={styles.ActiveBadge}
+      locations={[0.1, 1]}
+    >
+      <PulsatingDot />
+      <Text style={styles.ActiveBadgeText}>Leaderboards Active</Text>
+    </CustomGradient>
   )
 }
 
@@ -117,17 +135,17 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0 } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
 
   const isZoomGame = listType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
 
-  const onItemPress = useRef(() => {
+  const onItemPress = useCallback(() => {
     AudioPlayer.playClickSound()
     onPress(item)
-  }).current
+  }, [item])
 
   const dataItems = [
     {
@@ -189,6 +207,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           </View>
 
         </View>
+
+        {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null}
 
         { isZoomGame ? <ZoomBadge isRit={isRit} styles={styles}/> : null}
 

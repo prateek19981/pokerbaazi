@@ -7,11 +7,10 @@ import { CardView, CustomImage, GenericErrorLottie, LoadProgress, OverlapCardHol
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { GameVariants } from '@constants'
+import { GameVariants, GameVariantColorPresets } from '@constants'
 
 import UpArrow from './assets/up-arrow.svg'
 import DownArrow from './assets/down-arrow.svg'
-import Presets from '../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 
 import { makeStyles } from './drawer-hand-history-session.styles'
 
@@ -22,9 +21,13 @@ const OFFSET_KEY = 'session'
 const HandItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
   const navigation = useNavigation()
   const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, setSelectedHandIndex, index } = props
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
 
@@ -54,6 +57,7 @@ const HandItem = (props) => {
         <View style={styles.TextInfoWrapper}>
           <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
             <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
             <SVG/>
           </View>
           <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
@@ -72,6 +76,7 @@ export const DrawerHandHistorySession = observer(() => {
 
   const { handsHistory, isHandHistoryLoading, gameType, isHandSessionHistoryAppending } = store.GamingHistoryStore
   const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
+  const [sb, bb] = (blinds || '').toString().split("/")
 
   useEffect(() => {
     store.GamingHistoryStore.getHandHistory()
@@ -81,7 +86,7 @@ export const DrawerHandHistorySession = observer(() => {
   const isTournament = gameType === 'tournament'
 
   const renderItem = useCallback(({ item, index }) => {
-    return <HandItem {...item} index={index} setSelectedHandIndex={store.GamingHistoryStore.setSelectedHandIndex}/>
+    return <HandItem {...item} index={index} bigBlind={bb} setSelectedHandIndex={store.GamingHistoryStore.setSelectedHandIndex}/>
   }, [])
 
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
@@ -120,7 +125,7 @@ export const DrawerHandHistorySession = observer(() => {
               {isTournament ? (
                 <Text style={styles.TournamentNameText}>{tournamentName}</Text>
               ) : (
-                <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId]?.toUpperCase()}</Text>
+                <Text style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId]?.toUpperCase()}</Text>
               )}
               <Text style={styles.HeaderRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
             </View>
@@ -130,6 +135,7 @@ export const DrawerHandHistorySession = observer(() => {
                   <View style={styles.RowCenter}>
                     <CustomImage style={styles.Cash} source={images['image_cash']}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+                    <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(buyIn, bb, false, true)})</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
                 </View>
@@ -160,12 +166,14 @@ export const DrawerHandHistorySession = observer(() => {
                   <View style={styles.RowCenter}>
                     <CustomImage style={styles.Cash} source={images['image_cash']}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+                    <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(buyIn, bb, false, true)})</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
                 </View>
                 <View style={styles.TextInfoWrapper}>
                   <View style={[styles.RowCenter, styles.RightAlign]}>
                     <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+                    <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bb, false, true)})</Text>
                     <SVG/>
                   </View>
                   <Text style={styles.CardInfoDescText}>Profit/Loss</Text>

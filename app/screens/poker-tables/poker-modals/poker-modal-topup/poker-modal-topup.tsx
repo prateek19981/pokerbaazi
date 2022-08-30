@@ -12,8 +12,6 @@ import { GameVariants, SnackbarStatus } from '@constants'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { styles } from './poker-modal-topup.styles'
 
-const screenId = 'PokerModalTopup'
-
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
   onTopUpPress: (arg) => void
@@ -238,7 +236,7 @@ const PokerModalTopupComponent = memo(
         const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
         navigation.navigate('CashierAddCash', params)
       } else {
-        store.CashierStore.claimPracticeChips(screenId)
+        store.CashierStore.claimPracticeChips()
       }
     }
 
@@ -402,7 +400,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       topUpModalRef.current.setBalance(userStake)
     }
 
-    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setTopUpData(_gameMinBuyIn,
+    topUpModalRef.current.setTopUpData(_gameMinBuyIn,
       _gameMaxBuyIn,
       isTopUpAllowed,
       override,
@@ -421,7 +419,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
 
   const overrideTopUp = useRef(async () => {
     const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
-    const data = await table.c.getUserTopUpAvailability(currGameState.current.state.userSeatId, 1)
+    const data = await table.getUserTopUpAvailability(currGameState.current.userSeatId, 1)
     if (data.success) {
       updateModalUI(data)
     }
@@ -429,7 +427,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
 
   const onTopUpPress = useRef(async topUpAmount => {
     const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
-    currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
+    currGameState.current.setGameState({ isTopUpSuccess: false, isTopUpPending: true })
     await table.topUpUserChips(topUpAmount)
     topUpModalRef.current?.hide()
   }).current
@@ -441,7 +439,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     topUpModalRef?.current && topUpModalRef.current.show()
 
     currGameState.current = gameState
-    const { gameBigBlind, gameSmallBlind, gameId, userSeatId, isPrivateTable } = gameState.state || { }
+    const { gameBigBlind, gameSmallBlind, gameId, userSeatId, isPrivateTable } = gameState || { }
 
     if (isPrivateTable) {
       topUpModalRef.current && topUpModalRef.current.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))

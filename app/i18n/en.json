@@ -294,7 +294,9 @@
     "postSignupBonusSuccessHeader": "Code applied successfully! ",
     "postSignupBonusSuccessMsg": "Congratulations!, your code has been successfully applied. ",
     "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started",
-    "somethingWentWrong": "Something went wrong. Please try again"
+    "somethingWentWrong": "Something went wrong. Please try again",
+    "cashierWithdrawRemoveFeeText": "Remove this fee by playing more",
+    "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby."
   },
 
   "authApi": {

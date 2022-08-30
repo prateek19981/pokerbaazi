@@ -7,6 +7,7 @@ process.env['VISUAL'] = 'nano'
 process.env['EDITOR'] = 'nano'
 
 let config = null
+const IMAGE_REGEX = /.*(.webp)$|(.jpg)$|(.png)$/
 
 const execCommand = function(command) {
   return new Promise((resolve, reject) => {
@@ -40,33 +41,59 @@ async function explainUser() {
   console.log('This utility will: ')
   console.log('')
   console.log('  1) Collect information about images to convert')
-  console.log('  2) Convert image to specific format')
+  console.log('  2) Convert image to specific size & format')
   console.log('')
 }
 
 const files = []
-async function enquireAppType() {
+async function enquireImageDetails() {
   while (files.length) { files.pop() }
 
-  config = await inquirer.prompt([{
-    type: 'input',
-    name: 'imagePath',
-    message: 'What is the path of the image parent directory',
-    validate: async (value) => {
-      value = value.trim()
-      if(fs.existsSync(value)){
-        console.log('')
-        console.log('')
-        console.log(chalk.red.bold('Following files will be converted'))
-        fs.readdirSync(value)
-          .filter(file => file.match('.*[(.png$)|(.jpg$)|(.webp$)]'))
-          .forEach((file,index) => {
-            console.log((index + 1) + '.\t' + file)
-            files.push(file)
-          })
-        return true
+  const fileOrDirectory = await inquirer.prompt({
+    type: 'list',
+    name: 'isFile',
+    message: 'Do you want to convert single file or multiple files',
+    choices: [
+      { value: true, name: 'Single File' },
+      { value: false, name: 'Directory' },
+    ],
+  })
+
+  config = await inquirer.prompt([
+    fileOrDirectory.isFile ? {
+      type: 'input',
+      name: 'imageFilePath',
+      message: 'What is the path of the image',
+      validate: async (value) => {
+        value = value.trim()
+        return fs.existsSync(value) && IMAGE_REGEX.test(value)
       }
-    }
+    } : {
+      type: 'input',
+      name: 'imagePath',
+      message: 'What is the path of the image parent directory',
+      validate: async (value) => {
+        console.log(1, value)
+        value = value.trim()
+        console.log(2, value)
+        if (fs.existsSync(value)) {
+          console.log(3, value)
+          console.log('')
+          console.log('')
+          console.log(chalk.red.bold('Following files will be converted'))
+          fs.readdirSync(value)
+            .filter(file => IMAGE_REGEX.test(file))
+            .forEach((file, index) => {
+              console.log((index + 1) + '.\t' + file)
+              files.push(file)
+            })
+          return true
+        }
+      }
+  }, {
+    type: 'input',
+    name: 'outputSize',
+    message: 'What is the output width required?',
   }, {
     type: 'list',
     name: 'outputExtension',
@@ -87,20 +114,45 @@ async function enquireAppType() {
   console.log('')
 }
 
+async function convertImage(inputFileName, outputFileName, outputSize ) {
+  let command = `npx sharp -i ${inputFileName} -o ${outputFileName}`
+
+  if(outputSize) command += ` resize ${outputSize}`
+
+  console.log('')
+  process.stdout.write(chalk.bold(`Converting ${inputFileName}`))
+  console.log('')
+  console.log(` => Output file name => ${outputFileName}`)
+  outputSize && console.log(` => Output file size => ${outputSize}`)
+
+  execCommand(command)
+}
+
 async function saveChanges() {
-  console.log('SAVING CHANGES')
   if (config.confirm) {
     const progressFeedback = setInterval(() => process.stdout.write(' . '), 1000)
 
-    process.stdout.write(chalk.bold('Converting all the images'))
-    files.forEach(file=>{
-      console.log('')
-      const inputFileName = `${config.imagePath}/${file}`
-      const outputFileName = `${config.imagePath}/${file.replace(/.png|.jpg|.webp/,'')}.${config.outputExtension}`
-      execCommand(`npx sharp -i ${inputFileName} -o ${outputFileName}`)
-    })
+    if(config.imageFilePath){
+      const file = config.imageFilePath
+      const inputFileName = file.trim()
+      const outputFileName = `${file.trim().replace(/.png|.jpg|.webp/,'')}.${config.outputExtension}`
+      convertImage(inputFileName, outputFileName, config.outputSize)
 
-    process.stdout.write(chalk.bold('🎉🎉Image conversion complete.🎉🎉'))
+    } else {
+      process.stdout.write(chalk.bold.green('Converting all the images'))
+
+      files.forEach(file=>{
+        console.log('')
+        const inputFileName = `${config.imagePath.trim()}/${file.trim()}`
+        const outputFileName = `${config.imagePath.trim()}/${file.trim().replace(/.png|.jpg|.webp/,'')}.${config.outputExtension}`
+        convertImage(inputFileName, outputFileName, config.outputSize)
+
+      })
+
+    }
+    console.log('')
+    console.log('')
+    process.stdout.write(chalk.bold.greenBright('🎉🎉 Image conversion complete 🎉🎉'))
     console.log('')
     console.log('')
 
@@ -112,6 +164,6 @@ async function saveChanges() {
 
 welcomeUser()
 await explainUser()
-await enquireAppType()
+await enquireImageDetails()
 await saveChanges()
 process.exit(0)

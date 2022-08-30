@@ -3,22 +3,14 @@ import { InteractionManager, Keyboard, ScrollView, Text, View } from 'react-nati
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomTouchableOpacity,
-  LinearProgress,
-  LoadProgress,
-  OtpModal,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, CardView, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { useTheme } from '@theme'
 
-import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog/tds-dialog'
+import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog'
 import TDSIcon from './assets/tds-icon.svg'
 import SliderDragArrow from '../cashier-withdraw-funds/assets/slider-drag-arrow.svg'
 
@@ -74,20 +66,19 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       if (fetchData) {
         setLoading(true)
         await store.UserStore.getCashierRelatedData()
-        await store.CashierStore.getCashierData(screenId, true)
+        await store.CashierStore.getCashierData(true)
       }
       setLoading(false)
     })()
   }, []))
 
   const updateCashierData = () => {
-    store.CashierStore.getCashierData(screenId)
+    store.CashierStore.getCashierData()
   }
 
   const openTransferConfirmDialog = () => {
     store.WithDrawStore.toggleTransferConfirmDialog(false)
     store.ToasterStore.showDialog({
-      id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.commissionTransferConfirmHeader',
       message: 'accountApi.commissionTransferConfirmMessage',

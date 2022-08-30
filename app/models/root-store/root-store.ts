@@ -24,11 +24,11 @@ import { DashboardModel } from '../dashboard'
 import { GamingHistoryModel } from '../gaming-history'
 import { LockedAmountModel } from '../locked-amount'
 import { MyRewardsModel } from '../my-rewards'
-import { PaymentModel, PaymentData } from '../payment'
+import { PaymentModel } from '../payment'
 import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel } from '../responsible-gaming'
-import { UserModel, UserStoreData } from '../user'
+import { UserModel } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
@@ -57,7 +57,7 @@ import { FTDBonusModel } from '../ftd-bonus'
 import { DebuggerModel } from '../debugger'
 import { AppStateModel } from '../app-state'
 import { AppUpdateModel } from '../app-update'
-import { HomeAllInOrFoldModel } from '../home-all-in-or-fold/home-all-in-or-fold-list'
+import { HomeAllInOrFoldModel, HomeAOFTablesListModel } from '../home-all-in-or-fold'
 
 const rootStoreProps = {
 
@@ -76,7 +76,7 @@ const rootStoreProps = {
   InstalledAppsStore: types.optional(InstalledAppsModel, {}),
 
   AuthStore: types.optional(AuthStoreModel, {}),
-  UserStore: types.optional(UserModel, UserStoreData),
+  UserStore: types.optional(UserModel, {}),
 
   HomeTourneysListStore: types.optional(HomeTourneyListModel, {}),
   HomePrivateGamesStore: types.optional(HomePrivateGamesModel, {}),
@@ -85,6 +85,7 @@ const rootStoreProps = {
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
   HomeAllInOrFoldListStore: types.optional(HomeAllInOrFoldModel, {}),
+  HomeAOFTablesListModelStore: types.optional(HomeAOFTablesListModel, {}),
 
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
@@ -119,7 +120,7 @@ const rootStoreProps = {
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   WinnersStore: types.optional(WinnersModel, {}),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
-  PaymentStore: types.optional(PaymentModel, PaymentData),
+  PaymentStore: types.optional(PaymentModel, {}),
 }
 
 const rootStoreVolatileProps = () => ({
@@ -158,7 +159,7 @@ const rootAppStateActions = (self) => {
     reInitializeZoomLobby: () => {
       self.zoomLobbyConnector = {}
     },
-    setSfsLobbyConnector: (value) => {
+    setSfsMainLobbyConnector: (value) => {
       if (self.sfsMainLobbyConnector !== value) {
         self.sfsMainLobbyConnector = value
         if (value) {
@@ -192,7 +193,7 @@ const rootAppStateActions = (self) => {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsMainLobbyConnector?.onReconnect()
             } else {
-              self.setSfsLobbyConnector(null)
+              self.setSfsMainLobbyConnector(null)
             }
           })
           self.sfsMainLobbyConnector?.on('restore-zoom-lobby', (data) => {

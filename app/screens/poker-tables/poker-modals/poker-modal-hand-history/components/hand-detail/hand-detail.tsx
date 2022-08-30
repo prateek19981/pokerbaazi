@@ -53,6 +53,7 @@ const playerActionText = (action) => {
 
 export interface HandDetailProps {
   handHistoryRef?: any
+  bigBlind?: any
 }
 
 const HoleCards = (props) => {
@@ -72,7 +73,6 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
   let { roundDetails = {}, communityCards = [], playerDetails = [], communityCardsRIT = [], totalPot = 0 } = props.handHistoryRef.current?.[handIndex] || { }
-
   roundDetails = Object.entries(roundDetails)
   const noRecordAvailable = useRef<Text>(null)
   const summaryRef = useRef<View>(null)
@@ -146,7 +146,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                       <Text style={[styles.EventText, { backgroundColor, color }]}>{playerActionText(infoRow.userAction)}</Text>
 
                     </View>
-                    <Text style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`}</Text>
+                    <Text style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`} {Number(infoRow.amount) === 0 ? '' : `(${store.PokerTables.getFormattedBalance(infoRow.amount, props.bigBlind, false, true)})`}</Text>
                   </View>
                 </View>
               )
@@ -178,7 +178,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
             </View>
             <View style={styles.RightHeaderBox}>
-              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)}</Text>
+              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({store.PokerTables.getFormattedBalance(totalPot, props.bigBlind, false, true)})</Text>
               <Text style={styles.TotalPotText}>Total Pot</Text>
             </View>
           </View>
@@ -196,7 +196,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
               <View style={styles.ItemRightBox}>
                 <Text style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
-                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)}
+                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({store.PokerTables.getFormattedBalance(item.winningAmount, props.bigBlind, false, true)})
                 </Text>
                 {renderHandText(item)}
               </View>

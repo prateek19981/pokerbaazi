@@ -1,7 +1,7 @@
 import { TAKE_SEAT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function takeSeatRequest(this:RoomHandler, seatId, buyinAmount, room) {
+async function takeSeatRequest(this:RoomHandler, seatId, buyinAmount) {
   const params = {
     seatId: this.parseInt(seatId) + 1,
     buyinAmount: this.parseInt(buyinAmount)
@@ -9,7 +9,7 @@ async function takeSeatRequest(this:RoomHandler, seatId, buyinAmount, room) {
   this.sendExtensionRequest(TAKE_SEAT_REQUEST, params, this.room)
 }
 
-async function processTakeSeat(this:RoomHandler, params) {
+async function processTakeSeat(this:RoomHandler) {
 }
 
 export default {

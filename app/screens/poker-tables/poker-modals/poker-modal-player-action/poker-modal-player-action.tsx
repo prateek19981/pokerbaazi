@@ -1,21 +1,32 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 
-import { Button } from '@components'
+import { AnimatedFastImage, Button, CustomImage, CustomTouchableOpacity } from '@components'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
-import { styles } from './poker-modal-player-action.styles'
+import { styles, AOF_BUTTON_TRANSLATE_Y } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { ACTION_ID } from '../../../../services/connector-sfs/constants'
+import { images } from '@utils'
+import { LOBBY_ID } from '@constants'
+
+const onPressInOut = (animatedButtonScale, isPressed) => {
+  Animated.timing(animatedButtonScale, {
+    toValue: isPressed ? AOF_BUTTON_TRANSLATE_Y : 0,
+    useNativeDriver: true,
+    duration: 200,
+  }).start()
+}
+
+const animatedButtonAllinScale = new Animated.Value(0)
+const animatedButtonFoldScale = new Animated.Value(0)
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
     const { table, onRaisePress } = props
     const store = useStores()
-    const gameState = useGameState(table?.roomId)
+    const gameState = table?.c?.gameState || {}
     const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
     const actionsContainerRef = useRef<View>(null)
@@ -84,6 +95,39 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       await table.c.gameAllInAction()
     }
 
+    const AoFActionButtons = () => (
+      <Animated.View ref={actionsContainerRef} style={[styles.AofContainer, { opacity }]}>
+        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={() => onPressInOut(animatedButtonFoldScale, true)} onPressOut={() => onPressInOut(animatedButtonFoldScale, false)}>
+          <CustomImage
+            resizeMode={'contain'}
+            source={images['image_aof_button_shadow']}
+            style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
+          />
+          <AnimatedFastImage
+            resizeMode={'contain'}
+            source={images['image_aof_fold_button']}
+            style={[styles.ButtonCommonAof, styles.ButtonAofFold, { transform: [{ translateY: animatedButtonFoldScale }] }]}
+          />
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={() => onPressInOut(animatedButtonAllinScale, true)} onPressOut={() => onPressInOut(animatedButtonAllinScale, false)}>
+          <CustomImage
+            resizeMode={'contain'}
+            source={images['image_aof_button_shadow']}
+            style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
+          />
+          <AnimatedFastImage
+            resizeMode={'contain'}
+            source={images['image_aof_allin_button']}
+            style={[styles.ButtonCommonAof, styles.ButtonAofAllin, { transform: [{ translateY: animatedButtonAllinScale }] }]}
+          />
+        </CustomTouchableOpacity>
+      </Animated.View>
+    )
+
+    if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+      return <AoFActionButtons />
+    }
+
     return (
       <>
         <PokerModalCommon ref={commonModalRef} />
@@ -101,8 +145,8 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
             <Button
               title={`Call ${store.PokerTables.getFormattedBalance(
                 actionData.callAmount,
-                gameState.state?.gameBigBlind,
-                gameState.state?.isTourney,
+                gameState?.gameBigBlind,
+                gameState?.isTourney,
               )}`}
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonCall}

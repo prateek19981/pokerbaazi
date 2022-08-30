@@ -38,7 +38,7 @@ function processUserFoldAction(this: TableConnector, response: any) {
   stopSpinner.timestamp = source.timestamp
 
   // Data event
-  this.fireDataEvent('table-player-fold-action', userStatus)
+  this.gameState.setState(userStatus)
 
   // Animation events
   if (this.parseInt(source.userId) === session.USER_ID) {

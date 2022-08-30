@@ -29,7 +29,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     height: '100%',
-    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black42 : colors.palette.white,
   } as ViewStyle,
 
   ModalWrapper: {

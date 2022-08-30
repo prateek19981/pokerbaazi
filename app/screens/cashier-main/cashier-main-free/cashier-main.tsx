@@ -1,19 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'react-native'
-import { useFocusEffect } from '@react-navigation/native'
+import { RefreshControl, ScrollView, Text, View } from 'react-native'
+import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import {
-  CardView,
-  CustomImage,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  LoadProgress,
-  ProfileCard,
-  ScreenHeader,
-  TinyCarousel,
-  HowToPlayTile
-} from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, Device } from '@utils'
+
+import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, HowToPlayTile, LoadProgress, ProfileCard, ScreenHeader, TinyCarousel } from '@components'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -30,50 +21,40 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
-  const isMounted = useRef(false)
+
+  const isInitialDataFetched = useRef(false)
 
   const { avatarImage } = store.AuthStore
   const { totalBalance, practiceChips } = store.CashierStore
   const cashierBanners = store.AppConfigStore.cashierBanners
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
-  const initCashierInfo = async (isRefreshing = false) => {
-    const loaderSetter = isRefreshing ? setRefreshing : setLoading
-    loaderSetter(true)
-    await store.CashierStore.getCashierData(screenId, true)
-    loaderSetter(false)
+  const initCashierInfo = async () => {
+    await store.CashierStore.getCashierData(true)
   }
-
-  useEffect(() => {
-    isMounted.current = true
-    return () => {
-      isMounted.current = false
-    }
-  }, [])
 
   useEffect(() => {
     !playStoreHideDetails && !Device.isSchool && store.AppBannersStore.showBanner(true)
   }, [])
 
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
+  useEffect(() => {
+    (async () => {
+      if (isFocused) {
+        const loaderSetter = isInitialDataFetched.current ? setRefreshing : setLoading
+        loaderSetter(true)
         await initCashierInfo()
-      })()
-      return () => {
-        const task = InteractionManager.runAfterInteractions(() => {
-          isMounted.current && setLoading(true)
-          task.cancel()
-        })
+        loaderSetter(false)
+        isInitialDataFetched.current = true
       }
-    }, []),
-  )
+    })()
+  }, [isFocused])
 
   const onRefresh = useCallback(async () => {
-    await initCashierInfo(true)
+    await initCashierInfo()
   }, [])
 
   const onWithdrawPress = () => {
@@ -87,7 +68,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   }
 
   const onClaimPracticeChipsPress = () => {
-    store.CashierStore.claimPracticeChips(screenId)
+    store.CashierStore.claimPracticeChips()
   }
 
   const CashBalanceSection = () => {

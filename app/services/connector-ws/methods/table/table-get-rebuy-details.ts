@@ -29,7 +29,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
   resetTableDetails.timestamp = null
 
   // Data event
-  this.fireDataEvent('table-reset', resetTableDetails)
+  this.gameState.updateGameState('table-reset', resetTableDetails)
 
   // Animation events
   this.fireAnimationEvent('table-reset', resetTableDetails)

@@ -16,9 +16,9 @@ export class Juspay {
 
   readonly config: any
   readonly requests: any
-  private hyperEventListner: any
-  private errorListner: (err) => void
-  private successListner: (payload) => void
+  private hyperEventListener: any
+  private errorListener: (err) => void
+  private successListener: (payload) => void
 
   constructor() {
     const { service, apiKey, merchantId } = config.JUSPAY_CONFIG
@@ -29,9 +29,9 @@ export class Juspay {
       clientId: `${merchantId}_${Platform.OS}`
     }
     this.requests = {}
-    this.hyperEventListner = null
-    this.errorListner = () => {}
-    this.successListner = () => {}
+    this.hyperEventListener = null
+    this.errorListener = () => {}
+    this.successListener = () => {}
   }
 
   /**
@@ -104,22 +104,22 @@ export class Juspay {
    * To creating instance and fetch the changes
    * @memberof Juspay
    */
-  init = (errorListner: (data) => void, successListner: (data) => void) => {
+  init = (errorListener: (data) => void, successListener: (data) => void) => {
     const eventEmitter = new NativeEventEmitter(NativeModules.HyperSdkReact)
-    this.hyperEventListner = eventEmitter.addListener('HyperEvent', this.listner)
+    this.hyperEventListener = eventEmitter.addListener('HyperEvent', this.eventListener)
     BackHandler.addEventListener('hardwareBackPress', () => {
       return !HyperSdkReact.isNull() && HyperSdkReact.onBackPressed()
     })
     HyperSdkReact.preFetch(JSON.stringify({ service: this.config.service, betaAssets: false, payload: { clientId: this.config.clientId } }))
     HyperSdkReact.createHyperServices()
-    this.errorListner = errorListner
-    this.successListner = successListner
+    this.errorListener = errorListener
+    this.successListener = successListener
   }
 
   terminate = () => {
     HyperSdkReact.terminate()
-    if (this.hyperEventListner) {
-      this.hyperEventListner.remove()
+    if (this.hyperEventListener) {
+      this.hyperEventListener.remove()
     }
     BackHandler.removeEventListener('hardwareBackPress', () => null)
   }
@@ -232,7 +232,7 @@ export class Juspay {
     })
   }
 
-  listner = (resp) => {
+  eventListener = (resp) => {
     const { requestId, payload, errorCode, error, errorMessage } = JSON.parse(resp).payload
     const { orderId, action } = payload || {}
     if (requestId && this.requests[requestId]) {
@@ -254,9 +254,9 @@ export class Juspay {
       } else {
         juspayError = capitalize(errorMessage.split("_").join(" "))
       }
-      this.errorListner({ isAborted, juspayError, errorCode, error, errorMessage })
+      this.errorListener({ isAborted, juspayError, errorCode, error, errorMessage })
     } else if (orderId && action) {
-      this.successListner(payload)
+      this.successListener(payload)
     }
   }
 }

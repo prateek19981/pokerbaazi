@@ -1,5 +1,3 @@
-import { BlockerType } from '../../components/screen-blocker/screen-blocker.props'
-
 export interface PokerTableMainProps {
   route?: {
     params?: {
@@ -11,9 +9,10 @@ export interface PokerTableMainProps {
         gameType?: number
         lobbyId?: number
         serverUrl?: string
-        isFromTourney?: false
+        isFromTourney?: false,
+        showTutorial?: false
       }[]
-      blockerType?: BlockerType
+      blockerType?: any
     },
   }
 }

@@ -8,7 +8,6 @@ import {
   PokerModalMenu,
   PokerModalMiniTourney,
   PokerModalPlayerDetails,
-  PokerModalRemoveChips,
   PokerModalSettings,
   PokerModalStats,
   PokerModalTheme,
@@ -85,8 +84,6 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
-      {config.ENABLED_MODALS.pokerModalRemoveChips && <PokerModalRemoveChips ref={componentsRef.removeChips} componentsRef={componentsRef}/>}
-
     </>
   ), [])
 

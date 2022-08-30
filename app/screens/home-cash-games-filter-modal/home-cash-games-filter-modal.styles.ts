@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@utils'
 
 export const MENU_ITEM_HEIGHT = 48
 
@@ -164,6 +163,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
     marginHorizontal: 5,
   } as TextStyle,
+
   FilterTitleUnchecked: {
     color: colors.palette.grey70,
   } as TextStyle,

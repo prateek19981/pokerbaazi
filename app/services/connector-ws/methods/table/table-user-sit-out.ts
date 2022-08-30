@@ -7,7 +7,7 @@ function processSitOutDetails(this: TableConnector, response: any) {
     timestamp: null
   }
 
-  this.fireDataEvent('table-sitout-state-update', gameState)
+  this.gameState.setState(gameState)
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {

@@ -2,10 +2,9 @@ import * as SFS2X from 'sfs2x-api'
 import { Buffer } from 'buffer'
 import EventEmitter from 'events'
 
+import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import { hash } from '@utils'
-
-import { Logger } from '@baazi-games/rn-services-logger'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
@@ -65,10 +64,13 @@ import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-
 import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 import removeUserChips from './methods/game-table/remove-chips-request'
+import joinGameRequest from './methods/game-table/join-game-request'
+import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
 import { Sentry } from '../sentry'
+import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -296,7 +298,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected findingOpponentTimeout = null
   protected tableInitialized = false
 
-  // TODO: Cleanup later. Making this public for use-game-events backwards compatibility.
+  public gameState = new GameState()
   public previousUserSeatId = null
 
   get roomProperties(): any {
@@ -536,6 +538,8 @@ export class SfsConnector extends SfSBaseConnector {
   userSitOut = sitOut.requestMethod
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod
+  joinGameRequest = joinGameRequest.requestMethod
+  getLobbyBalance = getLobbyBalance.requestMethod
 
   get isConnected() {
     return this.connected
@@ -661,6 +665,9 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame,
       [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.LOBBY_TOPUP_REQUEST]: topUp,
+      [CONSTANTS.ZOOM_LOBBY_SITOUT_REQUEST]: sitOut,
+      [CONSTANTS.LOBBY_BALANCE_REFRESH]: getLobbyBalance,
+      [CONSTANTS.LOBBY_JOIN_GAME_TABLE]: joinGameRequest
     }
   }
 

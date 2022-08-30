@@ -13,26 +13,26 @@ import { styles } from './table-top-up-button.styles'
 interface TableTopUpProps {
   table: PokerTableView
   sharedComponents: SharedComponentsRef
-  gameState: any
 }
 
 export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
 
-  const { table, sharedComponents, gameState } = props
+  const { table, sharedComponents } = props
+  const gameState = table.c.gameState
 
   const handleOpenTopUp = useRef(() => {
 
     trackCustomEventFirebase(TRACK_EVENTS.GAME_TOPUP_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
-        bigBlind: gameState.state?.gameBigBlind,
-        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-        isFreeRollTourney: gameState.state?.isFreeRollTourney,
-        isPracticeGame: gameState.state?.isPracticeGame,
-        isPrivateTable: gameState.state?.isPrivateTable,
-        isSng: gameState.state?.isSng,
-        isTournament: gameState.state?.isTourney
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney
       },
     )
 
@@ -46,7 +46,7 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
 
   }).current
 
-  if (table.isTableClosed || gameState.state?.isTourney || !table?.userSeated) {
+  if (table.isTableClosed || gameState?.isTourney || !table?.userSeated) {
     return null
   } else {
     return (

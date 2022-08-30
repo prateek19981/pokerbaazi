@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>supportsAlternateIcons</key>
+	<true/>
 	<key>APP_TYPE</key>
 	<string>$(APP_TYPE)</string>
 	<key>BUILD_TYPE</key>
@@ -188,5 +190,29 @@
 	<string>$(SHIELD_SITE_ID)</string>
 	<key>shield_secret_key</key>
 	<string>$(SHIELD_SECRET_KEY)</string>
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>AppIcon60x60</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
+		<key>CFBundleAlternateIcons</key>
+		<dict>
+        <key>chip</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array>
+                <string>chip</string>
+            </array>
+            <key>UIPrerenderedIcon</key>
+            <false/>
+        </dict>
+    </dict>
+	</dict>
 </dict>
 </plist>

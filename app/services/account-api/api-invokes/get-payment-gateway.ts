@@ -40,8 +40,7 @@ export class GetPaymentGateway implements BaseApiHandler {
     const paymentModeKeys = Object.keys(paymentModesList)
     const paymentModes = paymentModeKeys.map((id) => {
       const mode = paymentModesList[id]
-      const { code = PaymentModes.NONE, name = '', logo = '' } = mode
-      return code
+      return mode?.code || PaymentModes.NONE
     })
 
     const bankList = []
@@ -76,6 +75,6 @@ export class GetPaymentGateway implements BaseApiHandler {
       cardList.push(cardDetails)
     })
 
-    return { paymentModes, bankStore, cardList, UPIList: upi?.list || [], walletList: walletsList, cardIconList }
+    return { paymentModes, bankStore, cardList, UpiList: upi?.list || [], walletList: walletsList, cardIconList }
   }
 }

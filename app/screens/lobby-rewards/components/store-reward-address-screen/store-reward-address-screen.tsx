@@ -21,30 +21,30 @@ const screenId = 'StoreRewardAddress'
 
 export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddressScreenProps> = observer((props) => {
 
-  const rootStore = useStores()
-  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultOrAnyAvailableAddress, resetAddress, fetchRewardsStoreAddressModalStates } = rootStore.MyRewardStore
+  const navigation = useNavigation()
+  const store = useStores()
+
+  const { successModalMessage, isLoading, isDialogOpen, defaultOrAnyAvailableAddress } = store.MyRewardStore
   const [isScreenLoading, setIsScreenLoading] = useState(true)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
   const { modalData } = props.route?.params || {}
 
-  const navigation = useNavigation()
-
   useEffect(() => {
     (async () => {
       setIsScreenLoading(true)
-      await fetchRewardsAddressList(screenId)
-      await fetchRewardsStoreAddressModalStates(screenId)
+      await store.MyRewardStore.fetchRewardsAddressList()
+      await store.MyRewardStore.fetchRewardsStoreAddressModalStates()
       setIsScreenLoading(false)
     })()
 
     return () => {
-      resetAddress()
+      store.MyRewardStore.resetAddress()
     }
   }, [])
 
   const hideModal = () => {
-    toggleDialog(screenId, false)
+    store.MyRewardStore.toggleDialog(screenId, false)
     navigation.goBack()
   }
 
@@ -62,7 +62,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
       'reward_id': modalData.productId,
       'address_id': defaultOrAnyAvailableAddress.addressId
     }
-    await postRewardClaimDetails(screenId, payload)
+    await store.MyRewardStore.postRewardClaimDetails(payload)
   }
 
   useEffect(() => {

@@ -11,7 +11,6 @@ import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
@@ -31,7 +30,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const store = useStores()
   const table = store.PokerTables.openTables[tableIndex]
-  const gameState = useGameState(table.roomId)
+  const gameState = table?.c?.gameState
   const prevRoomId = useRef<number>(null)
   // numberOfCards, numberOfSeats - params added in table store
   // Uncomment the following lines to use these variables
@@ -59,8 +58,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.eventQueueManager.detachQueueHandler()
       table.c.detachEventHandler()
 
-      // Resetting state from custom state management
-      gameState.resetGameState(table.roomId)
       // Setting pointsReady to false on unmounting
       // to prevent crash in this case - if user is paying on table and exits app using android back button (all screens are unmounted)
       // initialized is set to false for the above case
@@ -82,24 +79,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const handleEvent = (type: string, event: string, params: any) => {
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
-
       // table.updateModel(event, params)
-      gameState.updateGameState(table.roomId, event, params)
+      table.c.gameState.updateGameState(event, params)
+    } else if (type === 'animation') {
+      if (event === 'table-init') {
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
+      }
 
-      // After handling tale-init, we're initialized.
-      // Note that table-init is still in the queue
-      // and will only execute in the end of table
-      // initialization.
       if (event === 'table-init' && !table.initialized) {
         table.setInitialized(true)
         if (table.newGameEngine) {
           table.setShiftingTable(false)
         }
-      }
-
-    } else if (type === 'animation') {
-      if (event === 'table-init') {
-        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
       }
 
       if (event === 'table-closed') {
@@ -108,8 +99,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       // Ignore any events before table-init is received.
-      if (event !== 'table-init' && !table.initialized)
+      if (event !== 'table-init' && !table.initialized) {
         return
+      }
       // Reset event queue upon receiving table-reset
       if (event === 'table-reset') {
         table.eventQueueManager.clearEventQueue(false)
@@ -226,7 +218,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         Logger.log(`PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
         // Initialize points and blocks.
-        points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(gameState?.gameNumberOfSeats, gameState?.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
         // Set player seat rotation.
         // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
@@ -256,13 +248,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         table.setHideBlocker(true)
         let eventName
-        if (Device.isFree) {
-          eventName = gameState.state.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
+        if (Device.isFree || Device.isSchool) {
+          eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
         } else {
-          eventName = gameState.state.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
+          eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
         trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-        !Device.isFree && !gameState.state.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
+        trackEventCleverTap(eventName, store.AuthStore)
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
 
@@ -298,10 +290,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     if (!store.PokerTables.isShowHandStrengthSelected) {
       blocks.handStrength?.current?.hide()
-      blocks.handStrengthMeter?.current?.hide()
+      modals.handStrengthMeter?.current?.hide()
     } else {
-      if (gameState.state?.userSeated) {
-        blocks.handStrengthMeter?.current?.show()
+      if (gameState?.userSeated) {
+        modals.handStrengthMeter?.current?.show()
       }
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
@@ -314,7 +306,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     >
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      <TableRemoveChipsButton removeChipsRef={modals.removeChips} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
 

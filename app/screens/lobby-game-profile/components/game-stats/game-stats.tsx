@@ -17,12 +17,11 @@ import { colors, Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { DIALOG_STATE, GameVariants } from '@constants'
+import { DIALOG_STATE, GameVariantColorPresets, GameVariants } from '@constants'
 
 import { makeStyles } from './game-stats.styles'
 import { GameStatsProps } from './game-stats.props'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import Presets from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 
 const filters = [
   { name: 'All', id: 0 },
@@ -318,7 +317,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
             {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
           </Text>
         </View>
-        <View style={[styles.GameTypeBadge, Presets[miniGamesTypeId]]}>
+        <View style={[styles.GameTypeBadge, GameVariantColorPresets[miniGamesTypeId]]}>
           <Text style={styles.GameTypeBadgeText}>{GameVariants[miniGamesTypeId] ? GameVariants[miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
         </View>
       </CardView>

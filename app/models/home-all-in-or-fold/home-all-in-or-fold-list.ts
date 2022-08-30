@@ -41,8 +41,8 @@ export const HomeAllInOrFoldModel = types
       self.isFailed = false
 
       try {
-        const response = yield Api.getAllInFoldList()
-        const list = response?.msg?.allInFoldList.map((item) => {
+        const response = yield Api.getLobbyList({ lobbyId: [12] })
+        const list = response?.msg?.list.map((item) => {
           const [address] = item.serverAddress.split(';')
           return {
             ...item,
@@ -58,8 +58,8 @@ export const HomeAllInOrFoldModel = types
         self.isFailed = true
         Sentry.log(`Error in fetching all in lobby list -${e}`)
       }
-    self.isLoading = false
-    }),
+      self.isLoading = false
+    })
   }))
 
 export interface HomeAllInOrFoldList extends Instance<typeof HomeAllInOrFoldModel> {}

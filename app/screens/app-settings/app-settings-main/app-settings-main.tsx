@@ -14,7 +14,7 @@ import {
 } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { config } from '@config'
-import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, deeplinkNavigate, images } from '@utils'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Biometrics, deeplinkNavigate, images } from '@utils'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
@@ -68,7 +68,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }
 
   const onToggleBiometrics = async (value: boolean) => {
-    const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
+    const biometricsResponse: BIOMETRICS_RESPONSE = await Biometrics.checkBiometrics()
     if (biometricsResponse.available) {
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
         store.BiometricsStore.toggleBiometrics(value, true)

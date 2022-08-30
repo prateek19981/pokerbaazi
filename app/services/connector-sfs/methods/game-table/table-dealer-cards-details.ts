@@ -122,7 +122,7 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   }
 
   // Data event
-  this.fireDataEvent('table-reveal-cards', gameState)
+  this.gameState.setState(gameState)
 
   // Animation events
   this.fireAnimationEvent('table-player-clean', playerBadge)

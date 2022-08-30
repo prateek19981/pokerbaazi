@@ -39,8 +39,9 @@
     android:roundIcon="@mipmap/ic_launcher"
     android:supportsRtl="false"
     android:theme="@style/AppTheme"
+    android:usesCleartextTraffic="false"
     tools:ignore="GoogleAppIndexingWarning"
-    tools:replace="android:supportsRtl,android:allowBackup"
+    tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic"
     tools:targetApi="28"
     >
     <meta-data android:name="com.truecaller.android.sdk.PartnerKey" android:value="@string/truecaller_partnerKey"/>
@@ -93,12 +94,23 @@
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
 
-        <data
-          android:host="@string/BranchDomain"
-          android:scheme="https" />
+        <data android:host="@string/BranchDomain" android:scheme="https"/>
       </intent-filter>
     </activity>
 
+		<activity-alias
+			android:name="com.baazigames.pokerbaazi.MainActivityAlias"
+			android:enabled="false"
+			android:exported="true"
+      android:icon="@mipmap/newlogo"
+      android:roundIcon="@mipmap/newlogo"
+      android:targetActivity=".MainActivity"
+    >
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
     <activity
       android:name="com.zoontek.rnbootsplash.RNBootSplashActivity"
       android:exported="true"
@@ -168,7 +180,6 @@
         <action android:name="com.google.firebase.MESSAGING_EVENT"/>
       </intent-filter>
     </service>
-
   </application>
   <queries>
     <intent>

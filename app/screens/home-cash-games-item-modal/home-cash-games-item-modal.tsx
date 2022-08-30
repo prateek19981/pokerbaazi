@@ -369,8 +369,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['player_logo_icon']} height={18} width={18} />
                 <Text style={styles.ContentValue}>
-                  {item && item.playersCount}
-                  {item && item.playersCount > 0}
+                  {item?.playersCount || 0}
                 </Text>
               </View>
               <Text style={styles.ContentText}>Playing</Text>

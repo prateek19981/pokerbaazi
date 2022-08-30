@@ -1,19 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Animated, RefreshControl, ScrollView, Text, View } from 'react-native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import {
-  convertNumberToCommasKLC,
-  images,
-  TIME_HANDS,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  DATE_FORMAT,
-  getDateDifferenceWithInputFormat,
-} from '@utils'
-
+import { CardView, CustomImage, CustomTouchableOpacity, FTDBonusTileView, LoadProgress, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -24,8 +15,6 @@ import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from '../c
 import { makeStyles } from './cashier-main.styles'
 
 export interface CashierMainFullProps {}
-
-const screenId = 'CashierMain'
 
 const otherSectionItems = [
   {
@@ -50,7 +39,7 @@ const otherSectionItems = [
     title: translate('accountApi.cashierCoinsEnquiryTitle'),
     description: translate('accountApi.cashierCoinsEnquirySubText'),
     icon: 'image_coins_summary',
-    navigateTo: 'CashierCoinEnquiry'
+    navigateTo: 'CashierCoinsEnquiry'
   },
   {
     title: translate('accountApi.cashierAccountSecurity'),
@@ -103,11 +92,12 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
 
-  const isMounted = useRef(false)
+  const isInitialDataFetched = useRef(false)
 
   const { avatarImage } = store.AuthStore
   const { kycRemainingSteps: kyc, postSignupBonusCode } = store.UserStore
@@ -130,15 +120,16 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const { kycRemainingStep = 4 } = kyc
 
-  const initCashierInfo = async (isRefreshing = false) => {
-    const loaderSetter = isRefreshing ? setRefreshing : setLoading
-    loaderSetter(true)
+  const { ftdBonus } = store.UserStore
+  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
 
+  const initCashierInfo = async () => {
     await store.UserStore.getCashierRelatedData()
-    await store.CashierStore.getCashierData(screenId, true)
+    await store.CashierStore.getCashierData(true)
+    if (store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier) {
+      store.UserStore.getProfileDetails("Cashier", ['ftd_details'])
+    }
     store.CashierStore.getPendingBonus(false)
-
-    loaderSetter(false)
   }
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
@@ -146,7 +137,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
       message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
     }
-    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons, dynamicValues })
+    store.ToasterStore.showDialog({ status, header, message, note, buttons, dynamicValues })
   }
 
   const openWithdrawableModal = () => {
@@ -193,38 +184,49 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }
 
   useEffect(() => {
-    isMounted.current = true
-    return () => {
-      isMounted.current = false
-    }
-  }, [])
-
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
+    (async () => {
+      if (isFocused) {
+        !isInitialDataFetched.current && setLoading(true)
         await initCashierInfo()
-      })()
-      return () => {
-        const task = InteractionManager.runAfterInteractions(() => {
-          isMounted.current && setLoading(true)
-          task.cancel()
-        })
+        setLoading(false)
+        isInitialDataFetched.current = true
       }
-    }, []),
-  )
+    })()
+  }, [isFocused])
 
-  const onRefresh = useCallback(async () => {
-    await initCashierInfo(true)
-  }, [])
+  const animatedHeight = useRef(new Animated.Value(0)).current
+  const ftdAnimatedStyle = useRef({
+    height: Animated.multiply(animatedHeight, 104),
+    marginBottom: Animated.multiply(animatedHeight, 0),
+    marginTop: Animated.multiply(animatedHeight, 12),
+    opacity: animatedHeight,
+  }).current
 
-  const onNavigation = () => {
+  useEffect(() => {
+    if (isFocused) {
+      Animated.timing(animatedHeight, {
+        delay: 1000,
+        duration: 500,
+        toValue: showFtdTile ? 1 : 0,
+        useNativeDriver: false,
+      }).start()
+    }
+  }, [isFocused, showFtdTile])
+
+  const onRefresh = useRef(async () => {
+    setRefreshing(true)
+    await initCashierInfo()
+    setRefreshing(false)
+  }).current
+
+  const onNavigation = useRef(() => {
     trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
       {
         clicked_item_text: 'PROCEED'
       }
     )
     navigation.navigate('DrawerKycWrapper')
-  }
+  }).current
 
   const onWithdrawPress = (isCommission = false, text, section) => {
     trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_BUTTON_CLICK, store.AuthStore,
@@ -264,10 +266,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     }
   }
 
-  const onClaimPracticeChipsPress = () => {
-    store.CashierStore.claimPracticeChips(screenId)
-  }
-
   const onAddCashPress = (text, section) => {
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore,
       {
@@ -305,7 +303,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       const { header } = getBonusText(bonusType)
       if (header) {
         store.ToasterStore.showDialog({
-          id: screenId,
           status: DIALOG_STATE.REQUESTED,
           header: translate(header),
           message: releaseMessage,
@@ -436,7 +433,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             value={practiceChips}
             isRealMoney={false}
             onInfoIconPress={openPracticeChipsModal}
-            onActionButtonPress={onClaimPracticeChipsPress}
+            onActionButtonPress={store.CashierStore.claimPracticeChips}
             isActionButtonDisabled={isPracticeChipsClaimed}
           />
 
@@ -551,20 +548,19 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         titleColor={colors.headerTitleColor}
       />
 
-      {
-        isLoading && !isRefreshing
-          ? <LoadProgress visible={true} />
-          : <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
-
-            <CashBalanceSection/>
-            <PendingBonusSection/>
-            <CommissionBalanceSection/>
-            <OtherBalanceSection/>
-            <OthersSection/>
-            <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
-            <View style={styles.PaddingBottom} />
-          </ScrollView>
-      }
+      <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
+        <CashBalanceSection/>
+        <Animated.View style={ftdAnimatedStyle}>
+          <FTDBonusTileView />
+        </Animated.View>
+        <PendingBonusSection/>
+        <CommissionBalanceSection/>
+        <OtherBalanceSection/>
+        <OthersSection/>
+        <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
+        <View style={styles.PaddingBottom} />
+      </ScrollView>
+       {isLoading && !isRefreshing ? <LoadProgress visible={true} absoluteCenter={true}/> : null}
     </View>
   )
 })

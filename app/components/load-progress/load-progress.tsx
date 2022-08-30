@@ -8,10 +8,10 @@ import { CardView } from '../card-view/card-view'
 export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { visible, containerStyle } = props
+  const { visible, absoluteCenter, containerStyle } = props
 
   return (
-    <View style={[styles.Container, containerStyle]}>
+    <View style={[absoluteCenter ? styles.AbsoluteCenter : styles.Container, containerStyle]}>
       <CardView style={styles.AnimatedParentView}>
         <ActivityIndicator
           style={styles.ActivityIndicator}

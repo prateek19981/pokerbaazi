@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Animated, Easing, InteractionManager, Text } from 'react-native'
+import { Animated, Easing, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -24,6 +24,7 @@ const BottomTabScreens = [
 
 const NormalScreens = [
   'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
+  'HomeAllInOrFold', 'HomeAofGamesItemModal', // AoF Screens
   'HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', // Tournament Screens
   FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name, // Freeroll Practice Screens
   'HomePrivateGames',
@@ -60,10 +61,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen
 
   const openGameTables = useCallback(() => {
-    InteractionManager.runAfterInteractions(() => {
-      navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
-      trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
-    })
+    navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
+    trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
   }, [])
 
   useEffect(() => {

@@ -21,7 +21,7 @@ function processPlayerStateChange(this: TableConnector, response: any) {
       result.userInGame = this.isTourney
 
       // Data event
-      this.fireDataEvent('table-user-sit-out', result)
+      this.gameState.updateGameState('table-user-sit-out', result)
     }
 
     // Animation events

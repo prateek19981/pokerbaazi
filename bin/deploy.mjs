@@ -9,6 +9,8 @@ const __dirname = path.dirname('./') + '/new-poker-base'
 const packageFile = path.resolve(__dirname, '../package.json')
 const packageLock = path.resolve(__dirname, '../package-lock.json')
 const historyFile = path.resolve(__dirname, '../app/config/history.json')
+const deployFile = path.resolve(__dirname, '../app/config/deploy.json')
+const deployScript = path.resolve(__dirname, '../bin/deploy.mjs')
 const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
 
 const VERSION_BUMP = 'patch'
@@ -161,6 +163,7 @@ async function enquireUser() {
     choices: [
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
       { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
+      { value: 'both', name: 'Both - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
     ],
   }, {
     type: 'list',
@@ -210,19 +213,25 @@ async function saveChanges() {
     const packageFileJson = JSON.parse(fs.readFileSync(packageFile))
     const packageLockJson = JSON.parse(fs.readFileSync(packageLock))
     const historyFileJson = JSON.parse(fs.readFileSync(historyFile))
+    const deployJson = JSON.parse(fs.readFileSync(deployFile))
 
     const isRelease = config.type === 'release'
     const isHard = config.mode === 'hard'
+    const deployBoth = config.mode === 'both'
 
     const deployedVersion =
       (config.version + '+') +
       (config.type + '.') +
-      (config.mode) +
+      (deployBoth ? 'soft' : config.mode) +
       (config.force ? '.force' : '')
 
     packageFileJson.version = deployedVersion
     packageLockJson.version = deployedVersion
     packageLockJson.packages[""].version = deployedVersion
+
+    if(!isHard){
+      deployJson.hardMandatory[config.type] = deployBoth
+    }
 
     const update = {
       time,
@@ -241,11 +250,12 @@ async function saveChanges() {
     await refreshFile(historyFile, historyFileJson)
     await refreshFile(packageLock, packageLockJson)
     await refreshFile(packageFile, packageFileJson)
+    await refreshFile(deployFile, deployJson)
 
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
     process.stdout.write(chalk.bold('  Working, please wait '))
-    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}" "${buildGradleFile}"`)
+    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}" "${deployFile}" "${deployScript}" "${buildGradleFile}"`)
     await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`)
     if (isRelease) {
       await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)

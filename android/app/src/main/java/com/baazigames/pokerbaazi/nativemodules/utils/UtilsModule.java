@@ -30,6 +30,7 @@ import java.util.List;
 public class UtilsModule extends ReactContextBaseJavaModule {
 
   private final Context appContext;
+
   UtilsModule(ReactApplicationContext context) {
     super(context);
     appContext = context;
@@ -40,7 +41,7 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     if (file != null) {
       if (file.isDirectory()) {
         String[] children = file.list();
-        if(children != null) {
+        if (children != null) {
           for (String child : children) {
             deletedAll = deleteFile(new File(file, child)) && deletedAll;
           }
@@ -90,21 +91,19 @@ public class UtilsModule extends ReactContextBaseJavaModule {
 
   private Date getInstallTime(PackageManager pm, String packageName) {
     return firstNonNull(
-      installTimeFromPackageManager(pm, packageName),
-      apkUpdateTime(pm, packageName));
+        installTimeFromPackageManager(pm, packageName),
+        apkUpdateTime(pm, packageName));
   }
 
   private void clearCache(File cacheDirectory) {
     if (cacheDirectory.exists()) {
       String[] fileNames = cacheDirectory.list();
-      if(fileNames != null) {
+      if (fileNames != null) {
         for (String fileName : fileNames) {
-          if (
-            !fileName.equals("databases")
+          if (!fileName.equals("databases")
               && !fileName.equals("shared_prefs")
               && !fileName.equals("lib-main")
-              && !fileName.equals("files")
-          ) {
+              && !fileName.equals("files")) {
             deleteFile(new File(cacheDirectory, fileName));
           }
         }
@@ -132,14 +131,14 @@ public class UtilsModule extends ReactContextBaseJavaModule {
 
       promise.resolve(map);
 
-    } catch (Exception exception){
+    } catch (Exception exception) {
       promise.reject("CLEAR_CACHE_FAILED", exception);
     }
   }
 
   @ReactMethod
   public void getApps(Promise promise) throws JSONException {
-    final JSONObject allInstalledAppsJson= new JSONObject();
+    final JSONObject allInstalledAppsJson = new JSONObject();
 
     PackageManager pm = appContext.getPackageManager();
     Intent intent = new Intent(Intent.ACTION_MAIN, null);

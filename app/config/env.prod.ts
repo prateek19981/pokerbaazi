@@ -51,7 +51,7 @@ export const coreEnv = {
     timeout: 5000,
   },
   APP_STATIC_CONFIG: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/v2/',
     configFileName: 'app-static-config.json',
     timeout: 5000,
   },
@@ -100,6 +100,8 @@ export const coreEnv = {
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',
 
   POKER_GAME_LOBBY_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/pbmnlby',
+
+  POKER_NEW_GAME_BASE_URL: "https://nxtgenapiqa.alphabetabox.com/ngv1",
 
   SFS_SERVER: {
     address: 'pokermainlobby.pokerbaazi.com:8443',

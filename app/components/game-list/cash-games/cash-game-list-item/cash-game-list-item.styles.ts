@@ -42,6 +42,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
+  ActiveBadge: {
+    minWidth: 120,
+    minHeight: 20,
+    position: 'absolute',
+    top: -10,
+    left: 80,
+    borderRadius: 4,
+    overflow: 'hidden',
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center'
+  } as ViewStyle,
+
   CardView: {
     marginHorizontal: CARD_MARGIN_HORIZONTAL,
     marginVertical: 12,
@@ -83,6 +96,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.regular,
+  } as TextStyle,
+
+  ActiveBadgeText: {
+    lineHeight: 12,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   PlaceholderContent: {
@@ -182,7 +203,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CardViewZoom: {
-    backgroundColor: isDark ? colors.palette.black1A : colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    borderWidth: isDark ? 0.5 : 0,
+    borderColor: colors.palette.green0F,
   } as ViewStyle,
 
   PracticeIndicator: {
@@ -215,7 +238,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   BigLabelContainer: {
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     borderRadius: 4,
     marginVertical: 6,
     paddingHorizontal: 16
@@ -279,6 +302,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
     borderTopRightRadius: CARD_BORDER_RADIUS,
   } as ImageStyle,
+
+  PlayingCountContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
 
   PlayingIconWrapper: {
     backgroundColor: colors.palette.green35,
