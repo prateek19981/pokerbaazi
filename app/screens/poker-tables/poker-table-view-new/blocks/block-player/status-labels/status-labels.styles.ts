@@ -32,20 +32,19 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.lighterGrey,
     borderRadius: 2.5 * Device.tableScale,
     position: 'absolute',
-    height: 16 * Device.tableScale,
-    width: 16 * Device.tableScale,
+    height: 10 * Device.tableScale,
+    width: 10 * Device.tableScale,
     textAlign: 'center',
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
-
     top: (PLAYER_HEIGHT / 2)
   },
 
   FontSmall: {
     fontSize: 7 * Device.tableScale,
-    paddingHorizontal: 0,
-    paddingVertical: 1,
+    paddingHorizontal: 4 * Device.tableScale,
+    paddingVertical: 2.5 * Device.tableScale,
     lineHeight: 8 * Device.tableScale,
-    top: PLAYER_WIDTH * 0.72,
+    top: PLAYER_WIDTH * 0.65,
   },
 
   FontMiddle: {
@@ -53,7 +52,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 4 * Device.tableScale,
     lineHeight: 12 * Device.tableScale,
     paddingVertical: 0,
-    top: PLAYER_WIDTH * 0.68,
+    top: PLAYER_WIDTH * 0.67,
   },
 
   FontLarge: {

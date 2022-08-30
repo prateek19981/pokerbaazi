@@ -23,7 +23,7 @@ import {
   BlockUserChips, BlockUserChipsRef,
   BlockChatsBubble, BlockChatsBubbleRef,
   BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
-  BlockPlayers, BlockPlayersRef, BlockPlayerExtraBadge, BlockPlayerTurnsBadge,
+  BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra, BlockTimeExtraRef
 } from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
 
@@ -615,9 +615,9 @@ export const NewTableAnimationStory = () => {
 
   const StatusesUseCase = () => {
     const [animate, setAnimate] = useState(true)
-    const updateBorder = (animation) => {
+    const updateBorder = (clean = false) => {
       blocks.players.current.getAll().forEach((player) => {
-        player.getStatus().updateBorder('#D39C36')
+        player.updateBorder(clean ? null : '#D39C36')
       })
     }
 
@@ -632,8 +632,8 @@ export const NewTableAnimationStory = () => {
       blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status, animate)
     }
 
-    const onToggleExtra = (status?: BlockPlayerExtraBadge) => {
-      blocks.players.current.getByIndex(0).getStatus().showExtraBadge(status, animate)
+    const onToggleExtra = (status?: BlockPlayerTurnsBadge) => {
+      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status, animate)
     }
 
     const onShowBlackout = () => {
@@ -804,9 +804,18 @@ export const NewTableAnimationStory = () => {
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-           <Button
+        </View>
+        <View style={styles.Column}>
+          <Button
             title="Border Color"
-            onPress={updateBorder}
+            onPress={() => updateBorder()}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Clean"
+            onPress={() => updateBorder(true)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1313,11 +1322,11 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <StatusesUseCase/>
+            <PlayerUseCase/>
             <BankUseCase/>
             <DealCardsUseCase/>
             <ResetUseCase/>
-            <StatusesUseCase/>
-            <PlayerUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>
             <OpenCardsUseCase/>

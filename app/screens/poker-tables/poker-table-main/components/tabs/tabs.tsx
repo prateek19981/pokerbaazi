@@ -236,7 +236,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
         result.push(limit(tableOne))
         result.push(limit(tableTwo))
-        console.log(result)
+
         result = uniq(result)
       } else {
         result.push(limit(value))

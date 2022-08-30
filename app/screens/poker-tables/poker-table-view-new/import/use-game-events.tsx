@@ -68,6 +68,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
   }, [table])
 
   const updateBorder = async (seatId: number, notes = [], username = '', userId?: number, animation = true) => {
+    const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
+
     if (gameState?.gameAnonymous) {
       return
     }
@@ -76,28 +78,39 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
     const note = table?.newGameEngine ? notes.find(user => user.userName === username) : notes.find(user => user.userId === userId)
 
     if (note) {
-      if (note.color) {
-        player.getStatus().updateBorder(note.color)
+
+      if (note.color && colorRegex.test(note.color)) {
+        player.updateBorder(note.color)
+      } else if (note?.color === '') {
+        player.updateBorder()
+      }
+
+      if (note.message) {
         await player.getStatus().setNoteVisibility(true, animation)
       } else {
-        player.getStatus().updateBorder()
         await player.getStatus().setNoteVisibility(false, animation)
       }
-      // if (userNote.message) {
-      //   await player.setNoteVisibility(true, animation)
-      // } else {
-      //   await player.setNoteVisibility(false, animation)
-      // }
     } else {
-      player.getStatus().updateBorder()
+      player.updateBorder()
     }
   }
 
   const statusUpdate = async (seatId, status = '', animate = true) => {
     try {
       const player = blocks.player?.current?.getByIndex(seatId)
+
+      if (!player.getVisibility()) return
+
       const playerSeat = player.getSeat()
       const playerStatus = player.getStatus()
+
+      const { playerTurnValue } = playerStatus.getVariables()
+
+      if (playerTurnValue.current === 'fold' && (status === 'rejoin' || status === 'inuse')) return
+
+      if (playerTurnValue.current === 'sitOut' && status === 'rejoin') {
+        status = 'none'
+      }
 
       if (['fold', 'waitingForBlinds', 'sitOut'].includes(status)) {
         await playerStatus.showBlackout(true, animate)
@@ -105,14 +118,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         await playerStatus.showBlackout(false, animate)
       }
 
-      if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForRebuy'].includes(status)) {
-        await playerStatus.showExtraBadge(null, animate)
-      }
+      if (playerTurnValue.curren === status && status !== 'none') return
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy'].includes(status)) {
         await playerStatus.showPlayerTurn(status, animate)
       } else if (['extraTime', 'disconnectedTime'].includes(status)) {
-        await playerStatus.showExtraBadge(status, animate)
+        await playerStatus.showPlayerTurn(status, animate)
+      }
+      if (status === 'none' && playerTurnValue.curren === 'waitingForBlinds') {
+        await playerStatus.showPlayerTurn(false, animate)
       }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
@@ -138,22 +152,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
   const statusClean = async (roundResp = false, flipResp = false, animate = true) => {
     const promises = blocks.player?.current?.getAll().map(async (player) => {
       const playerStatus = player.getStatus()
-      const variables = playerStatus.getVariables()
+      const { playerTurnValue } = playerStatus.getVariables()
 
-      if (flipResp && ['fold', 'muck'].includes(variables.playerTurnValue.current)) {
+      if (flipResp && ['fold', 'muck'].includes(playerTurnValue.current)) {
         return null
       }
 
-      if (roundResp && ['fold', 'allin'].includes(variables.playerTurnValue.current)) {
+      if (roundResp && ['fold', 'allin'].includes(playerTurnValue.current)) {
         return null
       }
 
-      await Promise.all([
-        ['waitingForBlinds', 'sitOut'].includes(variables.playerTurnValue.current) && playerStatus.showBlackout(null, animate),
-        variables.sitoutProgress.value && playerStatus.showSitout(false, animate),
-        variables.extraBadgeValue.current && playerStatus.showExtraBadge(null, animate),
-        variables.playerTurnValue.current !== 'waitingForBlinds' && playerStatus.showPlayerTurn(null, animate),
-      ])
+      if (playerTurnValue.current !== 'waitingForBlinds') {
+        await playerStatus.showPlayerTurn(null, animate)
+      }
     })
 
     return Promise.all(promises)
@@ -544,7 +555,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             await Promise.all([
               status.resetSitout(false),
               status.resetPlayerTurn(false),
-              status.resetExtraBadge(false),
               status.resetBlackout(false),
             ])
           }))
