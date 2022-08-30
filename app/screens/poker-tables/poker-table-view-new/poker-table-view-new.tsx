@@ -13,8 +13,6 @@ import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
-// import { useGameState } from './import/use-game-state'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
 import { tableBackgrounds, tableDesks } from './assets'
 
@@ -33,11 +31,11 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const { roomId, sharedComponents } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-  const state = useGameState(roomId)
+  const state = table.c.gameState
 
   const prevRoomId = useRef<number>(null)
 
-  const points = useGamePoints(table.roomId, state.state.gameNumberOfSeats || 6, state.state.gameNumberOfCards || 2, PERIMETER_POINTS_COUNT)
+  const points = useGamePoints(table.roomId, state.gameNumberOfSeats || 6, state.gameNumberOfCards || 2, PERIMETER_POINTS_COUNT)
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, state, points, modals, sharedComponents)
   const events = useGameEvents(table, state, points, blocks, modals, sharedComponents)
@@ -49,12 +47,12 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
     let eventName
     if (Device.isFree) {
-      eventName = state.state.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
+      eventName = state.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
     } else {
-      eventName = state.state.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
+      eventName = state.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
     }
     trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-    !Device.isFree && !state.state.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
+    !Device.isFree && !state.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
 
   }, [])
 
@@ -64,8 +62,15 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
+
       // table.updateModel(event, params)
-      state.updateGameState(table.roomId, event, params)
+      state.updateGameState(event, params)
+
+    } else if (type === 'animation') {
+
+      if (event === 'table-init') {
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
+      }
 
       // After handling tale-init, we're initialized.
       // Note that table-init is still in the queue
@@ -76,12 +81,6 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         if (table.newGameEngine) {
           table.setShiftingTable(false)
         }
-      }
-
-    } else if (type === 'animation') {
-
-      if (event === 'table-init') {
-        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
       }
 
       if (event === 'table-closed') {
@@ -112,7 +111,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       if (
         table.isEventQueueEnabled &&
         table.isReady &&
-        !state.state.isTableActive &&
+        !state.isTableActive &&
         !store.PokerTables.isJoinSimilarInProgress
       ) {
         // console.log('Execute Event Queue')
@@ -129,7 +128,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         (!table.isReady) ||
         (table.isAnimationShiftSeats) ||
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
-        (table.isEventQueueEnabled && (!state.state.isTableActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
+        (table.isEventQueueEnabled && (!state.isTableActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
       ) {
         // console.log('Add Event To Queue', event)
         table.eventQueueManager.addEventToQueue(event, params)
@@ -142,7 +141,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   useFocusEffect(useCallback(() => {
 
-    state.state.isTableActive = true
+    state.isTableActive = true
     store.PokerTables.setActiveTable(table)
 
     if (table.isReady) {
@@ -283,7 +282,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       ((_) => {
         if (
           table.isReady &&
-          state.state.isTableActive &&
+          state.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
           // console.log('Execute Event Queue')
@@ -317,6 +316,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
       // To prevent crash in this case - if user is paying on table and exits app using android back button (all screens are unmounted)
       // initialized is set to false for the above case
+      table.setPointsReady(false)
       table.setInitialized(false)
 
       // Hide blocker
@@ -326,7 +326,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       if (table.willDestroy) {
 
         // Resetting state from custom state management
-        state.resetGameState(table.roomId)
+        // state.resetGameState(table.roomId)
 
         // Destroy table data on JS/UI threads
         points.destroy(table.roomId)
@@ -335,6 +335,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         table.destroy()
 
       }
+
+      console.log(8)
 
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.
@@ -353,9 +355,9 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         style={StyleSheet.absoluteFill}
       />
 
-      <TableTopUpButton sharedComponents={sharedComponents} gameState={state} table={table} />
-      <TableLeaderboardButton sharedComponents={sharedComponents} gameState={state} table={table} />
-      <TableFTDBonusButton gameState={state} table={table} />
+      <TableTopUpButton sharedComponents={sharedComponents} table={table} />
+      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
+      <TableFTDBonusButton table={table} />
 
       <View style={styles.TableContainer}>
 
@@ -368,8 +370,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         {blocks.renderBlocks()}
 
-        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={state} table={table}/>
-        <TableChatButton sharedComponents={sharedComponents} gameState={state} table={table}/>
+        <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
+        <TableChatButton sharedComponents={sharedComponents} table={table}/>
 
         {tests.renderButtons()}
 

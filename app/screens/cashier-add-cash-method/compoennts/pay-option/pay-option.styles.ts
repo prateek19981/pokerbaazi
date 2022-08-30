@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  BankImageConatiner: {
+  BankImageContainer: {
     alignItems: 'center',
     minWidth: 36,
     height: 67
@@ -34,7 +34,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 10
   } as ViewStyle,
 
-  BanksWraper: {
+  BanksWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,

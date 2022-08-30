@@ -11,7 +11,7 @@ import {
   MfaType,
   trackCustomEventFirebase,
   TRACK_EVENTS,
-  enableBiometricsOnLogin,
+  Biometrics,
   trackEventCleverTap,
   SignInMethods,
 } from '@utils'
@@ -152,7 +152,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
         }
         addAuthEventTracker()
         const { biometricsConfig } = rootStore.AppStaticConfigStore
-        biometricsConfig?.enabled && enableBiometricsOnLogin(onEnableBiometrics)
+        biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(onEnableBiometrics)
         navigation.navigate('HomeNavigator')
       } else {
         navigation.goBack()

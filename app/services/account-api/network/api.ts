@@ -68,7 +68,7 @@ import { PostAccountDetails } from '../api-invokes/post-account-details'
 import { PostDocDetails } from '../api-invokes/post-doc-details'
 import { PostUploadDetails } from '../api-invokes/post-upload-details'
 import { PutUploadDocs } from '../api-invokes/put-upload-docs'
-import { PostUserCoinEnquiry } from '../api-invokes/post-user-coin-enquiry'
+import { GetUserCoinEnquiry } from '../api-invokes/get-user-coin-enquiry'
 import { GetAppBanner } from '../api-invokes/get-app-banner'
 import { GetAppConfig } from '../api-invokes/get-app-config'
 import { GetAppStaticConfig } from '../api-invokes/get-app-static-config'
@@ -133,7 +133,7 @@ import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leade
 import { GetLeaderboardWinningLedger } from '../api-invokes/get-leaderboard-winning-ledger'
 import { GetFtdBonusLedger } from '../api-invokes/get-ftd-bonus-ledger'
 import { GetFtdBonusOverview } from '../api-invokes/get-ftd-bonus-overview'
-import { GetZoomLobbyList } from '../api-invokes/get-lobby-list'
+import { GetZoomLobbyList } from '../api-invokes/get-zoom-lobby-list'
 import { GetUserJoinedRooms } from '../api-invokes/get-user-joined-rooms'
 import { GetSchoolBadgeHeader } from '../api-invokes/get-school-badge-header'
 import { GetSchoolEarnedBadge } from '../api-invokes/get-school-earned-badge'
@@ -144,6 +144,10 @@ import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
 import { GetAppRemotePokerSchoolConfig } from '../api-invokes/get-app-remote-poker-school-config'
 import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
+import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
+import { GetLobbyList } from '../api-invokes/get-lobby-list'
+import { GetTableList } from '../api-invokes/get-table-list'
+import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
 
 /**
  * Manages all requests to the API.
@@ -766,8 +770,8 @@ export class Api {
   /**
    * Coins Enquiry
    */
-  static async postUserCoinsEnquiry(params) {
-    return new PostUserCoinEnquiry().invoke(params)
+  static async getUserCoinsEnquiry(params) {
+    return new GetUserCoinEnquiry().invoke(params)
   }
 
   /**
@@ -1121,7 +1125,7 @@ export class Api {
   }
 
   /**
-   * get lobby listing
+   * get zoom lobby listing
    */
   static async getZoomLobbyList(): Promise<Types.APIResult> {
     return new GetZoomLobbyList().invoke()
@@ -1173,6 +1177,31 @@ export class Api {
     * Get App Remote poker school config
     */
   static async getAppRemotePokerSchoolConfig() {
-   return new GetAppRemotePokerSchoolConfig().invoke()
+    return new GetAppRemotePokerSchoolConfig().invoke()
+  }
+
+  static async getActiveLeaderboards(payload) {
+    return new GetActiveLeaderboards().invoke(payload)
+  }
+
+  /**
+   * get new game lobby listing
+   */
+  static async getLobbyList(payload): Promise<Types.APIResult> {
+    return new GetLobbyList().invoke(payload)
+  }
+
+  /**
+   * get new game lobby listing
+   */
+  static async getTableList(payload): Promise<Types.APIResult> {
+    return new GetTableList().invoke(payload)
+  }
+
+  /**
+   * get coin summary BB list
+   */
+  static async getCoinsEnquiryFiltersList() {
+    return new GetCoinsEnquiryFiltersList().invoke()
   }
 }

@@ -79,7 +79,7 @@ export const API_PATH = {
   RETRIEVE_CHANGE_PASSWORD_STATUS: '/user/password-status',
   RETRIEVE_USER_NOTIFICATIONS: '/user/notification/get',
   RETRIEVE_USER_NOTIFICATIONS_STATUS: '/user/notification/status',
-  RETRIEVE_APP_BANNER: `/user/banner`,
+  RETRIEVE_APP_BANNER: `/v2/user/banner`,
   CLEAR_USER_NOTIFICATIONS: '/user/notification/clear',
   MARK_USER_NOTIFICATIONS_READ: '/user/notification/mark-read',
   RETRIEVE_TABLE_HISTORY: '/user/game/table-history',
@@ -92,6 +92,7 @@ export const API_PATH = {
   OFFLINE_IS_REBUY_ALLOWED: '/user/is-rebuy-allowed',
   RETRIEVE_WINNERS_DETAIL: '/v2/tournament/winner-detail',
   RETRIEVE_COINS_SUMMARY: '/user/coin',
+  GET_COIN_SUMMARY_BB_LIST: 'user/coin/filters',
   RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
   RETRIEVE_AMOUNT_SUGGESTION: '/user/payment/deposit-amount-suggestion',
   REDEEM_GIFT_CARD: '/user/voucher/redeem',
@@ -115,6 +116,7 @@ export const API_PATH = {
   USER_SIGNIN_TRUECALLER: '/oauth/user/signin/truecaller',
   IS_USERNAME_AVAILABLE: '/user/is-username-available',
   POST_SIGNUP_BONUS_CODE: '/user/post-signup-bonus',
+  ACTIVE_LEADERBOARDS: '/v2/leaderboard/user/active-lobby-lb',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/gameAuth/game-login',
@@ -156,7 +158,11 @@ export const API_PATH = {
   SCHOOL_BADGE_HEADER: '/badgeheader',
   SCHOOL_EARNED_BADGE: '/badgedetail',
   SCHOOL_WELCOME_BADGE: '/welcomebadge',
-  POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list'
+  POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list',
+
+  POKER_NEW_SERVER_LOBBY_LISTING: '/get-lobby-list',
+  POKER_NEW_SERVER_TABLE_LISTING: '/get-table-list'
+
 }
 
 // Axios config

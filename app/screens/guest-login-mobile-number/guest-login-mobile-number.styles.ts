@@ -163,8 +163,8 @@ export const styles = StyleSheet.create({
   },
 
   TitleImage: {
-    height: '85%',
-    width: '100%',
+    height: Device.isSchool ? 144 : '85%',
+    width: Device.isSchool ? 144 : '100%',
   },
 
   TitleLogo: {

@@ -4,10 +4,11 @@ import { observer } from 'mobx-react-lite'
 
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
-import { CardView, LoadProgress, OverlapCardHolder } from '@components'
+import { convertNumberToCommasKLC, Device } from '@utils'
+import { CardView, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
+import { useNavigation } from '@react-navigation/native'
 
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
@@ -18,8 +19,13 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
+  const store = useStores()
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+
+  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+  const navigation = useNavigation()
 
   const getWinType = () => {
     const isFolded = Array.isArray(playerCards)
@@ -37,19 +43,30 @@ const HandRecord = props => {
     }
   }
 
+  const handlePlayerInfo = () => {
+    if (Device.isFull) {
+      navigation.navigate('DrawerMyCareer', {
+        userId,
+        userName: username,
+      })
+    } else store.AppBannersStore.showBanner(true)
+  }
+
   return (
     <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
       <View style={styles.HeaderContainer}>
         <View style={styles.ActionTextContainer}>
           <Text style={styles.ActionText}>{position}</Text>
         </View>
-        <Text style={styles.HeaderText}>{username}</Text>
+        <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
+          <Text style={styles.HeaderText}>{username}</Text>
+        </CustomTouchableOpacity>
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder cards={[playerCards]} />
         <View>
           <View style={styles.AmountTextContainer}>
-            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)} <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text></Text>
             <SVG />
           </View>
           <Text style={styles.PostionText}>{getWinType()}</Text>
@@ -62,6 +79,9 @@ const HandRecord = props => {
 const HandRitRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
 
   const {
     playerCards,
@@ -79,7 +99,6 @@ const HandRitRecord = props => {
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const animatedValue = useRef(new Animated.Value(0)).current
   const DATA = round === 1 ? roundOne : roundTwo
-
   const renderItem = useCallback(({ item, index }) => {
     return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} />
   }, [])
@@ -136,7 +155,7 @@ const HandRitRecord = props => {
           <OverlapCardHolder cards={[playerCards]} />
           <View>
             <View style={styles.AmountTextContainer}>
-              <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+              <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)} <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text></Text>
               <SVG />
               <AnimatedArrow />
             </View>
@@ -169,6 +188,8 @@ export const Summary = observer(() => {
   const roundTwo = handHistorySummaryList.filter(({ round }) => round === 2)
   const [openRoundOne, setRoundOne] = useState(false)
   const [openRoundTwo, setRoundTwo] = useState(false)
+  const { blinds } = handsHistory
+  const [sb, bb] = (blinds || '').split("/")
 
   const onPress = selectedRound => {
     if (selectedRound === 1) {
@@ -190,7 +211,7 @@ export const Summary = observer(() => {
           roundTwo={roundTwo}
         />
       ) : (
-        <HandRecord {...item} />
+        <HandRecord {...item}/>
       )
     },
     [openRoundOne, openRoundTwo],

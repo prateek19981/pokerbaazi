@@ -6,6 +6,7 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 const cashLimitActions = (self) => ({
 
@@ -71,7 +72,7 @@ const cashLimitActions = (self) => ({
       const snackbarMessage = self.isIncreasedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
     } catch (error) {
-      if (error.code === 422025) {
+      if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
           status: DIALOG_STATE.FAILURE,

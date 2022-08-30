@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { commonStyles, Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
@@ -21,6 +21,8 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
   const store = useStores()
   const { selectedHandIndex, handsHistory } = store.GamingHistoryStore
   const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handsHistory.hands[selectedHandIndex]
+  const { blinds } = handsHistory
+  const [sb, bb] = (blinds || '').split("/")
 
   useEffect(() => {
     store.GamingHistoryStore.getHandHistoryDetail()
@@ -56,6 +58,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           <View style={styles.TextInfoWrapper}>
             <View style={styles.RowCenter}>
               <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+              <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bb, false, true)})</Text>
               <CustomImage source={+winLoss > 0 ? images['image_up_arrow'] : images['image_down_arrow']} style={styles.ArrowIcon}/>
             </View>
             <Text style={styles.CardInfoDescText}>Profit/Loss</Text>

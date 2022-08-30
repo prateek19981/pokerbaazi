@@ -67,8 +67,8 @@ function processUserCallAction(this: RoomHandler, params: any) {
   advanceAction.timestamp = params.timestamp
 
   // Data events
-  this.fireDataEvent('table-bet-chips', betChips)
-  // this.fireDataEvent('table-update-pot', totalPot)
+  this.gameState.updateGameState('table-bet-chips', betChips)
+  // this.gameState.setState(('table-update-pot', totalPot)
 
   // Animation events
   if (this.parseString(params.userName) === sfsLoginDetails.username) {
@@ -92,7 +92,7 @@ function processUserAllInAction(this: RoomHandler, params: any) {
   stopSpinner.timestamp = params.timestamp
 
   // Data events
-  this.fireDataEvent('table-bet-chips', betChips)
+  this.gameState.updateGameState('table-bet-chips', betChips)
 
   // Animation events
   if (this.parseString(params.userName) === sfsLoginDetails.username) {
@@ -138,7 +138,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
   stopSpinner.timestamp = params.timestamp
 
   // Data event
-  this.fireDataEvent('table-player-fold-action', userStatus)
+  this.gameState.setState(userStatus)
 
   // Animation events
   if (this.parseString(params.userName) === sfsLoginDetails.username) {
@@ -167,7 +167,7 @@ function processUserRaiseAction(this: RoomHandler, params: any) {
   stopSpinner.timestamp = params.timestamp
 
   // Data events
-  this.fireDataEvent('table-bet-chips', betChips)
+  this.gameState.updateGameState('table-bet-chips', betChips)
 
   // Animation events
   if (this.parseString(params.userName) === sfsLoginDetails.username) {

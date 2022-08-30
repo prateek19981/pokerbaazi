@@ -3,9 +3,17 @@ import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-nativ
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, HeaderAddCashButton, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import {
+  CardView,
+  CustomImage,
+  HeaderAddCashButton,
+  IconAvatar,
+  LoadProgress,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, Device } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'

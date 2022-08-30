@@ -3,6 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export const RedeemGiftCardModel = types
   .model('RedeemGiftCard')
@@ -46,7 +47,7 @@ export const RedeemGiftCardModel = types
         self.isLoading = false
         self.isCodeVerified = false
         const dynamicValues = {}
-        if (error.code === 422104) {
+        if (error.code === ERROR_CODES.USER_FROM_BANNED_STATE) {
           dynamicValues["STATE_NAME"] = error.message
         }
         self.rootStore.showApiError({ error, dynamicValues, defaultError: 'postRedeemGiftCardFailed', sentryLogText: 'redeemGiftCard' })

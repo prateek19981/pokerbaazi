@@ -1,8 +1,7 @@
 import React, { memo, ReactNode } from 'react'
-import { StatusBar, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { palette, commonStyles, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -34,15 +33,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     backButtonColor = palette.white,
     titleColor = palette.white,
     barStyle = 'light-content',
-    isModal = false,
-    centerContainerStyle,
-    rightContainerStyle,
-
+    isModal = false
   } = props
 
   const navigation = useNavigation()
   const store = useStores()
-  const insets = useSafeAreaInsets()
   const { userNickname, totalPlayers } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
 
@@ -137,18 +132,14 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   return (
     <Header
       barStyle={barStyle}
-      containerStyle={[styles.Container, Device.isAndroid && {
-        paddingTop: StatusBar.currentHeight,
-        height: 50 + StatusBar.currentHeight,
-      }, Device.isIOS && isModal && {
-        marginTop: -insets.top,
-        height: 50 + insets.top,
-      }, containerStyle]}
+      containerStyle={[
+        styles.Container,
+        Device.isAndroid ? styles.AndroidContainer : isModal ? styles.IosModalContainer : null,
+        containerStyle
+      ]}
       leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
-      centerContainerStyle={centerContainerStyle}
-      rightContainerStyle={rightContainerStyle}
     />
   )
 })

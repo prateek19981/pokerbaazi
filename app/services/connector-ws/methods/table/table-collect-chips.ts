@@ -52,7 +52,7 @@ function processCollectChips(this: TableConnector, response: any) {
   collectChips.timestamp = source.timestamp
 
   // Data event
-  this.fireDataEvent('table-update-pot', totalPot)
+  this.gameState.setState(totalPot)
 
   // Animation events
   this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)

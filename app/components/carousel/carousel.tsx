@@ -122,7 +122,6 @@ export const Carousel = memo((props: CarouselProps) => {
         }
 
         if ((self.index <= 1 || diff <= 1) && nextIndex !== -1) {
-          // eslint-disable-next-line @typescript-eslint/no-use-before-define
           setIndex({ index: nextIndex, animated: false, looped: true })
         }
       }
@@ -135,7 +134,6 @@ export const Carousel = memo((props: CarouselProps) => {
     self.isAnimationFinished = false
 
     if (shouldResetAutoplay) {
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
       resetAutoPlay()
     }
 

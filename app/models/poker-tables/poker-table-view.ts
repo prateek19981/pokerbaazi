@@ -1,7 +1,7 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 
 import { Logger, TableConnector } from '@services'
-import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards } from '@constants'
+import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards, LOBBY_ID } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -97,6 +97,7 @@ const pokerTableModelHooks = (self) => ({
     )
 
     self.connector.on('connected', () => {
+      console.log('connected')
       if (isAlive(self)) {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
         self.setInitialized(false)
@@ -105,6 +106,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('disconnect', (data) => {
+      console.log('disconnect')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
         self.setInitialized(false)
@@ -115,18 +117,21 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('reconnect_attempt', () => {
+      console.log('reconnect_attempt')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
 
     self.connector.on('reconnect_failed', () => {
+      console.log('reconnect_failed')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', (data) => {
+      console.log('error')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -137,6 +142,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connect_error', (data) => {
+      console.log('connect_error')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -386,6 +392,14 @@ const pokerTableViews = (self) => ({
   get numberOfCards() {
     return GameVariantsCards[self.gameType]
   },
+
+  get isTourney() {
+    return ![LOBBY_ID.CASH_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
+  },
+
+  get isZoom() {
+    return LOBBY_ID.ZOOM_GAME === self.lobbyId
+  }
 
 })
 

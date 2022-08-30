@@ -7,6 +7,7 @@ import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTi
 import { useStores } from '@models'
 import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
+import { Icon, useTheme } from '@theme'
 
 import {
   AddressButtonAndErrorText,
@@ -23,10 +24,7 @@ import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 import { ImagePicker } from '../image-picker/image-picker'
 
-import DateRangeIcon from '../../../cashier-coin-summary/assets/date-range-icon.svg'
-
 import { makeStyles } from './address-proof.styles'
-import { useTheme } from '@theme'
 
 interface AddressProofProps {
   isSelectedKycType?: boolean
@@ -426,11 +424,9 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                   }}
                   keyboardType={Device.isIOS ? 'default' : 'visible-password'}
                 />
-                <Animated.View style={[styles.OverFlowHidden, {
-                  height: Animated.multiply(isDobRequired, 80)
-                }]}>
+                <Animated.View style={[styles.OverFlowHidden, { height: Animated.multiply(isDobRequired, 80) }]}>
                   <CustomTouchableOpacity style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
-                    <DateRangeIcon height={18} width={18} />
+                    <Icon name={'calendar'} size={18} color={colors.inverseBlackWhiteColor}/>
                     <View style={styles.DobTextContainer}>
                       {formState.inputValues.dob ? (
                         <Text style={styles.DobText}>{formState.inputValues.dob}</Text>

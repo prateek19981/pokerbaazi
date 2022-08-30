@@ -44,10 +44,10 @@ function getTurnInfo(this: TableConnector, response: any) {
 
     if (this.parseBool(actionList.raised)) {
       result.raise = {
-        min: this.parseInt(actionList.scrollMinVal),
-        max: this.parseInt(actionList.scrollMaxVal),
-        roundMaxBet: this.parseInt(source.roundMaxBet),
-        totalPotAmount: this.parseInt(source.totalPotAmount)
+        min: actionList.scrollMinVal,
+        max: actionList.scrollMaxVal,
+        roundMaxBet: source.roundMaxBet,
+        totalPotAmount: source.totalPotAmount
       }
     } else {
       result.raise = null
@@ -156,7 +156,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
       gameState.timestamp = null
 
       // Data event
-      this.fireDataEvent('table-user-turn-remaining-time', gameState)
+      this.gameState.setState(gameState)
 
       // Animation events
 

@@ -124,7 +124,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
     gameState.turnSeatId = this.parseInt(seatId)
     gameState.timestamp = null
     // Data event
-    this.fireDataEvent('table-user-turn-remaining-time', gameState)
+    this.gameState.setState(gameState)
 
     // Show/Hide user actions
     if (userTurnOptions) {

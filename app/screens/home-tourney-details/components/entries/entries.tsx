@@ -1,21 +1,18 @@
-import React, { useCallback, useMemo, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView, RecyclerView, LayoutProvider, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, CustomSvg, Device } from '@utils'
+import { CustomImage, CardView, CustomTouchableOpacity, CustomFlashList } from '@components'
+import { convertNumberToCommasKLC, images, CustomSvg } from '@utils'
 import { useStores } from '@models'
 import { TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
 import { ITEM_WIDTH } from '../prize/prize.styles'
 import { makeStyles } from './entries.styles'
-import { CustomFlashList } from '../../../../components/custom-flash-list'
 
 const ITEM_HEIGHT = 59
-const LIST_ITEM_HEIGHT = 70
-
 export interface EntriesScreenProps {
   tourney: TourneyType
 }
@@ -101,27 +98,9 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
     </CustomTouchableOpacity>
   ), [currentUser])
 
-  const layoutProvider = useMemo(() => new LayoutProvider(
-    (index) => index,
-    (type, dim) => {
-      dim.width = Device.screenWidth
-      dim.height = LIST_ITEM_HEIGHT
-    }), [playerEntriesList])
-
   return (
     <View style={styles.Container}>
       <RenderHeader />
-      {/* <RecyclerView
-        data={playerEntriesList}
-        renderItem={renderItem}
-        layoutProvider={layoutProvider}
-        ListEmptyComponent={() =>
-          <View style={styles.EmptyList}>
-            <Text style={styles.TextPrimaryBlack}>No participants yet</Text>
-          </View>
-        }
-        containerStyle={styles.FlatListContentContainer}
-      /> */}
       <CustomFlashList
         data={playerEntriesList}
         renderItem={renderItem}

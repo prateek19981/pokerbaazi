@@ -70,11 +70,11 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    Logger.error('onPlayerImagePress seatId: ', seatId, gameState.state.userSeats)
-    const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatId)
-    Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.state.userSeats)
+    Logger.error('onPlayerImagePress seatId: ', seatId, gameState.userSeats)
+    const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId)
+    Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.userSeats)
     if (!seatInfo) {
-      if (!table.userSeated && !gameState.state.isTourney) {
+      if (!table.userSeated && !gameState.isTourney) {
         modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
       }
     } else {
@@ -83,7 +83,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
-    if (table.userSeated && gameState.state.userSeatId === seatId) {
+    if (table.userSeated && gameState.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
       return true
     } else {
@@ -123,7 +123,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.timeExtra && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.handStrength && <BlockPlayerHandStrength ref={blocks.handStrength} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}
         <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>

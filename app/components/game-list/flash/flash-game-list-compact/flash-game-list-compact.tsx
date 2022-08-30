@@ -1,17 +1,17 @@
-import React, { FunctionComponent, useCallback, useState } from 'react'
-import { Animated, FlatList, Text, View } from 'react-native'
+import React, { FunctionComponent, useCallback } from 'react'
+import { Text, View } from 'react-native'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
 import { GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
-import { countOccurrences } from '@utils'
+import { countOccurrences, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+
+import { CashGameListItem } from '../../cash-games/cash-game-list-item/cash-game-list-item'
+import FlashIcon from './assets/flash.svg'
+import { CustomHorizontalList } from '../../../custom-horizontal-list'
 
 import { makeStyles } from './flash-game-list-compact.styles'
-import { CashGameListItem } from '../../cash-games/cash-game-list-item/cash-game-list-item'
-import { CustomScrollBar } from '../../../custom-scroll-bar'
-import findingOpponents from '../../../../screens/poker-tables/poker-modals/poker-modal-finding-opponents/assets/finding-opponent-lottie.json'
-import { CustomLottieView } from '../../../custom-lottie-view'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
@@ -23,13 +23,12 @@ interface SngListCompactProps {
 const HeaderComponent = (props: any) => {
   const { styles } = props
   return (
-    <View style={styles.FindingLottieContainer}>
-      <CustomLottieView speed={1.2} loop={false} autoPlay={true} source={findingOpponents} style={styles.FindingLottie} />
+    <View style={styles.FlashIconContainer}>
+      <FlashIcon style={styles.FlashIcon} width={30} height={30} />
+      <Text style={styles.FlashIconText}>Try Flash</Text>
     </View>
   )
 }
-
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = observer((props) => {
   const { colors, isDark } = useTheme()
@@ -50,20 +49,30 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
   const flashGameList = zoomList.filter(item => item.listType === GAME_LIST_TYPE.ZOOM_GAME)
   flashGameList.sort((flashItem1, flashItem2) => flashItem2.playersCount - flashItem1.playersCount)
 
+  const onFlashItemPress = (flashItem) => {
+    onPress(flashItem)
+    trackCustomEventFirebase(TRACK_EVENTS.FLASH_COMPACT_LIST_ITEM_CLICKED, store.AuthStore,
+      {
+        screenName: store.NavigationState.currentRouteName || "",
+        bigBlind: flashItem?.bigBlind || 0,
+        smallBlind: flashItem?.smallBlind || 0,
+        playersCount: flashItem?.playersCount || 0,
+        coinTypeId: flashItem?.coinTypeId || 0,
+        gameId: flashItem?.gameId || 0
+      }
+    )
+  }
+
   const renderFlashItem = useCallback(({ item: flashItem }) => {
     return (
       <CashGameListItem
         item={flashItem}
         isPlaceholder={!!flashItem.isPlaceholder}
-        onPress={onPress}
+        onPress={() => onFlashItemPress(flashItem)}
         activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, flashItem.configId) : 0}
       />
     )
   }, [flashGameList])
-
-  const indicator = new Animated.Value(0)
-  const wholeWidth = new Animated.Value(1)
-  const visibleWidth = new Animated.Value(0)
 
   if (!zoomGameConfig?.zoomGameEnabled || !flashGameList.length || flashGameList.length === 1 || filterDetails?.flash)
     return null
@@ -78,40 +87,18 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
   return (
     <View style={styles.SectionContainer}>
       <View style={styles.SectionHeader}>
-        <Text style={styles.SectionMainTitle}>⚡ Try Flash</Text>
-        <Text style={styles.SectionSubTitle}>Fold & switch to new table instantly</Text>
+        <Text style={styles.SectionMainTitle}>⚡ Fold & switch to new table instantly</Text>
       </View>
-      <View style={styles.SectionBannerContainer}>
-        <AnimatedFlatList
-          horizontal={true}
-          keyExtractor={(item, index) => (`FLASH-${String(index)}`)}
-          contentContainerStyle={styles.FlashScrollableView}
-          showsHorizontalScrollIndicator={false}
-          showsVerticalScrollIndicator={false}
-          scrollEnabled={flashGameList?.length > 1}
-          onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth.setValue(width) })}
-          onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => visibleWidth.setValue(width))}
-          scrollEventThrottle={16}
-          onScroll={showCustomScrollbar && Animated.event(
-            [{ nativeEvent: { contentOffset: { x: indicator } } }],
-            {
-              useNativeDriver: true
-            }
-          )}
-          data={flashGameList}
-          renderItem={renderFlashItem}
-          ListHeaderComponent={<HeaderComponent styles={styles}/>}
-        />
-        { showCustomScrollbar && (
-          <CustomScrollBar
-            indicator={indicator}
-            visibleWidth={visibleWidth}
-            wholeWidth={wholeWidth}
-            containerWidth={50}
-            indicatorWidth={15}
-          />
-        )}
-      </View>
+      <CustomHorizontalList
+        keyExtractor={(item, index) => (`FLASH-${String(index)}`)}
+        containerStyle={styles.SectionBannerContainer}
+        contentContainerStyle={styles.FlashScrollableView}
+        scrollEnabled={flashGameList?.length > 1}
+        data={flashGameList}
+        renderItem={renderFlashItem}
+        ListHeaderComponent={<HeaderComponent styles={styles}/>}
+        showIndicator={showCustomScrollbar}
+      />
     </View>
   )
 })

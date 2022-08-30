@@ -13,11 +13,11 @@ import { Device } from '@baazi-games/rn-utils-device'
 
 interface TableFTDBonusButtonProps {
   table: PokerTableView
-  gameState: any
 }
 
 export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) => {
-  const { table, gameState } = props
+  const { table } = props
+  const gameState = table.c.gameState
   const navigation = useNavigation()
   const store = useStores()
   const { ftdBonusAmount } = store.CashierStore
@@ -29,7 +29,7 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
     })
   }, [])
 
-  const isAllowedGameType = !gameState.state?.isTourney && !gameState.state?.isSng && !gameState.state?.isPracticeGame && !gameState.state?.isFreeRollTourney
+  const isAllowedGameType = !gameState?.isTourney && !gameState?.isSng && !gameState?.isPracticeGame && !gameState?.isFreeRollTourney
 
   if (!Device.isFull || !ftdBonusAmount || !isAllowedGameType || table.isTableClosed) {
     return null

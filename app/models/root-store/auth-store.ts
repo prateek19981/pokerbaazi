@@ -28,13 +28,13 @@ import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const authProps = {
-  sessionId: types.maybeNull(types.string),
-  userId: types.maybeNull(types.number),
   avatarId: types.optional(types.number, 1),
   userNickname: types.optional(types.string, ''),
 }
 
 const authInstance = () => ({
+  sessionId: null,
+  userId: null,
   isVerified: false,
   isLoggedIn: false,
   isGameLoggedIn: false,
@@ -165,7 +165,7 @@ const authSessionActions = (self) => ({
   joinMainLobby: flow(function*() {
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
       const sfsConnector = self.env.getSfsLobbyConnector()
-      self.rootStore.setSfsLobbyConnector(sfsConnector)
+      self.rootStore.setSfsMainLobbyConnector(sfsConnector)
       try {
         yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
         if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
@@ -766,8 +766,8 @@ const authSignupInCreds = (self) => ({
               return <SignUpFlowTypes>({ 'mfa_flow': 'FIREBASE_MFA', userInfo: data })
           }
           case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
-          case 422089:
-          case 124: {
+          case ERROR_CODES.PASSWORD_EXPIRED:
+          case ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED: {
             const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: err.errCode })
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
@@ -851,7 +851,7 @@ const authSignUpInOTP = (self) => ({
               return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP }
             }
             case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
-            case 124: {
+            case ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED: {
               const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: error.errCode })
               self.rootStore.ToasterStore.showSnackbar({
                 status: SNACKBAR_STATUS.ERROR,

@@ -71,6 +71,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 4,
   } as TextStyle,
 
+  BbInfoText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
   PostionText: {
     fontSize: 14,
     lineHeight: 20,

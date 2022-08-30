@@ -35,7 +35,7 @@ export const AppBannersModel = types
   .actions(self => ({
     fetchAppBanners: flow(function*() {
       const payload = [
-        { key: 'app_type', value: Device.isSchool ? 29 : Device.appType },
+        { key: 'app_type', value: [Device.appType, Device.defaultAppType] },
         { key: 'banner_category', value: 4 }
       ]
       try {

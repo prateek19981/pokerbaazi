@@ -25,7 +25,8 @@ export const HomeCashGamesGroupsListModel = types
     isFailed: false,
     zoomLobbyServerAddress: '',
     openSelectedTable: {},
-    zoomOnlinePlayers: 0
+    zoomOnlinePlayers: 0,
+    activeLeaderboards: {}
   }))
   .views((self) => ({
     get filteredList() {
@@ -84,6 +85,17 @@ export const HomeCashGamesGroupsListModel = types
       })
       return practiceItem
     },
+    getActiveLeaderboards: flow(function* () {
+      const payload = [
+        { key: 'contains_type', value: 'all' }
+      ]
+      try {
+        const response = yield Api.getActiveLeaderboards(payload)
+        self.activeLeaderboards = response?.msg?.result
+      } catch (e) {
+        Sentry.log(`Error in fetching active leaderboards -${e}`)
+      }
+    }),
   }))
   .actions((self) => ({
     fetchCashGameList: flow(function* (listType: string) {

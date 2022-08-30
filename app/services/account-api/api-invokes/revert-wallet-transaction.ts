@@ -2,6 +2,7 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
+
 export class RevertWalletTransaction implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch ticket and offers

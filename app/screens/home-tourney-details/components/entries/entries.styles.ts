@@ -9,7 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlatListContentContainer: {
-    paddingBottom: 20,
+    paddingBottom: 100,
   } as ViewStyle,
 
   ItemContainer: {

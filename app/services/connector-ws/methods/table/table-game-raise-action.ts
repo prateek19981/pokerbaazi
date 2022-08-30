@@ -55,8 +55,8 @@ function processUserRaiseAction(this: TableConnector, response: any) {
   stopSpinner.timestamp = source.timestamp
 
   // Data events
-  this.fireDataEvent('table-bet-chips', betChips)
-  this.fireDataEvent('table-update-pot', totalPot)
+  this.gameState.updateGameState('table-bet-chips', betChips)
+  this.gameState.setState(totalPot)
 
   // Animation events
   if (this.parseInt(source.userId) === session.USER_ID) {
@@ -78,7 +78,7 @@ async function gameRaiseAction(this: TableConnector, betAmount: number) {
     'RaiseRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      betAmount: betAmount,
+      betAmount: betAmount - this.gameState?.currentBetAmount,
       sessionId: session.SESSION_ID,
     }
   )

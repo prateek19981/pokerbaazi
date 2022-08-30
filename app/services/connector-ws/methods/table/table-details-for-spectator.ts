@@ -313,6 +313,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const dealMakingInfo = getDealMakingInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
   const freeRollTourneyDetail = getFreeRollTourneyDetails.call(this, response)
+  const shiftSeats = { userSeatId: null, timestamp: 0 }
+  const handId = { timestamp: null, message: '' }
 
   const { isFolded, isSitOut } = getUserState.call(this, response)
 
@@ -354,17 +356,26 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   tourneyMessageHideState.isFinalBubble = true
   tourneyMessageHideState.timestamp = null
 
+  shiftSeats.userSeatId = userSeatId
+  shiftSeats.timestamp = response.classObj.timestamp
+
+  handId.message = userSeats.gameHandId ? `New Hand: ${userSeats.gameHandId}` : ''
+
   // Data events
-  this.fireDataEvent('table-spectator-state-update', gameState)
-  this.fireDataEvent('table-bet-chips', betChips)
+  this.gameState.setState(gameState)
+  this.gameState.updateGameState('table-bet-chips', betChips)
 
   if (this.isTourney) {
-    this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
+    this.gameState.setState(details) // In tournaments blinds keep updating after some regular interval
   }
 
   // Animation events
   if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
+  }
+
+  if (userSeatId !== null && userSeatId !== -1 && !gameState.userInGame) {
+    this.fireAnimationEvent('table-shift-seats', shiftSeats)
   }
 
   // Show/Hide deal
@@ -377,7 +388,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   }
 
   if (finalTableDetails.isFinalTable) {
-    this.fireDataEvent('table-final-table', finalTableDetails)
+    this.gameState.updateGameState('table-final-table', finalTableDetails)
     this.fireAnimationEvent('table-final-table', finalTableDetails)
   }
 
@@ -394,6 +405,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
   this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
+  this.fireAnimationEvent('table-zoom-update-hand-id', handId)
+
 }
 
 export default {

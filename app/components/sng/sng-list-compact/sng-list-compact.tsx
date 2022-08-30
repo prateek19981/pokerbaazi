@@ -1,18 +1,20 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, View, Text } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
+import { View, Text } from 'react-native'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { LOBBY_TYPE } from '@constants'
+
 import { SngListCompactItem } from '../sng-list-compact-item'
 import { CustomScrollBar } from '../../custom-scroll-bar'
-import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
+import { CustomHorizontalList } from '../../custom-horizontal-list'
 import { makeStyles } from './sng-list-compact.styles'
-import { AudioPlayer } from '@utils'
-import { LOBBY_TYPE } from '@constants'
+import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
@@ -32,9 +34,6 @@ const FooterComponent = (props: any) => {
     </CustomTouchableOpacity>
   )
 }
-
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
-
 export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -57,6 +56,13 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   const onTourneyPress = useRef(tourney => {
     AudioPlayer.playClickSound()
+    trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_TOURNEY_CLICKED, store.AuthStore,
+      {
+        tourneyName: tourney.tourneyName || "",
+        tourneyId: tourney.tourneyId || "",
+        screenName: store.NavigationState.currentRouteName
+      }
+    )
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
@@ -71,6 +77,11 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   const onViewAllSng = () => {
     AudioPlayer.playClickSound()
+    trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
+      {
+        screenName: store.NavigationState.currentRouteName
+      }
+    )
     navigation.navigate('HomeSitAndGo')
   }
 
@@ -80,40 +91,22 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
     )
   }, [sngList])
 
-  const indicator = new Animated.Value(0)
-  const wholeWidth = new Animated.Value(1)
-  const visibleWidth = new Animated.Value(0)
-
   return (
-    <View style={styles.SectionBannerContainer}>
-      {sngList?.length > 0 && <AnimatedFlatList
-
-        horizontal={true}
+      <CustomHorizontalList
         keyExtractor={(item, index) => (`SIT_AND_GO-${String(index)}`)}
+        containerStyle={styles.SectionBannerContainer}
         contentContainerStyle={styles.SngScrollableView}
-        showsHorizontalScrollIndicator={false}
-        showsVerticalScrollIndicator={false}
         scrollEnabled={sngList?.length > 1}
-        onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth.setValue(width) })}
-        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => { visibleWidth.setValue(width) })}
-        scrollEventThrottle={16}
-        onScroll={showCustomScrollbar && Animated.event(
-          [{ nativeEvent: { contentOffset: { x: indicator } } }],
-          { useNativeDriver: true },
-        )}
         data={sngList}
         renderItem={renderSitAndGoItem}
+        ListEmptyComponent={
+          <View style={{ flexDirection: 'row' }}>
+            <View style={styles.ShimmerContainer} />
+            <View style={styles.ShimmerContainer} />
+          </View>
+        }
         ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
-      />}
-      { showCustomScrollbar && (
-        <CustomScrollBar
-          indicator={indicator}
-          visibleWidth={visibleWidth}
-          wholeWidth={wholeWidth}
-          containerWidth={50}
-          indicatorWidth={15}
-        />
-      )}
-    </View>
+        showIndicator={showCustomScrollbar}
+    />
   )
 })

@@ -4,13 +4,13 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 import { API_PATH, API_OK } from '../network/api-constants'
 import { config } from '@config'
 
-export class GetZoomLobbyList implements BaseApiHandler {
+export class GetLobbyList implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch zoom game listing
+   * Function to invoke GET API to fetch new server game listing
    */
-  async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(`${API_PATH.POKER_GAME_LISTING}`, {
-      baseURL: config.POKER_GAME_LOBBY_BASE_URL,
+  async invoke(payload): Promise<APIResult> {
+    const result = await ApiService.getInstance().post(`${API_PATH.POKER_NEW_SERVER_LOBBY_LISTING}`, payload, {
+      baseURL: config.POKER_NEW_GAME_BASE_URL,
       transformResponse: this.transformResponse,
       extras: { timeout: 2500 }
     })
@@ -25,17 +25,13 @@ export class GetZoomLobbyList implements BaseApiHandler {
 
   transformResponse = ({ data }) => {
     const result = {
-      zoomList: [],
+      list: [],
       onlinePlayers: 0
     }
-
-    if (data) {
-      const zoomData = data?.mainLobbyZoomSharedData['11'] || {}
-      for (const id in zoomData) {
-        result.zoomList.push(...zoomData[id])
-      }
-
-      result.onlinePlayers = result.zoomList.reduce((count, zoomGame) => count + zoomGame.joinedUserCount, 0)
+    if (Object.values(data).length) {
+      Object.values(data).forEach((arr:any) => {
+        result.list.push(...arr)
+      })
     }
     return result
   }

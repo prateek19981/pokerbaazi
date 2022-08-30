@@ -27,20 +27,20 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
     trackCustomEventFirebase(TRACK_EVENTS.GAME_TOPUP_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
-        bigBlind: gameState.state?.gameBigBlind,
-        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-        isFreeRollTourney: gameState.state?.isFreeRollTourney,
-        isPracticeGame: gameState.state?.isPracticeGame,
-        isPrivateTable: gameState.state?.isPrivateTable,
-        isSng: gameState.state?.isSng,
-        isTournament: gameState.state?.isTourney
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney
       },
     )
 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const _table = store.PokerTables.activeTable
     if (_table?.lobbyId === 11 && (_table.userKickedOut || !!_table.sitOutRefId)) {
-      _table.reJoinZoomTable()
+      _table.reJoinTable()
     } else {
       sharedComponents?.topUp.current && sharedComponents?.topUp.current.show(gameState)
     }
@@ -49,7 +49,7 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
 
   if (
     table.isTableClosed ||
-    gameState.state?.isTourney ||
+    gameState?.isTourney ||
     !table?.userSeated ||
     table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
   ) {

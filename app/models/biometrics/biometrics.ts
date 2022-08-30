@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics } from '@utils'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Biometrics } from '@utils'
 import { SnackbarStatus } from '@constants'
 
 export const BiometricsModel = types
@@ -16,7 +16,7 @@ export const BiometricsModel = types
   }))
   .actions((self) => ({
     onEnableBiometrics: flow(function* () {
-      const biometricsResponse: BIOMETRICS_RESPONSE = yield checkBiometrics()
+      const biometricsResponse: BIOMETRICS_RESPONSE = yield Biometrics.checkBiometrics()
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
         self.toggleBiometrics(true, true)
       } else {

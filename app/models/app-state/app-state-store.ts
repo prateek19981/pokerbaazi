@@ -1,4 +1,6 @@
 import { types } from 'mobx-state-tree'
+import { withRootStore } from '../extensions'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -14,11 +16,18 @@ export const AppStateModel = types
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
+    showHowToUnlockFtd: types.optional(types.boolean, true)
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+  }))
+  .extend(withRootStore)
+  .views((self) => ({
+    get isM0M3User() {
+      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.howToPlayPokerTileConfig?.appSessionCount || 3)
+    }
   }))
   .actions((self) => ({
 
@@ -59,7 +68,21 @@ export const AppStateModel = types
         self.videoPlayedCount++
       }
     },
-    setAppLanguage: (value: AppLanguage) => {
-      self.appLanguage = value
+    toggleAppLanguage: () => {
+      const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
+      self.appLanguage = (newAppLanguage)
+      trackCustomEventFirebase(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
+        {
+          appLanguage: newAppLanguage,
+          screenName: self.rootStore?.NavigationState.currentRouteName
+        }
+      )
+    },
+    hideHowToUnlockFtdBonus: () => {
+      self.showHowToUnlockFtd = false
+    },
+    clearAppData: () => {
+      self.showHowToUnlockFtd = true
     }
+
   }))

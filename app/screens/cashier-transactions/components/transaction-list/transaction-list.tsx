@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -44,7 +44,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
       await store.WalletTransactionStore.fetchTransactions(transactionType, 0)
 
       if (transactionType === 'WITHDRAWALS') {
-        const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(transactionType, lastWithdrawTxnId) : ''
+        const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId) : ''
         store.WithDrawStore.toggleShowCashierRafModal(paymentStatus === 'success')
       }
 
@@ -94,32 +94,31 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
       <ActivityIndicator
         style={styles.ActivityIndicator}
         hidesWhenStopped={true}
-        color={colors.palette.blue04}
+        color={isDark ? colors.palette.white : colors.palette.blue04}
         size='large'
       />
     ) : null
   )
 
-  return (
-    <View style={styles.Container}>
-      {
-        isLoading ? (
-          <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
-        ) : (
-          <FlatList
-            keyExtractor={(item) => item.transId}
-            data={transactions[transactionType]}
-            renderItem={renderItem}
-            onEndReached={onEndReached}
-            onEndReachedThreshold={0.7}
-            getItemLayout={getItemLayout}
-            onRefresh={onRefresh}
-            refreshing={isRefreshing}
-            ListEmptyComponent={ListEmptyComponent}
-            ListFooterComponent={ListFooterComponent}
-          />
-        )
-      }
-    </View>
-  )
+  return useMemo(() => {
+    return (
+      <View style={styles.Container}>
+        <FlatList
+          keyExtractor={(item) => item.transId}
+          data={transactions[transactionType]}
+          renderItem={renderItem}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.7}
+          getItemLayout={getItemLayout}
+          onRefresh={onRefresh}
+          refreshing={isRefreshing}
+          ListEmptyComponent={isLoading ? null : ListEmptyComponent}
+          ListFooterComponent={ListFooterComponent}
+        />
+
+        {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer} /> : null}
+
+      </View>
+    )
+  }, [transactions[transactionType], isRefreshing, isRefreshingFromBottom, isLoading, isDark])
 })

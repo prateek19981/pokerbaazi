@@ -1,187 +1,160 @@
-import cloneDeep from 'lodash/cloneDeep'
+import { Logger } from '@baazi-games/rn-services-logger'
 
-import { Logger } from '@services'
+export class GameState {
 
-import { PokerTableState } from './poker-table-main-state.props'
+  playerUserNotes = {}
 
-const state: PokerTableState = {
+  gameId = 2
 
-  gameId: 2,
+  gameTitle = null
 
-  gameTitle: null,
+  userInGame = false
 
-  userInGame: false,
+  userSeated = false
 
-  userSeated: false,
+  userSeats = []
 
-  userSeats: [],
+  userSeatId = null
 
-  userSeatId: null,
+  gameSmallBlind = null
 
-  gameSmallBlind: null,
+  gameName = ''
 
-  gameName: '',
+  anteAmount = 0
 
-  anteAmount: 0,
+  gameBigBlind = null
 
-  gameBigBlind: null,
+  userStake = null
 
-  userStake: null,
+  isSitOut = false
 
-  isSitOut: false,
+  isFolded = false
 
-  isFolded: false,
+  flopState = null
 
-  flopState: null,
+  currentBetAmount = 0
 
-  currentBetAmount: 0,
+  userNotes = []
 
-  userNotes: [],
+  gameTotalPotAmount = null
 
-  gameTotalPotAmount: null,
+  gameNumberOfSeats = 0
 
-  gameNumberOfSeats: 0,
+  isTourney = false
 
-  isTourney: false,
+  isAutoSitout = false
 
-  isAutoSitout: false,
+  gameNumberOfCards = null
 
-  gameNumberOfCards: null,
+  gameAntiBankingTime = null
 
-  gameAntiBankingTime: null,
+  openCards = []
 
-  openCards: [],
+  turnSeatId = null
 
-  turnSeatId: null,
+  sitOutNextHand = null
 
-  sitOutNextHand: null,
+  gameReBuyAllowed = false
 
-  gameReBuyAllowed: false,
+  gameAutoReBuyAllowed = false
 
-  gameAutoReBuyAllowed: false,
+  gameAutoDoubleReBuyAllowed = false
 
-  gameAutoDoubleReBuyAllowed: false,
+  gameAutoAddOnAllowed = false
 
-  gameAutoAddOnAllowed: false,
+  gameOptionAutoDoubleReBuyChecked = false
 
-  gameOptionAutoDoubleReBuyChecked: false,
+  gameOptionAutoReBuyChecked = false
 
-  gameOptionAutoReBuyChecked: false,
+  gameOptionAutoAddOnChecked = false
 
-  gameOptionAutoAddOnChecked: false,
+  gameOptionStraddleChecked = false
 
-  gameOptionStraddleChecked: false,
+  gameOptionRitChecked = false
 
-  gameOptionRitChecked: false,
+  gameRitAllowed = false
 
-  gameRitAllowed: false,
+  gameStraddleAllowed = false
 
-  gameStraddleAllowed: false,
+  gameAnonymous = false
 
-  gameAnonymous: false,
+  reserveSeatTimer = null
 
-  reserveSeatTimer: null,
+  reservedSeatId = null
 
-  reservedSeatId: null,
+  reserveSeatMessage = null
 
-  reserveSeatMessage: null,
+  isTopUpAllowed = false
 
-  isTopUpAllowed: false,
+  topUpAvailabilityMessage = null
 
-  topUpAvailabilityMessage: null,
+  topUpMessageStatus = null
 
-  topUpMessageStatus: null,
+  tourneyId = null
 
-  tourneyId: null,
+  gameType = null
 
-  gameType: null,
+  gameMinBuyIn = null
 
-  gameMinBuyIn: null,
+  gameMaxBuyIn = null
 
-  gameMaxBuyIn: null,
+  gameTourneyStakeDetails = []
 
-  gameTourneyStakeDetails: [],
+  isProgressiveBounty = false
 
-  isProgressiveBounty: false,
+  isPrivateTable = false
 
-  isPrivateTable: false,
+  chatMessages = []
 
-  chatMessages: [],
+  isFinalGame = false
 
-  isFinalGame: false,
+  isBuyInOpen = false
 
-  isBuyInOpen: false,
+  isPracticeGame = false
 
-  isPracticeGame: false,
+  gameHandId = null
 
-  gameHandId: null,
+  lastGameResetHandId = null
 
-  lastGameResetHandId: null,
+  tableThemeId = 0
 
-  tableThemeId: 0,
+  finalTableThemeId = 0
 
-  finalTableThemeId: 0,
+  isDealMaking = false
 
-  isDealMaking: false,
+  isSng = false
 
-  isSng: false,
+  isFreeRollTourney = false
 
-  isFreeRollTourney: false,
+  isChatBlocked = false
 
-  isChatBlocked: false,
+  isZoomGame = false
 
-  isZoomGame: false,
+  isJoinSimilarTableAllowed = false
 
-  isJoinSimilarTableAllowed: false,
+  maxTablesPerUser = 0
 
-  maxTablesPerUser: 0,
+  isAllInFold = false
 
-  isAllInFold: false
-}
+  removeChips= true
 
-type RoomID = number | string
+  setGameState = this.setState
 
-const gameState: PokerTableState | ObjectType = { }
-
-const playerUserNotes = { }
-
-function updatePlayerUserNotes(params) {
-  Object.keys(params).forEach(key => {
-    playerUserNotes[key] = params[key]
-  })
-}
-
-function setState (roomId: RoomID, params: any) {
-
-  if (params) {
-    Object.keys(params).forEach(key => {
-
-      if (gameState[roomId]) {
-        if (key in gameState[roomId]) {
-          gameState[roomId][key] = params[key]
-        } else {
-          // Logger.warn('Field not in the game state', key)
-        }
-      } else {
-        // Logger.warn(`Game state at ${roomId} is undefined`)
-      }
-
+  updatePlayerUserNotes(params) {
+    Object.keys(params).forEach((key) => {
+      this.playerUserNotes[key] = params[key]
     })
   }
-}
 
-function initializeState (roomId: RoomID) {
-  Logger.log('PokerTableView - Initializing game state for roomId: ', roomId)
-  gameState[roomId] = cloneDeep(state)
-}
+  public setState(params: any) {
+    if (params) {
+      Object.keys(params).forEach((key) => {
+        this[key] = params[key]
+      })
+    }
+  }
 
-function resetGameState (roomId: RoomID) {
-  delete gameState[roomId]
-  Logger.log('PokerTableView - Removing game state for roomId: ', roomId)
-}
-
-function replaceZoomGameState(previousRoomId:RoomID, roomId:RoomID) {
-  if (gameState[previousRoomId]) {
+  public replaceZoomGameState() {
     const reInitialize = {
       flopState: null,
       currentBetAmount: 0,
@@ -192,111 +165,71 @@ function replaceZoomGameState(previousRoomId:RoomID, roomId:RoomID) {
       chatMessages: [],
       userSeats: []
     }
-    gameState[roomId] = gameState[previousRoomId]
-    setState(roomId, reInitialize)
-
-    gameState[previousRoomId] = undefined
-    delete gameState[previousRoomId]
+    this.setState(reInitialize)
   }
-}
 
-function updateGameState(roomId: RoomID, event: string, params: any) {
+  public updateGameState(event: string, params: any) {
+    this.setState(params)
+    Logger.log(`Data events - ${event}`, JSON.stringify(params))
+    if (event === 'table-bet-chips') {
+      Logger.error('gameState 1', this.userSeatId, params.betChipsInfo)
+      if (params.betChipsInfo) {
+        const user = params.betChipsInfo.find((user) => user.seatId === this.userSeatId)
+        Logger.error('gameState 2', user)
 
-  setState(roomId, params)
-
-  Logger.log(`Data events - ${event}`, JSON.stringify(params))
-
-  if (event === 'table-bet-chips') {
-    Logger.error('useGameState 1', roomId, gameState[roomId].userSeatId, params.betChipsInfo)
-    if (params.betChipsInfo) {
-      const user = params.betChipsInfo.find(user => user.seatId === gameState[roomId].userSeatId)
-      Logger.error('useGameState 2', user)
-
-      if (user) { gameState[roomId].currentBetAmount = user.amount }
-
-      params.betChipsInfo.forEach(user => {
-        const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
-        if (userIndex >= 0) {
-          gameState[roomId].userSeats[userIndex].stake = user.balance
+        if (user) {
+          this.currentBetAmount = user.amount
         }
-      })
 
-    }
-  }
+        params.betChipsInfo.forEach((user) => {
+          const userIndex = this.userSeats.findIndex((userInfo) => userInfo.seatId === user.seatId)
+          if (userIndex >= 0) {
+            this.userSeats[userIndex].stake = user.balance
+          }
+        })
+      }
+    } else if (event === 'table-join-seat') {
+      this.userSeats.push(params.joinSeat)
+      this.userNotes = [...this.userNotes, ...params.joinSeat.userNotes]
+    } else if (event === 'table-free-seat') {
+      const userPosition = this.userSeats.findIndex((user) => user.seatId === params.seatId)
+      userPosition >= 0 && this.userSeats.splice(userPosition, 1)
+    } else if (event === 'table-reset') {
+      const userSeatIndex = this.userInGame ? this.userSeats.findIndex((user) => user.seatId === this.userSeatId) : -1
 
-  else if (event === 'table-join-seat') {
-    gameState[roomId].userSeats.push(params.joinSeat)
-    gameState[roomId].userNotes = [...gameState[roomId].userNotes, ...params.joinSeat.userNotes]
-  }
-
-  else if (event === 'table-free-seat') {
-    const userPosition = gameState[roomId].userSeats.findIndex(user => user.seatId === params.seatId)
-    userPosition >= 0 && gameState[roomId].userSeats.splice(userPosition, 1)
-  }
-
-  else if (event === 'table-reset') {
-    const userSeatIndex = gameState[roomId].userInGame ? gameState[roomId].userSeats.findIndex(
-      user =>
-        user.seatId === gameState[roomId].userSeatId
-    ) : -1
-
-    if (userSeatIndex >= 0) {
-      gameState[roomId].userSeats[userSeatIndex].cards = []
-    }
-  }
-
-  // else if (event === 'table-update-tourney-blinds') {
-  //   gameState[roomId].gameSmallBlind = params.gameSmallBlind
-  //   gameState[roomId].gameBigBlind = params.gameBigBlind
-  // }
-
-  else if (event === 'table-user-sit-out') {
-    if (params.status === 'sitOut') {
-      const userIndex = gameState[roomId].userSeats.findIndex(seat => seat.seatId === params.seatId)
-      if (userIndex >= 0) {
-        gameState[roomId].userSeats[userIndex].cards = []
+      if (userSeatIndex >= 0) {
+        this.userSeats[userSeatIndex].cards = []
       }
     }
-  }
 
-  else if (event === 'table-final-table') {
-    gameState[roomId].isFinalGame = true
-  }
-
-  else if (event === 'table-update-user-notes') {
-    updatePlayerUserNotes(params)
-  }
-  // Updating in case of zoom games
-  else if (event === 'table-update-auto-sitout-status') {
-    gameState[roomId].isAutoSitout = params.isAutoSitout
-  }
-
-  else if (event === 'table-update-seat') {
-    if (params.seats) {
-      params.seats.forEach(user => {
-        const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
+    // else if (event === 'table-update-tourney-blinds') {
+    //   gameState.gameSmallBlind = params.gameSmallBlind
+    //   gameState.gameBigBlind = params.gameBigBlind
+    // }
+    else if (event === 'table-user-sit-out') {
+      if (params.status === 'sitOut') {
+        const userIndex = this.userSeats.findIndex((seat) => seat.seatId === params.seatId)
         if (userIndex >= 0) {
-          gameState[roomId].userSeats[userIndex].stake = user.balance
+          this.userSeats[userIndex].cards = []
         }
-      })
+      }
+    } else if (event === 'table-final-table') {
+      this.isFinalGame = true
+    } else if (event === 'table-update-user-notes') {
+      this.updatePlayerUserNotes(params)
     }
-  }
-
-}
-
-export function useGameState (roomId?: RoomID) {
-
-  if (roomId && !gameState[roomId]) {
-    Logger.log(Date.now(), 'PokerTableView - Initializing game state with roomId: ', roomId)
-    initializeState(roomId)
-  }
-
-  return {
-    state: gameState[roomId],
-    updateGameState,
-    setState,
-    resetGameState,
-    playerUserNotes,
-    replaceZoomGameState
+    // Updating in case of zoom games
+    else if (event === 'table-update-auto-sitout-status') {
+      this.isAutoSitout = params.isAutoSitout
+    } else if (event === 'table-update-seat') {
+      if (params.seats) {
+        params.seats.forEach((user) => {
+          const userIndex = this.userSeats.findIndex((userInfo) => userInfo.seatId === user.seatId)
+          if (userIndex >= 0) {
+            this.userSeats[userIndex].stake = user.balance
+          }
+        })
+      }
+    }
   }
 }

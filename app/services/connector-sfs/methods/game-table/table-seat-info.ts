@@ -131,7 +131,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
           this.fireAnimationEvent('table-user-seated', userSeatedState)
         }
         // Data event
-        this.fireDataEvent('table-free-seat', gameState)
+        this.gameState.updateGameState('table-free-seat', gameState)
 
         // Animation events
         this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
@@ -171,7 +171,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
       gameState.seatId = this.parseInt(user.seatId)
       gameState.timestamp = params.timestamp
 
-      this.fireDataEvent('table-free-seat', gameState)
+      this.gameState.updateGameState('table-free-seat', gameState)
     })
 
     this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
@@ -203,7 +203,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
   gameState.userSeatId = currentUser.seatId - 1
   gameState.userSeats = result.seats
 
-  this.fireDataEvent('user-seat-info', gameState)
+  this.gameState.setState(gameState)
 
   this.setUserList(result.seats)
 
@@ -235,6 +235,20 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
   const currentUser = seatDataList.find((users) => users.userName === sfsLoginDetails.username)
 
+  const hideState: any = { }
+
+  const reJoinState = {
+    isAutoSitout: false,
+    timestamp: null
+  }
+
+  if (currentUser?.caption === 'Sitout') {
+    this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
+    this.fireAnimationEvent('table-rejoin-show', reJoinState)
+  } else {
+    this.fireAnimationEvent('table-rejoin-hide', hideState)
+  }
+
   if (this.userList.length < seatDataList.length) {
     const newUsers = seatDataList.filter(
       ({ userName: id1 }) => !this.userList.some(({ username: id2 }) => id2 === id1),
@@ -242,8 +256,6 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
     newUsers.forEach(user => {
       const shiftSeats = { userSeatId: null, timestamp: 0 }
-      const gameState: any = {}
-      const userSeatedState: any = {}
       const handStrengthMeterState: any = {}
 
       const joinSeatDetails = getJoinSeatInfo.call(this, user)
@@ -259,8 +271,8 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       handStrengthMeterState.timestamp = params.timestamp
 
       // Data event
-      this.fireDataEvent('table-join-seat', joinSeatDetails)
-      // this.fireDataEvent('table-update-user-notes', userNotes)
+      this.gameState.updateGameState('table-join-seat', joinSeatDetails)
+      // this.gameState.updateGameState('table-update-user-notes', userNotes)
 
       // Animation events
       this.fireAnimationEvent('table-player-show', joinSeatDetails)
@@ -317,7 +329,8 @@ async function processGameSeatInfo(this:RoomHandler, params) {
         this.fireAnimationEvent('table-user-seated', userSeatedState)
       }
 
-      this.fireDataEvent('table-free-seat', gameState)
+      this.gameState.updateGameState('table-free-seat', gameState)
+
       this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
       this.fireAnimationEvent('table-player-hide', freeSeat)
       this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
@@ -361,7 +374,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
   gameState.userSeatId = currentUser?.seatId - 1
   gameState.userSeats = result.seats
 
-  this.fireDataEvent('user-seat-info', gameState)
+  this.gameState.setState(gameState)
 
   this.setUserList(result.seats)
 

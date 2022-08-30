@@ -22,6 +22,7 @@ export interface CustomFlashListProps {
   ListEmptyComponent?: (item: any) => JSX.Element
   ListHeaderComponent?: (item: any) => JSX.Element
   ListFooterComponent?: (item: any) => JSX.Element
+  loaderComponent?: any
 
   contentContainerStyle?: ViewStyle
 

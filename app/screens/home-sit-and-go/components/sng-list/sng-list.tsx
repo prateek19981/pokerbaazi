@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { Text, View } from 'react-native'
 import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
-import { LayoutProvider, RecyclerView } from '@components'
+import { CustomShimmerPlaceholder, LayoutProvider } from '@components'
 import { translate } from '@translate'
 import { AudioPlayer, Device } from '@utils'
 import { Icon, useTheme } from '@theme'

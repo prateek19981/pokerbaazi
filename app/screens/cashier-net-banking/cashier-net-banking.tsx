@@ -19,19 +19,18 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
+  const store = useStores()
   const juspay = Juspay.getInstance()
 
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption, appliedDepositCode } = rootStore.PaymentStore
-  const { netBankingStore } = paymentMethods
+  const { amount, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
@@ -46,7 +45,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const onNetBankingPress = async (bank) => {
     if (isPayU) updateSelectedNetBankingOption({ ...bank, code: bank.value })
     updateSelectedPaymentMethod('netbanking')
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: bank.label,
         selected_amount: amount,
@@ -82,10 +81,6 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }, [ITEM_HEIGHT])
 
-  const onChangeText = (text) => {
-    netBankingStore.searhBank(text)
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Net Banking'} />
@@ -97,13 +92,13 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70} onChangeText={onChangeText} />
-        <CustomTouchableOpacity onPress={netBankingStore.clearBankSearch}>
+        <TextInput value={store.PaymentStore.searchedBankText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70} onChangeText={store.PaymentStore.searchBank} />
+        <CustomTouchableOpacity onPress={store.PaymentStore.clearBankSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>
       </View>
       <FlatList
-        data={netBankingStore.searchedBankList()}
+        data={store.PaymentStore.searchedBankList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}

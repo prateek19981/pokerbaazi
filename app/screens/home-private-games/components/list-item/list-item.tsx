@@ -4,9 +4,8 @@ import { Text, View } from 'react-native'
 import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
-import { GameVariants } from '@constants'
+import { GameVariants, GameVariantColorPresets } from '@constants'
 
-import Presets from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 import { ListItemProps } from './list-item.props'
 import { makeStyles } from './list-item.style'
 import { useTheme } from '@theme'
@@ -95,7 +94,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         )}
       </CardView>
       {!isPlaceholder && (
-        <View style={[styles.GameTypeBadge, Presets[gameId]]}>
+        <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
           <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</Text>
         </View>
       )}

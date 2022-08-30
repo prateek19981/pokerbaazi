@@ -14,8 +14,6 @@ import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 import { makeStyles } from './zoom-modal-buy-in.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 
-const screenId = 'PokerModalTopup'
-
 const ZoomModalBuyInComponent = memo(
   forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
     const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
@@ -150,7 +148,7 @@ const ZoomModalBuyInComponent = memo(
 
     const goToAddCash = () => {
       if (Device.isFree) {
-        store.CashierStore.claimPracticeChips(screenId)
+        store.CashierStore.claimPracticeChips()
       } else {
         closeModal()
         navigation.navigate('CashierAddCash')
@@ -407,7 +405,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     let updatedData
     try { // No need to join lobby again in case of join similar
 
-      // eslint-disable-next-line no-async-promise-executor
+      // FIXME - Join room request resolved value issue
       const joinZoomLobby = new Promise(async resolve => {
         const backupJoinZoomLobby = setTimeout(_ => {
           resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress))

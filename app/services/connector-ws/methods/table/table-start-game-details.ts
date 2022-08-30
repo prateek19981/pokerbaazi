@@ -337,6 +337,7 @@ function processStartGame(this: TableConnector, response: any) {
   const tourneyMessageHideState: any = { }
   const userSeatedState: any = { }
   const details: any = { }
+  const handId = { timestamp: null, message: '' }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -422,15 +423,19 @@ function processStartGame(this: TableConnector, response: any) {
   shiftSeats.userSeatId = userSeatId
   shiftSeats.timestamp = response.classObj.timestamp
 
+  handId.message = userSeats.gameHandId ? `New Hand: ${userSeats.gameHandId}` : ''
+
   // Data events
-  this.fireDataEvent('table-bet-chips', betChips)
-  this.fireDataEvent('table-start-game', gameState)
+  this.gameState.updateGameState('table-bet-chips', betChips)
+  this.gameState.setState(gameState)
 
   if (this.isTourney) {
-    this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
+    this.gameState.setState(details) // In tournaments blinds keep updating after some regular interval
   }
-
-  this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
+  else {
+    // showing leaderboard data only for cash game
+    this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
+  }
 
   // Animation events
   this.fireAnimationEvent('table-user-seated', userSeatedState)
@@ -455,7 +460,7 @@ function processStartGame(this: TableConnector, response: any) {
   }
 
   if (finalTableDetails.isFinalTable) {
-    this.fireDataEvent('table-final-table', finalTableDetails)
+    this.gameState.updateGameState('table-final-table', finalTableDetails)
     this.fireAnimationEvent('table-final-table', finalTableDetails)
   }
 
@@ -494,6 +499,8 @@ function processStartGame(this: TableConnector, response: any) {
   }
 
   this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
+
+  this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
 }
 

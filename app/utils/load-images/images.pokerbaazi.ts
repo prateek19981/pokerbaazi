@@ -427,6 +427,11 @@ export const images = {
   'image_bonus_cash': getSource(require('../../components/bonus-modal/assets/bonus-cash.png')),
   'image_checkbox_checked': getSource(require('../../components/rn-elements/assets/checked.png')),
   'image_checkbox_unchecked': getSource(require('../../components/rn-elements/assets/unchecked.png')),
+  'image_aof_allin_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-allin-button.webp')),
+  'image_aof_fold_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button.webp')),
+  'image_aof_button_shadow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-button-shadow.webp')),
+  'image_aof_allin_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-allin.webp')),
+  'image_aof_fold_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-fold.webp')),
 
   'image_big_paytm': getSource(require('../../screens/cashier-add-cash-method/assets/Paytm-big/paytm.png')),
   'image_rupay_logo': getSource(require('../../screens/cashier-add-cash-method/assets/Rupay-Logo/Rupay-Logo.png')),
@@ -808,4 +813,7 @@ export const images = {
 
   'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/blackout.png')),
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/player.png')),
+  'arrow_right_circle': getSource(require('../../screens/cashier-withdraw-funds/assets/arrow-right-circle.webp')),
+  'withdraw_icon': getSource(require('../../screens/cashier-withdraw-funds/assets/withdraw-icon.webp')),
+  'filter_icon': getSource(require('../../screens/cashier-coins-enquiry/assets/filter.webp'))
 }

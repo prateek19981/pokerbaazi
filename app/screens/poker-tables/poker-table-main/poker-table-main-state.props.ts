@@ -375,4 +375,6 @@ export interface PokerTableState {
   maxTablesPerUser: number
 
   isAllInFold: boolean
+
+  removeChips: boolean
 }

@@ -6,6 +6,7 @@ export interface CardViewProps {
   style?: ViewStyle | ViewStyle[],
   disabled?: boolean,
   onPress?: (param?) => void,
+  onLongPress?:(param?) => void,
   speed?: number,
   shadowRatio?: number
   isShowAnimation?: boolean,

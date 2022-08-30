@@ -36,9 +36,11 @@ export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps>
             containerWidth - indicatorWidth, // const indicator scroll length
             Animated.divide( // scrolling progress: 0 .. 1
               indicator,
-              Animated.subtract( // dynamic content scroll length
-                wholeWidth,
-                visibleWidth
+              Animated.add(0.1, // added  to handle the case where wholeWidth and visibleWidth are equal
+                Animated.subtract( // dynamic content scroll length
+                  wholeWidth,
+                  visibleWidth
+                )
               )
             ).interpolate({ // clamp
               inputRange: [0, 1],
