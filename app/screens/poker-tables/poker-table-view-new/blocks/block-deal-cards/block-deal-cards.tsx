@@ -52,6 +52,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   const dealing = useSharedValue(0)
   const opening = useSharedValue(0)
+  const openingSelf = useSharedValue(0)
+
   const seatValues = points.seats.map((point) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const open = useSharedValue(0)
@@ -74,8 +76,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         point.points.spreadingTimeline,
       )
 
+      const isOpen = isUserCurrent.value ? openingSelf.value : opening.value
+
       const offsetPointCards = interpolate(
-        opening.value * open.value,
+        isOpen * open.value,
         [0, 1],
         [
           DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
@@ -109,6 +113,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       dealing.value = 0
       opening.value = 0
+      openingSelf.value = 0
       seatValues.forEach((seat) => {
         seat.open.value = 0
         seat.visible.value = 0
@@ -142,8 +147,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             points.spreadingTimeline,
           )
 
-          // if (!cardRef || !point) return
-
           cardRef.setCard('CB')
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
         })
@@ -152,7 +155,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const end = () => onFinished && onFinished()
 
       if (animation) {
-        // dealing.value = withTiming(1, { duration, easing: Easing.linear }, () => runOnJS(end)())
         await animateTiming(dealing, 1, { duration, easing: Easing.linear }, end)
       } else {
         dealing.value = 1
@@ -163,31 +165,34 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     openCards: async (animation = true, userSeats = [], userCurrentSeatId = -1, onFinished) => {
 
-      if (opening.value) return
+      const openSeats = userSeats.reduce((total, info) => {
+        const cards = info.cards.filter(card => card !== 'CB')
+        return !cards.length
+          ? total
+          : total.concat({
+            cards,
+            seatId: info.seatId,
+          })
+      }, [])
+
+      const animationValue = openSeats.length === 1 ? openingSelf : opening
+
+      if (animationValue.value) return
 
       const duration = DURATION.DEAL_CARDS_OPEN + DURATION.DEAL_CARDS_OPEN
 
-      userSeats.forEach(info => {
+      openSeats.forEach(info => {
 
         const seat = seatValues[info.seatId]
-
-        // if (!seat) return
 
         if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) {
           seat.isUserCurrent.value = 1
         }
 
-        const numberOfCards = info.cards.length
-        const numberOfBacks = info.cards.filter((card) => (card === 'CB')).length
-        if (numberOfCards === numberOfBacks)
-          return
-
         seat.open.value = 1
         seat.visible.value = 1
 
         info.cards.forEach((card, index) => {
-
-          // if (card === 'CB') return
 
           const cardId = info.seatId + index * points.numberOfSeats
           const cardRef = cardRefs.current[cardId]
@@ -201,8 +206,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             points.spreadingTimeline,
           )
 
-          // if (!cardRef || !point) return
-
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
         })
       })
@@ -215,8 +218,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             const cardId = info.seatId + index * points.numberOfSeats
             const cardRef = cardRefs.current[cardId]
 
-            // if (!cardRef) return
-
             cardRef.setCard(card)
           })
         })
@@ -224,16 +225,11 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       if (animation) {
 
-        // opening.value = withSequence(
-        //   withTiming(0.5, { duration }, () => runOnJS(update)()),
-        //   withTiming(1, { duration }, () => runOnJS(end)()),
-        // )
-
-        await animateTiming(opening, 0.5, { duration }, update)
-        await animateTiming(opening, 1, { duration }, end)
+        await animateTiming(animationValue, 0.5, { duration }, update)
+        await animateTiming(animationValue, 1, { duration }, end)
 
       } else {
-        opening.value = 1
+        animationValue.value = 1
         update()
         end()
       }
@@ -273,7 +269,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.isUserCurrent.value = 0
       }
       if (animation) {
-        // seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
         await animateTiming(seat.visible, 0, { duration }, end)
       } else {
         seat.visible.value = 0
@@ -283,7 +278,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     reset: async (animation = true) => {
-
       const duration = DURATION.RESET
       await Promise.all(
         seatValues.map(async (seat) => {
@@ -307,6 +301,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       )
       dealing.value = 0
       opening.value = 0
+      openingSelf.value = 0
 
     },
 
@@ -315,8 +310,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const seat = seatValues[seatId]
 
       if (!seat) return
-
-      // seat.blackout.value = animation ? withTiming(1, { duration }) : 1
 
       if (animation) {
         await animateTiming(seat.blackout, 1, { duration })
@@ -371,6 +364,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           numberOfSeats={points.numberOfSeats}
           dealing={dealing}
           opening={opening}
+          openingSelf={openingSelf}
           seatOpen={seat.open}
           seatBlackout={seat.blackout}
           isUserCurrent={seat.isUserCurrent}
