@@ -109,11 +109,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onPressUserInfo = () => {
     hide()
-    requestAnimationFrame(() => {
-      navigation.navigate('HomeNavigator', {
-        screen: 'DrawerMyInfo',
-        params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
-      })
+    navigation.navigate('HomeNavigator', {
+      screen: 'DrawerMyInfo',
+      params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
     })
   }
 
