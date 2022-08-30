@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomSafeAreaView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, RNDateTimePickerModal, ScreenHeader } from '@components'
-import { DATE_FORMAT, Device, formatDate, images } from '@utils'
+import { addCommasToNumber, DATE_FORMAT, Device, fixedToDecimal, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
@@ -105,7 +105,7 @@ const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryPr
                         <CoinsAccumulated style={styles.CoinsIcon} />
                         <Text style={styles.CoinAccumulatedText}>TOTAL COINS ACCUMULATED</Text>
                         <Text style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</Text>
-                        <Text style={styles.CoinAccumulatedValueText}>{totalCoins}</Text>
+                        <Text style={styles.CoinAccumulatedValueText}>{addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}</Text>
                       </>
                     ) : (
                       <GenericErrorLottie
