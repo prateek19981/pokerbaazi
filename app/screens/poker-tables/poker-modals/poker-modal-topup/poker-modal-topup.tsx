@@ -12,8 +12,6 @@ import { GameVariants, SnackbarStatus } from '@constants'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { styles } from './poker-modal-topup.styles'
 
-const screenId = 'PokerModalTopup'
-
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
   onTopUpPress: (arg) => void
@@ -238,7 +236,7 @@ const PokerModalTopupComponent = memo(
         const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
         navigation.navigate('CashierAddCash', params)
       } else {
-        store.CashierStore.claimPracticeChips(screenId)
+        store.CashierStore.claimPracticeChips()
       }
     }
 

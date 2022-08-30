@@ -1,12 +1,21 @@
 [
   {
-    "time": "2022-08-26T06:56:50.330Z",
-    "version": "2.2.288+staging-test.hard",
+    "time": "2022-08-29T05:52:55.787Z",
+    "version": "2.2.292+staging-prod.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.292.apk"
+  },
+  {
+    "time": "2022-08-29T05:23:05.585Z",
+    "version": "2.2.291+staging-test.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.288.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.291.apk"
   },
   {
     "time": "2022-08-25T13:26:59.848Z",

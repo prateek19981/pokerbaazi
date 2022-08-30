@@ -243,7 +243,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
     setAddressLoading(true)
 
     const callBack = async () => {
-      await fetchRewardsAddressList(screenId)
+      await fetchRewardsAddressList()
       navigation.goBack()
     }
 

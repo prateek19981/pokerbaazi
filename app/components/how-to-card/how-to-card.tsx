@@ -10,15 +10,13 @@ import { CustomImage } from '../custom-image'
 import { styles } from './how-to-card.styles'
 
 export const HowToCard = observer(() => {
-  const store = useStores()
-  const { showHowToUnlockFtd, hideHowToUnlockFtdBonus } = store.UserStore
 
-  const hideSection = () => {
-    hideHowToUnlockFtdBonus()
-  }
+  const store = useStores()
+
+  if (!store.AppStateStore.showHowToUnlockFtd) return null
 
   return (
-    showHowToUnlockFtd ? <View style={styles.Container} >
+    <View style={styles.Container} >
       <ImageBackground
         source={images['image_confetti']}
         style={styles.BackgroundImage}
@@ -56,9 +54,8 @@ export const HowToCard = observer(() => {
             </View>
           </View>
         </View>
-        <Button title='Okay, Got It' titleStyle={styles.Button} type='clear' onPress={hideSection}/>
+        <Button title='Okay, Got It' titleStyle={styles.Button} type='clear' onPress={store.AppStateStore.hideHowToUnlockFtdBonus}/>
       </ImageBackground>
     </View>
-      : null
   )
 })

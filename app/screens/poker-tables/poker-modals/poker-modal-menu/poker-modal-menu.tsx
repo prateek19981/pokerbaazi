@@ -452,7 +452,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           {/* </View> */}
         </View>
         <View style={styles.ProfileArrow}>
-          <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
+          <Icon name={'more-arrow'} color={colors.palette.white} size={16} />
         </View>
       </CustomTouchableOpacity>
 
@@ -665,7 +665,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const [gameState, setGameState] = useState<any>({})
 
   const show = useRef((currGameState) => {
-    store.CashierStore.getCashierData('poker-modal-menu', false, false)
+    store.CashierStore.getCashierData(false, false)
     setGameState({ ...currGameState })
     gameMenuModalRef.current?.show()
   }).current

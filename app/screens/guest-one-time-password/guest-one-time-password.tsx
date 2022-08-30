@@ -52,8 +52,8 @@ export const Otp = (props) => {
   }
 
   const handleFocusInput = () => {
-    shouldAutoFocus && autoFocus.current.blur()
-    shouldAutoFocus && autoFocus.current.focus()
+    shouldAutoFocus && autoFocus.current?.blur()
+    shouldAutoFocus && autoFocus.current?.focus()
   }
 
   useEffect(() => {

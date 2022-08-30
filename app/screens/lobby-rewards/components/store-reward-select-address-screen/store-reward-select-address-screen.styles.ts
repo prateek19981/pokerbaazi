@@ -63,6 +63,18 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingTop: 13,
     paddingRight: 13,
+    marginTop: 16
+  } as ViewStyle,
+
+  CheckBoxAddressContainerTop: {
+    flexDirection: 'row',
+    minHeight: 112,
+    marginHorizontal: 16,
+    borderRadius: 6,
+    backgroundColor: colors.palette.white,
+    paddingTop: 13,
+    paddingRight: 13,
+    marginTop: 6
   } as ViewStyle,
 
   CheckBoxContainerStyle: {

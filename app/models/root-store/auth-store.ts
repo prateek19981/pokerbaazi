@@ -767,8 +767,8 @@ const authSignupInCreds = (self) => ({
               return <SignUpFlowTypes>({ 'mfa_flow': 'FIREBASE_MFA', userInfo: data })
           }
           case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
-          case 422089:
-          case 124: {
+          case ERROR_CODES.PASSWORD_EXPIRED:
+          case ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED: {
             const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: err.errCode })
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
@@ -852,7 +852,7 @@ const authSignUpInOTP = (self) => ({
               return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP }
             }
             case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
-            case 124: {
+            case ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED: {
               const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: error.errCode })
               self.rootStore.ToasterStore.showSnackbar({
                 status: SNACKBAR_STATUS.ERROR,

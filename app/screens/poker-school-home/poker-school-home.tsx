@@ -100,7 +100,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.resetCourseFilters()
       store.PokerSchoolStore.Courses.resetCurrentCourseId()
-      store.CashierStore.getCashierData('balance-home', false, false)
+      store.CashierStore.getCashierData(false, false)
     }
   }, [isFocused])
 

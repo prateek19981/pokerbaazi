@@ -66,20 +66,19 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       if (fetchData) {
         setLoading(true)
         await store.UserStore.getCashierRelatedData()
-        await store.CashierStore.getCashierData(screenId, true)
+        await store.CashierStore.getCashierData(true)
       }
       setLoading(false)
     })()
   }, []))
 
   const updateCashierData = () => {
-    store.CashierStore.getCashierData(screenId)
+    store.CashierStore.getCashierData()
   }
 
   const openTransferConfirmDialog = () => {
     store.WithDrawStore.toggleTransferConfirmDialog(false)
     store.ToasterStore.showDialog({
-      id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.commissionTransferConfirmHeader',
       message: 'accountApi.commissionTransferConfirmMessage',

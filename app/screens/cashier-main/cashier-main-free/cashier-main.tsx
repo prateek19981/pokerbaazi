@@ -2,17 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshControl, ScrollView, Text, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import {
-  CardView,
-  CustomImage,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  HowToPlayTile,
-  LoadProgress,
-  ProfileCard,
-  ScreenHeader,
-  TinyCarousel,
-} from '@components'
+
+import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, HowToPlayTile, LoadProgress, ProfileCard, ScreenHeader, TinyCarousel } from '@components'
 import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -43,7 +34,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
   const initCashierInfo = async () => {
-    await store.CashierStore.getCashierData(screenId, true)
+    await store.CashierStore.getCashierData(true)
   }
 
   useEffect(() => {
@@ -77,7 +68,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   }
 
   const onClaimPracticeChipsPress = () => {
-    store.CashierStore.claimPracticeChips(screenId)
+    store.CashierStore.claimPracticeChips()
   }
 
   const CashBalanceSection = () => {

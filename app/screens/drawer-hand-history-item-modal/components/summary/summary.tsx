@@ -19,9 +19,12 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, bigBlind, rit = false, lastItem = false } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const store = useStores()
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+
+  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
   const navigation = useNavigation()
 
   const getWinType = () => {
@@ -77,6 +80,8 @@ const HandRitRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
 
   const {
     playerCards,
@@ -90,13 +95,12 @@ const HandRitRecord = props => {
     openRoundTwo,
     roundOne,
     roundTwo,
-    bigBlind
   } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const animatedValue = useRef(new Animated.Value(0)).current
   const DATA = round === 1 ? roundOne : roundTwo
   const renderItem = useCallback(({ item, index }) => {
-    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} bigBlind={bigBlind}/>
+    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} />
   }, [])
 
   const getItemLayout = useCallback(
@@ -205,10 +209,9 @@ export const Summary = observer(() => {
           openRoundTwo={openRoundTwo}
           roundOne={roundOne}
           roundTwo={roundTwo}
-          bigBlind={bb}
         />
       ) : (
-        <HandRecord {...item} bigBlind={bb}/>
+        <HandRecord {...item}/>
       )
     },
     [openRoundOne, openRoundTwo],

@@ -40,7 +40,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const goBackRoute = props.route.params?.goBackRoute
   const goBackRouteParams = props.route.params?.goBackRouteParams
 
-  const revertData = useRef({ type: '', transactionId: '' }).current
+  const revertData = useRef({ type: '', transactionId: '', transactionType: '' }).current
 
   const onRafModalClose = useRef(() => {
     store.WithDrawStore.toggleShowCashierRafModal(false)
@@ -55,9 +55,10 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     store.OtpStore.toggleOTPDialog(screenId, false)
   }).current
 
-  const onRevert = useRef((transId, type = 'cash') => {
+  const onRevert = useRef((transId, transactionType, type = 'cash') => {
     revertData.type = type
     revertData.transactionId = transId
+    revertData.transactionType = transactionType
     sendOtpRequest()
   }).current
 
@@ -66,7 +67,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
       clicked_item_text: "REVERT",
       withdraw_transaction_id: revertData.transactionId.toString()
     })
-    store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionId, revertData.type, otp)
+    store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type, otp)
   }).current
 
   const onBackButtonPress = () => {
@@ -103,10 +104,9 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         onClose={onOtpModalClose}
         isIncorrectOtp={otpError}
       />
-      <CashierRafModal
-        visible={showCashierRafModal}
-        onClose={onRafModalClose}
-      />
+
+      <CashierRafModal visible={showCashierRafModal} onClose={onRafModalClose} />
+
     </View>
   )
 })

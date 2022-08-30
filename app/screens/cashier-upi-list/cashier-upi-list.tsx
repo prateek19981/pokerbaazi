@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { FlatList, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -18,28 +18,19 @@ interface CashierUPIsListProps {
 export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = observer((props) => {
   const { onDeposit = () => {} } = props.route?.params || {}
   const navigation = useNavigation()
-  const rootStore = useStores()
-  const {
-    amount,
-    paymentMethods,
-  } = rootStore.PaymentStore
-  const { upiStore } = paymentMethods
+  const store = useStores()
+  const { amount, searchedUpiText } = store.PaymentStore
 
   const onItemPress = () => { navigation.navigate('CashierAddUpi', { onDeposit }) }
 
-  const renderItem = useCallback(({ item, index }) => {
-    const { name } = item
+  const renderItem = useRef(({ item }) => {
     return (
-      <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onItemPress(item, index)}>
-        <Text>{name}</Text>
+      <CustomTouchableOpacity style={styles.BankNameContainer} onPress={onItemPress}>
+        <Text>{item.name}</Text>
         <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
       </CustomTouchableOpacity>
     )
-  }, [])
-
-  const onChangeText = (text) => {
-    upiStore.searchUpi(text)
-  }
+  }).current
 
   const getItemLayout = useCallback((data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
@@ -53,13 +44,13 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={upiStore.searchedText} style={styles.SearchInput} placeholder={'Search for UPI'} onChangeText={onChangeText} />
-        <CustomTouchableOpacity onPress={upiStore.clearUpiSearch}>
+        <TextInput value={searchedUpiText} style={styles.SearchInput} placeholder={'Search for UPI'} onChangeText={store.PaymentStore.searchUpi} />
+        <CustomTouchableOpacity onPress={store.PaymentStore.clearUpiSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>
       </View>
       <FlatList
-        data={upiStore.searchedUpiList()}
+        data={store.PaymentStore.searchedUpiList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}

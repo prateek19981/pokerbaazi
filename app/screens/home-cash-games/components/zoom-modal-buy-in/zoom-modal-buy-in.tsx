@@ -14,8 +14,6 @@ import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 import { makeStyles } from './zoom-modal-buy-in.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 
-const screenId = 'PokerModalTopup'
-
 const ZoomModalBuyInComponent = memo(
   forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
     const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
@@ -150,7 +148,7 @@ const ZoomModalBuyInComponent = memo(
 
     const goToAddCash = () => {
       if (Device.isFree) {
-        store.CashierStore.claimPracticeChips(screenId)
+        store.CashierStore.claimPracticeChips()
       } else {
         closeModal()
         navigation.navigate('CashierAddCash')

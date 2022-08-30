@@ -3,7 +3,7 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 
-export class GetCoinSummaryBBList implements BaseApiHandler {
+export class GetCoinsEnquiryFiltersList implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch cashier screen related data
    */
@@ -17,17 +17,17 @@ export class GetCoinSummaryBBList implements BaseApiHandler {
     return { kind, msg: data }
   }
 
-    /** func to transform account-api-invokes response */
-    transformResponse = ({ response }) => {
-        const { data } = response
-        const {stakes} = data
-        const bbList = stakes.map(item => {
-            return ({
-                bigBlind: item.big_blind,
-                status: item.status
-            })
-        })
-        return {stakes: bbList}
-    }
-}
+  /** func to transform account-api-invokes response */
+  transformResponse = ({ response }) => {
+    if (response.data) {
 
+      const bigBlinds: any = {}
+      response.data.stakes.forEach(item => { bigBlinds[item.big_blind] = true })
+      const bbList = Object.keys(bigBlinds).sort((bb1, bb2) => Number(bb1) - Number(bb2))
+      return { stakes: bbList }
+
+    } else {
+      return { stakes: [] }
+    }
+  }
+}

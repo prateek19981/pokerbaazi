@@ -10,8 +10,6 @@ import { IconHeader } from '../icon-header'
 import { CustomImage } from '../custom-image'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-const screenId = 'HeaderAddCashButton'
-
 interface HeaderAddCashButtonProps {
   showBalance?: boolean
   addChipsButtonStyle?: any
@@ -38,7 +36,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
       navigation.navigate('CashierAddCash')
     },
     addPracticeChips = () => {
-      store.CashierStore.claimPracticeChips(screenId)
+      store.CashierStore.claimPracticeChips()
     }
   } = props || {}
   const { colors, isDark } = useTheme()

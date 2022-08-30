@@ -67,6 +67,10 @@ target 'PokerBaazi' do
 
   pod 'TrueSDK'
   pod 'HPWebKit'
+  pod 'Firebase', :modular_headers => true
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
 
   dynamic_frameworks = ['TrueSDK','SSZipArchive'] # <- swift libraries names
 
