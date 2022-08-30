@@ -152,7 +152,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
   const statusClean = async (roundResp = false, flipResp = false, animate = true) => {
     const promises = blocks.player?.current?.getAll().map(async (player) => {
       const playerStatus = player.getStatus()
-      const { playerTurnValue, sitoutProgress } = playerStatus.getVariables()
+      const { playerTurnValue } = playerStatus.getVariables()
 
       if (flipResp && ['fold', 'muck'].includes(playerTurnValue.current)) {
         return null
@@ -555,7 +555,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             await Promise.all([
               status.resetSitout(false),
               status.resetPlayerTurn(false),
-              status.resetExtraBadge(false),
               status.resetBlackout(false),
             ])
           }))
