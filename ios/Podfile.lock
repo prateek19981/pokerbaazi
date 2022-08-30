@@ -251,10 +251,10 @@ PODS:
   - hermes-engine (0.69.5)
   - HPWebKit (0.3.1):
     - SSZipArchive (~> 2.2)
-  - hyper-sdk-react (2.1.4):
-    - HyperSDK (= 2.1.15)
+  - hyper-sdk-react (2.1.3):
+    - HyperSDK (= 2.1.9)
     - React
-  - HyperSDK (2.1.15):
+  - HyperSDK (2.1.9):
     - JuspaySafeBrowser (= 0.1.73)
     - Salvator (= 1.0.1)
   - JuspaySafeBrowser (0.1.73)
@@ -1164,8 +1164,8 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: ffbb25ec00ebcb5201adab0a56d808f6f1902d9f
   hermes-engine: 479687cd0904b24f1b2ae71d1196b44786af5601
   HPWebKit: ea94f82bd10d534077b42a6596446ef5bedcd305
-  hyper-sdk-react: f8348734087ec4aff6db6640729bf544d1b2b94a
-  HyperSDK: d078d8ada3cb1654e1a5f7c15cb60323d238fb6b
+  hyper-sdk-react: 3bb4621b79ee12066b8b937e795e4ff99e59d38e
+  HyperSDK: 2de5937d292f510b0d348560a5b42a2e79456a38
   JuspaySafeBrowser: 0193990c52e8865bd57f2875b03a20a598d8643d
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913

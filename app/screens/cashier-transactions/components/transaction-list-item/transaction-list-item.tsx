@@ -61,15 +61,16 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const [isFooterActive, setIsFooterActive] = useState(false)
 
   const { transaction, transactionType, onRevertPress } = props
 
   const [isStatusDetailVisible, setStatusDetailVisible] = useState(false)
 
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType)
-  const isReward = transactionType === 'REWARDS'
   const animatedValue = useRef(new Animated.Value(0)).current
+
+  const isReward = transactionType === 'REWARDS'
+  const showBreakup = transactionType === 'WITHDRAWALS' && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount)
 
   const onStatusPress = useRef(() => {
     store.ToasterStore.showDialog({
@@ -81,49 +82,31 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
     }, { translate: false })
   }).current
 
-  const handleViewDetailsOnPress = () => {
-    setStatusDetailVisible(!isStatusDetailVisible)
-    const { feeDeducted, tdsDeducted, creditedAmount } = transaction
-    if (feeDeducted || tdsDeducted || creditedAmount) {
-      setIsFooterActive(!isFooterActive)
-    }
-  }
-
   useEffect(() => {
-    Animated.timing(animatedValue, {
-      toValue: isFooterActive ? 64 : 0,
-      duration: 200,
-      easing: Easing.out(Easing.ease),
-      useNativeDriver: false
-    }).start()
-  }, [isFooterActive])
+    if (showBreakup) {
+      Animated.timing(animatedValue, {
+        toValue: isStatusDetailVisible ? 64 : 0,
+        duration: 200,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: false,
+      }).start()
+    }
+  }, [isStatusDetailVisible])
 
   const TransactionItemFooter = () => (
     <View style={styles.FooterContainer}>
       <View style={styles.ColumnContainer}>
-        <Text style={styles.DeductionTitle}>
-          Fee Deducted
-        </Text>
-        <Text style={styles.DeductionValue}>
-          ₹{addCommasToNumber(transaction.feeDeducted) || 0}
-        </Text>
+        <Text style={styles.DeductionTitle}>Fee Deducted</Text>
+        <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.feeDeducted) || 0}</Text>
       </View>
       <View style={styles.ColumnContainer}>
-        <Text style={styles.DeductionTitle}>
-          TDS Deducted
-        </Text>
-        <Text style={styles.DeductionValue}>
-          ₹{addCommasToNumber(transaction.tdsDeducted) || 0}
-        </Text>
+        <Text style={styles.DeductionTitle}>TDS Deducted</Text>
+        <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</Text>
       </View>
       <View style={styles.AmountCreditContainer}>
         <View>
-          <Text style={styles.DeductionTitle}>
-            Amount Credited
-          </Text>
-          <Text style={styles.DeductionValue}>
-            ₹{addCommasToNumber(transaction.creditedAmount) || 0}
-          </Text>
+          <Text style={styles.DeductionTitle}>Amount Credited</Text>
+          <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</Text>
         </View>
       </View>
     </View>
@@ -152,9 +135,9 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
             <DepositCode depositCode={transaction.depositCode}/>
             <DropDownArrow
               label={statusConfig.dropDownLabel}
-              isVisible={((transaction.tournament || transaction.isFraud) && statusConfig.showDropDown) || (transactionType === 'WITHDRAWALS' && transaction.status !== 'Failed' && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount))}
+              isVisible={statusConfig.showDropDown || showBreakup}
               isStatusDetailVisible={isStatusDetailVisible}
-              onPress={handleViewDetailsOnPress}
+              onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
             />
           </View>
 
@@ -172,7 +155,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
           </View>
         </View>
         {
-          isStatusDetailVisible && (transaction.tournament || transaction.isFraud) && statusConfig.showDropDown
+          isStatusDetailVisible && (transaction.tournament || transaction.isFraud || statusConfig.showDropDown)
             ? <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
             : null
         }
