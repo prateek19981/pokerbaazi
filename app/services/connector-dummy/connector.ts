@@ -141,9 +141,10 @@ export class DummyRoomHandler extends DummyBaseConnector {
   protected seatAnimShown = false
   protected findingOpponentTimeout = null
   protected tableInitialized = false
-  protected previousUserSeatId = null
   protected currentUser = null
   protected gameState = new GameState()
+
+  public previousUserSeatId = null
 
   get roomProperties(): any {
     return this._roomProperties
@@ -260,4 +261,3 @@ export class DummyRoomHandler extends DummyBaseConnector {
     this._roomProperties[key] = value
   }
 }
-

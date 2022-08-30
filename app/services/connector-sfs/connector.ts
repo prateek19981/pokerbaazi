@@ -297,8 +297,9 @@ export class RoomHandler extends SfSBaseConnector {
   protected seatAnimShown = false
   protected findingOpponentTimeout = null
   protected tableInitialized = false
-  protected previousUserSeatId = null
-  protected gameState = new GameState()
+
+  public gameState = new GameState()
+  public previousUserSeatId = null
 
   get roomProperties(): any {
     return this._roomProperties

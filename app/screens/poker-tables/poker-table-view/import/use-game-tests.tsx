@@ -201,7 +201,7 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     return !Device.isRelease ? (
       <View style={styles.TestButtonsContainer}>
         {Device.isDebug ? (<Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>) : (<></>)}
-        <Text style={styles.TestRoomId}>{table?.zoomConfigId ? table?.zoomConfigId : ''} {table.roomId}</Text>
+        <Text style={styles.TestRoomId}>{table.roomId}</Text>
       </View>
     ) : null
   }, [])
