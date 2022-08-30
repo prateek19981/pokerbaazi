@@ -12,14 +12,14 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
-  gameState: any
   table: PokerTableView
 }
 
 export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
 
-  const { sharedComponents, gameState, table } = props
+  const { sharedComponents, table } = props
+  const gameState = table.c.gameState
 
   const isZoomGame = table?.lobbyId && table?.lobbyId === 11
 
