@@ -77,19 +77,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
     if (note) {
       if (note.color) {
-        player.getStatus().updateBorder(note.color)
+        player.updateBorder(note.color)
+      } else {
+        player.updateBorder()
+      }
+      if (note.message) {
         await player.getStatus().setNoteVisibility(true, animation)
       } else {
-        player.getStatus().updateBorder()
         await player.getStatus().setNoteVisibility(false, animation)
       }
-      // if (userNote.message) {
-      //   await player.setNoteVisibility(true, animation)
-      // } else {
-      //   await player.setNoteVisibility(false, animation)
-      // }
     } else {
-      player.getStatus().updateBorder()
+      player.updateBorder()
     }
   }
 
@@ -106,13 +104,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForRebuy'].includes(status)) {
-        await playerStatus.showExtraBadge(null, animate)
+        // await playerStatus.showExtraBadge(null, animate)
       }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy'].includes(status)) {
         await playerStatus.showPlayerTurn(status, animate)
       } else if (['extraTime', 'disconnectedTime'].includes(status)) {
-        await playerStatus.showExtraBadge(status, animate)
+        await playerStatus.showPlayerTurn(status, animate)
       }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
@@ -151,7 +149,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       await Promise.all([
         ['waitingForBlinds', 'sitOut'].includes(variables.playerTurnValue.current) && playerStatus.showBlackout(null, animate),
         variables.sitoutProgress.value && playerStatus.showSitout(false, animate),
-        variables.extraBadgeValue.current && playerStatus.showExtraBadge(null, animate),
+        // variables.extraBadgeValue.current && playerStatus.showPlayerTurn(null, animate),
         variables.playerTurnValue.current !== 'waitingForBlinds' && playerStatus.showPlayerTurn(null, animate),
       ])
     })

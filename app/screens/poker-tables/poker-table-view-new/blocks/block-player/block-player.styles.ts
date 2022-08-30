@@ -72,4 +72,17 @@ export const styles = StyleSheet.create({
     paddingVertical: 0,
   },
 
+  Badge: {
+    position: 'absolute',
+    top: PLAYER_WIDTH * 0.90,
+    backgroundColor: colors.palette.transparent,
+    height: 34 * Device.tableScale,
+    width: PLAYER_WIDTH,
+    borderRadius: 3 * Device.tableScale,
+    borderWidth: 0.5 * Device.tableScale,
+    borderColor: colors.palette.grey70,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
 })

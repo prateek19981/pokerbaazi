@@ -14,10 +14,11 @@ import { TOGGLE, RANDOM, animateTiming } from '../common/common'
 import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { SeatButton, SeatButtonRef } from './seat-buttons/seat-buttons'
-import { StatusLabels, StatusLabelsRef, BlockPlayerTurnsBadge, BlockPlayerExtraBadge } from './status-labels/status-labels'
+import { StatusLabels, StatusLabelsRef, BlockPlayerTurnsBadge } from './status-labels/status-labels'
 import { Device } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
+import { colors } from '@theme'
 
 export interface BlockPlayerProps {
   username?: string
@@ -44,6 +45,7 @@ export interface BlockPlayerRef {
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
   getBountyChip(): BountyChipsRef
+  updateBorder: (color?: string) => void
 }
 
 export enum BlockPlayerPositionAnimationType {
@@ -67,7 +69,7 @@ const ALL_AVATARS = Object.keys(avatars)
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
-export { BlockPlayerTurnsBadge, BlockPlayerExtraBadge }
+export { BlockPlayerTurnsBadge }
 
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
@@ -85,6 +87,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const balanceValue = useSharedValue(`${balance}`)
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
   const scaleProgress = useSharedValue(0)
+
+  const badgeValue = useSharedValue(0)
+  const badgeColor = useSharedValue(colors.palette.lighterGrey)
 
   const avatarValueRef = useRef<AvatarType>(avatar as AvatarType)
 
@@ -132,6 +137,13 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       text: `${balanceValue.value || 0}`
     } as any
   }, [])
+
+  const badgeStyle = useAnimatedStyle(() => {
+    return {
+      opacity: badgeValue.value,
+      borderColor: badgeColor.value,
+    }
+  })
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
@@ -194,6 +206,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.bounce })
     },
 
+    updateBorder: async (color?: string, animate = true) => {
+      badgeColor.value = color || colors.palette.lighterGrey
+      await animateTiming(badgeValue, color ? 1 : 0, animate && { duration: color ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+    },
+
     getSeat: () => seatRef.current,
 
     getStatus: () => statusRef.current,
@@ -217,6 +234,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
           </View>
           <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>
           <AnimatedTextInput animatedProps={balanceProps} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null}/>
+          <Animated.View pointerEvents={'none'} style={[styles.Badge, badgeStyle]}/>
         </Animated.View>
       </AnimatedPress>
       <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION}>
