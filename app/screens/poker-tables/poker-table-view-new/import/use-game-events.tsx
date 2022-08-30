@@ -1228,9 +1228,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-details-set-data') {
         await blocks.details?.current?.setData(params)
       } else if (event === 'table-buy-in-open') {
-        modals.buyIn?.current?.show(gameState, null, true, table.tableIndex)
+        modals.buyIn.current.show(gameState, null, true, table.tableIndex)
       } else if (event === 'table-buy-in-hide') {
-        modals.buyIn?.current?.hide()
+        modals.buyIn.current.hide()
       } else if (event === 'table-zoom-buy-in-open') {
         modals.zoomBuyIn?.current?.show(params)
       } else if (event === 'table-zoom-buy-in-hide') {

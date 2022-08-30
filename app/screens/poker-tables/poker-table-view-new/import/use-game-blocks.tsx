@@ -70,9 +70,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    Logger.error('onPlayerImagePress seatId: ', seatId, gameState.userSeats)
+    // Logger.error('onPlayerImagePress seatId: ', seatId, gameState.userSeats)
     const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId)
-    Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.userSeats)
+    // Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.userSeats)
     if (!seatInfo) {
       if (!table.userSeated && !gameState.isTourney) {
         modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
