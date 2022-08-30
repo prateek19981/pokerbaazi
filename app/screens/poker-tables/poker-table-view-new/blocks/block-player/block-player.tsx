@@ -229,7 +229,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <SeatButton duration={DURATION} ref={seatRef} />
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
           <CustomFastImage style={styles.Background} source={background} resizeMode={'contain'} />
-          <View style={styles.Avatar} >
+          <View style={styles.Avatar}>
             <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
           </View>
           <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>

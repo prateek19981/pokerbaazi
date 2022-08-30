@@ -10,12 +10,12 @@ import { BlockHandStrength, BlockHandStrengthRef } from './block-hand-strength/b
 import { animateTiming } from '../common/common'
 
 export interface BlockDealCardsRef {
-  dealCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => void
-  openCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => void
-  dimCards: (animation: boolean, seatId: number) => void
+  dealCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
+  openCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
+  dimCards: (animation: boolean, seatId: number) => Promise<void>
   updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
-  reset: (animation: boolean) => void
-  removeCards: (animation: boolean, seatId: number) => void
+  reset: (animation: boolean) => Promise<void>
+  removeCards: (animation: boolean, seatId: number) => Promise<void>
   showPercentage: (seatId: number, text: string, maxWinPercent?: boolean) => Promise<void>,
   hidePercentage: () => Promise<void>,
   bump: (animate: boolean, seatId: any) => Promise<void>
@@ -101,7 +101,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   useImperativeHandle(ref, () => ({
 
-    dealCards: (animation, userSeats = [], userCurrentSeatId, onFinished) => {
+    dealCards: async (animation, userSeats = [], userCurrentSeatId, onFinished) => {
 
       const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
 
@@ -152,7 +152,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const end = () => onFinished && onFinished()
 
       if (animation) {
-        dealing.value = withTiming(1, { duration, easing: Easing.linear }, () => runOnJS(end)())
+        // dealing.value = withTiming(1, { duration, easing: Easing.linear }, () => runOnJS(end)())
+        await animateTiming(dealing, 1, { duration, easing: Easing.linear }, end)
       } else {
         dealing.value = 1
         end()
@@ -222,10 +223,15 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       }
 
       if (animation) {
-        opening.value = withSequence(
-          withTiming(0.5, { duration }, () => runOnJS(update)()),
-          withTiming(1, { duration }, () => runOnJS(end)()),
-        )
+
+        // opening.value = withSequence(
+        //   withTiming(0.5, { duration }, () => runOnJS(update)()),
+        //   withTiming(1, { duration }, () => runOnJS(end)()),
+        // )
+
+        await animateTiming(opening, 0.5, { duration }, update)
+        await animateTiming(opening, 1, { duration }, end)
+
       } else {
         opening.value = 1
         update()
@@ -253,7 +259,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     },
 
-    removeCards: (animation = true, seatId: number) => {
+    removeCards: async (animation = true, seatId: number) => {
 
       const duration = DURATION.DEAL_CARDS_REMOVE
       const seat = seatValues[seatId]
@@ -267,7 +273,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.isUserCurrent.value = 0
       }
       if (animation) {
-        seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
+        // seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
+        await animateTiming(seat.visible, 0, { duration }, end)
       } else {
         seat.visible.value = 0
         end()
@@ -279,22 +286,22 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const duration = DURATION.RESET
       await Promise.all(
-        seatValues.map((seat) => new Promise<void>((resolve) => {
+        seatValues.map(async (seat) => {
           const end = () => {
             seat.open.value = 0
             seat.visible.value = 0
             seat.blackout.value = 0
             seat.isUserCurrent.value = 0
-            return resolve()
+            return null
           }
           if (animation) {
-            seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
+            // seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
+            await animateTiming(seat.visible, 0, { duration }, end)
           } else {
             seat.visible.value = 0
             end()
           }
-        })
-        ).concat(
+        }).concat(
           handStrengthRefs.current.map((percentage) => percentage.reset(animation))
         )
       )
@@ -303,13 +310,20 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     },
 
-    dimCards: (animation = true, seatId) => {
+    dimCards: async (animation = true, seatId) => {
       const duration = DURATION.DEAL_CARDS_DIM
       const seat = seatValues[seatId]
 
       if (!seat) return
 
-      seat.blackout.value = animation ? withTiming(1, { duration }) : 1
+      // seat.blackout.value = animation ? withTiming(1, { duration }) : 1
+
+      if (animation) {
+        await animateTiming(seat.blackout, 1, { duration })
+      } else {
+        seat.blackout.value = 1
+      }
+
     },
 
     updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => {

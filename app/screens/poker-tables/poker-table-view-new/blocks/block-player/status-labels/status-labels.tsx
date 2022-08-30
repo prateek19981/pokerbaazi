@@ -84,8 +84,6 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const inputValue = useSharedValue({ title: '', status: '', style: {} })
   const noteIndicatorValue = useSharedValue(0)
 
-  const inputRef = useRef<TextInput>(null)
-
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
   const actionContainerStyle = useAnimatedStyle(() => {
@@ -219,7 +217,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       <ReanimatedFastImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
       <ReanimatedFastImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
-      <AnimatedTextInput animatedProps={inputProps} ref={inputRef} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
+      <AnimatedTextInput animatedProps={inputProps} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
       {props.children}
     </Animated.View>
