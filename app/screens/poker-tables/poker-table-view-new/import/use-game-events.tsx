@@ -531,20 +531,20 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
 
         await Promise.all([
-          blocks.openCards?.current?.reset(table.isActive),
-          blocks.dealCards?.current?.reset(table.isActive),
-          blocks.userChips?.current?.reset(table.isActive),
-          blocks.bankChips?.current?.reset(table.isActive),
-          blocks.rit?.current?.reset(table.isActive),
-          blocks.timing?.current?.getByIndex().reset(table.isActive),
-          Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(table.isActive))),
+          blocks.openCards?.current?.reset(false),
+          blocks.dealCards?.current?.reset(false),
+          blocks.userChips?.current?.reset(false),
+          blocks.bankChips?.current?.reset(false),
+          blocks.rit?.current?.reset(false),
+          blocks.timing?.current?.getByIndex().reset(false),
+          Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(false))),
           Promise.all(blocks.player?.current?.getAll().map(async (player) => {
             const status = player.getStatus()
             await Promise.all([
-              status.resetSitout(table.isActive),
-              status.resetPlayerTurn(table.isActive),
-              status.resetExtraBadge(table.isActive),
-              status.resetBlackout(table.isActive),
+              status.resetSitout(false),
+              status.resetPlayerTurn(false),
+              status.resetExtraBadge(false),
+              status.resetBlackout(false),
             ])
           }))
         ])
@@ -579,8 +579,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           modals.zoomBuyIn?.current?.hide()
           modals.findingOpponents?.current?.hide()
           // blocks.timing?.current?.hideExtraTimer()
-          await blocks.timeExtra?.current?.hide(table.isActive)
-          await blocks.dealer?.current?.getByIndex().hide(table.isActive)
+          await blocks.timeExtra?.current?.hide(false)
+          await blocks.dealer?.current?.getByIndex().hide(false)
         }
       } else if (event === 'table-spinner-timing-show') {
         if (params.spinnerInfo.timerTime === 0) return
