@@ -163,7 +163,7 @@ const authSessionActions = (self) => ({
   }),
 
   joinMainLobby: flow(function*() {
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       const sfsConnector = self.env.getSfsLobbyConnector()
       self.rootStore.setSfsMainLobbyConnector(sfsConnector)
       self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
@@ -209,7 +209,7 @@ const authSessionActions = (self) => ({
 
   checkNewLobbyConnection: flow(function*() {
     const userJoinedLobbies = {}
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       try {
         const response = yield Api.getUserJoinedRooms({})
         const { msg } = response

@@ -332,7 +332,7 @@ const userActions = self => ({
       if (setAvatar) {
         setAvatar(profileDetails)
         self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
-        self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
+        self.rootStore.AppStaticConfigStore.newGameServerEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
           settings[SETTINGS_OPTIONS.muckHand].isSelected,
           settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
           avatarId,

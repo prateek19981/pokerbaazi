@@ -166,6 +166,9 @@ export const AppStaticConfigModel = types
     get playStoreHideDetails() {
       const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
       return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
+    },
+    get newGameServerEnabled () {
+      return self.zoomGameConfig.zoomGameEnabled || self.allinOrFoldGameConfig.allinOrFoldGameEnabled
     }
   }))
   .actions((self) => ({
@@ -263,7 +266,7 @@ export const AppStaticConfigModel = types
           if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
 
           if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
-          
+
           if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
 
           if (homeConfig) {
