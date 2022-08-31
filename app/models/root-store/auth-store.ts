@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
 import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt } from '@utils'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
+import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { ChatBot, Logger, Sentry, SfsConnector } from '@services'
 import { config } from '@config'
 import { translate } from '@translate'
@@ -163,9 +163,10 @@ const authSessionActions = (self) => ({
   }),
 
   joinMainLobby: flow(function*() {
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       const sfsConnector = self.env.getSfsLobbyConnector()
       self.rootStore.setSfsMainLobbyConnector(sfsConnector)
+      self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
       try {
         yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
         if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
@@ -208,24 +209,27 @@ const authSessionActions = (self) => ({
 
   checkNewLobbyConnection: flow(function*() {
     const userJoinedLobbies = {}
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       try {
-        const response = yield Api.getUserJoinedRooms()
+        const response = yield Api.getUserJoinedRooms({})
         const { msg } = response
-        Object.keys(msg.serverRoomSetMap).forEach((serverAddress) => {
-          if (msg.serverRoomSetMap[serverAddress].length > 0) {
-            msg.serverRoomSetMap[serverAddress].forEach((roomName) => {
-              const [address] = serverAddress.split(';')
-              if (roomName && roomName.includes('Lobby_ZOOM_')) {
-                if (!userJoinedLobbies[address]) {
-                  userJoinedLobbies[address] = [roomName]
-                } else {
-                  userJoinedLobbies[address].push(roomName)
+        Object.keys(msg).forEach((lobbyId) => {
+          if (Object.keys(msg[lobbyId]).length > 0) {
+            Object.keys(msg[lobbyId]).forEach(serverAddress => {
+              msg[lobbyId][serverAddress].forEach(roomName => {
+                const [address] = serverAddress.split(';')
+                if (roomName.includes('Lobby_ZOOM_') || parseInt(lobbyId) !== LOBBY_ID.ZOOM_GAME) {
+                  if (!userJoinedLobbies[address]) {
+                    userJoinedLobbies[address] = [roomName]
+                  } else {
+                    userJoinedLobbies[address].push(roomName)
+                  }
                 }
-              }
+              })
             })
           }
         })
+
         if (Object.keys(userJoinedLobbies).length) {
           yield self.joinMainLobby()
         }

@@ -71,6 +71,8 @@ import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
 import { Sentry } from '../sentry'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
+import { v4 as uuid } from 'uuid'
+import { LOBBY_ID } from '@constants'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -213,6 +215,16 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
               } else {
                 cumulativeResponse[event.triggerAction] = eventResponse
               }
+            }
+
+            if (event.checkMethod && !event.checkMethod(eventResponse)) {
+              waitEvents.forEach((event) => {
+                this._pendingResponses[event.triggerAction] = false
+                this.removeAllListeners(event.triggerAction)
+              })
+              clearTimeout(this._responseTimers[type])
+              delete this._responseTimers[type]
+              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
             }
 
             if (!--responsesRemaining) {
@@ -823,15 +835,16 @@ export class SfsConnector extends SfSBaseConnector {
 
     if (!sfsLoginDetails.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
+      sfsLoginDetails.setSessionId(sessionId)
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
-      Logger.log('serverRoomSetMap', serverRoomSetMap)
 
       const userJoinedLobbies = {}
       const uniqueLobbyNames = new Set<string>()
+      const userJoinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
           // TODO - refactor API
-          serverRoomSetMap[serverAddress].forEach(({ roomName }) => {
+          serverRoomSetMap[serverAddress].forEach(({ roomName, miniGameTypeId, lobbyId }) => {
             const [address] = serverAddress.split(';')
             if (roomName && roomName.includes('Lobby_ZOOM_')) {
               if (!userJoinedLobbies[address]) {
@@ -840,6 +853,8 @@ export class SfsConnector extends SfSBaseConnector {
                 userJoinedLobbies[address].push(roomName)
               }
               uniqueLobbyNames.add(roomName)
+            } else {
+              userJoinedTables.push({ serverAddress: address, tableName: roomName, lobbyId, gameId: miniGameTypeId })
             }
           })
         }
@@ -854,7 +869,27 @@ export class SfsConnector extends SfSBaseConnector {
       })
       this.emit('join-zoom-lobby', { userJoinedLobbies })
 
-      sfsLoginDetails.setSessionId(sessionId)
+      userJoinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
+        const result = {
+          zoomTable: null,
+          error: null,
+        }
+        const uniquePlayerId = Date.now()
+
+        result.zoomTable = {
+          uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
+          isSuccess: true,
+          lobbyId: table.lobbyId,
+          isZoom: false,
+          id: String(uniquePlayerId) + uuid(),
+          roomId: table.tableName,
+          serverAddress: table.serverAddress || '',
+          newGameEngine: true,
+          gameId: table.miniGameTypeId || 1,
+        }
+        this.fireLobbyDataEvent('zoom-go-to-table', result)
+      })
+
     }
     // this.emit('login_success', evtParams)
   }
@@ -985,7 +1020,6 @@ export class SfsConnector extends SfSBaseConnector {
       }
       this.connected = false
       this.initSFS()
-      this.emit('reconnected')
     }
   }
 

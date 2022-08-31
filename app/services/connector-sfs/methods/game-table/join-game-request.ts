@@ -1,5 +1,4 @@
 import { v4 as uuid } from 'uuid'
-
 import { LOBBY_JOIN_GAME_TABLE, LOBBY_JOIN_GAME } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
@@ -16,18 +15,14 @@ async function processJoinTable(this: SfsConnector, response) {
 
         result.zoomTable = {
           uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
-          startingPlayerChips: parseFloat('0'),
-          isSitOutDummyTable: false,
           isSuccess: true,
-          lobbyId: 12,
+          lobbyId: table.lobbyId,
           isZoom: false,
           id: String(uniquePlayerId) + uuid(),
           roomId: table.tableName,
           serverAddress: table.serverAddress || '',
           newGameEngine: true,
           gameId: table.miniGameTypeId || 1,
-          zoomConfigId: 30000,
-          isDummy: false,
         }
         this.fireLobbyDataEvent('zoom-go-to-table', result)
       })
@@ -43,7 +38,9 @@ async function processJoinGame(this: SfsConnector, response) {
   const result = {
     errorCode: null,
     message: null,
+    isSuccess: false
   }
+  result.isSuccess = response.isSuccess
   if (!response.isSuccess) {
     result.errorCode = response.errorCode
     result.message = response.message
@@ -72,11 +69,17 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
       [
         {
           triggerAction: LOBBY_JOIN_GAME,
-          processMethod: processJoinGame
+          processMethod: processJoinGame,
+          checkErrorEvent: (response) => response.isSuccess
+        },
+        {
+          triggerAction: LOBBY_JOIN_GAME_TABLE,
+          processMethod: processJoinTable,
         }
       ],
-      10000,
+      5000,
     )
+
     return response[LOBBY_JOIN_GAME]
   } catch (err) {
     Logger.error(err)

@@ -447,7 +447,7 @@ const pokerTableSettingsActions = self => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId
     )
-    self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
+    self.rootStore.AppStaticConfigStore.newGameServerEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
@@ -546,7 +546,7 @@ const newServerTableMainActions = (self) => ({
   }),
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       Logger.info('going to call joinZoomLobbyServer')
       const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
       Logger.info('joinZoomLobbyServer joined')
@@ -608,7 +608,6 @@ const newServerTableMainActions = (self) => ({
 
   joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount, gameType) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
     yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
   }),
 
