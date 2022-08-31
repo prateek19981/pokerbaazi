@@ -65,6 +65,7 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
     showTabCards,
     hideTabCards,
     toggleTabTimer,
+    onTabPress,
     setTabTimer: tabsRef.current.setTabTimer,
     updateGameId: tabsRef.current.setGameId
   }))

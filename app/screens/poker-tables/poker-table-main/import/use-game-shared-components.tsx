@@ -27,6 +27,7 @@ interface MenuModal{
 }
 
 interface Tabs {
+  onTabPress: (index: number) => void
   toggleTabTimer: (tableIndex: number, showTabTimer, duration?: number) => void
   showTabCards: (tableIndex: number, showCards: boolean, duration?: number) => void
   hideTabCards: (tableIndex: number, duration?: number) => void
