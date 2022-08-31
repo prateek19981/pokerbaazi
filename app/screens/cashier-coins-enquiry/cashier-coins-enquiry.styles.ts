@@ -22,10 +22,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     backgroundColor: colors.inverseWhiteBlackColor,
-    borderRadius: 8,
+    borderRadius: 4,
     alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingLeft: 16,
+    justifyContent: 'space-between',
+    paddingHorizontal: 6,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.grey9E : colors.palette.blue04,
   } as ViewStyle,
 
   DescriptionText: {
@@ -55,23 +57,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DateText: {
-    fontSize: 16,
-    textAlign: 'left',
+    fontSize: 12,
     color: colors.palette.grey8B,
-    lineHeight: 23
+    flex: 1,
+    textAlign: 'center'
   } as TextStyle,
 
   IconContainer: {
     alignItems: 'center',
-    height: 48,
-    width: 48,
     justifyContent: 'center'
   } as ViewStyle,
 
   DateSeparator: {
-    textAlign: 'center',
-    marginHorizontal: 8,
-    alignSelf: 'center'
+    marginHorizontal: 4,
   } as TextStyle,
 
   JC: {
@@ -117,7 +115,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: isDark ? colors.palette.grey9E : colors.palette.blue04,
     borderRadius: 4,
-    marginBottom: 63,
     justifyContent: 'center',
     alignItems: 'center'
   },

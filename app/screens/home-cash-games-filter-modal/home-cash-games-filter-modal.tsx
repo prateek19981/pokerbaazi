@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
@@ -8,8 +8,7 @@ import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.styles'
-import { Device } from '@utils'
-import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CheckBox, CustomTouchableOpacity, ScreenHeader } from '@components'
 
 const gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
@@ -252,13 +251,7 @@ export const HomeCashGamesFilterModal = observer(() => {
   }
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={styles.Flex} />
-      </TouchableWithoutFeedback>
-      <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer} />
-      </View>
+    <CustomTouchableOpacity activeOpacity={1} style={styles.Container} onPress={() => navigation.goBack()}>
       <View style={styles.ContentContainer}>
         <ScreenHeader
           title={'Filters'}
@@ -315,11 +308,11 @@ export const HomeCashGamesFilterModal = observer(() => {
                   >
                     {title}
                   </Animated.Text>
-                  <Animated.Text style={styles.SelectedFilterValue}>
+                  <Text style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
                     {index === 1 && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                     {index === 2 && getSelectedGameType()}
-                  </Animated.Text>
+                  </Text>
                 </CustomTouchableOpacity>
               )
             })}
@@ -334,6 +327,6 @@ export const HomeCashGamesFilterModal = observer(() => {
           </View>
         </View>
       </View>
-    </CustomSafeAreaView>
+    </CustomTouchableOpacity>
   )
 })

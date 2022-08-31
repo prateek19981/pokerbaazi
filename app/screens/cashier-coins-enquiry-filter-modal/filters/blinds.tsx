@@ -75,19 +75,20 @@ const BlindsFilterComponent = observer(() => {
     <CustomTouchableOpacity activeOpacity={1} onPress={closeFilter} style={styles.BlindContainer}>
       {
         fromBlindsItems?.length
-          ? <View>
-            <Text style={styles.BlindFromText}>From</Text>
-            <View style={styles.FromPickerContainer}>
-              <RenderPicker
-                open={isFromActive}
-                value={blindsFrom}
-                items={fromBlindsItems}
-                setOpen={() => setActiveFilter('blindsFrom')}
-                setValue={(value) => onBlindSelected('blindsFrom', value())}
-              />
+          ? (
+            <View>
+              <Text style={styles.BlindFromText}>From</Text>
+              <View style={styles.FromPickerContainer}>
+                <RenderPicker
+                  open={isFromActive}
+                  value={blindsFrom}
+                  items={fromBlindsItems}
+                  setOpen={() => setActiveFilter('blindsFrom')}
+                  setValue={(value) => onBlindSelected('blindsFrom', value())}
+                />
             </View>
           </View>
-          : null
+            ) : null
       }
       {
         toBlindsItems.length ? (

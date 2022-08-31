@@ -29,7 +29,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DropDownContentContainer: {
     borderWidth: 1,
-    maxHeight: 294,
+    maxHeight: 250,
     borderColor: isDark ? colors.palette.whiteEA : colors.palette.greyE9E,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E
   } as ViewStyle,
@@ -59,13 +59,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DateFilterContainer: {
     flexDirection: 'row',
     backgroundColor: colors.inverseWhiteBlackColor,
-    borderRadius: 8,
+    borderRadius: 4,
     alignItems: 'center',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     borderWidth: 1,
     borderColor: isDark ? colors.palette.white : colors.palette.greyD3D,
     marginTop: 9,
-    paddingVertical: 15
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+
   } as ViewStyle,
 
   DateFilterScreenContainer: {
@@ -82,10 +84,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DateText: {
-    fontSize: 16,
-    textAlign: 'left',
+    fontSize: 14,
+    textAlign: 'center',
+    flex: 1,
     color: colors.palette.grey8B,
-    lineHeight: 23
   } as TextStyle,
 
   DateToText: {

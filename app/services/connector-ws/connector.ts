@@ -581,6 +581,10 @@ export class TableConnector extends BaseConnector {
   getDealMakingData = tableDealMakingButton.requestMethod
   agreeDealMaking = tableDealMakingAction.requestMethod
 
+  // Added to remove linting errors
+  reserveSeatRequest = (..._) => {}
+  takeSeatRequest = (..._) => {}
+
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number
   private readonly _roomId: string

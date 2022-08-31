@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -70,34 +70,34 @@ const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryPr
       <View style={styles.InnerContainer}>
         <View>
           <View style={styles.DateSectionContainer}>
+            <CustomTouchableOpacity style={styles.FilterIconContainer} onPress={handleShowFilterModal} >
+              <CustomImage source={images['filter_icon']} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
+              <Text style={styles.FilterText}>Filter</Text>
+            </CustomTouchableOpacity>
+            <View style={styles.DateSeparator}/>
             <CustomTouchableOpacity style={styles.DateContainer} onPress={() => showDatePicker(DATE_FILTERS.START_DATE)}>
               <Text style={styles.DateText}>{formatDate(startDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
               <View style={styles.IconContainer}>
-                <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
+                <Icon name={'calendar'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
               </View>
             </CustomTouchableOpacity>
-            <Text style={styles.DateSeparator}> - </Text>
+            <View style={styles.DateSeparator}/>
             <CustomTouchableOpacity style={styles.DateContainer} onPress={() => showDatePicker(DATE_FILTERS.END_DATE)}>
               <Text style={styles.DateText}>{formatDate(endDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
               <View style={styles.IconContainer}>
-                <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
+                <Icon name={'calendar'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
               </View>
             </CustomTouchableOpacity>
           </View>
 
           <Text style={styles.DescriptionText}>Select start and end date to view your accumulated coins</Text>
-          <CustomTouchableOpacity onPress={handleShowFilterModal} style={styles.FilterIconContainer}>
-            <CustomImage source={images['filter_icon']} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
-            <Text style={styles.FilterText}>
-              Filter
-            </Text>
-          </CustomTouchableOpacity>
+
         </View>
 
-        <ScrollView style={styles.DetailsContainer} scrollEnabled={(Device.windowHeight <= 740)} showsVerticalScrollIndicator={false}>
+        <View style={styles.DetailsContainer}>
           {
             isLoadingCoinsEnquiry
-              ? <LoadProgress visible={true} /> : (
+              ? <LoadProgress visible={true} absoluteCenter={true}/> : (
                 <>
                   {
                     totalCoins ? (
@@ -119,7 +119,7 @@ const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryPr
                 </>
               )
           }
-        </ScrollView>
+        </View>
 
       </View>
 

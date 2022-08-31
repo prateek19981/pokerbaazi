@@ -1,37 +1,18 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { MENU_ITEM_HEIGHT } from '../home-cash-games-filter-modal/home-cash-games-filter-modal.styles'
+
+export const MENU_ITEM_HEIGHT = 48
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
-    margin: 0,
-  } as ViewStyle,
-
-  Flex: {
-    flex: 1
-  },
-
-  CloseButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingBottom: 6,
-    paddingTop: 15,
-  } as ViewStyle,
-
-  CloseHandleContainer: {
-    backgroundColor: colors.palette.grey9D,
-    height: 4,
-    width: 32,
-    borderRadius: 5,
-    alignSelf: 'center',
+    paddingBottom: 10,
   } as ViewStyle,
 
   ContentContainer: {
-    height: '100%',
+    height: 500,
     backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
@@ -45,9 +26,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderWidth: 0,
-    borderColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
   } as ViewStyle,
 
   FilterCategory: {
@@ -84,6 +64,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 5,
   } as ViewStyle,
 
+  DisabledApplyButtonContainer: {
+    height: 40,
+    minWidth: 192,
+    backgroundColor: colors.palette.greyDB,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 5,
+  } as ViewStyle,
+
   ApplyButtonText: {
     fontSize: 14,
     color: colors.palette.white,
@@ -111,8 +100,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 16,
     color: colors.palette.blue04
   } as TextStyle,
-
-  //= ==========================
 
   FilterOptions: {
     flex: 3,
