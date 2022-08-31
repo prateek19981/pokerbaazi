@@ -509,7 +509,7 @@ const pokerTableSettingsActions = self => ({
     isCashGame = true, isPracticeGame = false, isPrivateTable = false,
     isZoomGame = false, isAllInFold = false
   ) => {
-    if (isCashGame) {
+    if (isCashGame && !isPracticeGame) {
       const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
         item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
       ))
