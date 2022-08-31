@@ -411,7 +411,9 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     sitOutNextHand: false,
     gameOptionRitChecked,
     gameOptionStraddleChecked,
-    isAllInFold
+    isAllInFold,
+    gameMinBuyIn: this.parseFloat(this.roomProperties.minBuyIn),
+    gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn)
   }
 }
 
@@ -514,6 +516,16 @@ function getJoinSimilarData(this:RoomHandler) {
   return result
 }
 
+function getRemoveChipsData(this:RoomHandler, params) {
+  const result = {
+    removeChips: false
+  }
+  if (params.handEndBuyoutResponseData) {
+    result.removeChips = params.handEndBuyoutResponseData.autoBuyoutEnabled
+  }
+  return result
+}
+
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   Logger.log('Table Init')
   try {
@@ -548,6 +560,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
     const showExtraTimer = getExtraTimeAvailability.call(this, params)
     const betChips = getBetChipsInfo.call(this, params)
+    const removeChipsData = getRemoveChipsData.call(this, params)
 
     const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
@@ -582,6 +595,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameName,
       anteAmount,
       gameHandId,
+      gameMaxBuyIn,
+      gameMinBuyIn
     } = getGameStateInfo.call(this, params)
 
     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -636,6 +651,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
     gameState.tableThemeId = isZoomGame && 'Zoom'
+    gameState.gameMaxBuyIn = gameMaxBuyIn
+    gameState.gameMinBuyIn = gameMinBuyIn
 
     gameState.handStrength = handStrength
     gameState.isInit = isInit
@@ -647,6 +664,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.tableShifting = isShiftingTable
     gameState.timestamp = params.timestamp
     gameState.isChatBlocked = false
+    gameState.removeChips = removeChipsData.removeChips
 
     gameState.isJoinSimilarTableAllowed = isJoinSimilarTableAllowed
     gameState.maxTablesPerUser = maxTablesPerUser
