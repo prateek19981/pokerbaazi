@@ -1,13 +1,14 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { Text, View } from 'react-native'
 import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
-import { CustomShimmerPlaceholder, LayoutProvider } from '@components'
+import { CustomShimmerPlaceholder } from '@components'
 import { translate } from '@translate'
-import { AudioPlayer, Device } from '@utils'
+import { AudioPlayer } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { SngListItem } from '../sng-list-item/sng-list-item'
 import { CustomFlashList } from '../../../../components/custom-flash-list'
+import { config } from '@config'
 
 interface SngListProps {
   list?: any
@@ -30,12 +31,6 @@ const titleDetails = [
   { title: 'Starting later', icon: 'starting-later-icon' },
   { title: 'Started/Finished', icon: 'started-finished-icon' },
 ]
-
-const ITEM_HEIGHT = 127 + 14 // height + marginVertical
-const ITEM_WIDTH = Device.screenWidth // device width - marginHorizontal
-
-const TITLE_HEIGHT = 25 + 8 // height + marginVertical
-const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 
 const SngListComponent: FunctionComponent<SngListProps> = props => {
   const { isPlaceholderVisible, list, isRefreshing, onRefresh } = props
@@ -120,30 +115,8 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
     return mergedData
   }, [list])
 
-  const layoutProvider = useMemo(
-    () =>
-      new LayoutProvider(
-        index => data[index]?.itemType,
-        (type, dim) => {
-          dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
-          dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
-        },
-      ),
-    [data],
-  )
-
   return (
     <View style={styles.Container}>
-      {/* <RecyclerView
-        isLoading={isPlaceholderVisible}
-        data={data}
-        layoutProvider={layoutProvider}
-        renderItem={renderItem}
-        isRefreshing={isRefreshing}
-        onRefresh={onRefresh}
-        emptyListTitle={translate(`emptyStateMessages.noSitAndGosAvailableHeading`)}
-        emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
-      /> */}
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
@@ -152,6 +125,11 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
         onRefresh={onRefresh}
         emptyListTitle={translate(`emptyStateMessages.noSitAndGosAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
+        loaderComponent={
+          config.ENABLE_SHIMMER_PLACEHOLDER
+            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+            : null
+        }
       />
     </View>
   )

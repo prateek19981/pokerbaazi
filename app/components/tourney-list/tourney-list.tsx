@@ -17,6 +17,8 @@ import SectionRedirection from '../common-assets/section-redirection.svg'
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
+import { config } from '@config'
+import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -220,6 +222,11 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
         ListHeaderComponent={() => (<ListHeader/>)}
+        loaderComponent={
+          config.ENABLE_SHIMMER_PLACEHOLDER
+            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+            : null
+        }
       />
     </View>
   )

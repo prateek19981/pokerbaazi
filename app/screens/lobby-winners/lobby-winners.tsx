@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite'
 import {
   CardView,
   CustomImage,
+  CustomShimmerPlaceholder,
   HeaderAddCashButton,
   IconAvatar,
   LoadProgress,
@@ -17,6 +18,7 @@ import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } fro
 import { useTheme } from '@theme'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'
+import { config } from '@config'
 
 export interface LobbyWinnersInterface {}
 
@@ -174,6 +176,12 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const LoadingView = () => {
+    return config.ENABLE_SHIMMER_PLACEHOLDER
+      ? <CustomShimmerPlaceholder count={3} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+      : <LoadProgress visible={true} />
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -188,7 +196,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
         <Text style={styles.HeadingText}>
           Recent Big Tournament Winners
         </Text>
-        {isLoading ? (<LoadProgress visible={true} />)
+        {isLoading ? (<LoadingView />)
           : (
             <FlatList
               data={winnersList}

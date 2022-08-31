@@ -151,6 +151,8 @@ export default {
 
   SUPPORT_CONFIG: {
     EMAIL_ID: 'playerrelations@pokerbaazi.com',
-  }
+  },
+
+  ENABLE_SHIMMER_PLACEHOLDER: true,
 
 }
