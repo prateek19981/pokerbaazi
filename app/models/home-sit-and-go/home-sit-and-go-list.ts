@@ -58,9 +58,30 @@ export const HomeSitAndGoListModel = types
                 return [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(+item.status) && remainingPlayersCount > 0 && !item.isEntryTicket
               })
               .sort((sng1, sng2) => {
-                const remainingPlayersCount1 = sng1.tourneyMaxPlayers - sng1.playerCount
-                const remainingPlayersCount2 = sng2.tourneyMaxPlayers - sng2.playerCount
-                return remainingPlayersCount1 - remainingPlayersCount2
+                const remainingPlayersCount1 = sng1.tournamentMinPlayers - sng1.playerCount
+                const remainingPlayersCount2 = sng2.tournamentMinPlayers - sng2.playerCount
+                const subscribeRatio1 = sng1.playerCount / sng1.tournamentMinPlayers
+                const subscribeRatio2 = sng2.playerCount / sng2.tournamentMinPlayers
+
+                let sortOrder = remainingPlayersCount1 - remainingPlayersCount2
+
+                if (remainingPlayersCount1 === remainingPlayersCount2) {
+                  sortOrder = sng1.buyIn - sng2.buyIn
+                }
+
+                if (+subscribeRatio2 > 0 && +subscribeRatio1 === 0) {
+                  sortOrder = 1
+                } else if (+subscribeRatio1 > 0 && +subscribeRatio2 === 0) {
+                  sortOrder = -1
+                } else if (+subscribeRatio1 > 0 && +subscribeRatio2 > 0) {
+                  if (+subscribeRatio1 === +subscribeRatio2) {
+                    sortOrder = sng1.buyIn - sng2.buyIn
+                  } else {
+                    sortOrder = subscribeRatio2 - subscribeRatio1
+                  }
+                }
+                return sortOrder
+
               })
               .slice(0, 5)
           self.setHomeList(homeList)
