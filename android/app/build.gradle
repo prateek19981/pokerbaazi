@@ -434,6 +434,9 @@ android {
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
+      resValue "string", "BranchDomain", '"pbf2p.app.link"'
+      resValue "string", "UriScheme", '"pokerbaazif2p"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
@@ -447,6 +450,9 @@ android {
       applicationIdSuffix ".pokerbaaziqa.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "BranchKey", '"key_test_ei79js6wBp0Q9hugO8gylaioErm7gCTp"'
+      resValue "string", "BranchDomain", '"pbf2p.test-app.link"'
+      resValue "string", "UriScheme", '"pokerbaazif2ptest"'
       resValue "string", "facebook_app_id", '"184157950400377"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
@@ -460,6 +466,9 @@ android {
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
+      resValue "string", "BranchDomain", '"pbf2p.app.link"'
+      resValue "string", "UriScheme", '"pokerbaazif2p"'
       resValue "string", "CodePushDeploymentKey", '"QH-HNcdE28UWaEUq8vFRUjQAVYdkKK5DssawW"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
@@ -474,6 +483,9 @@ android {
       applicationIdSuffix ".pokerbaaziqa.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "BranchKey", '"key_test_ei79js6wBp0Q9hugO8gylaioErm7gCTp"'
+      resValue "string", "BranchDomain", '"pbf2p.test-app.link"'
+      resValue "string", "UriScheme", '"pokerbaazif2ptest"'
       resValue "string", "CodePushDeploymentKey", '"HaiiF92gp-irz9JysGOZCdLl1uEjyfyRdeUJl"'
       resValue "string", "facebook_app_id", '"184157950400377"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
@@ -492,6 +504,9 @@ android {
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
+      resValue "string", "BranchDomain", '"pbf2p.app.link"'
+      resValue "string", "UriScheme", '"pokerbaazif2p"'
       resValue "string", "CodePushDeploymentKey", '"cXMdYGQ6tPN0OLszy_jzikWM7MiGihgbIodV5"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'

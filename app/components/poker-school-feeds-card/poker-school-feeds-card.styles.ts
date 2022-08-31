@@ -3,8 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  Container: {
-  } as ViewStyle,
+  Container: {} as ViewStyle,
 
   TitleContainer: {
     paddingLeft: 20,
@@ -46,6 +45,7 @@ export const styles = StyleSheet.create({
   Thumbnail: {
     height: '100%',
     width: '100%',
+    justifyContent: 'center',
   } as ImageStyle,
 
   DetailContainer: {
@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '700',
-    color: colors.palette.white
+    color: colors.palette.white,
   } as ViewStyle,
 
   RemainderButton: {
@@ -78,10 +78,20 @@ export const styles = StyleSheet.create({
   IconStyle: {
     marginRight: 5,
     borderRadius: 7,
-    overflow: 'hidden'
+    overflow: 'hidden',
   } as ViewStyle,
 
   YouTubeContainer: {
     backgroundColor: colors.palette.black,
+  } as ViewStyle,
+
+  YouTubeIcon: {
+    height: 40,
+    width: 56,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    backgroundColor: colors.palette.angry,
+    borderRadius: 16,
   } as ViewStyle,
 })
