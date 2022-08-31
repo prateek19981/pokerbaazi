@@ -356,6 +356,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                   value={+buyInData.sliderContent}
                   onValueChange={setSliderValue}
                   debounceDelay={0}
+                  disabled={buyInData.maxBuyIn === buyInData.minBuyIn}
                 />
               </View>
               <View style={styles.BuyInLabelContainer}>
@@ -472,7 +473,12 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       store.PokerTables.setCashGamesRecentlyPlayedFrequency(
         currGameState.current.gameId || 0,
         currGameState.current.gameSmallBlind || 0,
-        currGameState.current.gameBigBlind || 0
+        currGameState.current.gameBigBlind || 0,
+        currGameState.current.isCashGame || true,
+        currGameState.current.isPracticeGame || false,
+        currGameState.current.isPrivateTable || false,
+        currGameState.current.isZoomGame || false,
+        currGameState.current.isAllInFold || false,
       )
       let eventName
       if (Device.isFree) {
@@ -503,8 +509,14 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       messageCode,
     } = data
 
-    const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
-    const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
+    let roundedMinBuyIn = Math.ceil(gameMinBuyIn)
+    let roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
+
+    if (roundedMinBuyIn > roundedMaxBuyIn) {
+      roundedMinBuyIn = gameMinBuyIn
+      roundedMaxBuyIn = gameMaxBuyIn
+    }
+
     buyInModalRef.current?.setMessageCode(messageCode)
 
     if (userStake || userStake === 0) {

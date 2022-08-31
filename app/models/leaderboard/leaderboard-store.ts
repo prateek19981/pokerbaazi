@@ -101,8 +101,8 @@ export const LeaderboardModel = types
       }
     },
 
-    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType) {
-      const params = { leaderboard_type: gameType }
+    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, gameId: number, gameBigBlind: number) {
+      const params = { leaderboard_type: gameType, gameId, gameBigBlind }
       try {
         self.isLoading = true
         const { msg } = yield Api.getLeaderboard(params)
@@ -248,7 +248,7 @@ export const LeaderboardModel = types
 
       if (data?.groupId) {
         const { groupId } = data
-        yield self.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+        yield self.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard, table?.gameId, gameBigBlind)
 
         const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
         self.updateCashPromotion(cashPromotion)

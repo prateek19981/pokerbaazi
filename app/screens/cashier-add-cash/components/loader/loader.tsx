@@ -1,20 +1,23 @@
 import React from 'react'
 import { View } from 'react-native'
 import { styles } from './loader.styles'
-import { CustomShimmerPlaceholder } from '@components'
+import { CustomShimmerPlaceholder, LoadProgress } from '@components'
+import { config } from '@config'
 
 export const Loader = () => {
 
-  return (
-    <View style={styles.ShimmerPlaceholderContainer}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 32, width: 140, borderRadius: 14, }]} />
-        <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 32, width: 100, borderRadius: 14, }]} />
+  return config.ENABLE_SHIMMER_PLACEHOLDER
+    ? (
+      <View style={styles.ShimmerPlaceholderContainer}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 32, width: 140, borderRadius: 14, }]} />
+          <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 32, width: 100, borderRadius: 14, }]} />
+        </View>
+        <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 240 }]} />
+        <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 100 }]} />
+        <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 120 }]} />
+        <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 80 }]} />
       </View>
-      <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 240 }]} />
-      <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 100 }]} />
-      <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 120 }]} />
-      <CustomShimmerPlaceholder count={1} style={[styles.ShimmerPlaceholder, { height: 80 }]} />
-    </View>
-  )
+      )
+    : <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
 }

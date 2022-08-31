@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomTouchableOpacity, ScreenHeader, LoadProgress } from '@components'
+import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -14,6 +14,7 @@ import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
 
 import { makeStyles } from './cashier-add-cash.styles'
+import { Loader } from './components/loader/loader'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -419,7 +420,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
       {
         showLoader
-          ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
+          ? <Loader />
           : userFirstNameAvailable
             ? <AddCashView amount={amount}/>
             : <UserNameInput/>
