@@ -1,17 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomButton, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { CustomButton, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { BlindsFilter, DateFilter, GameFormatFilter, GameTypeFilter } from './filters'
 
-import { makeStyles } from './cashier-coins-enquiry-filter-modal.styles'
+import { makeStyles, MENU_ITEM_HEIGHT } from './cashier-coins-enquiry-filter-modal.styles'
 import { useNavigation } from '@react-navigation/native'
-import { MENU_ITEM_HEIGHT } from '../home-cash-games-filter-modal/home-cash-games-filter-modal.styles'
 
 export enum FILTERS {
   BLINDS = 'blinds',
@@ -74,9 +72,7 @@ export const FilterList = ({ filters = {}, selectedFilter = '', setSelectedFilte
             >
               {filters[filterKey].title}
             </Animated.Text>
-            <Animated.Text style={styles.SelectedFilterValue}>
-              {numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
-            </Animated.Text>
+            {numSelectedFilters ? <Text style={styles.SelectedFilterValue}>{numSelectedFilters ? `${numSelectedFilters} Selected` : ''}</Text> : null}
           </CustomTouchableOpacity>
         )
       })}
@@ -91,7 +87,7 @@ const CashierCoinsEnquiryFilterModalComponent = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { isLoadingCoinsEnquiry, filtersCount } = store.UserStore
+  const { isLoadingCoinsEnquiry, filtersCount, filtersUpdated } = store.UserStore
 
   const [activeFilter, setActiveFilter] = useState<FILTERS | string>(FILTERS.GAME_TYPE)
 
@@ -144,14 +140,7 @@ const CashierCoinsEnquiryFilterModalComponent = observer(() => {
   )
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <TouchableWithoutFeedback onPress={onHideFilterModal}>
-        <View style={styles.Flex} />
-      </TouchableWithoutFeedback>
-
-      <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer} />
-      </View>
+    <CustomTouchableOpacity activeOpacity={1} style={styles.Container} onPress={onHideFilterModal}>
       <View style={styles.ContentContainer}>
         <ScreenHeader
           title={'Filters'}
@@ -171,14 +160,16 @@ const CashierCoinsEnquiryFilterModalComponent = observer(() => {
             <CustomButton
               title={'APPLY'}
               type={'solid'}
+              disabled={!filtersUpdated}
               isLoading={isLoadingCoinsEnquiry}
               onPress={onApplyFiltersPress}
-              style={styles.ApplyButtonContainer}
-              titleStyle = {styles.ApplyButtonText}
+              style={filtersUpdated ? styles.ApplyButtonContainer : styles.DisabledApplyButtonContainer}
+              titleStyle={styles.ApplyButtonText}
+              loaderColor={colors.palette.white}
             />
           </View>
       </View>
-    </CustomSafeAreaView>
+    </CustomTouchableOpacity>
   )
 })
 

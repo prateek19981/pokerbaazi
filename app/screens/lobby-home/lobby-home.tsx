@@ -26,6 +26,7 @@ import {
   TRACK_EVENTS,
   trackCustomEventFirebase,
   trackScreenView,
+  trackEventCleverTap,
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -162,6 +163,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (sectionName === 'SIT_AND_GO') {
       trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
         screenName: store.NavigationState.currentRouteName,
+      })
+    }
+    if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
+      trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+        VIDEO_NAME: data?.extraParams?.title,
+        VIDEO_URL: data?.redirectionParams?.redirectionUrl
       })
     }
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {

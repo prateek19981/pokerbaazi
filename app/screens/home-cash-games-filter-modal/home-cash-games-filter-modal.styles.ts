@@ -69,13 +69,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
-    margin: 0,
   } as ViewStyle,
 
   ContentContainer: {
-    height: '100%',
+    height: 500,
     backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
