@@ -1134,8 +1134,8 @@ export class Api {
   /**
    * get user joined rooms
   */
-  static async getUserJoinedRooms(): Promise<Types.APIResult> {
-    return new GetUserJoinedRooms().invoke()
+  static async getUserJoinedRooms(payload): Promise<Types.APIResult> {
+    return new GetUserJoinedRooms().invoke(payload)
   }
 
   /**
