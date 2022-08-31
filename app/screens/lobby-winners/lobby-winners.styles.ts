@@ -1,10 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
+    paddingBottom: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 15
   } as ViewStyle,
 
   HeaderContainer: {
