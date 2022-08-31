@@ -12,6 +12,7 @@ import {
   TinyCarousel,
   Tooltip,
   LoadProgress,
+  CustomShimmerPlaceholder,
 } from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
@@ -247,6 +248,12 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     </View>
   )
 
+  const LoadingView = () => {
+    return config.ENABLE_SHIMMER_PLACEHOLDER
+      ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+      : <LoadProgress visible={true} />
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -275,7 +282,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         </CustomTouchableOpacity>
       </View>
       {isLoading && !isRefreshing
-        ? <LoadProgress visible={true} />
+        ? <LoadingView />
         : isFailed
           ? <GenericErrorLottie
             detail={translate(`emptyStateMessages.noInternetAvailable`)}

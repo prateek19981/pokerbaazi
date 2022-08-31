@@ -61,8 +61,9 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 24,
     fontWeight: '500',
-    marginLeft: 3.5
-  },
+    marginLeft: 3.5,
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
   DailyEarningsIcon: {
     width: 27,
@@ -85,7 +86,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginTop: 8,
     fontFamily: fonts.regular,
-  },
+  } as TextStyle,
 
   TitleText: {
     fontSize: 14,
@@ -93,7 +94,7 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontFamily: fonts.regular,
     color: colors.palette.white
-  },
+  } as TextStyle,
 
   SingleTitleText: {
     fontSize: 14,

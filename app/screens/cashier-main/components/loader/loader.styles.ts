@@ -4,7 +4,7 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
 
   ShimmerPlaceholderContainer: {
-    marginHorizontal: 20,
+    paddingHorizontal: 20,
     paddingVertical: 10,
   } as ViewStyle,
 

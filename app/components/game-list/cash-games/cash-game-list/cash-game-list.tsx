@@ -14,6 +14,8 @@ import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
 import { TinyCarousel } from '../../../tiny-carousel'
+import { config } from '@config'
+import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 const ITEM_HEIGHT = 108
 
@@ -57,7 +59,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     [onItemPress, openTablesConfigIds, activeLeaderboards],
   )
 
-  const headerComponent = () => {
+  const HeaderComponent = () => {
     return (
       <>
         {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
@@ -66,11 +68,17 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     )
   }
 
+  const LoadingView = () => {
+    return config.ENABLE_SHIMMER_PLACEHOLDER
+      ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+      : <LoadProgress visible={true} />
+  }
+
   return (
     <View style={styles.Container}>
       {
         (isLoading || isRefreshing) ? (
-          <LoadProgress visible={true} />
+          <LoadingView />
         ) : (
         <AnimatedList
           isEmptyList={!list.length}
@@ -95,13 +103,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
             />
           }
           scrollEventThrottle={16}
-          ListHeaderComponent={headerComponent()}
-          // ListHeaderComponentStyle={
-          //   [
-          //     styles.FlatListHeader,
-          //     Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
-          //   ] as ViewStyle
-          // }
+          ListHeaderComponent={HeaderComponent}
           ListFooterComponent={
             Device.isFull
               ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null

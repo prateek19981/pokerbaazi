@@ -28,6 +28,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  ShimmerStyle: {
+    marginHorizontal: 16,
+    marginVertical: 8,
+    height: 130,
+    width: 200,
+    backgroundColor: colors.cardViewBackgroundColor,
+    marginBottom: 16,
+    borderRadius: 16,
+  } as ViewStyle,
+
   FooterContainer: {
     marginHorizontal: 32,
     marginVertical: 8,

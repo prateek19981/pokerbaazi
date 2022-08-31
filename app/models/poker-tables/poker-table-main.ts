@@ -504,14 +504,20 @@ const pokerTableSettingsActions = self => ({
     self.throwableUsed[`emojiId-${id}`] = ++self.throwableUsed[`emojiId-${id}`]
   },
 
-  setCashGamesRecentlyPlayedFrequency: (gameType, smallBlind, bigBlind) => {
-    const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
-      item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
-    ))
-    if (cashGamesItemIndex > -1) {
-      self.recentlyPlayedCashGames.splice(cashGamesItemIndex, 1)
+  setCashGamesRecentlyPlayedFrequency: (
+    gameType, smallBlind, bigBlind,
+    isCashGame = true, isPracticeGame = false, isPrivateTable = false,
+    isZoomGame = false, isAllInFold = false
+  ) => {
+    if (isCashGame && !isPracticeGame) {
+      const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
+        item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
+      ))
+      if (cashGamesItemIndex > -1) {
+        self.recentlyPlayedCashGames.splice(cashGamesItemIndex, 1)
+      }
+      self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
     }
-    self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
   }
 
 })
