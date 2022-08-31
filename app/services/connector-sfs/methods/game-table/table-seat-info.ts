@@ -121,6 +121,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
           gameState.isSitOut = false
           gameState.isFolded = false
           gameState.userSeatId = null
+          gameState.removeChips = false
 
           freeSeat.userWasSeated = true
           freeSeat.gameHandId = this.parseInt(this.gameHandId)

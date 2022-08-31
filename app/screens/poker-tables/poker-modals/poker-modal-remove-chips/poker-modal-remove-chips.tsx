@@ -15,8 +15,7 @@ import { translate } from '@translate'
 const RemoveChipsModalComponent = memo(
   forwardRef((props: RemoveChipsModalProps, ref) => {
     const { onModalHide, removeChipsData, onPress } = props
-    const { gameBigBlind, gameSmallBlind, gameId, currentChips, userStake } = removeChipsData
-    const [removeChipsState, setRemoveChipsState] = useState(true)
+    const { gameBigBlind, gameSmallBlind, gameId, currentChips, userStake, removeChips } = removeChipsData
     const sliderData = useRef({
       sliderContent: `0`,
       gameMinBuyIn: 0
@@ -89,14 +88,14 @@ const RemoveChipsModalComponent = memo(
 
     const handleRemoveChips = () => {
       // inverted flags are used due to asynchronous property of useState
-      onPress(!removeChipsState, null)
-      setRemoveChipsState(!removeChipsState)
+      onPress(!removeChips, null)
     }
 
     const handleOkButton = () => {
-      if (!removeChipsState) {
+      if (!removeChips) {
+        // +sliderData.sliderContent - sliderData.gameMinBuyIn
         const maxChips = userStake - (+sliderData.sliderContent - sliderData.gameMinBuyIn)
-        onPress(removeChipsState, maxChips)
+        onPress(removeChips, maxChips)
       }
       hide()
     }
@@ -157,13 +156,13 @@ const RemoveChipsModalComponent = memo(
                 barWidth={10}
                 snapping={true}
                 activeColor={colors.palette.black27}
-                inActiveColor={removeChipsState ? colors.palette.greyBDB : colors.palette.yellow42}
+                inActiveColor={removeChips ? colors.palette.greyBDB : colors.palette.yellow42}
                 value={+sliderData.sliderContent}
                 onValueChange={setSliderValue}
                 debounceDelay={0}
                 sliderMin={sliderData.gameMinBuyIn}
                 sliderMax={userStake}
-                disabled={removeChipsState || userStake <= sliderData.gameMinBuyIn}
+                disabled={removeChips || userStake <= sliderData.gameMinBuyIn}
               />
               <View style={styles.BuyInLabelContainer}>
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
@@ -181,10 +180,10 @@ const RemoveChipsModalComponent = memo(
                     underlineColorAndroid={null}
                     style={[
                       styles.RemoveChipsInput,
-                      { color: removeChipsState ? colors.palette.greyBDB : colors.palette.orange },
+                      { color: removeChips ? colors.palette.greyBDB : colors.palette.orange },
                     ]}
                     onChangeText={changeText}
-                    editable={!removeChipsState}
+                    editable={!removeChips}
                   />
                 </View>
               </View>
@@ -194,12 +193,12 @@ const RemoveChipsModalComponent = memo(
                     style={[
                       styles.UncheckedBox,
                       {
-                        backgroundColor: removeChipsState ? colors.palette.lightblue : colors.palette.transparent,
-                        borderColor: removeChipsState ? colors.palette.lightblue : colors.palette.gre7A7,
+                        backgroundColor: removeChips ? colors.palette.lightblue : colors.palette.transparent,
+                        borderColor: removeChips ? colors.palette.lightblue : colors.palette.gre7A7,
                       },
                     ]}
                   >
-                    {removeChipsState ? (
+                    {removeChips ? (
                       <CustomImage source={images['image_checkbox_icon']} style={styles.CheckBoxIcon} />
                     ) : null}
                   </View>
@@ -234,6 +233,7 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     currentChips: null,
     gameMinBuyIn: 0,
     userStake: 0,
+    removeChips: true
   })
 
   const handleRemoveChipsData = (data) => {
@@ -244,7 +244,7 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   }
 
   const updateModalUI = useRef((data) => {
-    const { gameMinBuyIn, currentUser, gameBigBlind, gameSmallBlind, gameId } = data
+    const { gameMinBuyIn, currentUser, gameBigBlind, gameSmallBlind, gameId, removeChips } = data
     removeChipsModalRef.current?.setMinBuyInRef(gameMinBuyIn)
     removeChipsModalRef.current?.setUserStakeRef(currentUser?.stake)
     removeChipsModalRef.current?.setGameMinBuyIn(gameMinBuyIn)
@@ -257,6 +257,7 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
       gameId,
       gameMinBuyIn,
       userStake: currentUser?.stake,
+      removeChips
     })
   }).current
 
@@ -282,6 +283,9 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   }).current
 
   const handleOnPress = (enableAutoBuyout: boolean, maxChips: number) => {
+    if (enableAutoBuyout !== data.removeChips) {
+      setData({ ...data, removeChips: enableAutoBuyout })
+    }
     const _table = store.PokerTables.activeTable
     _table.c.removeUserChips(enableAutoBuyout, maxChips)
   }
