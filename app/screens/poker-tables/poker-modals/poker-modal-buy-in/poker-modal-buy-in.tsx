@@ -356,7 +356,6 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                   value={+buyInData.sliderContent}
                   onValueChange={setSliderValue}
                   debounceDelay={0}
-                  disabled={buyInData.maxBuyIn === buyInData.minBuyIn}
                 />
               </View>
               <View style={styles.BuyInLabelContainer}>
@@ -512,7 +511,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     let roundedMinBuyIn = Math.ceil(gameMinBuyIn)
     let roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
 
-    if (roundedMinBuyIn > roundedMaxBuyIn) {
+    if (gameMinBuyIn === gameMaxBuyIn) {
       roundedMinBuyIn = gameMinBuyIn
       roundedMaxBuyIn = gameMaxBuyIn
     }
