@@ -59,7 +59,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
         bannerStore={bannerStore}
         isHomeScreenLoaded={isHomeScreenLoaded}
         showFtdTile={showFtdTile}
-        appLanguage={undefined}
+        appLanguage={appLanguage}
         key={`section-${section.key}-${index}`}
       />
     )
