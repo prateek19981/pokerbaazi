@@ -473,7 +473,12 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       store.PokerTables.setCashGamesRecentlyPlayedFrequency(
         currGameState.current.gameId || 0,
         currGameState.current.gameSmallBlind || 0,
-        currGameState.current.gameBigBlind || 0
+        currGameState.current.gameBigBlind || 0,
+        currGameState.current.isCashGame || true,
+        currGameState.current.isPracticeGame || false,
+        currGameState.current.isPrivateTable || false,
+        currGameState.current.isZoomGame || false,
+        currGameState.current.isAllInFold || false,
       )
       let eventName
       if (Device.isFree) {
