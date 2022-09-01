@@ -737,34 +737,52 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     )
   }).current
 
+  const EmojiListEmptyComponent = () => {
+    return (
+      <View style={styles.EmojiListEmptyContainer}>
+        <Text style={styles.ComingSoon}>COMING SOON</Text>
+      </View>
+    )
+  }
   const Emojis = () => {
     const emojiConfig = store.AppStaticConfigStore.emojiConfig
     const [selectedSectionId, setSelectedSectionId] = useState('0')
 
+    const emojiList = emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))
     return (
       <>
         <View style={styles.LottieHeaderContainer}>
           {
             Object.keys(emojiConfig?.sections).map(sectionKey => {
-              const sectionConfig = EmojiPreset.lotties.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
+              let imageUrl = emojiConfig?.sections[sectionKey].imageUrl
+              if (!imageUrl) {
+                const sectionConfig = EmojiPreset.lotties.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
+                imageUrl = sectionConfig?.image || EmojiPreset.lotties[0].image
+              }
               return (
                 <CustomTouchableOpacity style={styles.LottieHeaderButton} key={sectionKey} onPress={() => setSelectedSectionId(sectionKey)}>
                   <View style={sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null}>
-                    <CustomImage style={styles.LottieHeaderIcon} source={sectionConfig.image} />
+                    <CustomImage style={styles.LottieHeaderIcon} source={imageUrl} />
                   </View>
                 </CustomTouchableOpacity>
               )
             })
           }
         </View>
-        <FlatList
-          data={emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))}
-          numColumns={4}
-          renderItem={renderItem}
-          keyExtractor={item => `${item.id}`}
-          maxToRenderPerBatch={8}
-          columnWrapperStyle={styles.EmojiColumnContainer}
-        />
+        {
+          emojiList.length ? (
+            <FlatList
+              data={emojiList}
+              numColumns={4}
+              renderItem={renderItem}
+              keyExtractor={item => `${item.id}`}
+              maxToRenderPerBatch={8}
+              columnWrapperStyle={styles.EmojiColumnContainer}
+            />
+          ) : (
+            <EmojiListEmptyComponent/>
+          )
+        }
       </>
     )
   }

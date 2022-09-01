@@ -416,6 +416,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black1C,
   } as ViewStyle,
 
+  EmojiListEmptyContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ComingSoon: {
+    color: colors.palette.white
+  } as TextStyle,
+
   LottieHeaderContainer: {
     flexDirection: 'row',
     width: '100%',
