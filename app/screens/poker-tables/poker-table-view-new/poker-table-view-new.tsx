@@ -125,7 +125,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         // (table.lobbyId === 11 && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
         // (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
         (!table.isReady) ||
-        // (table.isAnimationShiftSeats) ||
+        (table.isAnimationShiftSeats) ||
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents"))
       ) {
         table.eventQueueManager.addEventToQueue(event, params)

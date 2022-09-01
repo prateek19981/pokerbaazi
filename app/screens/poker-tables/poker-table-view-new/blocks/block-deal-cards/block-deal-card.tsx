@@ -23,8 +23,6 @@ export interface BlockDealCardProps {
   numberOfSeats: number
   position?: StaticPoint
   dealing: SharedValue<number>
-  opening: SharedValue<number>
-  openingSelf: SharedValue<number>
   seatOpen: SharedValue<number>
   seatBlackout: SharedValue<number>
   isUserCurrent: SharedValue<number>
@@ -41,10 +39,8 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     numberOfCards,
     numberOfSeats,
     dealing,
-    opening,
     seatOpen,
     seatBlackout,
-    openingSelf,
     isUserCurrent,
     position = { x: 0, y: 0 },
   } = props
@@ -73,7 +69,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
   const containerStyle = useAnimatedStyle(() => {
 
-    const open = (isUserCurrent.value ? openingSelf.value : opening.value) * seatOpen.value
+    const open = seatOpen.value
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
     const scale = interpolate(open, [0, 0.5, 1], [0.4, 0, isUserCurrent.value ? 1.15 : 1], Extrapolate.CLAMP)
     const rotate = (open <= 0.5 ? dealAngle : 0)
