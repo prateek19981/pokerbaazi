@@ -125,6 +125,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     textAlign: 'center',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TextUpdate: {

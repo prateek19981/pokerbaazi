@@ -60,7 +60,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CopyText: {
     fontSize: 14,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey6C
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey6C,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   InviteCodeView: {

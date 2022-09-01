@@ -51,6 +51,7 @@ export const styles = StyleSheet.create({
   UserNickname: {
     marginLeft: 8,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   } as ViewStyle,
 
   UserLevel: {

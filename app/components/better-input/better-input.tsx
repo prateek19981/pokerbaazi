@@ -3,7 +3,7 @@ import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
 
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 import { Input } from '../rn-elements/rn-elements'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'

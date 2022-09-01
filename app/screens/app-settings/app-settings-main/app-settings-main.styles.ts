@@ -84,7 +84,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 11,
     color: colors.cardViewSecondaryLabelColor,
     paddingRight: 20,
-
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProfileArrowContainer: {
