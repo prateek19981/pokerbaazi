@@ -2,7 +2,7 @@ import React, { useEffect, useCallback, useRef, memo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { autorun } from 'mobx'
-import { detach } from 'mobx-state-tree'
+// import { detach } from 'mobx-state-tree'
 
 import { useStores } from '@models'
 import { CustomFastImage } from './../../../components/custom-fast-image/custom-fast-image'
@@ -127,6 +127,9 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         (table.isAnimationShiftSeats) ||
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents"))
       ) {
+        // if (table.isAnimationShiftSeats) {
+        //   console.log('===== YZ: Add Event to Queue: ', event)
+        // }
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
@@ -280,8 +283,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
           state.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
-          // console.log('Execute Event Queue')
-          table.eventQueueManager.executeEventQueue(true)
+          // console.log('===== YZ: Execute Event Queue')
+          table.eventQueueManager.executeEventQueue(false)
 
           if (table.isAnimationShiftSeatsFinished) {
             table.setShiftSeats(0)
