@@ -5,7 +5,14 @@ import Share from 'react-native-share'
 import Clipboard from '@react-native-community/clipboard'
 
 import { CustomImage, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
-import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
+import {
+  Device,
+  generateBranchObjectLink,
+  images,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+  trackCustomEventFirebase,
+} from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -17,15 +24,18 @@ import { onShare } from '../components/share/share'
 
 import { InviteBannerProps } from './invite-banner.props'
 import { makeStyles } from './invite-banner.styles'
+import { AppLanguage } from '../../../models/app-state'
+import { useIsFocused } from '@react-navigation/native'
 
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
+  const isFocused = useIsFocused()
   const styles = makeStyles(colors, isDark)
-  const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
+  const { referralCode } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
   const referShareMessage = translate(
-    shareTextInHindi ? 'inviteAndEarn.referShareMessageHindiWhatsApp' : `inviteAndEarn.referShareMessageWhatsApp`,
+    store.AppStateStore.appLanguage === AppLanguage.HINDI ? 'inviteAndEarn.referShareMessageHindiWhatsApp' : `inviteAndEarn.referShareMessageWhatsApp`,
   )
     .replace('__REFERRAL_CODE__', referralCode.referralCode)
     .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
@@ -44,7 +54,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
 
   const onMoreOptionShare = () => {
     trackEventCleverTap(TRACK_EVENTS.RAF_INVITE_AND_EARN, store.AuthStore)
-    onShare(store, false, translate('inviteAndEarn.inviteBanner.moreOptionsButton'), "Invite Banner")
+    onShare(store, false, translate('inviteAndEarn.inviteBanner.moreOptionsButton'), 'Invite Banner')
   }
 
   const shareOnAndroidDevice = shareOptions => {
@@ -69,9 +79,9 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     trackCustomEventFirebase(TRACK_EVENTS.SHARE, store.AuthStore,
       {
         clicked_item_text: 'Whatsapp',
-        clicked_item_section: "Invite Banner",
-        referral_code: referralCode.referralCode
-      }
+        clicked_item_section: 'Invite Banner',
+        referral_code: referralCode.referralCode,
+      },
     )
     trackEventCleverTap(TRACK_EVENTS.RAF_WHATSAPP, store.AuthStore)
     const branchObjectLink = await generateBranchObjectLink(
@@ -84,7 +94,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       translate(`inviteAndEarn.branchShareReferDesktopUrl`),
     )
 
-    const imageUrl = shareTextInHindi ? base64WhatsappHindi : base64Whatsapp
+    const imageUrl = store.AppStateStore.appLanguage === AppLanguage.HINDI ? base64WhatsappHindi : base64Whatsapp
 
     const shareOptions = {
       title: referShareTitle,
@@ -109,27 +119,31 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const shineAnim = useRef(new Animated.Value(-150))
 
   const startShineAnim = () => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(shineAnim.current, {
-          duration: 1000,
-          toValue: Device.screenWidth / 2.25 + 50,
-          useNativeDriver: true,
-          easing: Easing.ease,
-        }),
-        Animated.timing(shineAnim.current, {
-          duration: 1000,
-          toValue: -150,
-          useNativeDriver: true,
-          easing: Easing.ease,
-        }),
-      ]),
-    ).start()
+    Animated.sequence([
+      Animated.timing(shineAnim.current, {
+        duration: 1000,
+        toValue: Device.screenWidth / 2.25 + 50,
+        useNativeDriver: true,
+        easing: Easing.ease,
+      }),
+      Animated.timing(shineAnim.current, {
+        duration: 1000,
+        toValue: -150,
+        useNativeDriver: true,
+        easing: Easing.ease,
+      }),
+    ]).start()
   }
 
   useEffect(() => {
-    startShineAnim()
-  }, [])
+    if (isFocused) {
+      startShineAnim()
+    }
+  }, [isFocused])
+
+  const onLanguageChange = () => {
+    store?.AppStateStore?.toggleAppLanguage()
+  }
 
   return (
     <View style={styles.Container}>
@@ -139,10 +153,9 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
           <Text style={styles.InviteBannerBoldText}>{translate('inviteAndEarn.inviteBanner.heading')}</Text>
           <Text style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingOne')}</Text>
           <Text style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingTwo')}</Text>
-          <View style={styles.HindiTextBlock}>
+          <CustomTouchableOpacity style={styles.HindiTextBlock} onPress={onLanguageChange}>
             <Switch
-              value={shareTextInHindi}
-              onValueChange={(value) => updateShareTextInHindi(value)}
+              value={store.AppStateStore.appLanguage === AppLanguage.HINDI}
               inActiveTrackColor={'grey'}
               activeTrackColor={'#19bcd4'}
               style={styles.Switch}
@@ -150,7 +163,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
               hitSlop={TRANSACTION_HIT_SLOP}
             />
             <Text style={styles.HindiText}> {translate('inviteAndEarn.inviteBanner.shareInHindiText')}</Text>
-          </View>
+          </CustomTouchableOpacity>
         </View>
       </View>
       <CustomTouchableOpacity style={styles.ReferCodeContainer} onPress={onCopyCode}>
