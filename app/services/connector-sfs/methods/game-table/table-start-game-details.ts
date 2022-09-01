@@ -116,12 +116,6 @@ async function processGameStartDetails(this: RoomHandler, params) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     }
 
-    if (isSitOut) {
-      this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-      this.fireAnimationEvent('table-rejoin-show', reJoinState)
-    } else {
-      this.fireAnimationEvent('table-rejoin-hide', hideState)
-    }
   } catch (err) {
     Logger.error('Error in start details', err)
   }
