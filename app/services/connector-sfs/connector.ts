@@ -940,7 +940,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   setZoomLobbyData(data, restored = false) {
     // This method is just for zoom lobby
-    // Saving and connecting to user's lobby when zoom lobby is connected
+    // Saving and connecting to user's lobby when server is connected
     data.forEach((tableName) => {
       if (tableName.includes('Lobby_ZOOM_')) {
         if (!restored) {
