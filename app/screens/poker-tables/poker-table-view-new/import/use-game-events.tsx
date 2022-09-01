@@ -1220,11 +1220,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           modals.commonMessage.current?.hide()
           modals.zoomBuyIn.current?.show(params.zoomBuyIn)
         }
-
+        const roomId = table.roomId
         const leaveSeatAction = () => {
-          if (!table.isAlive) return
-          table.quitLobby(gameState?.userSeatId)
-          modals.commonMessage.current?.hide()
+          try {
+            const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+            table.quitLobby(gameState?.userSeatId)
+            modals.commonMessage.current?.hide()
+          } catch (error) {
+            console.log('ERROR leaveSeatAction', error)
+          }
         }
         params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction
         params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction
