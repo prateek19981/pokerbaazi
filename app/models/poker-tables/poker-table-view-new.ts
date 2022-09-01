@@ -831,17 +831,21 @@ const pokerTableEventActions = (self) => ({
   },
 
   async joinSimilarTable () {
-    if (self.userKickedOut) {
-      return { navigateToLobby: true }
+    if (self.isZoom) {
+      if (self.userKickedOut) {
+        return { navigateToLobby: true }
+      } else {
+        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+        return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+          buyInAmount: zoomLobbyProperties.minBuyIn,
+          roomName: zoomLobbyProperties.lobbyName,
+          reJoin: false,
+          uniquePlayerId: null,
+          isJoinSimilar: true,
+        })
+      }
     } else {
-      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
-        buyInAmount: zoomLobbyProperties.minBuyIn,
-        roomName: zoomLobbyProperties.lobbyName,
-        reJoin: false,
-        uniquePlayerId: null,
-        isJoinSimilar: true,
-      })
+      return await self.c.joinSimilar()
     }
   },
 

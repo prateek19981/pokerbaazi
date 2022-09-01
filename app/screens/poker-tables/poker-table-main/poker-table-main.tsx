@@ -114,7 +114,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate('HomeTourney', { from: 'PokerTable' })
       } else if (gameState?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
-      } else if (gameState?.isZoomGame) {
+      } else if (table?.newGameEngine) {
         store.PokerTables.setJoinSimilarInProgress(true)
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
         store.PokerTables.setJoinSimilarInProgress(false)
