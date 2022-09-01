@@ -41,7 +41,6 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const events = useGameEvents(table, state, points, blocks, modals, sharedComponents)
   const tests = useGameTests(points, blocks, table)
 
-  console.log('PokerTableViewNew', roomId)
 
   const trackTableOpened = useCallback(() => {
 

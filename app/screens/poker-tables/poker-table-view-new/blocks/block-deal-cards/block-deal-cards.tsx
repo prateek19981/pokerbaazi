@@ -74,14 +74,13 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         point.points.spreadingTimeline,
       )
 
-      // const isOpen = isUserCurrent.value ? openingSelf.value : opening.value
-
       const offsetPointCards = interpolate(
         open.value,
         [0, 1],
         [
           DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
-          isUserCurrent.value * interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
+          // isUserCurrent.value * interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])+
+          interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
         ]
       )
 
@@ -178,20 +177,18 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const duration = DURATION.DEAL_CARDS_OPEN + DURATION.DEAL_CARDS_OPEN
 
-      openSeats.forEach(info => {
-
+      const promises = userSeats.map(async info => {
         const seat = seatValues[info.seatId]
+        const numberOfCards = info.cards.length
+        const numberOfBacks = info.cards.filter((card) => (card === 'CB')).length
 
         if (seat.open.value) return
 
-        if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) {
-          seat.isUserCurrent.value = 1
-        }
+        if (numberOfCards === numberOfBacks || seat.open.value) return
 
         seat.visible.value = 1
 
-        info.cards.forEach((card, index) => {
-
+        const update = () => info.cards.forEach((card, index) => {
           const cardId = info.seatId + index * points.numberOfSeats
           const cardRef = cardRefs.current[cardId]
           const point = points.seats[info.seatId]
@@ -205,6 +202,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           )
 
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
+          // cardRef.setCard(card)
         })
       })
 
@@ -218,9 +216,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             cardRef.setCard(card)
           })
         })
-      }
 
-      if (animation) {
+        seat.visible.value = 1
+
+        if (animation) {
+          await animateTiming(seat.open, 0.5, { duration }, update)
+          await animateTiming(seat.open, 1, { duration })
+          return null
+        }
 
         await Promise.all(openSeats.map(async (info) => {
           const seat = seatValues[info.seatId]
@@ -340,7 +343,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const percentage = handStrengthRefs.current[seatId]
       const seat = seatValues[seatId]
       if (!seat || !percentage || seat.open.value !== 1) return
-      await percentage.show(text, maxWinPercent, animation)
+
+      await percentage.show(text, !!seat.isUserCurrent.value, maxWinPercent, animation)
     },
 
     hidePercentage: async (animation = true) => {
