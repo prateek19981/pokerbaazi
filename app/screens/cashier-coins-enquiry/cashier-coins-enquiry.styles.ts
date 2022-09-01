@@ -21,7 +21,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DateContainer: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: colors.inverseWhiteBlackColor,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'space-between',

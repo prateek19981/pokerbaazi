@@ -280,9 +280,13 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
       if (this.parseString(user.userName) === sfsLoginDetails.username) {
         const userSeatedState: any = {}
+        const gameState: any = {}
+        gameState.removeChips = false
 
         userSeatedState.userSeated = true
         userSeatedState.timestamp = null
+
+        this.gameState.setState(gameState)
 
         this.fireAnimationEvent('table-user-seated', userSeatedState)
         this.fireAnimationEvent('table-shift-seats', shiftSeats)
@@ -318,6 +322,8 @@ async function processGameSeatInfo(this:RoomHandler, params) {
         gameState.isSitOut = false
         gameState.isFolded = false
         gameState.userSeatId = null
+        gameState.removeChips = false
+
         // gameState.gamePostBlind = false
         // gameState.showPostBlindCheckbox = false
 
