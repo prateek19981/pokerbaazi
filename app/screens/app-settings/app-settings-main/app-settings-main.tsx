@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useRef } from 'react'
 import { Alert, Linking, ScrollView, Text, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -11,10 +11,11 @@ import {
   IconAvatar,
   ScreenHeader,
   Switch,
+  PulsatingDot,
 } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { config } from '@config'
-import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Biometrics, deeplinkNavigate, images } from '@utils'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Biometrics, deeplinkNavigate, images, parseBool } from '@utils'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
@@ -27,6 +28,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
 
   const biometricsSwitchRef = useRef(store.BiometricsStore.isBiometricEnabled)
 
@@ -137,6 +139,20 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
                 />
               </CustomTouchableOpacity>
             )
+      case 'app-updates':
+        return (
+          <View style={styles.TabBarNudgeContainer}>
+            { parseBool(store?.AppUpdateStore?.updateInfo?.enabled) && isFocused
+              ? <PulsatingDot
+                dotColor={colors.palette.red4E}
+                pulseColor={colors.palette.red4E}
+                containerStyle={styles.TabBarNudge}
+              />
+              : null
+            }
+            <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
+          </View>
+        )
       default:
         return (
           <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
@@ -146,8 +162,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const RenderSettingsRow = ({ item, index, optionsLength }) => {
     const disabled = item.disabled
+    let title = item.title
     if (item.key === 'biometrics' && !biometricsConfig.enabled) {
       return null
+    } else if (item.key === 'app-updates' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled)) {
+      title = 'New Update Available'
     }
     return (
       <CustomTouchableOpacity
@@ -166,7 +185,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
             <View style={[styles.IconContainer, { backgroundColor: item.iconColor }]}>
               <CustomImage source={images[item.iconName]} style={styles.IconImage}/>
             </View>
-            <Text style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{item.title}</Text>
+            <Text style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{title}</Text>
           </View>
           {renderRightComponent(item)}
         </View>
@@ -208,9 +227,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       {
         userNickname && Device.isFull ? (
           <CardView style={styles.NeedHelpContainer}>
-            <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+            <CustomTouchableOpacity
+              hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
               style={styles.NeedHelp}
-              onPress={openChatBot}>
+              onPress={openChatBot}
+            >
               <Icon name={'more-help'} size={18} color={colors.palette.white} />
               <Text style={styles.LabelNeedHelp}>Chat with us</Text>
             </CustomTouchableOpacity>
