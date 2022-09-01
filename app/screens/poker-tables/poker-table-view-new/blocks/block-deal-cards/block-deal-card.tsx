@@ -2,8 +2,7 @@ import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref } f
 import Animated, { SharedValue, useAnimatedStyle, useSharedValue, interpolate, Extrapolate } from 'react-native-reanimated'
 
 import { cards, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-card.assets'
-import { styles, CARD_HEIGHT, CARD_WIDTH, DEAL_CARD_OFFSET_HORIZONTAL } from './block-deal-cards.styles'
-// import { Device } from '@utils'
+import { styles, CARD_HEIGHT, CARD_WIDTH, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
 import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
 import { StaticPoint } from '../../import/use-game-points'
 
@@ -23,8 +22,6 @@ export interface BlockDealCardProps {
   numberOfSeats: number
   position?: StaticPoint
   dealing: SharedValue<number>
-  opening: SharedValue<number>
-  openingSelf: SharedValue<number>
   seatOpen: SharedValue<number>
   seatBlackout: SharedValue<number>
   isUserCurrent: SharedValue<number>
@@ -41,10 +38,8 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     numberOfCards,
     numberOfSeats,
     dealing,
-    opening,
     seatOpen,
     seatBlackout,
-    openingSelf,
     isUserCurrent,
     position = { x: 0, y: 0 },
   } = props
@@ -73,9 +68,9 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
   const containerStyle = useAnimatedStyle(() => {
 
-    const open = (isUserCurrent.value ? openingSelf.value : opening.value) * seatOpen.value
+    const open = seatOpen.value
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
-    const scale = interpolate(open, [0, 0.5, 1], [0.4, 0, isUserCurrent.value ? 1.15 : 1], Extrapolate.CLAMP)
+    const scale = interpolate(open, [0, 0.5, 1], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
     const rotate = (open <= 0.5 ? dealAngle : 0)
     const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
     const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)

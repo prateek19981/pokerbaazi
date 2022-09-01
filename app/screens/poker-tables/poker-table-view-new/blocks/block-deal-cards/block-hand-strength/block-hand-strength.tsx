@@ -8,7 +8,7 @@ import { colors } from '@theme'
 import { AnimatedPoint } from '../../../import/use-game-points'
 import { getPointCoordinates } from '../../../import/use-game-points-native'
 import { Device } from '@utils'
-import { CARD_WIDTH, DEAL_CARD_OFFSET_HORIZONTAL } from '../block-deal-cards.styles'
+import { DEAL_CARD_OFFSET_HORIZONTAL } from '../block-deal-cards.styles'
 
 export interface BlockHandStrengthVars {
   visibilityProgress: SharedValue<number>,
@@ -16,7 +16,7 @@ export interface BlockHandStrengthVars {
 
 export interface BlockHandStrengthRef {
   reset: (animation?: boolean) => Promise<void>
-  show: (text: string, maxWinPercent?: boolean, animation?: boolean) => Promise<void>
+  show: (text: string, isUserCurrent: boolean, maxWinPercent?: boolean, animation?: boolean) => Promise<void>
   hide: (animation?: boolean) => Promise<void>
 }
 
@@ -57,7 +57,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       await animateTiming(visibilityProgress, 0, animation && { duration: DURATION.RESET })
     },
 
-    show: async (text: string, maxWinPercent = false, animation = true) => {
+    show: async (text: string, isUserCurrent = false, maxWinPercent = false, animation = true) => {
 
       const coords = getPointCoordinates(
         point.params.value,
@@ -67,11 +67,9 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
         point.points.spreadingTimeline,
       )
 
-      positionX.value = coords.translateX < 0
-        ? (numberOfCards * DEAL_CARD_OFFSET_HORIZONTAL) + (PERCENTAGE_WIDTH / 2) + (2 * Device.tableScale)
-        : coords.translateX === 0 && coords.translateY > 0
-          ? (PERCENTAGE_WIDTH + (3 * Device.tableScale)) * -1
-          : (PERCENTAGE_WIDTH) * -1
+      positionX.value = (coords.translateX <= 0
+        ? (numberOfCards * DEAL_CARD_OFFSET_HORIZONTAL) + (PERCENTAGE_WIDTH / 2)
+        : (PERCENTAGE_WIDTH * -1) + (2.5 * Device.tableScale)) + (2.5 * Device.tableScale * (isUserCurrent ? 1 : 0))
 
       percentageValue.value = text
       percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121

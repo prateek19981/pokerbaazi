@@ -99,8 +99,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
     try {
       const player = blocks.player?.current?.getByIndex(seatId)
 
-      if (!player.getVisibility()) return
-
       const playerSeat = player.getSeat()
       const playerStatus = player.getStatus()
 
@@ -112,8 +110,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         status = 'none'
       }
 
+      if (['none', 'empty', 'reserved'].includes(status)) {
+        // if ((currentUserSeatedRef.current && status === 'none') || gameState?.isTourney || gameState?.isZoomGame) {
+        //   playerSeat.setType('empty')
+        // }
+        playerSeat.setType(status, animate)
+
+        await playerSeat.setVisibility(true, animate)
+
+        return
+      }
+
       if (['fold', 'waitingForBlinds', 'sitOut'].includes(status)) {
-        await playerStatus.showBlackout(true, animate)
+        player.getVisibility() && await playerStatus.showBlackout(true, animate)
       } else {
         await playerStatus.showBlackout(false, animate)
       }
@@ -133,15 +142,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         await playerStatus.showSitout(false, animate)
       }
 
-      if (['none', 'empty', 'reserved'].includes(status)) {
-        if ((currentUserSeatedRef.current && status === 'none') || gameState?.isTourney || gameState?.isZoomGame) {
-          playerSeat.setType('empty')
-        } else {
-          playerSeat.setType(status, animate)
-        }
-
-        await playerSeat.setVisibility(true, animate)
-      } else if (['sitOut'].includes(status)) {
+      if (['sitOut'].includes(status) && player.getVisibility()) {
         await playerStatus.showSitout(true, animate)
       }
     } catch (error) {
