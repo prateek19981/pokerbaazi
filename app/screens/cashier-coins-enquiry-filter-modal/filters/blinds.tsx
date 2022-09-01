@@ -2,6 +2,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { View, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import DropDownPicker from 'react-native-dropdown-picker'
+import { FlatList } from 'react-native-gesture-handler'
 
 import { CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC } from "@utils"
@@ -70,6 +71,7 @@ const BlindsFilterComponent = observer(() => {
         listItemLabelStyle={styles.LabelText}
         ArrowUpIconComponent={() => <Icon name={'table-arrow-up'} color={colors.inverseBlackWhiteColor}/>}
         ArrowDownIconComponent={() => <Icon name={'table-arrow-down'} color={colors.inverseBlackWhiteColor}/>}
+        ScrollComponent={FlatList}
       />
     </>
   )

@@ -45,11 +45,11 @@ const CashierCoinsEnquiryComponent = observer(() => {
     setDatePickerVisible(type)
   }).current
 
-  const onViewAllFiltersPress = useRef(async () => {
+  const onViewAllFiltersPress = useRef(() => {
     setShowAllFilters(true)
   }).current
 
-  const onHideAllFilters = useRef(async () => {
+  const onHideAllFilters = useRef(() => {
     setShowAllFilters(false)
   }).current
 

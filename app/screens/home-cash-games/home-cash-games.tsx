@@ -143,11 +143,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     setRefreshing(false)
   }).current
 
-  const onViewAllFiltersPress = useRef(async () => {
+  const onViewAllFiltersPress = useRef(() => {
     setShowAllFilters(true)
   }).current
 
-  const onHideAllFilters = useRef(async () => {
+  const onHideAllFilters = useRef(() => {
     setShowAllFilters(false)
   }).current
 
