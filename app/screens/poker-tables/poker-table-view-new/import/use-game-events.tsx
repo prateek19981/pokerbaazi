@@ -121,7 +121,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         return
       }
 
-      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status)) {
+      if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(status)) {
         player.getVisibility() && await playerStatus.showBlackout(true, animate)
       } else {
         await playerStatus.showBlackout(false, animate)
@@ -141,8 +141,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
         await playerStatus.showSitout(false, animate)
       }
-
-      if (['sitOut'].includes(status) && player.getVisibility()) {
+      if (['sitOut', 'disconnected'].includes(status) && player.getVisibility()) {
         await playerStatus.showSitout(true, animate)
       }
     } catch (error) {
