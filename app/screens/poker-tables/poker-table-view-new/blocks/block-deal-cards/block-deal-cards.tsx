@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
-import Animated, { useSharedValue, withTiming, useAnimatedStyle, runOnJS, withSequence, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
+import Animated, { useSharedValue, useAnimatedStyle, interpolate, Easing } from 'react-native-reanimated'
 import { PlayerPoints } from '../../import/use-game-points'
 import { BlockDealCard, BlockDealCardRef, DeckType, CardType, ALL_DECKS, ALL_CARDS } from './block-deal-card'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
