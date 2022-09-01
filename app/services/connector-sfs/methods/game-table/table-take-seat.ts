@@ -10,11 +10,6 @@ async function takeSeatRequest(this:RoomHandler, seatId, buyinAmount) {
 }
 
 async function processTakeSeat(this:RoomHandler) {
-  const gameState = {
-    removeChips: true
-  }
-
-  this.gameState.setState(gameState)
 }
 
 export default {
