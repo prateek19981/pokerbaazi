@@ -4,23 +4,17 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BlindContainer: {
     paddingHorizontal: 16,
-    paddingTop: 24,
+    paddingTop: 15,
     height: "100%"
   } as ViewStyle,
 
-  BlindFromText: {
+  BlindsLabel: {
     fontSize: 14,
-    lineHeight: 17,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00
   } as TextStyle,
 
-  FromPickerContainer: {
-    maxHeight: 40,
-    marginTop: 8
-  } as ViewStyle,
-
   BlindToContainer: {
-    marginTop: 30,
+    marginTop: 20,
   } as ViewStyle,
 
   BlindToInactive: {
@@ -29,16 +23,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DropDownContentContainer: {
     borderWidth: 1,
-    maxHeight: 250,
+    maxHeight: 200,
     borderColor: isDark ? colors.palette.whiteEA : colors.palette.greyE9E,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E,
+    marginTop: 5
   } as ViewStyle,
 
   DropDownContainer: {
     borderWidth: 1,
     borderRadius: 2,
     borderColor: isDark ? colors.palette.whiteEA : colors.palette.greyE9E,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E,
+    paddingVertical: 5,
+    minHeight: 0,
+    marginTop: 5
   } as ViewStyle,
 
   ListItemContainer: {
@@ -48,12 +46,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LabelText: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor
+    color: colors.inverseBlackWhiteColor,
+    marginTop: 0,
   } as TextStyle,
 
   GameFormatContainer: {
-    paddingHorizontal: 18,
-    paddingTop: 24
+    paddingHorizontal: 10,
+    paddingTop: 15
   } as ViewStyle,
 
   DateFilterContainer: {
@@ -74,7 +73,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     paddingTop: 24,
-    backgroundColor: colors.inverseWhiteBlackColor
   } as ViewStyle,
 
   DateFromText: {

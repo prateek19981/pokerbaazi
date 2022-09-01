@@ -8,7 +8,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     justifyContent: 'flex-end',
-    paddingBottom: 10,
+  } as ViewStyle,
+
+  IconBack: {
+    height: 32,
+    width: 32,
   } as ViewStyle,
 
   ContentContainer: {
@@ -28,6 +32,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.headerColor,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
+    paddingTop: 0,
+    maxHeight: 70
   } as ViewStyle,
 
   FilterCategory: {
@@ -48,11 +54,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FooterContainer: {
-    height: 80,
     borderTopWidth: 1,
     borderColor: colors.palette.greyD3D,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingVertical: 20
   } as ViewStyle,
 
   ApplyButtonContainer: {

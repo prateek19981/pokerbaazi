@@ -2,14 +2,13 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomButton, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomButton, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { BlindsFilter, DateFilter, GameFormatFilter, GameTypeFilter } from './filters'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './cashier-coins-enquiry-filter-modal.styles'
-import { useNavigation } from '@react-navigation/native'
 
 export enum FILTERS {
   BLINDS = 'blinds',
@@ -80,11 +79,17 @@ export const FilterList = ({ filters = {}, selectedFilter = '', setSelectedFilte
   )
 }
 
-const CashierCoinsEnquiryFilterModalComponent = observer(() => {
-  const navigation = useNavigation()
+interface CashierCoinsEnquiryFilterModalProps {
+  isVisible: boolean
+  onModalClose: () => void
+}
+
+const CashierCoinsEnquiryFilterModalComponent = observer((props:CashierCoinsEnquiryFilterModalProps) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const { isVisible, onModalClose } = props
 
   const store = useStores()
   const { isLoadingCoinsEnquiry, filtersCount, filtersUpdated } = store.UserStore
@@ -115,7 +120,7 @@ const CashierCoinsEnquiryFilterModalComponent = observer(() => {
   }
 
   const onHideFilterModal = useRef(() => {
-    navigation.goBack()
+    onModalClose?.()
   }).current
 
   const onApplyFiltersPress = useRef(async () => {
@@ -139,14 +144,30 @@ const CashierCoinsEnquiryFilterModalComponent = observer(() => {
     </CustomTouchableOpacity>
   )
 
+  const getLeftComponent = () => (
+    <IconHeader
+      onPress={onModalClose}
+      icon={'header-cross'}
+      size={34}
+      color={colors.palette.white}
+      style={styles.IconBack}
+    />
+  )
+
   return (
-    <CustomTouchableOpacity activeOpacity={1} style={styles.Container} onPress={onHideFilterModal}>
+    <SwipeModal
+      isVisible={isVisible}
+      onBackdropPress={onModalClose}
+      onModalHide={onModalClose}
+      showHeader={false}
+      containerStyle={styles.Container}
+    >
       <View style={styles.ContentContainer}>
         <ScreenHeader
           title={'Filters'}
           rightComponent={getRightComponent()}
+          leftComponent={getLeftComponent()}
           containerStyle={styles.HeaderContainer}
-          isModal={true}
         />
           <View style={styles.FilterCategory}>
             <View style={styles.FilterListContainer}>
@@ -169,7 +190,7 @@ const CashierCoinsEnquiryFilterModalComponent = observer(() => {
             />
           </View>
       </View>
-    </CustomTouchableOpacity>
+    </SwipeModal>
   )
 })
 

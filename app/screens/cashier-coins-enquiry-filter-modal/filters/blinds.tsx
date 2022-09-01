@@ -49,26 +49,29 @@ const BlindsFilterComponent = observer(() => {
 
   }, [coinEnquiryBBList, blindsFrom])
 
-  const RenderPicker = ({ open, items, value, setOpen, setValue }) => (
-    <DropDownPicker
-      open={open}
-      value={value}
-      items={items}
-      setOpen={setOpen}
-      setValue={setValue}
-      showTickIcon={true}
-      closeOnBackPressed={true}
-      onClose={closeFilter}
-      closeAfterSelecting={true}
-      placeholderStyle={styles.LabelText}
-      dropDownContainerStyle={styles.DropDownContentContainer}
-      style={styles.DropDownContainer}
-      listItemContainerStyle={styles.ListItemContainer}
-      labelStyle={styles.LabelText}
-      listItemLabelStyle={styles.LabelText}
-      ArrowUpIconComponent={() => <Icon name={'table-arrow-up'} color={colors.inverseBlackWhiteColor}/>}
-      ArrowDownIconComponent={() => <Icon name={'table-arrow-down'} color={colors.inverseBlackWhiteColor}/>}
-    />
+  const RenderPicker = ({ label, open, items, value, setOpen, setValue }) => (
+    <>
+      <Text style={styles.BlindsLabel}>{label}</Text>
+      <DropDownPicker
+        open={open}
+        value={value}
+        items={items}
+        setOpen={setOpen}
+        setValue={setValue}
+        showTickIcon={true}
+        closeOnBackPressed={true}
+        onClose={closeFilter}
+        closeAfterSelecting={true}
+        placeholderStyle={styles.LabelText}
+        dropDownContainerStyle={styles.DropDownContentContainer}
+        style={styles.DropDownContainer}
+        listItemContainerStyle={styles.ListItemContainer}
+        labelStyle={styles.LabelText}
+        listItemLabelStyle={styles.LabelText}
+        ArrowUpIconComponent={() => <Icon name={'table-arrow-up'} color={colors.inverseBlackWhiteColor}/>}
+        ArrowDownIconComponent={() => <Icon name={'table-arrow-down'} color={colors.inverseBlackWhiteColor}/>}
+      />
+    </>
   )
 
   return (
@@ -76,33 +79,27 @@ const BlindsFilterComponent = observer(() => {
       {
         fromBlindsItems?.length
           ? (
-            <View>
-              <Text style={styles.BlindFromText}>From</Text>
-              <View style={styles.FromPickerContainer}>
-                <RenderPicker
-                  open={isFromActive}
-                  value={blindsFrom}
-                  items={fromBlindsItems}
-                  setOpen={() => setActiveFilter('blindsFrom')}
-                  setValue={(value) => onBlindSelected('blindsFrom', value())}
-                />
-            </View>
-          </View>
+            <RenderPicker
+              label={'From'}
+              open={isFromActive}
+              value={blindsFrom}
+              items={fromBlindsItems}
+              setOpen={() => setActiveFilter('blindsFrom')}
+              setValue={(value) => onBlindSelected('blindsFrom', value())}
+            />
             ) : null
       }
       {
         toBlindsItems.length ? (
           <View style={[styles.BlindToContainer, isFromActive ? styles.BlindToInactive : {}]}>
-            <Text style={styles.BlindFromText}>To</Text>
-            <View style={styles.FromPickerContainer}>
-              <RenderPicker
-                open={isToActive}
-                value={blindsTo}
-                items={toBlindsItems}
-                setOpen={() => setActiveFilter('blindsTo')}
-                setValue={(value) => onBlindSelected('blindsTo', value())}
-              />
-            </View>
+            <RenderPicker
+              label={'To'}
+              open={isToActive}
+              value={blindsTo}
+              items={toBlindsItems}
+              setOpen={() => setActiveFilter('blindsTo')}
+              setValue={(value) => onBlindSelected('blindsTo', value())}
+            />
           </View>
         ) : null
       }

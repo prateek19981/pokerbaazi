@@ -1,14 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 
+import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader } from '@components'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.styles'
-import { CheckBox, CustomTouchableOpacity, ScreenHeader } from '@components'
 
 const gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
@@ -33,12 +32,18 @@ const filterOptions = [
   'Game Type',
 ]
 
-export const HomeCashGamesFilterModal = observer(() => {
+interface HomeCashGamesFilterModalProps {
+  isVisible: boolean
+  onModalClose: () => void
+}
+
+export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModalProps) => {
   const store = useStores()
-  const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const { isVisible, onModalClose } = props
 
   const filter = store.HomeCashGamesGroupsStore.filterDetails
 
@@ -62,13 +67,13 @@ export const HomeCashGamesFilterModal = observer(() => {
   const [currentSection, setCurrentSection] = useState(0)
 
   const onSubmit = () => {
+    onModalClose?.()
     applyFilter(form)
-    navigation.goBack()
   }
 
   const onClear = () => {
+    onModalClose?.()
     resetFilter()
-    navigation.goBack()
   }
 
   const getNumSelectedFilters = (options = []) => {
@@ -246,18 +251,34 @@ export const HomeCashGamesFilterModal = observer(() => {
     </CustomTouchableOpacity>
   )
 
+  const getLeftComponent = () => (
+    <IconHeader
+      onPress={onModalClose}
+      icon={'header-cross'}
+      size={34}
+      color={colors.palette.white}
+      style={styles.IconBack}
+    />
+  )
+
   const getSelectedGameType = () => {
     return gameTypeFilterValues.find(({ key }) => form[key])?.title || ''
   }
 
   return (
-    <CustomTouchableOpacity activeOpacity={1} style={styles.Container} onPress={() => navigation.goBack()}>
+    <SwipeModal
+      isVisible={isVisible}
+      onBackdropPress={onModalClose}
+      onModalHide={onModalClose}
+      showHeader={false}
+      containerStyle={styles.Container}
+    >
       <View style={styles.ContentContainer}>
         <ScreenHeader
           title={'Filters'}
           rightComponent={getRightComponent()}
+          leftComponent={getLeftComponent()}
           containerStyle={styles.HeaderContainer}
-          isModal={true}
         />
 
         <View style={styles.FilterCategory}>
@@ -327,6 +348,6 @@ export const HomeCashGamesFilterModal = observer(() => {
           </View>
         </View>
       </View>
-    </CustomTouchableOpacity>
+    </SwipeModal>
   )
 })
