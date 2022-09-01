@@ -1211,29 +1211,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-rebuy-hide') {
         modals.rebuy?.current?.hide()
       } else if (event === 'table-common-message-show') {
-        // const topUpAction = () => {
-        //   modals.commonMessage?.current?.hide()
-        //   sharedComponents.topUp?.current?.show(gameState)
-        // }
-
-        // const zoomBuyIn = () => {
-        //   modals.commonMessage?.current?.hide()
-        //   modals.zoomBuyIn?.current?.show(params.zoomBuyIn)
-        // }
-
-        // const leaveSeatAction = () => {
-        //   if (table?.newGameEngine) {
-        //     (table as PokerTableViewNew).quitLobby()
-        //     modals.commonMessage?.current?.hide()
-        //   } else {
-        //     modals.commonMessage?.current?.hide()
-        //     // table.c.leaveSeat(gameState?.userSeatId)
-        //     (table as PokerTableView).c.leaveSeat()
-        //   }
-        // }
-        // params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction
-        // params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction
-        // modals.commonMessage?.current?.show(params.gameTableMessagesDetails)
         const topUpAction = () => {
           modals.commonMessage.current?.hide()
           sharedComponents.topUp.current?.show(gameState)
@@ -1245,6 +1222,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
 
         const leaveSeatAction = () => {
+          if (!table.isAlive) return
           table.quitLobby(gameState?.userSeatId)
           modals.commonMessage.current?.hide()
         }
