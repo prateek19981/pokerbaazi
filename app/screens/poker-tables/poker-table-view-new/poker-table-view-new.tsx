@@ -110,7 +110,6 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         // table.isReady &&
         // !table.isActive &&
         // !store.PokerTables.isJoinSimilarInProgress
-        table.isEventQueueEnabled &&
         table.isReady &&
         !state.isTableActive &&
         !store.PokerTables.isJoinSimilarInProgress
@@ -126,9 +125,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         // (table.lobbyId === 11 && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
         // (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
         (!table.isReady) ||
-        (table.isAnimationShiftSeats) ||
-        (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
-        (table.isEventQueueEnabled && (!state.isTableActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
+        // (table.isAnimationShiftSeats) ||
+        (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents"))
       ) {
         table.eventQueueManager.addEventToQueue(event, params)
       } else {

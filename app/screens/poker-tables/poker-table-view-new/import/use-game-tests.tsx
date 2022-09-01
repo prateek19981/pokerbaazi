@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import { Button } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import { Sentry } from '@services'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 
@@ -15,22 +16,11 @@ const styles = StyleSheet.create({
   TestContainer: {
     position: 'absolute',
     bottom: 130 * Device.tableScale,
-    // left: '50%',
-    // width: 240 * Device.tableScale,
-    // marginLeft: -100 * Device.tableScale,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 1001
   },
-
-  // TestRoomId: {
-  //   color: colors.palette.grey5C5,
-  //   textAlign: 'left',
-  //   width: 200,
-  //   lineHeight: 20,
-  //   fontSize: 9 * Device.tableScale,
-  // },
 
   TestButton: {
     alignItems: 'center',
@@ -111,7 +101,6 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
     const style = useAnimatedStyle(() => {
       return {
         backgroundColor: props.color,
-        // opacity: point.opacity.value,
         transform: [
           { translateX: coords.translateX },
           { translateY: coords.translateY },
@@ -160,6 +149,7 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
       table && table.setShiftSeats(2)
 
     } catch (err) {
+      console.log(`Shift Seats: ${JSON.stringify({ err })}`)
       Sentry.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
   }, [table])

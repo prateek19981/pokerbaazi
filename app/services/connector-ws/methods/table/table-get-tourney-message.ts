@@ -96,7 +96,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       if (isMultiDay && multiDayType === 1 && multiDayFinalLevel) {
         subMessage = translate(`tableTourneyMessages.multiDayLastLevel`)
       } else if (isMultiDay && multiDayType === 2) {
-        subMessage = (translate(`tableTourneyMessages.multiDayPlayersRemaining`).replace('__PLAYERS_LEFT__', multiDayPlayersRemaining)).replace('__PLAYERS_THRESHOLD__', multiDayPlayerThreshold)
+        subMessage = (translate(`tableTourneyMessages.multiDayPlayersRemaining`).replace('__PLAYERS_LEFT__', `${multiDayPlayersRemaining}`)).replace('__PLAYERS_THRESHOLD__', `${multiDayPlayerThreshold}`)
       }
 
       gameState.gameTableMessagesDetails.hideMessage = true
