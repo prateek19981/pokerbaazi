@@ -17,16 +17,17 @@ interface NudgeProps {
   onAction: () => void
   onClose: () => void
   containerStyle?: any
+  showDismissIcon?: boolean
 }
 
 export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
-  const { title, description, actionText, onAction, onClose, icon, containerStyle } = props
+  const { title, description, actionText, onAction, onClose, icon, containerStyle, showDismissIcon = true } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <View style={[styles.NudgeContainer, containerStyle]}>
+    <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={onAction} activeOpacity={0.9}>
       <View style={styles.NudgeWrapper}>
         <View style={styles.CenteredRow}>
           <CustomImage source={images[icon || 'image_payment_nudge_icon']} style={styles.NudgeImage}/>
@@ -36,14 +37,17 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
           <Text style={styles.PaymentNudgeDesc}>{description}</Text>
         </View>
         <View style={styles.CenteredRow}>
-          <CustomTouchableOpacity onPress={onAction} style={styles.RetryButtonContainer}>
+          <View style={styles.RetryButtonContainer}>
             <Text style={styles.RetryButtonText}>{actionText}</Text>
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>
-            <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
-          </CustomTouchableOpacity>
+          </View>
+          { showDismissIcon
+            ? <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>
+                <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
+              </CustomTouchableOpacity>
+            : null
+          }
         </View>
       </View>
-    </View>
+    </CustomTouchableOpacity>
   )
 }

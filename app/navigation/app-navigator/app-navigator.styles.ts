@@ -85,6 +85,15 @@ export const tabBarLabelStyle: TextStyle = {
   fontSize: 10,
   fontFamily: fonts.regular,
 }
+export const tabBarNudgeViewStyle: ViewStyle = {
+  width: 8,
+  height: 8,
+  borderRadius: 10,
+  backgroundColor: 'red',
+  position: 'absolute',
+  top: -3,
+  right: -10,
+}
 export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }
 export const iconBrightness: ViewStyle = {
   position: 'absolute',
