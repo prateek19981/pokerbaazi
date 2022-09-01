@@ -77,13 +77,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
+    paddingBottom: 20
+  } as ViewStyle,
+
+  IconBack: {
+    height: 32,
+    width: 32,
   } as ViewStyle,
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderWidth: 0,
-    borderColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingTop: 0,
+    maxHeight: 70
   } as ViewStyle,
 
   BackDropContainer: {
@@ -195,7 +202,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,

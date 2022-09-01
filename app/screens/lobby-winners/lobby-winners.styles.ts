@@ -97,6 +97,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TourneyDetailContainer: {

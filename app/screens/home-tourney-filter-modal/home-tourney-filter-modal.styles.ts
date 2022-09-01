@@ -196,7 +196,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,

@@ -21,7 +21,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DateContainer: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: colors.inverseWhiteBlackColor,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -36,6 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 15,
     color: colors.palette.grey70,
     marginBottom: 20,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CoinAccumulatedText: {
@@ -60,7 +60,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     color: colors.palette.grey8B,
     flex: 1,
-    textAlign: 'center'
+    textAlign: 'center',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   IconContainer: {
@@ -101,7 +102,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     textAlign: 'center',
     color: isDark ? colors.palette.greyB3 : colors.palette.grey8B,
-    lineHeight: 15
+    lineHeight: 15,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CoinsIcon: {
@@ -127,5 +129,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     color: isDark ? colors.palette.grey9E : colors.palette.blue04,
+    fontFamily: fonts.regular,
   }
 })

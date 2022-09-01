@@ -10,7 +10,7 @@ import { makeStyles } from './filter-buttons.styles'
 import { useTheme } from '@theme'
 
 const filters = [
-  { title: 'mySng', name: 'My Sit&Gos', key: 'mySng' },
+  { title: 'mySng', name: 'My Sit & Go`s', key: 'mySng' },
   { title: 'holdem', name: 'Hold\'em', key: 'holdem' },
   { title: 'plo', name: 'PLO', key: 'plo' },
   { title: 'lowBuyIn', name: 'Low (<= ₹100)', key: 'lowBuyIn' },

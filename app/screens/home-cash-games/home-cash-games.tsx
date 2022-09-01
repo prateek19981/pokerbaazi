@@ -15,6 +15,7 @@ import { FilterButtons } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
+import { HomeCashGamesFilterModal } from '../home-cash-games-filter-modal/home-cash-games-filter-modal'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
@@ -74,6 +75,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
+  const [showAllFilters, setShowAllFilters] = useState(false)
 
   const tooltipRef = useRef(null)
 
@@ -139,6 +141,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     setRefreshing(true)
     await fetchData()
     setRefreshing(false)
+  }).current
+
+  const onViewAllFiltersPress = useRef(() => {
+    setShowAllFilters(true)
+  }).current
+
+  const onHideAllFilters = useRef(() => {
+    setShowAllFilters(false)
   }).current
 
   const onBackButtonPress = async () => {
@@ -233,31 +243,35 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
-        {isCashGames ? (
-          <>
-            <ScreenHeader
-              rightComponent={getRightComponent()}
-              title={customProps.title}
-              showTitleDropDown
-              onBackButtonPress={onBackButtonPress}
-            />
-            <FilterButtons
-              filterDetails={filterDetails}
-              onPress={store.isNewServerFull ? showServerFullDialog : null}
-            />
-          </>
-        ) : null}
+        {
+          isCashGames ? (
+            <>
+              <ScreenHeader
+                rightComponent={getRightComponent()}
+                title={customProps.title}
+                showTitleDropDown
+                onBackButtonPress={onBackButtonPress}
+              />
+              <FilterButtons
+                filterDetails={filterDetails}
+                onPress={store.isNewServerFull ? showServerFullDialog : null}
+                onViewAllFiltersPress={onViewAllFiltersPress}
+              />
+            </>
+          ) : null
+        }
         <View style={styles.ListContainer}>
-          {isFailed ? (
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={images['image_no_internet']}
-              isLottie={false}
-              isImage={true}
-              onPress={fetchData}
-            />
-          ) : (
+          {
+            isFailed ? (
+              <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                lottieSource={images['image_no_internet']}
+                isLottie={false}
+                isImage={true}
+                onPress={fetchData}
+              />
+            ) : (
               <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
@@ -271,12 +285,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 banners={(listBanners && showBanners) ? listBanners : null}
                 activeLeaderboards={activeLeaderboards}
               />
-          )}
+            )
+          }
         </View>
+        <HomeCashGamesFilterModal isVisible={showAllFilters} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
-      {!isFetchingData &&
-        store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled &&
-        <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
+
+      {!isFetchingData && store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
 
     </View>
   )

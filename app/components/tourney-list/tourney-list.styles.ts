@@ -86,6 +86,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     marginTop: 2,
     color: colors.tournamentSectionHeaderTextColor,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   SectionHeaderRedirectionContainer: {
@@ -101,6 +102,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     marginRight: 8,
     color: isDark ? colors.palette.greyCC : colors.palette.greyD4D,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ShimmerPlaceholderContainer: {

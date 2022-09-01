@@ -1,6 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, InteractionManager, ScrollView, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedButton } from './animated-button'
@@ -23,15 +22,15 @@ const filters = [
 export interface FilterButtonsProps {
   filterDetails: any
   onPress: () => void | null
+  onViewAllFiltersPress: () => void | null
 }
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails, onPress } = props
+  const { filterDetails, onPress, onViewAllFiltersPress } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
-  const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
@@ -140,7 +139,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
         iconPosition="left"
         index={-1}
         numberOfFilters={totalFilterCount}
-        onPress={() => navigation.navigate('HomeCashGamesFilterModal')}
+        onPress={onViewAllFiltersPress}
       />
       <ScrollView showsHorizontalScrollIndicator={false} horizontal={true}>
         {filters.map((filter, index) => {

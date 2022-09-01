@@ -50,6 +50,7 @@ export const makeStyles = (colors, isDark) => StyleSheet.create({
     fontSize: 12,
     color: colors.palette.gray8C,
     marginTop: 6,
+    fontFamily: fonts.regular,
   },
 
   GroupIcon: {
