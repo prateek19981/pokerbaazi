@@ -74,8 +74,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         point.points.spreadingTimeline,
       )
 
-      // const isOpen = isUserCurrent.value ? openingSelf.value : opening.value
-
       const offsetPointCards = interpolate(
         open.value,
         [0, 1],
@@ -188,6 +186,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           seat.isUserCurrent.value = 1
         }
 
+        // seat.open.value = 0
         seat.visible.value = 1
 
         info.cards.forEach((card, index) => {
@@ -297,7 +296,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             return null
           }
           if (animation) {
-            // seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
             await animateTiming(seat.visible, 0, { duration }, end)
           } else {
             seat.visible.value = 0

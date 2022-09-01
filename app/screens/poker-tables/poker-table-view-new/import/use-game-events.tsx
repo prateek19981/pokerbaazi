@@ -104,8 +104,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
     try {
       const player = blocks.player?.current?.getByIndex(seatId)
 
-      if (!player.getVisibility()) return
-
       const playerSeat = player.getSeat()
       const playerStatus = player.getStatus()
 
@@ -117,8 +115,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         status = 'none'
       }
 
-      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status)) {
-        await playerStatus.showBlackout(true, animate)
+      if (['none', 'empty', 'reserved'].includes(status)) {
+        // if ((currentUserSeatedRef.current && status === 'none') || gameState?.isTourney || gameState?.isZoomGame) {
+        //   playerSeat.setType('empty')
+        // }
+        playerSeat.setType(status, animate)
+
+        await playerSeat.setVisibility(true, animate)
+
+        return
+      }
+
+      if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(status)) {
+        player.getVisibility() && await playerStatus.showBlackout(true, animate)
       } else {
         await playerStatus.showBlackout(false, animate)
       }
@@ -137,16 +146,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
         await playerStatus.showSitout(false, animate)
       }
-
-      if (['none', 'empty', 'reserved'].includes(status)) {
-        if ((currentUserSeatedRef.current && status === 'none') || gameState?.isTourney || gameState?.isZoomGame) {
-          playerSeat.setType('empty')
-        } else {
-          playerSeat.setType(status, animate)
-        }
-
-        await playerSeat.setVisibility(true, animate)
-      } else if (['sitOut'].includes(status)) {
+      if (['sitOut', 'disconnected'].includes(status) && player.getVisibility()) {
         await playerStatus.showSitout(true, animate)
       }
     } catch (error) {
@@ -1239,28 +1239,27 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.rebuy?.current?.hide()
       } else if (event === 'table-common-message-show') {
         const topUpAction = () => {
-          modals.commonMessage?.current?.hide()
-          sharedComponents.topUp?.current?.show(gameState)
+          modals.commonMessage.current?.hide()
+          sharedComponents.topUp.current?.show(gameState)
         }
 
         const zoomBuyIn = () => {
-          modals.commonMessage?.current?.hide()
-          modals.zoomBuyIn?.current?.show(params.zoomBuyIn)
+          modals.commonMessage.current?.hide()
+          modals.zoomBuyIn.current?.show(params.zoomBuyIn)
         }
-
+        const roomId = table.roomId
         const leaveSeatAction = () => {
-          if (table?.newGameEngine) {
-            (table as PokerTableViewNew).quitLobby()
-            modals.commonMessage?.current?.hide()
-          } else {
-            modals.commonMessage?.current?.hide()
-            // table.c.leaveSeat(gameState?.userSeatId)
-            (table as PokerTableView).c.leaveSeat()
+          try {
+            const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+            table.quitLobby(gameState?.userSeatId)
+            modals.commonMessage.current?.hide()
+          } catch (error) {
+            console.log('ERROR leaveSeatAction', error)
           }
         }
         params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction
         params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction
-        modals.commonMessage?.current?.show(params.gameTableMessagesDetails)
+        modals.commonMessage.current?.show(params.gameTableMessagesDetails)
       } else if (event === 'table-block-user') {
         modals.buyIn?.current?.hide()
         modals.commonMessage?.current?.show(params)

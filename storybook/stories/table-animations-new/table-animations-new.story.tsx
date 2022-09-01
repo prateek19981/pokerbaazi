@@ -225,8 +225,8 @@ export const NewTableAnimationStory = () => {
       const length = 2
       const ritLength = 2
       blocks.bankChips.current.updatePotsAmounts(animation, {
-        pots: new Array(length).fill(0).map((_, i) => Math.round((i + multiplier) * 1000)),
-        potsRit: new Array(ritLength).fill(0).map((_, i) => Math.round((i + multiplier) * 1000)),
+        pots: new Array(length).fill(0).map((_, i) => `${(i + multiplier) * 1}.10`),
+        potsRit: new Array(ritLength).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
       })
     }
 
@@ -234,7 +234,7 @@ export const NewTableAnimationStory = () => {
       timerIds.current.forEach(id => clearTimeout(id))
       Array(14).fill(0).forEach((_, id) => {
         const timerId = setTimeout(() => {
-          const pots = Array(Math.min(id, 7)).fill(0).map((_, i) => Math.round((i + 1) * 1000))
+          const pots = Array(Math.min(id, 7)).fill(0).map((_, i) => `${Math.round((i + 1) * 10.700)}.10`)
           blocks.bankChips.current.updatePotsAmounts(true, {
             pots,
             potsRit: id < 7 ? [] : Array(id % 7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
@@ -1322,21 +1322,21 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <StatusesUseCase/>
-            <PlayerUseCase/>
             <BankUseCase/>
             <DealCardsUseCase/>
+            <CardsHandStrengthUseCase/>
+            <StatusesUseCase/>
+            <PlayerUseCase/>
+            <PlayerHandStrengthUseCase/>
+
             <ResetUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
-            <OpenCardsUseCase/>
             <SeatsSpinUseCase/>
             <ChipsUseCase/>
-            <CardsHandStrengthUseCase/>
             <EmojiUseCase/>
-            <PlayerHandStrengthUseCase/>
             <ChatsBubbleUseCase/>
             <ThrowObjectUseCase/>
             <DealerUseCase/>

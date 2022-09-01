@@ -21,13 +21,13 @@ import {
 
 interface Seat {
   seatId: number
-  amount: number
+  amount: number | string
 }
 
 export interface BlockBankChipsRef {
   winChips: (animation: boolean, seats: Seat[], isRITWinner?: boolean) => Promise<void>
   collectChips: (animation: boolean, seats: { seatId: number}[]) => Promise<void>
-  updatePotsAmounts: (animation: boolean, amounts: { potsRit: number[]; pots: number[] }) => Promise<void>
+  updatePotsAmounts: (animation: boolean, amounts: { potsRit: Array<number | string>; pots: Array<number | string> }) => Promise<void>
   updateTotalPotAmount: (animation: boolean, totalPotAmount: number, hidePot?: boolean) => void
   reset: (animation: boolean) => Promise<void>
 }

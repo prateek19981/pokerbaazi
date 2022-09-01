@@ -147,7 +147,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
 
   const amountProps = useAnimatedProps(() => {
     return {
-      text: `${amountValue.value} `
+      text: `${Number(amountValue.value).toFixed(2).replace(/\.00$/, "")} `
     } as any
   }, [])
 
