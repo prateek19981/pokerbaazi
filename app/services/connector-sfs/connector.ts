@@ -843,7 +843,6 @@ export class SfsConnector extends SfSBaseConnector {
       const userJoinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
-          // TODO - refactor API
           serverRoomSetMap[serverAddress].forEach(({ roomName, miniGameTypeId, lobbyId }) => {
             const [address] = serverAddress.split(';')
             if (roomName && roomName.includes('Lobby_ZOOM_')) {
@@ -869,29 +868,32 @@ export class SfsConnector extends SfSBaseConnector {
       })
       this.emit('join-zoom-lobby', { userJoinedLobbies })
 
-      userJoinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
-        const result = {
-          zoomTable: null,
-          error: null,
-        }
-        const uniquePlayerId = Date.now()
-
-        result.zoomTable = {
-          uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
-          isSuccess: true,
-          lobbyId: table.lobbyId,
-          isZoom: false,
-          id: String(uniquePlayerId) + uuid(),
-          roomId: table.tableName,
-          serverAddress: table.serverAddress || '',
-          newGameEngine: true,
-          gameId: table.miniGameTypeId || 1,
-        }
-        this.fireLobbyDataEvent('zoom-go-to-table', result)
-      })
+      this.autoOpenTables(userJoinedTables)
 
     }
-    // this.emit('login_success', evtParams)
+  }
+
+  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number}>) {
+    joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
+      const result = {
+        zoomTable: null,
+        error: null,
+      }
+      const uniquePlayerId = Date.now()
+
+      result.zoomTable = {
+        uniquePlayerId,
+        isSuccess: true,
+        lobbyId: table.lobbyId,
+        isZoom: false,
+        id: String(uniquePlayerId) + uuid(),
+        roomId: table.tableName,
+        serverAddress: table.serverAddress || '',
+        newGameEngine: true,
+        gameId: table.gameId || 1,
+      }
+      this.fireLobbyDataEvent('zoom-go-to-table', result)
+    })
   }
 
   public closeExtraTables(zoomConfigId : string|number, userTables: any[]) {
