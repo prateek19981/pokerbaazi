@@ -241,7 +241,8 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
     }
     if (updateInfoResponse?.silentUpdate && type === 'modal') {
       update.downloadAndInstallSilently(store)
-    } else if (updateInfoResponse && !updateInfoResponse.networkError) {
+    }
+    if (updateInfoResponse && !updateInfoResponse.networkError) {
       store.AppUpdateStore.setUpdateInfo(updateInfoResponse)
     }
     store.AppUpdateStore.setCheckingUpdates(false)
@@ -249,7 +250,6 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
   }).current
 
   const onLaterPress = useCallback(async () => {
-    store.AppUpdateStore.setUpdateInfo(null)
     props.onUpdateLaterPress && props.onUpdateLaterPress()
   }, [])
 

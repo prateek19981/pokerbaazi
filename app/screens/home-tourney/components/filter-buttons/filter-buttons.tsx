@@ -23,11 +23,13 @@ const filters = [
 
 export interface FilterButtonsProps {
   filterOfTourney: any
+  onViewAllFiltersPress:()=>void
+
 }
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterOfTourney } = props
+  const { filterOfTourney, onViewAllFiltersPress } = props
 
   const totalFilterCount = filterOfTourney.numberOfFilters
 
@@ -112,7 +114,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             iconPosition="left"
             index={-1}
             numberOfFilters={totalFilterCount}
-            onPress={() => navigation.navigate('HomeTourneyFilterModal')}
+            onPress={onViewAllFiltersPress}
           />
           <ScrollView
             horizontal={true}

@@ -8,17 +8,26 @@ import { useTheme } from '@theme'
 
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 
-import { TabsProps } from './tabs.props'
 import { makeStyles } from './tabs.styles'
 
 const windowWidth = Device.screenWidth
+
+export interface TabsProps {
+  state?: any
+  descriptors?: any
+  navigation?: any
+  position?: any
+  tables?: any
+  setTables?: any
+  onViewAllFiltersPress: () => void
+}
 
 export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { state, descriptors, navigation, position } = props
+  const { state, descriptors, navigation, position, onViewAllFiltersPress } = props
 
   const TAB_WITH = windowWidth / state.routes.length
   const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
@@ -150,12 +159,12 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
             >
               {getTournamentTabIcon(index)}
               <Animated.Text style={[styles.TextStyle, { opacity }]}>{getTournamentTabLabel(index)}</Animated.Text>
-              <Animated.View style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]} />
+              <Animated.View style={[{ opacity: index ? 0 : 1, transform: [{ translateX }] }, styles.IndicatorStyle]} />
             </CustomTouchableOpacity>
           )
         })}
       </CardView>
-      <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} />
+      <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} onViewAllFiltersPress={onViewAllFiltersPress}/>
     </View>
   )
 }

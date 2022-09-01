@@ -27,6 +27,7 @@ import {
   trackCustomEventFirebase,
   trackScreenView,
   trackEventCleverTap,
+  parseBool,
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -48,6 +49,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
 
@@ -221,6 +223,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
   }
 
+  const updatePromptOnPress = () => {
+    navigation.navigate('AppSettingsUpdates')
+  }
+
+  const toggleUpdatePrompt = () => {
+    setShowUpdatePrompt(!showUpdatePrompt)
+  }
+
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -255,6 +265,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
               isHomeScreenLoaded={isLoaded}
               showFtdTile={showFtdTile}
               appLanguage={store.AppStateStore.appLanguage}
+              isNudgeVisible={showUpdatePrompt}
             />
             {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' ? (
               <Nudge
@@ -264,6 +275,17 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
                 onAction={onRetryFailedPayment}
                 onClose={store.PaymentStore.clearLastTransaction}
                 containerStyle={styles.NudgeContainer}
+              />
+            ) : null}
+            {showUpdatePrompt ? (
+              <Nudge
+                title={'A new update is available'}
+                description={`Check out what's new for you this week`}
+                actionText={'VIEW DETAILS'}
+                onAction={updatePromptOnPress}
+                onClose={toggleUpdatePrompt}
+                containerStyle={styles.UpdateNudgeContainer}
+                showDismissIcon={false}
               />
             ) : null}
           </>

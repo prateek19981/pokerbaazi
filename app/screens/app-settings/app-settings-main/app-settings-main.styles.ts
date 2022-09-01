@@ -196,4 +196,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PaddingBottom: {
     height: 200,
   } as ViewStyle,
+
+  TabBarNudgeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TabBarNudge: {
+    marginRight: 10,
+  } as ViewStyle,
 })

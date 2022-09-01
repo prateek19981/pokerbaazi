@@ -7,9 +7,10 @@ import { makeStyles } from './pulsating-dot.styles'
 
 export interface PulsatingDotProps {
   dotSize?: number,
-  dotColor?:number
+  dotColor?: string
   pulseSize?: number
-  pulseColor?: number
+  pulseColor?: string
+  containerStyle?: any
 }
 
 export const Dot: FunctionComponent<PulsatingDotProps> = (props) => {
@@ -17,7 +18,7 @@ export const Dot: FunctionComponent<PulsatingDotProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { dotSize = 6, dotColor = colors.palette.white, pulseSize = 12, pulseColor = colors.palette.white03 } = props
+  const { dotSize = 6, dotColor = colors.palette.white, pulseSize = 12, pulseColor = colors.palette.white03, containerStyle } = props
 
   const activeScaleValue = useRef(new Animated.Value(1)).current
 
@@ -64,7 +65,7 @@ export const Dot: FunctionComponent<PulsatingDotProps> = (props) => {
   }, [dotSize, dotColor])
 
   return (
-    <View style={styles.Container}>
+    <View style={[styles.Container, containerStyle]}>
       <View style={animatedStyle.dot} />
       <Animated.View style={animatedStyle.pulse as any} />
     </View>

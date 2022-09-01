@@ -132,5 +132,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NudgeContainer: {
     bottom: Device.isIOS ? Device.insetBottom + 44 : 58
-  } as ViewStyle
+  } as ViewStyle,
+
+  UpdateNudgeContainer: {
+    paddingRight: 10,
+    backgroundColor: isDark ? colors.palette.blackT85 : colors.palette.whiteT90,
+    bottom: Device.isIOS ? Device.insetBottom + 44 : 58
+  } as ViewStyle,
 })

@@ -41,6 +41,7 @@ import { privateTableConfig } from './private-table-config'
 import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
+import { emojiConfig } from './static-emoji-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -76,7 +77,8 @@ export const AppStaticConfigData = {
   privateTableConfig,
   tutorialConfig,
   tutorialUsersData,
-  myCareerConfig
+  myCareerConfig,
+  emojiConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -128,7 +130,8 @@ export const AppStaticConfigModel = types
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
-    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig)
+    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
+    emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -268,6 +271,8 @@ export const AppStaticConfigModel = types
           if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
 
           if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
+
+          if (data.emojiConfig) self.emojiConfig = data.emojiConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {

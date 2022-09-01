@@ -11,7 +11,7 @@ import { config } from '@config'
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import Preset from './poker-modal-player-details.presets'
+import { EmojiPreset } from './poker-modal-player-details.presets'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
@@ -83,18 +83,17 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const store = useStores()
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
-  const table = store.PokerTables.activeTable
 
   // Emojis Sorting
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
-  const emojis = [...Preset.lotties].sort(
+  const emojis = [...EmojiPreset.lotties].sort(
     (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`],
   )
   const [emojiData, setEmojiData] = useState(emojis)
 
   // Throwables Sorting
   const throwableClickCounter = useRef(store.PokerTables.throwableUsed.counter)
-  const throwables = [...Preset.throwingObjects].sort(
+  const throwables = [...EmojiPreset.throwingObjects].sort(
     (a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`],
   )
   const [throwableData, setThrowableData] = useState(throwables)
@@ -230,12 +229,12 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
     if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequent emojis to show in front in modal
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
-      setEmojiData([...Preset.lotties].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
+      setEmojiData([...EmojiPreset.lotties].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
     }
 
     if (throwableClickCounter.current !== store.PokerTables.throwableUsed.counter) { // Sorting out most frequent throwables to show in front in modal
       throwableClickCounter.current = store.PokerTables.throwableUsed.counter
-      setThrowableData([...Preset.throwingObjects].sort((a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`]))
+      setThrowableData([...EmojiPreset.throwingObjects].sort((a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`]))
     }
 
     const isOpponent = userSeatId !== seatId

@@ -8,7 +8,15 @@ import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 
 import { useStores } from '@models'
-import { Device, getBranchInstallParams, trackPokerSchoolEvent, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import {
+  Device,
+  getBranchInstallParams,
+  trackPokerSchoolEvent,
+  images,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  parseBool,
+} from '@utils'
 import { useTheme } from '@theme'
 import * as Screens from '@screens'
 
@@ -79,6 +87,16 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
             style={styles.rewardsTab} /></View>
         case 'footer-refer':
           return <View>{getRewardsIcon()}</View>
+        case 'footer-more':
+          return (
+            <View>
+              { parseBool(store?.AppUpdateStore?.updateInfo?.enabled)
+                ? <View style={styles.tabBarNudgeViewStyle} />
+                : null
+              }
+              <IconFooter icon={icon} active={focused} />
+            </View>
+          )
         default:
           return <IconFooter icon={icon} active={focused} />
       }

@@ -20,21 +20,27 @@ export const handleBranchDeeplink = (navigation, params, store) => {
         gameType: '',
         subGameType: '',
         signUpCode: '',
-        inviteCode: ''
+        inviteCode: '',
+        extraParams: {}
       }
     }
     branchDeepLinkItem.redirectionType = params.redirection_type
-    branchDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url ? params.redirection_url : ''
-    branchDeepLinkItem.redirectionParams.browserHeaderName = params.browser_header_name ? params.browser_header_name : 'PokerBaazi'
-    branchDeepLinkItem.redirectionParams.browserRedirection = params.external_url ? (params.external_url === '0' ? 'internal' : 'external') : 'external'
-    branchDeepLinkItem.redirectionParams.tournamentName = params.tournament_name ? params.tournament_name : 'Tournament'
-    branchDeepLinkItem.redirectionParams.tournamentId = params.tournament_id ? params.tournament_id : ''
-    branchDeepLinkItem.redirectionParams.tournamentServerId = params.server_id ? params.server_id : ''
-    branchDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url ? params.server_url : ''
-    branchDeepLinkItem.redirectionParams.gameType = params.game_type ? params.game_type : 'CASH'
-    branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type ? params.sub_game_type : '1'
-    branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code ? params.sign_up_code : ''
-    branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code ? params.invite_code : ''
+    branchDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url || ''
+    branchDeepLinkItem.redirectionParams.browserHeaderName = params.browser_header_name || 'PokerBaazi'
+    branchDeepLinkItem.redirectionParams.browserRedirection = params.external_url === '0' ? 'internal' : 'external'
+    branchDeepLinkItem.redirectionParams.tournamentName = params.tournament_name || 'Tournament'
+    branchDeepLinkItem.redirectionParams.tournamentId = params.tournament_id || ''
+    branchDeepLinkItem.redirectionParams.tournamentServerId = params.server_id || ''
+    branchDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url || ''
+    branchDeepLinkItem.redirectionParams.gameType = params.game_type || 'CASH'
+    branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type || '1'
+    branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code || ''
+    branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code || ''
+    try {
+      branchDeepLinkItem.redirectionParams.extraParams = params.extra_params ? JSON.parse(params.extra_params) : {}
+    } catch (error) {
+      Logger.warn(error, params.extra_params)
+    }
     if (
       (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) ||
       params.redirection_type === "WEBLINK" ||

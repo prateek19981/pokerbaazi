@@ -3,7 +3,7 @@ import { Animated, Easing } from 'react-native'
 import { CustomTouchableOpacity, LottieView } from '@components'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal-player-details.presets'
+import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
 
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
@@ -62,10 +62,10 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
 
   const showEmoji = useRef((emojiId, selfEmoji) => {
     hideEmoji()
-    const lottie = Preset.lotties.find(lottie => lottie.id === emojiId)
+    const lottie = EmojiPreset.lotties.find(lottie => lottie.id === emojiId)
     setEmojiSource({
-      lottieSource: lottie?.source || Preset.lotties[0].source,
-      stubImage: lottie?.image || Preset.lotties[0].image,
+      lottieSource: lottie?.source || EmojiPreset.lotties[0].source,
+      stubImage: lottie?.image || EmojiPreset.lotties[0].image,
       selfEmoji,
     })
 
