@@ -1,7 +1,7 @@
 import { images } from '@utils'
 import { Emoji, ThrowingEmoji } from './assets/emoji-lotties'
 
-export default {
+export const EmojiPreset = {
   lotties: [
     { source: Emoji.lottie0, image: images['emoji_image_0'], id: 0 },
     { source: Emoji.lottie1, image: images['emoji_image_1'], id: 1 },
