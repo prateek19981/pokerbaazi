@@ -50,7 +50,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
   const shiftSeats = useCallback(async (seatId: number, animation = true) => {
 
-    console.log(`===== SHIFT-SEATS: seatId=${seatId}`)
+    // console.log(`===== SHIFT-SEATS: seatId=${seatId}`)
 
     try {
 
@@ -70,6 +70,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       console.log(`Shift Seats: ${JSON.stringify({ err })}`)
       Sentry.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
+
   }, [table])
 
   const updateBorder = async (seatId: number, notes = [], username = '', userId?: number, animation = true) => {
@@ -289,8 +290,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
     // console.log(`[${table.roomId}] ${table.isActive} ${table.forceActive} \n`)
 
-    const ttt = Date.now()
-    console.log(`S ${event}`)
+    // const ttt = Date.now()
+    // console.log(`S ${event}`)
 
     if (!table.isAlive) return
 
@@ -324,7 +325,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         if (params.isZoomGame && params.isDummyTable) {
           const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
 
-          console.log('===== table-init+zoom / SHIFT-SEATS ')
+          // console.log('===== table-init+zoom / SHIFT-SEATS ')
           // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
           shiftSeats(shiftSeatId)
 
@@ -370,7 +371,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         // Set player seat rotation.
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
-        console.log('===== table-init+cash / SHIFT-SEATS: ')
+        // console.log('===== table-init+cash / SHIFT-SEATS: ')
         // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
         shiftSeats(shiftSeatId)
 
@@ -729,7 +730,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         )
       } else if (event === 'table-player-init-clear') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
-        console.log('===== table-player-init-clear / SHIFT-SEATS: ')
+        // console.log('===== table-player-init-clear / SHIFT-SEATS: ')
         // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
         shiftSeats(shiftSeatId)
 
@@ -794,7 +795,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         if (params.previousUserSeatId !== null) {
           const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
-          console.log('===== table-zoom-players-show / SHIFT-SEATS: ')
+          // console.log('===== table-zoom-players-show / SHIFT-SEATS: ')
           // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
           shiftSeats(shiftSeatId)
 
@@ -1034,7 +1035,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       } else if (event === 'table-shift-seats') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
-        console.log('===== table-shift-seats / SHIFT-SEATS: ', shiftSeatId, gameState.userSeatId)
+        // console.log('===== table-shift-seats / SHIFT-SEATS: ', shiftSeatId, gameState.userSeatId)
         // if (shiftSeatId >= 0 && shiftSeatId !== gameState.userSeatId)
         shiftSeats(shiftSeatId, table.isActive)
       } else if (event === 'table-player-hand-strength-show') {
@@ -1365,8 +1366,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
 
-    console.log(`E ${event}: `, Date.now() - ttt)
-    console.log(``)
+    // console.log(`E ${event}: `, Date.now() - ttt)
+    // console.log(``)
 
   }, [table, gameState])
 

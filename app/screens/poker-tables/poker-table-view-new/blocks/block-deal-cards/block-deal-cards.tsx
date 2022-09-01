@@ -79,7 +79,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         [0, 1],
         [
           DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
-          isUserCurrent.value * interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
+          interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
         ]
       )
 
@@ -103,11 +103,11 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     dealCards: async (animation, userSeats = [], userCurrentSeatId, onFinished) => {
 
-      console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
+      // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
       const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
 
-      console.log('  dealCards/seatIds: ', seatIds)
+      // console.log('  dealCards/seatIds: ', seatIds)
 
       if (!seatIds.length) return null
 
@@ -163,14 +163,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     openCards: async (animation = true, userSeats = [], userCurrentSeatId = -1, onFinished) => {
 
-      console.log('  openCards/userSeats: ', userSeats, userCurrentSeatId)
+      // console.log('  openCards/userSeats: ', userSeats, userCurrentSeatId)
 
       const openSeats = userSeats.reduce((total, info) => {
         const length = info.cards.filter(card => card !== 'CB').length
         return !length ? total : total.concat({ cards: info.cards, seatId: info.seatId })
       }, [])
 
-      console.log('  openCards/openSeats: ', openSeats, !openSeats.length ? '===== RETURN' : 'opening...')
+      // console.log('  openCards/openSeats: ', openSeats, !openSeats.length ? '===== RETURN' : 'opening...')
 
       if (!openSeats.length) return
 
@@ -283,7 +283,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     reset: async (animation = true) => {
 
-      console.log('  reset/animation: ', animation)
+      // console.log('  reset/animation: ', animation)
 
       const duration = DURATION.RESET
       await Promise.all(
