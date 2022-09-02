@@ -13,7 +13,6 @@ export const styles = StyleSheet.create({
 
   Container: {
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
-    paddingHorizontal: 1.5 * Device.tableScale,
   },
 
   Badge: {
@@ -25,6 +24,10 @@ export const styles = StyleSheet.create({
     borderRadius: 2 * Device.tableScale,
     alignSelf: 'flex-start',
     width: 'auto',
+    left: 0.75 * Device.tableScale,
+    // right: 2 * Device.tableScale,
+    borderColor: colors.palette.white,
+    borderWidth: 0.5 * Device.tableScale,
   },
 
   NoteIndicator: {
@@ -81,7 +84,7 @@ export const styles = StyleSheet.create({
 
   BadgeAllIn: { backgroundColor: colors.palette.redA8, color: colors.palette.white },
   BadgeRaise: { backgroundColor: colors.palette.orangeD3, color: colors.palette.white },
-  BadgeFold: { backgroundColor: colors.palette.green36, color: colors.palette.black21 },
+  BadgeFold: { backgroundColor: colors.palette.green36, color: colors.palette.black21, borderColor: colors.palette.black21, },
   BadgeCall: { backgroundColor: colors.palette.green4C, color: colors.palette.white },
   BadgeCheck: { backgroundColor: colors.palette.green4C, color: colors.palette.white },
   BadgeStraddle: { backgroundColor: colors.palette.blueC9, color: colors.palette.white },

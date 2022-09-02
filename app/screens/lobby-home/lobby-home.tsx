@@ -1,7 +1,8 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState, memo } from 'react'
 import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
+// import { observer } from 'mobx-react-lite'
+import { autorun } from 'mobx'
 
 import {
   AudioPlayerComponent,
@@ -39,7 +40,7 @@ export interface LobbyHomeProps {
   toolTip?: boolean
 }
 
-export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
+export const LobbyHome: FunctionComponent<LobbyHomeProps> = memo(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
@@ -97,18 +98,23 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   )
 
   useEffect(() => {
-    if (isFocused) {
-      getRequiredDetails(isInitialDataFetched.current)
-      isInitialDataFetched.current = true
-    }
-  }, [isFocused])
 
-  useEffect(() => {
-    StatusBar.setBarStyle(isFocused ? (isDark ? 'light-content' : 'dark-content') : 'light-content', false)
-  }, [isFocused, isDark])
+    const disposer1 = autorun(() => {
+      (async (_) => {
+        if (isFocused) {
+          getRequiredDetails(isInitialDataFetched.current)
+          isInitialDataFetched.current = true
+        }
+      })(`${isFocused}`)
+    })
 
-  useEffect(() => {
-    (async () => {
+    const disposer2 = autorun(() => {
+      (async (_) => {
+        StatusBar.setBarStyle(isFocused ? (isDark ? 'light-content' : 'dark-content') : 'light-content', false)
+      })(`${isFocused},${isDark}`)
+    })
+
+    ;(async () => {
       store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -145,6 +151,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     })()
 
     return () => {
+      disposer1()
+      disposer2()
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
   }, [])
