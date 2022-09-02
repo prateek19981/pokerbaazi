@@ -56,11 +56,13 @@ export const styles = StyleSheet.create({
   },
 
   AofContainer: {
-    display: 'none',
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
     alignItems: 'center',
     flexDirection: 'row',
+    display: 'flex',
+    pointerEvents: 'auto',
+    position: 'absolute'
   },
 
   AofSubContainer: {
