@@ -2,14 +2,17 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
+
 export const styles = StyleSheet.create({
   EmojiContainer: {
     alignItems: 'center',
+    width: (Device.screenWidth - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)) / 4,
   },
 
   EmojiColumnContainer: {
-    justifyContent: "space-between",
-    paddingHorizontal: 8,
+    justifyContent: "flex-start",
+    paddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL,
   },
 
   PlayerIconStyle: {
