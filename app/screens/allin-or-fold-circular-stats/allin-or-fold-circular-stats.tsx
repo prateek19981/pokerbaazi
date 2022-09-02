@@ -10,7 +10,7 @@ interface AllinOrFoldStatsProps {
    stats: Array<any>
 }
 
-export const AllinOrFoldCircularStats = observer( ( props: AllinOrFoldStatsProps ) => {
+export const AllinOrFoldCircularStats = observer((props: AllinOrFoldStatsProps) => {
   const { stats } = props
 
   return (
@@ -19,9 +19,9 @@ export const AllinOrFoldCircularStats = observer( ( props: AllinOrFoldStatsProps
         <View key={index} style={styles.StatContainer}>
           <Text style={styles.TitleText}>{stat.title}</Text>
           <CircularProgress
-            size={54}
+            size={27}
             width={5}
-            fill={stat.value}
+            value={stat.value}
             renderCap={() => (
               <View style={styles.ValueContainer}>
                 <Text style={styles.ValueText}>{`${stat.value}%`}</Text>

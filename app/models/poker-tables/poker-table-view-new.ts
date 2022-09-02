@@ -800,7 +800,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async reJoinTable() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
 
       if (self.sitOutAmount === 0 || self.userKickedOut) {
@@ -831,22 +831,26 @@ const pokerTableEventActions = (self) => ({
   },
 
   async joinSimilarTable () {
-    if (self.userKickedOut) {
-      return { navigateToLobby: true }
+    if (self.isZoom) {
+      if (self.userKickedOut) {
+        return { navigateToLobby: true }
+      } else {
+        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+        return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+          buyInAmount: zoomLobbyProperties.minBuyIn,
+          roomName: zoomLobbyProperties.lobbyName,
+          reJoin: false,
+          uniquePlayerId: null,
+          isJoinSimilar: true,
+        })
+      }
     } else {
-      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
-        buyInAmount: zoomLobbyProperties.minBuyIn,
-        roomName: zoomLobbyProperties.lobbyName,
-        reJoin: false,
-        uniquePlayerId: null,
-        isJoinSimilar: true,
-      })
+      return await self.c.joinSimilar()
     }
   },
 
   async getProfitLossDetails() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -855,7 +859,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getUserStatistics() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -864,7 +868,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getGameHandHistory() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -873,7 +877,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async userSitOut(doSitOut, sitOutType) {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
     } else {

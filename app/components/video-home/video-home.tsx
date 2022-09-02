@@ -1,16 +1,17 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import Video from 'react-native-video'
+
+import { images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, Logger, Device } from '@utils'
 import { useTheme } from '@theme'
+import { useStores } from '@models'
+
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage } from '../custom-image'
+
 import { VideoHomeProps } from './video-home.props'
 import { makeStyles } from './video-home.style'
-import { Logger } from '@baazi-games/rn-services-logger/index'
-import Video from 'react-native-video'
-import { useStores } from '@models'
-import { Device } from '@baazi-games/rn-utils-device'
-import { CustomImage } from '../custom-image'
-import { images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 export const VideoHome: FunctionComponent<VideoHomeProps> = observer(() => {
 
