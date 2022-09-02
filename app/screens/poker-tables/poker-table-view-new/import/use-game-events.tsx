@@ -467,12 +467,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setUsername(user.username)
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
-            return Promise.all([
+            return player.getSeat().setVisibility(false, table.isActive).then(() => Promise.all([
               updateBorder(user.seatId, gameState.userNotes, user.username, user.userId, table.isActive),
-              player.getSeat().setVisibility(true, table.isActive),
               player.setVisibility(true, table.isActive),
               statusUpdate(user.seatId, user.state, table.isActive),
-            ])
+            ]))
           })
 
           Promise.all(promise)
@@ -672,12 +671,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         player.setUsername(joinSeat.username)
         player.setBalance(joinSeat.stake)
         player.setAvatar(joinSeat.avatarId)
-        Promise.all([
-          updateBorder(joinSeat.seatId, gameState.userNotes, joinSeat.username, joinSeat.userId, false),
-          player.getSeat().setVisibility(false, table.isActive),
-          player.setVisibility(true, table.isActive),
-          statusUpdate(joinSeat.seatId, joinSeat.state, table.isActive),
-        ])
+        player.getSeat().setVisibility(false, table.isActive).then(() => {
+          Promise.all([
+            updateBorder(joinSeat.seatId, gameState.userNotes, joinSeat.username, joinSeat.userId, false),
+            player.setVisibility(true, table.isActive),
+            statusUpdate(joinSeat.seatId, joinSeat.state, table.isActive),
+          ])
+        })
         table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
@@ -835,12 +835,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setUsername(user.username)
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
-            return Promise.all([
+            player.getSeat().setVisibility(false, table.isActive).then(() => Promise.all([
               updateBorder(user.seatId, gameState.userNotes, user.username, user.userId, table.isActive),
               statusUpdate(user.seatId, user.state, table.isActive),
-              player.getSeat().setVisibility(false, table.isActive),
               player.setVisibility(true, table.isActive),
-            ])
+            ]))
           })
         )
 
