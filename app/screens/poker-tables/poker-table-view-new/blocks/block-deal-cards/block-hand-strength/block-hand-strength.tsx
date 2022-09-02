@@ -58,7 +58,6 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
     },
 
     show: async (text: string, isUserCurrent = false, maxWinPercent = false, animation = true) => {
-
       const coords = getPointCoordinates(
         point.params.value,
         point.points.seatShiftActual,
@@ -73,6 +72,8 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
 
       percentageValue.value = text
       percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121
+
+      if (visibilityProgress.value === 1) return
       await animateTiming(visibilityProgress, 1, animation && { duration: DURATION.PERCENTAGE_SHOW })
 
     },

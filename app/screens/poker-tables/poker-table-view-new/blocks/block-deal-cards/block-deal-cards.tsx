@@ -299,7 +299,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     showPercentage: async (seatId, text, maxWinPercent, animation = true) => {
       const percentage = handStrengthRefs.current[seatId]
       const seat = seatValues[seatId]
-      if (!seat || !percentage || seat.open.value !== 1) return
+      if (!seat || !percentage || seat.open.value === 0) return
 
       await percentage.show(text, !!seat.isUserCurrent.value, maxWinPercent, animation)
     },

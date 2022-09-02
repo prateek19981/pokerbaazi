@@ -828,7 +828,7 @@ export const NewTableAnimationStory = () => {
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (point, seatIndex) => {
-        await blocks.dealCards.current.showPercentage(seatIndex, `10%`, false)
+        await blocks.dealCards.current.showPercentage(seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random() * 1))
       })
     }
     const hide = () => {
@@ -1328,7 +1328,6 @@ export const NewTableAnimationStory = () => {
             <StatusesUseCase/>
             <PlayerUseCase/>
             <PlayerHandStrengthUseCase/>
-
             <ResetUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>

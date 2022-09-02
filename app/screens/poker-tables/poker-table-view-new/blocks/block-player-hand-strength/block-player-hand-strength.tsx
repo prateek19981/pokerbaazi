@@ -8,6 +8,7 @@ import { DURATION_TYPE } from '../../poker-table-view-new.config'
 export interface BlockPlayerHandStrengthRef {
   show: (handStrength: string, animated: boolean) => Promise<void>
   hide: (animated: boolean) => Promise<void>
+  reset: (animation?: boolean) => Promise<void>
 }
 
 export interface BlocPlayerHandStrengthProps {
@@ -49,6 +50,11 @@ export const BlockPlayerHandStrength: React.FunctionComponent<BlocPlayerHandStre
       inputValue.value = `0`
     },
 
+    reset: async (animation = true) => {
+      if (visibility.value === 0) return
+      await animateTiming(visibility, 0, animation && { duration: DURATION.RESET })
+      inputValue.value = `0`
+    },
   }))
 
   return (

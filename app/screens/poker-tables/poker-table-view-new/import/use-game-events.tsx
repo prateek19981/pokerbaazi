@@ -551,6 +551,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           blocks.bankChips?.current?.reset(shouldAnimate),
           blocks.rit?.current?.reset(shouldAnimate),
           blocks.timing?.current?.getByIndex().reset(shouldAnimate),
+          blocks.handStrength?.current?.reset(shouldAnimate),
           Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimate))),
           Promise.all(blocks.player?.current?.getAll().map(async (player) => {
             const status = player.getStatus()
@@ -1019,6 +1020,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-rit-hide') {
         await blocks.rit?.current?.hide(table.isActive)
       } else if (event === 'table-win-percentage') {
+
         const winPercentagesInfo = {}
         if (table?.newGameEngine) {
           for (const seatId in params.winPercentages) {
@@ -1034,12 +1036,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         let largest = 0
         let maxWinPercentSeatId = ''
         const counts = {}
-        Object.keys(winPercentagesInfo).forEach((seatID) => {
-          if (largest < Number(winPercentagesInfo[seatID])) {
-            largest = Number(winPercentagesInfo[seatID])
-            maxWinPercentSeatId = seatID
+        Object.keys(winPercentagesInfo).forEach((seatId) => {
+          if (largest < Number(winPercentagesInfo[seatId])) {
+            largest = Number(winPercentagesInfo[seatId])
+            maxWinPercentSeatId = seatId
           }
-          counts[winPercentagesInfo[seatID]] = (counts[winPercentagesInfo[seatID]] || 0) + 1
+          counts[winPercentagesInfo[seatId]] = (counts[winPercentagesInfo[seatId]] || 0) + 1
         })
         if (maxWinPercentSeatId && counts[winPercentagesInfo[maxWinPercentSeatId]] > 1) {
           maxWinPercentSeatId = ''
@@ -1047,7 +1049,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         await Promise.all(
           points.seats.map(async (point, seatIndex) => {
             if (winPercentagesInfo[seatIndex]) {
-              await blocks.dealCards?.current?.showPercentage(seatIndex, `${winPercentagesInfo[seatIndex]}%`, Number(maxWinPercentSeatId) === seatIndex, table.isActive)
+              const color = Number(maxWinPercentSeatId) === seatIndex
+              const text = `${winPercentagesInfo[seatIndex]}%`
+              await blocks.dealCards?.current?.showPercentage(seatIndex, text, color, table.isActive)
             }
           })
         )
