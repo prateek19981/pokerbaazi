@@ -118,7 +118,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       if (['none', 'empty', 'reserved'].includes(status)) {
         // if ((currentUserSeatedRef.current && status === 'none') || gameState?.isTourney || gameState?.isZoomGame) {
-        //   playerSeat.setType('empty')
+        //   playerSeat.setType(animate, 'empty')
         // }
         playerSeat.setType(animate, status)
 
@@ -178,7 +178,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
   const setPlayerSeatEmpty = (showEmpty: boolean) => {
     blocks.player?.current?.getAll().forEach((player) => {
-      player.getSeat().setType(showEmpty ? 'empty' : 'none')
+      player.getSeat().setType(false, showEmpty ? 'empty' : 'none')
     })
   }
 
@@ -296,9 +296,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
     if (!table.isAlive) return
 
     try {
+
       const theme = store.PokerTables.pokerTableSettings.currentTheme
-      const syncTable = false
-      const prvHandId = gameState?.gameHandId
+
+      const shouldAnimate = table.isActive
+
+      // const syncTable = false
+      // const prvHandId = gameState?.gameHandId
 
       // const time = params.timestamp ? Date.now() - params.timestamp : null
       // QUEUED EVENTS FROM THE MODEL:
@@ -327,7 +331,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
           // console.log('===== table-init+zoom / SHIFT-SEATS ')
           // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-          shiftSeats(true, shiftSeatId)
+          shiftSeats(false, shiftSeatId)
 
           // Formatting users balances
           const seats = params.userSeats.map(user => {
@@ -336,21 +340,23 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           })
           // blocks.commonValues?.current?.setZoomGame(params.isZoomGame)
           // blocks.player?.current?.init(null, seats, gameState.userNotes, true)
+
           if (
             currentUserSeatedRef.current ||
-          gameState?.isTourney ||
-          gameState?.isZoomGame
+            gameState?.isTourney ||
+            gameState?.isZoomGame
           ) {
             setPlayerSeatEmpty(true)
           } else {
             setPlayerSeatEmpty(false)
           }
+
           Promise.all([
             ...points.seats.map(async (_, seatId) => {
               if (!seats.find(user => user.seatId === seatId)) {
                 const player = blocks.player?.current?.getByIndex(seatId)
                 await player.setVisibility(false, false)
-                await player.getSeat().setVisibility(true, false)
+                await player.getSeat().setVisibility(false, true)
               }
             }),
             ...seats.map(user => {
@@ -359,8 +365,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               player.setBalance(user.stake)
               player.setAvatar(user.avatarId)
               return Promise.all([
-                player.getSeat().setVisibility(true, false),
-                player.setVisibility(true, false),
+                player.getSeat().setVisibility(false, true),
+                player.setVisibility(false, true),
                 statusUpdate(false, user.seatId, user.state),
               ])
             })
@@ -373,7 +379,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
         // console.log('===== table-init+cash / SHIFT-SEATS: ')
         // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-        shiftSeats(true, shiftSeatId)
+        shiftSeats(false, shiftSeatId)
 
         // Formatting users balances
         const seats = params.userSeats.map(user => {
@@ -409,7 +415,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         if (gameState?.isTourney) {
           modals.bounty?.current?.setTournamentName(params.gameName)
           Promise.all([
-            ...blocks.bountyChips?.current?.getAll().map((chip) => chip.hide()) as any,
+            // ...blocks.bountyChips?.current?.getAll().map((chip) => chip.hide()) as any,
             ...blocks.player?.current?.getAll().map((player) => player.getBountyChip().hide()) as any
           ])
         }
@@ -422,13 +428,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
           if (table.c?.previousUserSeatId !== null) {
+
             // Already shifting table position above
             // blocks.player?.current?.hide(null, table.c?.previousUserSeatId)
             // blocks.player?.current?.show(null, currentUserData, gameState.userNotes)
+
             if (
               currentUserSeatedRef.current ||
-            gameState?.isTourney ||
-            gameState?.isZoomGame
+              gameState?.isTourney ||
+              gameState?.isZoomGame
             ) {
               setPlayerSeatEmpty(true)
             } else {
@@ -438,7 +446,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             const previousPlayer = blocks.player?.current?.getByIndex(table.c?.previousUserSeatId)
             Promise.all([
               previousPlayer.setVisibility(false, false),
-              previousPlayer.getSeat().setVisibility(true, false),
+              previousPlayer.getSeat().setVisibility(false, true),
             ])
 
             const player = blocks.player?.current?.getByIndex(currentUserData.seatId)
@@ -448,7 +456,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             Promise.all([
               updateBorder(false, currentUserData.seatId, gameState.userNotes, currentUserData.username, currentUserData.userId),
               player.getSeat().setVisibility(false, false),
-              player.setVisibility(true, false),
+              player.setVisibility(false, true),
               statusUpdate(false, currentUserData.seatId, currentUserData.state),
             ])
           }
@@ -462,31 +470,36 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             setPlayerSeatEmpty(true)
           }
 
-          const promise = _seats.map(user => {
+          Promise.all(_seats.map(user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
             player.setUsername(user.username)
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
-            return player.getSeat().setVisibility(table.isActive, true).then(() => Promise.all([
-              updateBorder(table.isActive, user.seatId, gameState.userNotes, user.username, user.userId),
-              player.setVisibility(table.isActive, true),
-              statusUpdate(table.isActive, user.seatId, user.state),
-            ]))
-          })
-
-          Promise.all(promise)
+            return Promise.all([
+              updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
+              player.getSeat().setVisibility(false, true),
+              player.setVisibility(false, true),
+              statusUpdate(false, user.seatId, user.state),
+            ])
+          }))
 
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
           }
+
           (table.c as RoomHandler).setSeatAnimShown(true)
+
         } else {
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
           }
 
           // blocks.player?.current?.init(null, seats, gameState.userNotes, true)
-          if (currentUserSeatedRef.current || gameState?.isTourney || gameState?.isZoomGame) {
+          if (
+            currentUserSeatedRef.current ||
+            gameState?.isTourney ||
+            gameState?.isZoomGame
+          ) {
             setPlayerSeatEmpty(true)
           } else {
             setPlayerSeatEmpty(false)
@@ -498,7 +511,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
                 const player = blocks.player?.current?.getByIndex(seatId)
                 await Promise.all([
                   player.setVisibility(false, false),
-                  player.getSeat().setVisibility(true, false),
+                  player.getSeat().setVisibility(false, true),
                 ])
               }
             })
@@ -513,7 +526,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               return Promise.all([
                 updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
                 player.getSeat().setVisibility(false, false),
-                player.setVisibility(true, false),
+                player.setVisibility(false, true),
                 statusUpdate(false, user.seatId, user.state),
               ])
             })
@@ -546,13 +559,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         table.getPlayerStats(gameState?.isTourney, params.userSeats.map(user => user.userId))
 
-      } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
+      } else if (['table-reset', 'table-connect', 'table-closed'].includes(event)) {
 
-        let shouldAnimate = true
+        let shouldAnimateOnReset = shouldAnimate
         flipCardResp = []
 
-        if (event === 'table-connect' || syncTable) {
-          shouldAnimate = false
+        if (event === 'table-connect') {
+          shouldAnimateOnReset = false
           modals.dealAction?.current?.hide()
           modals.deal?.current?.hide()
         }
@@ -560,20 +573,20 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // blocks.openCards?.current?.reset(shouldAnimate)
 
         Promise.all([
-          blocks.openCards?.current?.reset(shouldAnimate),
-          blocks.dealCards?.current?.reset(shouldAnimate),
-          blocks.userChips?.current?.reset(shouldAnimate),
-          blocks.bankChips?.current?.reset(shouldAnimate),
-          blocks.rit?.current?.reset(shouldAnimate),
-          blocks.timing?.current?.getByIndex().reset(shouldAnimate),
-          blocks.handStrength?.current?.reset(shouldAnimate),
-          Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimate))),
+          blocks.openCards?.current?.reset(shouldAnimateOnReset),
+          blocks.dealCards?.current?.reset(shouldAnimateOnReset),
+          blocks.userChips?.current?.reset(shouldAnimateOnReset),
+          blocks.bankChips?.current?.reset(shouldAnimateOnReset),
+          blocks.rit?.current?.reset(shouldAnimateOnReset),
+          blocks.timing?.current?.getByIndex().reset(shouldAnimateOnReset),
+          blocks.handStrength?.current?.reset(shouldAnimateOnReset),
+          Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset))),
           Promise.all(blocks.player?.current?.getAll().map(async (player) => {
             const status = player.getStatus()
             await Promise.all([
-              status.resetSitout(shouldAnimate),
-              status.resetPlayerTurn(shouldAnimate),
-              status.resetBlackout(shouldAnimate),
+              status.resetSitout(shouldAnimateOnReset),
+              status.resetPlayerTurn(shouldAnimateOnReset),
+              status.resetBlackout(shouldAnimateOnReset),
             ])
           }))
         ])
@@ -585,8 +598,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.handStrengthMeter?.current?.reset()
         modals.hideAllActions()
 
-        if (prvHandId) gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
-        if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
+        // if (prvHandId) gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
+        // if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {
           // blocks.player?.current?.init(null, [], [], true)
@@ -595,7 +608,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               const player = blocks.player?.current?.getByIndex(seatId)
               return Promise.all([
                 player.setVisibility(false, false),
-                player.getSeat().setVisibility(true, false)
+                player.getSeat().setVisibility(false, true)
               ])
             })
           )
@@ -623,7 +636,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         blocks.timing?.current?.getByIndex().show
         (
-          table.isActive,
+          shouldAnimate,
           params.spinnerInfo.turnSeatId,
           params.spinnerInfo.timerTime * 1000,
           selfTimer && function(currentTime) {
@@ -646,9 +659,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // blocks.timing?.current?.stop(params.seatId)
         blocks.timing?.current?.getByIndex().hide()
       } else if (event === 'table-dealer-show') {
-        blocks.dealer?.current?.getByIndex().show(table.isActive, params.dealSeatId)
+        blocks.dealer?.current?.getByIndex().show(shouldAnimate, params.dealSeatId)
       } else if (event === 'table-dealer-hide') {
-        blocks.dealer?.current?.getByIndex().hide(table.isActive)
+        blocks.dealer?.current?.getByIndex().hide(shouldAnimate)
       } else if (event === 'table-player-show') {
         if (params.userSeated) {
           // blocks.commonValues?.current?.setCurrentUserSeated(true)
@@ -671,19 +684,22 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         player.setUsername(joinSeat.username)
         player.setBalance(joinSeat.stake)
         player.setAvatar(joinSeat.avatarId)
-        player.getSeat().setVisibility(table.isActive, false).then(() => {
+        player.getSeat().setVisibility(shouldAnimate, false).then(() => {
           Promise.all([
             updateBorder(false, joinSeat.seatId, gameState.userNotes, joinSeat.username, joinSeat.userId),
-            player.setVisibility(table.isActive, true),
-            statusUpdate(table.isActive, joinSeat.seatId, joinSeat.state),
+            player.setVisibility(shouldAnimate, true),
+            statusUpdate(shouldAnimate, joinSeat.seatId, joinSeat.state),
           ])
         })
         table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
-        statusUpdate(table.isActive, params.seatId, params.status)
+        statusUpdate(shouldAnimate, params.seatId, params.status)
 
       } else if (event === 'table-player-hide') {
+
+        if (params.seatId === -1) return
+
         if (params.userWasSeated) {
           // blocks.commonValues?.current?.setCurrentUserSeated(false)
           currentUserSeatedRef.current = false
@@ -703,11 +719,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const player = blocks.player?.current?.getByIndex(params.seatId)
         const winnerIndex = points.winners.findIndex((point) => point.seatId === params.seatId)
         Promise.all([
-          player.getStatus().hide(table.isActive),
-          player.setVisibility(table.isActive, false),
-          player.getSeat().setVisibility(table.isActive, true),
-          winnerIndex !== -1 && blocks.winner?.current?.getByIndex(winnerIndex).hide(table.isActive)
+          player.getStatus().hide(shouldAnimate),
+          player.setVisibility(shouldAnimate, false),
+          player.getSeat().setVisibility(shouldAnimate, true),
+          winnerIndex !== -1 && blocks.winner?.current?.getByIndex(winnerIndex).hide(shouldAnimate)
         ])
+
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
@@ -723,7 +740,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setAvatar(user.avatarId)
             return Promise.all([
               player.getSeat().setVisibility(false, false),
-              player.setVisibility(true, false),
+              player.setVisibility(false, true),
               statusUpdate(false, user.seatId, user.state),
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
@@ -747,7 +764,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               const player = blocks.player?.current?.getByIndex(seatId)
               return Promise.all([
                 player.setVisibility(false, false),
-                player.getSeat().setVisibility(true, false),
+                player.getSeat().setVisibility(false, true),
               ])
             } else {
               return null
@@ -764,7 +781,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             return Promise.all([
               statusUpdate(false, user.seatId, user.state),
               player.getSeat().setVisibility(false, false),
-              player.setVisibility(true, false),
+              player.setVisibility(false, true),
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
           })
@@ -782,7 +799,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             const player = blocks.player?.current?.getByIndex(user.seatId)
             player.setBalance(user.stake)
             if (user.state === 'muck') {
-              await statusUpdate(table.isActive, user.seatId, user.state)
+              await statusUpdate(shouldAnimate, user.seatId, user.state)
             }
           })
         )
@@ -806,7 +823,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           const previousPlayer = blocks.player?.current?.getByIndex(params.previousUserSeatId)
           Promise.all([
             previousPlayer.setVisibility(false, false),
-            previousPlayer.getSeat().setVisibility(true, false),
+            previousPlayer.getSeat().setVisibility(false, true),
           ])
 
           const player = blocks.player?.current?.getByIndex(currentUserData.seatId)
@@ -814,8 +831,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           player.setBalance(currentUserData.stake)
           player.setAvatar(currentUserData.avatarId)
           Promise.all([
-            player.getSeat().setVisibility(true, false),
-            player.setVisibility(true, false),
+            player.getSeat().setVisibility(false, true),
+            player.setVisibility(false, true),
             statusUpdate(false, currentUserData.seatId, currentUserData.state),
             updateBorder(false, currentUserData.seatId, gameState.userNotes, currentUserData.username, currentUserData.userId),
           ])
@@ -835,10 +852,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setUsername(user.username)
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
-            player.getSeat().setVisibility(table.isActive, false).then(() => Promise.all([
-              updateBorder(table.isActive, user.seatId, gameState.userNotes, user.username, user.userId),
-              statusUpdate(table.isActive, user.seatId, user.state),
-              player.setVisibility(table.isActive, true),
+            player.getSeat().setVisibility(shouldAnimate, false).then(() => Promise.all([
+              updateBorder(shouldAnimate, user.seatId, gameState.userNotes, user.username, user.userId),
+              statusUpdate(shouldAnimate, user.seatId, user.state),
+              player.setVisibility(shouldAnimate, true),
             ]))
           })
         )
@@ -863,9 +880,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           params.seatIds.map(async seatId => {
             const player = blocks.player?.current?.getByIndex(seatId)
             return Promise.all([
-              player.getStatus().showSitout(table.isActive, false),
-              player.setVisibility(table.isActive, false),
-              player.getSeat().setVisibility(table.isActive, true),
+              player.getStatus().showSitout(shouldAnimate, false),
+              player.setVisibility(shouldAnimate, false),
+              player.getSeat().setVisibility(shouldAnimate, true),
             ])
           })
         )
@@ -885,10 +902,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         statusClean(false, true, false)
       } else if (event === 'table-player-extra-timer-show') {
         // blocks.timing?.current?.showExtraTimer(params.availableExtraTime)
-        blocks.timeExtra?.current?.show(table.isActive, params.availableExtraTime)
+        blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime)
       } else if (event === 'table-player-extra-timer-hide') {
         // blocks.timing?.current?.hideExtraTimer()
-        blocks.timeExtra?.current?.hide(table.isActive)
+        blocks.timeExtra?.current?.hide(shouldAnimate)
       } else if (event === 'table-player-update-balance') {
         const userChips = params.betChipsInfo.map(betChipUser => {
           const userCurrentBalance = gameState?.userSeats.find(user => user.seatId === betChipUser.seatId)?.stake || 0
@@ -917,19 +934,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           return { ...user, amount }
         })
 
-        blocks.userChips?.current?.betChips(table.isActive, userChips)
+        blocks.userChips?.current?.betChips(shouldAnimate, userChips)
       } else if (event === 'table-move-chips-win-chips') {
         play('chipDistribution').then(() => {})
         Promise.all([
-          blocks.bankChips?.current?.winChips(table.isActive, params.winnerInfo),
-          blocks.dealCards?.current.bump(table.isActive, params.winnerInfo),
-          Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId).bump(table.isActive)))
+          blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
+          blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
+          Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId).bump(shouldAnimate)))
         ])
       } else if (event === 'table-move-chips-collect-chips') {
         play('chipCollection').then(() => {})
         Promise.all([
-          blocks.userChips?.current?.collectChips(table.isActive),
-          blocks.bankChips?.current?.collectChips(table.isActive, chipsRef.current)
+          blocks.userChips?.current?.collectChips(shouldAnimate),
+          blocks.bankChips?.current?.collectChips(shouldAnimate, chipsRef.current)
         ])
         chipsRef.current = []
       } else if (event === 'table-move-chips-update-pot-amounts') {
@@ -938,17 +955,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const pots = params.gamePots ? [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)) : []
         const potsRit = params.gamePotsRit ? [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)) : []
 
-        blocks.bankChips?.current?.updatePotsAmounts(table.isActive, { pots, potsRit })
+        blocks.bankChips?.current?.updatePotsAmounts(shouldAnimate, { pots, potsRit })
       } else if (event === 'table-move-chips-update-total-pot-amount') {
         const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
         const hideTotalPot = params.gameTotalPotAmount === 0
-        blocks.bankChips?.current?.updateTotalPotAmount(table.isActive, totalPotAmount, hideTotalPot)
+        blocks.bankChips?.current?.updateTotalPotAmount(shouldAnimate, totalPotAmount, hideTotalPot)
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
         // For Voice
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
-        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId).show(table.isActive, message)
+        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId).show(shouldAnimate, message)
       } else if (event === 'table-emoji-show') {
-        if (!table.isActive) return null
+        if (!shouldAnimate) return null
         if (params.showOnAllPlayers && gameState?.isTourney) {
           Promise.all(
             gameState?.userSeats?.map(user => {
@@ -975,7 +992,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             return null
           }
 
-          blocks.winner?.current?.getByIndex(winnerIndex).show(table.isActive, winner.seatId, formattedProfit, winner.isWinTheButton)
+          blocks.winner?.current?.getByIndex(winnerIndex).show(shouldAnimate, winner.seatId, formattedProfit, winner.isWinTheButton)
         }))
 
       } else if (event === 'table-deal-cards-open-cards') {
@@ -987,7 +1004,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
 
         Promise.all([
-          blocks.dealCards?.current?.openCards(table.isActive, userCards, gameState?.userSeatId),
+          blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId),
           statusClean(false, false, true)
         ])
       } else if (event === 'table-deal-cards-deal-cards') {
@@ -1003,14 +1020,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           .map((seat) => ({ seatId: seat.seatId, cards: seat.cards.map(normalizeCard) }))
 
         ;(async () => {
-          await blocks.dealCards?.current?.dealCards(table.isActive, userSeats, params.userSeatId)
-          await blocks.dealCards?.current?.openCards(table.isActive, userSeats, params.userSeatId, setTableTabCards)
+          await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId)
+          await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, setTableTabCards)
         })()
 
       } else if (event === 'table-deal-cards-remove-cards') {
-        blocks.dealCards?.current?.removeCards(table.isActive, params.seatId)
+        blocks.dealCards?.current?.removeCards(shouldAnimate, params.seatId)
       } else if (event === 'table-deal-cards-dim-cards') {
-        blocks.dealCards?.current?.dimCards(table.isActive, params.seatId)
+        blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)
       } else if (event === 'table-open-cards-open') {
 
         const numberOfCards = params.openCards.length
@@ -1022,30 +1039,30 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const displayHandStrength = async () => { // Passing this as a callback so that hand strength will only update after table card animation completes
           if (!table?.newGameEngine) {
             if (params.handStrength) {
-              await blocks.handStrength?.current?.show(table.isActive, params.handStrength)
+              await blocks.handStrength?.current?.show(shouldAnimate, params.handStrength)
               modals.handStrengthMeter?.current?.update(params.handStrength)
             } else {
-              await blocks.handStrength?.current?.hide(table.isActive)
+              await blocks.handStrength?.current?.hide(shouldAnimate)
               modals.handStrengthMeter?.current?.reset()
             }
           }
         }
         const openCards = params.openCards.map(normalizeCard)
-        blocks.openCards?.current?.open(table.isActive, openCards, theme.frontCardType, theme.backCardType, displayHandStrength)
+        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength)
 
       } else if (event === 'table-shift-seats') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
         // console.log('===== table-shift-seats / SHIFT-SEATS: ', shiftSeatId, gameState.userSeatId)
         // if (shiftSeatId >= 0 && shiftSeatId !== gameState.userSeatId)
-        shiftSeats(table.isActive, shiftSeatId)
+        shiftSeats(shouldAnimate, shiftSeatId)
       } else if (event === 'table-player-hand-strength-show') {
         blocks.handStrength?.current?.show(params.handStrength)
       } else if (event === 'table-player-hand-strength-hide') {
-        blocks.handStrength?.current?.hide(table.isActive)
+        blocks.handStrength?.current?.hide(shouldAnimate)
       } else if (event === 'table-rit-show') {
-        blocks.rit?.current?.show(table.isActive)
+        blocks.rit?.current?.show(shouldAnimate)
       } else if (event === 'table-rit-hide') {
-        blocks.rit?.current?.hide(table.isActive)
+        blocks.rit?.current?.hide(shouldAnimate)
       } else if (event === 'table-win-percentage') {
 
         const winPercentagesInfo = {}
@@ -1078,7 +1095,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             if (winPercentagesInfo[seatIndex]) {
               const color = Number(maxWinPercentSeatId) === seatIndex
               const text = `${winPercentagesInfo[seatIndex]}%`
-              await blocks.dealCards?.current?.showPercentage(table.isActive, seatIndex, text, color)
+              await blocks.dealCards?.current?.showPercentage(shouldAnimate, seatIndex, text, color)
             }
           })
         )
@@ -1103,7 +1120,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const { userSeats = [] } = gameState
         const currentUser = userName ? userSeats.find(seat => seat.username === userName) : userSeats.find(seat => seat.userId === userId)
         // blocks.player?.current?.updateBorder(currentUser?.seatId, params)
-        updateBorder(table.isActive, currentUser?.seatId, userNotes, userName, userId)
+        updateBorder(shouldAnimate, currentUser?.seatId, userNotes, userName, userId)
       } else if (event === 'table-set-user-avatar') {
         if (table.userSeated && gameState?.userSeats) {
           const currentUser = gameState.userSeats.find(seat => seat.seatId === gameState.userSeatId)
@@ -1128,13 +1145,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           bountyChipsArr.map((bounty) => {
             const bountyChip = blocks.player?.current?.getByIndex(params.seatId).getBountyChip()
             if (bounty.showBounty) {
-              return bountyChip.show(table.isActive, bounty.bountyAmount)
+              return bountyChip.show(shouldAnimate, bounty.bountyAmount)
             }
-            return bountyChip.hide(table.isActive)
+            return bountyChip.hide(shouldAnimate)
           })
         )
       } else if (event === 'table-bounty-hide-chip') {
-        blocks.player?.current?.getByIndex(params.seatId).getBountyChip().hide(table.isActive)
+        blocks.player?.current?.getByIndex(params.seatId).getBountyChip().hide(shouldAnimate)
 
       } else if (event === 'table-player-hand-strength-meter-show') {
         if (store.PokerTables.isShowHandStrengthSelected) {
@@ -1336,7 +1353,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${tableThemeId}`] })
         sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
       } else if (event === 'table-throw-objects-show') {
-        if (!table.isActive) return null
+        if (!shouldAnimate) return null
         blocks.emoji?.current?.getByIndex(params.fromSeatId).throw(params.toSeatId, params.objectId)
       } else if (event === 'table-throw-objects-hide') {
         blocks.emoji?.current?.getByIndex(params.seatId).hide()

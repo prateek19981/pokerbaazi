@@ -75,9 +75,9 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
     const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
     const angleOffset = (CARD_HEIGHT / 2) * scale
-    const badgeY = 25 - (CARD_HEIGHT * scale) / 2
+    // const badgeY = 25 - (CARD_HEIGHT * scale) / 2
 
-    const translateY = -1 * positionY.value * (1 - move) + (open * badgeY)
+    const translateY = -1 * positionY.value * (1 - move) // + (open * badgeY)
     const translateX = -1 * positionX.value * (1 - move) + offsetPointCard
 
     return {

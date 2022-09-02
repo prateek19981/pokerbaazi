@@ -97,7 +97,6 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   useImperativeHandle(ref, () => ({
 
     show: async (animate: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => {
-      if (!animate) return null
 
       point.seatId = seatId
 
@@ -108,13 +107,13 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       tickCallback.current = callback
 
       await Promise.all([
-        animateTiming(spinning, 1000 - DURATION.TIMING_HIDE, {
+        animateTiming(spinning, 1000 - (animate ? DURATION.TIMING_HIDE : 0), {
           duration: milliseconds,
           easing: Easing.linear,
         }),
         new Promise(async (resolve) => { // eslint-disable-line no-async-promise-executor
-          await animateTiming(visibility, 1, { duration: DURATION.TIMING_SHOW })
-          await animateTiming(visibility, 0, { duration: animate ? 2 * DURATION.TIMING_HIDE : 0, delay: milliseconds - DURATION.TIMING_SHOW - DURATION.TIMING_HIDE })
+          await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
+          await animateTiming(visibility, 0, { duration: 2 * DURATION.TIMING_HIDE, delay: milliseconds - DURATION.TIMING_SHOW - (animate ? DURATION.TIMING_HIDE : 0) })
           finishing.value = 0
           resolve(null)
         })

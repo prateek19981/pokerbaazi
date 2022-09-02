@@ -40,7 +40,7 @@ export interface BlockPlayerRef {
   getAvatar?: () => AvatarType
   setAvatar?: (card: AvatarType | typeof RANDOM) => void
   getVisibility?: () => boolean
-  setVisibility?: (value: boolean, animate?: boolean) => Promise<void>
+  setVisibility?: (animate: boolean, value: boolean) => Promise<void>
   bump: (animate?: boolean) => Promise<void>
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
@@ -191,7 +191,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       return visibilityValueRef.current
     },
 
-    setVisibility: async (value: boolean | typeof TOGGLE, animate = true) => {
+    setVisibility: async (animate, value: boolean | typeof TOGGLE) => {
       if (visibilityValueRef.current !== value || value === TOGGLE) {
         visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
         await animateTiming(visibilityProgress, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })

@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
     height: 34 * Device.tableScale,
     width: PLAYER_WIDTH,
     borderRadius: 3 * Device.tableScale,
-    borderWidth: 0.5 * Device.tableScale,
+    borderWidth: 1.5 * Device.tableScale,
     borderColor: colors.palette.grey70,
     alignItems: 'center',
     justifyContent: 'center',

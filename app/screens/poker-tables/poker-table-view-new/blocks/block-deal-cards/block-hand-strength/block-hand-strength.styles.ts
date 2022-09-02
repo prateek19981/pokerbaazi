@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../../poker-table-view-new.config'
-import { CARD_HEIGHT } from '../block-deal-cards.styles'
+// import { CARD_HEIGHT } from '../block-deal-cards.styles'
 
 export const PERCENTAGE_WIDTH = 38 * Device.tableScale
 export const PERCENTAGE_HEIGHT = 14 * Device.tableScale
@@ -22,6 +22,6 @@ export const styles = StyleSheet.create({
     paddingTop: 0,
     paddingBottom: 0,
     includeFontPadding: false,
-    top: CARD_HEIGHT - PERCENTAGE_HEIGHT,
+    top: PERCENTAGE_HEIGHT / 2,
   }
 })

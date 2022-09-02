@@ -12,7 +12,8 @@ export const ICON_MARGINS = (PLAYER_WIDTH - ICON_SIZE) / 2
 export const styles = StyleSheet.create({
 
   Container: {
-    zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE
+    zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
+    paddingHorizontal: 1.5 * Device.tableScale,
   },
 
   Badge: {
