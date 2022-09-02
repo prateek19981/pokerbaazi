@@ -59,22 +59,19 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
     }
   })
 
-  const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter
-  const resetFilter = store.HomeCashGamesGroupsStore.filterDetails.resetFilter
-
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState(cloneDeep(filter))
   const [currentSection, setCurrentSection] = useState(0)
 
   const onSubmit = () => {
     onModalClose?.()
-    applyFilter(form)
+    store.HomeCashGamesGroupsStore.filterDetails.applyFilter(form)
   }
 
-  const onClear = () => {
+  const onClear = useRef(() => {
     onModalClose?.()
-    resetFilter()
-  }
+    store.HomeCashGamesGroupsStore.filterDetails.resetFilter()
+  }).current
 
   const getNumSelectedFilters = (options = []) => {
     if (options.length) {
@@ -121,15 +118,21 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
 
   useEffect(() => {
     if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
-      applyFilter({ flash: false })
+      store.HomeCashGamesGroupsStore.filterDetails.applyFilter({ flash: false })
     }
   }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
 
   useEffect(() => {
     if (!store.AppStaticConfigStore.cashGameConfig.tagsEnabled) {
-      applyFilter({ vip: false })
+      store.HomeCashGamesGroupsStore.filterDetails.applyFilter({ vip: false })
     }
   }, [store.AppStaticConfigStore.cashGameConfig.tagsEnabled])
+
+  useEffect(() => {
+    if (isVisible) {
+      setForm(cloneDeep(filter))
+    }
+  }, [isVisible])
 
   const renderFirstFilterSection = () => {
     return (

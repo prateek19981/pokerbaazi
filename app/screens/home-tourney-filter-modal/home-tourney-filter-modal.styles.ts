@@ -37,13 +37,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     borderWidth: 0,
     margin: 0,
+    paddingVertical: 8
   } as ViewStyle,
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderWidth: 0,
-    borderColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingTop: 0,
+    maxHeight: 70
   } as ViewStyle,
 
   IconBack: {
@@ -230,7 +232,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SelectionContainer: {
     flexDirection: 'row',
     paddingLeft: 16,
-    height: 40,
     alignItems: 'center',
   } as ViewStyle,
 

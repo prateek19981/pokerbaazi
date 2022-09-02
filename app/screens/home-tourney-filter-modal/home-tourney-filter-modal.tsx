@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
@@ -18,30 +18,28 @@ interface HomeTourneyFilterModalProps {
 
 export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProps) => {
 
+  const { isVisible, onModalClose } = props
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
 
   const filter = store.HomeTourneysListStore.filterDetails
-  const applyFilter = store.HomeTourneysListStore.filterDetails.applyFilter
-  const resetFilter = store.HomeTourneysListStore.filterDetails.resetFilter
 
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState<any>(cloneDeep(filter))
   const [currentSection, setCurrentSection] = useState(0)
 
-  const { isVisible, onModalClose } = props
-
   const onSubmit = () => {
     onModalClose?.()
-    applyFilter(form)
+    store.HomeTourneysListStore.filterDetails.applyFilter(form)
   }
 
-  const onClear = () => {
+  const onClear = useRef(() => {
     onModalClose?.()
-    resetFilter()
-  }
+    store.HomeTourneysListStore.filterDetails.resetFilter()
+  }).current
 
   const getNumSelectedFilters = (options = []) => {
     if (options.length) {
@@ -49,6 +47,12 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
     }
     return 0
   }
+
+  useEffect(() => {
+    if (isVisible) {
+      setForm(cloneDeep(filter))
+    }
+  }, [isVisible])
 
   const updateValue = useCallback((filterName, value, key = null) => {
     setForm(prevForm => {
