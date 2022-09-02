@@ -136,11 +136,19 @@ function getUserData(this: RoomHandler, username) {
   return result
 }
 
+function getOtherUserCards(this:RoomHandler, params, seatId) {
+  const gameNumberOfCards = getGameNumberOfCards.call(this)
+
+  if (params.showHoleCardResponseData?.userCardListMap?.[seatId]) {
+    return getFormattedCards.call(this, params.showHoleCardResponseData?.userCardListMap?.[seatId])
+  }
+  return new Array(gameNumberOfCards).fill('CB')
+}
+
 function getUserSeatInfo(this: RoomHandler, params: any) {
   const result = { seats: [], timestamp: 0 }
 
   const currentUserCards = params.playerInfoResponseData?.playerCards || []
-  const gameNumberOfCards = getGameNumberOfCards.call(this)
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
@@ -156,7 +164,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
       } else {
-        cards = state === 'fold' || !params.gameInitResponseData ? [] : new Array(gameNumberOfCards).fill('CB')
+        cards = state === 'fold' || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
       }
       const userData = getUserData.call(this, user.userName)
 

@@ -77,7 +77,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
   const userCards = response.holeCards
   const userSeatId = getCurrentUserSeatId.call(this, response)
   const gameNumberOfCards = getGameNumberOfCards.call(this)
-  this.userList.forEach(user => {
+  this.userList.filter(user => user.state !== 'sitOut').forEach(user => {
     if (user.username === sfsLoginDetails.username) {
       user.cards = getFormattedCards.call(this, userCards)
     } else {
