@@ -8,8 +8,8 @@ import { animateTiming } from '../../common/common'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
 
 export interface BountyChipsRef {
-  show: (amount: number, animated?: boolean) => Promise<void>
-  hide: (animated?: boolean) => Promise<void>
+  show: (animate: boolean, amount: number) => Promise<void>
+  hide: (animate?: boolean) => Promise<void>
 }
 
 export interface BountyChipsProps {
@@ -40,16 +40,18 @@ export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef
   }, [])
 
   useImperativeHandle(ref, () => ({
-    show: async (amount: number, animated = true) => {
+
+    show: async (animate: boolean, amount: number) => {
       if (amountValue.value !== amount) {
         amountValue.value = amount
       }
-      await animateTiming(visibility, 1, animated && { duration: DURATION.BOUNTY_CHIP_SHOW })
+      await animateTiming(visibility, 1, animate && { duration: DURATION.BOUNTY_CHIP_SHOW })
     },
 
-    hide: async (animated = true) => {
-      await animateTiming(visibility, 0, animated && { duration: DURATION.BOUNTY_CHIP_HIDE })
+    hide: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.BOUNTY_CHIP_HIDE })
     },
+
   }))
 
   return (

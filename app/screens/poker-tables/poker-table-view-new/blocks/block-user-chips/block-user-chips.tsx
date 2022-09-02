@@ -11,8 +11,8 @@ interface Seat {
 }
 
 export interface BlockUserChipsRef {
-  betChips: (animation: boolean, seats: Seat[]) => Promise<void>
-  collectChips: (animation: boolean) => Promise<void>
+  betChips: (animate: boolean, seats: Seat[]) => Promise<void>
+  collectChips: (animate: boolean) => Promise<void>
   reset: () => void
 }
 
@@ -32,7 +32,7 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
   const collectProgress = useSharedValue<number>(0)
 
   useImperativeHandle(ref, () => ({
-    betChips: async (animation = true, chips = []) => {
+    betChips: async (animate = true, chips = []) => {
       if (!chips.length) return
 
       await Promise.all(
@@ -48,19 +48,19 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
 
           if (currentAmount && currentAmount !== amount) {
             const durationBump = duration.USER_CHIPS_BUMP / 2
-            await animateTiming(chipRef.betProgress, 2, animation && { duration: durationBump })
-            await animateTiming(chipRef.betProgress, 1, animation && { duration: durationBump })
+            await animateTiming(chipRef.betProgress, 2, animate && { duration: durationBump })
+            await animateTiming(chipRef.betProgress, 1, animate && { duration: durationBump })
             return
           }
 
           const durationBet = duration.USER_CHIPS_BET
-          await animateTiming(chipRef.betProgress, 1, animation && { duration: durationBet })
+          await animateTiming(chipRef.betProgress, 1, animate && { duration: durationBet })
         })
       )
     },
 
-    collectChips: async (animation = true) => {
-      await animateTiming(collectProgress, 1, animation && { duration: duration.USER_CHIPS_COLLECTION / 2 })
+    collectChips: async (animate = true) => {
+      await animateTiming(collectProgress, 1, animate && { duration: duration.USER_CHIPS_COLLECTION / 2 })
       await Promise.all(chipsRefs.current.map(async (chipRef) => {
         if (chipRef.betProgress) {
           chipRef.betProgress.value = 0

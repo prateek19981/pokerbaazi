@@ -19,8 +19,8 @@ export interface BlockDealerProps {
 }
 
 export interface BlockDealerRef {
-  show: (animated: boolean, seatId?: number) => Promise<void>
-  hide: (animated: boolean) => Promise<void>
+  show: (animate: boolean, seatId?: number) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
 }
 
 export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRef<BlockDealerRef>) => {
@@ -54,13 +54,13 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    show: async (animated: boolean, seatId?: number) => {
+    show: async (animate: boolean, seatId?: number) => {
       if (seatId > -1) { point.seatId = seatId }
-      await animateTiming(visibility, 1, animated && { duration: DURATION.DEALER_HIDE })
+      await animateTiming(visibility, 1, animate && { duration: DURATION.DEALER_HIDE })
     },
 
-    hide: async (animated: boolean) => {
-      await animateTiming(visibility, 0, animated && { duration: DURATION.DEALER_HIDE })
+    hide: async (animate: boolean) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.DEALER_HIDE })
     },
 
   }))

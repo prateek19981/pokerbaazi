@@ -6,9 +6,9 @@ import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 
 export interface BlockPlayerHandStrengthRef {
-  show: (handStrength: string, animated: boolean) => Promise<void>
-  hide: (animated: boolean) => Promise<void>
-  reset: (animation?: boolean) => Promise<void>
+  show: (animate: boolean, handStrength: string) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
 }
 
 export interface BlocPlayerHandStrengthProps {
@@ -40,19 +40,20 @@ export const BlockPlayerHandStrength: React.FunctionComponent<BlocPlayerHandStre
   }, [])
 
   useImperativeHandle(ref, () => ({
-    show: async (handStrength, animated = true) => {
+
+    show: async (animate, handStrength) => {
       inputValue.value = handStrength
-      await animateTiming(visibility, 1, animated && { duration: DURATION.PLAYER_HAND_STRENGTH_SHOW })
+      await animateTiming(visibility, 1, animate && { duration: DURATION.PLAYER_HAND_STRENGTH_SHOW })
     },
 
-    hide: async (animated = true) => {
-      await animateTiming(visibility, 0, animated && { duration: DURATION.PLAYER_HAND_STRENGTH_HIDE })
+    hide: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.PLAYER_HAND_STRENGTH_HIDE })
       inputValue.value = `0`
     },
 
-    reset: async (animation = true) => {
+    reset: async (animate = true) => {
       if (visibility.value === 0) return
-      await animateTiming(visibility, 0, animation && { duration: DURATION.RESET })
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
       inputValue.value = `0`
     },
   }))

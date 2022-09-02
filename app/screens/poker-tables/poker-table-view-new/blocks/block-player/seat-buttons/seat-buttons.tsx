@@ -19,9 +19,9 @@ export interface SeatButtonRef {
   reset: () => void,
   getVariables?: () => SeatButtonVars,
   getVisibility?: () => boolean
-  setVisibility?: (value: boolean, animationConfig?: AnimationConfig) => Promise<void>
+  setVisibility?: (animationConfig: AnimationConfig, value: boolean) => Promise<void>
   getType?: () => SeatType,
-  setType?: (type: SeatType | typeof RANDOM) => void
+  setType?: (animate: boolean, type: SeatType | typeof RANDOM) => void
 }
 
 export interface SeatButtonProps {
@@ -68,7 +68,7 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
       return visibilityValueRef.current
     },
 
-    setVisibility: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
+    setVisibility: async (animationConfig: AnimationConfig, value: boolean | typeof TOGGLE): Promise<void> => {
       if (visibilityValueRef.current === value && value !== TOGGLE) {
         return
       }
@@ -80,7 +80,7 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
 
     getType: () => typeValueRef.current,
 
-    setType: async (type: SeatType | typeof RANDOM) => {
+    setType: async (animate: boolean, type: SeatType | typeof RANDOM) => {
       if (type === RANDOM) {
         const allTypes = ALL_SEAT_TYPES.filter(item => item !== typeValueRef.current)
         type = allTypes[Math.round(Math.random() * (allTypes.length - 1))]

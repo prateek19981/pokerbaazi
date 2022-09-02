@@ -17,9 +17,9 @@ export interface BlockTimingProps {
 }
 
 export interface BlockTimingRef {
-  show: (animated: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => Promise<void>
-  hide: (animated: boolean) => Promise<void>
-  reset: (animation?: boolean) => Promise<void>
+  show: (animate: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput as ComponentClass<TextInputProps, unknown>)
@@ -96,8 +96,8 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    show: async (animated: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => {
-      if (!animated) return null
+    show: async (animate: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => {
+      if (!animate) return null
 
       point.seatId = seatId
 
@@ -114,7 +114,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
         }),
         new Promise(async (resolve) => { // eslint-disable-line no-async-promise-executor
           await animateTiming(visibility, 1, { duration: DURATION.TIMING_SHOW })
-          await animateTiming(visibility, 0, { duration: animated ? 2 * DURATION.TIMING_HIDE : 0, delay: milliseconds - DURATION.TIMING_SHOW - DURATION.TIMING_HIDE })
+          await animateTiming(visibility, 0, { duration: animate ? 2 * DURATION.TIMING_HIDE : 0, delay: milliseconds - DURATION.TIMING_SHOW - DURATION.TIMING_HIDE })
           finishing.value = 0
           resolve(null)
         })
@@ -122,14 +122,14 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
     },
 
-    hide: async (animated = true) => {
+    hide: async (animate = true) => {
       finishing.value = 0
-      await animateTiming(visibility, 0, animated && { duration: DURATION.TIMING_HIDE })
+      await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
     },
 
-    reset: async (animated = true) => {
+    reset: async (animate = true) => {
       finishing.value = 0
-      await animateTiming(visibility, 0, animated && { duration: DURATION.RESET })
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
       tickCallback.current = null
     },
 

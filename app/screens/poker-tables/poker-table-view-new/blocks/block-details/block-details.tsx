@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { animateTiming } from '../common/common'
 
 export interface BlockDetailsRef {
-  setData: (data: ObjectType, animated?: boolean) => Promise<void>
+  setData: (data: ObjectType, animate?: boolean) => Promise<void>
   handleLeaderboardData: (params: ObjectType) => Promise<void>
 }
 
@@ -74,7 +74,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   }, [])
 
   useImperativeHandle(ref, () => ({
-    setData: async (data, animated = true) => {
+    setData: async (data, animate = true) => {
       details.current = { ...details.current, ...data }
       const {
         gameName,
@@ -98,14 +98,14 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
         if (gameInfoProgress.value === 0) {
           promises.push(
-            animateTiming(gameInfoProgress, 1, animated && { duration: DURATION.DETAILS_SHOW }),
+            animateTiming(gameInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }),
           )
         }
         if (timerTournament) {
           timerInfoValue.value = `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}`
           if (gameInfoProgress.value === 0) {
             promises.push(
-              animateTiming(timerInfoProgress, 1, animated && { duration: DURATION.DETAILS_SHOW }),
+              animateTiming(timerInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }),
             )
           }
         }
@@ -114,13 +114,13 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
         if (timerInfoProgress.value === 1) {
           promises.push(
-            animateTiming(timerInfoProgress, 0, animated && { duration: DURATION.DETAILS_HIDE }),
+            animateTiming(timerInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }),
           )
         }
 
         if (gameInfoProgress.value === 1) {
           promises.push(
-            animateTiming(gameInfoProgress, 0, animated && { duration: DURATION.DETAILS_HIDE }),
+            animateTiming(gameInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }),
           )
         }
       }

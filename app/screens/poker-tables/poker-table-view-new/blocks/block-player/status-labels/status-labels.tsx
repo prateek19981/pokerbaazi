@@ -37,14 +37,14 @@ export type BlockPlayerTurnsBadge = `${StatusLabelsType}`
 export interface StatusLabelsRef {
 
   getVariables?: () => StatusLabelsVars,
-  showPlayerTurn: (status?: BlockPlayerTurnsBadge, animate?: boolean) => void,
+  showPlayerTurn: (animate: boolean, status: BlockPlayerTurnsBadge) => void,
   showBlackout: (visibility?: boolean, animate?: boolean) => void
-  showSitout: (visibility?: boolean, animate?: boolean) => void
-  setNoteVisibility: (visibility?: boolean) => void
-  resetNote: (animation?: boolean) => Promise<void>
-  resetSitout: (animation?: boolean) => Promise<void>
-  resetPlayerTurn: (animation?: boolean) => Promise<void>
-  reset: (animation?: boolean) => Promise<void>
+  showSitout: (animate: boolean, visibility: boolean) => void
+  setNoteVisibility: (animate: boolean, visibility: boolean) => void
+  resetNote: (animate?: boolean) => Promise<void>
+  resetSitout: (animate?: boolean) => Promise<void>
+  resetPlayerTurn: (animate?: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
   hide: (animate?: boolean)=> Promise<void>
 }
 
@@ -136,7 +136,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       }
     },
 
-    showPlayerTurn: async (status?: BlockPlayerTurnsBadge, animate = true) => {
+    showPlayerTurn: async (animate, status: BlockPlayerTurnsBadge) => {
       if (!status || status === 'waitingForBlinds') {
         playerTurnValue.current = null
         await animateTiming(actionProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
@@ -154,15 +154,15 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       await animateTiming(actionProgress, 1, animate && { duration: DURATION.PLAYER_BADGE_SHOW })
     },
 
-    showBlackout: async (visibility = true, animate = true) => {
+    showBlackout: async (animate, visibility = true) => {
       await animateTiming(blackoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
     },
 
-    showSitout: async (visibility = true, animate = true) => {
+    showSitout: async (animate = true, visibility = true) => {
       await animateTiming(sitoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
     },
 
-    setNoteVisibility: async (value = false, animate = true) => {
+    setNoteVisibility: async (animate, value = false) => {
       await animateTiming(noteIndicatorValue, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
     },
 

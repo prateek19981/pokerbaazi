@@ -8,9 +8,9 @@ import { ReanimatedFastImage } from '../../../../../components/custom-fast-image
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 
 export interface BlockRitRef {
-  show: (animated?: boolean) => Promise<void>
-  hide: (animated?: boolean) => Promise<void>
-  reset: (animation?: boolean) => Promise<void>
+  show: (animate?: boolean) => Promise<void>
+  hide: (animate?: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
 }
 
 export interface BlockRitProps {
@@ -35,17 +35,17 @@ export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((prop
   })
 
   useImperativeHandle(ref, () => ({
-    show: async (animated = true) => {
+    show: async (animate = true) => {
 
-      await animateTiming(visibility, 1, animated && { duration: DURATION.RIT_SHOW })
+      await animateTiming(visibility, 1, animate && { duration: DURATION.RIT_SHOW })
     },
 
-    hide: async (animated = true) => {
-      await animateTiming(visibility, 0, animated && { duration: DURATION.RIT_HIDE })
+    hide: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RIT_HIDE })
     },
 
-    reset: async (animation = true) => {
-      await animateTiming(visibility, 0, animation && { duration: DURATION.RESET })
+    reset: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
     },
 
   }))

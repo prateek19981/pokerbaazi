@@ -15,9 +15,9 @@ export interface BlockHandStrengthVars {
 }
 
 export interface BlockHandStrengthRef {
-  reset: (animation?: boolean) => Promise<void>
-  show: (text: string, isUserCurrent: boolean, maxWinPercent?: boolean, animation?: boolean) => Promise<void>
-  hide: (animation?: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
+  show: (text: string, isUserCurrent: boolean, maxWinPercent?: boolean, animate?: boolean) => Promise<void>
+  hide: (animate?: boolean) => Promise<void>
 }
 
 export interface BlockHandStrengthProps {
@@ -53,11 +53,11 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   }, [])
 
   useImperativeHandle(ref, () => ({
-    reset: async (animation = true) => {
-      await animateTiming(visibilityProgress, 0, animation && { duration: DURATION.RESET })
+    reset: async (animate = true) => {
+      await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.RESET })
     },
 
-    show: async (text: string, isUserCurrent = false, maxWinPercent = false, animation = true) => {
+    show: async (text: string, isUserCurrent = false, maxWinPercent = false, animate = true) => {
       const coords = getPointCoordinates(
         point.params.value,
         point.points.seatShiftActual,
@@ -74,12 +74,12 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121
 
       if (visibilityProgress.value === 1) return
-      await animateTiming(visibilityProgress, 1, animation && { duration: DURATION.PERCENTAGE_SHOW })
+      await animateTiming(visibilityProgress, 1, animate && { duration: DURATION.PERCENTAGE_SHOW })
 
     },
 
-    hide: async (animation = true) => {
-      await animateTiming(visibilityProgress, 0, animation && { duration: DURATION.PERCENTAGE_HIDE })
+    hide: async (animate = true) => {
+      await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.PERCENTAGE_HIDE })
     }
   }))
 
