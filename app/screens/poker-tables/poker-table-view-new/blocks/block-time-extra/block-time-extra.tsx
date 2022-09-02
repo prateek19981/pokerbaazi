@@ -13,8 +13,8 @@ export interface BlockTimeExtraProps {
 }
 
 export interface BlockTimeExtraRef {
-  show: (animated: boolean, time: number) => Promise<void>
-  hide: (animated: boolean) => Promise<void>
+  show: (animate: boolean, time: number) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
@@ -37,13 +37,13 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
 
   useImperativeHandle(ref, () => ({
 
-    show: async (animated: boolean, time: number) => {
+    show: async (animate: boolean, time: number) => {
       updateTextAmount(time)
-      await animateTiming(visibility, 1, animated && { duration: DURATION.TIME_EXTRA_SHOW })
+      await animateTiming(visibility, 1, animate && { duration: DURATION.TIME_EXTRA_SHOW })
     },
 
-    hide: async (animated: boolean) => {
-      await animateTiming(visibility, 0, animated && { duration: DURATION.TIME_EXTRA_HIDE })
+    hide: async (animate: boolean) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.TIME_EXTRA_HIDE })
     },
 
     tick: (time: number) => {

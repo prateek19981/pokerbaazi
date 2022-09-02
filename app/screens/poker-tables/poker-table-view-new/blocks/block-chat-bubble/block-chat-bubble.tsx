@@ -9,8 +9,8 @@ import { animateTiming } from '../common/common'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 
 export interface BlockChatBubbleRef {
-  show: (amount: string, animated?: boolean) => Promise<void>
-  hide: (animated?: boolean) => Promise<void>
+  show: (animate: boolean, message: string) => Promise<void>
+  hide: (animate?: boolean) => Promise<void>
 }
 
 export interface BlockChatBubbleProps {
@@ -50,7 +50,8 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
   }, [])
 
   useImperativeHandle(ref, () => ({
-    show: async (message: string, animated = true,) => {
+
+    show: async (animate: boolean, message: string) => {
 
       const coords = getPointCoordinates(
         point.params.value,
@@ -68,12 +69,12 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
       const x = coords.translateX - interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [-28 * Device.tableScale, -28 * Device.tableScale, 40 * Device.tableScale])
       const y = coords.translateY - (60 * Device.tableScale)
       position.value = { x, y }
-      await animateTiming(visibility, 1, animated && { duration: DURATION.CHAT_BUBBLE_SHOW })
+      await animateTiming(visibility, 1, animate && { duration: DURATION.CHAT_BUBBLE_SHOW })
       await animateTiming(visibility, 0, { delay: DURATION.CHAT_BUBBLE_DELAY, duration: DURATION.CHAT_BUBBLE_HIDE })
     },
 
-    hide: async (animated = true) => {
-      await animateTiming(visibility, 0, animated && { duration: DURATION.CHAT_BUBBLE_HIDE })
+    hide: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.CHAT_BUBBLE_HIDE })
       position.value = { x: 0, y: 0 }
     },
   }))

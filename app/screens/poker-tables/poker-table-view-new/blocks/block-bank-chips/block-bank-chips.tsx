@@ -25,11 +25,11 @@ interface Seat {
 }
 
 export interface BlockBankChipsRef {
-  winChips: (animation: boolean, seats: Seat[], isRITWinner?: boolean) => Promise<void>
-  collectChips: (animation: boolean, seats: { seatId: number}[]) => Promise<void>
-  updatePotsAmounts: (animation: boolean, amounts: { potsRit: Array<number | string>; pots: Array<number | string> }) => Promise<void>
-  updateTotalPotAmount: (animation: boolean, totalPotAmount: number, hidePot?: boolean) => void
-  reset: (animation: boolean) => Promise<void>
+  winChips: (animate: boolean, seats: Seat[], isRITWinner?: boolean) => Promise<void>
+  collectChips: (animate: boolean, seats: { seatId: number}[]) => Promise<void>
+  updatePotsAmounts: (animate: boolean, amounts: { potsRit: Array<number | string>; pots: Array<number | string> }) => Promise<void>
+  updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => void
+  reset: (animate: boolean) => Promise<void>
 }
 
 export interface BlockBankChipsProps {
@@ -73,13 +73,13 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   const { current: winChips } = useRef<BlockBankWinRef[]>([])
   const { current: potChips } = useRef<BlockBankChipsInternalChips[]>([])
 
-  const setTotalPotAmount = async (amount, hidePot = false, animation = true) => {
+  const setTotalPotAmount = async (amount, hidePot = false, animate = true) => {
     const noAmount = amount === '0' || amount === '0BB'
     const opacity = (hidePot || noAmount) ? 0 : 1
 
     if (totalPotAmount.value !== amount && totalPotOpacity.value === 1 && opacity === 1) {
       totalPotBump.value = 0
-      await animateTiming(totalPotBump, 1, animation && { duration: 150 })
+      await animateTiming(totalPotBump, 1, animate && { duration: 150 })
     }
 
     if (totalPotAmount.value !== amount && opacity === 1) {
@@ -87,7 +87,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     }
 
     if (totalPotOpacity.value !== opacity) {
-      await animateTiming(totalPotOpacity, opacity, animation && { duration: 150 })
+      await animateTiming(totalPotOpacity, opacity, animate && { duration: 150 })
     }
 
   }
@@ -155,7 +155,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }
 
   useImperativeHandle(ref, () => ({
-    winChips: async (animation = true, chips = []) => {
+    winChips: async (animate = true, chips = []) => {
       const duration = DURATION.BANK_CHIPS_WIN / 2
 
       await Promise.all(
@@ -168,8 +168,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           await Promise.all([
             chip.setVisibility(1, false),
-            chip.setPosition(position, animation && { duration }),
-            chip.setVisibility(false, animation && { duration }, BlockBankChipVisibilityAnimationType.Move),
+            chip.setPosition(position, animate && { duration }),
+            chip.setVisibility(false, animate && { duration }, BlockBankChipVisibilityAnimationType.Move),
           ])
 
           chip.reset()
@@ -187,12 +187,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           point.points.spreadingTimeline,
         )
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: false, active: true }
-        await animateTiming(chip.timeline, 1, animation && { duration })
+        await animateTiming(chip.timeline, 1, animate && { duration })
         chip.timeline.value = 0
       }))
     },
 
-    updatePotsAmounts: async (animation = true, potsInfo) => {
+    updatePotsAmounts: async (animate = true, potsInfo) => {
       const { pots = [], potsRit = [] } = potsInfo || {}
 
       const amounts = []
@@ -211,7 +211,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           // Removed
 
-          const animationConfig = animation && { duration: DURATION.BANK_CHIPS_COLLECTION }
+          const animationConfig = animate && { duration: DURATION.BANK_CHIPS_COLLECTION }
           const position = {
             x: points.bank.x - (BET_CHIP_AMOUNT_WIDTH / 2),
             y: points.bank.y,
@@ -243,7 +243,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           // Create
 
-          const animationConfig = animation && { duration: DURATION.BANK_CHIPS_SHOW }
+          const animationConfig = animate && { duration: DURATION.BANK_CHIPS_SHOW }
 
           await Promise.all([
             chip.setScale(0, false),
@@ -257,8 +257,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
             if (isRowFirst) {
               return chip.setVisibility(true, animationConfig)
             }
-            await chip.setVisibility(true, animation && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
-            await chip.setVisibility(false, animation && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
+            await chip.setVisibility(true, animate && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
+            await chip.setVisibility(false, animate && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
           }
 
           Promise.all([
@@ -273,7 +273,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         if (isRowFirst) {
           // Update
 
-          const animationConfig = animation && { duration: DURATION.BANK_CHIPS_UPDATE }
+          const animationConfig = animate && { duration: DURATION.BANK_CHIPS_UPDATE }
 
           await chip.setScale(1.20, animationConfig)
 
@@ -288,12 +288,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       })
     },
 
-    updateTotalPotAmount: (animation, amount, hidePot) => {
+    updateTotalPotAmount: (animate, amount, hidePot) => {
       if (!amount) return null
-      setTotalPotAmount(amount, hidePot, animation)
+      setTotalPotAmount(amount, hidePot, animate)
     },
 
-    collectChips: async (animation = true, chips = []) => {
+    collectChips: async (animate = true, chips = []) => {
       const duration = DURATION.USER_CHIPS_COLLECTION / 2
 
       chips.forEach(({ seatId }) => {
@@ -310,7 +310,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
       })
-      await animateTiming(collectProgress, 1, animation && { delay: duration * 0.95, duration })
+      await animateTiming(collectProgress, 1, animate && { delay: duration * 0.95, duration })
       collectProgress.value = 0
       winChips.forEach(chip => {
         chip.timeline.value = 0
@@ -318,8 +318,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       })
     },
 
-    reset: async (animation = true) => {
-      await animateTiming(totalPotOpacity, 0, animation && { duration: DURATION.RESET })
+    reset: async (animate = true) => {
+      await animateTiming(totalPotOpacity, 0, animate && { duration: DURATION.RESET })
       potChips.forEach(chip => chip.reset())
       winChips.forEach(chip => {
         chip.timeline.value = 0

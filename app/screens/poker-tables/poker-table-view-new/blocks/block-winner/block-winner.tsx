@@ -21,10 +21,10 @@ export interface BlockWinnerProps {
 }
 
 export interface BlockWinnerRef {
-  show: (animated: boolean, seatId: number, amount: string, isWinTheButton: boolean) => Promise<void>
-  hide: (animated: boolean) => Promise<void>
+  show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
   jump: (toSeatId: number, showImmediately?: boolean) => void
-  reset: (animation?: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
 }
 
 const VISIBILITY_SCALE = 0.75
@@ -96,10 +96,10 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    show: async (animated: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
-      if (!animated) return null
+    show: async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
+      if (!animate) return null
 
-      // Sync with player bump animation
+      // Sync with player bump animate
       const delay = DURATION.BANK_CHIPS_WIN * 0.6
 
       amountValue.value = amount
@@ -118,19 +118,19 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       visibility.value = 0
 
       await animateTiming(visibility, 1, { delay, duration: DURATION.WINNER_SHOW })
-      await animateTiming(visibility, 0, { duration: animated ? DURATION.WINNER_HIDE : 0, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW })
+      await animateTiming(visibility, 0, { duration: animate ? DURATION.WINNER_HIDE : 0, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW })
 
       resetSpinningState()
 
     },
 
-    hide: async (animated: boolean) => {
-      await animateTiming(visibility, 0, animated && { duration: DURATION.WINNER_HIDE })
+    hide: async (animate: boolean) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.WINNER_HIDE })
       resetSpinningState()
     },
 
-    reset: async (animation = true) => {
-      await animateTiming(visibility, 0, animation && { duration: DURATION.RESET })
+    reset: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
       resetSpinningState()
     },
 
