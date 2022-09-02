@@ -288,8 +288,6 @@ PODS:
   - Permission-Microphone (3.6.1):
     - RNPermissions
   - PromisesObjC (2.1.1)
-  - PromisesSwift (2.1.1):
-    - PromisesObjC (= 2.1.1)
   - RCT-Folly (2021.06.28.00-v2):
     - boost
     - DoubleConversion
@@ -556,11 +554,10 @@ PODS:
     - RCTTypeSafety
     - React-Core
     - ReactCommon/turbomodule/core
-  - react-native-video (6.0.0-alpha.1):
+  - react-native-video (5.2.0):
     - React-Core
-    - react-native-video/Video (= 6.0.0-alpha.1)
-  - react-native-video/Video (6.0.0-alpha.1):
-    - PromisesSwift
+    - react-native-video/Video (= 5.2.0)
+  - react-native-video/Video (5.2.0):
     - React-Core
   - react-native-view-shot (3.4.0):
     - React-Core
@@ -934,7 +931,6 @@ SPEC REPOS:
     - nanopb
     - OpenSSL-Universal
     - PromisesObjC
-    - PromisesSwift
     - Salvator
     - SDWebImage
     - SDWebImageWebPCoder
@@ -1204,7 +1200,6 @@ SPEC CHECKSUMS:
   Permission-AppTrackingTransparency: 9eedbc3b5a2907b8cb2c971461754616eac1661d
   Permission-Microphone: 48212dd4d28025d9930d583e3c7a56da7268665c
   PromisesObjC: ab77feca74fa2823e7af4249b8326368e61014cb
-  PromisesSwift: 99fddfe4a0ec88a56486644c0da106694c92a604
   RCT-Folly: b9d9fe1fc70114b751c076104e52f3b1b5e5a95a
   RCTRequired: 85c60c4bde8241278be2c93420de4c65475a2151
   RCTTypeSafety: 15990f289215eb0fc65c5eb6e2610faeeda8d5e1
@@ -1231,7 +1226,7 @@ SPEC CHECKSUMS:
   react-native-mmkv: 1265a348a4711097ba29c8bcefd5971f48220f2b
   react-native-pager-view: da490aa1f902c9a5aeecf0909cc975ad0e92e53e
   react-native-safe-area-context: b456e1c40ec86f5593d58b275bd0e9603169daca
-  react-native-video: bb6f12a7198db53b261fefb5d609dc77417acc8b
+  react-native-video: a4c2635d0802f983594b7057e1bce8f442f0ad28
   react-native-view-shot: a60a98a18c72bcaaaf2138f9aab960ae9b0d96c7
   react-native-webview: e771bc375f789ebfa02a26939a57dbc6fa897336
   React-perflogger: 367418425c5e4a9f0f80385ee1eaacd2a7348f8e
