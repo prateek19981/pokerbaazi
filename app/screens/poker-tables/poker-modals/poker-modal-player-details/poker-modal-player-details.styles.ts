@@ -423,32 +423,36 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ComingSoon: {
-    color: colors.palette.white
+    color: colors.palette.white48,
+    fontFamily: fonts.regular,
+    fontSize: 16,
   } as TextStyle,
 
   LottieHeaderContainer: {
     flexDirection: 'row',
     width: '100%',
-    backgroundColor: colors.palette.black00,
+    height: 44,
+    backgroundColor: colors.palette.black0E,
     marginBottom: 5,
-  } as ImageStyle,
+  } as ViewStyle,
 
   LottieHeaderButton: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    marginVertical: 4,
+    marginHorizontal: 6,
   } as ImageStyle,
 
   SelectedLottieHeaderIconContainer: {
-    paddingHorizontal: 10,
-    marginVertical: 2,
-    backgroundColor: colors.palette.grey21,
-    borderRadius: 5
-  } as ImageStyle,
+    backgroundColor: colors.palette.black18,
+    borderRadius: 40
+  } as ViewStyle,
 
   LottieHeaderIcon: {
-    height: Device.horizontalScale(30),
-    width: Device.horizontalScale(30),
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
   } as ImageStyle,
 
   LottieIcon: {

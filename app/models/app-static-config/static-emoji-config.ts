@@ -6,12 +6,12 @@ export const emojiConfig = {
       emojis: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
     },
     1: {
-      imageId: 1,
+      imageId: 7,
       imageUrl: '',
       emojis: [0, 1, 2, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
     },
     2: {
-      imageId: 5,
+      imageId: 3,
       imageUrl: '',
       emojis: [3, 4, 5, 6]
     },

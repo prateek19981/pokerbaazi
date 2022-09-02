@@ -740,7 +740,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const EmojiListEmptyComponent = () => {
     return (
       <View style={styles.EmojiListEmptyContainer}>
-        <Text style={styles.ComingSoon}>COMING SOON</Text>
+        <Text style={styles.ComingSoon}>New Emoji's Coming Soon</Text>
       </View>
     )
   }
@@ -749,6 +749,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     const [selectedSectionId, setSelectedSectionId] = useState('0')
 
     const emojiList = emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))
+    const width = Device.screenWidth / Object.keys(emojiConfig?.sections).length
     return (
       <>
         <View style={styles.LottieHeaderContainer}>
@@ -758,12 +759,20 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
               if (!imageUrl) {
                 const sectionConfig = EmojiPreset.lotties.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
                 imageUrl = sectionConfig?.image || EmojiPreset.lotties[0].image
+              } else {
+                imageUrl = { uri: imageUrl }
               }
               return (
-                <CustomTouchableOpacity style={styles.LottieHeaderButton} key={sectionKey} onPress={() => setSelectedSectionId(sectionKey)}>
-                  <View style={sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null}>
-                    <CustomImage style={styles.LottieHeaderIcon} source={imageUrl} />
-                  </View>
+                <CustomTouchableOpacity
+                  style={[
+                    styles.LottieHeaderButton,
+                    sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null,
+                    { width }
+                  ]}
+                  key={sectionKey}
+                  onPress={() => setSelectedSectionId(sectionKey)}
+                >
+                  <CustomImage resizeMode={'contain'} style={styles.LottieHeaderIcon} source={imageUrl} />
                 </CustomTouchableOpacity>
               )
             })
