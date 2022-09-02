@@ -29,3 +29,83 @@ index c829d3e..779ef0f 100644
      this.stopAnimation();
      super.__detach();
    }
+diff --git a/node_modules/react-native/React/Views/RefreshControl/RCTRefreshControl.m b/node_modules/react-native/React/Views/RefreshControl/RCTRefreshControl.m
+index d6c6e48..e1d644f 100644
+--- a/node_modules/react-native/React/Views/RefreshControl/RCTRefreshControl.m
++++ b/node_modules/react-native/React/Views/RefreshControl/RCTRefreshControl.m
+@@ -64,9 +64,9 @@ - (void)beginRefreshingProgrammatically
+   // Fix for bug #24855
+   [self sizeToFit];
+
+-  if (self.scrollView) {
++//   if (self.scrollView) {
+     // When using begin refreshing we need to adjust the ScrollView content offset manually.
+-    UIScrollView *scrollView = (UIScrollView *)self.scrollView;
++    UIScrollView *scrollView = (UIScrollView *)self.superview;
+
+     CGPoint offset = {scrollView.contentOffset.x, scrollView.contentOffset.y - self.frame.size.height};
+
+@@ -84,17 +84,17 @@ - (void)beginRefreshingProgrammatically
+             [self setCurrentRefreshingState:super.refreshing];
+           }
+         }];
+-  } else if (beginRefreshingTimestamp == self->_currentRefreshingStateTimestamp) {
+-    [super beginRefreshing];
+-    [self setCurrentRefreshingState:super.refreshing];
+-  }
++//   } else if (beginRefreshingTimestamp == self->_currentRefreshingStateTimestamp) {
++//     [super beginRefreshing];
++//     [self setCurrentRefreshingState:super.refreshing];
++//   }
+ }
+
+ - (void)endRefreshingProgrammatically
+ {
+   // The contentOffset of the scrollview MUST be greater than the contentInset before calling
+   // endRefreshing otherwise the next pull to refresh will not work properly.
+-  UIScrollView *scrollView = self.scrollView;
++  UIScrollView *scrollView = (UIScrollView *)self.superview;
+   if (scrollView && _refreshingProgrammatically && scrollView.contentOffset.y < -scrollView.contentInset.top) {
+     UInt64 endRefreshingTimestamp = _currentRefreshingStateTimestamp;
+     CGPoint offset = {scrollView.contentOffset.x, -scrollView.contentInset.top};
+diff --git a/node_modules/react-native/React/Views/ScrollView/RCTScrollView.m b/node_modules/react-native/React/Views/ScrollView/RCTScrollView.m
+index f0f6402..683823d 100644
+--- a/node_modules/react-native/React/Views/ScrollView/RCTScrollView.m
++++ b/node_modules/react-native/React/Views/ScrollView/RCTScrollView.m
+@@ -221,17 +221,19 @@ - (void)setCustomRefreshControl:(UIView<RCTCustomRefreshContolProtocol> *)refres
+     [_customRefreshControl removeFromSuperview];
+   }
+   _customRefreshControl = refreshControl;
++      [self addSubview:_customRefreshControl];
++  // Commenting following code to fix the jump issue in pull to refresh
+   // We have to set this because we can't always guarantee the
+   // `RCTCustomRefreshContolProtocol`'s superview will always be of class
+   // `UIScrollView` like we were previously
+-  if ([_customRefreshControl respondsToSelector:@selector(setScrollView:)]) {
+-    _customRefreshControl.scrollView = self;
+-  }
+-  if ([refreshControl isKindOfClass:UIRefreshControl.class]) {
+-    self.refreshControl = (UIRefreshControl *)refreshControl;
+-  } else {
+-    [self addSubview:_customRefreshControl];
+-  }
++  //   if ([_customRefreshControl respondsToSelector:@selector(setScrollView:)]) {
++  //     _customRefreshControl.scrollView = self;
++  //   }
++  //   if ([refreshControl isKindOfClass:UIRefreshControl.class]) {
++  //     self.refreshControl = (UIRefreshControl *)refreshControl;
++  //   } else {
++  //     [self addSubview:_customRefreshControl];
++  //   }
+ }
+
+ - (void)setPinchGestureEnabled:(BOOL)pinchGestureEnabled
+@@ -477,7 +479,7 @@ - (void)layoutSubviews
+ #if !TARGET_OS_TV
+   // Adjust the refresh control frame if the scrollview layout changes.
+   UIView<RCTCustomRefreshContolProtocol> *refreshControl = _scrollView.customRefreshControl;
+-  if (refreshControl && refreshControl.isRefreshing && ![refreshControl isKindOfClass:UIRefreshControl.class]) {
++  if (refreshControl && refreshControl.isRefreshing) {
+     refreshControl.frame =
+         (CGRect){_scrollView.contentOffset, {_scrollView.frame.size.width, refreshControl.frame.size.height}};
+   }
