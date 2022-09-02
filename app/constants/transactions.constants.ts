@@ -102,9 +102,11 @@ const DefaultConfig = {
 const WithdrawalConfig = {
 
   ...DefaultConfig,
+
   INITIATED: {
     ...DefaultConfig.INITIATED,
     showDropDown: true,
+    showBreakup: true,
     dropDownList: [
       {
         label: 'Gateway Response Awaited',
@@ -121,6 +123,7 @@ const WithdrawalConfig = {
   IN_PROCESS: {
     ...DefaultConfig.IN_PROCESS,
     showDropDown: true,
+    showBreakup: true,
     dropDownList: [
       {
         label: 'Gateway Response Awaited',
@@ -137,6 +140,7 @@ const WithdrawalConfig = {
   PENDING: {
     ...DefaultConfig.PENDING,
     showDropDown: true,
+    showBreakup: true,
     isStatusTouchable: true,
     showRevert: true,
     dropDownList: [
@@ -151,6 +155,16 @@ const WithdrawalConfig = {
       }
     ]
 
+  },
+
+  SUCCESS: {
+    ...DefaultConfig.SUCCESS,
+    showBreakup: true,
+  },
+
+  APPROVED: {
+    ...DefaultConfig.APPROVED,
+    showBreakup: true,
   },
 
   REJECTED: {

@@ -13,7 +13,7 @@ export interface HomeScreenProps {
   navigateTo: FunctionType
   isM0M3User: boolean
   isUsernameChangeAllowed: boolean
-  userNickname: boolean
+  userNickname: string
   bannerStore: any
   isHomeScreenLoaded: boolean
   showFtdTile: boolean

@@ -70,7 +70,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const isReward = transactionType === 'REWARDS'
-  const showBreakup = transactionType === 'WITHDRAWALS' && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount)
+  const showBreakup = statusConfig.showBreakup && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount)
 
   const onStatusPress = useRef(() => {
     store.ToasterStore.showDialog({
@@ -93,8 +93,9 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
     }
   }, [isStatusDetailVisible])
 
-  const TransactionItemFooter = () => (
-    <View style={styles.FooterContainer}>
+  const TransactionItemFooter = () => showBreakup ? (
+    <Animated.View style={{ height: animatedValue, opacity: animatedValue }}>
+      <View style={styles.FooterContainer}>
       <View style={styles.ColumnContainer}>
         <Text style={styles.DeductionTitle}>Fee Deducted</Text>
         <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.feeDeducted) || 0}</Text>
@@ -105,12 +106,13 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
       </View>
       <View style={styles.AmountCreditContainer}>
         <View>
-          <Text style={styles.DeductionTitle}>Amount Credited</Text>
+          <Text style={styles.DeductionTitle}>Net Payable</Text>
           <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</Text>
         </View>
       </View>
     </View>
-  )
+    </Animated.View>
+  ) : null
 
   return (
     <CardView key={transaction.transId} style={styles.CardContainer}>
@@ -160,9 +162,9 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
             : null
         }
       </View>
-      <Animated.View style={{ height: animatedValue, opacity: animatedValue }}>
-        <TransactionItemFooter />
-      </Animated.View>
+
+      <TransactionItemFooter />
+
     </CardView>
   )
 }
