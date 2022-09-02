@@ -279,6 +279,7 @@ const rootNavStateActions = (self) => {
         if (currentRouteName.includes('table-')) {
           const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
           const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
+          self.AppStateStore.setShowVideoPlayer(false, "")
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
         } else {
           trackScreenView(currentRouteName)
