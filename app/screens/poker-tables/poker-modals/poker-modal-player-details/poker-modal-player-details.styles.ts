@@ -7,11 +7,10 @@ const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
 export const styles = StyleSheet.create({
   EmojiContainer: {
     alignItems: 'center',
-    width: (Device.screenWidth - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)) / 4,
+    width: '25%',
   },
 
   EmojiColumnContainer: {
-    justifyContent: "flex-start",
     paddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL,
   },
 
