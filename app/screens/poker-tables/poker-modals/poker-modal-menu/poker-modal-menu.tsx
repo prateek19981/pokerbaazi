@@ -655,11 +655,11 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const show = useRef((currGameState) => {
     store.CashierStore.getCashierData(false, false)
     setGameState({ ...currGameState })
-    gameMenuModalRef.current?.show()
+    gameMenuModalRef.current?.show(true)
   }).current
 
   const hide = useRef(() => {
-    gameMenuModalRef.current?.hide()
+    gameMenuModalRef.current?.hide(false)
   }).current
 
   const clearGameState = useRef(() => {

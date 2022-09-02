@@ -122,7 +122,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     Animated.event([{ nativeEvent: { translationX: gestureX, translationY: gestureY } }], { useNativeDriver: true }),
   ).current
 
-  const show = useCallback(() => {
+  const show = useCallback((animate = true) => {
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -130,7 +130,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-in animation.
       // requestAnimationFrame(() => {
-      if (inOutAnimation === 'none') {
+      if (inOutAnimation === 'none' || !animate) {
         animatedValue.setValue(1)
         onModalShow && onModalShow()
       } else if (isSlide) {
@@ -168,14 +168,14 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     }
   }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
-  const hide = useCallback(() => {
+  const hide = useCallback((animate = true) => {
     if (_isVisible.current) {
       _isVisible.current = false
       onModalClosing && onModalClosing()
 
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-out animation.
       // requestAnimationFrame(() => {
-      if (inOutAnimation === 'none') {
+      if (inOutAnimation === 'none' || !animate) {
         animatedValue.setValue(0)
         if (!isSameReference) {
           onModalHide && onModalHide()
@@ -300,7 +300,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
               ]}
             >
               {showHeader ? (
-                <TouchableWithoutFeedback onPress={hide}>
+                <TouchableWithoutFeedback onPress={() => hide()}>
                   <View style={styles.ModalHeaderContainer}>
                     <Text style={styles.ModalHeaderTitle}> {title} </Text>
                   </View>
