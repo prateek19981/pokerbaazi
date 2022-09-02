@@ -19,6 +19,11 @@ import lottie19 from './emoji-lottie-19.json'
 import lottie20 from './emoji-lottie-20.json'
 import lottie21 from './emoji-lottie-21.json'
 import lottie22 from './emoji-lottie-22.json'
+import lottie23 from './emoji-lottie-23.json'
+import lottie24 from './emoji-lottie-24.json'
+import lottie25 from './emoji-lottie-25.json'
+import lottie26 from './emoji-lottie-26.json'
+import lottie27 from './emoji-lottie-27.json'
 
 import lottie100 from './emoji-lottie-100.json'
 import lottie101 from './emoji-lottie-101.json'
@@ -53,6 +58,11 @@ export const Emoji = {
   lottie20,
   lottie21,
   lottie22,
+  lottie23,
+  lottie24,
+  lottie25,
+  lottie26,
+  lottie27,
 }
 
 export const ThrowingEmoji = {

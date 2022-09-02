@@ -18,7 +18,7 @@ export interface HomeScreenSectionProps {
   navigateTo: FunctionType
   isM0M3User: boolean
   isUsernameChangeAllowed: boolean
-  userNickname: boolean
+  userNickname: string
   bannerStore: any
   isHomeScreenLoaded: boolean
   showFtdTile: boolean
@@ -71,7 +71,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
   if (section.key) {
     switch (section.key) {
       case 'RECENTLY_PLAYED':
-        if (recentlyPlayedCashGames.length) {
+        if (recentlyPlayedCashGames?.length) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
               <HomeScreenSectionHeader

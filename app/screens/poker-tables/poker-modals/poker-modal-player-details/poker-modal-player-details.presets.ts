@@ -24,6 +24,11 @@ export const EmojiPreset = {
     { source: Emoji.lottie20, image: images['emoji_image_20'], id: 20 },
     { source: Emoji.lottie21, image: images['emoji_image_21'], id: 21 },
     { source: Emoji.lottie22, image: images['emoji_image_22'], id: 22 },
+    { source: Emoji.lottie23, image: images['emoji_image_23'], id: 23 },
+    { source: Emoji.lottie24, image: images['emoji_image_24'], id: 24 },
+    { source: Emoji.lottie25, image: images['emoji_image_25'], id: 25 },
+    { source: Emoji.lottie26, image: images['emoji_image_26'], id: 26 },
+    { source: Emoji.lottie27, image: images['emoji_image_27'], id: 27 },
   ],
 
   throwingObjects: [
