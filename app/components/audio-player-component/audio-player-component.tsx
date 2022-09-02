@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { AudioPlayer, images, SoundType } from '@utils'
 
-import { CircularProgress } from '../animated-circular-progress'
+import { CircularProgress } from '../circular-progress'
 import { CustomImage } from '../custom-image'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
@@ -92,7 +92,7 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
   }
 
   useEffect(() => {
-    animatedCircularRef.current && animatedCircularRef.current.animate((currentTime / totalDuration) * 100, 1, Easing.quad)
+    animatedCircularRef.current?.animate((currentTime / totalDuration) * 100, 1, Easing.quad)
   }, [currentTime, totalDuration])
 
   useEffect(() => {
@@ -157,14 +157,10 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
             />
           </View>
           <CircularProgress
-            size={28}
+            ref={animatedCircularRef}
+            size={14}
             width={2}
-            fill={0}
-            rotation={0}
-            ref={(ref) => {
-              animatedCircularRef.current = ref
-            }}
-            style={styles.AnimatedProgress}
+            value={0}
             tintColor={colors.palette.orange}
             backgroundColor={colors.palette.whiteO1}
           />

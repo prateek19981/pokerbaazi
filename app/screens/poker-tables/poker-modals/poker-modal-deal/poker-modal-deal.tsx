@@ -262,11 +262,9 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
             <View ref={countDownContainerRef} style={styles.H30}>
               <CircularProgress
                 ref={circularProgressRef}
-                rotation={0}
-                size={30}
+                size={15}
                 width={2}
-                fill={100}
-                prefill={100}
+                value={100}
                 tintColor={colors.palette.blue06}
                 backgroundColor={colors.palette.black}
               />

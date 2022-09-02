@@ -1,25 +1,23 @@
 import Reanimated from 'react-native-reanimated'
 import { State } from 'react-native-gesture-handler'
 
-const { neq, eq, and, or } = Reanimated
-
 export const isMoveEnd = (state) =>
-  and(neq(state, State.ACTIVE), neq(state, State.BEGAN))
+  Reanimated.and(Reanimated.neq(state, State.ACTIVE), Reanimated.neq(state, State.BEGAN))
 
 export const isEventStarted = (state) =>
-  or(eq(state, State.ACTIVE), eq(state, State.BEGAN))
+  Reanimated.or(Reanimated.eq(state, State.ACTIVE), Reanimated.eq(state, State.BEGAN))
 
 export const isEventEnd = (state) =>
-  or(
-    eq(state, State.END),
-    eq(state, State.FAILED),
-    eq(state, State.CANCELLED),
+  Reanimated.or(
+    Reanimated.eq(state, State.END),
+    Reanimated.eq(state, State.FAILED),
+    Reanimated.eq(state, State.CANCELLED),
   )
 
 export const isMoveBegan = (state, x) =>
-  and(
-    neq(x, 0),
-    or(eq(state, State.BEGAN), eq(state, State.UNDETERMINED)),
+  Reanimated.and(
+    Reanimated.neq(x, 0),
+    Reanimated.or(Reanimated.eq(state, State.BEGAN), Reanimated.eq(state, State.UNDETERMINED)),
   )
 
 export * from 'react-native-gesture-handler'

@@ -2,7 +2,7 @@ import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { CircularProgress } from '../animated-circular-progress'
+import { CircularProgress } from '../circular-progress'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { PokerSchoolCourseVideoCardProps } from './poker-school-course-video-card.props'
@@ -19,10 +19,9 @@ export const PokerSchoolCourseVideoCard: React.FunctionComponent<PokerSchoolCour
         <View style={styles.InnerContainer}>
           <View style={styles.ProgressContainer}>
             <CircularProgress
-              size={24}
+              size={12}
               width={2}
-              fill={videoProgress}
-              rotation={0}
+              value={videoProgress}
               style={styles.AnimatedProgress}
               tintColor={colors.palette.blue06}
               backgroundColor={colors.palette.greyD3}

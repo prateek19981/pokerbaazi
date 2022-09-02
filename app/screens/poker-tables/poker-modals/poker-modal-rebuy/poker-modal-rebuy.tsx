@@ -163,13 +163,11 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
           <View ref={timerContainerRef} style={styles.Hidden}>
             <CircularProgress
               ref={circularProgressRef}
-              rotation={0}
-              size={40}
+              size={20}
               width={2}
-              fill={100}
-              prefill={100}
+              value={100}
               tintColor={colors.palette.blue06}
-              backgroundColor={colors.palette.black1A}
+              backgroundColor={colors.palette.black}
             />
             <TextInput
               ref={countDownRef}
