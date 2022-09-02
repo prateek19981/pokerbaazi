@@ -432,7 +432,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     height: 44,
-    backgroundColor: colors.palette.black0E,
+    backgroundColor: colors.palette.black00,
     marginBottom: 5,
   } as ViewStyle,
 
@@ -442,11 +442,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     marginVertical: 4,
     marginHorizontal: 6,
-  } as ImageStyle,
+  } as ViewStyle,
 
   SelectedLottieHeaderIconContainer: {
-    backgroundColor: colors.palette.black18,
-    borderRadius: 40
+    backgroundColor: colors.palette.black4E,
+    borderRadius: 6
   } as ViewStyle,
 
   LottieHeaderIcon: {
