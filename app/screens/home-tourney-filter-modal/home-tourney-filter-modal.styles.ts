@@ -45,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingTop: 0,
-    maxHeight: 70
+    maxHeight: 60
   } as ViewStyle,
 
   IconBack: {
@@ -88,7 +88,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ModalContainer: {
     height: 500,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
     paddingBottom: 20
@@ -141,7 +141,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     borderLeftColor: isDark ? colors.palette.white : colors.palette.blue04,
     borderLeftWidth: 4,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
     height: MENU_ITEM_HEIGHT,
     left: 0,
     top: 0,
@@ -160,7 +160,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FilterOptions: {
     flex: 3,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   FilterTitle: {
@@ -233,6 +233,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     paddingLeft: 16,
     alignItems: 'center',
+    height: 40,
   } as ViewStyle,
 
   UncheckedIcon: {

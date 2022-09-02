@@ -110,7 +110,6 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         Device.isIOS
           ? <BlurView
               style={styles.tabBarBlurView}
-              blurRadius={10}
               blurAmount={80}
               blurType={isDark ? darkBlurType : lightBlurType}
           />
@@ -163,7 +162,6 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
         Device.isIOS
           ? <BlurView
             style={styles.tabBarBlurView}
-            blurRadius={10}
             blurAmount={80}
             blurType={isDark ? darkBlurType : lightBlurType}
           />
