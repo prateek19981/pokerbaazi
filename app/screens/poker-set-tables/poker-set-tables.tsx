@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { AudioPlayer, RootNavigation } from '@utils'
 import { translate } from '@translate'
-import { MAX_OPEN_TABLES } from '@constants'
+import { LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
 import { Sentry, Logger } from '@services'
 
 export const PokerSetTables = observer(() => {
@@ -79,7 +79,7 @@ export const PokerSetTables = observer(() => {
         if (alreadyOpenTable) {
           alreadyOpenTable.changeToNewTable(zoomTable)
         } else {
-          if (store.PokerTables.isSoundSelected) {
+          if (store.PokerTables.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
             AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
           }
           openPokerTable(zoomTable)
