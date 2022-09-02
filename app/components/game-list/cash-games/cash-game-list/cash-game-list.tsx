@@ -67,7 +67,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
 
   return (
     <View style={styles.Container}>
-      {loaded || <LoadProgress visible={true} containerStyle={{ ...StyleSheet.absoluteFillObject }} />}
+
       <FlashList
         // isEmptyList={!list.length}
         // shouldAnimate={!isLoading && !isRefreshing}
@@ -107,6 +107,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
             : <FreeHowToPlayPoker />
         }
       />
+      {loaded || <LoadProgress visible={true} containerStyle={{ ...StyleSheet.absoluteFillObject }} />}
     </View>
   )
 }
