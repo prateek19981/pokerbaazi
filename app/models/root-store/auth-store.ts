@@ -208,17 +208,17 @@ const authSessionActions = (self) => ({
   }),
 
   checkNewLobbyConnection: flow(function*() {
-    const userJoinedLobbies = {}
     if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
+      const userJoinedLobbies = {}
       try {
-        const response = yield Api.getUserJoinedRooms({})
-        const { msg } = response
-        Object.keys(msg).forEach((lobbyId) => {
-          if (Object.keys(msg[lobbyId]).length > 0) {
-            Object.keys(msg[lobbyId]).forEach(serverAddress => {
-              msg[lobbyId][serverAddress].forEach(roomName => {
+        if (Device.isRelease) {
+          const response = yield Api.getUserJoinedRoomsOld()
+          const { msg } = response
+          Object.keys(msg.serverRoomSetMap).forEach((serverAddress) => {
+            if (msg.serverRoomSetMap[serverAddress].length > 0) {
+              msg.serverRoomSetMap[serverAddress].forEach((roomName) => {
                 const [address] = serverAddress.split(';')
-                if (roomName.includes('Lobby_ZOOM_') || parseInt(lobbyId) !== LOBBY_ID.ZOOM_GAME) {
+                if (roomName && roomName.includes('Lobby_ZOOM_')) {
                   if (!userJoinedLobbies[address]) {
                     userJoinedLobbies[address] = [roomName]
                   } else {
@@ -226,9 +226,28 @@ const authSessionActions = (self) => ({
                   }
                 }
               })
-            })
-          }
-        })
+            }
+          })
+        } else {
+          const response = yield Api.getUserJoinedRooms({})
+          const { msg } = response
+          Object.keys(msg).forEach((lobbyId) => {
+            if (Object.keys(msg[lobbyId]).length > 0) {
+              Object.keys(msg[lobbyId]).forEach(serverAddress => {
+                msg[lobbyId][serverAddress].forEach(roomName => {
+                  const [address] = serverAddress.split(';')
+                  if (roomName.includes('Lobby_ZOOM_') || parseInt(lobbyId) !== LOBBY_ID.ZOOM_GAME) {
+                    if (!userJoinedLobbies[address]) {
+                      userJoinedLobbies[address] = [roomName]
+                    } else {
+                      userJoinedLobbies[address].push(roomName)
+                    }
+                  }
+                })
+              })
+            }
+          })
+        }
 
         if (Object.keys(userJoinedLobbies).length) {
           yield self.joinMainLobby()

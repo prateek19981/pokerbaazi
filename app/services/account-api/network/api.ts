@@ -148,6 +148,7 @@ import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
+import { GetUserJoinedRoomsOld } from '../api-invokes/get-user-joined-rooms-old'
 
 /**
  * Manages all requests to the API.
@@ -1129,6 +1130,13 @@ export class Api {
    */
   static async getZoomLobbyList(): Promise<Types.APIResult> {
     return new GetZoomLobbyList().invoke()
+  }
+
+  /**
+   * get user joined rooms
+   */
+  static async getUserJoinedRoomsOld(): Promise<Types.APIResult> {
+    return new GetUserJoinedRoomsOld().invoke()
   }
 
   /**
