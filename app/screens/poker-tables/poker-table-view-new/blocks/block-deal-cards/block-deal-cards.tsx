@@ -11,6 +11,9 @@ import { cards, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-ca
 import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
 
+export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
+
+const AnimatedImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export interface BlockHandStrengthVars {
@@ -95,25 +98,6 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   )
 })
 
-export interface BlockDealCardsRef {
-  dealCards: (animate: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
-  openCards: (animate: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
-  dimCards: (animate: boolean, seatId: number) => Promise<void>
-  updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
-  reset: (animate: boolean) => Promise<void>
-  removeCards: (animate: boolean, seatId: number) => Promise<void>
-  showPercentage: (animate: boolean, seatId, text, maxWinPercent) => Promise<void>,
-  hidePercentage: () => Promise<void>,
-  bump: (animate: boolean, seatId: any) => Promise<void>
-}
-
-export interface BlockDealCardsProps {
-  ref?: Ref<BlockDealCardsRef>
-  duration: DURATION_TYPE
-  points: PlayerPoints
-  onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
-}
-
 export interface BlockDealCardRef {
   getCard: () => CardType
   setCard: (card: CardType) => void
@@ -134,10 +118,6 @@ export interface BlockDealCardProps {
   seatBlackout: SharedValue<number>
   isUserCurrent: SharedValue<number>
 }
-
-export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
-
-const AnimatedImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
 
 export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwardRef((props, ref) => {
   const {
@@ -249,6 +229,25 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     </Animated.View>
   )
 })
+
+export interface BlockDealCardsRef {
+  dealCards: (animate: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
+  openCards: (animate: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
+  dimCards: (animate: boolean, seatId: number) => Promise<void>
+  updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
+  reset: (animate: boolean) => Promise<void>
+  removeCards: (animate: boolean, seatId: number) => Promise<void>
+  showPercentage: (animate: boolean, seatId, text, maxWinPercent) => Promise<void>,
+  hidePercentage: () => Promise<void>,
+  bump: (animate: boolean, seatId: any) => Promise<void>
+}
+
+export interface BlockDealCardsProps {
+  ref?: Ref<BlockDealCardsRef>
+  duration: DURATION_TYPE
+  points: PlayerPoints
+  onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
+}
 
 export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forwardRef((
   props: BlockDealCardsProps,
