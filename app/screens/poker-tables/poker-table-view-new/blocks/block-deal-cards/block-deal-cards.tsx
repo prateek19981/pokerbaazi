@@ -1,15 +1,99 @@
 import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref } from 'react'
-import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
-import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
-
+import { TextInput } from 'react-native'
+import Animated, { SharedValue, useSharedValue, useAnimatedStyle, useAnimatedProps, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
+import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
-import { styles, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
+import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
 import { Device } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { BlockHandStrength, BlockHandStrengthRef } from './block-hand-strength/block-hand-strength'
 import { animateTiming } from '../common/common'
 import { cards, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-cards.assets'
 import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
+import { colors } from '@theme'
+
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+
+export interface BlockHandStrengthVars {
+  visibilityProgress: SharedValue<number>,
+}
+
+export interface BlockHandStrengthRef {
+  reset: (animate?: boolean) => Promise<void>
+  show: (text: string, isUserCurrent: boolean, maxWinPercent?: boolean, animate?: boolean) => Promise<void>
+  hide: (animate?: boolean) => Promise<void>
+}
+
+export interface BlockHandStrengthProps {
+  ref?: Ref<BlockHandStrengthRef>
+  duration: DURATION_TYPE
+  point: AnimatedPoint,
+  numberOfCards: number
+  visibility?: boolean
+}
+
+export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> = forwardRef((props, ref) => {
+  const { duration: DURATION, point, numberOfCards, visibility = false } = props
+
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
+  const positionX = useSharedValue(0)
+  const percentageValue = useSharedValue('0')
+  const percentageColor = useSharedValue<string>(colors.palette.red121)
+
+  const percentageStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateX: positionX.value }],
+      opacity: visibilityProgress.value,
+      backgroundColor: percentageColor.value,
+    }
+  })
+
+  const percentageProps = useAnimatedProps(() => {
+    return {
+      text: `${percentageValue.value}`
+    } as any
+  }, [])
+
+  useImperativeHandle(ref, () => ({
+    reset: async (animate = true) => {
+      await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.RESET })
+    },
+
+    show: async (text: string, isUserCurrent = false, maxWinPercent = false, animate = true) => {
+      const coords = getPointCoordinates(
+        point.params.value,
+        point.points.seatShiftActual,
+        point.points.seatShiftTarget,
+        point.points.seatShiftTimeline,
+        point.points.spreadingTimeline,
+      )
+
+      positionX.value = (coords.translateX <= 0
+        ? (numberOfCards * DEAL_CARD_OFFSET_HORIZONTAL) + (PERCENTAGE_WIDTH / 2)
+        : (PERCENTAGE_WIDTH * -1) + (2.5 * Device.tableScale)) + (2.5 * Device.tableScale * (isUserCurrent ? 1 : 0))
+
+      percentageValue.value = text
+      percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121
+
+      if (visibilityProgress.value === 1) return
+      await animateTiming(visibilityProgress, 1, animate && { duration: DURATION.PERCENTAGE_SHOW })
+
+    },
+
+    hide: async (animate = true) => {
+      await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.PERCENTAGE_HIDE })
+    }
+  }))
+
+  return (
+    <AnimatedTextInput
+      editable={false}
+      underlineColorAndroid={null}
+      key={'player-percentage'}
+      animatedProps={percentageProps}
+      style={[styles.Percentage, percentageStyle]}
+    />
+  )
+})
 
 export interface BlockDealCardsRef {
   dealCards: (animate: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
