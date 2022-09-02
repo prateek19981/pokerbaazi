@@ -51,6 +51,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     textAlign: 'center',
+    fontFamily: fonts.regular,
   },
 
   TabsButtonTitleWithCards: {
@@ -64,6 +65,7 @@ export const styles = StyleSheet.create({
   PokerTableTabsButtonJoinTitle: {
     color: colors.palette.whiteFF,
     fontSize: 10 * Device.tableScale,
+    fontFamily: fonts.regular,
   },
 
   PokerTableTabsButtonJoinIcon: {

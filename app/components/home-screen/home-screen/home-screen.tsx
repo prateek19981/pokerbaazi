@@ -18,6 +18,7 @@ export interface HomeScreenProps {
   isHomeScreenLoaded: boolean
   showFtdTile: boolean
   appLanguage: any
+  isNudgeVisible?: boolean
 }
 
 const SCROLL_THRESHOLD = 300
@@ -36,6 +37,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
     isHomeScreenLoaded = false,
     showFtdTile = false,
     appLanguage,
+    isNudgeVisible = false
   } = props
 
   const { colors, isDark } = useTheme()
@@ -93,6 +95,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
         scrollRef={homeScrollRef}
         scrollScale={animatedScrollButtonScale}
         useBlurViewForIOS={true}
+        containerStyle={isNudgeVisible ? { bottom: 140 } : {}}
       />
     </>
   )

@@ -112,6 +112,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
                   style={styles.CopyText}
                   value='COPY'
                   editable={false}
+                  underlineColorAndroid={null}
                 />
               </View>
             </CustomTouchableOpacity>

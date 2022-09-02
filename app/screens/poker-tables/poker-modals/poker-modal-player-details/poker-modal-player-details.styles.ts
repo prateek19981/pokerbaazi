@@ -372,7 +372,7 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     backgroundColor: colors.palette.black1C,
-    height: 219,
+    height: 260,
   } as ViewStyle,
 
   BlackImageContainer: {
@@ -415,6 +415,41 @@ export const styles = StyleSheet.create({
   ThrowableContainer: {
     backgroundColor: colors.palette.black1C,
   } as ViewStyle,
+
+  EmojiListEmptyContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ComingSoon: {
+    color: colors.palette.white
+  } as TextStyle,
+
+  LottieHeaderContainer: {
+    flexDirection: 'row',
+    width: '100%',
+    backgroundColor: colors.palette.black00,
+    marginBottom: 5,
+  } as ImageStyle,
+
+  LottieHeaderButton: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ImageStyle,
+
+  SelectedLottieHeaderIconContainer: {
+    paddingHorizontal: 10,
+    marginVertical: 2,
+    backgroundColor: colors.palette.grey21,
+    borderRadius: 5
+  } as ImageStyle,
+
+  LottieHeaderIcon: {
+    height: Device.horizontalScale(30),
+    width: Device.horizontalScale(30),
+  } as ImageStyle,
 
   LottieIcon: {
     height: Device.horizontalScale(72),

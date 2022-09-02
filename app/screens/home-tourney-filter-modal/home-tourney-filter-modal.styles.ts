@@ -1,7 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-import { colors, fonts } from '@theme'
-import { Device } from '@utils'
+import { fonts } from '@theme'
 
 export const MENU_ITEM_HEIGHT = 48
 
@@ -47,6 +46,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomColor: colors.palette.transparent
   } as ViewStyle,
 
+  IconBack: {
+    height: 32,
+    width: 32,
+  } as ViewStyle,
+
   ItemLeftHeaderContainer: {
     height: 55,
   } as ViewStyle,
@@ -76,16 +80,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
     margin: 0,
   } as ViewStyle,
 
   ModalContainer: {
-    height: '100%',
+    height: 500,
     backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
+    paddingBottom: 20
   } as ViewStyle,
 
   BackDropContainer: {
@@ -196,7 +200,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -226,7 +230,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SelectionContainer: {
     flexDirection: 'row',
     paddingLeft: 16,
-    height: 50,
+    height: 40,
     alignItems: 'center',
   } as ViewStyle,
 

@@ -261,6 +261,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
       const joinSeatDetails = getJoinSeatInfo.call(this, user)
       joinSeatDetails.userSeated = this.parseString(user.userName) === sfsLoginDetails.username
+      joinSeatDetails.joinSeat.state = 'waitingForBlinds'
       // const userNotes = getUserNotes.call(this, response)
 
       shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId

@@ -10,7 +10,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BlindsLabel: {
     fontSize: 14,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black00
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   BlindToContainer: {
@@ -24,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DropDownContentContainer: {
     borderWidth: 1,
     maxHeight: 200,
-    borderColor: isDark ? colors.palette.whiteEA : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyE9E,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E,
     marginTop: 5
   } as ViewStyle,
@@ -32,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DropDownContainer: {
     borderWidth: 1,
     borderRadius: 2,
-    borderColor: isDark ? colors.palette.whiteEA : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyE9E,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E,
     paddingVertical: 5,
     minHeight: 0,
@@ -41,13 +42,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ListItemContainer: {
     borderTopWidth: 1,
-    borderColor: colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyE9E,
   } as ViewStyle,
 
   LabelText: {
     fontSize: 14,
     color: colors.inverseBlackWhiteColor,
     marginTop: 0,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   GameFormatContainer: {
@@ -62,7 +64,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.white : colors.palette.greyD3D,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyD3D,
     marginTop: 9,
     paddingHorizontal: 10,
     paddingVertical: 8,
@@ -79,6 +81,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     lineHeight: 17,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   DateText: {
@@ -86,6 +89,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     flex: 1,
     color: colors.palette.grey8B,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   DateToText: {

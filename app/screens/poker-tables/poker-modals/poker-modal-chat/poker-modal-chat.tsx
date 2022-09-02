@@ -291,13 +291,10 @@ const ChatItem = memo((props: ChatItemProps) => {
                       />
                     </View>
                     <CircularProgress
-                      size={28}
+                      size={14}
                       width={2}
-                      fill={0}
-                      rotation={0}
-                      ref={ref => {
-                        animatedCircularRef.current = ref
-                      }}
+                      value={0}
+                      ref={animatedCircularRef}
                       tintColor={colors.palette.orange}
                       backgroundColor={colors.palette.whiteO1}
                     />

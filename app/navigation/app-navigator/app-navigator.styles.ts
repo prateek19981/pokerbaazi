@@ -1,7 +1,7 @@
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack'
 import { StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { DrawerNavigationOptions } from '@react-navigation/drawer'
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
@@ -81,7 +81,19 @@ export const schoolTabBarOptions: BottomTabNavigationOptions = {
 }
 
 export const rewardsTab: ViewStyle = { ...StyleSheet.absoluteFillObject, top: 18, left: 15 }
-export const tabBarLabelStyle: TextStyle = { fontSize: 10 }
+export const tabBarLabelStyle: TextStyle = {
+  fontSize: 10,
+  fontFamily: fonts.regular,
+}
+export const tabBarNudgeViewStyle: ViewStyle = {
+  width: 8,
+  height: 8,
+  borderRadius: 10,
+  backgroundColor: 'red',
+  position: 'absolute',
+  top: -3,
+  right: -10,
+}
 export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }
 export const iconBrightness: ViewStyle = {
   position: 'absolute',

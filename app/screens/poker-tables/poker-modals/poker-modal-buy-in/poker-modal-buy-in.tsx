@@ -318,11 +318,9 @@ const PokerModalBuyInComponent = memo(
                 <View style={styles.H40}>
                   <CircularProgress
                     ref={circularProgressRef}
-                    rotation={0}
-                    size={40}
+                    size={20}
                     width={2}
-                    fill={100}
-                    prefill={100}
+                    value={100}
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
                   />
