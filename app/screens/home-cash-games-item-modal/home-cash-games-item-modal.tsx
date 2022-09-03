@@ -3,7 +3,7 @@ import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text,
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, IconHighlightActiveTable, ScreenHeader } from '@components'
+import { CustomFlashList, CardView, CustomImage, CustomTouchableOpacity, IconHighlightActiveTable, ScreenHeader } from '@components'
 import {
   AudioPlayer,
   convertNumberToCommasKLC,
@@ -20,7 +20,6 @@ import { GameVariants } from '@constants'
 
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { makeStyles } from './home-cash-games-item-modal.styles'
-import { FlashList } from '@shopify/flash-list'
 
 const arrFilters = [
   // { title: 'Heads Up', key: 'headsUp' },
@@ -89,8 +88,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const [isFetchingData, setFetchingData] = useState(true)
-
-  const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
 
@@ -244,8 +241,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       return (
         <>
           <View style={styles.ListContainer}>
-            <FlashList
-              ref={scrollViewRef}
+            <CustomFlashList
               estimatedItemSize={ITEM_HEIGHT}
               // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
               style={styles.FlatListStyle}
@@ -260,13 +256,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               keyExtractor={item => item.id.toString()}
               extraData={item}
               // getItemLayout={getItemLayout}
-              ListEmptyComponent={
+              ListEmptyComponent={() => (
                 <View style={styles.EmptyList}>
                   <Text style={styles.TextCaption}>
                     All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
                   </Text>
                 </View>
-              }
+              )}
             />
           </View>
         </>

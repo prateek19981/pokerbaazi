@@ -16,6 +16,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
 
   const {
     data,
+    style,
     isLoading = false,
     listHeight = '100%',
     listWidth = width,
@@ -33,7 +34,14 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     onEndReached,
     onEndReachedThreshold,
     emptyListTitle,
-    emptyListMessage
+    emptyListMessage,
+    bounces,
+    overScrollMode,
+    scrollEnabled,
+    scrollEventThrottle,
+    onLoad,
+    extraData,
+    ListHeaderComponentStyle,
   } = props
 
   const renderEmptyComponent = () => {
@@ -76,8 +84,15 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
            ? <LoaderComponent />
            : <View style={{ height: listHeight, width: listWidth }}>
                <FlashList
+                  style={style}
+                  scrollEventThrottle={scrollEventThrottle}
+                  scrollEnabled={scrollEnabled}
+                  overScrollMode={overScrollMode}
+                  bounces={bounces}
                   refreshing={isRefreshing}
+                  onLoad={onLoad}
                   data={data}
+                  extraData={extraData}
                   renderItem={renderItem}
                   onRefresh={onRefresh}
                   estimatedItemSize={estimatedItemSize}
@@ -89,6 +104,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
                   contentContainerStyle={contentContainerStyle}
                   onEndReached={onEndReached}
                   onEndReachedThreshold={onEndReachedThreshold}
+                  ListHeaderComponentStyle={ListHeaderComponentStyle}
                />
             </View>
          }

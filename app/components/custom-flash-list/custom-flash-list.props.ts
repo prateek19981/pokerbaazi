@@ -1,4 +1,4 @@
-import { ViewStyle } from "react-native"
+import { ViewStyle, StyleProp } from "react-native"
 
 export interface CustomFlashListProps {
   isLoading?: boolean
@@ -28,4 +28,14 @@ export interface CustomFlashListProps {
 
   onEndReached?: () => void
   onEndReachedThreshold?: number
+
+  bounces?: boolean | undefined;
+  overScrollMode?: 'auto' | 'always' | 'never' | undefined;
+  scrollEnabled?: boolean | undefined;
+  scrollEventThrottle?: number | undefined;
+  onLoad?: (info: { elapsedTimeInMs: number }) => void;
+  style?: StyleProp<ViewStyle> | undefined;
+  ListHeaderComponentStyle?: StyleProp<ViewStyle> | undefined;
+  extraData?: any;
+
 }
