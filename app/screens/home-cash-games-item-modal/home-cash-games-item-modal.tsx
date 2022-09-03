@@ -116,9 +116,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
 
-      navigation.goBack()
-
-      // InteractionManager.runAfterInteractions(() => {
       navigation.navigate('PokerTableMain', {
         openTableIds: [item && {
           id: item.id,
@@ -134,7 +131,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         }],
         disableAnimation: true,
       })
-      // })
+
+      setTimeout(() => {
+        InteractionManager.runAfterInteractions(() => {
+          navigation.goBack()
+        })
+      }, 0)
+
     }
   }
 
