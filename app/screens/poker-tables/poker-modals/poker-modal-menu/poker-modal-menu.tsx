@@ -20,13 +20,14 @@ interface PokerModalMenuComponentProps {
   topUpRef: MutableRefObject<{ show: (arg?) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
   removeChipsRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
+  tabsRef: MutableRefObject<{ onTabPress: (arg) => void }>
   clearGameState: () => void
 }
 
 const isOFC = false
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { gameState, hide, clearGameState, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props
+  const { gameState, hide, clearGameState, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef, tabsRef } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -109,10 +110,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onPressUserInfo = () => {
     hide()
+    // requestAnimationFrame(() => {
     navigation.navigate('HomeNavigator', {
       screen: 'DrawerMyInfo',
       params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
     })
+    // })
   }
 
   const goBack = () => {
@@ -254,17 +257,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await table.activeTable.c.reBuyAvailability(gameState?.userSeatId)
   }
 
-  const exitTableHandler = () => {
+  const exitTableHandler = async () => {
     commonModalRef.current?.hide()
 
     const tableToExit = store.PokerTables.activeTable
     if (tableToExit) {
-      store.PokerTables.exitTable(tableToExit, true)
+      await store.PokerTables.exitTable(tableToExit, true)
     }
     clearGameState()
-    if (store.PokerTables.openTables.length === 1) {
+    if (store.PokerTables.openTables.length === 0) {
       goBack()
     }
+
+    if (store.PokerTables.openTables.length > 0)
+      tabsRef.current.onTabPress(store.PokerTables.openTables.length - 1) // join the latest table
   }
 
   const onGoBackToLobby = () => {
@@ -647,7 +653,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { settings, theme, topUp, commonModal, removeChips } = props.componentsRef || {}
+  const { settings, theme, topUp, commonModal, removeChips, tabs } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
 
   const [gameState, setGameState] = useState<any>({})
@@ -655,11 +661,11 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const show = useRef((currGameState) => {
     store.CashierStore.getCashierData(false, false)
     setGameState({ ...currGameState })
-    gameMenuModalRef.current?.show(true)
+    gameMenuModalRef.current?.show()
   }).current
 
   const hide = useRef(() => {
-    gameMenuModalRef.current?.hide(false)
+    gameMenuModalRef.current?.hide()
   }).current
 
   const clearGameState = useRef(() => {
@@ -694,6 +700,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         commonModalRef={commonModal}
         removeChipsRef={removeChips}
         clearGameState={clearGameState}
+        tabsRef={tabs}
       />
     </SwipeModal>
   )

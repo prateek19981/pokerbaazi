@@ -122,94 +122,94 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     Animated.event([{ nativeEvent: { translationX: gestureX, translationY: gestureY } }], { useNativeDriver: true }),
   ).current
 
-  const show = useCallback((animate = true) => {
+  const show = useCallback(() => {
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       onModalOpening && onModalOpening()
 
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-in animation.
-      // requestAnimationFrame(() => {
-      if (inOutAnimation === 'none' || !animate) {
-        animatedValue.setValue(1)
-        onModalShow && onModalShow()
-      } else if (isSlide) {
-        Animated.spring(horizontal ? gestureX : gestureY, {
-          toValue: 0,
-          useNativeDriver: true,
-          stiffness: 1000,
-          damping: 500,
-          mass: 3,
-          overshootClamping: true,
-          restDisplacementThreshold: 0.01,
-          restSpeedThreshold: 0.01,
-        }).start(() => {
+      requestAnimationFrame(() => {
+        if (inOutAnimation === 'none') {
+          animatedValue.setValue(1)
           onModalShow && onModalShow()
-        })
-      } else if (isSpring) {
-        Animated.spring(animatedValue, {
-          toValue: 1,
-          friction: 6,
-          useNativeDriver: true,
-        }).start(() => {
-          onModalShow && onModalShow()
-        })
-      } else {
-        Animated.timing(animatedValue, {
-          toValue: 1,
-          duration: animationInDuration || animationDurationRef.current,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          onModalShow && onModalShow()
-        })
-      }
-      // })
+        } else if (isSlide) {
+          Animated.spring(horizontal ? gestureX : gestureY, {
+            toValue: 0,
+            useNativeDriver: true,
+            stiffness: 1000,
+            damping: 500,
+            mass: 3,
+            overshootClamping: true,
+            restDisplacementThreshold: 0.01,
+            restSpeedThreshold: 0.01,
+          }).start(() => {
+            onModalShow && onModalShow()
+          })
+        } else if (isSpring) {
+          Animated.spring(animatedValue, {
+            toValue: 1,
+            friction: 6,
+            useNativeDriver: true,
+          }).start(() => {
+            onModalShow && onModalShow()
+          })
+        } else {
+          Animated.timing(animatedValue, {
+            toValue: 1,
+            duration: animationInDuration || animationDurationRef.current,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }).start(() => {
+            onModalShow && onModalShow()
+          })
+        }
+      })
     }
   }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
-  const hide = useCallback((animate = true) => {
+  const hide = useCallback(() => {
     if (_isVisible.current) {
       _isVisible.current = false
       onModalClosing && onModalClosing()
 
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-out animation.
-      // requestAnimationFrame(() => {
-      if (inOutAnimation === 'none' || !animate) {
-        animatedValue.setValue(0)
-        if (!isSameReference) {
-          onModalHide && onModalHide()
-        }
-        backdropPressed.current = false
-        containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      } else {
-        let toValue
-        let duration
-
-        if (isSlide) {
-          toValue = maxGestureAnimationValue
-          duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDurationRef.current
-          swipeDuration.x = 0
-          swipeDuration.y = 0
-        } else {
-          toValue = 0
-          duration = animationOutDuration || animationDurationRef.current
-        }
-        Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
-          toValue: toValue,
-          duration: duration,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          // animatedValue.setValue(0)
-          if (!isSameReference || !backdropPressed.current) {
+      requestAnimationFrame(() => {
+        if (inOutAnimation === 'none') {
+          animatedValue.setValue(0)
+          if (!isSameReference) {
             onModalHide && onModalHide()
           }
           backdropPressed.current = false
           containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-        })
-      }
-      // })
+        } else {
+          let toValue
+          let duration
+
+          if (isSlide) {
+            toValue = maxGestureAnimationValue
+            duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDurationRef.current
+            swipeDuration.x = 0
+            swipeDuration.y = 0
+          } else {
+            toValue = 0
+            duration = animationOutDuration || animationDurationRef.current
+          }
+          Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
+            toValue: toValue,
+            duration: duration,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }).start(() => {
+            // animatedValue.setValue(0)
+            if (!isSameReference || !backdropPressed.current) {
+              onModalHide && onModalHide()
+            }
+            backdropPressed.current = false
+            containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+          })
+        }
+      })
     }
   }, [
     animationDurationRef.current,
@@ -300,7 +300,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
               ]}
             >
               {showHeader ? (
-                <TouchableWithoutFeedback onPress={() => hide()}>
+                <TouchableWithoutFeedback onPress={hide}>
                   <View style={styles.ModalHeaderContainer}>
                     <Text style={styles.ModalHeaderTitle}> {title} </Text>
                   </View>
