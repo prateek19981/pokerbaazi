@@ -267,20 +267,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await table.activeTable.c.reBuyAvailability(gameState?.userSeatId)
   }
 
-  const exitTableHandler = () => {
+  const exitTableHandler = async () => {
     commonModalRef.current?.hide()
 
     const tableToExit = store.PokerTables.activeTable
     if (tableToExit) {
-      store.PokerTables.exitTable(tableToExit, true)
+      await store.PokerTables.exitTable(tableToExit, true)
     }
     clearGameState()
-    if (store.PokerTables.openTables.length === 1) {
+    if (store.PokerTables.openTables.length === 0) {
       goBack()
     }
 
-    if (store.PokerTables.openTables.length > 1)
-      tabsRef.current.onTabPress(store.PokerTables.openTables.length - 2) // join the latest table
+    if (store.PokerTables.openTables.length > 0)
+      tabsRef.current.onTabPress(store.PokerTables.openTables.length - 1) // join the latest table
   }
 
   const onGoBackToLobby = () => {
