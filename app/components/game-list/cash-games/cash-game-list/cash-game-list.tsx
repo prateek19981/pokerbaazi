@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useState } from 'react'
+import React, { memo, useCallback, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 // import { AnimatedList } from '../../../animated-list/animated-list'
@@ -14,8 +14,9 @@ import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
 import { TinyCarousel } from '../../../tiny-carousel'
-// import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { FlashList } from '@shopify/flash-list'
+// import { config } from '@config'
+// import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 const ITEM_HEIGHT = 108
 
@@ -31,7 +32,8 @@ export interface GameListProps {
   keyExtractor?
   openTablesConfigIds?
   filterDetails?
-  banners: any
+  banners?: any
+  activeLeaderboards?
 }
 
 const FreeHowToPlayPoker = () => (
@@ -41,33 +43,77 @@ const FreeHowToPlayPoker = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners } = props
-
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
   const [loaded, setLoaded] = useState(false)
-
   const renderListItem = useCallback(
     ({ item }) => {
+      const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
+      item = {
+        ...item,
+        isActiveLeaderBoard
+      }
       if (Device.isFull) {
         return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
       } else {
         return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
       }
     },
-    [onItemPress, openTablesConfigIds],
+    [onItemPress, openTablesConfigIds, activeLeaderboards],
   )
 
-  const headerComponent = () => {
+  const HeaderComponent = () => {
     return (
       <>
-        {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showLbOrHowToPlay={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
+        {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
       </>
     )
   }
 
+  // const LoadingView = () => {
+  //   return config.ENABLE_SHIMMER_PLACEHOLDER
+  //     ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+  //     : <LoadProgress visible={true} />
+  // }
+
   return (
     <View style={styles.Container}>
-
+      {/*
+        (isLoading || isRefreshing) ? (
+          <LoadingView />
+        ) : (
+          <AnimatedList
+            isEmptyList={!list.length}
+            shouldAnimate={!isLoading && !isRefreshing}
+            itemHeight={ITEM_HEIGHT}
+            layoutMargin={12}
+            contentContainerStyle={[styles.FlatList, flatListStyle]}
+            data={list}
+            bounces={true}
+            overScrollMode={'always'}
+            scrollPosition={null}
+            scrollEnabled={!(isRefreshing || isLoading)}
+            renderItem={renderListItem}
+            refreshing={isRefreshing}
+            onRefresh={onRefresh}
+            ListEmptyComponent={
+              <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noGamesAvailable`)}
+                lottieSource={images['image_no_results']}
+                isLottie={false}
+                isImage={true}
+              />
+            }
+            scrollEventThrottle={16}
+            ListHeaderComponent={HeaderComponent}
+            ListFooterComponent={
+              Device.isFull
+                ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null
+                : <FreeHowToPlayPoker />
+            }
+          />
+        )
+      */}
       <FlashList
         // isEmptyList={!list.length}
         // shouldAnimate={!isLoading && !isRefreshing}
@@ -94,7 +140,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           />
         }
         scrollEventThrottle={16}
-        ListHeaderComponent={list.length === 0 ? null : headerComponent()}
+        ListHeaderComponent={list.length === 0 ? null : HeaderComponent()}
         // ListHeaderComponentStyle={
         //   [
         //     styles.FlatListHeader,
