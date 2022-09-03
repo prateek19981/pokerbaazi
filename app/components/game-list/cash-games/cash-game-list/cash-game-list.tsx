@@ -82,7 +82,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       </>
     )
   }
-console.log('re-render')
+
   return (
     <View style={styles.Container}>
       <CustomFlashList
