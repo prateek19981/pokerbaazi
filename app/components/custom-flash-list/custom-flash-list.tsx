@@ -1,7 +1,6 @@
-import React, { FunctionComponent, memo } from "react"
-import { View } from "react-native"
+import React, { FunctionComponent, memo, useEffect } from "react"
 import { FlashList } from "@shopify/flash-list"
-
+import { View } from "react-native"
 import { images, Device } from "@utils"
 
 import { GenericErrorLottie } from "../generic-error-lottie"
@@ -9,6 +8,7 @@ import { LoadProgress } from "../load-progress"
 
 import { CustomFlashListProps } from "./custom-flash-list.props"
 import { styles } from './custom-flash-list.styles'
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 const width = Device.screenWidth
 
@@ -44,6 +44,8 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     ListHeaderComponentStyle,
   } = props
 
+  const visibility = useSharedValue(isLoading ? 1 : 0)
+
   const renderEmptyComponent = () => {
     if (ListEmptyComponent) {
       return (
@@ -74,41 +76,55 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     }
   }
 
-  const LoaderComponent = () => (
-    loaderComponent || <LoadProgress visible />
-  )
+  useEffect(() => {
+    const value = isLoading ? 1 : 0
+    if (value !== visibility.value) {
+      visibility.value = withTiming(isLoading ? 1 : 0, { duration: 150 })
+    }
+  }, [isLoading])
+
+  const containerStyle = useAnimatedStyle(() => {
+    return {
+      opacity: 1 - visibility.value,
+    }
+  })
+
+  const loaderStyle = useAnimatedStyle(() => {
+    return {
+      opacity: visibility.value,
+    }
+  })
 
   return (
       <>
-         {isLoading
-           ? <LoaderComponent />
-           : <View style={{ height: listHeight, width: listWidth }}>
-               <FlashList
-                  style={style}
-                  scrollEventThrottle={scrollEventThrottle}
-                  scrollEnabled={scrollEnabled}
-                  overScrollMode={overScrollMode}
-                  bounces={bounces}
-                  refreshing={isRefreshing}
-                  onLoad={onLoad}
-                  data={data}
-                  extraData={extraData}
-                  renderItem={renderItem}
-                  onRefresh={onRefresh}
-                  estimatedItemSize={estimatedItemSize}
-                  ListEmptyComponent={renderEmptyComponent}
-                  keyExtractor={keyExtractor}
-                  ListFooterComponent={renderFooterComponent}
-                  ListHeaderComponent={ListHeaderComponent}
-                  ItemSeparatorComponent={ItemSeparatorComponent}
-                  contentContainerStyle={contentContainerStyle}
-                  onEndReached={onEndReached}
-                  onEndReachedThreshold={onEndReachedThreshold}
-                  ListHeaderComponentStyle={ListHeaderComponentStyle}
-               />
-            </View>
-         }
-      </>
+        <Reanimated.View style={[containerStyle, { height: listHeight, width: listWidth }]}>
+          <FlashList
+            style={style}
+            scrollEventThrottle={scrollEventThrottle}
+            scrollEnabled={scrollEnabled}
+            overScrollMode={overScrollMode}
+            bounces={bounces}
+            refreshing={isRefreshing}
+            onLoad={onLoad}
+            data={data}
+            extraData={extraData}
+            renderItem={renderItem}
+            onRefresh={onRefresh}
+            estimatedItemSize={estimatedItemSize}
+            ListEmptyComponent={renderEmptyComponent}
+            keyExtractor={keyExtractor}
+            ListFooterComponent={renderFooterComponent}
+            ListHeaderComponent={ListHeaderComponent}
+            ItemSeparatorComponent={ItemSeparatorComponent}
+            contentContainerStyle={contentContainerStyle}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={onEndReachedThreshold}
+            ListHeaderComponentStyle={ListHeaderComponentStyle}
+          />
+        </Reanimated.View>
+        <Reanimated.View style={[loaderStyle, styles.FlashListLoaderView]} pointerEvents={'none'}>
+          {loaderComponent || <LoadProgress visible />}
+        </Reanimated.View>
+    </>
   )
-
 })
