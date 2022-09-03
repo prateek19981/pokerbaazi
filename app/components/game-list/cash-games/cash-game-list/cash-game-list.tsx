@@ -43,7 +43,21 @@ const FreeHowToPlayPoker = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
+  const {
+    isLoading,
+    list = [],
+    onRefresh,
+    onItemPress,
+    isRefreshing,
+    showEmptyFooter,
+    flatListStyle,
+    gameListType,
+    openTablesConfigIds,
+    filterDetails,
+    banners,
+    activeLeaderboards
+  } = props
+
   const renderListItem = useCallback(
     ({ item }) => {
       const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
@@ -68,7 +82,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       </>
     )
   }
-
+console.log('re-render')
   return (
     <View style={styles.Container}>
       <CustomFlashList
@@ -82,6 +96,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         isRefreshing={isRefreshing}
         renderItem={renderListItem}
         onRefresh={onRefresh}
+        loaderComponent={<LoadProgress visible containerStyle={StyleSheet.absoluteFillObject}/>}
         ListEmptyComponent={() => (
           <GenericErrorLottie
             detail={translate(`emptyStateMessages.noGamesAvailable`)}
