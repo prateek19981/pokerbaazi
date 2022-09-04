@@ -59,7 +59,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen
 
   const openGameTables = useCallback(() => {
-    navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
+    navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
   }, [])
 

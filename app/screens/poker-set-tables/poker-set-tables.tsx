@@ -16,25 +16,18 @@ export const PokerSetTables = observer(() => {
     Logger.log('openPokerTable', table)
     if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
       // open game table right away
-      RootNavigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: [table],
-          disableAnimation: true,
-        }
+      RootNavigation.navigate('PokerTableMain', {
+        openTableIds: [table],
+        disableAnimation: true,
       })
-      RootNavigation.navigate('SwitchTabs')
 
     } else {
       if (table.isZoom) {
         const alreadyOpenTable = store.PokerTables.openTables.find(openTable => openTable.uniquePlayerId === table.uniquePlayerId)
         if (alreadyOpenTable) {
-          RootNavigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: [table],
-              disableAnimation: true,
-            }
+          RootNavigation.navigate('PokerTableMain', {
+            openTableIds: [table],
+            disableAnimation: true,
           }) } else {
           Alert.alert(
             translate(`zoomGame.startingZoom`),
@@ -62,12 +55,9 @@ export const PokerSetTables = observer(() => {
       openPokerTable(data.userTourneyTable)
       tourneyTables.current = null
     } else if (event === 'current-playing-table') {
-      RootNavigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: data,
-          disableAnimation: true,
-        }
+      RootNavigation.navigate('PokerTableMain', {
+        openTableIds: data,
+        disableAnimation: true,
       })
     } else if (event === 'zoom-go-to-table') {
       try {
