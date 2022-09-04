@@ -1,7 +1,7 @@
 import React from 'react'
 import { Animated, View } from 'react-native'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, CustomAnimatedText, CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -158,7 +158,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
               style={styles.ButtonContainer}
             >
               {getTournamentTabIcon(index)}
-              <Animated.Text style={[styles.TextStyle, { opacity }]}>{getTournamentTabLabel(index)}</Animated.Text>
+              <CustomAnimatedText style={[styles.TextStyle, { opacity }]}>{getTournamentTabLabel(index)}</CustomAnimatedText>
               <Animated.View style={[{ opacity: index ? 0 : 1, transform: [{ translateX }] }, styles.IndicatorStyle]} />
             </CustomTouchableOpacity>
           )

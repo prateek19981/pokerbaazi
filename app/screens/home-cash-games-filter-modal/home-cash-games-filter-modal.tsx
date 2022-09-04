@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader } from '@components'
+import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader, CustomText, CustomAnimatedText } from '@components'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -250,7 +250,7 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={onClear}>
-      <Text style={styles.ClearAllButton}>Clear All</Text>
+      <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
   )
 
@@ -322,7 +322,7 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
                   activeOpacity={1}
                   style={styles.Filter}
                 >
-                  <Animated.Text
+                  <CustomAnimatedText
                     style={[
                       styles.FilterTitle,
                       {
@@ -331,12 +331,12 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
                     ]}
                   >
                     {title}
-                  </Animated.Text>
-                  <Text style={styles.SelectedFilterValue}>
+                  </CustomAnimatedText>
+                  <CustomText style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
                     {index === 1 && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                     {index === 2 && getSelectedGameType()}
-                  </Text>
+                  </CustomText>
                 </CustomTouchableOpacity>
               )
             })}
@@ -346,7 +346,7 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
         <View style={styles.ModalButtonContainer}>
           <View style={styles.ApplyButton}>
             <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
-              <Text style={styles.ApplyFilter}>Apply</Text>
+              <CustomText style={styles.ApplyFilter}>Apply</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>

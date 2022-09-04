@@ -1,10 +1,10 @@
 import React, { useRef, useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import * as RNFS from 'react-native-fs'
 import { Buffer } from 'buffer'
 
 import { Device, AudioRecorderPlayer } from '@utils'
-import { Button } from '@components'
+import { Button, CustomText } from '@components'
 
 import { styles } from './audio-recorder-player.styles'
 
@@ -123,7 +123,7 @@ export const AudioRecorderPlayerStory = () => {
 
   return (
     <ScrollView contentContainerStyle={styles.Container}>
-      <Text style={styles.Header}>Audio Recorder</Text>
+      <CustomText style={styles.Header}>Audio Recorder</CustomText>
       <View style={styles.Row}>
         <Button
           title={isRecording ? 'Pause Recording' : 'Start Recording'}
@@ -140,16 +140,16 @@ export const AudioRecorderPlayerStory = () => {
           containerStyle={styles.RecordButtonContainer}
         />
       </View>
-      <Text style={styles.RecordedInfo}>Recorded duration - {Math.round(recordDuration) / 1000} secs</Text>
-      <Text style={styles.RecordedInfo}>Base64 length - {base64Content.length}</Text>
-      <Text style={styles.Header}>Compression</Text>
+      <CustomText style={styles.RecordedInfo}>Recorded duration - {Math.round(recordDuration) / 1000} secs</CustomText>
+      <CustomText style={styles.RecordedInfo}>Base64 length - {base64Content.length}</CustomText>
+      <CustomText style={styles.Header}>Compression</CustomText>
       <View style={styles.Column}>
-        <Text style={styles.CompressionInfoHeader}>Compressed length</Text>
+        <CustomText style={styles.CompressionInfoHeader}>Compressed length</CustomText>
         { compressedContent.map((item, index) => {
-          return <Text style={styles.CompressionInfo} key = {`${index}`}>{formatString(ENCODINGS[index])}{item.length}</Text>
+          return <CustomText style={styles.CompressionInfo} key = {`${index}`}>{formatString(ENCODINGS[index])}{item.length}</CustomText>
         })}
       </View>
-      <Text style={styles.Header}>Audio Player</Text>
+      <CustomText style={styles.Header}>Audio Player</CustomText>
       <View style={styles.ProgressContainer}><View style={[styles.Progress, { width: `${playProgress}%` }]}/></View>
       <View style={styles.Row}>
         { compressedContent.map((item, index) => {

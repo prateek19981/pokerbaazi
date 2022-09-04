@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View, FlatList, RefreshControl, Text, Alert } from 'react-native'
+import { View, FlatList, RefreshControl, Alert } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -13,6 +13,7 @@ import {
   Tooltip,
   LoadProgress,
   CustomShimmerPlaceholder,
+  CustomText,
 } from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
@@ -221,7 +222,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }
         >
           <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
-          <Text style={styles.DropDownText}>{title}</Text>
+          <CustomText style={styles.DropDownText}>{title}</CustomText>
         </CustomTouchableOpacity>
       ))}
     </View>
@@ -269,13 +270,13 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       <TinyCarousel tournamentBanners={privateTablesListBanners} from={GAME_LIST_TYPE.PRIVATE_GAME} />
       <View style={styles.ActionButtonWrapper} >
         <CustomTouchableOpacity onPress={handleNavigateToCreateTableModal} style={styles.ActionButton} >
-          <Text style={styles.ButtonText}>Create Private Table</Text>
+          <CustomText style={styles.ButtonText}>Create Private Table</CustomText>
           <View style={styles.IconContainer}>
             <CreateIcon fill={isDark ? colors.palette.white : colors.palette.blue04} height={18} width={18} />
           </View>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} style={styles.ActionButton}>
-          <Text style={styles.ButtonText}>{translate(`privateTable.joinPrivateTableTitle`)}</Text>
+          <CustomText style={styles.ButtonText}>{translate(`privateTable.joinPrivateTableTitle`)}</CustomText>
           <View style={styles.IconContainer}>
             <JoinIcon fill={isDark ? colors.palette.white : colors.palette.blue04} height={16} width={16} />
           </View>

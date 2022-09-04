@@ -1,8 +1,15 @@
 import React, { useCallback, useState } from 'react'
-import { Keyboard, ScrollView, Text, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import {
+  CustomImage,
+  CustomSafeAreaView,
+  CustomText,
+  CustomTouchableOpacity,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { convertNumberToCommasKLC, Device, images, payOptionImageName, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Juspay } from '@services'
@@ -70,10 +77,10 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
             <View style={styles.PaytmLogoContainer}>
               <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
             </View>
-            <Text style={styles.UpiAppName}>{appName}</Text>
+            <CustomText style={styles.UpiAppName}>{appName}</CustomText>
           </View>
           <CustomTouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>
-            <Text style={styles.QuickPayButtonText}>Pay</Text>
+            <CustomText style={styles.QuickPayButtonText}>Pay</CustomText>
           </CustomTouchableOpacity>
         </View>
       </View>
@@ -87,8 +94,8 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
         <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <View style={styles.AddAmountContainer}>
-        <Text style={styles.AddAmountText}>Amount to be added</Text>
-        <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</Text>
+        <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
+        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</CustomText>
       </View>
       <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
         <View style={styles.UpiList}>

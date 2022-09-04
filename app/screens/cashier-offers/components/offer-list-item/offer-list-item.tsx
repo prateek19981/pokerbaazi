@@ -1,7 +1,7 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { styles } from './offer-list-item.styles'
-import { Button, CardView, Tooltip } from '@components'
+import { Button, CardView, CustomText, Tooltip } from '@components'
 import { colors, Icon } from '@theme'
 import { DATE_FORMAT, formatDate } from '@utils'
 
@@ -31,20 +31,20 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
     (isApplied || isExpired) ? null : (
       <View style={styles.DropDownContentContainer}>
         <View style={styles.DropDownItem1}>
-          <Text style={styles.DropDownText1}>Min Deposit</Text>
-          <Text style={styles.DropDownText1}>Coins Criteria</Text>
-          <Text style={styles.DropDownText1}>Expiry</Text>
-          {formatDate(expireOn, DATE_FORMAT.YYYY) <= '2098' ? <Text style={styles.Expiry}/> : null}
+          <CustomText style={styles.DropDownText1}>Min Deposit</CustomText>
+          <CustomText style={styles.DropDownText1}>Coins Criteria</CustomText>
+          <CustomText style={styles.DropDownText1}>Expiry</CustomText>
+          {formatDate(expireOn, DATE_FORMAT.YYYY) <= '2098' ? <CustomText style={styles.Expiry}/> : null}
         </View>
         <View style={styles.DropDownItem3}>
-          <Text style={styles.DropDownText2}>{'\u20B9'}{minDeposit}</Text>
-          <Text style={styles.DropDownText2}>{coinCriteria}</Text>
+          <CustomText style={styles.DropDownText2}>{'\u20B9'}{minDeposit}</CustomText>
+          <CustomText style={styles.DropDownText2}>{coinCriteria}</CustomText>
           {formatDate(expireOn, DATE_FORMAT.YYYY) <= '2098'
             ? <>
-              <Text style={styles.DropDownText2}>{formatDate(expireOn, DATE_FORMAT.MMM_D_yyyy)}</Text>
-              <Text style={styles.DropDownText2}>{formatDate(expireOn, DATE_FORMAT.hh_mm_A)}</Text>
+              <CustomText style={styles.DropDownText2}>{formatDate(expireOn, DATE_FORMAT.MMM_D_yyyy)}</CustomText>
+              <CustomText style={styles.DropDownText2}>{formatDate(expireOn, DATE_FORMAT.hh_mm_A)}</CustomText>
             </>
-            : <Text style={styles.DropDownText2}>N/A</Text>
+            : <CustomText style={styles.DropDownText2}>N/A</CustomText>
           }
         </View>
       </View>
@@ -61,7 +61,7 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
                 { backgroundColor: couponTag === 'FEATURED' ? colors.palette.blue01 : colors.palette.red45 },
               ]}
             >
-              <Text style={styles.CouponTag}>{couponTag}</Text>
+              <CustomText style={styles.CouponTag}>{couponTag}</CustomText>
             </View>
           ) : null}
           <View style={styles.CouponCodeContainer}>
@@ -77,16 +77,16 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
               toggleOnPress={!(isApplied || isExpired)}
             >
               <View style={styles.CouponCode}>
-                <Text style={styles.TextMinion}>{code}</Text>
+                <CustomText style={styles.TextMinion}>{code}</CustomText>
                 <Icon name={'info-icon-big'} size={14} style={styles.ML6} color={colors.palette.greyA2} />
               </View>
             </Tooltip>
           </View>
           <View style={styles.BonusDetail}>
             <View style={styles.DescriptionBox}>
-              <Text style={styles.BonusDetailText}>
+              <CustomText style={styles.BonusDetailText}>
                 {couponTag} {description}
-              </Text>
+              </CustomText>
             </View>
             <View style={styles.ButtonView}>
               <Button

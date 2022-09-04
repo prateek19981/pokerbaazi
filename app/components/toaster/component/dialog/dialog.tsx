@@ -1,20 +1,20 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, FlatList } from 'react-native'
+import { View, FlatList } from 'react-native'
 
 import { fonts, useTheme } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
-import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
+import { CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
 import { SwipeModal } from '../../../swipe-modal'
 
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
-
-import { makeStyles } from './dialog.style'
 import SorryIcon from '../../assets/sorry-icon.svg'
 import BonusAppliedIcon from '../../assets/post_signup_bonus_code.svg'
+
+import { makeStyles } from './dialog.style'
 
 interface DialogMessageItem {
   label: string,
@@ -88,9 +88,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
     const updatedText = []
     for (let i = 0; i < textArr.length; i++) {
       if (i % 2 !== 0) {
-        updatedText.push(<Text key={i} style={[{ fontFamily: fonts.medium }, style]}>{textArr[i]}</Text>)
+        updatedText.push(<CustomText key={i} style={[{ fontFamily: fonts.medium }, style]}>{textArr[i]}</CustomText>)
       } else {
-        updatedText.push(<Text key={i}>{textArr[i]}</Text>)
+        updatedText.push(<CustomText key={i}>{textArr[i]}</CustomText>)
       }
     }
     return updatedText
@@ -99,8 +99,8 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const listItem = ({ item, index }) => {
     return (
       <View key={`${item?.label}-${index}`} style={styles.ListItemWrapper}>
-        <Text style={[styles.ListItemLabelText, item?.labelStyle]}>{item?.label}</Text>
-        <Text style={[styles.ListItemDescriptionText, item?.descriptionStyle]}>{item?.description}</Text>
+        <CustomText style={[styles.ListItemLabelText, item?.labelStyle]}>{item?.label}</CustomText>
+        <CustomText style={[styles.ListItemDescriptionText, item?.descriptionStyle]}>{item?.description}</CustomText>
       </View>
     )
   }
@@ -121,9 +121,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
-            <Text style={styles.TitleText}>{header}</Text>
+            <CustomText style={styles.TitleText}>{header}</CustomText>
             {description && description.map((text, index) => {
-              return <Text key={index} style={styles.InfoText}>{styledText(text)}</Text>
+              return <CustomText key={index} style={styles.InfoText}>{styledText(text)}</CustomText>
             })}
             {isObjectTypeMessage && (
               <FlatList
@@ -133,13 +133,13 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
                 keyExtractor={(item, index) => `${item?.label}-${index}`}
               />
             )}
-            {!!note && <Text style={styles.NoteText}>{note}</Text>}
+            {!!note && <CustomText style={styles.NoteText}>{note}</CustomText>}
             <View style={styles.ButtonWrapper}>
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
                   <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
-                    <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
+                    <CustomText style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</CustomText>
                   </CustomTouchableOpacity>
                 )
               })}

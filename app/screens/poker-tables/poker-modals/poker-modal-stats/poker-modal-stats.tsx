@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@components'
+import { CustomImage, CustomText, GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { FlatList, getPercent, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -37,7 +37,7 @@ const ChartSection = (props) => {
   return (
   <>
     <View style={styles.ListHeaderContainer}>
-      <Text style={styles.ListHeaderTextCenter}>{headerTitle}</Text>
+      <CustomText style={styles.ListHeaderTextCenter}>{headerTitle}</CustomText>
     </View>
     <View style={styles.Session}>
       <View style={styles.PieChartContainer}>
@@ -63,21 +63,19 @@ const ChartSection = (props) => {
           chartData.map(item => (
             <View style={styles.SB} key={item.label}>
               <View style={[styles.ContentSB, { backgroundColor: item.color }]} />
-              <Text style={styles.PieChartDescriptionText}>
+              <CustomText style={styles.PieChartDescriptionText}>
                 {item.label} : {
                 (item.valueInPercent || item.valueInPercent === 0)
                   ? `${item.valueInPercent}%`
                   : '-'
               }
-              </Text>
+              </CustomText>
             </View>
           ))
         }
         {
-          (numberOfPlayedHands > -1)
-            ? < Text style={styles.HandsPlayedText}>
-              {`${translate('pokerTable.handsPlayed')} : ${numberOfPlayedHands ?? '-'}`}
-              </Text>
+          numberOfPlayedHands
+            ? <CustomText style={styles.HandsPlayedText}>{`${translate('pokerTable.handsPlayed')} : ${numberOfPlayedHands ?? '-'}`}</CustomText>
             : null
         }
       </View>
@@ -193,13 +191,13 @@ const PokerModalStatsComponent = memo(
       const isProfit = item.profit > 0
       return (
         <View style={styles.ContentListItem}>
-          <Text numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>
+          <CustomText numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>
             {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
-          </Text>
-          <Text numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
+          </CustomText>
+          <CustomText numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
             {store.PokerTables.getFormattedBalance(item.buyIn, gameBigBlind, false)}
-          </Text>
-          <Text
+          </CustomText>
+          <CustomText
             numberOfLines={1}
             style={[
               styles.ContentListRightItemText,
@@ -208,16 +206,16 @@ const PokerModalStatsComponent = memo(
           >
             {isProfit ? '+' : ''}
             {store.PokerTables.getFormattedBalance(item.profit, gameBigBlind, false)}
-          </Text>
+          </CustomText>
         </View>
       )
     }
 
     const footerComponent = () => {
       return !profitLossData?.length ? null : (
-        <Text style={styles.HelperText}>
+        <CustomText style={styles.HelperText}>
           {translate('pokerTable.statsOnlyForCurrentSeatedPlayers')}
-        </Text>
+        </CustomText>
       )
     }
 
@@ -245,14 +243,14 @@ const PokerModalStatsComponent = memo(
           <View style={styles.GameResultContainer}>
             <View style={styles.HeaderContainer}>
               <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-              <Text style={styles.HeaderText}>
+              <CustomText style={styles.HeaderText}>
                 {translate('pokerTable.gameResults')}
-              </Text>
+              </CustomText>
               {
                 isZoom ? (
                   <View style={styles.PlayerCountContainer}>
                     <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
-                    <Text style={styles.PlayerCountText}>{userTotalCount}</Text>
+                    <CustomText style={styles.PlayerCountText}>{userTotalCount}</CustomText>
                   </View>
                 ) : null
               }
@@ -261,21 +259,21 @@ const PokerModalStatsComponent = memo(
               isZoom
                 ? null
                 : (
-                    <Text style={styles.AntiBankingTimeText}>
-                      {translate('pokerTable.antiBankingTime').replace('__TIME__', time)}
-                    </Text>
+                    <CustomText style={styles.AntiBankingTimeText}>
+                      {translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))}
+                    </CustomText>
                   )
             }
             <View style={[styles.ListHeaderContainer, styles.PV8]}>
-              <Text numberOfLines={1} style={styles.ListHeaderTextLeft}>
+              <CustomText numberOfLines={1} style={styles.ListHeaderTextLeft}>
                 {translate('pokerTable.player')}
-              </Text>
-              <Text numberOfLines={1} style={styles.ListHeaderTextRight}>
+              </CustomText>
+              <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
                 {translate('pokerTable.buyIn')}
-              </Text>
-              <Text numberOfLines={1} style={styles.ListHeaderTextRight}>
+              </CustomText>
+              <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
                 {translate('pokerTable.winnings')}
-              </Text>
+              </CustomText>
             </View>
             <View style={styles.StatsContainer}>
               <FlatList
@@ -300,7 +298,7 @@ const PokerModalStatsComponent = memo(
           <View style={styles.SessionStatsContainer}>
             <View style={styles.HeaderContainer}>
               <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-              <Text style={[styles.HeaderText, styles.MV10]}>{translate('pokerTable.mySessionStats')}</Text>
+              <CustomText style={[styles.HeaderText, styles.MV10]}>{translate('pokerTable.mySessionStats')}</CustomText>
             </View>
             {isSeated ? (
               <>
@@ -319,9 +317,9 @@ const PokerModalStatsComponent = memo(
             ) : (
               <View style={styles.EmptyStatsContainer}>
                 <View style={styles.ListHeaderContainer}>
-                  <Text style={styles.ListHeaderTextCenter}>
+                  <CustomText style={styles.ListHeaderTextCenter}>
                     {translate('pokerTable.noStatsAvailable')}
-                  </Text>
+                  </CustomText>
                 </View>
                 <GenericErrorLottie
                   detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}

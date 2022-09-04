@@ -1,7 +1,7 @@
-import { TextInput, View } from 'react-native'
+import { View } from 'react-native'
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useEffect } from 'react'
 import { styles } from './table-rank-paid-places.styles'
-import { CustomImage, CustomImageBackground } from '@components'
+import { CustomImage, CustomImageBackground, CustomTextInput } from '@components'
 import { images } from '@utils'
 import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
 
@@ -10,10 +10,10 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   ref: Ref<TableRankAndPaidPlacesRef>,
 ) => {
   const rankRef = useRef(null)
-  const rankTextRef = useRef<TextInput>(null)
-  const rankValueRef = useRef<TextInput>(null)
-  const paidPlacesRef = useRef<TextInput>(null)
-  const promotionNameRef = useRef<TextInput>(null)
+  const rankTextRef = useRef(null)
+  const rankValueRef = useRef(null)
+  const paidPlacesRef = useRef(null)
+  const promotionNameRef = useRef(null)
 
   useEffect(() => {
     rankRef.current.setNativeProps({ display: 'none' })
@@ -42,13 +42,13 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   return (
     <View style={styles.Center} ref={rankRef}>
       <CustomImageBackground style={styles.CashRoyaleBackground} source={images['image_promotion_type_background']}>
-        <TextInput ref={promotionNameRef} style={styles.promotionName} editable={false} underlineColorAndroid={null} />
+        <CustomTextInput ref={promotionNameRef} style={styles.promotionName} editable={false} underlineColorAndroid={null} />
       </CustomImageBackground>
       <View style={styles.RankAndTotalPaid}>
-        <TextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
+        <CustomTextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
         <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
-        <TextInput ref={rankValueRef} style={styles.Rank} editable={false} underlineColorAndroid={null} />
-        <TextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
+        <CustomTextInput ref={rankValueRef} style={styles.Rank} editable={false} underlineColorAndroid={null} />
+        <CustomTextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
       </View>
     </View>
   )

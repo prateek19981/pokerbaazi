@@ -1,6 +1,7 @@
 import React, { useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
+import { CustomText } from '@components'
 import { CustomSvg } from '@utils'
 import { colors } from '@theme'
 
@@ -61,7 +62,7 @@ export const NormalPieChart: React.FunctionComponent<PieChartProps> = (props) =>
         />
         {segmentPercents && segmentPercents.map(renderPie)}
         <View style={[styles.Gauge, gaugeTextContainerStyle]}>
-          <Text style={[styles.GaugeText, gaugeTextStyle]}>{gaugeText}</Text>
+          <CustomText style={[styles.GaugeText, gaugeTextStyle]}>{gaugeText}</CustomText>
         </View>
       </CustomSvg.Svg>
     </View>

@@ -1,8 +1,8 @@
 import React, { useEffect, useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity, CustomImageBackground } from '@components'
+import { BetterInput, Button, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity, CustomImageBackground, CustomText } from '@components'
 import { Device, getPasswordStrength, images, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -257,9 +257,9 @@ export const PokerSchoolGuestResetPassword: React.FunctionComponent<GuestResetPa
               />
             </View>
             <View style={styles.PasswordStrengthMeter}>
-              <Text style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordStrength.status) }}>
+              <CustomText style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordStrength.status) }}>
                 {passwordStrength.status}
-              </Text>
+              </CustomText>
               <ProgressBar style={styles.PasswordStrengthProgress}
                 width={Device.windowWidth * 0.65}
                 progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
@@ -269,41 +269,33 @@ export const PokerSchoolGuestResetPassword: React.FunctionComponent<GuestResetPa
               {passwordState.map(item => {
                 return (
                   <View key={item.header}>
-                    <Text
-                      style={[
-                        styles.ContentPasswordHeader,
-                        { color: getPasswordStatusColor(item.flag) },
-                      ]}>
+                    <CustomText style={[styles.ContentPasswordHeader, { color: getPasswordStatusColor(item.flag) },]}>
                       {item.symbol}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.ContentPasswordSymbol,
-                        { color: getPasswordStatusColor(item.flag) },
-                      ]}>
+                    </CustomText>
+                    <CustomText style={[styles.ContentPasswordSymbol, { color: getPasswordStatusColor(item.flag) }]}>
                       {item.header}
-                    </Text>
+                    </CustomText>
                   </View>
                 )
               })}
             </View>
             <View style={styles.OtpContainer}>
-              <Text style={styles.OTPTitleText}>
+              <CustomText style={styles.OTPTitleText}>
                 {`Enter OTP sent to ***${userId?.slice(4)}`}
-              </Text>
+              </CustomText>
               <OtpView onOTPFilled={onOtpChange} autoFocussed={false} isForcedDark={true} />
               <View style={styles.MiddleContainer}>
-                <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
+                <CustomText style={styles.NoOtpText}>Didn't receive OTP ? </CustomText>
                 {timerValue > 0 ? (
                   <>
-                    <Text style={styles.NoOtpText}>Request for a new one in </Text>
+                    <CustomText style={styles.NoOtpText}>Request for a new one in </CustomText>
                     <View style={styles.TimerView}>
-                      <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
+                      <CustomText style={styles.TimerText}>{timerValue} Seconds.</CustomText>
                     </View>
                   </>
                 ) : (
                   <CustomTouchableOpacity onPress={onResendOtpPress}>
-                    <Text style={styles.ResendOtpText}>Resend OTP</Text>
+                    <CustomText style={styles.ResendOtpText}>Resend OTP</CustomText>
                   </CustomTouchableOpacity>
                 )}
               </View>

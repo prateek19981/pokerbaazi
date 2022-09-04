@@ -1,9 +1,10 @@
-import { BaseApiHandler, APIResult } from '../network/api-types'
-import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
+import { BaseApiHandler, APIResult } from '../network/api-types'
+import ApiService from '../network/api-service'
 import { API_PATH, API_OK } from '../network/api-constants'
 
+// FIXME: Move caching to store level
 const cache = {}
 const CACHE_AGE = 10 * 60 * 1000
 
@@ -13,20 +14,20 @@ export class GetLeaderboard implements BaseApiHandler {
    * @param params
    */
   async invoke(params: any): Promise<APIResult> {
-    const { leaderboard_type, gameId, gameBigBlind } = params
-    const cachedData = cache[`${gameId}-${gameBigBlind}`]
+    const { gameId, gameBigBlind } = params
+    const cachedData = cache[`${params.leaderboard_type}-${gameId}-${gameBigBlind}`]
     if (cachedData) {
       if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
         return { kind: cachedData.kind, msg: cachedData.msg }
       }
     }
     const queryString = getQueryString(params)
-    const apiPath = leaderboard_type === 'cash' ? API_PATH.RETRIEVE_LEADERBOARD_V2 : API_PATH.RETRIEVE_LEADERBOARD
+    const apiPath = params.leaderboard_type === 'cash' ? API_PATH.RETRIEVE_LEADERBOARD_V2 : API_PATH.RETRIEVE_LEADERBOARD
     const result = await ApiService.getInstance().get(`${apiPath}?${queryString}`, {
       transformResponse: this.transformResponse,
     })
     const { data = {}, kind = '' } = result
-    cache[`${gameId}-${gameBigBlind}`] = { kind: 'ok', msg: data, cachedTime: Date.now() }
+    cache[`${params.leaderboard_type}-${gameId}-${gameBigBlind}`] = { kind: 'ok', msg: data, cachedTime: Date.now() }
 
     if (kind === API_OK) {
       return { kind, msg: data }

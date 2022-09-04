@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
 import { SwipeModal } from '../../../swipe-modal'
-import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
+import { CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
+
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
@@ -84,15 +85,15 @@ export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (pro
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
-            <Text style={styles.TitleText}>{header}</Text>
+            <CustomText style={styles.TitleText}>{header}</CustomText>
             {renderCustomView && renderCustomView()}
-            {!!note && <Text style={styles.NoteText}>{note}</Text>}
+            {!!note && <CustomText style={styles.NoteText}>{note}</CustomText>}
             <View style={styles.ButtonWrapper}>
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
                   <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
-                    <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
+                    <CustomText style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</CustomText>
                   </CustomTouchableOpacity>
                 )
               })}

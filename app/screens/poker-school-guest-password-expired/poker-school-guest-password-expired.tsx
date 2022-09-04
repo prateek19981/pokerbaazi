@@ -1,7 +1,7 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 
-import { BetterInput, ScreenHeader, Button, CustomImage } from '@components'
+import { BetterInput, ScreenHeader, Button, CustomImage, CustomText } from '@components'
 import { colors } from '@theme'
 import { images, validate } from '@utils'
 
@@ -214,11 +214,11 @@ export const PokerSchoolGuestPasswordExpired: React.FunctionComponent<PokerSchoo
             <View style={styles.PokerSchoolLogoTextContainer}>
               <CustomImage style={styles.PokerSchoolLogo} source={images['poker_school_logo']} />
               <View style={styles.PokerSchoolTextContainer}>
-                <Text style={styles.PokerSchoolText}>Poker School:</Text>
-                <Text style={styles.PokerSchoolSubText}>Learn the game on the go!</Text>
+                <CustomText style={styles.PokerSchoolText}>Poker School:</CustomText>
+                <CustomText style={styles.PokerSchoolSubText}>Learn the game on the go!</CustomText>
               </View>
             </View>
-            <Text style={styles.WelcomeText}>Your password is expired. Please reset below</Text>
+            <CustomText style={styles.WelcomeText}>Your password is expired. Please reset below</CustomText>
             <View style={styles.Form}>
               <BetterInput
                 containerStyle={styles.MT30}

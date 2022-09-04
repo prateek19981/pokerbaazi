@@ -1,9 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, ImageBackground } from 'react-native'
+import { View, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CardView, CustomImage, ScreenHeader, LoadProgress, CustomTouchableOpacity } from '@components'
+import {
+  Button,
+  CardView,
+  CustomImage,
+  ScreenHeader,
+  LoadProgress,
+  CustomTouchableOpacity,
+  CustomText,
+} from '@components'
 import { colors, Icon } from '@theme'
 import { images, ScrollView, isEmpty } from '@utils'
 import { useStores } from '@models'
@@ -94,18 +102,18 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
           <CardView style={styles.AddressContainer}>
             {(!isEmpty(defaultOrAnyAvailableAddress)) ? <><View style={styles.FullNameTagContainer}>
               <View style={styles.FullNameContainer}>
-                <Text style={styles.FullNameText}>{defaultOrAnyAvailableAddress.fullName} </Text>
-                {defaultOrAnyAvailableAddress.isDefault ? <Text style={styles.DefaultText}>( Default )</Text> : null}
+                <CustomText style={styles.FullNameText}>{defaultOrAnyAvailableAddress.fullName} </CustomText>
+                {defaultOrAnyAvailableAddress.isDefault ? <CustomText style={styles.DefaultText}>( Default )</CustomText> : null}
               </View>
               <View style={styles.AddressTagContainer}>
                 {defaultOrAnyAvailableAddress.addressLabel
-                  ? <Text style={styles.AddressTag}>{defaultOrAnyAvailableAddress.addressLabel.toUpperCase()}</Text> : null}
+                  ? <CustomText style={styles.AddressTag}>{defaultOrAnyAvailableAddress.addressLabel.toUpperCase()}</CustomText> : null}
               </View>
             </View>
-            <Text style={styles.Address}>{getCombinedAddress(defaultOrAnyAvailableAddress)}</Text>
+            <CustomText style={styles.Address}>{getCombinedAddress(defaultOrAnyAvailableAddress)}</CustomText>
             <View style={styles.MobileContainer}>
-              <Text style={styles.MobileText}>Mobile: </Text>
-              <Text style={styles.MobileNo}>{defaultOrAnyAvailableAddress.mobile}</Text>
+              <CustomText style={styles.MobileText}>Mobile: </CustomText>
+              <CustomText style={styles.MobileNo}>{defaultOrAnyAvailableAddress.mobile}</CustomText>
             </View></> : null}
             <Button
               title={isEmpty(defaultOrAnyAvailableAddress) ? 'ADD NEW ADDRESS' : 'CHANGE OR ADD NEW ADDRESS'}
@@ -123,8 +131,8 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
             />
           </CardView>
           <View style={styles.EstimatedDeliveryTextContainer}>
-            <Text style={styles.EstimatedDeliveryText}>ESTIMATED DELIVERY : </Text>
-            <Text style={styles.EstimatedDeliverySubText}>The item will be delivered in 7 - 10 days.</Text>
+            <CustomText style={styles.EstimatedDeliveryText}>ESTIMATED DELIVERY : </CustomText>
+            <CustomText style={styles.EstimatedDeliverySubText}>The item will be delivered in 7 - 10 days.</CustomText>
           </View>
           <CardView style={styles.ProductContainer}>
             <ImageBackground resizeMode={'stretch'}
@@ -139,13 +147,13 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
                 <View style={styles.ProductImageContainer}>
                   <CustomImage resizeMode={'contain'} source={{ uri: modalData.image3x }} style={styles.ProductImage} />
                 </View>
-                <Text style={[styles.ProductText1, { color: modalData.titleTextColor }]}>{modalData.title}</Text>
-                <Text style={[styles.ProductText2, { color: modalData.subTitleTextColor }]}>{modalData.subTitle}</Text>
+                <CustomText style={[styles.ProductText1, { color: modalData.titleTextColor }]}>{modalData.title}</CustomText>
+                <CustomText style={[styles.ProductText2, { color: modalData.subTitleTextColor }]}>{modalData.subTitle}</CustomText>
               </View>
               <View style={styles.RewardsPointsContainer}>
                 <View style={[styles.RewardsPointsButton, { backgroundColor: modalData.diamondBtnBgColor }]}>
                   <CustomImage source={images['image_diamond_reward_icon']} style={styles.RewardDiamondIcon} />
-                  <Text style={[styles.ProductPointsText, { color: modalData.diamondBtnTextColor }]}>{modalData.diamondsRequired}</Text>
+                  <CustomText style={[styles.ProductPointsText, { color: modalData.diamondBtnTextColor }]}>{modalData.diamondsRequired}</CustomText>
                 </View>
               </View>
             </ImageBackground>

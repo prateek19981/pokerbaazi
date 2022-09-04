@@ -1,20 +1,21 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, RefreshControl, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { translate } from '@translate'
-
-import { makeStyles } from './transaction-raf.styles'
-import { TransactionsProps } from './transaction-raf.props'
 import { TRANSACTION_FILTERS, TRANSACTION_ITEM_HEIGHT, TRANSACTION_LIMIT, TRANS_INITIAL_PAGE_NUM } from '@constants'
+
 import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import FilterButtons from '../components/filter-buttons/filter-buttons'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
+
+import { TransactionsProps } from './transaction-raf.props'
+import { makeStyles } from './transaction-raf.styles'
 
 const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
   const store = useStores()
@@ -112,7 +113,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
   const renderButton = (title, onPress) => {
     return (
       <View style={styles.CoinTypeButton}>
-        <Text style={styles.RightText}>{title} </Text>
+        <CustomText style={styles.RightText}>{title} </CustomText>
         <CustomTouchableOpacity onPress={onPress}>
           <Icon name="info-icon-big" color={colors.palette.blue67} size={10} />
         </CustomTouchableOpacity>
@@ -125,18 +126,18 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
       <View style={styles.TransactionContainer}>
         <CardView style={styles.CardContainer}>
           <View style={styles.TextContainer}>
-            <Text style={styles.LeftText}>{item.referralName}</Text>
+            <CustomText style={styles.LeftText}>{item.referralName}</CustomText>
           </View>
           <View style={styles.CardContent}>
             <View style={styles.Flex}>
-              <Text style={styles.LeftText}>{item.bonusType}</Text>
-              <Text style={styles.RightText}>{formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_ss)}</Text>
+              <CustomText style={styles.LeftText}>{item.bonusType}</CustomText>
+              <CustomText style={styles.RightText}>{formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_ss)}</CustomText>
             </View>
 
             <View style={styles.CashBalanceValue}>
-              <Text style={styles.BalanceText}>
+              <CustomText style={styles.BalanceText}>
                 {'\u20B9'} {item.bonusAmount}
-              </Text>
+              </CustomText>
               {item.coinType === 'RCB'
                 ? renderButton('RCB', onPressRCBIcon)
                 : renderButton('Commission Balance', onPressCommissionIcon)}

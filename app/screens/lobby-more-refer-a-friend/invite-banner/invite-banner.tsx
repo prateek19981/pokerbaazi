@@ -1,18 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Linking, Text, View } from 'react-native'
+import { Animated, Easing, Linking, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import Share from 'react-native-share'
 import Clipboard from '@react-native-community/clipboard'
+import { useIsFocused } from '@react-navigation/native'
 
-import { CustomImage, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
-import {
-  Device,
-  generateBranchObjectLink,
-  images,
-  TRACK_EVENTS,
-  trackEventCleverTap,
-  trackCustomEventFirebase,
-} from '@utils'
+import { CustomImage, CustomText, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
+import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -25,7 +19,6 @@ import { onShare } from '../components/share/share'
 import { InviteBannerProps } from './invite-banner.props'
 import { makeStyles } from './invite-banner.styles'
 import { AppLanguage } from '../../../models/app-state'
-import { useIsFocused } from '@react-navigation/native'
 
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer(() => {
   const store = useStores()
@@ -150,9 +143,9 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       <View style={styles.InnerContainer}>
         <CustomImage source={images['image_refer_invite_banner']} style={styles.InviteBanner} resizeMode={'contain'} />
         <View style={styles.InviteInfoBlock}>
-          <Text style={styles.InviteBannerBoldText}>{translate('inviteAndEarn.inviteBanner.heading')}</Text>
-          <Text style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingOne')}</Text>
-          <Text style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingTwo')}</Text>
+          <CustomText style={styles.InviteBannerBoldText}>{translate('inviteAndEarn.inviteBanner.heading')}</CustomText>
+          <CustomText style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingOne')}</CustomText>
+          <CustomText style={styles.InviteBannerText}>{translate('inviteAndEarn.inviteBanner.subHeadingTwo')}</CustomText>
           <CustomTouchableOpacity style={styles.HindiTextBlock} onPress={onLanguageChange}>
             <Switch
               value={store.AppStateStore.appLanguage === AppLanguage.HINDI}
@@ -162,26 +155,26 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
               thumbStyle={styles.SwitchThumb}
               hitSlop={TRANSACTION_HIT_SLOP}
             />
-            <Text style={styles.HindiText}> {translate('inviteAndEarn.inviteBanner.shareInHindiText')}</Text>
+            <CustomText style={styles.HindiText}> {translate('inviteAndEarn.inviteBanner.shareInHindiText')}</CustomText>
           </CustomTouchableOpacity>
         </View>
       </View>
       <CustomTouchableOpacity style={styles.ReferCodeContainer} onPress={onCopyCode}>
-        <Text style={styles.ReferCode}>{referralCode.referralCode}</Text>
+        <CustomText style={styles.ReferCode}>{referralCode.referralCode}</CustomText>
         <View style={styles.RowCentered}>
           <CustomImage source={images['image_code_copy']} style={styles.CodeCopyImage} />
-          <Text style={styles.CodeCopyText}>{isCopy ? 'COPIED' : 'COPY CODE'}</Text>
+          <CustomText style={styles.CodeCopyText}>{isCopy ? 'COPIED' : 'COPY CODE'}</CustomText>
         </View>
       </CustomTouchableOpacity>
       <View style={styles.ButtonBlock}>
         <CustomTouchableButton viewStyle={styles.MoreOptionButton} onPress={onMoreOptionShare}>
           <CustomImage source={images['image_share_icon']} style={styles.ShareIcon} />
-          <Text style={styles.ButtonText}>{translate('inviteAndEarn.inviteBanner.moreOptionsButton')}</Text>
+          <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.inviteBanner.moreOptionsButton')}</CustomText>
         </CustomTouchableButton>
 
         <CustomTouchableButton viewStyle={styles.WhatsAppButton} onPress={onWhatsAppShare}>
           <CustomImage source={images['image_whatsapp_white']} style={styles.WhatsappIcon} />
-          <Text style={styles.ButtonText}>{translate('inviteAndEarn.inviteBanner.whatsappButton')}</Text>
+          <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.inviteBanner.whatsappButton')}</CustomText>
           <Animated.View
             style={[styles.ShineAnimation, { transform: [{ translateX: shineAnim.current }, { rotate: '20deg' }] }]}
           />

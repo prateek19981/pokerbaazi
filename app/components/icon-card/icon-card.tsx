@@ -2,10 +2,11 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo
 import { Animated, Easing, View } from 'react-native'
 
 import { isNumber } from '@utils'
+import { CustomImage } from '../custom-native-components'
+import { cardBack, cardDecks } from './assets'
+
 import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
-import { cardBack, cardDecks } from './assets/index'
-import { CustomImage } from '../custom-image'
 
 const getIcon = (deck: string, type: string, card: string) => {
   const isTabDeck = deck === 'tab'
@@ -81,7 +82,7 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
       }
 
       const source = getIcon(deck, deckTypeRef.current, icon)
-      imageRef.current.setNativeProps({ source: source })
+      imageRef.current.setNativeProps({ source })
     }
   }).current
 

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, RNSnapCarousel } from '@components'
+import { CustomImage, CustomText, RNSnapCarousel } from '@components'
 import { useTheme } from '@theme'
 import { Device } from '@utils'
 
@@ -49,7 +49,7 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
   if (testimonials?.length) {
     return (
       <View style={styles.Container}>
-        <Text style={styles.WinnerTestimonialText}>Winner's Testimonial</Text>
+        <CustomText style={styles.WinnerTestimonialText}>Winner's Testimonial</CustomText>
         <RNSnapCarousel.Carousel
           layout={'stack'}
           data={testimonials}

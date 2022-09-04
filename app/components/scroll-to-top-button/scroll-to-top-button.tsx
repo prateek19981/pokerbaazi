@@ -1,11 +1,14 @@
 import React from 'react'
 import { Animated, View } from 'react-native'
-import { IconHeader } from '../icon-header'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { useTheme } from '@theme'
-import { makeStyles } from './scroll-to-top-button.styles'
-import { Device } from '@utils'
 import { BlurView } from '@react-native-community/blur'
+
+import { useTheme } from '@theme'
+import { Device } from '@utils'
+
+import { IconHeader } from '../icon-header'
+import { CustomTouchableOpacity } from '../custom-native-components'
+
+import { makeStyles } from './scroll-to-top-button.styles'
 
 interface ScrollToTopButtonProps {
   scrollRef: any

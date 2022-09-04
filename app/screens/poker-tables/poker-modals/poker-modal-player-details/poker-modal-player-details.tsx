@@ -1,5 +1,4 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TextInput } from 'react-native'
 
 import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { colors } from '@theme'
@@ -105,7 +104,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const currentUserId = useRef(0)
   const currentUserName = useRef('')
   const activeColorIndex = useRef(0)
-  const playerNoteRef = useRef<TextInput>(null)
+  const playerNoteRef = useRef(null)
   const colorRefs = useRef([]).current
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)

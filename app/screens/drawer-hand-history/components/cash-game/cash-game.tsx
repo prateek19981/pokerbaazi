@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { InteractionManager, Text, View } from 'react-native'
+import { InteractionManager, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, Filter, LoadProgress } from '@components'
+import { CardView, CustomImage, CustomText, Filter, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -33,7 +33,7 @@ const CashGameItem = (props) => {
     stakes = convertNumberToCommasKLC(smallBlind, true, false, false, false) +
       "/" + convertNumberToCommasKLC(bigBlind, true, false, false, false)
   }
-  const [sb, bb] = (blinds || '').split("/")
+  const [_, bb] = (blinds || '').split("/")
 
   const onItemPress = () => {
     setSelectedInternalRef(internalRef)
@@ -44,37 +44,37 @@ const CashGameItem = (props) => {
     <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
         <View style={styles.HeaderIconView}>
-        <Text style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</Text>
+        <CustomText style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</CustomText>
           {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomImage} />}
         </View>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
+          <CustomText style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
         </View>
       </View>
       <View style={styles.ItemBody}>
         <View style={styles.BlindsTextInfoWrapper}>
           <View style={styles.RowCenter}>
             <CustomImage style={styles.CoinImage} source={images['image_coin']}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes || 'NA'}</Text>
+            <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes || 'NA'}</CustomText>
           </View>
-          <Text style={styles.CardInfoDescText}>Blinds</Text>
+          <CustomText style={styles.CardInfoDescText}>Blinds</CustomText>
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
             <CustomImage style={styles.CashImage} source={images['image_cash']}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)} </Text>
-            <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(buyIn, bb, false, true)})</Text>
+            <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)} </CustomText>
+            <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(buyIn, bb, false, true)})</CustomText>
           </View>
-          <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
+          <CustomText style={styles.CardInfoDescText}>Total Buy-in</CustomText>
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-            <Text style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bb, false, true)})</Text>
+            <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
+            <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bb, false, true)})</CustomText>
             <SVG/>
           </View>
-          <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
+          <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
         </View>
         <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
       </View>

@@ -1,6 +1,8 @@
 import { secondsToDhms } from '@utils'
 import React, { useEffect, useState } from 'react'
-import { Text } from 'react-native'
+
+import { CustomText } from '../custom-native-components'
+
 import { styles } from './bonus-timer.styles'
 
 interface Props {
@@ -28,8 +30,6 @@ export const BonusTimer = (props: Props) => {
   }, [timerValue])
 
   return (
-    <Text style={styles.TimerText}>
-      {secondsToDhms(timerValue)}
-    </Text>
+    <CustomText style={styles.TimerText}>{secondsToDhms(timerValue)}</CustomText>
   )
 }

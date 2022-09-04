@@ -1,16 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomImage,
-  CustomSafeAreaView,
-  CustomTouchableOpacity,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, CardView, CustomImage, CustomSafeAreaView, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -66,9 +59,9 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
   }, [redeemedGiftCard, redeemCardErrorMsg])
   const verifyCard = () => (
     <CustomTouchableOpacity disabled={isCodeVerified} onPress={() => verifyGiftCardCode(cardNo)}>
-      <Text style={[styles.VerifyText, isCodeVerified && styles.VerifiedText]}>
+      <CustomText style={[styles.VerifyText, isCodeVerified && styles.VerifiedText]}>
         {isCodeVerified ? 'VERIFIED' : 'VERIFY'}
-      </Text>
+      </CustomText>
     </CustomTouchableOpacity>
   )
   return (
@@ -98,7 +91,7 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
           style={[styles.RedeemButton, isCodeVerified && styles.RedeemButtonSuccess]}
           onPress={() => redeemGiftCard(screenId, cardNo)}
         >
-          {isLoading ? <ActivityIndicator color={colors.palette.white} /> : <Text style={styles.RedeemText}>REDEEM</Text>}
+          {isLoading ? <ActivityIndicator color={colors.palette.white} /> : <CustomText style={styles.RedeemText}>REDEEM</CustomText>}
         </CustomTouchableOpacity>
       </View>
     </CustomSafeAreaView>

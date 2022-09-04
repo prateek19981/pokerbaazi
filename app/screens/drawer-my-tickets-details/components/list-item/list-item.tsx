@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 
@@ -51,21 +51,21 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
       { opacity: animatedValue },
     ]}>
       <View style={styles.AnimatedDetailsBox}>
-        <Text style={styles.TicketText}>{formatDate(tournamentDate, DATE_FORMAT.MMM_D_YYYY)}</Text>
-        <Text style={styles.TicketText}>{formatDate(tournamentDate, DATE_FORMAT.h_mm_A)}</Text>
-        <Text style={styles.ContentText}>Start Date | Time</Text>
+        <CustomText style={styles.TicketText}>{formatDate(tournamentDate, DATE_FORMAT.MMM_D_YYYY)}</CustomText>
+        <CustomText style={styles.TicketText}>{formatDate(tournamentDate, DATE_FORMAT.h_mm_A)}</CustomText>
+        <CustomText style={styles.ContentText}>Start Date | Time</CustomText>
       </View>
       <View style={styles.AnimatedDetailsBox}>
         { item.buyIn ? <View style={styles.BuyInContainer}>
           <CustomImage source={images['image_buy_in_icon']}
             style={styles.BuyInIconMR} />
-          <Text style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</Text>
-        </View> : <Text style={styles.TicketText}>-</Text>}
-        <Text style={styles.ContentText}>Buy In</Text>
+          <CustomText style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</CustomText>
+        </View> : <CustomText style={styles.TicketText}>-</CustomText>}
+        <CustomText style={styles.ContentText}>Buy In</CustomText>
       </View>
       <View style={styles.AnimatedDetailsBox}>
-        <Text style={styles.TicketText}>{item.ticketRewards ? item.ticketRewards : '-'}</Text>
-        <Text style={styles.ContentText}>Rewards</Text>
+        <CustomText style={styles.TicketText}>{item.ticketRewards ? item.ticketRewards : '-'}</CustomText>
+        <CustomText style={styles.ContentText}>Rewards</CustomText>
       </View>
     </Animated.View>
   ), [item, tournamentDate, buyIn, animatedValue])
@@ -75,14 +75,14 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
       <CustomTouchableOpacity onPress={toggleArrow} style={styles.Container}>
         <View style={styles.ContentContainer}>
           <View style={styles.TopContent}>
-            <Text style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</Text>
-            <Text style={styles.ContentText}>Source</Text>
+            <CustomText style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</CustomText>
+            <CustomText style={styles.ContentText}>Source</CustomText>
           </View>
           <View style={styles.MiddleContent}>
-            <Text style={styles.ExpireInValue}>
+            <CustomText style={styles.ExpireInValue}>
               {getDurationFromNow(item.expireOn)}
-            </Text>
-            <Text style={styles.ContentText}>Expires In</Text>
+            </CustomText>
+            <CustomText style={styles.ContentText}>Expires In</CustomText>
           </View>
           <AnimatedArrow />
         </View>

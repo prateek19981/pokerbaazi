@@ -47,6 +47,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
   } as ViewStyle,
 
+  DataContainer: {
+    flexDirection: 'row'
+  },
+
   TopContent: {
     width: 100,
   } as ViewStyle,

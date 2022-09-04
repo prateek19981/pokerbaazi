@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text, ImageBackground, Image } from 'react-native'
+import { View, ImageBackground, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -10,7 +10,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
 
 import { CardView } from '../card-view'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { styles } from './leaderboard-daily-winnings.styles'
 
@@ -95,7 +95,7 @@ const BannerFooter = ({ config }) => {
       {
         config.leftButton
           ? <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
-            <Text style={styles.NoWinningPlayEarnText}>{config.leftButton.title}</Text>
+            <CustomText style={styles.NoWinningPlayEarnText}>{config.leftButton.title}</CustomText>
             <ArrowIcon />
           </CustomTouchableOpacity> : null
       }
@@ -104,7 +104,7 @@ const BannerFooter = ({ config }) => {
           <>
             <View style={styles.Divider} />
             <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
-              <Text style={styles.NoWinningPlayEarnText}>{config.rightButton.title}</Text>
+              <CustomText style={styles.NoWinningPlayEarnText}>{config.rightButton.title}</CustomText>
               <ArrowIcon />
             </CustomTouchableOpacity>
           </>
@@ -129,8 +129,8 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
     <View style={styles.ImageBgContentContainer}>
       <Image source={images.image_leaderboard_daily_winnings_no_winning} style={styles.NoWinningHeaderIcon} />
       <View style={styles.NoWinningTitleContainer}>
-        <Text style={styles.TitleText}>Play More, Rank Higher, Earn Bigger</Text>
-        <Text style={styles.NoWinningSubTitleText}>Click here and view all winnings</Text>
+        <CustomText style={styles.TitleText}>Play More, Rank Higher, Earn Bigger</CustomText>
+        <CustomText style={styles.NoWinningSubTitleText}>Click here and view all winnings</CustomText>
       </View>
     </View>
   )
@@ -139,12 +139,12 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
     <View style={styles.ImageBgContentContainer}>
       <Image resizeMode={'contain'} source={images.image_leaderboard_daily_winnings_banner} style={styles.WinningHeaderIcon} />
       <View style={styles.WinningTitleContainer}>
-        <Text style={styles.TitleText}>LB Winnings Today</Text>
-        <Text style={styles.WinningSubTitleText}>Click here and view all winnings</Text>
+        <CustomText style={styles.TitleText}>LB Winnings Today</CustomText>
+        <CustomText style={styles.WinningSubTitleText}>Click here and view all winnings</CustomText>
       </View>
       <View style={styles.DailyEarningsContainer}>
         <Image source={images.image_money} style={styles.DailyEarningsIcon} />
-        <Text style={styles.DailyEarningsText}>{`₹${convertNumberToCommasKLC(dailyLbWinnings)}`}</Text>
+        <CustomText style={styles.DailyEarningsText}>{`₹${convertNumberToCommasKLC(dailyLbWinnings)}`}</CustomText>
       </View>
     </View>
   )

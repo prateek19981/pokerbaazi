@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { useState, useRef, useEffect } from 'react'
-import { View, Text, FlatList, ActivityIndicator } from 'react-native'
+import { View, FlatList, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
+import { CardView, CustomImage, CustomText, GenericErrorLottie, LoadProgress } from '@components'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -98,14 +98,14 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
     switch (item.txnType) {
       case 'diamond_rewards':
       case 'tournament_fee_waiver':
-        return <Text style={styles.DateText}>{formatDate(item.month, DATE_FORMAT.MMMM_yyyy ,DATE_FORMAT.MM_yyyy)}</Text>
+        return <CustomText style={styles.DateText}>{formatDate(item.month, DATE_FORMAT.MMMM_yyyy, DATE_FORMAT.MM_yyyy)}</CustomText>
       case 'weekly_bonus':
         return <View style={styles.WeeklyBonusData}>
-          <Text style={styles.DateText}>{formatDate(item.weekStart, DATE_FORMAT.MMM_DD_YYYY,   DATE_FORMAT.DD_MM_yyyy)} - </Text>
-          <Text style={styles.DateText}>{formatDate(item.weekEnd, DATE_FORMAT.MMM_DD_YYYY,   DATE_FORMAT.DD_MM_yyyy)}</Text>
+          <CustomText style={styles.DateText}>{formatDate(item.weekStart, DATE_FORMAT.MMM_DD_YYYY, DATE_FORMAT.DD_MM_yyyy)} - </CustomText>
+          <CustomText style={styles.DateText}>{formatDate(item.weekEnd, DATE_FORMAT.MMM_DD_YYYY, DATE_FORMAT.DD_MM_yyyy)}</CustomText>
         </View>
       default:
-        return <Text style={styles.DateText}>{formatDate(item.dateTime, DATE_FORMAT.MMMM_D_yyyy_hh_mm_A)}</Text>
+        return <CustomText style={styles.DateText}>{formatDate(item.dateTime, DATE_FORMAT.MMMM_D_yyyy_hh_mm_A)}</CustomText>
     }
   }
 
@@ -113,13 +113,13 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
     const userLevel = item.newLevel?.toLowerCase() || item.currentLevel?.toLowerCase()
     switch (item.txnType) {
       case 'prizes_claimed':
-        return <Text style={styles.ReferenceId}>Ref no. {item.txnId}</Text>
+        return <CustomText style={styles.ReferenceId}>Ref no. {item.txnId}</CustomText>
       default:
         return <View style={[styles.MemberShipStatusCardContainer, {
           borderColor: Presets[userLevel].borderColor,
         }]}>
           <CustomImage style={styles.MemberShipStatusCardImage} source={Presets[userLevel].bgImage} />
-          <Text style={[styles.StatusText, { color: Presets[userLevel].textColor }]}>{item.newLevel ? item.newLevel : item.currentLevel}</Text>
+          <CustomText style={[styles.StatusText, { color: Presets[userLevel].textColor }]}>{item.newLevel ? item.newLevel : item.currentLevel}</CustomText>
         </View>
     }
   }
@@ -129,14 +129,14 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
       case 'prizes_claimed':
         return <View>
           <View style={styles.ConsumedRewardPointsContainer}>
-            <Text style={styles.ConsumedRewardPoints}>{item.diamondConsumed}</Text>
+            <CustomText style={styles.ConsumedRewardPoints}>{item.diamondConsumed}</CustomText>
             <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
           </View>
-          <Text style={styles.BalanceType}>Consumed</Text>
+          <CustomText style={styles.BalanceType}>Consumed</CustomText>
         </View>
       default:
         return <View>
-          <Text style={styles.DescriptionText1}>{item.title}</Text>
+          <CustomText style={styles.DescriptionText1}>{item.title}</CustomText>
         </View>
     }
   }
@@ -149,12 +149,12 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
             <View style={[styles.RewardsPointsContainer, { backgroundColor: getIcon(item.title).backgroundColor }]}>
               <CustomImage source={images[getIcon(item.title).iconName]}
                 style={getIcon(item.title).iconStyle} />
-              <Text style={styles.DescriptionText2}>{item.title}</Text>
+              <CustomText style={styles.DescriptionText2}>{item.title}</CustomText>
             </View>
-            {item.redemptionType ? <Text style={styles.BalanceType}>{item.redemptionType}</Text> : null}
+            {item.redemptionType ? <CustomText style={styles.BalanceType}>{item.redemptionType}</CustomText> : null}
           </View>) : (<View style={styles.RightComponent}>
-            <Text style={styles.ProductConsumed}>{item.title}</Text>
-            <Text style={styles.BalanceType}>{item.redemptionType}</Text>
+            <CustomText style={styles.ProductConsumed}>{item.title}</CustomText>
+            <CustomText style={styles.BalanceType}>{item.redemptionType}</CustomText>
           </View>)
         )
       default:
@@ -162,9 +162,9 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
           <View style={[styles.RewardsPointsContainer, { backgroundColor: getIcon(item.title).backgroundColor }]}>
             <CustomImage source={images[getIcon(item.title).iconName]}
               style={getIcon(item.title).iconStyle} />
-            <Text style={styles.DescriptionText2}>{item.diamond}</Text>
+            <CustomText style={styles.DescriptionText2}>{item.diamond}</CustomText>
           </View>
-          {item.redemptionType ? <Text style={styles.BalanceType}>{item.redemptionType}</Text> : null}
+          {item.redemptionType ? <CustomText style={styles.BalanceType}>{item.redemptionType}</CustomText> : null}
         </View>
     }
   }
@@ -175,7 +175,7 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
         <View style={styles.HistoryHeader}>
           {upperLeftComponent(item)}
           <View style={styles.StatusHeader}>
-            {item.levelChangeStatus ? <Text style={[styles.StatusToText, getStatusToColor(item.levelChangeStatus)]}>{item.levelChangeStatus}</Text> : null}
+            {item.levelChangeStatus ? <CustomText style={[styles.StatusToText, getStatusToColor(item.levelChangeStatus)]}>{item.levelChangeStatus}</CustomText> : null}
             {upperRightComponent(item)}
           </View>
         </View>

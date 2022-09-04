@@ -1,10 +1,9 @@
 import React, { memo, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { colors, Icon } from '@theme'
 
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { PokerSchoolLessonCardProps } from './poker-school-lesson-card.props'
 import { styles } from './poker-school-lesson-card.style'
@@ -36,26 +35,18 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
       <View style={[styles.Container, containerStyle]}>
         <View style={styles.ImageContainer}>
           <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'} />
-          <Icon name='play'
-            size={18}
-            color={colors.palette.white}
-            style={styles.PlayIcon}
-          />
+          <Icon name='play' size={18} color={colors.palette.white} style={styles.PlayIcon} />
         </View>
         <View style={styles.DetailContainer}>
-          <View style={styles.TitleContainer}>{videoStatus &&
-          <Icon name={'tick-icon'} size={14} color={colors.palette.green22} style={styles.TickIcon}/>}<Text
-            numberOfLines={1}
-            style={styles.LessonTitle}>{lessonTitle}</Text></View>
-          <Text numberOfLines={numLines} style={styles.LessonNumber} onTextLayout={onTextLayout}>{lessonNumber}</Text>
-          { showMoreButton
-            ? (
-              <Text style={styles.ViewMore}>
-                {textShown ? null : 'View More'}
-              </Text>
-              )
-            : null }
-          <Text style={showMoreButton ? styles.Duration : styles.DurationWithoutViewMore}>{duration}</Text>
+          <View style={styles.TitleContainer}>
+            {videoStatus ? <Icon name={'tick-icon'} size={14} color={colors.palette.green22} style={styles.TickIcon}/> : null}
+            <CustomText numberOfLines={1} style={styles.LessonTitle}>{lessonTitle}</CustomText>
+          </View>
+          <CustomText numberOfLines={numLines} style={styles.LessonNumber} onTextLayout={onTextLayout}>{lessonNumber}</CustomText>
+
+          {showMoreButton ? <CustomText style={styles.ViewMore}>{textShown ? null : 'View More'}</CustomText> : null}
+
+          <CustomText style={showMoreButton ? styles.Duration : styles.DurationWithoutViewMore}>{duration}</CustomText>
         </View>
       </View>
     </CustomTouchableOpacity>

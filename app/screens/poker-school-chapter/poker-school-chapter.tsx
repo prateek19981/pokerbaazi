@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView } from 'react-native'
+import { View, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, LoadProgress, ScreenHeader, ReadMoreReadLess } from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader, ReadMoreReadLess, CustomText } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -79,10 +79,10 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
           ? <LoadProgress />
           : chapterDetails?.chapterId?.length > 0 ? <ScrollView style={styles.Container}>
             <View style={styles.TagView}>
-              <Text style={styles.Tag}>{chapterDetails.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : chapterDetails.gameType}</Text>
-              <Text style={styles.Tag}>{chapterDetails.audience}</Text>
+              <CustomText style={styles.Tag}>{chapterDetails.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : chapterDetails.gameType}</CustomText>
+              <CustomText style={styles.Tag}>{chapterDetails.audience}</CustomText>
             </View>
-            <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
+            <CustomText style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</CustomText>
             <ReadMoreReadLess text={chapterDetails?.description.trim()} numberOfLines={2}/>
             <View style={styles.TabNavigator}>
               <PokerSchoolChapterNavigator tabs = {chapterTabs}/>

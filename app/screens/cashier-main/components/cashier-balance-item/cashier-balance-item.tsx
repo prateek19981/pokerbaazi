@@ -1,7 +1,7 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomButton, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomButton, CustomTouchableOpacity, CustomText } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -39,7 +39,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
                 ? <TitleSvg style={styles.TitleIcon} />
                 : <CustomImage style={styles.TitleIcon} source={titlePng ? images[titlePng] : images['image_chip']} />
             }
-            <Text numberOfLines={1} style={styles.TitleText}>{title}</Text>
+            <CustomText numberOfLines={1} style={styles.TitleText}>{title}</CustomText>
             <CustomImage style={styles.InfoIcon} source={images['image_info']} />
           </CustomTouchableOpacity>
 
@@ -55,17 +55,17 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
             }
           </View>
         </View>
-        <Text style={styles.ValueText}>
+        <CustomText style={styles.ValueText}>
           {`${isRealMoney ? '\u20B9' : ''}${convertNumberToCommasKLC(value, false, true)}`}
-        </Text>
+        </CustomText>
       </View>
       {
         !!note &&
         <View style={styles.NoteContainer}>
-          <Text style={styles.NoteBold}>{translate('cashier.note')}</Text>
-          {!!note && <Text style={styles.Note}>{note}</Text>}
-          {!!(note && expiryText) && <Text style={styles.Note}> | </Text>}
-          {!!expiryText && <Text style={styles.ExpiryText}>{expiryText}</Text>}
+          <CustomText style={styles.NoteBold}>{translate('cashier.note')}</CustomText>
+          {!!note && <CustomText style={styles.Note}>{note}</CustomText>}
+          {!!(note && expiryText) && <CustomText style={styles.Note}> | </CustomText>}
+          {!!expiryText && <CustomText style={styles.ExpiryText}>{expiryText}</CustomText>}
         </View>
       }
     </View>

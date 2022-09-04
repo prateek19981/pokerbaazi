@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react'
-import { Animated, SectionList, Text, View } from 'react-native'
+import { Animated, SectionList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader, CustomTouchableOpacity } from '@components'
+import { CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader, CustomTouchableOpacity, CustomText } from '@components'
 import { deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -54,7 +54,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
   const renderSectionHeader = ({ section: { title } }) => (
     <View style={styles.SectionHeaderView}>
       <Icon name={'starting-later-special-series'} size={20} color={colors.palette.gray5e} />
-      <Text style={styles.SectionHeaderText}>{title}</Text>
+      <CustomText style={styles.SectionHeaderText}>{title}</CustomText>
     </View>
   )
 

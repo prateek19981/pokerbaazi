@@ -1,8 +1,8 @@
 import React from 'react'
-import { Animated, View, Text } from 'react-native'
+import { Animated, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity } from '@components'
+import { CardView, CustomAnimatedText, CustomText, CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -32,7 +32,7 @@ const Filter = (props: FilterProps) => {
             onPress={() => onChange(filter.name)}
             style={[styles.FilterButton, index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter]}
           >
-            <Text style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</Text>
+            <CustomText style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</CustomText>
             {isSelected && (
               <CustomTouchableOpacity onPress={() => onChange('')} style={styles.RemoveFilter}>
                 <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue67} />
@@ -110,10 +110,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
               onPress={onPress}
               style={styles.ButtonContainer}
             >
-              <Animated.Text style={[styles.TextStyle, { opacity, color: colors.palette[isFocused ? 'blue67' : 'grey9E'] }]}>{label}</Animated.Text>
-              <Animated.View
-                style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
-              />
+              <CustomAnimatedText style={[styles.TextStyle, { opacity, color: isFocused ? colors.palette.blue67 : colors.palette.grey9E }]}>{label}</CustomAnimatedText>
+              <Animated.View style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]} />
             </CustomTouchableOpacity>
           )
         })}

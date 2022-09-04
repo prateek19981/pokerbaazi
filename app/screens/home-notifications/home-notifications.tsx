@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { DATE_FORMAT, getDateDiffInMilliseconds, getMillis, getSplitDateTime, images } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -76,15 +76,15 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
           <View style={styles.NotificationHeader}>
             <View style={styles.NotificationHeaderLeft}>
               <NotificationIcon size={16} style={styles.NotificationIcon}/>
-              <Text style={styles.NotificationHeaderText} ellipsizeMode={'tail'} numberOfLines={1}>{item.title}</Text>
+              <CustomText style={styles.NotificationHeaderText} ellipsizeMode={'tail'} numberOfLines={1}>{item.title}</CustomText>
             </View>
             <View style={styles.NotificationHeaderRight}>
-              <Text style={styles.DateText}>{finalDate}</Text>
+              <CustomText style={styles.DateText}>{finalDate}</CustomText>
             </View>
           </View>
         </View>
         <View style={styles.NotificationBody}>
-          <Text style={styles.NotificationDetailText}>{item.description}</Text>
+          <CustomText style={styles.NotificationDetailText}>{item.description}</CustomText>
         </View>
       </CardView>
     )
