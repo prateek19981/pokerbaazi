@@ -1,10 +1,13 @@
 import React from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 
-import { makeStyles } from './list.styles'
-import { ListItem } from '../list-item/list-item'
-import { ListComponentProps } from './list-component.props'
+import { CustomText } from '@components'
 import { useTheme } from '@theme'
+
+import { ListItem } from '../list-item/list-item'
+
+import { ListComponentProps } from './list-component.props'
+import { makeStyles } from './list.styles'
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, tournamentDate, buyIn } = props
@@ -20,7 +23,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListComponent}>
-        <Text>No tables match your filter criteria.</Text>
+        <CustomText>No tables match your filter criteria.</CustomText>
       </View>
     )
   }
@@ -28,7 +31,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const renderHeaderListComponent = () => {
     return (
       <View>
-        <Text style={styles.HeaderListComponent}>{ticketsData.length > 1 ? `${ticketsData.length} Tickets` : `${ticketsData.length} Ticket`} for this Tournament</Text>
+        <CustomText style={styles.HeaderListComponent}>{ticketsData.length > 1 ? `${ticketsData.length} Tickets` : `${ticketsData.length} Ticket`} for this Tournament</CustomText>
       </View>
     )
   }

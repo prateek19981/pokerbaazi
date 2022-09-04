@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { AppState, Text, View } from 'react-native'
-import { styles } from './countdown.style'
+import { AppState, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
+
+import { CustomText } from '@components'
+
+import { styles } from './countdown.style'
 
 const CountDown = ({ timeLeft, onFinish }) => {
   const [state, setState] = useState({
@@ -91,7 +94,7 @@ const CountDown = ({ timeLeft, onFinish }) => {
   const renderDigit = d => {
     return (
       <View style={[styles.digitCont, { width: 50, height: 40 }]}>
-        <Text style={styles.digitTxt}>{d > 9 ? d : `0${d}`}</Text>
+        <CustomText style={styles.digitTxt}>{d > 9 ? d : `0${d}`}</CustomText>
       </View>
     )
   }
@@ -100,7 +103,7 @@ const CountDown = ({ timeLeft, onFinish }) => {
     return (
       <View style={styles.doubleDigitCont}>
         <View style={styles.timeInnerCont}>{renderDigit(digits)}</View>
-        <Text style={styles.timeTxt}>{label}</Text>
+        <CustomText style={styles.timeTxt}>{label}</CustomText>
       </View>
     )
   }
@@ -108,7 +111,7 @@ const CountDown = ({ timeLeft, onFinish }) => {
   const renderSeparator = () => {
     return (
       <View style={styles.Seperator}>
-        <Text style={styles.SeparatorTxt}>{':'}</Text>
+        <CustomText style={styles.SeparatorTxt}>{':'}</CustomText>
       </View>
     )
   }

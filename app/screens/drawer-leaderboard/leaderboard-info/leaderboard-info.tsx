@@ -1,34 +1,19 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
-import { FlatList, InteractionManager, Text, View } from 'react-native'
+import { FlatList, InteractionManager, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { get } from 'lodash'
 
-import {
-  CustomPicker,
-  CustomTouchableOpacity,
-  LoadProgress,
-  RNDateTimePickerModal,
-  ScreenHeader,
-  SwipeModal,
-} from '@components'
+import { CustomPicker, CustomText, CustomTouchableOpacity, LoadProgress, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
+import { checkDateInBetween, checkIsAfter, DATE_FORMAT, Device, formatDate, getDateInUTC, subtractFromDate, TIME_HANDS } from '@utils'
 import { Icon, useTheme } from '@theme'
-import {
-  checkDateInBetween,
-  checkIsAfter,
-  DATE_FORMAT,
-  Device,
-  formatDate,
-  getDateInUTC,
-  subtractFromDate, TIME_HANDS,
-} from '@utils'
 import { useStores } from '@models'
+import { DIALOG_STATE } from '@constants'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
 import { UserRank } from './components/user-rank/user-rank'
 import { makeStyles } from './leaderboard-info.styles'
-import { DIALOG_STATE } from '@constants'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -44,8 +29,8 @@ const Field = memo((props: FieldProps) => {
   const { label = '', value = '' } = props
   return (
     <View style={styles.infoTextView}>
-      <Text style={styles.ModalLabel}>{label}</Text>
-      <Text style={styles.ModalValue}>{value}</Text>
+      <CustomText style={styles.ModalLabel}>{label}</CustomText>
+      <CustomText style={styles.ModalValue}>{value}</CustomText>
     </View>
   )
 })
@@ -175,7 +160,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.id, label: item.name }))
     : leaderboardTypeDetails?.intervals?.map(item => {
       const label = `${formatDate(item.startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)} to ${formatDate(item.endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)}`
-      return { value: item.startTime, label: label }
+      return { value: item.startTime, label }
     })
 
   useEffect(() => {
@@ -413,14 +398,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 { backgroundColor: isPodium ? (isDark ? colors.headerColor : colors.palette.white) : (isDark ? colors.headerColor : colors.palette.greyF2) },
               ]}
             >
-              <Text style={styles.LeaderboardInfoText}>Leaderboard for {dateFormat()}</Text>
+              <CustomText style={styles.LeaderboardInfoText}>Leaderboard for {dateFormat()}</CustomText>
               <CustomTouchableOpacity style={styles.LeaderboardUpdateView} onPress={openInfoModal}>
-                <Text style={styles.LeaderboardUpdateText}>
+                <CustomText style={styles.LeaderboardUpdateText}>
                   {updateNote ||
                     (gameType !== 'cash'
                       ? 'Rankings will be updated at 7 AM daily'
                       : 'Rankings will be updated within 20 minutes')}
-                </Text>
+                </CustomText>
                 <Icon name="info-icon-big" color={isDark ? colors.palette.greyB3 : colors.palette.black5F} size={10} />
               </CustomTouchableOpacity>
               {!!filterHeaderText && (
@@ -429,13 +414,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     <View style={styles.PreviousIconContainer}>
                       <Icon name={'more-arrow'} size={5} color={isDark ? colors.palette.black00 : colors.palette.white} />
                     </View>
-                    <Text style={styles.SelectLeaderboardPrevious}>PREVIOUS</Text>
+                    <CustomText style={styles.SelectLeaderboardPrevious}>PREVIOUS</CustomText>
                   </CustomTouchableOpacity>
                   <CustomTouchableOpacity onPress={filterTypeDate}>
-                    <Text style={styles.SelectLeaderboard}>{filterHeaderText}</Text>
+                    <CustomText style={styles.SelectLeaderboard}>{filterHeaderText}</CustomText>
                   </CustomTouchableOpacity>
                     <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onNextPress}>
-                      <Text style={styles.SelectLeaderboardNext}>NEXT</Text>
+                      <CustomText style={styles.SelectLeaderboardNext}>NEXT</CustomText>
                       <View style={styles.NextIconContainer}>
                         <Icon name={'more-arrow'} size={5} color={isDark ? colors.palette.black00 : colors.palette.white} />
                       </View>
@@ -547,7 +532,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               </View>
               <View style={styles.ModalInfoContainer}>
                 <View style={styles.ModalInfoInnerContainer}>
-                  <Text style={styles.ModalHeading}>{leaderboardTypeDetails?.name}</Text>
+                  <CustomText style={styles.ModalHeading}>{leaderboardTypeDetails?.name}</CustomText>
 
                   {!!info && <Field label={'Note'} value={info} />}
                   {!!updateNote && <Field label={'Update Note'} value={updateNote} />}
@@ -556,7 +541,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
                   <View style={styles.ModalFD}>
                     <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onModalHide}>
-                      <Text style={styles.OkText}>OKAY</Text>
+                      <CustomText style={styles.OkText}>OKAY</CustomText>
                     </CustomTouchableOpacity>
                   </View>
                 </View>

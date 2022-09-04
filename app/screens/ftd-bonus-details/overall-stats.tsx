@@ -1,13 +1,14 @@
 import React, { useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomTouchableOpacity, HowToCard } from '@components'
+import { CustomText, CustomTouchableOpacity, HowToCard } from '@components'
 import { BonusOverviewType, GAME_LIST_TYPE } from '@constants'
 
 import { FTDBonusProgress } from './components/ftd-bonus-progress/ftd-bonus-progress'
 import { FTDOverallStats } from './components/ftd-overall-stats/ftd-overall-stats'
 import { BonusClaimedHeader } from './components/bonus-claimed-header/bonus-claimed-header'
+
 import { styles } from './ftd-bonus-details-styles'
 
 type Props = {
@@ -29,7 +30,7 @@ export const OverallStats = (props: Props) => {
       onPress={handleProgressButtonPress}
       style={styles.ProgressButtonContainer}
     >
-      <Text style={styles.ProgressButtonText}>{title}</Text>
+      <CustomText style={styles.ProgressButtonText}>{title}</CustomText>
     </CustomTouchableOpacity>
   )
 

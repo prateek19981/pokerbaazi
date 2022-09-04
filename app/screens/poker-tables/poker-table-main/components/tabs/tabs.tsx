@@ -1,7 +1,7 @@
 import React, { memo, forwardRef, useImperativeHandle, useRef } from 'react'
-import { Animated, Easing, Text, TextInput, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 
-import { IconCard, LottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity } from '@components'
+import { IconCard, LottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput } from '@components'
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
@@ -11,8 +11,6 @@ import loader from './assets/table-tab-loader.json'
 
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 interface TabsInfoRef {
   active: boolean
@@ -272,7 +270,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                   />
                 ))}
               </Animated.View>
-              <AnimatedTextInput
+              <CustomAnimatedTextInput
                 ref={ref => { tabInfo.tabTitleRef = ref }}
                 style={[styles.PokerTableTabsButtonTitle, { opacity: Animated.subtract(1, tabInfo.cardsOpacity) }]}
                 editable={false}
@@ -291,7 +289,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
               styles.UserTurnNotification,
               { opacity: tabInfo.turnIndicatorOpacity, transform: [{ scale: tabInfo.turnIndicatorOpacity }] }
             ]}>
-              <TextInput
+              <CustomTextInput
                 ref={ref => { tabInfo.tabTimerRef = ref }}
                 style={styles.Exclamation}
                 focusable={false}
@@ -335,7 +333,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
           <Animated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0, 0] }) }]}>
             <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
-            <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
+            <CustomText style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</CustomText>
           </Animated.View>
           <Animated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>

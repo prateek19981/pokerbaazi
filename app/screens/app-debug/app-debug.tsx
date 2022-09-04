@@ -1,9 +1,9 @@
 import React, { useCallback, useRef } from 'react'
-import { ScrollView, Text, View, Animated } from 'react-native'
+import { ScrollView, View, Animated } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, StatusBar, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, StatusBar, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
 import { Device, getVersion, images, Storage } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
@@ -100,13 +100,13 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
 
       <View style={styles.Header}>
         <View style={styles.Logo}>
-          <Text style={styles.LogoText}>PokerBaazi.com</Text>
-          <Text style={styles.LogoTextSuper}>TM</Text>
+          <CustomText style={styles.LogoText}>PokerBaazi.com</CustomText>
+          <CustomText style={styles.LogoTextSuper}>TM</CustomText>
         </View>
         <View style={styles.Version}>
           <CustomImage style={styles.VersionBug} source={images['image_bug']} />
-          <Text style={styles.VersionLabel}>Debug Version</Text>
-          <Text style={styles.VersionValue}>{version}</Text>
+          <CustomText style={styles.VersionLabel}>Debug Version</CustomText>
+          <CustomText style={styles.VersionValue}>{version}</CustomText>
         </View>
       </View>
 
@@ -114,8 +114,8 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
         <CardView key={index} isTouchable={true} style={styles.Card} onPress={item.onPress}>
           <CustomImage style={styles.CardImage} source={item.icon} />
           <View style={styles.CardContent}>
-            <Text style={styles.CardContentTitle}>{item.title}</Text>
-            <Text style={styles.CardContentDescription}>{item.description}</Text>
+            <CustomText style={styles.CardContentTitle}>{item.title}</CustomText>
+            <CustomText style={styles.CardContentDescription}>{item.description}</CustomText>
           </View>
           <Icon name={'ios-arrow-forward'} style={styles.CardContentArrow} size={24}/>
         </CardView>
@@ -126,16 +126,16 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
         {
           Device.isDebug &&
           <CustomTouchableOpacity style={styles.Button} onPress={toggleEventQueue}>
-            <Text style={styles.ButtonText}>{`${store.PokerTables.isEventQueueEnabled ? 'Disable' : 'Enable'} event queue`}</Text>
+            <CustomText style={styles.ButtonText}>{`${store.PokerTables.isEventQueueEnabled ? 'Disable' : 'Enable'} event queue`}</CustomText>
           </CustomTouchableOpacity>
         }
         <CustomTouchableOpacity style={styles.Button} onPress={resetAsyncStorage} >
-          <Text style={styles.ButtonText}>Clear AsyncStorage</Text>
+          <CustomText style={styles.ButtonText}>Clear AsyncStorage</CustomText>
         </CustomTouchableOpacity>
 
         <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
           <CustomImage style={styles.ClearStoreAlertIcon} source={images['image_ready']} />
-          <Text style={styles.ClearStoreAlertText}>Ready!</Text>
+          <CustomText style={styles.ClearStoreAlertText}>Ready!</CustomText>
         </Animated.View>
 
         {/* Use following to debug FastImage.preload on Android (not working) */}
@@ -144,7 +144,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
         {/*   isTouchable={true} */}
         {/*   onPress={() => { imageRef.current.setNativeProps({ source: images['image_desk_1'] }) }} */}
         {/* > */}
-        {/*   <Text>Tap Me</Text> */}
+        {/*   <CustomText>Tap Me</CustomText> */}
         {/* </CardView> */}
 
         {/* <CustomImage */}

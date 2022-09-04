@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 
-import { CardView, CustomButton, CustomTouchableOpacity } from '@components'
+import { CardView, CustomButton, CustomText, CustomTouchableOpacity } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, TransactionType } from '@constants'
 import { Icon, useTheme } from '@theme'
@@ -33,7 +33,7 @@ const DepositCode = ({ depositCode }) => {
           <Icon size={14} name={'scissor-icon'} color={isDark ? colors.palette.whiteEA : colors.palette.blue67} />
         </View>
         <View style={styles.DepositCodeButton}>
-          <Text style={styles.DepositCodeButtonText}>{depositCode}</Text>
+          <CustomText style={styles.DepositCodeButtonText}>{depositCode}</CustomText>
         </View>
       </View>
     )
@@ -48,7 +48,7 @@ const DropDownArrow = ({ label, isVisible, isStatusDetailVisible, onPress }) => 
   if (isVisible) {
     return (
       <CustomTouchableOpacity style={styles.ViewStatusButton} onPress={onPress}>
-        <Text style={styles.ViewStatusText}>{label}</Text>
+        <CustomText style={styles.ViewStatusText}>{label}</CustomText>
         {isStatusDetailVisible ? <ArrowUp fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} /> : <ArrowDown fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
       </CustomTouchableOpacity>
     )
@@ -97,17 +97,17 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
     <Animated.View style={{ height: animatedValue, opacity: animatedValue }}>
       <View style={styles.FooterContainer}>
       <View style={styles.ColumnContainer}>
-        <Text style={styles.DeductionTitle}>Fee Deducted</Text>
-        <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.feeDeducted) || 0}</Text>
+        <CustomText style={styles.DeductionTitle}>Fee Deducted</CustomText>
+        <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.feeDeducted) || 0}</CustomText>
       </View>
       <View style={styles.ColumnContainer}>
-        <Text style={styles.DeductionTitle}>TDS Deducted</Text>
-        <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</Text>
+        <CustomText style={styles.DeductionTitle}>TDS Deducted</CustomText>
+        <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
       </View>
       <View style={styles.AmountCreditContainer}>
         <View>
-          <Text style={styles.DeductionTitle}>Net Payable</Text>
-          <Text style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</Text>
+          <CustomText style={styles.DeductionTitle}>Net Payable</CustomText>
+          <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
         </View>
       </View>
     </View>
@@ -118,18 +118,18 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
     <CardView key={transaction.transId} style={styles.CardContainer}>
       <View style={styles.ContentContainer}>
         <View style={styles.TextContainer}>
-          <Text numberOfLines={1} style={styles.LeftText}>{transaction.transId}</Text>
-          <Text numberOfLines={1} style={styles.RightText}>{getFormattedDate(transaction.date, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</Text>
+          <CustomText numberOfLines={1} style={styles.LeftText}>{transaction.transId}</CustomText>
+          <CustomText numberOfLines={1} style={styles.RightText}>{getFormattedDate(transaction.date, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</CustomText>
         </View>
         <View style={styles.CardContent}>
           <View>
-            <Text numberOfLines={1} style={styles.LeftTextType}>{transaction.subType}</Text>
+            <CustomText numberOfLines={1} style={styles.LeftTextType}>{transaction.subType}</CustomText>
             <CustomTouchableOpacity
               disabled={!statusConfig.isStatusTouchable || !transaction.isFraud}
               onPress={onStatusPress}
               style={[styles.LeftTextStatusContainer, { backgroundColor: statusConfig.backgroundColor }]}
             >
-              <Text numberOfLines={1} style={styles.LeftTextStatus}>{statusConfig.statusLabel || transaction.status}</Text>
+              <CustomText numberOfLines={1} style={styles.LeftTextStatus}>{statusConfig.statusLabel || transaction.status}</CustomText>
             </CustomTouchableOpacity>
           </View>
 
@@ -146,9 +146,9 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
           <View>
             <View style={styles.AmountContainer}>
               {isReward ? <RewardsStar width={14} height={14} /> : null}
-              <Text style={isReward ? styles.RewardBalanceText : styles.BalanceText}>
+              <CustomText style={isReward ? styles.RewardBalanceText : styles.BalanceText}>
                 {'\u20B9'}{convertNumberToCommasKLC(transaction.amount, false, true)}
-              </Text>
+              </CustomText>
             </View>
             {
               (statusConfig.showRevert && !transaction.isFraud) &&

@@ -1,10 +1,12 @@
 import React, { memo } from 'react'
-import { Animated, Text } from 'react-native'
-import { Device } from '@utils'
-import { CustomImage } from '../../custom-image'
-import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
+import { Animated } from 'react-native'
 import { ImageStyle } from 'react-native-fast-image'
+
+import { Device } from '@utils'
 import { useTheme } from '@theme'
+
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../../custom-native-components'
+
 import { makeStyles } from './home-screen-section-item.styles'
 
 export interface HomeScreenSectionItemProps {
@@ -95,14 +97,14 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
         />
       </Animated.View>
       {section.showTitle && (
-        <Text
+        <CustomText
           style={[
             styles.ItemTitle,
             section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...customButtonTextStyle },
           ]}
         >
           {item.buttonText}
-        </Text>
+        </CustomText>
       )}
     </CustomTouchableOpacity>
   )

@@ -1,10 +1,10 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import DropDownPicker from 'react-native-dropdown-picker'
 import { FlatList } from 'react-native-gesture-handler'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC } from "@utils"
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -52,7 +52,7 @@ const BlindsFilterComponent = observer(() => {
 
   const RenderPicker = ({ label, open, items, value, setOpen, setValue }) => (
     <>
-      <Text style={styles.BlindsLabel}>{label}</Text>
+      <CustomText style={styles.BlindsLabel}>{label}</CustomText>
       <DropDownPicker
         open={open}
         value={value}

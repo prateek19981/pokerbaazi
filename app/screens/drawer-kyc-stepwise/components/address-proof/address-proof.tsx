@@ -1,9 +1,9 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { Animated, Easing, Keyboard, Platform, ScrollView, Text, View } from 'react-native'
+import { Animated, Easing, Keyboard, Platform, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton } from '@components'
+import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton, CustomText } from '@components'
 import { useStores } from '@models'
 import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
@@ -316,12 +316,12 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     const validFormatsText = validFormats.join(', ').toUpperCase()
     return (
       <View style={styles.ImageValidationNoteContainer}>
-        <Text style={styles.ImageValidationNoteNote}>
+        <CustomText style={styles.ImageValidationNoteNote}>
           Note:{' '}
-          <Text style={styles.ImageValidationNoteDescription}>
+          <CustomText style={styles.ImageValidationNoteDescription}>
             {`Image formats supported are ${validFormatsText}. Maximum size supported is ${uploadDocConstraints.maxSize}MB`}
-          </Text>
-        </Text>
+          </CustomText>
+        </CustomText>
       </View>
     )
   }
@@ -368,11 +368,11 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
             <CardView style={styles.CardViewContainer}>
               <View style={styles.AddressProofContainer}>
                 <CustomImage source={images['image_kyc_form_pan_address_icon']} style={styles.AddressProofLogo}/>
-                <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
+                <CustomText style={styles.AddressProofDescription}>Upload your address proof</CustomText>
               </View>
 
               <View style={styles.DocumentTypeContainer}>
-                <Text style={styles.DocumentTypeText}>Document Type</Text>
+                <CustomText style={styles.DocumentTypeText}>Document Type</CustomText>
                 <View>
                   <PickerText
                     disabled={!!releaseDocument && isSelectedKycType}
@@ -382,13 +382,13 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                   />
                 </View>
                 {formState.inputValidities.documentType ? (
-                  <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
+                  <CustomText style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</CustomText>
                 ) : (
-                  <Text style={styles.DocumentTypeText}>Select a document type</Text>
+                  <CustomText style={styles.DocumentTypeText}>Select a document type</CustomText>
                 )}
               </View>
               <View style={styles.StatePickerContainer}>
-                <Text style={styles.DocumentTypeText}>State</Text>
+                <CustomText style={styles.DocumentTypeText}>State</CustomText>
                 <View>
                   <PickerText
                     disabled={false}
@@ -398,8 +398,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                   />
                 </View>
                 {formState.inputValidities.documentType ? (
-                  <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
-                ) : null // <Text style={styles.DocumentTypeText}>Select your residential state</Text>
+                  <CustomText style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</CustomText>
+                ) : null // <CustomText style={styles.DocumentTypeText}>Select your residential state</CustomText>
                 }
               </View>
               <Animated.View style={[styles.OverFlowHidden, {
@@ -429,16 +429,16 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                     <Icon name={'calendar'} size={18} color={colors.inverseBlackWhiteColor}/>
                     <View style={styles.DobTextContainer}>
                       {formState.inputValues.dob ? (
-                        <Text style={styles.DobText}>{formState.inputValues.dob}</Text>
+                        <CustomText style={styles.DobText}>{formState.inputValues.dob}</CustomText>
                       ) : (
-                        <Text style={styles.Placeholder}>DOB</Text>
+                        <CustomText style={styles.Placeholder}>DOB</CustomText>
                       )}
                     </View>
                   </CustomTouchableOpacity>
                   {formState.inputValidities.dob ? (
-                    <Text style={styles.ErrorText}>{formState.inputValidities.dob}</Text>
+                    <CustomText style={styles.ErrorText}>{formState.inputValidities.dob}</CustomText>
                   ) : (
-                    <Text style={styles.DescriptiveText}>Please select your DOB</Text>
+                    <CustomText style={styles.DescriptiveText}>Please select your DOB</CustomText>
                   )}
                 </Animated.View>
                 <View style={styles.ImagePickerContainer}>
@@ -470,8 +470,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
               </Animated.View>
               <View style={styles.VerificationButtonContainer}>
                 {!documentComment
-                  ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
-                  : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
+                  ? !errorText ? null : <CustomText style={styles.ErrorCommentText}>{errorText}</CustomText>
+                  : <CustomText style={styles.ErrorCommentText}>{documentComment}</CustomText>
                 }
                 <CustomButton
                   title={buttonText}
@@ -485,7 +485,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
             </CardView>
           )}
         </View>
-        {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteText}>Our team will manually verify within 24 hours</Text>}
+        {documentStatus === KycDocStatus.PENDING && <CustomText style={styles.NoteText}>Our team will manually verify within 24 hours</CustomText>}
 
         {!(show || showState) && <KycFooter />}
 

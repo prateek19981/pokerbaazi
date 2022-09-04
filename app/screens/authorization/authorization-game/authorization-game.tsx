@@ -1,8 +1,8 @@
-import { ActivityIndicator, Text, View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, GenericErrorLottie } from '@components'
+import { CustomText, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { useStores } from '@models'
 import { Device, images } from '@utils'
 import { useTheme } from '@theme'
@@ -26,10 +26,10 @@ const AuthorizationErrorModal = ({ onLogout, onRetry, isRetrying, errorMessage }
       </View>
       <View style={styles.ButtonWrapper}>
         <CustomTouchableOpacity disabled={isRetrying} onPress={onLogout} style={styles.ButtonContainer}>
-          <Text style={styles.ButtonText}>{'Logout'}</Text>
+          <CustomText style={styles.ButtonText}>{'Logout'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity onPress={onRetry} style={[styles.ButtonContainerSecondary, isRetrying && styles.ButtonContainerRetrying]}>
-          <Text style={styles.ButtonText}>{isRetrying ? 'Retrying' : 'Retry'}</Text>
+          <CustomText style={styles.ButtonText}>{isRetrying ? 'Retrying' : 'Retry'}</CustomText>
           { isRetrying && <ActivityIndicator size={'small'} color={colors.palette.white}/>}
         </CustomTouchableOpacity>
       </View>

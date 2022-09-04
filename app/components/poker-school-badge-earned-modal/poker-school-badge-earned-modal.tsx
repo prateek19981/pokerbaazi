@@ -1,16 +1,19 @@
 import React from 'react'
-import { View, Text, Share, Linking } from 'react-native'
+import { View, Share } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
 import { images } from '@utils'
-import { SwipeModal } from '../swipe-modal'
-import { styles } from './poker-school-badge-earned-modal.styles'
-import { CustomImage } from '../custom-image'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
 import { Sentry } from '@services'
-import { useNavigation } from '@react-navigation/native'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { translate } from '@translate'
+
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { SwipeModal } from '../swipe-modal'
+
 import GenericBadgeInfo from '../../screens/poker-school-home/assets/genric-badge-info.svg'
+
+import { styles } from './poker-school-badge-earned-modal.styles'
 
 interface PokerSchoolBadgeEarnedModalProps {
   onHideModal?: any
@@ -52,36 +55,36 @@ export const BadgeEarnedModal: React.FunctionComponent<PokerSchoolBadgeEarnedMod
           height={120}
           width={120}
           resizeMode={'contain'} />
-        <Text style={styles.BadgeName}>{data?.badgeName}</Text>
-        <Text style={styles.RewardMessage}>{data?.message}</Text>
+        <CustomText style={styles.BadgeName}>{data?.badgeName}</CustomText>
+        <CustomText style={styles.RewardMessage}>{data?.message}</CustomText>
         <View style={styles.CourseInfoContainer}>
           <View style={styles.AI}>
             <Icon name={'course-icon'} size={22} color={colors.palette.blue04} />
-            <Text style={styles.IconSubText}>{data?.courseCount} {data?.courseCount > 1 ? `${translate('pokerSchoolStatic.courses')}` : `${translate('pokerSchoolStatic.course')}`}</Text>
+            <CustomText style={styles.IconSubText}>{data?.courseCount} {data?.courseCount > 1 ? `${translate('pokerSchoolStatic.courses')}` : `${translate('pokerSchoolStatic.course')}`}</CustomText>
           </View>
           <View style={styles.AI}>
             <Icon name={'video-icon'} size={22} color={colors.palette.blue04} />
-            <Text style={styles.IconSubText}>{data?.videoCount} {data?.videoCount > 1 ? `${translate('pokerSchoolStatic.videos')}` : `${translate('pokerSchoolStatic.video')}`}</Text>
+            <CustomText style={styles.IconSubText}>{data?.videoCount} {data?.videoCount > 1 ? `${translate('pokerSchoolStatic.videos')}` : `${translate('pokerSchoolStatic.video')}`}</CustomText>
           </View>
           <View style={styles.AI}>
             <Icon name={'quiz-icon'} size={22} color={colors.palette.blue04} />
-            <Text style={styles.IconSubText}>{data?.quizCount} {data?.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</Text>
+            <CustomText style={styles.IconSubText}>{data?.quizCount} {data?.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</CustomText>
           </View>
         </View>
         <View style={styles.RewardBlock}>
           <GenericBadgeInfo height={22} width={22}/>
-          <Text style={styles.RewardText}>{data.reward}</Text>
+          <CustomText style={styles.RewardText}>{data.reward}</CustomText>
         </View>
         <CustomTouchableOpacity
           activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.ShareButtonWrapper}
           onPress={onShare}>
-          <Text style={styles.ShareButtonText}>{translate('pokerSchoolStatic.shareMyAchievement')}</Text>
+          <CustomText style={styles.ShareButtonText}>{translate('pokerSchoolStatic.shareMyAchievement')}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity onPress={() => {
           onHideModal()
           navigation.navigate('PokerSchoolCourses')
-        }}><Text style={styles.Continue}>{translate('commonMessages.continue')}</Text></CustomTouchableOpacity>
+        }}><CustomText style={styles.Continue}>{translate('commonMessages.continue')}</CustomText></CustomTouchableOpacity>
       </View>
     </SwipeModal>
   )

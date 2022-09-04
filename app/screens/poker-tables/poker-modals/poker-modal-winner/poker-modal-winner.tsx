@@ -1,16 +1,16 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, DATE_FORMAT, Device, images, RNShare, transformDateTime } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
+import { config } from '@config'
 
 import { IconWidth, styles } from './poker-modal-winner.styles'
-import { config } from '@config'
 
 interface PokerModalWinnerProps { }
 
@@ -28,19 +28,19 @@ export const PokerModalWinner = memo(
     const shareButtonRef = useRef<any>(null)
     const downloadRef = useRef<any>(null)
 
-    const winningAmountRef = useRef<TextInput>(null)
-    const bountyAmountRef = useRef<TextInput>(null)
-    const eliminatedPlayersRef = useRef<TextInput>(null)
-    const rankRef = useRef<TextInput>(null)
-    const tournamentNameRef = useRef<TextInput>(null)
-    const winningTextRef = useRef<TextInput>(null)
-    const ticketNameTextRef = useRef<TextInput>(null)
-    const ticketTimeTextRef = useRef<TextInput>(null)
+    const winningAmountRef = useRef(null)
+    const bountyAmountRef = useRef(null)
+    const eliminatedPlayersRef = useRef(null)
+    const rankRef = useRef(null)
+    const tournamentNameRef = useRef(null)
+    const winningTextRef = useRef(null)
+    const ticketNameTextRef = useRef(null)
+    const ticketTimeTextRef = useRef(null)
 
     const refundDetailsContainerRef = useRef<View>(null)
-    const refundAmountTextRef = useRef<TextInput>(null)
-    const ticketRefundTitleRef = useRef<TextInput>(null)
-    const refundButtonsRef = useRef<TextInput>(null)
+    const refundAmountTextRef = useRef(null)
+    const ticketRefundTitleRef = useRef(null)
+    const refundButtonsRef = useRef(null)
 
     const setData = data => {
       if (data.isBounty) {
@@ -199,13 +199,13 @@ export const PokerModalWinner = memo(
           <View style={styles.BountyContainer}>
             <CustomImageBackground resizeMode={'contain'} style={styles.CardBountyWon} source={images['image_bounty_won']}>
               <View style={styles.BountyTextContainer}>
-                <Text style={styles.WonText}>{translate('pokerTable.bountyWon')}</Text>
-                <TextInput ref={bountyAmountRef} style={styles.BountyAmount} editable={false} underlineColorAndroid={null} textAlignVertical={'top'} />
+                <CustomText style={styles.WonText}>{translate('pokerTable.bountyWon')}</CustomText>
+                <CustomTextInput ref={bountyAmountRef} style={styles.BountyAmount} editable={false} underlineColorAndroid={null} textAlignVertical={'top'} />
               </View>
             </CustomImageBackground>
           </View>
           <CustomImageBackground resizeMode={'contain'} style={styles.CardBountyKO} source={images['image_bounty_ko']}>
-            <TextInput ref={eliminatedPlayersRef} style={styles.KOPlayersText} editable={false} underlineColorAndroid={null} textAlignVertical={'bottom'} />
+            <CustomTextInput ref={eliminatedPlayersRef} style={styles.KOPlayersText} editable={false} underlineColorAndroid={null} textAlignVertical={'bottom'} />
           </CustomImageBackground>
         </View>
 
@@ -216,10 +216,10 @@ export const PokerModalWinner = memo(
           <View style={styles.ShieldImageContainer}>
             <CustomImageBackground resizeMode={'contain'} source={images['image_tournament_rank']} style={styles.ShieldImage}>
               <View style={styles.RankContainer}>
-                <TextInput ref={rankRef} style={styles.RankAmount} editable={false} underlineColorAndroid={null} />
+                <CustomTextInput ref={rankRef} style={styles.RankAmount} editable={false} underlineColorAndroid={null} />
               </View>
               <View style={styles.TournamentNameContainer}>
-                <TextInput
+                <CustomTextInput
                   ref={tournamentNameRef}
                   style={styles.TournamentName}
                   editable={false}
@@ -232,8 +232,8 @@ export const PokerModalWinner = memo(
           </View>
 
           <View style={styles.WinningTextContainer}>
-            <TextInput ref={winningTextRef} style={styles.WinningText} editable={false} underlineColorAndroid={null} />
-            <TextInput
+            <CustomTextInput ref={winningTextRef} style={styles.WinningText} editable={false} underlineColorAndroid={null} />
+            <CustomTextInput
               ref={winningAmountRef}
               style={styles.WinnerAmount}
               editable={false}
@@ -244,8 +244,8 @@ export const PokerModalWinner = memo(
             />
             <View ref={ticketDetailsContainerRef} style={styles.WinnerTicketContainer}>
               <CustomImageBackground style={styles.WinnerTicketImage} source={images['image_winner_ticket']}>
-                <Text style={styles.TicketDetailsLabel}>{translate('pokerTable.tournamentName')}</Text>
-                <TextInput
+                <CustomText style={styles.TicketDetailsLabel}>{translate('pokerTable.tournamentName')}</CustomText>
+                <CustomTextInput
                   ref={ticketNameTextRef}
                   style={styles.TicketTourneyName}
                   editable={false}
@@ -254,8 +254,8 @@ export const PokerModalWinner = memo(
                   multiline={true}
                   textAlignVertical={'top'}
                 />
-                <Text style={styles.TicketDetailsLabel}>{translate('pokerTable.time')}</Text>
-                <TextInput
+                <CustomText style={styles.TicketDetailsLabel}>{translate('pokerTable.time')}</CustomText>
+                <CustomTextInput
                   ref={ticketTimeTextRef}
                   style={styles.TicketTourneyTime}
                   editable={false}
@@ -267,14 +267,14 @@ export const PokerModalWinner = memo(
               <CustomImageBackground style={styles.RefundBackgroundImage} source={images.image_refund_background}>
                 <View style={styles.RefundAmountContainer}>
                   <CustomImage source={images.image_refund_icon} style={styles.RefundIcon}/>
-                  <TextInput
+                  <CustomTextInput
                     ref={refundAmountTextRef}
                     style={styles.RefundAmount}
                     editable={false}
                     underlineColorAndroid={null}
                   />
                 </View>
-                <TextInput
+                <CustomTextInput
                   ref={ticketRefundTitleRef}
                   style={styles.RefundTitle}
                   editable={false}
@@ -290,15 +290,15 @@ export const PokerModalWinner = memo(
         {/* Footer */}
         <View style={styles.FooterContainer} ref={footerRef}>
           <CustomTouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} >
-            <Text style={styles.ButtonText}>SHARE</Text>
+            <CustomText style={styles.ButtonText}>SHARE</CustomText>
           </CustomTouchableOpacity>
 
           <View ref={refundButtonsRef} style={styles.RefundButtonsContainer}>
             <CustomTouchableOpacity onPress={onSupportPress} style={styles.SupportButton} >
-              <Text style={styles.ButtonText}>Get Help</Text>
+              <CustomText style={styles.ButtonText}>Get Help</CustomText>
             </CustomTouchableOpacity>
             <CustomTouchableOpacity onPress={onTransactionsPress} style={styles.TransactionsButton} >
-              <Text style={styles.ButtonText}>My Transactions</Text>
+              <CustomText style={styles.ButtonText}>My Transactions</CustomText>
             </CustomTouchableOpacity>
           </View>
 

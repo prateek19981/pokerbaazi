@@ -1,23 +1,17 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import React from 'react'
-import { makeStyles } from './progress-bars.styles'
-import { Device } from '@utils'
-import { CustomSvgCharts } from '../../custom-svg-charts'
-import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
-import { RNProgress } from '../../rn-progress'
-import { Icon, useTheme } from '@theme'
-import {
-  CareerProgressBarProps,
-  CircleProgressLabelValueProps,
-  CircleProgressProps,
-  HorizontalProgressProps,
-  InfoIconTextWrapperProps,
-  StackedProgressProps,
-} from './progress-bars.props'
 
-export const CircleProgress: React.FunctionComponent<CircleProgressProps> = (
-  props,
-) => {
+import { Device } from '@utils'
+import { Icon, useTheme } from '@theme'
+
+import { CustomSvgCharts } from '../../custom-svg-charts'
+import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
+import { RNProgress } from '../../rn-progress'
+
+import { CareerProgressBarProps, CircleProgressLabelValueProps, CircleProgressProps, HorizontalProgressProps, InfoIconTextWrapperProps, StackedProgressProps } from './progress-bars.props'
+import { makeStyles } from './progress-bars.styles'
+
+export const CircleProgress: React.FunctionComponent<CircleProgressProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -51,9 +45,7 @@ export const CircleProgress: React.FunctionComponent<CircleProgressProps> = (
   )
 }
 
-export const InfoIconTextWrapper: React.FunctionComponent<InfoIconTextWrapperProps> = (
-  props,
-) => {
+export const InfoIconTextWrapper: React.FunctionComponent<InfoIconTextWrapperProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -62,15 +54,13 @@ export const InfoIconTextWrapper: React.FunctionComponent<InfoIconTextWrapperPro
   return (
     <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
       {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
-      <Text numberOfLines={1} style={textStyle}>{text}</Text>
+      <CustomText numberOfLines={1} style={textStyle}>{text}</CustomText>
       {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
     </CustomTouchableOpacity>
   )
 }
 
-export const CircleProgressLabelValue: React.FunctionComponent<CircleProgressLabelValueProps> = (
-  props,
-) => {
+export const CircleProgressLabelValue: React.FunctionComponent<CircleProgressLabelValueProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -87,14 +77,12 @@ export const CircleProgressLabelValue: React.FunctionComponent<CircleProgressLab
           infoIconSize={12}
         />
       </View>
-      <Text style={styles.CircleProgressUpperText}>{value}%</Text>
+      <CustomText style={styles.CircleProgressUpperText}>{value}%</CustomText>
     </View>
   )
 }
 
-export const StackedProgress: React.FunctionComponent<StackedProgressProps> = (
-  props,
-) => {
+export const StackedProgress: React.FunctionComponent<StackedProgressProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -126,21 +114,9 @@ export const StackedProgress: React.FunctionComponent<StackedProgressProps> = (
   )
 }
 
-export const HorizontalProgress: React.FunctionComponent<HorizontalProgressProps> = (
-  props,
-) => {
-  const {
-    inactiveProgressColor,
-    progressColor,
-    progress,
-    style
-  } = props
-  const data = [
-    {
-      progress: progress,
-      inactive: (100 - progress)
-    }
-  ]
+export const HorizontalProgress: React.FunctionComponent<HorizontalProgressProps> = (props) => {
+  const { inactiveProgressColor, progressColor, progress, style } = props
+  const data = [{ progress, inactive: (100 - progress) }]
 
   const colors = [progressColor, inactiveProgressColor]
   const keys = ['progress', 'inactive']
@@ -157,28 +133,16 @@ export const HorizontalProgress: React.FunctionComponent<HorizontalProgressProps
   )
 }
 
-export const CareerProgressBar: React.FunctionComponent<CareerProgressBarProps> = (
-  props,
-) => {
+export const CareerProgressBar: React.FunctionComponent<CareerProgressBarProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const {
-    progress = 0,
-    barWidth = 87,
-    containerStyle
-  } = props
+  const { progress = 0, barWidth = 87, containerStyle } = props
 
   return (
     <View style={containerStyle || {}}>
-      <View style={[
-        styles.EmptyProgress,
-        { width: barWidth }
-      ]} />
-      <View style={[
-        styles.ProgressContainer,
-        { width: progress ? (progress * 100) / barWidth : 0 }
-      ]} />
+      <View style={[styles.EmptyProgress, { width: barWidth }]} />
+      <View style={[styles.ProgressContainer, { width: progress ? (progress * 100) / barWidth : 0 }]} />
     </View>
   )
 }

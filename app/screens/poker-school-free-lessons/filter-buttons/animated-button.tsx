@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react'
-import { Animated, Text } from 'react-native'
+import { Animated } from 'react-native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomAnimatedText, CustomText, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
@@ -79,9 +79,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   },
                 ]}
               >
-                <Text style={styles.NumberOfFiltersText}>
-                  {numberOfFilters}
-                </Text>
+                <CustomText style={styles.NumberOfFiltersText}>{numberOfFilters}</CustomText>
               </Animated.View>
               <Animated.View
                 style={[
@@ -102,19 +100,11 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   },
                 ]}
               >
-                <LobbyFilterIcon
-                  height={10}
-                  width={10}
-                  style={styles.FilterOverlayIcon}
-                />
+                <LobbyFilterIcon height={10} width={10} style={styles.FilterOverlayIcon} />
               </Animated.View>
             </>
           )}
-          <Animated.Text
-            style={[styles.TableButtonTitle, { color: titleColor }]}
-          >
-            {title}
-          </Animated.Text>
+          <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
           {iconPosition === 'right' && !isSelected ? <Icon name={'table-arrow-down'}
             style={styles.TableRoundButton}
             color={colors.palette.grey41}

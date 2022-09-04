@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react'
-import { View, Text, ActivityIndicator } from 'react-native'
+import { View, ActivityIndicator } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, RangeSlider, Header, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, RangeSlider, Header, CustomTouchableOpacity, CustomText } from '@components'
 import { images, ScrollView, TextInput } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -66,7 +66,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{customProps.title}</Text>
+      <CustomText style={styles.TitleText}>{customProps.title}</CustomText>
     </View>
   )
 
@@ -142,7 +142,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                 return (
                   <View key={index} style={styles.OptionView} >
                     <View style={styles.PickerWrapper} >
-                      <Text style={styles.Title} >{item.title}</Text>
+                      <CustomText style={styles.Title} >{item.title}</CustomText>
                       {
                         isSlider && (
                           <TextInput
@@ -175,8 +175,8 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                             />
                           </View>
                           <View style={styles.sliderValuesWrapper} >
-                            <Text style={styles.SliderValueText} >{item.minValue}</Text>
-                            <Text style={styles.SliderValueText}>{item.maxValue}</Text>
+                            <CustomText style={styles.SliderValueText} >{item.minValue}</CustomText>
+                            <CustomText style={styles.SliderValueText}>{item.maxValue}</CustomText>
                           </View>
                         </>
                       )
@@ -191,9 +191,9 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                               key={`${i + index}`}
                               style={[styles.CheckIconWrapper, option.selected && styles.ActiveCheckIconWrapper]}
                             >
-                              <Text ref={ref => { btnTextRef[item.key][i] = ref }} style={[styles.OptionText, option.selected && styles.ActiveOptionText]}>
+                              <CustomText ref={ref => { btnTextRef[item.key][i] = ref }} style={[styles.OptionText, option.selected && styles.ActiveOptionText]}>
                                 {option.label}
-                              </Text>
+                              </CustomText>
                               <View style={styles.CheckedIconContainer}>
                                 <CustomImage
                                   ref={ref => { imagesRef[item.key][i] = ref }}
@@ -215,11 +215,11 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
             {
               isCreateTableLoading
                 ? <ActivityIndicator color={colors.palette.white} />
-                : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
+                : <CustomText style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</CustomText>
             }
           </CustomTouchableOpacity>
-          <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
-          <Text style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</Text>
+          <CustomText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomText>
+          <CustomText style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</CustomText>
         </CardView>
       </ScrollView>
     </View>

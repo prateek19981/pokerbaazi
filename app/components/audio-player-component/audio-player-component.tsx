@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
-import { Easing, Text, View } from 'react-native'
+import { Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -7,8 +7,7 @@ import { useTheme } from '@theme'
 import { AudioPlayer, images, SoundType } from '@utils'
 
 import { CircularProgress } from '../circular-progress'
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { makeStyles } from './audio-player-component.style'
 
@@ -166,7 +165,7 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
           />
         </CustomTouchableOpacity>
         <CustomTouchableOpacity hitSlop={styles.HitSlopText} onPress={onPress}>
-          <Text style={styles.TitleTextMini}>{title}</Text>
+          <CustomText style={styles.TitleTextMini}>{title}</CustomText>
         </CustomTouchableOpacity>
       </View>
     )
@@ -179,13 +178,10 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
               <View style={styles.IconView}>
                 <CustomImage source={images[audioManager?.getIcon()]} style={styles.Icon} />
               </View>
-              <Text style={styles.TitleTextLarge}>{title}</Text>
+              <CustomText style={styles.TitleTextLarge}>{title}</CustomText>
             </View>
             <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={togglePlayingStatus}>
-              <CustomImage
-                source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
-                style={styles.MusicBiggerControlIcon}
-              />
+              <CustomImage source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']} style={styles.MusicBiggerControlIcon} />
             </CustomTouchableOpacity>
           </View>
         </View>

@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, InteractionManager, Text, View } from 'react-native'
+import { Alert, InteractionManager, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableButton, CustomTouchableOpacity, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableButton, CustomTouchableOpacity, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { images } from '@utils'
@@ -194,7 +194,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               {satelliteTourneyCount > 0 && (
                 <View style={styles.SatellitesContainer}>
                   <CustomImage source={images['image_satellites']} style={styles.SatellitesIconStyle} />
-                  <Text style={styles.SatellitesText}>{satelliteTourneyCount} satellites</Text>
+                  <CustomText style={styles.SatellitesText}>{satelliteTourneyCount} satellites</CustomText>
                 </View>
               )}
             </CustomTouchableOpacity>
@@ -208,14 +208,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                   {shouldShowTicketAvailability && (
                     <View style={styles.TicketAvailableContainer}>
                       <Icon name={'my-tickets'} size={18} color={colors.palette.white} />
-                      <Text style={styles.TicketAvailable}>Ticket{'\n'}Available</Text>
+                      <CustomText style={styles.TicketAvailable}>Ticket{'\n'}Available</CustomText>
                     </View>
                   )}
-                  <Text style={styles.ButtonTriggerTableText}>{buttonDetails.label}</Text>
+                  <CustomText style={styles.ButtonTriggerTableText}>{buttonDetails.label}</CustomText>
                   {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
                 </CustomTouchableButton>
                 {canUserRegister && !isBonusChipsAllowed && (
-                  <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
+                  <CustomText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomText>
                 )}
               </View>
             )}
@@ -227,7 +227,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      <Text style={styles.TourneyDetailText}>{description}</Text>
+      <CustomText style={styles.TourneyDetailText}>{description}</CustomText>
     </View>
   )
 
@@ -252,12 +252,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const getCenterComponent = () => (
     <View style={styles.CenterComponent}>
-      <Text
+      <CustomText
         numberOfLines={1}
         style={[styles.HeaderTitleText, tourney.tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}
       >
         {tourney.tourneyName}
-      </Text>
+      </CustomText>
     </View>
   )
 

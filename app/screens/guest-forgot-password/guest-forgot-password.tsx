@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, ScreenHeader, Button, CustomTouchableOpacity, CustomImageBackground } from '@components'
+import { BetterInput, ScreenHeader, Button, CustomTouchableOpacity, CustomImageBackground, CustomText } from '@components'
 import { Device, images, validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -78,9 +78,9 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
                 style={styles.InputStyle}
               />
             </View>
-            <Text style={styles.EmailDescriptive}>
+            <CustomText style={styles.EmailDescriptive}>
               An OTP will be sent to your registered email
-            </Text>
+            </CustomText>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button
                 title='Continue'
@@ -98,7 +98,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
           </View>
           <View style={styles.RegisterContainer}>
             <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
-              <Text style={styles.NotMemberText}>Not a member? <Text style={styles.RegisterText}>Register</Text></Text>
+              <CustomText style={styles.NotMemberText}>Not a member? <CustomText style={styles.RegisterText}>Register</CustomText></CustomText>
             </CustomTouchableOpacity>
           </View>
         </ScrollView>

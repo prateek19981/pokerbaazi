@@ -1,18 +1,18 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { images } from '@utils'
 import { useStores } from '@models'
+import { translate } from '@translate'
+import { BonusType, DIALOG_STATE, SnackbarStatus } from '@constants'
 
-import { CustomImage } from '../custom-image'
+import { CustomImage, CustomText } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
 import { Button, CheckBox } from '../rn-elements'
 
 import { styles } from './bonus-modal.styles'
-import { translate } from '@translate'
-import { BonusType, DIALOG_STATE, SnackbarStatus } from '@constants'
 
 export const BonusModal: FunctionComponent = observer(() => {
 
@@ -76,15 +76,15 @@ export const BonusModal: FunctionComponent = observer(() => {
           <CustomImage source={images['image_bonus_kyc']} style={styles.KycImage}/>
           <View style={styles.DetailsContainer}>
 
-            <Text style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle').replace('__DOC__', bonusReleaseDocType)}
+            <CustomText style={styles.HeaderText}>{translate('bonusModal.verifyPanTitle').replace('__DOC__', bonusReleaseDocType)}
               <CustomImage source={images['image_bonus_cash']} style={styles.InlineImage}/>
               {translate('bonusModal.bonus').replace('__BONUS__', bonusAmount)}
-            </Text>
+            </CustomText>
 
-            <Text style={styles.DescriptionText}>
-              <Text style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', bonusAmount)}</Text>
+            <CustomText style={styles.DescriptionText}>
+              <CustomText style={styles.DescriptionTextBold}>{translate('bonusModal.cashBonus').replace('__BONUS__', bonusAmount)}</CustomText>
               {translate('bonusModal.willBeCredited').replace('__DOC__', bonusReleaseDocType)}
-            </Text>
+            </CustomText>
 
             {(bonusType === BonusType.SIGN_UP) && (
               <CheckBox
@@ -100,8 +100,8 @@ export const BonusModal: FunctionComponent = observer(() => {
         </View>
         <View style={styles.DisclaimerContainer}>
           <View style={styles.NoteContainer}>
-            <Text style={styles.NoteBold}>{translate('bonusModal.note')}:</Text>
-            <Text numberOfLines={1} style={styles.Note}>{translate('bonusModal.disclaimer')}</Text>
+            <CustomText style={styles.NoteBold}>{translate('bonusModal.note')}:</CustomText>
+            <CustomText numberOfLines={1} style={styles.Note}>{translate('bonusModal.disclaimer')}</CustomText>
           </View>
         </View>
         <Button

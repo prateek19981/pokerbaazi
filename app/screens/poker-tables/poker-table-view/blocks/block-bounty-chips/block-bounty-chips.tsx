@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useMemo } from 'react'
-import { Animated, TextInput, View } from 'react-native'
+import { Animated, View } from 'react-native'
 import { Device, images } from '@utils'
-import { CustomImage } from '@components'
+import { CustomImage, CustomTextInput } from '@components'
 import { styles } from './block-bounty-chips.styles'
 import { BlockBountyChipsProps, ChipProps } from './block-bounty-chips.props'
 
@@ -34,20 +34,10 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
       }
     }, [])
     return (
-      <Animated.View
-        style={[styles.Container, bountyChipStyle.container]}
-      >
+      <Animated.View style={[styles.Container, bountyChipStyle.container]}>
         <View style={styles.Background} />
-        <CustomImage
-          source={images['image_bounty_chip']}
-          style={styles.Image}
-        />
-        <TextInput
-          ref={amountRef}
-          style={styles.Text}
-          editable={false}
-          underlineColorAndroid={null}
-        />
+        <CustomImage source={images['image_bounty_chip']} style={styles.Image} />
+        <CustomTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
       </Animated.View>
     )
   })

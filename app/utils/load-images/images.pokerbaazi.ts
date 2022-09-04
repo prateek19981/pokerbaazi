@@ -724,8 +724,8 @@ export const images = {
   'image_more_merrier': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/more-merrier.png')),
   'image_earn_more': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.png')),
 
-  'image_placeholder': getSource(require('../../components/custom-image/assets/placeholder-image.jpg')),
-  'image_placeholder_transparent': getSource(require('../../components/custom-image/assets/placeholder-image-transparent.png')),
+  'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
+  'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),
   'image_placeholder_dark': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-dark.webp')),
   'image_placeholder_light': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-light.webp')),
 

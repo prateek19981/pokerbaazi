@@ -1,11 +1,33 @@
 import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Image, View } from 'react-native'
+import { Animated, Image, StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
+import { Source, ImageStyle } from 'react-native-fast-image'
 
 import { images } from '@utils'
-import { CustomFastImage, CustomFastImageRef } from '../custom-fast-image'
+import { CustomFastImage, CustomFastImageProps, CustomFastImageRef } from '../custom-fast-image'
 
-import { CustomImageProps } from './custom-image.props'
-import { styles } from './custom-image.styles'
+export interface CustomImageRef {
+  setNativeProps?: (nativeProps: ObjectType) => void
+}
+
+export interface CustomImageProps extends CustomFastImageProps {
+  source : CustomImageSourceType
+  style? : ImageStyle | StyleProp<any>
+  height? : number
+  width? : number
+  placeholder? : Source | number
+  containerStyle? : ViewStyle
+  fadeDuration? : number
+}
+
+export const styles = StyleSheet.create({
+  Container: {
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  Placeholder: {
+    position: 'absolute'
+  } as ImageStyle
+})
 
 export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRef<CustomFastImageRef>) => {
   const {

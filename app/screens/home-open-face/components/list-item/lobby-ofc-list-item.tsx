@@ -1,7 +1,7 @@
-import * as React from 'react'
-import { Text, View } from 'react-native'
+import React from 'react'
+import { View } from 'react-native'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomText } from '@components'
 import { images } from '@utils'
 import { Logger } from '@services'
 
@@ -27,34 +27,26 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
                 style={styles.ContentIcon}
                 source={images['image_cash_games_blinds_icon']}
               />
-              <Text style={styles.ContentValue}>
+              <CustomText style={styles.ContentValue}>
                 {item && item.points}
-              </Text>
-              <Text style={styles.ContentText}>Points</Text>
+              </CustomText>
+              <CustomText style={styles.ContentText}>Points</CustomText>
             </View>
             <View style={styles.Content}>
-              <CustomImage
-                style={styles.ContentIcon}
-                source={images['image_cash_games_players_icon']}
-              />
-              <Text style={styles.ContentValue}>
-                {item && item.playersCount}/{item && item.maxPlayer}
-              </Text>
-              <Text style={styles.ContentText}>Playing</Text>
+              <CustomImage style={styles.ContentIcon} source={images['image_cash_games_players_icon']} />
+              <CustomText style={styles.ContentValue}>{item && item.playersCount}/{item && item.maxPlayer}</CustomText>
+              <CustomText style={styles.ContentText}>Playing</CustomText>
             </View>
             <View style={styles.BottomContent}>
-              <CustomImage
-                style={styles.ContentIcon}
-                source={images['image_cash_games_buy_in_icon']}
-              />
-              <Text style={styles.ContentValue}>{item && item.buyIn}K</Text>
-              <Text style={styles.ContentText}>Buy-in</Text>
+              <CustomImage style={styles.ContentIcon} source={images['image_cash_games_buy_in_icon']} />
+              <CustomText style={styles.ContentValue}>{item && item.buyIn}K</CustomText>
+              <CustomText style={styles.ContentText}>Buy-in</CustomText>
             </View>
           </View>
         </CardView>
       </CardView>
       <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
-        <Text style={styles.GameTypeBadgeText}>{item && item.gameId.toUpperCase()}</Text>
+        <CustomText style={styles.GameTypeBadgeText}>{item && item.gameId.toUpperCase()}</CustomText>
       </View>
     </View>
   )

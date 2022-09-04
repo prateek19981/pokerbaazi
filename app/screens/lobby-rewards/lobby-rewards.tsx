@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Text, View, ScrollView, RefreshControl, ViewStyle } from 'react-native'
+import { View, ScrollView, RefreshControl, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
 import {
@@ -165,7 +165,7 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
         rightComponent={
           <CustomTouchableOpacity onPress={() => howItWorksModalHandler(true)}>
-            <Text style={styles.RightComponentText}>How it works?</Text>
+            <CustomText style={styles.RightComponentText}>How it works?</CustomText>
           </CustomTouchableOpacity>
         }
       />

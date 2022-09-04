@@ -1,9 +1,9 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, Tooltip } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, Tooltip } from '@components'
 import { convertNumberToCommasKLC, images, fixedToDecimal, CustomSvg } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -35,7 +35,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   }).current
 
   const renderPopover = () => (
-    <Text style={styles.TooltipText}>A Deal was successfully made between the players on the final table</Text>
+    <CustomText style={styles.TooltipText}>A Deal was successfully made between the players on the final table</CustomText>
   )
 
   const renderItem = useCallback(({ item }) => {
@@ -50,11 +50,11 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             {(item.label === 1 && <CustomImage source={images['image_goblet_gold']} style={styles.IconLarge} />) ||
                 (item.label === 2 && <CustomImage source={images['image_goblet_silver']} style={styles.IconLarge} />) ||
                 (item.label === 3 && <CustomImage source={images['image_goblet_bronze']} style={styles.IconLarge} />) || (
-              <Text style={styles.TextPrimary}>{item.rank}</Text>
+              <CustomText style={styles.TextPrimary}>{item.rank}</CustomText>
             )}
           </View>
           <View style={styles.SecondItemRowContent}>
-            <Text style={styles.TextPrimary}>{item.userName || '-'}</Text>
+            <CustomText style={styles.TextPrimary}>{item.userName || '-'}</CustomText>
           </View>
 
           <View style={styles.DealDone} >
@@ -77,19 +77,19 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             ? (
                 <View style={styles.ThirdItemRowContent}>
                   <Icon name={'my-tickets'} size={16} color={colors.palette.black} style={styles.MoneyIconStyle} />
-                  <Text style={styles.TextPrimaryBlack}>Ticket</Text>
+                  <CustomText style={styles.TextPrimaryBlack}>Ticket</CustomText>
                 </View>
               )
             : (
                 <View style={styles.ThirdItemRowContent}>
                   <CustomImage source={images['image_money']} style={styles.MoneyIconStyle} />
-                  <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
+                  <CustomText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
                     +item.amount,
                     true,
                     false,
                     true,
-                  )}`}</Text>
-                  <Text style={styles.TextPrimaryPercent}>{`(${fixedToDecimal(item.winPercent, 3, true, false)}%)`}</Text>
+                  )}`}</CustomText>
+                  <CustomText style={styles.TextPrimaryPercent}>{`(${fixedToDecimal(item.winPercent, 3, true, false)}%)`}</CustomText>
                 </View>
               )
           }
@@ -106,29 +106,29 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <CustomImage source={images['image_goblet']} style={styles.IconHeaderStyle} />
-                <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
+                <CustomText style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</CustomText>
               </View>
               <View style={styles.PrizePoolContainer}>
-                <Text style={styles.TextMinion}>Prize Pool</Text>
+                <CustomText style={styles.TextMinion}>Prize Pool</CustomText>
               </View>
             </View>
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <CustomImage source={images['image_user']} style={styles.IconHeaderStyle} />
-                <Text style={styles.TextHeadline}>{prizeList?.length || 0}</Text>
+                <CustomText style={styles.TextHeadline}>{prizeList?.length || 0}</CustomText>
               </View>
               <View style={styles.RowContainerCentered}>
-                <Text style={styles.TextMinion}>Places Paid</Text>
+                <CustomText style={styles.TextMinion}>Places Paid</CustomText>
               </View>
             </View>
           </View>
         </View>
         <View style={styles.HeaderRankAndPrizeContainer}>
           <View style={styles.HeaderRankTextContainer}>
-            <Text style={styles.TextCaption}>Rank</Text>
+            <CustomText style={styles.TextCaption}>Rank</CustomText>
           </View>
           <View style={styles.HeaderPrizeTextContainer}>
-            <Text style={styles.TextCaption}>Prize</Text>
+            <CustomText style={styles.TextCaption}>Prize</CustomText>
           </View>
         </View>
       </View>
@@ -152,29 +152,29 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             {(currentUser.label === 1 && <CustomImage source={images['image_goblet_gold']} style={styles.IconLarge} />) ||
             (currentUser.label === 2 && <CustomImage source={images['image_goblet_silver']} style={styles.IconLarge} />) ||
             (currentUser.label === 3 && <CustomImage source={images['image_goblet_bronze']} style={styles.IconLarge} />) || (
-              <Text style={styles.LinearGradientText}>{currentUser.rank}</Text>
+              <CustomText style={styles.LinearGradientText}>{currentUser.rank}</CustomText>
             )}
           </View>
           <View style={styles.SecondItemRowContent}>
-            <Text style={styles.LinearGradientText}>{currentUser.userName || '-'}</Text>
+            <CustomText style={styles.LinearGradientText}>{currentUser.userName || '-'}</CustomText>
           </View>
           {currentUser.isPrizeTicket
             ? (
               <View style={styles.ThirdItemRowContent}>
                 <Icon name={'my-tickets'} size={16} color={colors.palette.white} style={styles.MoneyIconStyle} />
-                <Text style={styles.LinearGradientText}>Ticket</Text>
+                <CustomText style={styles.LinearGradientText}>Ticket</CustomText>
               </View>
               )
             : (
               <View style={styles.ThirdItemRowContent}>
                 <CustomImage source={images['image_money']} style={styles.MoneyIconStyle} />
-                <Text style={styles.LinearGradientText}>{`${convertNumberToCommasKLC(
+                <CustomText style={styles.LinearGradientText}>{`${convertNumberToCommasKLC(
                   +currentUser.amount,
                   true,
                   false,
                   true,
-                )}`}</Text>
-                <Text style={styles.LinearGradientPercent}>{`(${fixedToDecimal(currentUser.winPercent, 3, true, false)}%)`}</Text>
+                )}`}</CustomText>
+                <CustomText style={styles.LinearGradientPercent}>{`(${fixedToDecimal(currentUser.winPercent, 3, true, false)}%)`}</CustomText>
               </View>
               )
           }
@@ -198,7 +198,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
-            <Text style={styles.TextPrimaryBlack}>No prizes yet</Text>
+            <CustomText style={styles.TextPrimaryBlack}>No prizes yet</CustomText>
           </View>
         }
       />

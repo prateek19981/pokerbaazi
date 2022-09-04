@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
+import { useTheme } from '@theme'
 
 import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
 
 import { makeStyles } from './tds-dialog.style'
-import { useTheme } from '@theme'
 
 interface DialogProps {
   header: string
@@ -66,25 +66,25 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
             <View>
-              <Text style={styles.TitleText}>{header}</Text>
+              <CustomText style={styles.TitleText}>{header}</CustomText>
               <View style={styles.DataContainer}>
                 {data.map(({ info, value }, index) => {
                   return (
                     <View key={index}>
-                      {!!info && <Text style={styles.InfoText}>{info}</Text>}
-                      {!!value && <Text style={styles.InfoValueText}>{value}</Text>}
+                      {!!info && <CustomText style={styles.InfoText}>{info}</CustomText>}
+                      {!!value && <CustomText style={styles.InfoValueText}>{value}</CustomText>}
                     </View>
                   )
                 })}
               </View>
-              {note && <Text style={styles.NoteText}>{note}</Text>}
+              {note && <CustomText style={styles.NoteText}>{note}</CustomText>}
             </View>
             <View style={styles.ButtonWrapper}>
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
                   <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
-                    <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
+                    <CustomText style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</CustomText>
                   </CustomTouchableOpacity>
                 )
               })}

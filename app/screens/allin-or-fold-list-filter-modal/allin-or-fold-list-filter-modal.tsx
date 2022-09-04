@@ -1,15 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, StyleSheet, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 
+import { CheckBox, CustomAnimatedText, CustomSafeAreaView, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { Device } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './allin-or-fold-list-filter-modal.styles'
-import { Device } from '@utils'
-import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
 
 const gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
@@ -230,7 +230,7 @@ export const AllinOrFoldFilterModal = observer(() => {
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={onClear}>
-      <Text style={styles.ClearAllButton}>Clear All</Text>
+      <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
   )
 
@@ -292,7 +292,7 @@ export const AllinOrFoldFilterModal = observer(() => {
                   activeOpacity={1}
                   style={styles.Filter}
                 >
-                  <Animated.Text
+                  <CustomAnimatedText
                     style={[
                       styles.FilterTitle,
                       {
@@ -301,12 +301,12 @@ export const AllinOrFoldFilterModal = observer(() => {
                     ]}
                   >
                     {title}
-                  </Animated.Text>
-                  <Animated.Text style={styles.SelectedFilterValue}>
+                  </CustomAnimatedText>
+                  <CustomAnimatedText style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
                     {index === 1 && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                     {index === 2 && getSelectedGameType()}
-                  </Animated.Text>
+                  </CustomAnimatedText>
                 </CustomTouchableOpacity>
               )
             })}
@@ -316,7 +316,7 @@ export const AllinOrFoldFilterModal = observer(() => {
         <View style={styles.ModalButtonContainer}>
           <View style={styles.ApplyButton}>
             <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
-              <Text style={styles.ApplyFilter}>Apply</Text>
+              <CustomText style={styles.ApplyFilter}>Apply</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>

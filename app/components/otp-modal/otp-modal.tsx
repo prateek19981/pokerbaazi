@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { secureMail, secureMobileNo } from '@utils'
 import { useStores } from '@models'
@@ -8,7 +8,7 @@ import { Icon, useTheme } from '@theme'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { Button } from '../rn-elements/rn-elements'
 import { OtpView } from '../otp-view/otp-view'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import Lock from './assets/lock.svg'
 
 import { ModalOtpProps } from './otp-modal.props'
@@ -103,20 +103,20 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
           <Icon name={'header-cross'} size={30} color={colors.palette.greyC9} style={styles.CrossIcon} onPress={onModalClose}/>
         </View>
         <View style={styles.AlertInfoContainer}>
-          <Text style={styles.OTPText}>Enter OTP</Text>
-          <Text style={styles.EmailMobileText}>
+          <CustomText style={styles.OTPText}>Enter OTP</CustomText>
+          <CustomText style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)}{phoneNo && email && ' & '}{email && (secureMail(email))}
-          </Text>
+          </CustomText>
           <OtpView isFocused={visible} onOTPFilled={otpReceived} message={message} isOpen={visible}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <View style={styles.TimerContainer}>
-                <Text style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in</Text>
-                <Text style={styles.TimerText}> {timerValue} Seconds.</Text>
+                <CustomText style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in</CustomText>
+                <CustomText style={styles.TimerText}> {timerValue} Seconds.</CustomText>
               </View>
             ) : (
               <CustomTouchableOpacity onPress={onResendAction}>
-                <Text style={styles.ResendOtpText}>RESEND OTP</Text>
+                <CustomText style={styles.ResendOtpText}>RESEND OTP</CustomText>
               </CustomTouchableOpacity>
             )}
           </View>

@@ -1,8 +1,8 @@
 import React, { memo, useCallback, useRef } from 'react'
-import { View, ViewStyle, Text, ImageBackground } from 'react-native'
+import { View, ViewStyle, ImageBackground } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 
-import { CardView, Carousel, Pagination, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, Carousel, Pagination, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
 import { images, Device, CaptureShot, RNShare } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -63,15 +63,15 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
           <View style={styles.ProductImageContainer}>
             <CustomImage resizeMode={'contain'} source={{ uri: item.image3x }} style={styles.ProductImage}/>
           </View>
-          <Text style={[styles.ProductText1, { color: item.titleTextColor }]}>{item.title}</Text>
-          <Text style={[styles.ProductText2, { color: item.subTitleTextColor }]}>{item.subTitle}</Text>
+          <CustomText style={[styles.ProductText1, { color: item.titleTextColor }]}>{item.title}</CustomText>
+          <CustomText style={[styles.ProductText2, { color: item.subTitleTextColor }]}>{item.subTitle}</CustomText>
           <View style={styles.ButtonContainer} ref={claimButtonRef}>
             <View style={[styles.RewardsPointsContainer, { backgroundColor: item.diamondBtnBgColor }]}>
               <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-              <Text style={[styles.ProductPointsText, { color: item.diamondBtnTextColor }]}>{item.diamondsRequired}</Text>
+              <CustomText style={[styles.ProductPointsText, { color: item.diamondBtnTextColor }]}>{item.diamondsRequired}</CustomText>
             </View>
             <CardView style={[styles.ClaimButton, { backgroundColor: claimButtonState ? colors.palette.white48 : colors.palette.white }]} onPress={() => onClaim(item, item.rewardDeliveryType)} isTouchable={true} disabled={claimButtonState}>
-              <Text style={styles.ClaimButtonText}>Claim</Text>
+              <CustomText style={styles.ClaimButtonText}>Claim</CustomText>
             </CardView>
           </View>
         </ImageBackground>

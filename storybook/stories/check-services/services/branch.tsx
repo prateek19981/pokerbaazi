@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
-import { Alert, Text } from 'react-native'
+import { Alert } from 'react-native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { RNBranch } from '@utils'
 
 import { Box } from '../components/box'
@@ -31,7 +31,7 @@ export const BranchService: React.FunctionComponent<BranchServiceProps> = () => 
           activeOpacity={0.3}
           accessibilityRole="button"
         >
-          <Text style={styles.SendEvent}>Send Event</Text>
+          <CustomText style={styles.SendEvent}>Send Event</CustomText>
         </CustomTouchableOpacity>
       )}
     />

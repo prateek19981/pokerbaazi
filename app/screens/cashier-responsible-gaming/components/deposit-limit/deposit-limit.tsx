@@ -1,9 +1,9 @@
 import React, { memo, useCallback, useEffect } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS, Device } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -48,7 +48,7 @@ const ResponsibleGamingInput = (props) => {
     )
   } else {
     return (
-      <Text style={styles.InputContainerText}>{amount ? convertNumberToCommasKLC(value, false, true) : value}</Text>
+      <CustomText style={styles.InputContainerText}>{amount ? convertNumberToCommasKLC(value, false, true) : value}</CustomText>
     )
   }
 }
@@ -65,23 +65,23 @@ const ListItem = memo((props: ListItemProps) => {
   const { title = '', fields = [] } = props || {}
   return (
     <View style={styles.CardWrapper}>
-      <Text style={styles.CardHeaderText}>{title}</Text>
+      <CustomText style={styles.CardHeaderText}>{title}</CustomText>
       <CardView style={styles.CardInner}>
         {fields.map(({ header = '', description = '', value, amount, onChangeText = () => {}, editable, errorText = '' }, index) => {
           return (
             <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
               <View key={`${index}`} style={styles.CardItemContainer}>
                 <View style={styles.FieldTextWrapper}>
-                  <Text style={styles.TransText}>{header}</Text>
-                  <Text style={styles.DescText}>{description}</Text>
+                  <CustomText style={styles.TransText}>{header}</CustomText>
+                  <CustomText style={styles.DescText}>{description}</CustomText>
                 </View>
                 <View style={styles.RowCenter}>
-                  {amount && !!value && !editable && <Text style={styles.InputContainerText}>{'\u20B9'}</Text>}
+                  {amount && !!value && !editable && <CustomText style={styles.InputContainerText}>{'\u20B9'}</CustomText>}
                   <ResponsibleGamingInput amount={amount} value={value} onChangeText={onChangeText} editText={editable}/>
                 </View>
               </View>
               <View style={styles.ErrorContainer}>
-                {!!errorText && editable && (<Text numberOfLines={1} style={styles.ErrorText}>{errorText}</Text>)}
+                {!!errorText && editable && (<CustomText numberOfLines={1} style={styles.ErrorText}>{errorText}</CustomText>)}
               </View>
             </View>
           )
@@ -425,11 +425,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                 <View style={styles.UpperInnerContainer}>
                   <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
                     <Icon name={'arrow-up'} color={colors.palette.green22} />
-                    <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
+                    <CustomText style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</CustomText>
                   </CustomTouchableOpacity>
                   <CustomTouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
                     <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
-                    <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
+                    <CustomText style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</CustomText>
                   </CustomTouchableOpacity>
                 </View>
                 {
@@ -442,13 +442,13 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
               (isEditable.countLimits || isEditable.transactionsLimits) && (
                 <CardView style={styles.FooterContainer}>
                   <CustomTouchableOpacity disabled={!isSubmitEnabled()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !isSubmitEnabled() && styles.DisableButton]}>
-                    <Text style={styles.ButtonText}>SUBMIT</Text>
+                    <CustomText style={styles.ButtonText}>SUBMIT</CustomText>
                   </CustomTouchableOpacity>
-                  <Text style={styles.FooterText}>
+                  <CustomText style={styles.FooterText}>
                     By clicking save, I confirm my self-exclusion and agree to
-                    <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+                    <CustomText style={styles.TermsText}> PokerBaazi’s Terms & Conditions </CustomText>
                     of Responsible Gaming
-                  </Text>
+                  </CustomText>
                 </CardView>
               )
             }

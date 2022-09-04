@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 
-import { CheckboxButtonGlow } from '@components'
+import { CheckboxButtonGlow, CustomText } from '@components'
 
 import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
 import { styles } from './poker-modal-player-post-blinds.styles'
@@ -62,7 +62,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
           title={'Post Blinds'}
           onPress={onPostBlindPress}
         />
-        <Text style={styles.PostBlindText}>Waiting for blinds</Text>
+        <CustomText style={styles.PostBlindText}>Waiting for blinds</CustomText>
       </Animated.View>
     </View>
   )

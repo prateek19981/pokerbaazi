@@ -1,32 +1,16 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView } from 'react-native'
+import { View, ScrollView } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  ScreenHeader,
-  CustomYoutubeIframe,
-  PokerSchoolBottomTile,
-  PokerSchoolQuizCard,
-  PokerSchoolBottomListModal,
-  LoadProgress,
-  CustomSafeAreaView,
-  GenericErrorLottie,
-} from '@components'
-
+import { ScreenHeader, CustomYoutubeIframe, PokerSchoolBottomTile, PokerSchoolQuizCard, PokerSchoolBottomListModal, LoadProgress, CustomSafeAreaView, GenericErrorLottie, CustomText } from '@components'
 import { colors } from '@theme'
-
 import { useStores } from '@models'
-import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
-import {
-  Device,
-  images,
-  trackPokerSchoolEvent,
-  randomNumberGenerator,
-  TRACK_EVENTS,
-} from '@utils'
+import { Device, images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS } from '@utils'
 import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
+
+import { styles } from './poker-school-video-player.style'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -189,7 +173,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     }
   }, [currentItemIdRef.currentItemId, videoStatus])
 
-  const onErrorCustom = (event) => {
+  const onErrorCustom = () => {
     setOnVideoError(true)
   }
 
@@ -260,27 +244,27 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
               />}
           </View>
           <ScrollView style={styles.ContentContainer}>
-            <Text numberOfLines={3}
-              style={styles.Title}>{currentItem.title}</Text>
-            <Text style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</Text>
-            <Text onTextLayout={onTextLayout}
+            <CustomText numberOfLines={3}
+              style={styles.Title}>{currentItem.title}</CustomText>
+            <CustomText style={styles.DescriptionHeading}>{translate('pokerSchoolStatic.description')}</CustomText>
+            <CustomText onTextLayout={onTextLayout}
               numberOfLines={numLines}
               style={styles.Description}
             >
               {currentItem.description.trim()}
-            </Text>
+            </CustomText>
             {showMoreButton
               ? (
-                <Text onPress={toggleTextShown} style={styles.ReadMore}>
+                <CustomText onPress={toggleTextShown} style={styles.ReadMore}>
                   {textShown ? translate('pokerSchoolStatic.readLess') : translate('pokerSchoolStatic.readMore')}
-                </Text>
+                </CustomText>
                 )
               : null}
             {nextItem.type === SchoolItemType.QUIZ
               ? <>
-                <Text style={styles.PostVideoHeader}>
+                <CustomText style={styles.PostVideoHeader}>
                   {translate('pokerSchoolStatic.postVideoQuiz')}
-                </Text>
+                </CustomText>
                 <PokerSchoolQuizCard
                   title={nextItem.quizTitle}
                   containerStyle={styles.QuizTile}
@@ -294,10 +278,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             {/*  ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> : null} */}
           </ScrollView>
         </View>
-        <PokerSchoolBottomTile
-          item={nextItem}
-          onPress={onShowModalHandler}
-        /></>}
+        <PokerSchoolBottomTile item={nextItem} onPress={onShowModalHandler} />
+      </>}
       <PokerSchoolBottomListModal
         style={{ height: modalHeight }}
         list={activeList}

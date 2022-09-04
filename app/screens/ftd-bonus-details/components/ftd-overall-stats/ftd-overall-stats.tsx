@@ -1,7 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
+
+import { CustomImage, CustomText } from '@components'
 import { addCommasToNumber, DATE_FORMAT, fixedToDecimal, formatDate, images } from '@utils'
-import { CustomImage } from '@components'
 
 import { styles } from './ftd-overall-stats-styles'
 
@@ -18,15 +19,17 @@ export const FTDOverallStats = (props: Props) => {
         <CustomImage source={images['released_bonus']} style={styles.ImageContainer} />
       </View>
       <View style={styles.ContentContainer}>
-        <Text style={styles.UnlockedText}>
+        <CustomText style={styles.UnlockedText}>
           ₹ {addCommasToNumber(fixedToDecimal(expiredBonus || lockedBonus, 2, true))}
-        </Text>
-        {expiringOn ? (
-          <Text style={styles.ExpiresOn}>
-            {expiredBonus ? 'Expired on' : 'Expires on'}{' '}
-            <Text style={styles.ExpiringOn}>{formatDate(expiringOn, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</Text>
-          </Text>
-        ) : null}
+        </CustomText>
+        {
+          expiringOn ? (
+            <CustomText style={styles.ExpiresOn}>
+              {expiredBonus ? 'Expired on' : 'Expires on'}{' '}
+              <CustomText style={styles.ExpiringOn}>{formatDate(expiringOn, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</CustomText>
+            </CustomText>
+          ) : null
+        }
       </View>
     </View>
   )

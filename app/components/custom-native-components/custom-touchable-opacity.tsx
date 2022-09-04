@@ -1,9 +1,13 @@
 import React, { ForwardedRef, forwardRef, useRef } from 'react'
-import { Animated, GestureResponderEvent, TouchableOpacity } from 'react-native'
+import { Animated, GestureResponderEvent, TouchableOpacity, TouchableOpacityProps } from 'react-native'
 
 import { config } from '@config'
 
-import { CustomTouchableOpacityProps } from './custom-touchable-opacity.props'
+export interface CustomTouchableOpacityProps extends TouchableOpacityProps {
+  label?: string
+  debounceDelay?: number
+  isAnimated?: boolean
+}
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 

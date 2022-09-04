@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { StatusBar, Text, View } from 'react-native'
+import { StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
@@ -25,7 +25,7 @@ import {
   AppBlockModal,
   BannerModal,
   BonusModal,
-  CustomImage,
+  CustomImage, CustomText,
   IconFooter,
   LottieView,
   ScreenBlocker,
@@ -104,7 +104,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
 
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
@@ -156,7 +156,7 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
 
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
@@ -234,7 +234,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
 
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS

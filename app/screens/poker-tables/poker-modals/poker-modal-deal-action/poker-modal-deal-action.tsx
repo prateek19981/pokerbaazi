@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -46,7 +46,7 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
             fadeDuration={0}
             resizeMode={'contain'}
           />
-          <Text style={styles.DealText}>DEAL</Text>
+          <CustomText style={styles.DealText}>DEAL</CustomText>
         </CustomTouchableOpacity>
       </View>
     )

@@ -1,16 +1,8 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomPicker,
-  CustomTouchableOpacity,
-  DatePicker, LoadProgress,
-  OtpModal,
-  PickerText,
-  ScreenHeader,
-} from '@components'
+import { CardView, CustomPicker, CustomText, CustomTouchableOpacity, DatePicker, LoadProgress, OtpModal, PickerText, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
@@ -160,7 +152,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
             />
           ) : null
         }
-        <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
+        <CustomText style={styles.DescriptionText}>{valueToBeTexted()}</CustomText>
         <DatePicker
           date={selfExclusionDate || new Date()}
           showPicker={showDatePicker}
@@ -170,13 +162,13 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
         />
         <CustomTouchableOpacity onPress={onSubmit} disabled={isButtonDisabled} style={isButtonDisabled ? styles.ButtonDisabled : styles.Button}>
-          <Text style={styles.ButtonText}>{buttonText}</Text>
+          <CustomText style={styles.ButtonText}>{buttonText}</CustomText>
         </CustomTouchableOpacity>
-        <Text style={styles.FooterText}>
+        <CustomText style={styles.FooterText}>
         {`By clicking ${deleteAccount ? `delete account, I` : `self exclude, I confirm my self-exclusion and`} agree to`}
-          <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+          <CustomText style={styles.TermsText}> PokerBaazi’s Terms & Conditions </CustomText>
         of Responsible Gaming
-        </Text>
+        </CustomText>
       </CardView>
       {
         !deleteAccount ? (

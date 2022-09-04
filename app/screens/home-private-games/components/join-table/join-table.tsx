@@ -1,15 +1,16 @@
-import * as React from 'react'
-import { useState } from 'react'
-import { View, Text, Alert, ActivityIndicator } from 'react-native'
+import React, { useState } from 'react'
+import { View, Alert, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { BetterInput, CardView, CustomTouchableOpacity, Header } from '@components'
-import { makeStyles } from './join-table.style'
-import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, Header } from '@components'
+import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Device } from '@utils'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
+
+import { makeStyles } from './join-table.style'
 
 export interface JoinTableProps {
   navigation: any
@@ -45,7 +46,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{customProps.title}</Text>
+      <CustomText style={styles.TitleText}>{customProps.title}</CustomText>
     </View>
   )
 
@@ -121,12 +122,12 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
             errorText={errorMsg}
             contextMenuHidden={false}
           />
-          <Text style={styles.InfoText} >{translate(`privateTable.enterInviteCode`)}</Text>
+          <CustomText style={styles.InfoText} >{translate(`privateTable.enterInviteCode`)}</CustomText>
         </View>
         <CustomTouchableOpacity onPress={handleJoinPrivateTable} style={styles.JoinButton}>
           {isLoading
             ? <ActivityIndicator color={colors.palette.whiteFF}/>
-            : <Text style={styles.JoinButtonText}>{translate(`privateTable.joinPrivateTable`)}</Text>}
+            : <CustomText style={styles.JoinButtonText}>{translate(`privateTable.joinPrivateTable`)}</CustomText>}
 
         </CustomTouchableOpacity>
       </CardView>

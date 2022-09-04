@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import { Keyboard, ScrollView, Text, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
@@ -58,7 +58,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
     })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
+    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash()
     if (clientTokenExpiry > +new Date() && orderId && isJuspay) {
       await cb?.(clientAuthToken, orderId)
     }
@@ -175,8 +175,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <View style={styles.AddAmountContainer}>
-        <Text style={styles.AddAmountText}>Amount to be added</Text>
-        <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</Text>
+        <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
+        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</CustomText>
       </View>
       <ScrollView style={styles.ContentContainer}>
         <CardView style={styles.Form}>
@@ -235,9 +235,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
           </View>
           <View style={styles.CVVSecureTextContainer}>
             <Lock height={18} width={18}/>
-            <Text style={styles.CVVSecureText}>
+            <CustomText style={styles.CVVSecureText}>
               Your CVV will not be saved
-            </Text>
+            </CustomText>
           </View>
           {selectedPaymentMode === 'juspay' && (
             <CheckBox
@@ -253,7 +253,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
             />
           )}
           <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
-            <Text style={styles.ButtonText}>PROCEED</Text>
+            <CustomText style={styles.ButtonText}>PROCEED</CustomText>
           </CustomTouchableOpacity>
         </CardView>
       </ScrollView>

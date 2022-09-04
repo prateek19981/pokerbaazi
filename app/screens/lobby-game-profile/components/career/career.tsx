@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { CardView, CustomImage, LoadProgress, TournamentScore } from '@components'
+import { CardView, CustomImage, CustomText, LoadProgress, TournamentScore } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useTheme } from '@theme'
 
@@ -72,8 +72,8 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
                       {item.svg ? <Path width={32} height={32}/> : <CustomImage style={styles.StatusIcon} source={Path}/>}
                     </View>
                     <View style={styles.CardTextContainer}>
-                      <Text style={styles.CardQuantity}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
-                      <Text style={styles.CardTitle}>{item.title}</Text>
+                      <CustomText style={styles.CardQuantity}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</CustomText>
+                      <CustomText style={styles.CardTitle}>{item.title}</CustomText>
                     </View>
                   </CardView>
                 )
@@ -87,9 +87,9 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
           ? <View style={styles.ScoreContainer}>
               <View style={styles.ScoreTitleContainer}>
                 <CustomImage source={images['my_career_score']} style={styles.ImageIcon} />
-                <Text style={styles.ScoreTitle}>
-                  Top Scores <Text style={styles.ScoreSubText}>(Lifetime)</Text>
-                </Text>
+                <CustomText style={styles.ScoreTitle}>
+                  Top Scores <CustomText style={styles.ScoreSubText}>(Lifetime)</CustomText>
+                </CustomText>
               </View>
               {
                 topScores.map((item, index) => {
@@ -107,7 +107,7 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
         recentActivities?.length ? <View style={styles.ClockContainer}>
           <View style={styles.ScoreTitleContainer}>
             <CustomImage source={images['my_career_clock']} style={styles.ImageIcon} />
-            <Text style={styles.ScoreTitle}>Recently Played Tournaments</Text>
+            <CustomText style={styles.ScoreTitle}>Recently Played Tournaments</CustomText>
           </View>
           {
             recentActivities.map((item, index) => {
@@ -121,7 +121,7 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
         </View> : null
       }
       <View style={styles.PoweredByContainer}>
-        <Text style={styles.PoweredByText}>Powered By PokerShots</Text>
+        <CustomText style={styles.PoweredByText}>Powered By PokerShots</CustomText>
       </View>
     </ScrollView>
   )

@@ -1,9 +1,9 @@
 import React, { useCallback, useRef } from 'react'
-import { Linking, Text, View } from 'react-native'
+import { Linking, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, FlatList, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -57,7 +57,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
         onPress={() => handleNavigate(item)}>
         <View style={styles.LabelContainer}>
           <Icon color={colors.inverseBlackWhiteColor} name={item.iconName} size={20} />
-          <Text style={styles.Label}>{item.title}</Text>
+          <CustomText style={styles.Label}>{item.title}</CustomText>
         </View>
         <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.black}/>
       </CustomTouchableOpacity>
@@ -92,7 +92,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
             })
           }}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
-          <Text style={styles.LabelNeedHelp}>Chat with us</Text>
+          <CustomText style={styles.LabelNeedHelp}>Chat with us</CustomText>
         </CustomTouchableOpacity>
       </CardView>
     </View>

@@ -1,8 +1,18 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, IconAvatar, SwipeModal } from '@components'
+import {
+  CustomImage,
+  CustomImageRef,
+  CustomText,
+  CustomTouchableOpacity,
+  Divider,
+  HeaderAddCashButton,
+  HowToPlayTile,
+  IconAvatar,
+  SwipeModal,
+} from '@components'
 import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -449,10 +459,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
         <View style={styles.UserDetails}>
-          <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
+          <CustomText style={styles.UserNickname}>{authDetails.userNickname}</CustomText>
           {/* <View style={styles.UserLevel}> */}
           {/*  <CustomImage style={styles.UserLevelIcon} source={images['image_user_level']} /> */}
-          {/*  <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text> */}
+          {/*  <CustomText style={styles.UserLevelText}>{authDetails.userLevel}</CustomText> */}
           {/* </View> */}
         </View>
         <View style={styles.ProfileArrow}>
@@ -465,13 +475,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       <ScrollView {...props}>
         <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
-          <Text style={styles.MenuItemText}>Back to Lobby</Text>
+          <CustomText style={styles.MenuItemText}>Back to Lobby</CustomText>
         </CustomTouchableOpacity>
 
         {gameState?.userSeated && !gameState?.isTourney ? (
           <CustomTouchableOpacity onPress={onLeaveSeatPress} style={styles.Button}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
-            <Text style={styles.MenuItemText}>Leave Seat</Text>
+            <CustomText style={styles.MenuItemText}>Leave Seat</CustomText>
           </CustomTouchableOpacity>
         ) : null}
         {gameState?.userSeated &&
@@ -479,21 +489,21 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         !table.activeTable?.isTableAllInFold ? (
           <CustomTouchableOpacity onPress={onTopUpPress} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
-            <Text style={styles.MenuItemText}>Top up</Text>
+            <CustomText style={styles.MenuItemText}>Top up</CustomText>
           </CustomTouchableOpacity>
             ) : null}
 
         {Device.isFull && !gameState?.isTourney ? (
           <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button}>
             <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
-            <Text style={styles.MenuItemText}>Leaderboards</Text>
+            <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
           </CustomTouchableOpacity>
         ) : null}
 
         {gameState?.userSeated && gameState?.isTourney && gameState?.gameReBuyAllowed ? (
           <CustomTouchableOpacity onPress={reBuy} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
-            <Text style={styles.MenuItemText}>Rebuy</Text>
+            <CustomText style={styles.MenuItemText}>Rebuy</CustomText>
           </CustomTouchableOpacity>
         ) : null}
 
@@ -502,7 +512,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             <CustomTouchableOpacity onPress={updateStepAwayData} style={styles.DrawerRowContainer}>
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
-                <Text style={styles.MenuItemText}>Sitout Next Hand</Text>
+                <CustomText style={styles.MenuItemText}>Sitout Next Hand</CustomText>
               </View>
               <CustomImage ref={sitOutImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
             </CustomTouchableOpacity>
@@ -512,12 +522,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <>
             <CustomTouchableOpacity onPress={onTableSettingsPress} style={styles.Button}>
               <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
-              <Text style={styles.MenuItemText}>Table Settings</Text>
+              <CustomText style={styles.MenuItemText}>Table Settings</CustomText>
             </CustomTouchableOpacity>
 
             <CustomTouchableOpacity onPress={onThemeSettingsPress} style={styles.Button}>
               <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
-              <Text style={styles.MenuItemText}>Table Themes</Text>
+              <CustomText style={styles.MenuItemText}>Table Themes</CustomText>
             </CustomTouchableOpacity>
           </>
         ) : null}
@@ -536,7 +546,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             >
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-                <Text style={styles.MenuItemText}>{item.name}</Text>
+                <CustomText style={styles.MenuItemText}>{item.name}</CustomText>
               </View>
               <CustomImage
                 ref={(ref) => {
@@ -558,7 +568,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               >
                 <View style={styles.RightRowContainer}>
                   <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-                  <Text style={styles.MenuItemText}>{item.name}</Text>
+                  <CustomText style={styles.MenuItemText}>{item.name}</CustomText>
                 </View>
                 <CustomImage
                   style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
@@ -576,7 +586,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-                <Text style={styles.MenuItemText}>Straddle</Text>
+                <CustomText style={styles.MenuItemText}>Straddle</CustomText>
                 <CustomTouchableOpacity
                   onPress={() => onInfoIconPress('pokerTable.straddleInfoMessage', 'pokerTable.straddleInfoHeader')}
                   style={styles.InfoIconContainer}
@@ -593,7 +603,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <CustomTouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-              <Text style={styles.MenuItemText}>Run it Twice</Text>
+              <CustomText style={styles.MenuItemText}>Run it Twice</CustomText>
             </View>
             <CustomImage ref={ritImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
           </CustomTouchableOpacity>
@@ -605,7 +615,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               {/* TODO: change icon name */}
               {/* FIXME: GameState is not updating when user takes seat, userSeats - undefined */}
               <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
-              <Text style={styles.MenuItemText}>Remove Chips</Text>
+              <CustomText style={styles.MenuItemText}>Remove Chips</CustomText>
             </View>
           </CustomTouchableOpacity>
         )}
@@ -615,7 +625,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         {store.PokerTables.openTables.length ? (
           <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button}>
             <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-            <Text style={styles.MenuItemText}>Exit Table</Text>
+            <CustomText style={styles.MenuItemText}>Exit Table</CustomText>
           </CustomTouchableOpacity>
         ) : null}
         <Divider style={styles.Divider} />
@@ -634,7 +644,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       {Device.isFull && (
         <CustomTouchableOpacity onPress={cashierHandler} style={styles.CashierButton}>
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
-          <Text style={styles.CashierText}>Cashier</Text>
+          <CustomText style={styles.CashierText}>Cashier</CustomText>
           <View style={styles.ProfileArrow}>
             <HeaderAddCashButton
               showBalance

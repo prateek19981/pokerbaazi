@@ -1,19 +1,19 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity, ScreenHeader, LoadProgress } from '@components'
+import { CardView, CustomTouchableOpacity, ScreenHeader, LoadProgress, CustomText } from '@components'
 import { addCommasToNumber } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-
 import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SnackbarStatus } from '@constants'
+
 import { ERROR_CODES } from '../../../../services/account-api/network/api-error-code'
+import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up'
 
 import { makeStyles } from './declaration-form.styles'
-import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up'
 
 export interface DeclarationFormProps {}
 
@@ -121,32 +121,32 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
       <ScreenHeader title={'Declaration Form'} />
         <ScrollView style={styles.ScrollView}>
           <View style={styles.SubContainer} ref={containerRef} collapsable={false}>
-            <Text style={styles.DeclarationText}>
-              I <Text style={styles.UserText}>{firstName + ' ' + lastName}</Text> known via username
-              <Text style={styles.UserText}> {userNickname}</Text> here by declare that I am increasing below limit(s) to
-            </Text>
+            <CustomText style={styles.DeclarationText}>
+              I <CustomText style={styles.UserText}>{firstName + ' ' + lastName}</CustomText> known via username
+              <CustomText style={styles.UserText}> {userNickname}</CustomText> here by declare that I am increasing below limit(s) to
+            </CustomText>
             <View style={styles.DataList}>
               {
                 updatedLimitsKeys.map((key, index) => (
                   <View key={key} style={index === updatedLimitsKeys.length - 1 ? styles.DataContainerNoBorder : styles.DataContainer}>
-                    <Text style={styles.DataKey}>{key}</Text>
-                    <Text style={styles.DataText}>{updatedLimits[key]}</Text>
+                    <CustomText style={styles.DataKey}>{key}</CustomText>
+                    <CustomText style={styles.DataText}>{updatedLimits[key]}</CustomText>
                   </View>
                 ))
               }
             </View>
             <View style={styles.TermsContainer}>
-              <Text style={styles.TermsTitle}>Terms and conditions</Text>
-              <Text style={styles.TermsText}>
+              <CustomText style={styles.TermsTitle}>Terms and conditions</CustomText>
+              <CustomText style={styles.TermsText}>
                 {translate(`responsibleGaming.responsibleGamingDeclaration.depositLimit`)}
-              </Text>
+              </CustomText>
               <View style={styles.CheckBoxContainer}>
                 <CustomTouchableOpacity onPress={() => setAcceptedTerms((prev) => !prev)} style={styles.CheckBox}>
                   {acceptedTerms ? <View style={styles.Check} /> : null}
                 </CustomTouchableOpacity>
-                <Text style={styles.AcceptText}>
-                  I <Text style={styles.BoldText}>{firstName + ' ' + lastName}</Text>, have read and agreed to terms and conditions.
-                </Text>
+                <CustomText style={styles.AcceptText}>
+                  I <CustomText style={styles.BoldText}>{firstName + ' ' + lastName}</CustomText>, have read and agreed to terms and conditions.
+                </CustomText>
               </View>
             </View>
           </View>
@@ -157,9 +157,9 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
             onPress={showIncreaseLimitConfirmPopup}
             style={[styles.ButtonContainer, !acceptedTerms && styles.DisableButton]}
           >
-            <Text style={styles.ButtonText}>CONFIRM</Text>
+            <CustomText style={styles.ButtonText}>CONFIRM</CustomText>
           </CustomTouchableOpacity>
-          <Text style={styles.FooterText}>Please read terms and conditions to activate this button.</Text>
+          <CustomText style={styles.FooterText}>Please read terms and conditions to activate this button.</CustomText>
         </CardView>
       { loading ? (<LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>) : null }
     </>

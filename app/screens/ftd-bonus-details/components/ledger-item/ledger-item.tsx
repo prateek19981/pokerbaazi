@@ -1,9 +1,11 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
+import { CustomText } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
-import { styles } from './ledger-item-styles'
 import { GameVariantColorPresets, GameVariants, LedgerItemType } from '@constants'
+
+import { styles } from './ledger-item-styles'
 
 type Props = {
   data: LedgerItemType
@@ -17,19 +19,19 @@ export const LedgerItem = (props: Props) => {
         <View style={styles.ColumnContainer}>
           <View style={styles.GameTypeColumn}>
             <View style={[styles.GameTypeTextContainer, GameVariantColorPresets[data.gameType]]}>
-              <Text style={styles.GameTypeText}>{GameVariants[data.gameType]?.toUpperCase() || ''}</Text>
+              <CustomText style={styles.GameTypeText}>{GameVariants[data.gameType]?.toUpperCase() || ''}</CustomText>
             </View>
-            <Text style={styles.DateText}>{formatDate(data.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</Text>
+            <CustomText style={styles.DateText}>{formatDate(data.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</CustomText>
           </View>
         </View>
         <View style={styles.GenericColumn}>
-          <Text style={styles.GenericColumnText}>{data.blinds}</Text>
+          <CustomText style={styles.GenericColumnText}>{data.blinds}</CustomText>
         </View>
         <View style={styles.GenericColumn}>
-          <Text style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.buyIn)}</Text>
+          <CustomText style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.buyIn)}</CustomText>
         </View>
         <View style={styles.GenericColumn}>
-          <Text style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.unlockedBonus)}</Text>
+          <CustomText style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.unlockedBonus)}</CustomText>
         </View>
       </View>
       <View style={styles.Divider} />

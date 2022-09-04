@@ -1,8 +1,8 @@
 import React, { useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -31,9 +31,9 @@ export const TableStub: React.FunctionComponent = () => {
          resizeMode={'contain'}
        />
         <View style={styles.TableContentContainer}>
-        <Text style={styles.TableText}>{translate('pokerTable.noTableToShow')}</Text>
+        <CustomText style={styles.TableText}>{translate('pokerTable.noTableToShow')}</CustomText>
         <CustomTouchableOpacity onPress={onButtonPress} style={styles.TableButton}>
-          <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text>
+          <CustomText style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</CustomText>
         </CustomTouchableOpacity>
         </View>
     </CustomImageBackground>

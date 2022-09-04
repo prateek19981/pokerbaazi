@@ -1,7 +1,7 @@
 import React, { memo, useMemo, useState } from "react"
-import { Alert, Text, ActivityIndicator, View } from 'react-native'
+import { Alert, ActivityIndicator, View } from 'react-native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { config } from '@config'
 import { Sentry, Updater } from "@services"
@@ -79,7 +79,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
       title={'Updater'}
       subTitle={
         !isLoading
-          ? (<Text style={styles.SubTitle} >{ info && `(${info.version})`}</Text>)
+          ? (<CustomText style={styles.SubTitle} >{ info && `(${info.version})`}</CustomText>)
           : (<ActivityIndicator animating size="small" style={styles.Indicator}/>)
       }
       headerRight={(
@@ -90,7 +90,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
             activeOpacity={0.3}
             accessibilityRole="button"
           >
-            <Text style={styles.AlignRight}> Update </Text>
+            <CustomText style={styles.AlignRight}> Update </CustomText>
           </CustomTouchableOpacity>
         ) : (
           <View style={styles.Row}>
@@ -102,7 +102,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                 accessibilityRole="button"
                 style={styles.MR20}
               >
-                <Text style={styles.AlignRight}> Skip </Text>
+                <CustomText style={styles.AlignRight}> Skip </CustomText>
               </CustomTouchableOpacity>
             )}
             {isDownload ? (
@@ -112,11 +112,11 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                 activeOpacity={0.3}
                 accessibilityRole="button"
               >
-                <Text style={styles.AlignRight}> Install </Text>
+                <CustomText style={styles.AlignRight}> Install </CustomText>
               </CustomTouchableOpacity>
             ) : (
               progress > 0 ? (
-                <Text style={styles.AlignRight}> {Math.round(progress * 100)} % </Text>
+                <CustomText style={styles.AlignRight}> {Math.round(progress * 100)} % </CustomText>
               ) : (
                 <CustomTouchableOpacity
                   onPress={onDownload}
@@ -124,7 +124,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                   activeOpacity={0.3}
                   accessibilityRole="button"
                 >
-                  <Text style={styles.AlignRight}> Download </Text>
+                  <CustomText style={styles.AlignRight}> Download </CustomText>
                 </CustomTouchableOpacity>
               )
             )}
