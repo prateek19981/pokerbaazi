@@ -111,23 +111,20 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     } else {
       navigation.goBack()
 
-      navigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: [item && {
-            id: item.id,
-            roomId: item.roomId,
-            serverId: item.serverId,
-            tourneyId: item.tourneyId,
-            gameType: item.gameType,
-            lobbyId: lobbyId.cashGames,
-            serverUrl: item.serverUrl,
-            numberOfSeats: item.maxPlayersCount,
-            gameId,
-            gameTitle
-          }],
-          disableAnimation: true,
-        }
+      navigation.navigate('PokerTableMain', {
+        openTableIds: [item && {
+          id: item.id,
+          roomId: item.roomId,
+          serverId: item.serverId,
+          tourneyId: item.tourneyId,
+          gameType: item.gameType,
+          lobbyId: lobbyId.cashGames,
+          serverUrl: item.serverUrl,
+          numberOfSeats: item.maxPlayersCount,
+          gameId,
+          gameTitle
+        }],
+        disableAnimation: true,
       })
     }
   }

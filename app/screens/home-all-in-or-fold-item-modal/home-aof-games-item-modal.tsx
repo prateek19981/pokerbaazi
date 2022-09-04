@@ -72,25 +72,22 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
       navigation.goBack()
 
       await store.AuthStore.joinMainLobby()
-      navigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: [item && {
-            id: item.roomName,
-            roomId: item.roomName,
-            serverAddress: item.serverAddress,
-            lobbyId: LOBBY_ID.ALL_IN_OR_FOLD,
-            gameId: item.miniGameTypeId,
-            uniquePlayerId: item.tableId,
-            zoomConfigId: item.configId,
-            startingPlayerChips: 0,
-            newGameEngine: true,
-            numberOfSeats: 4,
-            isSitOutDummyTable: false,
-            isDummy: false
-          }],
-          disableAnimation: true,
-        }
+      navigation.navigate('PokerTableMain', {
+        openTableIds: [item && {
+          id: item.roomName,
+          roomId: item.roomName,
+          serverAddress: item.serverAddress,
+          lobbyId: LOBBY_ID.ALL_IN_OR_FOLD,
+          gameId: item.miniGameTypeId,
+          uniquePlayerId: item.tableId,
+          zoomConfigId: item.configId,
+          startingPlayerChips: 0,
+          newGameEngine: true,
+          numberOfSeats: 4,
+          isSitOutDummyTable: false,
+          isDummy: false
+        }],
+        disableAnimation: true,
       })
     }
   }
