@@ -647,10 +647,7 @@ const MainStackNavigator = observer((props) => {
       tabBar={() => null}
       {...props}
     >
-      {!Device.isRelease && <>
-        <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
-        <MainTabs.Screen name='Storybook' component={Storybook} />
-      </>}
+
       {!store.AuthStore.isLoggedIn ? (
         <MainTabs.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} />
       ) : (<>
@@ -659,6 +656,10 @@ const MainStackNavigator = observer((props) => {
         <MainTabs.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal}/>
       </>
       )}
+      {!Device.isRelease && <>
+        <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
+        <MainTabs.Screen name='Storybook' component={Storybook} />
+      </>}
     </MainTabs.Navigator>
   )
 })
