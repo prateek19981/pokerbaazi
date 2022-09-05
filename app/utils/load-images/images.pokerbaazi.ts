@@ -429,8 +429,9 @@ export const images = {
   'image_checkbox_checked': getSource(require('../../components/rn-elements/assets/checked.png')),
   'image_checkbox_unchecked': getSource(require('../../components/rn-elements/assets/unchecked.png')),
   'image_aof_allin_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-allin-button.webp')),
+  'image_aof_allin_button_pressed': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-allin-button-pressed.webp')),
   'image_aof_fold_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button.webp')),
-  'image_aof_button_shadow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-button-shadow.webp')),
+  'image_aof_fold_button_pressed': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button-pressed.webp')),
   'image_aof_allin_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-allin.webp')),
   'image_aof_fold_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-fold.webp')),
 

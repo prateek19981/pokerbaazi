@@ -1,11 +1,11 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
-import { AnimatedFastImage, Button, CheckboxButtonGlow, CustomImage, CustomTouchableOpacity } from '@components'
+import { Button, CheckboxButtonGlow, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
-import { AOF_BUTTON_TRANSLATE_Y, styles } from './poker-modal-player-advance-action.styles'
+import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 import { GAME_TYPES } from '@constants'
 import { images } from '@utils'
@@ -168,25 +168,15 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofFoldPress}>
         <CustomImage
           resizeMode={'contain'}
-          source={images['image_aof_button_shadow']}
-          style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
-        />
-        <AnimatedFastImage
-          resizeMode={'contain'}
-          source={images['image_aof_fold_button']}
-          style={[styles.ButtonCommonAof, styles.ButtonAofFold, { transform: [{ translateY: selectedKey === advanceOptions.FOLD.key ? AOF_BUTTON_TRANSLATE_Y : 0 }] }]}
+          source={selectedKey === advanceOptions.FOLD.key ? images['image_aof_fold_button_pressed'] : images['image_aof_fold_button']}
+          style={[styles.ButtonCommonAof, styles.ButtonAofFold]}
         />
       </CustomTouchableOpacity>
       <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofAllinPress}>
         <CustomImage
           resizeMode={'contain'}
-          source={images['image_aof_button_shadow']}
-          style={[styles.ButtonCommonAof, styles.ButtonCommonAofShadow]}
-        />
-        <AnimatedFastImage
-          resizeMode={'contain'}
-          source={images['image_aof_allin_button']}
-          style={[styles.ButtonCommonAof, styles.ButtonAofAllin, { transform: [{ translateY: selectedKey === advanceOptions.ALL_IN.key ? AOF_BUTTON_TRANSLATE_Y : 0 }] }]}
+          source={selectedKey === advanceOptions.ALL_IN.key ? images['image_aof_allin_button_pressed'] : images['image_aof_allin_button']}
+          style={[styles.ButtonCommonAof, styles.ButtonAofAllin]}
         />
       </CustomTouchableOpacity>
     </Animated.View>

@@ -3,10 +3,8 @@ import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { actionBottomPlacement } from './../constants'
 import { colors, fonts } from '@theme'
-import { ImageStyle } from 'react-native-fast-image'
 
 const AOF_BUTTON_WIDTH = 128
-export const AOF_BUTTON_TRANSLATE_Y = 10
 
 export const styles = StyleSheet.create({
   Container: {
@@ -64,11 +62,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
   },
-
-  ButtonCommonAofShadow: {
-    height: 8,
-    transform: [{ translateY: AOF_BUTTON_TRANSLATE_Y }]
-  } as ImageStyle,
 
   ButtonAofFold: {
 
