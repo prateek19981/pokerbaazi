@@ -813,5 +813,17 @@ export const images = {
   'poker_school_icon': getSource(require('../../screens/poker-school-intro/assets/poker-school-icon.png')),
   'arrow_right_circle': getSource(require('../../screens/cashier-withdraw-funds/assets/arrow-right-circle.webp')),
   'withdraw_icon': getSource(require('../../screens/cashier-withdraw-funds/assets/withdraw-icon.webp')),
-  'filter_icon': getSource(require('../../screens/cashier-coins-enquiry/assets/filter.webp'))
+  'filter_icon': getSource(require('../../screens/cashier-coins-enquiry/assets/filter.webp')),
+  'target_details_bg': getSource(require('../../screens/personalised-targets/target-details/assets/target-details-bg.png')),
+  'close_circle_icon': getSource(require('../../screens/personalised-targets/target-details/assets/close-circle.png')),
+  'target_coins': getSource(require('../../screens/personalised-targets/target-details/assets/target-coins.png')),
+  'progress_coin': getSource(require('../../screens/personalised-targets/target-details/assets/progress-coin.png')),
+  'progress_head': getSource(require('../../screens/personalised-targets/target-details/assets/progress-head.png')),
+  'claim_milestone_bg': getSource(require('../../screens/personalised-targets/target-details/assets/claim-milestone-bg.png')),
+  'milestone_claimed': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-claimed.png')),
+  'thin_check': getSource(require('../../screens/personalised-targets/target-details/assets/thin-check.png')),
+  'milestone_money': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-money.png')),
+  'milestone_coin_shadow': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-coin-shadow.png')),
+  'money_coin': getSource(require('../../screens/personalised-targets/target-details/assets/money-coin.png')),
+  'thin_arrow_down': getSource(require('../../screens/personalised-targets/target-details/assets/thin-arrow-down.png'))
 }
