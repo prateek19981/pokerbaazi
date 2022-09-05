@@ -54,6 +54,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
+  const onPressClaims = () => {
+    navigateToScreen('RecentClaims', {})
+  }
+
   if (Device.isRelease) {
     return null
   } else {
@@ -66,6 +70,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
         <CustomTouchableOpacity style={styles.Button} onPress={onPressPokerSchoolIntro}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <Text style={styles.MenuItemText}>Poker School Intro</Text>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={onPressClaims}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <Text style={styles.MenuItemText}>Recent Claims</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />

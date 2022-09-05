@@ -161,7 +161,10 @@ export const API_PATH = {
   POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list',
 
   POKER_NEW_SERVER_LOBBY_LISTING: '/get-lobby-list',
-  POKER_NEW_SERVER_TABLE_LISTING: '/get-table-list'
+  POKER_NEW_SERVER_TABLE_LISTING: '/get-table-list',
+
+  // Personalised targets endpoints
+  RETRIEVE_USER_RECENT_CLAIMS: '/user/target/claim'
 
 }
 

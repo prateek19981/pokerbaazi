@@ -392,6 +392,8 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='RecentClaims' component={Screens.RecentClaims} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='RecentClaimsFilterModal' component={Screens.RecentClaimsFilterModal} options={styles.baseModalConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />

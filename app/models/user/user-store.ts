@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { defaultFilterValues, KycStep, userInitialData } from './user-data'
+import { claimsFilterValues, defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { GAME_ID, SNACKBAR_STATUS, TOURNEY_TYPE } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
@@ -602,12 +602,58 @@ const coinEnquiryActions = self => ({
 
 })
 
+const personalisedTargetsActions = self => ({
+
+  fetchRecentClaims: flow (function* () {
+    let areFiltersUnchanged = true
+    Object.keys(self.recentClaimsFiltersEdited).forEach(filterKey => {
+      areFiltersUnchanged = areFiltersUnchanged && self.recentClaimsFiltersEdited[filterKey] === self.recentClaimsFilters[filterKey]
+    })
+
+    try {
+      const { startDate, endDate, type } = self.recentClaimsFiltersEdited
+      self.recentClaimsFilters = { ...self.recentClaimsFiltersEdited }
+      self.isLoadingRecentClaims = true
+      const params: any = {
+        offset: 0,
+        limit: 10,
+        from_date: formatDate(startDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss),
+        to_date: formatDate(endDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss),
+      }
+
+      if (type) params.prize_type = String(type)
+
+      const data = yield Api.getRecentClaims(params)
+      self.recentClaims = data.msg.claimsList
+      self.isLoadingRecentClaims = false
+      return data.msg
+    } catch (error) {
+      self.isLoadingRecentClaims = false
+      self.rootStore.showApiError({
+        error,
+        defaultError: 'userRecentClaimsFailed',
+        sentryLogText: 'fetchRecentClaims',
+      })
+    }
+  }),
+
+  clearClaimsFilters: () => {
+    self.recentClaimsFiltersEdited = { ...claimsFilterValues }
+  },
+
+  updateClaimsFilters: (filters) => {
+    self.recentClaimsFiltersEdited = { ...self.recentClaimsFiltersEdited, ...filters }
+  },
+})
+
 export const UserModel = types
   .model('UserDetailsStore')
   .extend(withEnvironment)
   .extend(withRootStore)
   .actions(userActions)
+  .actions(personalisedTargetsActions)
   .actions(coinEnquiryActions)
+
   .volatile(() => ({ ...userInitialData }))
   .views((self) => ({
     get isUsernameChangeAllowed () {

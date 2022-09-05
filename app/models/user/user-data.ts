@@ -15,6 +15,12 @@ export const defaultFilterValues = {
   gameFormatZoom: false
 }
 
+export const claimsFilterValues = {
+  type: '',
+  startDate: subtractFromDate(null, 30, TIME_HANDS.DAYS),
+  endDate: new Date(),
+}
+
 export const userInitialData = {
   personalInformation: {
     email: '',
@@ -159,7 +165,15 @@ export const userInitialData = {
   coinEnquiryFiltersEdited: {
     ...defaultFilterValues
   },
-  coinsFetched: false
+  coinsFetched: false,
+  recentClaimsFilters: {
+    ...claimsFilterValues
+  },
+  recentClaimsFiltersEdited: {
+    ...claimsFilterValues
+  },
+  recentClaims: {},
+  isLoadingRecentClaims: false,
 }
 
 export const KycStep = {

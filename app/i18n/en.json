@@ -371,7 +371,8 @@
     "noTicketsAvailableHeading": "No tickets found",
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
     "noTicketsAvailableActionText": "VIEW OFFERS",
-    "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again"
+    "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again",
+    "noClaimedTargets": "You have not claimed any rewards between this date range"
   },
 
   "tableTourneyMessages": {

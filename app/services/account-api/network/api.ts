@@ -148,6 +148,7 @@ import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
+import { GetRecentClaims } from '../api-invokes/get-recent-claims'
 
 /**
  * Manages all requests to the API.
@@ -1203,5 +1204,12 @@ export class Api {
    */
   static async getCoinsEnquiryFiltersList() {
     return new GetCoinsEnquiryFiltersList().invoke()
+  }
+
+  /**
+   * Get Recent Claims
+   */
+  static async getRecentClaims(params) {
+    return new GetRecentClaims().invoke(params)
   }
 }

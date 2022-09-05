@@ -114,6 +114,8 @@ export * from './poker-tables'
 export * from './ftd-bonus-details'
 export * from './authorization'
 export * from './how-to-play-poker-modal'
+export * from './recent-claims'
+export * from './recent-claims-filter-modal'
 
 //* ***************************************************************************************
 // POKER SCHOOL SCREENS
