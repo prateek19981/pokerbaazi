@@ -1,11 +1,10 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { images } from '@utils'
 import { Icon, useTheme } from '@theme'
 
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { makeStyles } from './nudge.style'
 
@@ -33,12 +32,12 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
           <CustomImage source={images[icon || 'image_payment_nudge_icon']} style={styles.NudgeImage}/>
         </View>
         <View style={styles.NudgeTextContainer}>
-          <Text style={styles.PaymentNudgeTitle}>{title}</Text>
-          <Text style={styles.PaymentNudgeDesc}>{description}</Text>
+          <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
+          <CustomText style={styles.PaymentNudgeDesc}>{description}</CustomText>
         </View>
         <View style={styles.CenteredRow}>
           <View style={styles.RetryButtonContainer}>
-            <Text style={styles.RetryButtonText}>{actionText}</Text>
+            <CustomText style={styles.RetryButtonText}>{actionText}</CustomText>
           </View>
           { showDismissIcon
             ? <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>

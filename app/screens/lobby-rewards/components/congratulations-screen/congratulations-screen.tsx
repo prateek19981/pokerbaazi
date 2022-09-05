@@ -1,8 +1,8 @@
 import React from 'react'
-import { Linking, Text, View } from 'react-native'
+import { Linking, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
 
-import { Button, CustomImage, CustomTouchableOpacity, ProgressBar } from '@components'
+import { Button, CustomImage, CustomText, CustomTouchableOpacity, ProgressBar } from '@components'
 import { CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -113,16 +113,16 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
         <CustomImage source={images['image_congratulations_reward_image']} style={styles.CongratulationsImage} />
       </View>
       <View style={styles.CongratulationsDetailsContainer}>
-        <Text style={styles.HeadingText1}>Weekly Target Achieved</Text>
-        <Text style={styles.HeadingText2}>COMMISSION BALANCE EARNED THIS WEEK</Text>
+        <CustomText style={styles.HeadingText1}>Weekly Target Achieved</CustomText>
+        <CustomText style={styles.HeadingText2}>COMMISSION BALANCE EARNED THIS WEEK</CustomText>
         <View style={styles.RewardsPointsContainer}>
           <CustomImage source={images['image_commission_balance_reward_icon']}
             style={styles.DiamondIcon} />
-          <Text style={styles.RewardsPointValue}>250</Text>
+          <CustomText style={styles.RewardsPointValue}>250</CustomText>
         </View>
         <View style={styles.ShareContainer}>
           <View style={styles.ShareTextContainer}>
-            <Text style={styles.ShareText}>Share with Your Friends</Text>
+            <CustomText style={styles.ShareText}>Share with Your Friends</CustomText>
           </View>
           <View style={styles.SocialIconContainer}>
             <View style={styles.SocialIcons}>

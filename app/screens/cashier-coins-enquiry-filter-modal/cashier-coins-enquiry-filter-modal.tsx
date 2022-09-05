@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomButton, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal } from '@components'
+import { CustomAnimatedText, CustomButton, CustomText, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
@@ -61,7 +61,7 @@ export const FilterList = ({ filters = {}, selectedFilter = '', setSelectedFilte
             activeOpacity={1}
             style={styles.Filter}
           >
-            <Animated.Text
+            <CustomAnimatedText
               style={[
                 styles.FilterTitle,
                 {
@@ -70,8 +70,8 @@ export const FilterList = ({ filters = {}, selectedFilter = '', setSelectedFilte
               ]}
             >
               {filters[filterKey].title}
-            </Animated.Text>
-            {numSelectedFilters ? <Text style={styles.SelectedFilterValue}>{numSelectedFilters ? `${numSelectedFilters} Selected` : ''}</Text> : null}
+            </CustomAnimatedText>
+            {numSelectedFilters ? <CustomText style={styles.SelectedFilterValue}>{numSelectedFilters ? `${numSelectedFilters} Selected` : ''}</CustomText> : null}
           </CustomTouchableOpacity>
         )
       })}
@@ -140,7 +140,7 @@ const CashierCoinsEnquiryFilterModalComponent = observer((props:CashierCoinsEnqu
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={store.UserStore.clearFilters}>
-      <Text style={styles.ClearAllButton}>Clear All</Text>
+      <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
   )
 

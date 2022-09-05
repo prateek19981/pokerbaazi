@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react'
-import { View, Text } from 'react-native'
-import { styles } from './power-ups-card.styles'
+import { View } from 'react-native'
 import moment from 'moment'
+
 import { getDateInUTC } from '@utils'
+
+import { styles } from './power-ups-card.styles'
+import { CustomText } from '@components'
 
 interface TimerProps {
   time: any
@@ -43,9 +46,9 @@ const Timer: React.FunctionComponent<TimerProps> = (props) => {
 
   return (
     <View>
-      <Text style={styles.TimerText}>
+      <CustomText style={styles.TimerText}>
         {timer}
-      </Text>
+      </CustomText>
     </View>
   )
 }

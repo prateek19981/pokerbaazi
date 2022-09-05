@@ -1,11 +1,11 @@
 import React, { FunctionComponent } from 'react'
-import { Animated, Text } from 'react-native'
+import { Animated } from 'react-native'
 
+import { CustomAnimatedText, CustomText, CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 import { makeStyles } from './filter-buttons.styles'
-import { CustomTouchableOpacity } from '@components'
 
 export interface AnimatedButtonProps {
   animatedValue: any
@@ -54,28 +54,10 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
         <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
           {iconPosition === 'left' && (
             <>
-              <Animated.View
-                style={[
-                  styles.NumberOfFiltersContainer,
-                  {
-                    opacity: animatedValue,
-                    transform: [{ scale: animatedValue }],
-                  },
-                ]}
-              >
-                <Text style={styles.NumberOfFiltersText}>
-                  {numberOfFilters}
-                </Text>
+              <Animated.View style={[styles.NumberOfFiltersContainer, { opacity: animatedValue, transform: [{ scale: animatedValue }] }]}>
+                <CustomText style={styles.NumberOfFiltersText}>{numberOfFilters}</CustomText>
               </Animated.View>
-              <Animated.View
-                style={[
-                  styles.FilterOverlayIconContainer,
-                  {
-                    opacity: Animated.subtract(1, animatedValue),
-                    transform: [{ scale: Animated.subtract(1, animatedValue) }],
-                  },
-                ]}
-              >
+              <Animated.View style={[styles.FilterOverlayIconContainer, { opacity: Animated.subtract(1, animatedValue), transform: [{ scale: Animated.subtract(1, animatedValue) }] }]}>
                 <LobbyFilterIcon
                   height={14}
                   width={14}
@@ -85,9 +67,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
               </Animated.View>
             </>
           )}
-          <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>
-            {title}
-          </Animated.Text>
+          <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
           {iconPosition === 'right' && (
             <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
               <Icon name={'header-cross-filled'}

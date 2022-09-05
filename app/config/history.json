@@ -1,5 +1,32 @@
 [
   {
+    "time": "2022-09-05T12:59:21.140Z",
+    "version": "2.2.309+staging-test.soft",
+    "changes": [
+      "New Allin or Fold buttons and advance checkboxes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.309.apk"
+  },
+  {
+    "time": "2022-09-05T05:33:14.832Z",
+    "version": "2.2.308+staging-test.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.308.apk"
+  },
+  {
+    "time": "2022-09-02T16:00:38.375Z",
+    "version": "2.2.307+staging-test.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.307.apk"
+  },
+  {
     "time": "2022-09-02T11:04:15.038Z",
     "version": "2.2.306+staging-test.soft",
     "changes": [

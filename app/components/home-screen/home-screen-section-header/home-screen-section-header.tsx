@@ -1,10 +1,14 @@
 import React, { FunctionComponent, memo } from 'react'
+import { Animated, View } from 'react-native'
+
 import { useTheme } from '@theme'
-import { makeStyles } from './home-screen-section-header.styles'
-import { Animated, Text, View } from 'react-native'
-import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
-import SectionRedirection from '../../common-assets/section-redirection.svg'
+
+import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
 import { LangToggle } from '../../lang-toggle'
+
+import SectionRedirection from '../../common-assets/section-redirection.svg'
+
+import { makeStyles } from './home-screen-section-header.styles'
 
 export interface HomeScreenSectionHeaderProps {
   section: any
@@ -66,8 +70,8 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     <>
       <View style={styles.SectionHeader}>
         <View style={styles.SectionHeaderTextContainer}>
-          {!(section.mainTitle === '') && <Text style={headerMainTitleStyle}>{section.mainTitle}</Text>}
-          {!(section.subTitle === '') && <Text style={headerSubTitleStyle}>{section.subTitle}</Text>}
+          {!(section.mainTitle === '') && <CustomText style={headerMainTitleStyle}>{section.mainTitle}</CustomText>}
+          {!(section.subTitle === '') && <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>}
         </View>
         {section.sectionRedirection?.redirectionAvailable ? (
           <CustomTouchableOpacity
@@ -85,7 +89,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
               ]}
             >
               {!(section.sectionRedirection?.redirectionText === '') && (
-                <Text
+                <CustomText
                   style={[
                     styles.SectionRedirectionText,
                     section.sectionRedirection.redirectionTextStyle
@@ -94,7 +98,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
                   ]}
                 >
                   {section.sectionRedirection?.redirectionText}
-                </Text>
+                </CustomText>
               )}
               <SectionRedirection
                 fill={customRedirectionIconStyle?.fill || '#000'}

@@ -1,10 +1,9 @@
 import React, { memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { colors, Icon } from '@theme'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity, CustomImage, CustomText } from '../custom-native-components'
 
 import { PokerSchoolHomeFreeLessonsProps } from './poker-school-home-free-lessons.props'
 import { styles } from './poker-school-home-free-lessons.styles'
@@ -16,21 +15,16 @@ export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHome
     <CustomTouchableOpacity style={styles.Container} onPress={lesson}>
       <View style={styles.ImageContainer}>
         <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'} />
-        <Icon name='play'
-          size={18}
-          color={colors.palette.white}
-          style={styles.PlayIcon}
-        />
+        <Icon name={'play'} size={18} color={colors.palette.white} style={styles.PlayIcon} />
       </View>
       <View style={styles.DetailContainer}>
         <View style={styles.TagContainer}>
-          <Text style={styles.Tag}>{gameType}</Text>
-          <Text style={styles.Tag}>{audience}</Text>
+          <CustomText style={styles.Tag}>{gameType}</CustomText>
+          <CustomText style={styles.Tag}>{audience}</CustomText>
         </View>
-        <Text style={styles.Duration}>{duration}</Text>
+        <CustomText style={styles.Duration}>{duration}</CustomText>
       </View>
-      <Text numberOfLines={2}
-        style={styles.Title}>{title}</Text>
+      <CustomText numberOfLines={2} style={styles.Title}>{title}</CustomText>
     </CustomTouchableOpacity>
   )
 })

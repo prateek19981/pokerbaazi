@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { Device, convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
@@ -46,8 +46,8 @@ const PokerModalTopupComponent = memo(
     const store = useStores()
 
     const topUpRef = useRef(null)
-    const inputRef = useRef<TextInput>(null)
-    const topUpMessageRef = useRef<TextInput>(null)
+    const inputRef = useRef(null)
+    const topUpMessageRef = useRef(null)
     const sliderRef = useRef(null)
 
     const loaderContainerRef = useRef<View>(null)
@@ -57,11 +57,11 @@ const PokerModalTopupComponent = memo(
     const addCashButtonRef = useRef<View>(null)
     const overrideTopupRef = useRef<View>(null)
     const emoticonRef = useRef<View>(null)
-    const minBuyInText = useRef<TextInput>(null)
-    const maxBuyInText = useRef<TextInput>(null)
-    const promoBalanceText = useRef<TextInput>(null)
-    const promoBalanceTextErrorCase = useRef<TextInput>(null)
-    const balanceTextRef = useRef<TextInput>(null)
+    const minBuyInText = useRef(null)
+    const maxBuyInText = useRef(null)
+    const promoBalanceText = useRef(null)
+    const promoBalanceTextErrorCase = useRef(null)
+    const balanceTextRef = useRef(null)
     const balanceContainerRef = useRef<View>(null)
 
     const topUpData = useRef<TopupDataRef>({
@@ -259,16 +259,16 @@ const PokerModalTopupComponent = memo(
             <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <Text style={styles.Title}>
+              <CustomText style={styles.Title}>
                 {gameSmallBlind}/{gameBigBlind}
                 ({gameId ? GameVariants[gameId].toUpperCase() : ''})
-              </Text>
+              </CustomText>
             </View>
           </View>
           <View style={styles.AddCashBalanceContainer} ref={balanceContainerRef}>
             <View style={styles.BalanceContainer}>
-              <Text style={styles.Balance}>Balance : </Text>
-              <TextInput
+              <CustomText style={styles.Balance}>Balance : </CustomText>
+              <CustomTextInput
                 ref={balanceTextRef}
                 style={[styles.Balance, styles.fs17]}
                 editable={false}
@@ -278,15 +278,15 @@ const PokerModalTopupComponent = memo(
             </View>
             <View style={styles.AddCashContainer}>
               <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
-                <Text style={styles.SmallText}>{Device.isFull ? 'ADD CASH' : 'CLAIM FREE CHIPS'}</Text>
+                <CustomText style={styles.SmallText}>{Device.isFull ? 'ADD CASH' : 'CLAIM FREE CHIPS'}</CustomText>
               </CustomTouchableOpacity>
             </View>
           </View>
           <View ref={errorFalseRef}>
             <View style={styles.ContentContainer}>
               <View style={styles.TopUpContainer}>
-                <Text style={styles.TopUpText}>Top-up to</Text>
-                <TextInput
+                <CustomText style={styles.TopUpText}>Top-up to</CustomText>
+                <CustomTextInput
                   ref={inputRef}
                   style={styles.TopUpInput}
                   onChangeText={text => changeText(text)}
@@ -312,8 +312,8 @@ const PokerModalTopupComponent = memo(
                   debounceDelay={0}
                 />
                 <View style={styles.BuyInLabelContainer}>
-                  <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
-                  <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
+                  <CustomTextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
+                  <CustomTextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
                 </View>
               </View>
 
@@ -325,20 +325,18 @@ const PokerModalTopupComponent = memo(
                     onTopUpPress(+topUpData.sliderContent) }
                   }
                 >
-                  <Text style={styles.TopUpButtonText}>Top-up</Text>
+                  <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
                 </CustomTouchableOpacity>
-                <TextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
+                <CustomTextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
               </View>
             </View>
           </View>
           <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
             <View style={styles.ContentContainer}>
               <View ref={emoticonRef} style={styles.TopUpButtonsContainer}>
-                <CustomImage
-                  style={styles.CashEmoji} source={images['image_cash_emoji']}
-                />
+                <CustomImage style={styles.CashEmoji} source={images['image_cash_emoji']} />
               </View>
-              <TextInput
+              <CustomTextInput
                 ref={topUpMessageRef}
                 style={styles.AvailabilityMessage}
                 editable={false}
@@ -349,18 +347,18 @@ const PokerModalTopupComponent = memo(
             </View>
             <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
               <CustomTouchableOpacity style={[styles.TopUpButton, styles.ButtonWidth]} onPress={overrideTopUp}>
-                <Text style={styles.TopUpButtonText}>Top-up</Text>
+                <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity style={[styles.TopUpButton, styles.ButtonWidth]} onPress={() => closeModal()} >
-                <Text style={styles.TopUpButtonText}>Cancel</Text>
+                <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
               </CustomTouchableOpacity>
             </View>
             <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
               <CustomTouchableOpacity style={styles.AddCashErrorButton} onPress={goToAddCash}>
-                <Text style={styles.TopUpButtonText}>ADD CASH</Text>
+                <CustomText style={styles.TopUpButtonText}>ADD CASH</CustomText>
               </CustomTouchableOpacity>
             </View>
-            <TextInput ref={promoBalanceTextErrorCase} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
+            <CustomTextInput ref={promoBalanceTextErrorCase} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
           </View>
           <View ref={loaderContainerRef} style={styles.LoaderContainer}>
             <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} />

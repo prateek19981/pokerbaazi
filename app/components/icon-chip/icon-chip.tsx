@@ -1,10 +1,12 @@
-import { images } from '@utils'
 import React, { memo } from 'react'
 import { Animated, View } from 'react-native'
-import { CustomImage } from '../custom-image'
+
+import { images } from '@utils'
+
+import { CustomImage } from '../custom-native-components'
+
 import { IconChipProps } from './icon-chip.props'
 import { styles } from './icon-chip.styles'
-export { IconChipTypes } from './icon-chip.props'
 
 export const IconChip: React.FunctionComponent<IconChipProps> = memo((props: IconChipProps) => {
   const { type, animated, style } = props

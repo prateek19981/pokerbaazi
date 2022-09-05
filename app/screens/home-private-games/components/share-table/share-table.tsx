@@ -1,9 +1,9 @@
 import React, { useRef } from 'react'
-import { View, Text, Share, Clipboard, TextInput } from 'react-native'
+import { View, Share, Clipboard } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { LottieView, Header, CustomTouchableOpacity, CardView } from '@components'
+import { LottieView, Header, CustomTouchableOpacity, CardView, CustomText, CustomTextInput } from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -11,6 +11,7 @@ import { Sentry } from '@services'
 
 import { ListItem } from '../list-item/list-item'
 import InviteFriend from '../../assets/invite-friend.json'
+
 import { makeStyles } from './share-table.style'
 
 export interface SharePrivateTableProps {
@@ -61,7 +62,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{customProps.title}</Text>
+      <CustomText style={styles.TitleText}>{customProps.title}</CustomText>
     </View>
   )
 
@@ -89,7 +90,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           <View style={styles.LottiWrapper} >
             <LottieView style={styles.LottiView} source={InviteFriend} autoPlay loop />
           </View>
-          {created && <Text style={styles.TableCreatedText} >{translate(`privateTable.privateTableCreated`)}</Text>}
+          {created && <CustomText style={styles.TableCreatedText} >{translate(`privateTable.privateTableCreated`)}</CustomText>}
         </View>
         <View style={styles.ShareablePrivateTableWrapper} >
           <ListItem
@@ -102,12 +103,12 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         </View>
 
         <CardView style={styles.InviteCodeWrapper} >
-          <Text style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</Text>
+          <CustomText style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</CustomText>
           <View style={styles.InviteCodeView} >
-            <Text style={styles.InviteCodeText}>{item.inviteCode}</Text>
+            <CustomText style={styles.InviteCodeText}>{item.inviteCode}</CustomText>
             <CustomTouchableOpacity onPress={copyToClipboard}>
               <View pointerEvents="none">
-                <TextInput
+                <CustomTextInput
                   ref={inviteCodeRef}
                   style={styles.CopyText}
                   value='COPY'
@@ -118,7 +119,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
             </CustomTouchableOpacity>
           </View>
           <CustomTouchableOpacity onPress={onShare} style={styles.JoinButton} >
-            <Text style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</Text>
+            <CustomText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</CustomText>
           </CustomTouchableOpacity>
         </CardView>
       </ScrollView>

@@ -1,7 +1,7 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { FlatList, Text, TextInput, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 
-import { CustomTouchableOpacity, RangeSlider, SwipeModal, Switch } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal, Switch } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { GameVariants, SnackbarStatus } from '@constants'
@@ -42,12 +42,12 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const preFlopList = useRef(initialPreFlops)
   const preFlop = useRef<Array<View>>([]).current
   const preFlopSliderRef = useRef(null)
-  const preFlopInputRef = useRef<Array<TextInput>>([]).current
+  const preFlopInputRef = useRef<Arrayany>([]).current
 
   const betOptionsList = useRef(initialBetOptions)
   const betOptions = useRef<Array<View>>([]).current
   const betOptionsSliderRef = useRef(null)
-  const betOptionsInputRef = useRef<Array<TextInput>>([]).current
+  const betOptionsInputRef = useRef<Arrayany>([]).current
 
   const settingsRef = useRef(null)
   const switchRefs = useRef<Array<any>>([]).current
@@ -207,7 +207,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         disabled={item.isDisabled}
         onPress={() => setValue(index, !settingOptions[index].isSelected) }
       >
-        <Text style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</Text>
+        <CustomText style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
         <Switch
           disabled={true}
           ref={ref => { switchRefs[index] = ref }}
@@ -254,7 +254,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
           <View style={styles.Bar} />
-          <Text style={styles.HeaderText}>Table Settings</Text>
+          <CustomText style={styles.HeaderText}>Table Settings</CustomText>
         </View>
         <View style={styles.ContentContainer}>
           <FlatList
@@ -265,12 +265,12 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
             getItemLayout={getItemLayout}
           />
 
-          <Text ref={raiseActionsTextRef} style={styles.SeparatorText}>Customised Raise Actions</Text>
+          <CustomText ref={raiseActionsTextRef} style={styles.SeparatorText}>Customised Raise Actions</CustomText>
         </View>
 
         <View ref={raiseActionsRef}>
           <View style={styles.FooterContainer}>
-            <Text style={styles.PreFlopText}> Raise </Text>
+            <CustomText style={styles.PreFlopText}> Raise </CustomText>
 
             <View style={styles.SliderButtonsContainer}>
               {preFlopList.current.map((item, index) => (
@@ -292,10 +292,8 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                     }
                   }}
                 >
-                  <TextInput
-                    ref={(ref) => {
-                      preFlopInputRef[index] = ref
-                    }}
+                  <CustomTextInput
+                    ref={(ref) => { preFlopInputRef[index] = ref }}
                     style={styles.ButtonText}
                     pointerEvents={'none'}
                     editable={false}
@@ -323,7 +321,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
             />
           </View>
           <View style={styles.FooterContainer}>
-            <Text style={styles.PreFlopText}> Bet </Text>
+            <CustomText style={styles.PreFlopText}> Bet </CustomText>
 
             <View style={styles.SliderButtonsContainer}>
               {betOptionsList.current.map((item, index) => (
@@ -344,10 +342,8 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                     }
                   }}
                 >
-                  <TextInput
-                    ref={(ref) => {
-                      betOptionsInputRef[index] = ref
-                    }}
+                  <CustomTextInput
+                    ref={(ref) => { betOptionsInputRef[index] = ref }}
                     style={styles.ButtonText}
                     pointerEvents={'none'}
                     editable={false}

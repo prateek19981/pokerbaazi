@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { styles } from './exclusive-benefit-card.styles'
 import { BenefitsCarousel } from './components/benefits-carousel/benefits-carousel'
+import { CustomText } from '@components'
 
 const blackStatusBenefits = [
   {
@@ -40,8 +41,8 @@ export const ExclusiveBenefitsCard: React.FunctionComponent<ExclusiveBenifitProp
 
   return (
     <View style={styles.ExclusiveBenefitsCardContainer}>
-      <Text style={styles.ExclusiveBenefitsText1}>EXCLUSIVE BENEFITS</Text>
-      <Text style={styles.ExclusiveBenefitsText2}>The best in class benefits.</Text>
+      <CustomText style={styles.ExclusiveBenefitsText1}>EXCLUSIVE BENEFITS</CustomText>
+      <CustomText style={styles.ExclusiveBenefitsText2}>The best in class benefits.</CustomText>
       <View style={styles.BenefitsCaruselContainer}>
         <BenefitsCarousel carouselData={ exclusiveBenefits && exclusiveBenefits.length ? exclusiveBenefits : blackStatusBenefits} />
       </View>

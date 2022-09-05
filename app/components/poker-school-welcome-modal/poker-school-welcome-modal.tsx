@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
-import { View, Text } from 'react-native'
-
-import { PokerSchoolWelcomeModalProps } from './poker-school-welcome-modal.props'
-import { styles } from './poker-school-welcome-modal.styles'
+import { View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
@@ -10,11 +8,12 @@ import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
 
-import { CustomImage } from '../custom-image'
-import { observer } from 'mobx-react-lite'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
 import { LoadProgress } from '../load-progress'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { PokerSchoolWelcomeModalProps } from './poker-school-welcome-modal.props'
+import { styles } from './poker-school-welcome-modal.styles'
 
 export const WelcomeModal: React.FunctionComponent<PokerSchoolWelcomeModalProps> = observer(() => {
   const rootStore = useStores()
@@ -40,9 +39,7 @@ export const WelcomeModal: React.FunctionComponent<PokerSchoolWelcomeModalProps>
         ? <View><LoadProgress visible={true} /></View>
         : <View style={styles.ContentContainer}>
           <View style={styles.CloseButtonContainer} />
-          <Text style={styles.WelcomeText}>
-            {translate('pokerSchoolStatic.welcomeToPokerSchool')}
-          </Text>
+          <CustomText style={styles.WelcomeText}>{translate('pokerSchoolStatic.welcomeToPokerSchool')}</CustomText>
           <View style={styles.TopIconContainer}>
             {userBadgeProgressInfo.map((item, index) => {
               const image = item?.badgeName.split(' ')
@@ -62,23 +59,23 @@ export const WelcomeModal: React.FunctionComponent<PokerSchoolWelcomeModalProps>
                     <View
                       style={styles.DataContainer}
                     >
-                      <Text style={styles.IconText}>{item?.badgeName} {translate('pokerSchoolStatic.journey')}</Text>
-                      <Text style={styles.Message}>{item?.message || item?.rewardMessage}</Text>
+                      <CustomText style={styles.IconText}>{item?.badgeName} {translate('pokerSchoolStatic.journey')}</CustomText>
+                      <CustomText style={styles.Message}>{item?.message || item?.rewardMessage}</CustomText>
                       {!item?.rewardMessage && (
                         <View
                           style={styles.CourseInfoContainer}
                         >
                           <View style={styles.AI}>
                             <Icon name={'course-icon'} size={22} color={colors.palette.blue04} />
-                            <Text style={styles.IconSubText}>{item?.courseCount} {item?.courseCount > 1 ? `${translate('pokerSchoolStatic.courses')}` : `${translate('pokerSchoolStatic.course')}`}</Text>
+                            <CustomText style={styles.IconSubText}>{item?.courseCount} {item?.courseCount > 1 ? `${translate('pokerSchoolStatic.courses')}` : `${translate('pokerSchoolStatic.course')}`}</CustomText>
                           </View>
                           <View style={styles.AI}>
                             <Icon name={'video-icon'} size={22} color={colors.palette.blue04} />
-                            <Text style={styles.IconSubText}>{item?.videoCount} {item?.videoCount > 1 ? `${translate('pokerSchoolStatic.videos')}` : `${translate('pokerSchoolStatic.video')}`}</Text>
+                            <CustomText style={styles.IconSubText}>{item?.videoCount} {item?.videoCount > 1 ? `${translate('pokerSchoolStatic.videos')}` : `${translate('pokerSchoolStatic.video')}`}</CustomText>
                           </View>
                           <View style={styles.AI}>
                             <Icon name={'quiz-icon'} size={22} color={colors.palette.blue04} />
-                            <Text style={styles.IconSubText}>{item?.quizCount} {item?.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</Text>
+                            <CustomText style={styles.IconSubText}>{item?.quizCount} {item?.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</CustomText>
                           </View>
                         </View>
                       )}
@@ -100,9 +97,9 @@ export const WelcomeModal: React.FunctionComponent<PokerSchoolWelcomeModalProps>
               style={styles.GotItWrapper}
               onPress={onModalHide}
             >
-              <Text style={styles.GotIt}>
+              <CustomText style={styles.GotIt}>
                 {translate('pokerSchoolStatic.okGotIt')}
-              </Text>
+              </CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>}

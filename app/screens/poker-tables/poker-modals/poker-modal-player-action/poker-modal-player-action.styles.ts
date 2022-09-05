@@ -7,7 +7,6 @@ import { ImageStyle } from 'react-native-fast-image'
 
 const CONTAINER_PADDING_H = 10 * Device.tableScale
 const AOF_BUTTON_WIDTH = 128
-export const AOF_BUTTON_TRANSLATE_Y = 10
 
 export const styles = StyleSheet.create({
   Container: {
@@ -77,11 +76,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
   },
-
-  ButtonCommonAofShadow: {
-    height: 8,
-    transform: [{ translateY: AOF_BUTTON_TRANSLATE_Y }]
-  } as ImageStyle,
 
   ButtonAofFold: {
 

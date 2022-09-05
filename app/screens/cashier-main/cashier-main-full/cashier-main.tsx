@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, RefreshControl, ScrollView, Text, View } from 'react-native'
+import { Animated, RefreshControl, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -319,7 +319,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const RightHeaderComponent = () => (
     <CustomTouchableOpacity disabled={isLoading || isRefreshing} onPress={() => onAddCashPress(translate('cashier.addCash'), "header")} style={styles.RightComponent}>
-      <Text style={styles.RightComponentText}>{translate('cashier.addCash')}</Text>
+      <CustomText style={styles.RightComponentText}>{translate('cashier.addCash')}</CustomText>
     </CustomTouchableOpacity>
   )
 
@@ -334,20 +334,20 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               <View style={styles.FieldTextContainer}>
                 <CustomTouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.withdrawable')}</Text>
+                  <CustomText numberOfLines={1} style={styles.ContentText}>{translate('cashier.withdrawable')}</CustomText>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </CustomTouchableOpacity>
                 {
                   !!kycRemainingStep &&
                     <CustomTouchableOpacity onPress={onNavigation} style={styles.VerifyButton}>
-                      <Text style={styles.VerifyNowText}>{translate('cashier.verify')}</Text>
+                      <CustomText style={styles.VerifyNowText}>{translate('cashier.verify')}</CustomText>
                     </CustomTouchableOpacity>
                 }
               </View>
 
-              <Text style={styles.AmountText}>
+              <CustomText style={styles.AmountText}>
                 {`\u20B9${convertNumberToCommasKLC(withdrawableAmount, false, true)}`}
-              </Text>
+              </CustomText>
 
             </View>
           </View>
@@ -357,24 +357,24 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
               <CustomTouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
                 <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.realCashBonus')}</Text>
+                <CustomText numberOfLines={1} style={styles.ContentText}>{translate('cashier.realCashBonus')}</CustomText>
                 <CustomImage style={styles.InfoIcon} source={images['image_info']} />
               </CustomTouchableOpacity>
 
-              <Text style={styles.AmountText}>
+              <CustomText style={styles.AmountText}>
                 {`\u20B9${convertNumberToCommasKLC(bonus, false, true)}`}
-              </Text>
+              </CustomText>
 
             </View>
           </View>
           <View style={styles.TableTopButtons}>
 
             <CustomTouchableOpacity onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
-              <Text style={styles.ButtonText}>{translate('cashier.addCash')}</Text>
+              <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
             </CustomTouchableOpacity>
 
             <CustomTouchableOpacity onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
-              <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
+              <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
             </CustomTouchableOpacity>
 
           </View>
@@ -382,7 +382,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           {
             !!kycRemainingStep &&
             <View style={styles.VerifyTextContainer}>
-              <Text style={styles.VerifyText}>{translate('cashier.verifyAccountMessage')}</Text>
+              <CustomText style={styles.VerifyText}>{translate('cashier.verifyAccountMessage')}</CustomText>
             </View>
           }
 
@@ -401,19 +401,19 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               <View style={styles.FieldTextContainer}>
                 <CustomTouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <Text numberOfLines={1} style={styles.FieldLabel}>
+                  <CustomText numberOfLines={1} style={styles.FieldLabel}>
                     {translate('cashier.commissionBalance')}
-                  </Text>
+                  </CustomText>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity onPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")} style={styles.VerifyButton}>
-                  <Text style={styles.VerifyNowText}>{translate('cashier.withdraw')}</Text>
+                  <CustomText style={styles.VerifyNowText}>{translate('cashier.withdraw')}</CustomText>
                 </CustomTouchableOpacity>
               </View>
               <View>
-                <Text style={styles.AmountText}>
+                <CustomText style={styles.AmountText}>
                   {`\u20B9${convertNumberToCommasKLC(commission, false, true)}`}
-                </Text>
+                </CustomText>
               </View>
             </View>
           </View>

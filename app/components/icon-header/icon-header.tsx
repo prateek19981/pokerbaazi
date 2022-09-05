@@ -2,7 +2,7 @@ import React from 'react'
 
 import { Icon } from '@theme'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity } from '../custom-native-components'
 
 import { IconHeaderProps } from './icon-header.props'
 import { styles } from './icon-header.styles'

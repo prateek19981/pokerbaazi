@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity, CustomText } from '@components'
 import { countryCode, Device, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
 import { config } from '@config'
 import { useTheme } from '@theme'
@@ -151,7 +151,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           <View style={styles.RegistrationBonusContainer}>
             <WalletIcon />
             <View style={styles.RegistrationBonusTextContainer}>
-              <Text style={styles.RegistrationBonusTextOne}>Refer and Earn!</Text>
+              <CustomText style={styles.RegistrationBonusTextOne}>Refer and Earn!</CustomText>
             </View>
           </View>
           <CardView
@@ -215,20 +215,20 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
               />
             </View>
             <CustomTouchableOpacity style={styles.TNCBtnContainer} onPress={handleTNCBtn}>
-              <Text style={styles.TermsTextOne}>
+              <CustomText style={styles.TermsTextOne}>
                 By registering, I agree to PokerBaazi's{' '}
-                <Text style={styles.TermsTextTwo}>T&Cs</Text>
-              </Text>
+                <CustomText style={styles.TermsTextTwo}>T&Cs</CustomText>
+              </CustomText>
             </CustomTouchableOpacity>
           </CardView>
           <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={handleContactUsBtn}>
-            <Text style={styles.ContactTextOne}>Need Help?</Text>
-            <Text style={styles.ContactTextTwo}>Contact Us</Text>
+            <CustomText style={styles.ContactTextOne}>Need Help?</CustomText>
+            <CustomText style={styles.ContactTextTwo}>Contact Us</CustomText>
           </CustomTouchableOpacity>
           <View style={styles.LoginContainer}>
             <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
-              <Text style={styles.LoginTextOne}>Already a user?</Text>
-              <Text style={styles.LoginTextTwo}>Login</Text>
+              <CustomText style={styles.LoginTextOne}>Already a user?</CustomText>
+              <CustomText style={styles.LoginTextTwo}>Login</CustomText>
             </CustomTouchableOpacity>
           </View>
         </ScrollView>

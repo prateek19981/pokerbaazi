@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { Animated, Easing, TextInput } from 'react-native'
+import { Animated, Easing } from 'react-native'
 
-import { CustomImageBackground, CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImageBackground, CustomImage, CustomTouchableOpacity, CustomTextInput } from '@components'
 import { images, isNumber } from '@utils'
 
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
@@ -211,7 +211,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     return (
       <>
         <Animated.View ref={containerRef} style={[styles.SpinnerContainer, anim.container]}>
-          <TextInput ref={timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
         </Animated.View>
         <AnimatedTouchableOpacity ref={spinnerRef} activeOpacity={1} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
           <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={images['image_progress']} />
@@ -221,7 +221,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         </Animated.View>
 
         <CustomImageBackground viewRef={extraTimerRef} style={styles.ExtraTimerIcon} source={images['image_extra_time']}>
-          <TextInput ref={extraTimerTextRef} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} style={styles.ExtraTimerText} />
+          <CustomTextInput ref={extraTimerTextRef} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} style={styles.ExtraTimerText} />
         </CustomImageBackground>
       </>
     )

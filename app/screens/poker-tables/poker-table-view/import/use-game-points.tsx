@@ -1,8 +1,9 @@
 import React, { MutableRefObject, useRef } from 'react'
-import { Animated, Easing, StyleSheet, Text, TextStyle, ViewStyle } from 'react-native'
+import { Animated, Easing, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { Device } from '@utils'
 import { colors } from '@theme'
+import { CustomText } from '@components'
 
 const styles = StyleSheet.create({
 
@@ -593,7 +594,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
             ],
           }]}
         >
-          <Text style={styles.textStyle}>{j}</Text>
+          <CustomText style={styles.textStyle}>{j}</CustomText>
         </Animated.View>),
       ),
     )
@@ -614,7 +615,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               ],
             }]}
           >
-            <Text style={styles.textStyle}>{index}</Text>
+            <CustomText style={styles.textStyle}>{index}</CustomText>
           </Animated.View>
           )
         })

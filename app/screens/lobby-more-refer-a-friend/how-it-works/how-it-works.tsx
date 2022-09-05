@@ -1,15 +1,18 @@
-import * as React from 'react'
-import { Text, View } from 'react-native'
-import { styles } from './how-it-works.styles'
-import { useStores } from '@models'
-import { CustomImage } from '@components'
+import React from 'react'
+import { View } from 'react-native'
+
+import { CustomImage, CustomText } from '@components'
 import { Device, ScrollView } from '@utils'
+import { useStores } from '@models'
 import { HIW_IMAGE_MAX_WIDTH } from '@constants'
 import { translate } from '@translate'
+
 import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../..//navigation/lobby-more-refer-a-friend-navigator'
-import { HowItWorksProps } from './how-it-works.props'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
+
+import { HowItWorksProps } from './how-it-works.props'
+import { styles } from './how-it-works.styles'
 
 const HowItWorks: React.FunctionComponent<HowItWorksProps> = (props) => {
   const store = useStores()
@@ -46,7 +49,7 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = (props) => {
           </ScrollView>
         ) : (
           <View style={styles.NoImageContainer}>
-            <Text style={styles.NoImageText}>{translate('inviteAndEarn.howItWorks.somethingWentWrong')}</Text>
+            <CustomText style={styles.NoImageText}>{translate('inviteAndEarn.howItWorks.somethingWentWrong')}</CustomText>
           </View>
         )}
       </View>

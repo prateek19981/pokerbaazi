@@ -1,10 +1,10 @@
 import React, { useCallback, useRef, useState, useEffect } from 'react'
-import { Animated, FlatList, Text, View } from 'react-native'
+import { Animated, FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
+import { CardView, CustomImage, CustomSafeAreaView, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device, images, deeplinkNavigate } from '@utils'
-import { CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
 import { AnimatedButton } from './components/animated-button/animated-button'
@@ -48,13 +48,13 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
           <View style={[styles.SecondCardContainer, badgesIndex.includes(index) && { paddingVertical: 13.5 }]}>
             {badgesIndex.includes(index)
               ? <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
-              : <Text style={styles.Rank}>#{item.rank}</Text>
+              : <CustomText style={styles.Rank}>#{item.rank}</CustomText>
             }
             <View style={styles.CashGameView}>
               {!isNaN && <CustomImage style={styles.CashGameIcon} source={images['image_cash_games_buyIn_icon']} />}
-              <Text style={styles.Rank}>
+              <CustomText style={styles.Rank}>
                 {isNaN ? item.prize : '\u20B9' + convertNumberToCommasKLC(item.prize)}
-              </Text>
+              </CustomText>
             </View>
           </View>
         </CardView>
@@ -147,13 +147,13 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
             })}
           </View>
           <View style={styles.SectionView} >
-            <Text style={styles.SectionNameText}>{filteredData.name}</Text>
-            <Text style={styles.DetailsText} onPress={() => handleNavigateToDetails(filteredData)} >Details</Text>
+            <CustomText style={styles.SectionNameText}>{filteredData.name}</CustomText>
+            <CustomText style={styles.DetailsText} onPress={() => handleNavigateToDetails(filteredData)} >Details</CustomText>
           </View>
           <View style={styles.Flex}>
             <View style={styles.HeaderView}>
-              <Text style={styles.HeaderTitle}>Rank</Text>
-              <Text style={styles.HeaderTitle}>Prize</Text>
+              <CustomText style={styles.HeaderTitle}>Rank</CustomText>
+              <CustomText style={styles.HeaderTitle}>Prize</CustomText>
             </View>
             <FlatList
               data={filteredData.prizeList || []}
@@ -166,7 +166,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
               windowSize={50}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
-                  <Text style={styles.TextCaption}>Currently no leaderboad data available</Text>
+                  <CustomText style={styles.TextCaption}>Currently no leaderboad data available</CustomText>
                 </View>
               }
             />

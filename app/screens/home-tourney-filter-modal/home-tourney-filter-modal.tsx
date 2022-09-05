@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { CheckBox, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal } from '@components'
+import { CheckBox, CustomAnimatedText, CustomText, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { fonts, Icon, useTheme } from '@theme'
 
 import { categoryFilterValues, filterOptions, formatFilterValues, gameTypeFilterValues, sortByValues } from './home-tourney-filter-modal.presets'
 
@@ -37,8 +37,8 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
   }
 
   const onClear = useRef(() => {
-    onModalClose?.()
     store.HomeTourneysListStore.filterDetails.resetFilter()
+    setForm(cloneDeep(filter))
   }).current
 
   const getNumSelectedFilters = (options = []) => {
@@ -129,6 +129,7 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
                 onPress={() => updateValue('format', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={item.title}
+                fontFamily={fonts.regular}
                 textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </CustomTouchableOpacity>
@@ -169,7 +170,7 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={onClear}>
-      <Text style={styles.ClearAllButton}>Clear All</Text>
+      <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
   )
 
@@ -296,7 +297,7 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
                   activeOpacity={1}
                   style={styles.Filter}
                 >
-                  <Animated.Text
+                  <CustomAnimatedText
                     style={[
                       styles.FilterTitle,
                       {
@@ -305,12 +306,12 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
                     ]}
                   >
                     {title}
-                  </Animated.Text>
+                  </CustomAnimatedText>
 
-                  <Animated.Text style={styles.SelectedFilterValue}>
+                  <CustomAnimatedText style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
                     {numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
-                  </Animated.Text>
+                  </CustomAnimatedText>
                 </CustomTouchableOpacity>
               )
             })}
@@ -320,7 +321,7 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
         <View style={styles.ModalButtonContainer}>
           <View style={styles.ApplyButton}>
             <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
-              <Text style={styles.ApplyFilter}>Apply</Text>
+              <CustomText style={styles.ApplyFilter}>Apply</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>

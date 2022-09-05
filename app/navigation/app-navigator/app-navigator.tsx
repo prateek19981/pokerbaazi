@@ -1,9 +1,8 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { StatusBar, Text, View } from 'react-native'
+import { StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 
@@ -25,7 +24,7 @@ import {
   AppBlockModal,
   BannerModal,
   BonusModal,
-  CustomImage,
+  CustomImage, CustomText,
   IconFooter,
   LottieView,
   ScreenBlocker,
@@ -47,7 +46,7 @@ export const canExit = (route: string) => exitRoutes.includes(route)
 const lightBlurType = Device.isIOS ? "xlight" : "light"
 const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
-const MainStack = createNativeStackNavigator()
+const MainTabs = createBottomTabNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
@@ -55,10 +54,8 @@ const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
-const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
-const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
@@ -104,7 +101,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
 
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
@@ -156,7 +153,7 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
 
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
@@ -234,7 +231,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
 
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
@@ -312,7 +309,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
     return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('connected', hide)
         store.lobbyConnector.off('disconnect', show)
       }
     }
@@ -444,7 +441,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
 
     return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('connected', hide)
         store.lobbyConnector.off('disconnect', show)
       }
     }
@@ -514,7 +511,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
 
     return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('connected', hide)
         store.lobbyConnector.off('disconnect', show)
       }
     }
@@ -568,27 +565,6 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       <Screens.AuthorizationGame/>
       <VideoHome />
     </>
-  )
-})
-
-const SwitchTabsNavigator = observer((props) => {
-  const { colors } = useTheme()
-  let stackNavigatorComponent = LobbyStackNavigator
-  if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator
-  else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
-
-  return (
-    <SwitchTabs.Navigator
-      screenOptions={{ lazy: false, swipeEnabled: false }}
-      backBehavior={'none'}
-      // removeClippedSubviews={false}
-      tabBar={() => null}
-      sceneContainerStyle={{ backgroundColor: colors.headerColor }}
-      {...props}
-    >
-      <SwitchTabs.Screen name='HomeNavigator' component={stackNavigatorComponent}/>
-      <SwitchTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain}/>
-    </SwitchTabs.Navigator>
   )
 })
 
@@ -659,30 +635,32 @@ const MainStackNavigator = observer((props) => {
     appOpenScript()
   }, [])
 
+  let stackNavigatorComponent = LobbyStackNavigator
+  if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator
+  else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
+
   return (
-    <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+    <MainTabs.Navigator
+      screenOptions={{ lazy: false, headerShown: false }}
+      detachInactiveScreens={false}
+      backBehavior={'history'}
+      tabBar={() => null}
+      {...props}
+    >
+      {!Device.isRelease && <>
+        <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
+        <MainTabs.Screen name='Storybook' component={Storybook} />
+      </>}
       {!store.AuthStore.isLoggedIn ? (
-        <MainStack.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} options={styles.fadeScreenConfig}/>
-      ) : (
-        <>
-          <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
-          <MainStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.fadeScreenConfig}/>
-        </>
+        <MainTabs.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} />
+      ) : (<>
+        <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
+        <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
+        <MainTabs.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal}/>
+      </>
       )}
-    </MainStack.Navigator>
+    </MainTabs.Navigator>
   )
 })
 
-const DebugTabsNavigator = (props) => {
-  return (
-    <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-      <DebugStack.Screen name='AppDebug' component={Screens.AppDebug} options={styles.mainScreenConfig}/>
-      <DebugStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/>
-      <DebugStack.Screen name='MainStack' component={MainStackNavigator} options={styles.mainScreenConfig}/>
-    </DebugStack.Navigator>
-  )
-}
-
-export const RootNavigator = Device.isDebug
-  ? DebugTabsNavigator
-  : MainStackNavigator
+export const RootNavigator = MainStackNavigator

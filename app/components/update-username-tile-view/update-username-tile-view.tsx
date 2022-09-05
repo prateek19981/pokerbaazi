@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text, ImageBackground } from 'react-native'
+import { View, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -7,8 +7,7 @@ import { useStores } from '@models'
 import { images } from '@utils'
 
 import { CardView } from '../card-view'
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { styles } from './update-username-tile-view.styles'
 
@@ -43,7 +42,7 @@ const BannerFooter = ({ config, handleUsername }) => {
       {
         buttons.leftButton
           ? <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
-            <Text style={styles.NoWinningPlayEarnText}>{buttons.leftButton.title}</Text>
+            <CustomText style={styles.NoWinningPlayEarnText}>{buttons.leftButton.title}</CustomText>
           </CustomTouchableOpacity> : null
       }
       {buttons.rightButton
@@ -51,7 +50,7 @@ const BannerFooter = ({ config, handleUsername }) => {
           <>
             <View style={styles.Divider} />
             <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
-              <Text style={styles.NoWinningPlayEarnText}>{buttons.rightButton.title}</Text>
+              <CustomText style={styles.NoWinningPlayEarnText}>{buttons.rightButton.title}</CustomText>
             </CustomTouchableOpacity>
           </>
           ) : null
@@ -77,8 +76,8 @@ export const UpdateUsernameTileView = observer(() => {
     <View style={styles.ImageBgContentContainer}>
       <CustomImage resizeMode={'contain'} source={images['image_avatar_18']} style={styles.WinningHeaderIcon} />
       <View style={styles.WinningTitleContainer}>
-        <Text style={styles.TitleText}>Hey, change your username?</Text>
-        <Text style={styles.WinningSubTitleText}>{`${userNickname} is your current username.`}</Text>
+        <CustomText style={styles.TitleText}>Hey, change your username?</CustomText>
+        <CustomText style={styles.WinningSubTitleText}>{`${userNickname} is your current username.`}</CustomText>
       </View>
     </View>
   )

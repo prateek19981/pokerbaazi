@@ -1,21 +1,10 @@
 import { config } from '@config'
 import { useState } from 'react'
 import { NativeEventEmitter, NativeModules } from 'react-native'
-
-export const DEFAULT_ERROR = 'Not supported'
+import { DEFAULT_ERROR } from './truecaller-auth'
 
 const TruecallerAuth = NativeModules.TruecallerAuthModule
 const EventEmitter = new NativeEventEmitter(NativeModules.TruecallerAuthModule)
-
-enum TRUECALLER_ERROR_CODES {
-    SDK_NOT_SUPPORTED = 'SDK not Supported',
-    TRUECALLER_NOT_INSTALLED = 'Truecaller is Not Installed',
-    IOS_NOT_SUPPORTED = 'IOS not Supported'
-}
-
-enum TRUECALLER_SUCCESS_CODES {
-    SDK_INITIALIZATION_SUCCESS = 'SDK initialization successful',
-}
 
 export const TRUECALLEREvent = {
   TrueProfileResponse: 'didReceiveTrueProfileResponse',
@@ -49,7 +38,7 @@ export const useTruecallerAuthIOS = () => {
     setAuthError(err)
   })
 
-  TruecallerAuth.on(TRUECALLEREvent.IsSDKSupportedResponse, (profile) => {
+  TruecallerAuth.on(TRUECALLEREvent.IsSDKSupportedResponse, () => {
     setIsUsable(true)
   })
 

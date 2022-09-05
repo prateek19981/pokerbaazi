@@ -1,8 +1,8 @@
 import React, { useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { Icon, useTheme } from '@theme'
 import { FlatList, images } from '@utils'
 import { translate } from '@translate'
@@ -48,8 +48,8 @@ export const HomeTourneySatelliteExplanation = () => {
     return (
       <View style={styles.ItemContainer}>
         <CustomImage style={styles.Image} source={item.imageSource} resizeMode={'contain'}/>
-        <Text style={styles.Title}>{item.title}</Text>
-        <Text style={styles.Description}>{item.description}</Text>
+        <CustomText style={styles.Title}>{item.title}</CustomText>
+        <CustomText style={styles.Description}>{item.description}</CustomText>
         <CustomTouchableOpacity style={styles.IconContainer} onPress={onPress}>
           <Icon name={'arrow-long-right'}/>
         </CustomTouchableOpacity>

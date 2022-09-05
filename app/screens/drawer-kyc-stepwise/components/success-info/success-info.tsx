@@ -1,6 +1,6 @@
 import React from 'react'
-import { View, Text } from 'react-native'
-import { CardView } from '@components'
+import { View } from 'react-native'
+import { CardView, CustomText } from '@components'
 import { styles } from './success-info.styles'
 
 interface SuccessInfoProps {
@@ -13,12 +13,12 @@ export const SuccessInfo: React.FunctionComponent<SuccessInfoProps> = (props) =>
   return (
     <View style={styles.FlexContainer}>
       <CardView style={styles.Container}>
-        <Text style={styles.TitleText}>{title}</Text>
+        <CustomText style={styles.TitleText}>{title}</CustomText>
         {data.map(({ label, value }) => {
           return (
             <View key={`${label}`} style={styles.RowContainer}>
-              <Text style={styles.LabelText}>{label}</Text>
-              <Text style={styles.ValueText}>{value}</Text>
+              <CustomText style={styles.LabelText}>{label}</CustomText>
+              <CustomText style={styles.ValueText}>{value}</CustomText>
             </View>
           )
         })}

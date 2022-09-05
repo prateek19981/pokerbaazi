@@ -1,15 +1,16 @@
 import React, { memo, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomText } from '@components'
 import { COIN_TYPE, GameVariants, GameVariantColorPresets } from '@constants'
 import { useTheme } from '@theme'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 
-import { AofListItemProps } from './aof-game-list-item.props'
-import { makeStyles, AOF_SVG_HEIGHT, AOF_SVG_WIDTH } from './aof-game-list-item.styles'
 import AofBg from './assets/aof-bg.svg'
 import AofDarkBg from './assets/aof-dark-bg.svg'
+
+import { AofListItemProps } from './aof-game-list-item.props'
+import { makeStyles, AOF_SVG_HEIGHT, AOF_SVG_WIDTH } from './aof-game-list-item.styles'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -28,9 +29,9 @@ const DataItem = (props: any) => {
     return (
       <View style={containerStyle}>
         <View style={styles.BigLabelContainer}>
-          <Text style={styles.BigLabelContentValue}>{value}</Text>
+          <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
         </View>
-        <Text style={styles.BigLabelContentText}>{label}</Text>
+        <CustomText style={styles.BigLabelContentText}>{label}</CustomText>
       </View>
     )
   } else {
@@ -40,15 +41,15 @@ const DataItem = (props: any) => {
           <CustomImage style={styles.ContentIcon} source={imageSource} />
         </View>
         <View style={styles.Row}>
-          <Text style={styles.ContentValue}>{value}</Text>
+          <CustomText style={styles.ContentValue}>{value}</CustomText>
           {showActiveTableBadge ? (
             <View style={styles.PlayingIconWrapper}>
               <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-              <Text style={styles.PlayingIconValue}>{activeTableCount}</Text>
+              <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
             </View>
           ) : null}
         </View>
-        <Text style={styles.ContentText}>{label}</Text>
+        <CustomText style={styles.ContentText}>{label}</CustomText>
       </View>
     )
   }
@@ -60,7 +61,7 @@ const GameTypeBadge = (props: any) => {
 
   return (
     <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-      <Text style={styles.GameTypeBadgeText}>{label}</Text>
+      <CustomText style={styles.GameTypeBadgeText}>{label}</CustomText>
     </View>
   )
 }
@@ -127,7 +128,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   return (
     <View style={styles.Container}>
       <CardView isTouchable={true} shadowRatio={0.1} onPress={onItemPress} onLongPress={onItemLongPress} style={styles.CardView}>
-        {!Device.isRelease ? <Text style={styles.TestLabel}>Config Id: {configId}</Text> : null}
+        {!Device.isRelease ? <CustomText style={styles.TestLabel}>Config Id: {configId}</CustomText> : null}
         { isDark
           ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
           : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />

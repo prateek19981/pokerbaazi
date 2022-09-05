@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress, Button } from '@components'
+import { BetterInput, CardView, LoadProgress, Button, CustomText } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { validate } from '@utils'
@@ -85,7 +85,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
     <CardView style={styles.PanForm}>
       <View style={styles.PanTextContainer}>
         <PanCard />
-        <Text style={styles.PanDetails}>Enter your PAN Details</Text>
+        <CustomText style={styles.PanDetails}>Enter your PAN Details</CustomText>
       </View>
       <View style={styles.InputContainer}>
         <BetterInput
@@ -127,8 +127,8 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
           <View style={styles.PanIconTextView}>
             <PanCard />
             <View style={styles.PanTextView}>
-              <Text style={styles.PanTextOne}>Your PAN is being verified</Text>
-              <Text style={styles.PanTextTwo}>Pan No: {kycRemainingSteps.docDetails.pan?.documentNumber}</Text>
+              <CustomText style={styles.PanTextOne}>Your PAN is being verified</CustomText>
+              <CustomText style={styles.PanTextTwo}>Pan No: {kycRemainingSteps.docDetails.pan?.documentNumber}</CustomText>
             </View>
           </View>
           <UnderProcess />
@@ -146,8 +146,8 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
           <View style={styles.PanIconTextView}>
             <PanCard />
             <View style={styles.PanTextView}>
-              <Text style={styles.PanTextOne}>Your PAN is verified</Text>
-              <Text style={styles.PanTextTwo}>Pan No: {panCard.panNumber}</Text>
+              <CustomText style={styles.PanTextOne}>Your PAN is verified</CustomText>
+              <CustomText style={styles.PanTextTwo}>Pan No: {panCard.panNumber}</CustomText>
             </View>
           </View>
           <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} />

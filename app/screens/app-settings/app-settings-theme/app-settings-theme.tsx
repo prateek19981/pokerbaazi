@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useEffect } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { CleverTap } from '@services'
@@ -33,15 +33,8 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
   const renderAppTheme = (text, appTheme: AppTheme) => {
     return (
       <CustomTouchableOpacity style={styles.AppThemeItemContainer} onPress={() => onPressAppThemeChange(appTheme)}>
-        <Text style={styles.AppThemeItemContainerText}>{text}</Text>
-        <CustomImage
-          style={
-            userAppTheme === appTheme
-              ? styles.CheckBoxActiveImage
-              : styles.CheckBoxImage
-          }
-          source={images['image_checkbox']}
-        />
+        <CustomText style={styles.AppThemeItemContainerText}>{text}</CustomText>
+        <CustomImage style={userAppTheme === appTheme ? styles.CheckBoxActiveImage : styles.CheckBoxImage} source={images['image_checkbox']} />
       </CustomTouchableOpacity>
     )
   }

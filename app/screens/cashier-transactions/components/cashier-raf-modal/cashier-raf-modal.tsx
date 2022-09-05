@@ -1,12 +1,12 @@
-import * as React from 'react'
-import { Text, View } from 'react-native'
+import React from 'react'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
+import { useTheme } from '@theme'
 
 import { makeStyles } from '../../cashier-transactions.styles'
 import InviteIcon from '../../assets/invite.svg'
-import { useTheme } from '@theme'
 
 export interface CashierRafModalProps {
   visible: boolean
@@ -38,14 +38,14 @@ export const CashierRafModal: React.FunctionComponent<CashierRafModalProps> = (p
         <View style={styles.ContentContainer}>
           <InviteIcon />
           <View style={styles.TextContainer}>
-            <Text style={styles.ModalText1}>
+            <CustomText style={styles.ModalText1}>
               Refer.Reward.Repeat
-            </Text>
-            <Text style={styles.ModalText2}>Earn up to 1 LAC{'\n'}withdrawable cash{'\n'}per friend!</Text>
+            </CustomText>
+            <CustomText style={styles.ModalText2}>Earn up to 1 LAC{'\n'}withdrawable cash{'\n'}per friend!</CustomText>
           </View>
         </View>
         <CustomTouchableOpacity style={styles.InviteButton} onPress={() => navigation.navigate('Referral')}>
-          <Text style={styles.InviteText}>INVITE NOW</Text>
+          <CustomText style={styles.InviteText}>INVITE NOW</CustomText>
         </CustomTouchableOpacity>
       </View>
     </SwipeModal>

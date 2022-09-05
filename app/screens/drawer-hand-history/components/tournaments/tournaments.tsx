@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, InteractionManager, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, Filter, GenericErrorLottie, LoadProgress } from '@components'
+import { CardView, CustomImage, CustomText, Filter, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -35,30 +35,30 @@ const TournamentListItem = (props) => {
   return (
     <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
       <View style={styles.ItemHeader}>
-        <Text numberOfLines={1} style={styles.HeaderLeftText}>{tournamentName}</Text>
+        <CustomText numberOfLines={1} style={styles.HeaderLeftText}>{tournamentName}</CustomText>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
+          <CustomText style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
         </View>
       </View>
       <View style={styles.ItemBody}>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
             <CustomImage style={styles.CashImage} source={images['image_cash']}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+            <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</CustomText>
           </View>
-          <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
+          <CustomText style={styles.CardInfoDescText}>Total Buy-in</CustomText>
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
             <SVG/>
           </View>
-          <Text style={styles.CardInfoDescText}>Winnings</Text>
+          <CustomText style={styles.CardInfoDescText}>Winnings</CustomText>
         </View>
         <View style={styles.TextInfoWrapper}>
-          <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{rank}</Text>
-          <Text style={styles.CardInfoDescText}>Rank</Text>
+          <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{rank}</CustomText>
+          <CustomText style={styles.CardInfoDescText}>Rank</CustomText>
         </View>
         <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
       </View>
@@ -70,18 +70,13 @@ export const TournamentHandHistory = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const store = useStores()
   const navigation = useNavigation()
-  const {
-    tournamentGameTableHistoryList,
-    isTableHistoryLoading,
-    totalRecords,
-    gameType,
-    isTableHistoryAppending,
-    selectedFilter,
-  } = store.GamingHistoryStore
+
+  const { tournamentGameTableHistoryList, isTableHistoryLoading, totalRecords, gameType, isTableHistoryAppending, selectedFilter } = store.GamingHistoryStore
+
+  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -129,7 +124,7 @@ export const TournamentHandHistory = observer(() => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
-  const listEmptyComponent = () => (
+  const ListEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
       actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
@@ -158,7 +153,7 @@ export const TournamentHandHistory = observer(() => {
             onEndReached={onEndReached}
             onEndReachedThreshold={0.5}
             getItemLayout={getItemLayout}
-            ListEmptyComponent={listEmptyComponent}
+            ListEmptyComponent={ListEmptyComponent}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
                 ? (

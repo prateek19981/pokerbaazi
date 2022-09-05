@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Text, TextInput, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -26,8 +26,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const [buttons, setButtons] = useState([])
 
   const commonModalRef = useRef(null)
-  const headerInputRef = useRef<TextInput>(null)
-  const descriptionInputRef = useRef<TextInput>(null)
+  const headerInputRef = useRef(null)
+  const descriptionInputRef = useRef(null)
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
@@ -86,14 +86,14 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       modalStyle={styles.Modal}
     >
 
-      <TextInput
+      <CustomTextInput
         ref={headerInputRef}
         style={styles.HeaderText}
         editable={false}
         underlineColorAndroid={null}
         multiline={true}
       />
-      <TextInput
+      <CustomTextInput
         ref={descriptionInputRef}
         style={styles.ContentText}
         editable={false}
@@ -104,7 +104,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       <View style={styles.ContentContainer}>
         {buttons.length ? buttons.map((item, index) => (
           <CustomTouchableOpacity key={index} style={styles.ButtonContainer} onPress={item.handler}>
-            <Text style={styles.ButtonText}>{item.label}</Text>
+            <CustomText style={styles.ButtonText}>{item.label}</CustomText>
           </CustomTouchableOpacity>
         )) : null}
       </View>

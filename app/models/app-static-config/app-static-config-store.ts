@@ -127,6 +127,10 @@ export const AppStaticConfigModel = types
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
+    newBlocksEnabled: types.optional(types.boolean, false),
+    optionsOpen: types.optional(types.boolean, false),
+    logsEnabled: types.optional(types.boolean, false),
+    drawerStatus: types.optional(types.string, 'closed'),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
@@ -206,6 +210,19 @@ export const AppStaticConfigModel = types
     },
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
+    },
+    toggleNewBlocksEnabled: () => {
+      self.newBlocksEnabled = !self.newBlocksEnabled
+    },
+    toggleOptionsOpen: () => {
+      self.optionsOpen = !self.optionsOpen
+    },
+    toggleLogsEnabled: () => {
+      self.logsEnabled = !self.logsEnabled
+    },
+
+    setDrawerStatus: (status: string) => {
+      self.drawerStatus = status
     },
   }))
   .actions((self) => ({

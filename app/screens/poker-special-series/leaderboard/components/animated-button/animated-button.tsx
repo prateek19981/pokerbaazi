@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react'
 import { Animated } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomAnimatedText, CustomImage, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { images } from '@utils'
 
@@ -49,16 +49,12 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
   }
 
   return (
-    <CustomTouchableOpacity
-      key={'button-' + index}
-      style={styles.ButtonContainer}
-      onPress={() => !!onPress && onPress?.(index)}
-    >
+    <CustomTouchableOpacity key={'button-' + index} style={styles.ButtonContainer} onPress={() => !!onPress && onPress?.(index)}>
       <Animated.View style={styles.ButtonBackground}>
         <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-          <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>
+          <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>
             {displayTitle}
-          </Animated.Text>
+          </CustomAnimatedText>
           {iconPosition === 'right' && (
             <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
               <CustomImage source={images['image_blue_tick']} style={styles.TickIcon} />

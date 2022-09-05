@@ -1,9 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Text, View } from 'react-native'
+import { InteractionManager, View } from 'react-native'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, IconHeader, ScreenHeader, TourneyList, Tooltip, HeaderAddCashButton, CustomTouchableOpacity } from '@components'
+import {
+  GenericErrorLottie,
+  IconHeader,
+  ScreenHeader,
+  TourneyList,
+  Tooltip,
+  HeaderAddCashButton,
+  CustomTouchableOpacity,
+  CustomText,
+} from '@components'
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -173,7 +182,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onToolTipItemPress(navigateTo, title, navigationParams)}>
           <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
-          <Text style={styles.DropDownText}>{title}</Text>
+          <CustomText style={styles.DropDownText}>{title}</CustomText>
         </CustomTouchableOpacity>
       ))}
     </View>

@@ -1,8 +1,8 @@
 import React, { Fragment } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
@@ -27,7 +27,7 @@ const BonusBreakup: React.FunctionComponent<BonusBreakupProps> = observer(props 
       <Fragment key={item.activityKey}>
         <View style={styles.BonusEarnedBlock}>
           <View style={styles.Row}>
-            <Text style={styles.BonusEarnedText}>{RAF_BONUS_EARNED_ACTIVITY[item.activityKey]}</Text>
+            <CustomText style={styles.BonusEarnedText}>{RAF_BONUS_EARNED_ACTIVITY[item.activityKey]}</CustomText>
             {item.activityDesc === 'Rakeback' && (
               <Icon
                 name="info-icon-big"
@@ -40,30 +40,31 @@ const BonusBreakup: React.FunctionComponent<BonusBreakupProps> = observer(props 
           </View>
           <View style={styles.Row}>
             <CustomImage source={images['image_money']} style={styles.MoneyImage} />
-            <Text style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(item.bonusEarned)}</Text>
+            <CustomText style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(item.bonusEarned)}</CustomText>
           </View>
           <CustomTouchableOpacity onPress={item.coinType === 'RCB' ? onPressRCBIcon : onPressCommissionIcon}>
-            <Text style={styles.BonusEarnedLink}>{item.coinType}</Text>
+            <CustomText style={styles.BonusEarnedLink}>{item.coinType}</CustomText>
           </CustomTouchableOpacity>
         </View>
-        {index < referralCode.bonusBreakup?.length - 1 && <Text style={styles.JourneySectionAmount}>+</Text>}
+        {index < referralCode.bonusBreakup?.length - 1 && <CustomText style={styles.JourneySectionAmount}>+</CustomText>}
       </Fragment>
     ))
   }
 
   return (
     <>
-      <Text style={styles.BonusEarnedHeaderText}>{translate('inviteAndEarn.referAndEarn.bonusBreakupTitle')}</Text>
+      <CustomText style={styles.BonusEarnedHeaderText}>{translate('inviteAndEarn.referAndEarn.bonusBreakupTitle')}</CustomText>
       <CardView style={styles.BonusEarnedSection}>
         <View style={styles.BonusEarnedBlock}>
-          <Text style={styles.BonusEarnedText}>{translate('inviteAndEarn.referAndEarn.bonusEarned')}</Text>
+          <CustomText style={styles.BonusEarnedText}>{translate('inviteAndEarn.referAndEarn.bonusEarned')}</CustomText>
           <View style={styles.Row}>
             <CustomImage source={images['image_money']} style={styles.MoneyImage} />
-            <Text style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(referralCode.bonusEarned)}</Text>
+            <CustomText style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(referralCode.bonusEarned)}</CustomText>
           </View>
-          <Text />
+          {/* FIXME - WHY EMPTY TEXT VIEW IS ADDED HERE */}
+          <CustomText />
         </View>
-        <Text style={styles.JourneySectionAmount}>=</Text>
+        <CustomText style={styles.JourneySectionAmount}>=</CustomText>
         {renderBonusBreakup()}
       </CardView>
     </>

@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Button, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { Button, CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { images } from '@utils'
 
 import { styles } from './store-reward-modal-ui/store-reward-modal-ui.styles'
@@ -40,17 +40,16 @@ export const StoreRewardPowerUpModalUI: React.FunctionComponent<StoreRewardModal
         </View>
         <View style={styles.InfoContainer}>
           <View style={styles.InfoHeader}>
-            {header
-              ? <Text style={styles.TitleText}>
-                {header}
-              </Text>
-              : null
+            {
+              header
+                ? <CustomText style={styles.TitleText}>{header}</CustomText>
+                : null
             }
           </View>
           <View style={styles.PowerUpImage}>
             <CustomImage source={images.image_powerups_reward_icon} style={styles.PowerUp} resizeMode={'contain'} />
           </View>
-          {note && <Text style={styles.NoteText}>{note}</Text>}
+          {note && <CustomText style={styles.NoteText}>{note}</CustomText>}
           <View style={styles.ButtonWrapper}>
             {buttons.map(({ actionText, action, style }) => {
               const { button, text } = style || {}

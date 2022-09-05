@@ -2,15 +2,13 @@ import React from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { images } from '@utils'
+import { Device, images } from '@utils'
 
+import { CustomImage, CustomImageBackground } from '../custom-native-components'
 import { CardView } from '../card-view'
-import { CustomImage } from '../custom-image'
-import { CustomImageBackground } from '../custom-image-background'
 import { LottieView } from '../lottie-view'
 
 import { styles } from './how-to-play-tile-view.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 
 interface HowToPlayTileProps {
   containerStyle?: any

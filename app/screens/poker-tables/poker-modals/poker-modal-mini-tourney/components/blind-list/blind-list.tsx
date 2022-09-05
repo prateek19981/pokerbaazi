@@ -1,9 +1,11 @@
 import React, { FunctionComponent } from 'react'
-import { Text, View } from 'react-native'
-import { styles } from './blind-list.styles'
+import { View } from 'react-native'
+
 import { convertNumberToCommasKLC, FlatList } from '@utils'
+import { CustomText, CustomTouchableOpacity } from '@components'
+
 import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
-import { CustomTouchableOpacity } from '@components'
+import { styles } from './blind-list.styles'
 
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[],
@@ -22,10 +24,10 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
-        <Text style={[styles.LevelHeader, styles.HeaderText]}>Level</Text>
-        <Text style={[styles.BlindsHeader, styles.HeaderText]}>Blinds</Text>
-        <Text style={[styles.AnteHeader, styles.HeaderText]}>Ante</Text>
-        <Text style={[styles.MinsHeader, styles.HeaderText]}>Mins</Text>
+        <CustomText style={[styles.LevelHeader, styles.HeaderText]}>Level</CustomText>
+        <CustomText style={[styles.BlindsHeader, styles.HeaderText]}>Blinds</CustomText>
+        <CustomText style={[styles.AnteHeader, styles.HeaderText]}>Ante</CustomText>
+        <CustomText style={[styles.MinsHeader, styles.HeaderText]}>Mins</CustomText>
       </View>
     )
   }
@@ -38,13 +40,13 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
 
     return (
       <CustomTouchableOpacity activeOpacity={1} style={styles.SubContainer}>
-        <Text style={[styles.LevelLabel, styles.TACenter, isHighlight && styles.HighlightText]}>{item.level}</Text>
-        <Text style={[styles.SmallBlindLabel, isHighlight && styles.HighlightText]}>
+        <CustomText style={[styles.LevelLabel, styles.TACenter, isHighlight && styles.HighlightText]}>{item.level}</CustomText>
+        <CustomText style={[styles.SmallBlindLabel, isHighlight && styles.HighlightText]}>
           {convertNumberToCommasKLC(item.smallBlind, true, false, true)}
           / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
-        </Text>
-        <Text style={[styles.AnteLabel, isHighlight && styles.HighlightText]}>{convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
-        <Text style={[styles.PeriodLabel, isHighlight && styles.HighlightText]}>{item.levelPeriod}</Text>
+        </CustomText>
+        <CustomText style={[styles.AnteLabel, isHighlight && styles.HighlightText]}>{convertNumberToCommasKLC(item.ante, true, false, true)}</CustomText>
+        <CustomText style={[styles.PeriodLabel, isHighlight && styles.HighlightText]}>{item.levelPeriod}</CustomText>
       </CustomTouchableOpacity>
     )
   }
@@ -60,7 +62,7 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader/>}
       keyExtractor={item => item.level.toString()}
-      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+      ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
       stickyHeaderIndices={[0]}
       initialNumToRender={8}
       style={styles.ListContainer}

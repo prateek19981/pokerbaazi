@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
-import { CustomImage, ProgressBar, Tooltip } from '@components'
+import { View } from 'react-native'
+
+import { CustomImage, CustomText, ProgressBar, Tooltip } from '@components'
 import { addCommasToNumber, Device, fixedToDecimal, images } from '@utils'
-import { styles } from './ftd-bonus-progress-styles'
 import { colors } from '@theme'
 import { translate } from '@translate'
+
+import { styles } from './ftd-bonus-progress-styles'
 
 type Props = {
   totalEligible: number | undefined
@@ -31,7 +33,7 @@ export const FTDBonusProgress = (props: Props) => {
   const renderPopover = (renderText: string) => {
     return (
       <View>
-        <Text style={styles.PopoverContent}>{renderText}</Text>
+        <CustomText style={styles.PopoverContent}>{renderText}</CustomText>
       </View>
     )
   }
@@ -39,9 +41,9 @@ export const FTDBonusProgress = (props: Props) => {
   const LockedUnlockedStats = () => (
     <View style={styles.LockedUnlockedContainer}>
       <View style={styles.UnlockedContainer}>
-        <Text style={styles.UnlockedText}>₹ {addCommasToNumber(fixedToDecimal(unlockedBonus, 2, true))}</Text>
+        <CustomText style={styles.UnlockedText}>₹ {addCommasToNumber(fixedToDecimal(unlockedBonus, 2, true))}</CustomText>
         <View style={styles.UnlockedTitleContainer}>
-          <Text style={styles.UnlockedTitle}>Released Bonus</Text>
+          <CustomText style={styles.UnlockedTitle}>Released Bonus</CustomText>
           <Tooltip
             skipAndroidStatusBar={true}
             pointerColor={colors.palette.white}
@@ -58,9 +60,9 @@ export const FTDBonusProgress = (props: Props) => {
         </View>
       </View>
       <View style={styles.TotalEligibleContainer}>
-        <Text style={styles.UnlockedText}>₹ {addCommasToNumber(fixedToDecimal(totalEligible, 2, true))}</Text>
+        <CustomText style={styles.UnlockedText}>₹ {addCommasToNumber(fixedToDecimal(totalEligible, 2, true))}</CustomText>
         <View style={styles.UnlockedTitleContainer}>
-          <Text style={styles.UnlockedTitle}>Total Available Bonus</Text>
+          <CustomText style={styles.UnlockedTitle}>Total Available Bonus</CustomText>
           <Tooltip
             skipAndroidStatusBar={true}
             pointerColor={colors.palette.white}
@@ -83,8 +85,8 @@ export const FTDBonusProgress = (props: Props) => {
     <View style={styles.ProgressViewContainer}>
       <ProgressBar width={Device.screenWidth - 64} progress={progress || 0} progressStyle={styles.ProgressBar} />
       <View style={styles.ProgressTitleContainer}>
-        <Text style={styles.ProgressTitle}>{`${fixedToDecimal(progress, 2, true)} % released`}</Text>
-        <Text style={styles.ProgressTitle}>100%</Text>
+        <CustomText style={styles.ProgressTitle}>{`${fixedToDecimal(progress, 2, true)} % released`}</CustomText>
+        <CustomText style={styles.ProgressTitle}>100%</CustomText>
       </View>
     </View>
   )

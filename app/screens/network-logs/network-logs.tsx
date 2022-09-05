@@ -1,8 +1,8 @@
 import React, { useRef } from 'react'
-import { SafeAreaView, Text } from 'react-native'
+import { SafeAreaView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, ReactNativeModal } from '@components'
+import { CustomText, CustomTouchableOpacity, ReactNativeModal } from '@components'
 import { Device } from '@utils'
 import { NetworkLogger } from '@services'
 import { useStores } from '@models'
@@ -25,7 +25,7 @@ export const NetworkLogs = observer(() => {
         <SafeAreaView style={styles.Container}>
           <NetworkLogger />
           <CustomTouchableOpacity style={styles.Button} onPress={onClosePress}>
-            <Text style={styles.ButtonLabel}>Close</Text>
+            <CustomText style={styles.ButtonLabel}>Close</CustomText>
           </CustomTouchableOpacity>
         </SafeAreaView>
       </ReactNativeModal>

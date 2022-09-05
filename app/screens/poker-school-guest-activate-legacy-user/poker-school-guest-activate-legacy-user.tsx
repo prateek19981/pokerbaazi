@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 
-import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, CustomTouchableOpacity, CustomText } from '@components'
 import { countryCode, Device, validate } from '@utils'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -128,8 +128,8 @@ export const PokerSchoolGuestActivateLegacyUser: React.FunctionComponent<PokerSc
                   </View>
                 </CardView>
                 <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={goToContactUs}>
-                  <Text style={styles.ContactTextOne}>Need Help?</Text>
-                  <Text style={styles.ContactTextTwo}>Contact Us</Text>
+                  <CustomText style={styles.ContactTextOne}>Need Help?</CustomText>
+                  <CustomText style={styles.ContactTextTwo}>Contact Us</CustomText>
                 </CustomTouchableOpacity>
               </ScrollView>
             </KeyboardAvoidingView>)

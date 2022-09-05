@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Keyboard, ScrollView, Text, View } from 'react-native'
+import { InteractionManager, Keyboard, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
@@ -107,7 +107,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       <View style={styles.PopUpContent}>
         <CustomTouchableOpacity style={styles.PendingStatusContainer}>
           <View style={styles.PendingTextStatusContainer}>
-            <Text style={styles.LeftTextStatus}>Pending</Text>
+            <CustomText style={styles.LeftTextStatus}>Pending</CustomText>
           </View>
         </CustomTouchableOpacity>
         <View style={styles.DetailsView}>
@@ -121,13 +121,13 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             </View>
           </View>
           <View style={styles.PopUpRightContent}>
-            <Text style={styles.PopUpText1}>Transaction Limit Exceeded</Text>
-            <Text style={styles.PopUpText2}>Withdrawals more
+            <CustomText style={styles.PopUpText1}>Transaction Limit Exceeded</CustomText>
+            <CustomText style={styles.PopUpText2}>Withdrawals more
               than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be
-              instant</Text>
+              instant</CustomText>
             <View style={styles.PopUpProcessingView}>
-              <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll) }</Text>
+              <CustomText style={styles.ProcessingByText}>Processing By</CustomText>
+              <CustomText style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll) }</CustomText>
             </View>
           </View>
         </View>
@@ -140,7 +140,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       <View style={styles.PopUpContent}>
         <CustomTouchableOpacity style={styles.PendingStatusContainer}>
           <View style={styles.PendingTextStatusContainer}>
-            <Text style={styles.LeftTextStatus}>Pending</Text>
+            <CustomText style={styles.LeftTextStatus}>Pending</CustomText>
           </View>
         </CustomTouchableOpacity>
         <View style={styles.DetailsView}>
@@ -154,13 +154,13 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             </View>
           </View>
           <View style={styles.PopUpRightContent}>
-            <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
-            <Text style={styles.PopUpText2}>You can withdraw up
+            <CustomText style={styles.PopUpText1}>Daily Limit Exhausted</CustomText>
+            <CustomText style={styles.PopUpText2}>You can withdraw up
               to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly
-              every day</Text>
+              every day</CustomText>
             <View style={styles.PopUpProcessingView}>
-              <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll)}</Text>
+              <CustomText style={styles.ProcessingByText}>Processing By</CustomText>
+              <CustomText style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll)}</CustomText>
             </View>
           </View>
         </View>
@@ -306,8 +306,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
         : <ScrollView keyboardShouldPersistTaps={'handled'}>
           <View style={styles.ContentContainer}>
             <View style={styles.CommissionBalanceContainer}>
-              <Text style={styles.CommissionBalanceLabel}>Commission Balance</Text>
-              <Text style={styles.CommissionBalanceText}>₹{convertNumberToCommasKLC(commission, false, true)}</Text>
+              <CustomText style={styles.CommissionBalanceLabel}>Commission Balance</CustomText>
+              <CustomText style={styles.CommissionBalanceText}>₹{convertNumberToCommasKLC(commission, false, true)}</CustomText>
             </View>
             <CardView style={styles.CommissionInputCard}>
               <BetterInput
@@ -321,7 +321,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 containerStyle={styles.CommissionInputContainer}
                 value={withdrawalAmount.replace(/\s/g, '')}
                 placeholderY={22}
-                leftIcon={<Text style={styles.RupeePrefixStaticText}>{'\u20B9'}</Text>}
+                leftIcon={<CustomText style={styles.RupeePrefixStaticText}>{'\u20B9'}</CustomText>}
                 onChangeText={text => {
                   if (/^\d*$/.test(text)) {
                     setWithdrawalAmount(text)
@@ -333,17 +333,17 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               />
               <View style={styles.CommissionButtonContainer}>
                 <CustomTouchableOpacity style={styles.TransferButton} onPress={async () => await onTransaction()}>
-                  <Text style={styles.ButtonText}>TRANSFER</Text>
+                  <CustomText style={styles.ButtonText}>TRANSFER</CustomText>
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity style={styles.WithdrawButton} onPress={async () => await onTransaction(true)}>
-                  <Text style={styles.ButtonText}>WITHDRAW</Text>
+                  <CustomText style={styles.ButtonText}>WITHDRAW</CustomText>
                 </CustomTouchableOpacity>
               </View>
             </CardView>
             <CardView style={styles.WithdrawLimitContainer}>
               <View style={styles.WithdrawLimitHeaderView}>
-                <Text style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</Text>
-                <Text style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)}</Text>
+                <CustomText style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</CustomText>
+                <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)}</CustomText>
               </View>
               <View style={styles.WithdrawLimitSlider}>
                 <LinearProgress
@@ -357,8 +357,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               </View>
               <View style={styles.WithdrawLimitDivider} />
               <View style={styles.WithdrawLimitHeaderView}>
-                <Text style={styles.WithdrawLimitHeadingText}>Daily Limit</Text>
-                <Text style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)}</Text>
+                <CustomText style={styles.WithdrawLimitHeadingText}>Daily Limit</CustomText>
+                <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)}</CustomText>
               </View>
               <View style={styles.WithdrawLimitSlider}>
                 <LinearProgress
@@ -373,8 +373,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             </CardView>
             <CardView style={styles.KycStatusContainer}>
               <View style={styles.BalanceDetails}>
-                <Text style={styles.KycStatusLabel}>KYC Status</Text>
-                <Text style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
+                <CustomText style={styles.KycStatusLabel}>KYC Status</CustomText>
+                <CustomText style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</CustomText>
               </View>
             </CardView>
             <CardView isTouchable={true} style={styles.TdsCardContainer} onPress={goToTdsPolicy}>
@@ -382,8 +382,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 <View style={styles.TdsPolicyLabelContainer}>
                   <TDSIcon />
                   <View style={styles.TdsPolicyTextContainer}>
-                    <Text style={styles.TdsPolicyText}>TDS Policy</Text>
-                    <Text style={styles.TdsPolicySubText}>View our TDS policy</Text>
+                    <CustomText style={styles.TdsPolicyText}>TDS Policy</CustomText>
+                    <CustomText style={styles.TdsPolicySubText}>View our TDS policy</CustomText>
                   </View>
                 </View>
                 <View style={styles.ArrowContainer}>

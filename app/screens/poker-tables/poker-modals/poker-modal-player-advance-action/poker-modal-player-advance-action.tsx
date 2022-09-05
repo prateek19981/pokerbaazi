@@ -1,13 +1,14 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
-import { Button, CheckboxButtonGlow } from '@components'
+import { Button, CheckboxButtonGlow, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 import { GAME_TYPES } from '@constants'
+import { images } from '@utils'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -98,6 +99,14 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     table.c.setUserAdvanceAction(requestedKey, action.amount)
   }, [selectedKey])
 
+  const onAofAllinPress = useCallback(() => {
+    advanceActionRequest(advanceOptions.ALL_IN)
+  }, [selectedKey])
+
+  const onAofFoldPress = useCallback(() => {
+    advanceActionRequest(advanceOptions.FOLD)
+  }, [selectedKey])
+
   const setData = useRef(actionData => {
     const { advanceBet, userTurnOptions = {} } = actionData
     const buttons = []
@@ -154,7 +163,29 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameActions, hideZoomAction }))
 
+  const AoFAdvanceActionButtons = () => (
+    <Animated.View ref={containerRef} style={[styles.AofContainer, { opacity }]}>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofFoldPress}>
+        <CustomImage
+          resizeMode={'contain'}
+          source={selectedKey === advanceOptions.FOLD.key ? images['image_aof_fold_button_pressed'] : images['image_aof_fold_button']}
+          style={[styles.ButtonCommonAof, styles.ButtonAofFold]}
+        />
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofAllinPress}>
+        <CustomImage
+          resizeMode={'contain'}
+          source={selectedKey === advanceOptions.ALL_IN.key ? images['image_aof_allin_button_pressed'] : images['image_aof_allin_button']}
+          style={[styles.ButtonCommonAof, styles.ButtonAofAllin]}
+        />
+      </CustomTouchableOpacity>
+    </Animated.View>
+  )
+
   if (!buttonsData.length && !zoomGameActions?.includes(1)) return null
+  if (table.c.roomProperties?.gameType === GAME_TYPES.ALL_IN) {
+    return <AoFAdvanceActionButtons />
+  }
   return (
     <View ref={containerRef} style={styles.Container}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>

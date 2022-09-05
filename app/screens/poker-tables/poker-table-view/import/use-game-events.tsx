@@ -308,6 +308,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         ['fold', 'check'].includes(params.status) && play(params.status)
         if (params.status === 'allin' && gameState?.isAllInFold) {
           play('allinVoice')
+        } else if (params.status === 'fold' && gameState?.isAllInFold) {
+          play('foldVoice')
         }
 
         if (params.status === 'waitingForBlinds') {
@@ -415,7 +417,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         blocks.moveChips.current?.betChips(time, userChips)
       } else if (event === 'table-move-chips-win-chips') {
-        play('chipDistribution').then(() => {})
+        const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
+        if (isSelfWinner && gameState?.isAllInFold) {
+          play('winnerAof').then(() => {})
+        } else {
+          play('chipDistribution').then(() => {})
+        }
         blocks.moveChips.current?.winChips(0, params.winnerInfo)
       } else if (event === 'table-move-chips-collect-chips') {
         blocks.moveChips.current.currentChipsArr.current = []

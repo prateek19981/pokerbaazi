@@ -1,15 +1,16 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import React from 'react'
-import { makeStyles } from './tournament-scores.styles'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { CardView } from '../../card-view'
-import { CustomImage } from '../../custom-image'
-import { useTheme } from '@theme'
-import { TournamentScoreProps } from './tournament-score.props'
 
-export const TournamentScore: React.FunctionComponent<TournamentScoreProps> = (
-  props,
-) => {
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { useTheme } from '@theme'
+
+import { CardView } from '../../card-view'
+import { CustomImage, CustomText } from '../../custom-native-components'
+
+import { TournamentScoreProps } from './tournament-score.props'
+import { makeStyles } from './tournament-scores.styles'
+
+export const TournamentScore: React.FunctionComponent<TournamentScoreProps> = (props,) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -23,44 +24,34 @@ export const TournamentScore: React.FunctionComponent<TournamentScoreProps> = (
 
   const TicketPrize = () => (
     <View style={styles.PrizeContainer}>
-      <Text style={styles.PrizeLabel}>Prize:</Text>
+      <CustomText style={styles.PrizeLabel}>Prize:</CustomText>
       <CustomImage source={images['image_ticket_icon']} style={styles.PrizeImage} />
-      <Text style={styles.PrizeTicket}>
-        Ticket
-      </Text>
+      <CustomText style={styles.PrizeTicket}>Ticket</CustomText>
     </View>
   )
 
   return (
     <CardView style={styles.ListItemContainer}>
       <View style={styles.RankContainer}>
-        <Text style={[styles.RankText, rank.toString().length > 2 && styles.RankTextSmall]}>
-          {rank}
-        </Text>
-        <Text style={styles.RankLabel}>
-          Rank
-        </Text>
+        <CustomText style={[styles.RankText, rank.toString().length > 2 && styles.RankTextSmall]}>{rank}</CustomText>
+        <CustomText style={styles.RankLabel}>Rank</CustomText>
       </View>
       <View style={styles.NameContainer}>
-        <Text style={styles.TournamentName} numberOfLines={1}>
-          {tournamentName}
-        </Text>
+        <CustomText style={styles.TournamentName} numberOfLines={1}>{tournamentName}</CustomText>
         {
           prizeCoinTypeId === 8
             ? <TicketPrize />
             : <View style={styles.PrizeContainer}>
-              <Text style={styles.PrizeLabel}>Prize:</Text>
+              <CustomText style={styles.PrizeLabel}>Prize:</CustomText>
               <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
-              <Text style={styles.Prize}>
+              <CustomText style={styles.Prize}>
                 {'\u20B9'}{convertNumberToCommasKLC(prize, false, true)}{}
-              </Text>
+              </CustomText>
             </View>
         }
       </View>
       <View style={styles.DateContainer}>
-        <Text style={styles.Date}>
-          {formatDate(date, DATE_FORMAT.Do_MMM_YYYY)}
-        </Text>
+        <CustomText style={styles.Date}>{formatDate(date, DATE_FORMAT.Do_MMM_YYYY)}</CustomText>
       </View>
     </CardView>
   )

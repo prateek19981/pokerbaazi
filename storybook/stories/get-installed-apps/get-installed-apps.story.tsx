@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, SafeAreaView, StatusBar, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, SafeAreaView, StatusBar, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
+import { CardView, CustomText } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { CardView } from '@components'
 
 import { styles } from './get-installed-apps.styles'
 
@@ -31,12 +31,12 @@ export const GetInstalledAppsStory = observer(() => {
     return (
       <CardView style={styles.CardViewStyle}>
         <View>
-          <Text style={styles.AppNameTextStyle}>{item.appName}</Text>
-          <Text style={styles.PackageNameTextStyle}>{`Installed on: ${item.appInstallTime}`}</Text>
-          <Text style={styles.PackageNameTextStyle}>{item.packageName}</Text>
+          <CustomText style={styles.AppNameTextStyle}>{item.appName}</CustomText>
+          <CustomText style={styles.PackageNameTextStyle}>{`Installed on: ${item.appInstallTime}`}</CustomText>
+          <CustomText style={styles.PackageNameTextStyle}>{item.packageName}</CustomText>
         </View>
         <View>
-          <Text style={item.isSystem ? styles.SystemAppTextStyle : styles.UserAppTextStyle}>{item.isSystem ? 'System App' : 'User App'}</Text>
+          <CustomText style={item.isSystem ? styles.SystemAppTextStyle : styles.UserAppTextStyle}>{item.isSystem ? 'System App' : 'User App'}</CustomText>
         </View>
       </CardView>
     )

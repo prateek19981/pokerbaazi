@@ -1,16 +1,17 @@
-import React, { useCallback, useRef } from 'react'
-import { ScrollView, Text, View, Animated } from 'react-native'
+import React, { useCallback } from 'react'
+import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, StatusBar, CustomImage, CustomTouchableOpacity } from '@components'
-import { Device, getVersion, images, Storage } from '@utils'
+import { CardView, StatusBar, CustomImage, CustomText } from '@components'
+import { Device, getVersion, images } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
-import { Logger } from '@services'
 
 import { AppDebugProps } from './app-debug.props'
 import { styles } from './app-debug.styles'
+
+import { Options } from './options'
 
 const testID = 'StartScreen'
 
@@ -18,51 +19,12 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
-
   const version = getVersion()
 
-  const alertAnimation = useRef(new Animated.Value(0)).current
-
-  const alertOpacity = alertAnimation.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: [0, 1, 0],
-    extrapolate: 'clamp',
-  })
-
-  const alertScale = alertAnimation.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: [0.25, 1, 0.25],
-    extrapolate: 'clamp',
-  })
-
-  const alertTranslateY = alertAnimation.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: [-48, 0, 48],
-    extrapolate: 'clamp',
-  })
-
-  const alertStyle = {
-    opacity: alertOpacity,
-    transform: [{ scale: alertScale }, { translateY: alertTranslateY }]
-  }
-
-  const toggleEventQueue = useCallback(() => {
-    store.PokerTables.setEventQueueEnabled(!store.PokerTables.isEventQueueEnabled)
-  }, [store.PokerTables.isEventQueueEnabled])
-
-  const resetAsyncStorage = useCallback(async () => {
-    try {
-      await Storage.clear()
-    } catch (err) {
-      Logger.error('Error while clearing async-storage: ', err)
-    }
-  }, [])
-
   const setEnvAndProceed = useCallback(async () => {
-
     store.AuthStore.isLoggedIn
-      ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
-      : navigation.navigate('MainStack', { screen: 'GuestLoginMobileNumber' })
+      ? navigation.navigate('HomeNavigator')
+      : navigation.navigate('GuestStack')
   }, [])
 
   const startLinks = [{
@@ -79,89 +41,47 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
     onPress: useCallback(() => {
       navigation.navigate('Storybook')
     }, []),
-  }, {
-    enabled: false,
-    icon: images['image_door'],
-    title: 'Application Components',
-    description: 'Basic application components tests',
-    onPress: useCallback(() => {
-      navigation.navigate('Tests')
-    }, []),
   }]
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.Container}
-      accessible={true}
-      accessibilityLabel={testID}
-      testID={testID}
-    >
+    <>
+
       <StatusBar barStyle={'dark-content'} translucent={true}/>
 
-      <View style={styles.Header}>
-        <View style={styles.Logo}>
-          <Text style={styles.LogoText}>PokerBaazi.com</Text>
-          <Text style={styles.LogoTextSuper}>TM</Text>
-        </View>
-        <View style={styles.Version}>
-          <CustomImage style={styles.VersionBug} source={images['image_bug']} />
-          <Text style={styles.VersionLabel}>Debug Version</Text>
-          <Text style={styles.VersionValue}>{version}</Text>
-        </View>
-      </View>
+      <ScrollView
+        contentContainerStyle={styles.Container}
+        accessible={true}
+        accessibilityLabel={testID}
+        testID={testID}
+      >
 
-      {startLinks.map((item, index) => item.enabled && (
-        <CardView key={index} isTouchable={true} style={styles.Card} onPress={item.onPress}>
-          <CustomImage style={styles.CardImage} source={item.icon} />
-          <View style={styles.CardContent}>
-            <Text style={styles.CardContentTitle}>{item.title}</Text>
-            <Text style={styles.CardContentDescription}>{item.description}</Text>
+        <View style={styles.Header}>
+          <View style={styles.Logo}>
+            <CustomText style={styles.LogoText}>PokerBaazi.com</CustomText>
+            <CustomText style={styles.LogoTextSuper}>TM</CustomText>
           </View>
-          <Icon name={'ios-arrow-forward'} style={styles.CardContentArrow} size={24}/>
-        </CardView>
-      ))}
+          <View style={styles.Version}>
+            <CustomImage style={styles.VersionBug} source={images['image_bug']} />
+            <CustomText style={styles.VersionLabel}>Debug Version</CustomText>
+            <CustomText style={styles.VersionValue}>{version}</CustomText>
+          </View>
+        </View>
 
-      <View style={styles.ClearStore}>
+        {startLinks.map((item, index) => item.enabled && (
+          <CardView key={index} isTouchable={true} style={styles.Card} onPress={item.onPress}>
+            <CustomImage style={styles.CardImage} source={item.icon} />
+            <View style={styles.CardContent}>
+              <CustomText style={styles.CardContentTitle}>{item.title}</CustomText>
+              <CustomText style={styles.CardContentDescription}>{item.description}</CustomText>
+            </View>
+            <Icon name={'ios-arrow-forward'} style={styles.CardContentArrow} size={24}/>
+          </CardView>
+        ))}
 
-        {
-          Device.isDebug &&
-          <CustomTouchableOpacity style={styles.Button} onPress={toggleEventQueue}>
-            <Text style={styles.ButtonText}>{`${store.PokerTables.isEventQueueEnabled ? 'Disable' : 'Enable'} event queue`}</Text>
-          </CustomTouchableOpacity>
-        }
-        <CustomTouchableOpacity style={styles.Button} onPress={resetAsyncStorage} >
-          <Text style={styles.ButtonText}>Clear AsyncStorage</Text>
-        </CustomTouchableOpacity>
+        <Options />
 
-        <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
-          <CustomImage style={styles.ClearStoreAlertIcon} source={images['image_ready']} />
-          <Text style={styles.ClearStoreAlertText}>Ready!</Text>
-        </Animated.View>
+      </ScrollView>
 
-        {/* Use following to debug FastImage.preload on Android (not working) */}
-
-        {/* <CardView */}
-        {/*   isTouchable={true} */}
-        {/*   onPress={() => { imageRef.current.setNativeProps({ source: images['image_desk_1'] }) }} */}
-        {/* > */}
-        {/*   <Text>Tap Me</Text> */}
-        {/* </CardView> */}
-
-        {/* <CustomImage */}
-        {/*   style={{ width: 350, height: 350 }} */}
-        {/*   source={images['image_desk_1']} */}
-        {/* /> */}
-
-        {/* <CustomImage */}
-        {/*   ref={imageRef} */}
-        {/*   style={{ width: '100%', height: '100%' }} */}
-        {/*   source={images['image_desk_2']} */}
-        {/*   onLoadStart={() => { global.timer = Date.now() }} */}
-        {/*   onLoadEnd={() => Logger.log('Image loaded in: ', Date.now() - global.timer)} */}
-        {/* /> */}
-
-      </View>
-
-    </ScrollView>
+    </>
   )
 })

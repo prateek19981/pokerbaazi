@@ -1,7 +1,7 @@
 import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -82,8 +82,8 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
       {
         tournamentId: tourney.tourneyId,
         tournamentName: tourney.tourneyName,
-        ticketAvailable: ticketAvailable,
-        buyIn: buyIn
+        ticketAvailable,
+        buyIn
       },
     )
     const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
@@ -111,8 +111,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
         </View>
         <View style={styles.ModalContainer}>
           <View style={styles.TitleContainer}>
-            <Text style={styles.TitleText}>{messageToBeDisplayed}
-            </Text>
+            <CustomText style={styles.TitleText}>{messageToBeDisplayed}</CustomText>
           </View>
           <View style={styles.ContentContainer}>
             <View style={styles.BalanceView}>
@@ -121,30 +120,30 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
                   ? (
                     <View style={styles.BuyInRow}>
                       <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
-                      <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
+                      <CustomText style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</CustomText>
                     </View>
                     )
                   : (
                     <View style={styles.BuyInRow}>
                       <Icon name={'my-tickets'} size={18} />
-                      <Text style={styles.AmountText}>Ticket</Text>
+                      <CustomText style={styles.AmountText}>Ticket</CustomText>
                     </View>
                     )}
-                <Text style={styles.StaticTextLeft}>Buy-in</Text>
+                <CustomText style={styles.StaticTextLeft}>Buy-in</CustomText>
               </View>
 
               <View style={styles.BalanceContainer}>
                 <View style={styles.BalanceRow}>
                   <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
-                  <Text style={styles.AmountText}>
+                  <CustomText style={styles.AmountText}>
                     {convertNumberToCommasKLC(Number(myBalance), true, false, true)}
-                  </Text>
+                  </CustomText>
                 </View>
-                <Text style={styles.StaticTextRight}>My Balance</Text>
+                <CustomText style={styles.StaticTextRight}>My Balance</CustomText>
               </View>
             </View>
             {showPromoBalanceText && (
-              <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
+              <CustomText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomText>
             )}
             <CustomTouchableOpacity
               onPress={canRegisterOrUnregister ? register : hide}
@@ -153,7 +152,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
             >
               {
                 !isLoading
-                  ? <Text style={styles.ButtonText}>{buttonText}</Text>
+                  ? <CustomText style={styles.ButtonText}>{buttonText}</CustomText>
                   : <ActivityIndicator color={'white'} />
               }
             </CustomTouchableOpacity>

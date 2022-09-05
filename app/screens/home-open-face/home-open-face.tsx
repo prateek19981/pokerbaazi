@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomTouchableOpacity, LoadProgress } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { Logger } from '@services'
 
@@ -67,7 +67,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
     navigation.setOptions({
       headerCenter: () => (
         <CustomTouchableOpacity style={styles.HeaderCenterCenterButton} onPress={blurModalToggle}>
-          <Text style={styles.HeaderTitleText}>{customProps.title}</Text>
+          <CustomText style={styles.HeaderTitleText}>{customProps.title}</CustomText>
           <View style={styles.HeaderTextTriangle}/>
         </CustomTouchableOpacity>
       ),
@@ -93,7 +93,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
     const textStyle = customProps.title === item.title ? styles.NavigationTextSelected : styles.NavigationTextNormal
     return (
       <CustomTouchableOpacity activeOpacity={1} style={styles.FlatListItem} onPress={() => Logger.warn('navigatingToScreens')}>
-        <Text style={textStyle}>{item.title}</Text>
+        <CustomText style={textStyle}>{item.title}</CustomText>
       </CustomTouchableOpacity>
     )
   }
@@ -180,24 +180,24 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
           >
             <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon1} style={styles.DropDownIcon} size={16}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
+              <CustomText style={styles.DropDownText}>{customProps.dropDownText1}</CustomText>
             </View>
             <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon2} style={styles.DropDownIcon} size={16}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
+              <CustomText style={styles.DropDownText}>{customProps.dropDownText2}</CustomText>
             </View>
             <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon3} style={styles.DropDownIcon} size={16}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
+              <CustomText style={styles.DropDownText}>{customProps.dropDownText3}</CustomText>
             </View>
 
             <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon4} style={styles.DropDownIcon} size={16}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
+              <CustomText style={styles.DropDownText}>{customProps.dropDownText4}</CustomText>
             </View>
             <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon5} style={styles.DropDownIcon} size={16}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
+              <CustomText style={styles.DropDownText}>{customProps.dropDownText5}</CustomText>
             </View>
           </CardView>
         </View>

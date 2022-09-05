@@ -1,23 +1,22 @@
 import React, { useEffect } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { Sentry } from '@services'
+import { Sentry, useTruecallerAuthIOS } from '@services'
 
-import { useTruecallerAuthIOS } from '../../services/truecaller-auth/truecaller-auth-ios'
-import TrueCallerLogo from './assets/true-caller-logo.svg'
-
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { CustomDivider } from '../custom-divider'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import TrueCallerLogo from './assets/true-caller-logo.svg'
 
 import { styles } from './truecaller-auth.styles'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
-  initiatedEvent?: () => void,
-  detectedEvent?: () => void,
-  deniedEvent?: () => void,
-  showProfile?: boolean,
+  initiatedEvent?: () => void
+  detectedEvent?: () => void
+  deniedEvent?: () => void
+  showProfile?: boolean
   errorStatus: boolean
 }
 
@@ -35,7 +34,7 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
   }
 
   useEffect(() => {
-    if (typeof (isSDKUsable) === 'function') {
+    if (typeof isSDKUsable === 'function') {
       isSDKUsable()
     }
   }, [])
@@ -59,33 +58,23 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
 
   return (
     <>
-      {
-        isUsable
-          ? <View>
-              <CustomDivider />
-              <CustomTouchableOpacity onPress={authenticateSDK} style={styles.ButtonContainer} activeOpacity={0.8}>
-                <Text style={styles.ButtonText}>Get started with</Text>
-                <TrueCallerLogo width={84} height={16}/>
-              </CustomTouchableOpacity>
-              {
-                showProfile
-                  ? Object.keys(authData).map((item, index) =>
-                    <View key={`${item} - ${index}`} style={styles.TextContainer}>
-                      <Text>{`${item} - ${authData[item]}`}</Text>
-                    </View>
-                  )
-                  : null
-              }
-              {
-                authError && showProfile
-                  ? <Text style={styles.ErrorText}>
-                    {authError}
-                  </Text> : null
-              }
-            </View>
-          : null
-      }
+      {isUsable ? (
+        <View>
+          <CustomDivider />
+          <CustomTouchableOpacity onPress={authenticateSDK} style={styles.ButtonContainer} activeOpacity={0.8}>
+            <CustomText style={styles.ButtonText}>Get started with</CustomText>
+            <TrueCallerLogo width={84} height={16} />
+          </CustomTouchableOpacity>
+          {showProfile
+            ? Object.keys(authData).map((item, index) => (
+                <View key={`${item} - ${index}`} style={styles.TextContainer}>
+                  <CustomText>{`${item} - ${authData[item]}`}</CustomText>
+                </View>
+            ))
+            : null}
+          {authError && showProfile ? <CustomText style={styles.ErrorText}>{authError}</CustomText> : null}
+        </View>
+      ) : null}
     </>
   )
-
 })

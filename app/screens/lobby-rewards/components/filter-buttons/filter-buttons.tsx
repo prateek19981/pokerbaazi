@@ -1,9 +1,10 @@
-import * as React from 'react'
-import { memo, useState } from 'react'
+import React, { memo, useState } from 'react'
 import { Animated, View, ScrollView } from 'react-native'
-import { styles } from './filter-button.styles'
+
+import { CustomAnimatedText, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
-import { CustomTouchableOpacity } from '@components'
+
+import { styles } from './filter-button.styles'
 
 export interface FilterButtonsProps {
   filters: Array<{title, name}>
@@ -77,15 +78,10 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
             <CustomTouchableOpacity
               key={'button-' + index}
               style={styles.ButtonContainer}
-              onPress={() => {
-                setTimeout(() => {
-                  handleFilterButtonPress(index)
-                }, 0)
-              }}
-            >
+              onPress={() => setTimeout(() => handleFilterButtonPress(index), 0)}>
               <Animated.View style={styles.ButtonBackground}>
                 <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                  <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{el.title}</Animated.Text>
+                  <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{el.title}</CustomAnimatedText>
                 </Animated.View>
               </Animated.View>
             </CustomTouchableOpacity>

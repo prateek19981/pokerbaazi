@@ -1,16 +1,16 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Keyboard, StatusBar, Text, TextInput, View } from 'react-native'
+import { Keyboard, StatusBar, View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
-
-import { RemoveChipsModalProps, PokerModalRemoveChipsProps } from './poker-modal-remove-chips.props'
-import { styles } from './poker-modal-remove-chips.styles'
 import { GameVariants } from '@constants'
 import { sfsLoginDetails } from '@services'
 import { translate } from '@translate'
+
+import { RemoveChipsModalProps, PokerModalRemoveChipsProps } from './poker-modal-remove-chips.props'
+import { styles } from './poker-modal-remove-chips.styles'
 
 const RemoveChipsModalComponent = memo(
   forwardRef((props: RemoveChipsModalProps, ref) => {
@@ -24,9 +24,9 @@ const RemoveChipsModalComponent = memo(
     const removeChipsRef = useRef(null)
     const sliderRef = useRef(null)
 
-    const inputRef = useRef<TextInput>(null)
-    const minBuyInText = useRef<TextInput>(null)
-    const userStakeRef = useRef<TextInput>(null)
+    const inputRef = useRef(null)
+    const minBuyInText = useRef(null)
+    const userStakeRef = useRef(null)
 
     const setSliderContent = useRef((value) => {
       sliderData.sliderContent = `${value}`
@@ -128,22 +128,22 @@ const RemoveChipsModalComponent = memo(
             <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <Text style={styles.Title}>{translate('pokerTable.removeChips')}</Text>
+              <CustomText style={styles.Title}>{translate('pokerTable.removeChips')}</CustomText>
             </View>
           </View>
           <View style={styles.ContentContainer}>
             <View style={styles.PaddingContainer}>
-              <Text style={styles.BlindsValue}>
+              <CustomText style={styles.BlindsValue}>
                 {translate('pokerTable.rupee')}
                 {gameSmallBlind}/{translate('pokerTable.rupee')}
                 {gameBigBlind}
-              </Text>
-              <Text style={styles.GameId}>{translate('pokerTable.allinOrFold')} {gameId ? GameVariants[gameId].toUpperCase() : ''}</Text>
+              </CustomText>
+              <CustomText style={styles.GameId}>{translate('pokerTable.allinOrFold')} {gameId ? GameVariants[gameId].toUpperCase() : ''}</CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.CurrentChipsContainer}>
-              <Text style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</Text>
-              <Text style={styles.CurrentChipsValue}>{translate('pokerTable.rupee')}{currentChips}</Text>
+              <CustomText style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</CustomText>
+              <CustomText style={styles.CurrentChipsValue}>{translate('pokerTable.rupee')}{currentChips}</CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.SliderContainer}>
@@ -165,17 +165,17 @@ const RemoveChipsModalComponent = memo(
                 disabled={removeChips || userStake <= sliderData.gameMinBuyIn}
               />
               <View style={styles.BuyInLabelContainer}>
-                <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
-                <TextInput ref={userStakeRef} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+                <CustomTextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+                <CustomTextInput ref={userStakeRef} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
               </View>
             </View>
             <View style={styles.Divider} />
             <View style={styles.PaddingContainer}>
               <View style={styles.RemoveChipsContainer}>
-                <Text style={styles.RemoveChipsText}>{translate('pokerTable.removeChips')}</Text>
+                <CustomText style={styles.RemoveChipsText}>{translate('pokerTable.removeChips')}</CustomText>
                 <View style={styles.InputBox}>
-                  <Text style={styles.RupeeSymbol}>{translate('pokerTable.rupee')}</Text>
-                  <TextInput
+                  <CustomText style={styles.RupeeSymbol}>{translate('pokerTable.rupee')}</CustomText>
+                  <CustomTextInput
                     ref={inputRef}
                     underlineColorAndroid={null}
                     style={[
@@ -202,15 +202,15 @@ const RemoveChipsModalComponent = memo(
                       <CustomImage source={images['image_checkbox_icon']} style={styles.CheckBoxIcon} />
                     ) : null}
                   </View>
-                  <Text style={styles.CheckboxLabel}>{translate('pokerTable.removeChipsCheckboxLabel')}</Text>
+                  <CustomText style={styles.CheckboxLabel}>{translate('pokerTable.removeChipsCheckboxLabel')}</CustomText>
                 </View>
               </CustomTouchableOpacity>
               <View style={styles.ButtonsContainer}>
                 <CustomTouchableOpacity style={[styles.ActionButton, styles.grey52]} onPress={hide}>
-                  <Text style={styles.ButtonText}>{translate('pokerTable.cancel')}</Text>
+                  <CustomText style={styles.ButtonText}>{translate('pokerTable.cancel')}</CustomText>
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity style={[styles.ActionButton, styles.blueF8]} onPress={handleOkButton}>
-                  <Text style={styles.ButtonText}>{translate('pokerTable.ok')}</Text>
+                  <CustomText style={styles.ButtonText}>{translate('pokerTable.ok')}</CustomText>
                 </CustomTouchableOpacity>
               </View>
             </View>

@@ -1,31 +1,33 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, Text, ScrollView } from 'react-native'
+import { View, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   ScreenHeader,
-  PokerSchoolLessonCard,
   PokerSchoolQuizCard,
-  // PokerSchoolPromotionalCard,
   LoadProgress,
   CustomTouchableOpacity,
-  PokerSchoolBadgeEarnedModal,
-  PokerSchoolEarnedBadgeCard,
+  CustomText,
   CustomImage,
-  CustomImageBackground,
-  CardView,
-  PokerSchoolPromotionalCard,
+  // PokerSchoolLessonCard,
+  // PokerSchoolPromotionalCard,
+  // PokerSchoolBadgeEarnedModal,
+  // PokerSchoolEarnedBadgeCard,
+  // CustomImageBackground,
+  // CardView,
+  // PokerSchoolPromotionalCard,
 } from '@components'
-import { colors, Icon, palette } from '@theme'
+import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
 import StarFilled from './assets/star-filled.svg'
 import StarUnfilled from './assets/star-unfilled.svg'
+
 import { FREEROLL_PRACTICE_TABS, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
-import { Device, images, isEmpty, trackPokerSchoolEvent, TRACK_EVENTS } from '@utils'
+import { Device, images, trackPokerSchoolEvent, TRACK_EVENTS } from '@utils'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -135,19 +137,19 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
             <CustomImage source={{ uri: nextItem.thumbnail }} style={styles.Thumbnail} resizeMode={'cover'} />
             <Icon name="play-button-filled" size={48} color={colors.palette.black} style={styles.PlayIcon} />
           </View>
-          <Text style={styles.UpcomingVideoContainerDescription} numberOfLines={2} lineBreakMode={'tail'}>
+          <CustomText style={styles.UpcomingVideoContainerDescription} numberOfLines={2} lineBreakMode={'tail'}>
             {nextItem.description}
-          </Text>
+          </CustomText>
           <View style={styles.UpcomingVideoContainerTitle}>
             {videoStatus && (
               <Icon name={'tick-icon'} size={12} color={colors.palette.green22} style={styles.TickIcon} />
             )}
-            <Text numberOfLines={1} style={styles.NextVideoTitle}>
+            <CustomText numberOfLines={1} style={styles.NextVideoTitle}>
               {nextItem.title}
-            </Text>
+            </CustomText>
           </View>
         </View>
-        <Text style={styles.NextVideoDuration}>{nextItem.duration}</Text>
+        <CustomText style={styles.NextVideoDuration}>{nextItem.duration}</CustomText>
       </CustomTouchableOpacity>
     )
   }
@@ -156,17 +158,11 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     if (ratings.individualRating && !ratingSubmitting) {
       return (
         <View style={styles.RatingContainer}>
-          <CustomImage
-            source={images['poker_school_thank_you_bg']}
-            style={styles.ThankYouBG}
-          />
+          <CustomImage source={images['poker_school_thank_you_bg']} style={styles.ThankYouBG} />
           <View style={styles.ThankYouRatingSection}>
-            <Text style={styles.ThankYouReVisit}>Thank you for your review</Text>
+            <CustomText style={styles.ThankYouReVisit}>Thank you for your review</CustomText>
             <View style={styles.StarContainerReVisit}>
-              <View
-                style={styles.StarContainerInnerReVisit}
-                // pointerEvents={ratingSubmitting ? 'none' : 'box-none'}
-              >
+              <View style={styles.StarContainerInnerReVisit}>
                 {Object.keys(userRating).map((i, index) => (
                   <View style={styles.StarSection} key={index}>
                     {userRating[index + 1] ? (
@@ -177,24 +173,18 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
                   </View>
                 ))}
               </View>
-              <Text style={styles.VideoRated}>
-                {`You rated (${ratings.individualRating}/5)`}
-              </Text>
+              <CustomText style={styles.VideoRated}>{`You rated (${ratings.individualRating}/5)`}</CustomText>
             </View>
             <View style={styles.VideoRatedInfoContainer}>
               <View style={styles.VideoRatedTitle}>
                 <Icon name={'play-circle'} color={colors.palette.white} />
-                <Text
-                  style={styles.VideoRatedTitleText}
-                  numberOfLines={1}
-                  ellipsizeMode={'tail'}
-                >
+                <CustomText style={styles.VideoRatedTitleText} numberOfLines={1} ellipsizeMode={'tail'}>
                   {videoData.title}
-                </Text>
+                </CustomText>
               </View>
               <View style={styles.VideoRatedDuration}>
                 <Icon name={'watch'} color={colors.palette.white} />
-                <Text style={styles.VideoRatedDurationText}>{videoData.duration}</Text>
+                <CustomText style={styles.VideoRatedDurationText}>{videoData.duration}</CustomText>
               </View>
             </View>
           </View>
@@ -207,23 +197,19 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
             source={images['poker_school_thank_you_bg']}
             style={styles.ThankYouBG}
           />
-          <Text style={styles.ThankYou}>
+          <CustomText style={styles.ThankYou}>
             {ratings.individualRating ? 'Thank you for your review' : translate('pokerSchoolStatic.thankYou')}
-          </Text>
+          </CustomText>
           <View style={styles.ThankYouFirstVisitVideoInfoContainer}>
             <View style={styles.ThankYouFirstVisitVideoInfoTitleContainer}>
               <Icon name={'play-circle'} color={colors.palette.white} />
-              <Text
-                style={styles.VideoRatedTitleText}
-                numberOfLines={1}
-                ellipsizeMode={'tail'}
-              >
+              <CustomText style={styles.VideoRatedTitleText} numberOfLines={1} ellipsizeMode={'tail'}>
                 {videoData.title}
-              </Text>
+              </CustomText>
             </View>
             <View style={styles.VideoRatedDuration}>
               <Icon name={'watch'} color={colors.palette.white} />
-              <Text style={styles.VideoRatedDurationText}>{videoData.duration}</Text>
+              <CustomText style={styles.VideoRatedDurationText}>{videoData.duration}</CustomText>
             </View>
           </View>
 
@@ -245,9 +231,9 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
               </CustomTouchableOpacity>
             ))}
           </View>
-          <Text style={styles.IndividualRatingText}>
+          <CustomText style={styles.IndividualRatingText}>
             {ratings.individualRating ? `You rated (${ratings.individualRating}/5)` : 'Rate video'}
-          </Text>
+          </CustomText>
         </View>
       )
     } else {
@@ -286,7 +272,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
               {/* {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null} */}
               {nextItem !== null ? (
                 <>
-                  {/* <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text> */}
+                  {/* <CustomText style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</CustomText> */}
                   <View>
                     {nextItem?.type === SchoolItemType.VIDEO ? (
                       <UpcomingVideo />

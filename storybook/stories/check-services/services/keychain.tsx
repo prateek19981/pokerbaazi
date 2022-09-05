@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { Alert, Text, View } from 'react-native'
+import { Alert, View } from 'react-native'
 
-import { BetterInput, CustomTouchableOpacity, SwipeModal } from '@components'
+import { BetterInput, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { Box } from '../components/box'
@@ -38,7 +38,7 @@ export const KeychainService = () => {
         title={'KeyChain'}
         headerRight={
           <CustomTouchableOpacity onPress={() => setVisible(true)}>
-            <Text>Open</Text>
+            <CustomText>Open</CustomText>
           </CustomTouchableOpacity>
         }
       />
@@ -72,7 +72,7 @@ export const KeychainService = () => {
             }}
             onPress={saveCredential}
           >
-            <Text style={{ color: colors.palette.white }}>Save Credential</Text>
+            <CustomText style={{ color: colors.palette.white }}>Save Credential</CustomText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={{
@@ -85,7 +85,7 @@ export const KeychainService = () => {
             }}
             onPress={getCredential}
           >
-            <Text style={{ color: colors.palette.white }}>Get Credential</Text>
+            <CustomText style={{ color: colors.palette.white }}>Get Credential</CustomText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={{
@@ -98,7 +98,7 @@ export const KeychainService = () => {
             }}
             onPress={resetCredential}
           >
-            <Text style={{ color: colors.palette.white }}>Reset Credential</Text>
+            <CustomText style={{ color: colors.palette.white }}>Reset Credential</CustomText>
           </CustomTouchableOpacity>
         </View>
       </SwipeModal>

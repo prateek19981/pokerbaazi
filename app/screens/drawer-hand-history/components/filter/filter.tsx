@@ -1,9 +1,9 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { styles } from './filter.style'
 import { filters } from '../../constants'
 import { colors, Icon } from '@theme'
 import React from 'react'
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 
 interface FilterProps {
   selectedFilter: string
@@ -22,7 +22,7 @@ export const Filter = (props: FilterProps) => {
             onPress={() => onChange(filter.name)}
             style={[styles.FilterButton, index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter]}
           >
-            <Text style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</Text>
+            <CustomText style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</CustomText>
             {isSelected && (
               <CustomTouchableOpacity onPress={() => onChange('')} style={styles.RemoveFilter}>
                 <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue67} />

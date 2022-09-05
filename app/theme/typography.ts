@@ -12,7 +12,7 @@ import { fonts } from './fonts'
  * More on that here:
  * https://github.com/lendup/react-native-cross-platform-text
  *
- * The various styles of fonts are defined in the <Text /> assets.
+ * The various styles of fonts are defined in the <Text/> assets.
  */
 export const typography = {
 

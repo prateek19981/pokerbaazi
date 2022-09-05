@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, TextInput } from 'react-native'
+import { Animated } from 'react-native'
 
-import { CustomImage, LottieView } from '@components'
+import { CustomAnimatedTextInput, CustomImage, LottieView } from '@components'
 import { images, sin } from '@utils'
 
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -19,8 +19,6 @@ const uniq = (a, key) => {
     return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
   })
 }
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const Winner: React.FunctionComponent<any> = memo(props => {
   const { duration, meta, abort, progress, blockOpacity } = props
@@ -102,7 +100,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
         />
       </Animated.View>
 
-      <AnimatedTextInput
+      <CustomAnimatedTextInput
         ref={amount}
         editable={false}
         underlineColorAndroid={null}

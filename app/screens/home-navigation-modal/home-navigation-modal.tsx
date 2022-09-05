@@ -1,15 +1,15 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
-
-import { styles } from './home-navigation-modal.styles'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
+
+import { styles } from './home-navigation-modal.styles'
 
 export interface ModalProps {
   activeRoute?: string
@@ -50,7 +50,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
           <View style={styles.ContentContainer}>
             {filteredRoutes.map((item, index) => (
               <CustomTouchableOpacity key={index} onPress={() => handleNavigate(item)}>
-                <Text style={[styles.Text, activeRoute === item.routeName && styles.ActiveText]}>{item.routeName}</Text>
+                <CustomText style={[styles.Text, activeRoute === item.routeName && styles.ActiveText]}>{item.routeName}</CustomText>
               </CustomTouchableOpacity>
             ))}
             <CustomTouchableOpacity onPress={() => { navigation.goBack() }} style={styles.CrossIconStyle}>

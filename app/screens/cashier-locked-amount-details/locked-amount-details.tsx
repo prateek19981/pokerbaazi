@@ -1,14 +1,16 @@
 import * as React from 'react'
 import { useCallback, useEffect } from 'react'
-import { FlatList, Text, View } from 'react-native'
-import { CardView, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
-import { makeStyles } from './locked-amount-details.styles'
+import { FlatList, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomSafeAreaView, CustomText, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { useNavigation } from '@react-navigation/native'
+
+import { makeStyles } from './locked-amount-details.styles'
 
 const screenId = 'Cashier.LockedAmount'
 
@@ -22,7 +24,7 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
 
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { getLockedAmountDetails, deposit, totalCashBal, isLockedAmountDetailsLoading } = rootStore.LockedAmountStore
+  const { getLockedAmountDetails, deposit, isLockedAmountDetailsLoading } = rootStore.LockedAmountStore
 
   useEffect(() => { getLockedAmountDetails(screenId) }, [])
 
@@ -32,45 +34,45 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
       <CardView key={index} style={styles.CardContainer}>
         <View style={styles.TopContainer}>
           <View>
-            <Text style={styles.NotificationHeaderText}>
+            <CustomText style={styles.NotificationHeaderText}>
               Amount: ₹{convertNumberToCommasKLC(item.depositAmount, false, true)}
-            </Text>
-            <Text style={styles.DateTimeHeaderText}>{formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_ss)}</Text>
+            </CustomText>
+            <CustomText style={styles.DateTimeHeaderText}>{formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_ss)}</CustomText>
           </View>
           <View style={styles.Center}>
-            {/* <Text style={styles.CodeTitleText}>Code Used</Text> */}
-            <Text style={styles.CodeText}>{item.codeUsed ? item.codeUsed : 'No CODE'}</Text>
+            {/* <CustomText style={styles.CodeTitleText}>Code Used</CustomText> */}
+            <CustomText style={styles.CodeText}>{item.codeUsed ? item.codeUsed : 'No CODE'}</CustomText>
           </View>
         </View>
         <View style={styles.DetailMainContainer}>
           <View style={styles.DetailRow}>
             <View style={styles.DetailTextContainer}>
-              <Text style={styles.DetailText}>Coins to be earned:</Text>
-              <Text style={styles.DetailAmountText}>{'\u20B9'}{convertNumberToCommasKLC(item.coinsEarned, false, true)}</Text>
+              <CustomText style={styles.DetailText}>Coins to be earned:</CustomText>
+              <CustomText style={styles.DetailAmountText}>{'\u20B9'}{convertNumberToCommasKLC(item.coinsEarned, false, true)}</CustomText>
             </View>
             <View style={styles.DetailTextContainer}>
-              <Text style={styles.DetailText}>Balance at the time of deposit:</Text>
-              <Text style={[styles.DetailAmountText, styles.RightRowAmount]}>{'\u20B9'}{convertNumberToCommasKLC(item.realBal, false, true)}</Text>
-            </View>
-          </View>
-          <View style={styles.DetailRow}>
-            <View style={styles.DetailTextContainer}>
-              <Text style={styles.DetailText}>Coins made since last deposit:</Text>
-              <Text style={styles.DetailAmountText}>{'\u20B9'}{convertNumberToCommasKLC(item.lastDepositCoins, false, true)}</Text>
-            </View>
-            <View style={styles.DetailTextContainer}>
-              <Text style={styles.DetailText}>Locked amount:</Text>
-              <Text style={[styles.DetailAmountText, styles.RightRowAmount]}>{'\u20B9'}{convertNumberToCommasKLC(item.amountBalance, false, true)}</Text>
+              <CustomText style={styles.DetailText}>Balance at the time of deposit:</CustomText>
+              <CustomText style={[styles.DetailAmountText, styles.RightRowAmount]}>{'\u20B9'}{convertNumberToCommasKLC(item.realBal, false, true)}</CustomText>
             </View>
           </View>
           <View style={styles.DetailRow}>
             <View style={styles.DetailTextContainer}>
-              <Text style={styles.DetailText}>Remaining coins to be earned:</Text>
-              <Text style={styles.DetailAmountText}>{'\u20B9'}{convertNumberToCommasKLC(item.remainingCoinsEarned, false, true)}</Text>
+              <CustomText style={styles.DetailText}>Coins made since last deposit:</CustomText>
+              <CustomText style={styles.DetailAmountText}>{'\u20B9'}{convertNumberToCommasKLC(item.lastDepositCoins, false, true)}</CustomText>
             </View>
             <View style={styles.DetailTextContainer}>
-              <Text style={styles.DetailText}>Amount eligible for withdrawal:</Text>
-              <Text style={[styles.DetailAmountText, styles.RightRowAmount]}>{'\u20B9'}{convertNumberToCommasKLC(item.amountWithdrawal, false, true)}</Text>
+              <CustomText style={styles.DetailText}>Locked amount:</CustomText>
+              <CustomText style={[styles.DetailAmountText, styles.RightRowAmount]}>{'\u20B9'}{convertNumberToCommasKLC(item.amountBalance, false, true)}</CustomText>
+            </View>
+          </View>
+          <View style={styles.DetailRow}>
+            <View style={styles.DetailTextContainer}>
+              <CustomText style={styles.DetailText}>Remaining coins to be earned:</CustomText>
+              <CustomText style={styles.DetailAmountText}>{'\u20B9'}{convertNumberToCommasKLC(item.remainingCoinsEarned, false, true)}</CustomText>
+            </View>
+            <View style={styles.DetailTextContainer}>
+              <CustomText style={styles.DetailText}>Amount eligible for withdrawal:</CustomText>
+              <CustomText style={[styles.DetailAmountText, styles.RightRowAmount]}>{'\u20B9'}{convertNumberToCommasKLC(item.amountWithdrawal, false, true)}</CustomText>
             </View>
           </View>
         </View>
@@ -101,7 +103,7 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
           <LoadProgress visible={true}/>
         ) : (
           <>
-            {data.length !== 0 && (<Text style={styles.HeaderText}>Last 10 Deposits</Text>)}
+            {data.length !== 0 && (<CustomText style={styles.HeaderText}>Last 10 Deposits</CustomText>)}
             <FlatList
               keyExtractor={(item, index) => (`${item['transId']}${index}`)}
               data={data}

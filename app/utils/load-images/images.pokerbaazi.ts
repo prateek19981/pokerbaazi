@@ -429,8 +429,9 @@ export const images = {
   'image_checkbox_checked': getSource(require('../../components/rn-elements/assets/checked.png')),
   'image_checkbox_unchecked': getSource(require('../../components/rn-elements/assets/unchecked.png')),
   'image_aof_allin_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-allin-button.webp')),
+  'image_aof_allin_button_pressed': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-allin-button-pressed.webp')),
   'image_aof_fold_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button.webp')),
-  'image_aof_button_shadow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-button-shadow.webp')),
+  'image_aof_fold_button_pressed': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button-pressed.webp')),
   'image_aof_allin_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-allin.webp')),
   'image_aof_fold_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-fold.webp')),
 
@@ -724,8 +725,8 @@ export const images = {
   'image_more_merrier': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/more-merrier.png')),
   'image_earn_more': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.png')),
 
-  'image_placeholder': getSource(require('../../components/custom-image/assets/placeholder-image.jpg')),
-  'image_placeholder_transparent': getSource(require('../../components/custom-image/assets/placeholder-image-transparent.png')),
+  'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
+  'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),
   'image_placeholder_dark': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-dark.webp')),
   'image_placeholder_light': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-light.webp')),
 

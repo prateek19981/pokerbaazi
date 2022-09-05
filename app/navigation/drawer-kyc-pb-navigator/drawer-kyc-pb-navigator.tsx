@@ -1,9 +1,8 @@
-import * as React from 'react'
-import { Text } from 'react-native'
+import React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
+import { CustomText } from '@components'
 import { Device } from '@utils'
-import { config } from '@config'
 import { fonts, useTheme } from '@theme'
 
 import { AddressProof } from '../../screens/drawer-kyc-pb/components/address-proof/address-proof'
@@ -46,7 +45,7 @@ export const DrawerKycPbTopNavigator: React.FunctionComponent<DrawerKycPbTopNavi
           name={route.name}
           key={route.name}
           component={route.component}
-          options={{ tabBarLabel: ({ focused }) => <Text style={[styles.LabelStyle, getTextStyle(focused)]}>{route.name}</Text> }}
+          options={{ tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, getTextStyle(focused)]}>{route.name}</CustomText> }}
         />
       ))}
     </Tab.Navigator>

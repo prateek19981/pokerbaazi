@@ -1,11 +1,12 @@
-import { Text, View } from 'react-native'
-import { CustomImage, Tooltip } from '@components'
 import React from 'react'
+import { View } from 'react-native'
 
-import { styles } from './bonus-ledger-header-styles'
+import { CustomImage, CustomText, Tooltip } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
+
+import { styles } from './bonus-ledger-header-styles'
 
 const customProps = {
   dropDownHeight: 59,
@@ -16,7 +17,7 @@ export const LedgerHeader = ({ withColumnHeader }) => {
   const renderPopover = (renderText: string) => {
     return (
       <View>
-        <Text style={styles.PopoverContent}>{renderText}</Text>
+        <CustomText style={styles.PopoverContent}>{renderText}</CustomText>
       </View>
     )
   }
@@ -26,7 +27,7 @@ export const LedgerHeader = ({ withColumnHeader }) => {
       <View style={styles.TitleContentContainer}>
         <View style={styles.TitleContainer}>
           <CustomImage source={images['bonus_ledger_header_icon']} style={styles.HeaderImage} />
-          <Text style={styles.HeaderTitle}>Bonus Ledger</Text>
+          <CustomText style={styles.HeaderTitle}>Bonus Ledger</CustomText>
         </View>
         <Tooltip
           skipAndroidStatusBar={true}
@@ -51,20 +52,20 @@ export const LedgerHeader = ({ withColumnHeader }) => {
             <View style={styles.HeaderGameTypeContainer}>
               <View style={styles.GameTypeContentContainer}>
                 <CustomImage source={images['casino_chip']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-                <Text style={styles.LedgerHeaderText}>Game Type</Text>
+                <CustomText style={styles.LedgerHeaderText}>Game Type</CustomText>
               </View>
             </View>
             <View style={styles.GeneralLedgerHeader}>
               <CustomImage source={images['blinds']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-              <Text style={styles.LedgerHeaderText}>Blinds</Text>
+              <CustomText style={styles.LedgerHeaderText}>Blinds</CustomText>
             </View>
             <View style={styles.GeneralLedgerHeader}>
               <CustomImage source={images['money']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-              <Text style={styles.LedgerHeaderText}>Total Buy-in</Text>
+              <CustomText style={styles.LedgerHeaderText}>Total Buy-in</CustomText>
             </View>
             <View style={styles.GeneralLedgerHeader}>
               <CustomImage source={images['released']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-              <Text style={styles.LedgerHeaderText}>Released</Text>
+              <CustomText style={styles.LedgerHeaderText}>Released</CustomText>
             </View>
           </View>
           <View style={styles.Divider} />

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Image, ScrollView, Text, View } from 'react-native'
+import { Image, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, ScreenHeader, Button, CustomImage } from '@components'
+import { LoadProgress, ScreenHeader, Button, CustomImage, CustomText } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -215,24 +215,24 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
           <View style={styles.imageContainer}>
             <Image style={styles.Image} source={require('./assets/kyc.png')} resizeMode='cover' />
           </View>
-          <Text style={styles.KycStatusText}>KYC STATUS - {
-            <Text style={[styles.KycStatusText, { color: kycRemainingSteps.kycStepStatus === 'success' ? colors.palette.green65 : colors.palette.yellow03 }]}>{kycRemainingSteps.kycStepStatus.toUpperCase()}</Text>}</Text>
+          <CustomText style={styles.KycStatusText}>KYC STATUS - {
+            <CustomText style={[styles.KycStatusText, { color: kycRemainingSteps.kycStepStatus === 'success' ? colors.palette.green65 : colors.palette.yellow03 }]}>{kycRemainingSteps.kycStepStatus.toUpperCase()}</CustomText>}</CustomText>
           <View style={styles.TopIconContainer}>
             {
               kycStatusList.map((item, index) => <React.Fragment key={item.StatusKey}>
                 <View style={styles.IconContainer}>
-                  <Text style={styles.KycSteps}>{item.StatusStep}</Text>
+                  <CustomText style={styles.KycSteps}>{item.StatusStep}</CustomText>
                   <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{<CustomImage source={item.StatusIcon} height={40} width={40}/>}</View>
-                  <Text style={styles.IconText}>{item.StatusText}</Text>
-                  <Text style={styles.IconSubText}>{getStatus(index)}</Text>
+                  <CustomText style={styles.IconText}>{item.StatusText}</CustomText>
+                  <CustomText style={styles.IconSubText}>{getStatus(index)}</CustomText>
                 </View>
                 {index < 2 &&
                 <>
                   {item.StatusSubText
                     ? <View style={[styles.IconDivider, { borderColor: item.StatusSubText ? colors.palette.green22 : colors.palette.grey }]} />
                     : <View style={styles.Dashed}>
-                      <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - -
-                        - - - - - - - - - - - - - -</Text>
+                      <CustomText ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - -
+                        - - - - - - - - - - - - - -</CustomText>
                     </View>
                   }
                 </>
@@ -240,7 +240,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
             }
           </View>
           <View style={styles.ChangeButtonContainer}>
-            <Text style={styles.KycStatusErrorMessage}>{remainingSteps !== 0 && kycRemainingSteps.message}</Text>
+            <CustomText style={styles.KycStatusErrorMessage}>{remainingSteps !== 0 && kycRemainingSteps.message}</CustomText>
             <Button
               title={kycButton.text}
               type='solid'
@@ -254,9 +254,9 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
             />
           </View>
           <View style={styles.KycFallBack}>
-            <Text style={styles.KycFallBackText} numberOfLines={2}>
+            <CustomText style={styles.KycFallBackText} numberOfLines={2}>
               {kycRemainingSteps.invoidFail && `${translate('accountApi.kycFallback')}`}
-            </Text>
+            </CustomText>
           </View>
 
           <View style={styles.ContactInfoButtonContainer}>
