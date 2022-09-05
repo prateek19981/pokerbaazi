@@ -221,7 +221,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         Logger.log(`PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
         // Initialize points and blocks.
-        points.initialize(gameState?.gameNumberOfSeats, gameState?.gameNumberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(gameState?.gameNumberOfSeats, gameState?.gameNumberOfCards, PERIMETER_POINTS_COUNT, table?.isTableAllInFold)
 
         // Set player seat rotation.
         // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0

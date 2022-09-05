@@ -72,8 +72,8 @@ export const PokerSetTables = observer(() => {
     } else if (event === 'zoom-go-to-table') {
       try {
         const { zoomTable } = data
-        const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
-
+        const alreadyOpenTable = zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
+          : store.PokerTables.openTables.find(table => table.roomId === zoomTable.roomId)
         Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
         if (alreadyOpenTable) {
