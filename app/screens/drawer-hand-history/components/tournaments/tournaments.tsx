@@ -70,18 +70,13 @@ export const TournamentHandHistory = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const store = useStores()
   const navigation = useNavigation()
-  const {
-    tournamentGameTableHistoryList,
-    isTableHistoryLoading,
-    totalRecords,
-    gameType,
-    isTableHistoryAppending,
-    selectedFilter,
-  } = store.GamingHistoryStore
+
+  const { tournamentGameTableHistoryList, isTableHistoryLoading, totalRecords, gameType, isTableHistoryAppending, selectedFilter } = store.GamingHistoryStore
+
+  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -129,7 +124,7 @@ export const TournamentHandHistory = observer(() => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
-  const listEmptyComponent = () => (
+  const ListEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
       actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
@@ -158,7 +153,7 @@ export const TournamentHandHistory = observer(() => {
             onEndReached={onEndReached}
             onEndReachedThreshold={0.5}
             getItemLayout={getItemLayout}
-            ListEmptyComponent={listEmptyComponent}
+            ListEmptyComponent={ListEmptyComponent}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
                 ? (

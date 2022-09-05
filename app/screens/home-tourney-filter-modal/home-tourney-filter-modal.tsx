@@ -37,8 +37,8 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
   }
 
   const onClear = useRef(() => {
-    onModalClose?.()
     store.HomeTourneysListStore.filterDetails.resetFilter()
+    setForm(cloneDeep(filter))
   }).current
 
   const getNumSelectedFilters = (options = []) => {

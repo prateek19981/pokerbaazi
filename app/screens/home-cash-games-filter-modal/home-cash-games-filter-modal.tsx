@@ -69,8 +69,8 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
   }
 
   const onClear = useRef(() => {
-    onModalClose?.()
     store.HomeCashGamesGroupsStore.filterDetails.resetFilter()
+    setForm(cloneDeep(filter))
   }).current
 
   const getNumSelectedFilters = (options = []) => {

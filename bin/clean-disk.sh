@@ -31,17 +31,5 @@ eval "rm -rf "$(brew --cache)""
 echo -e " - Cleaning pods cache"
 eval "pod cache clean --all"
 
-
-
-echo -e " - Cleaning ios build"
-eval "rm -rf ios/build"
-
-echo -e " - Cleaning gradle"
-eval "rm -rf android/.gradle"
-
-echo -e " - Cleaning android build"
-eval "rm -rf android/app/build"
-eval "rm -rf android/build"
-
 echo "${bold}${yellow}"
 echo "Cleaning complete!"

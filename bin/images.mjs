@@ -73,11 +73,8 @@ async function enquireImageDetails() {
       name: 'imagePath',
       message: 'What is the path of the image parent directory',
       validate: async (value) => {
-        console.log(1, value)
         value = value.trim()
-        console.log(2, value)
         if (fs.existsSync(value)) {
-          console.log(3, value)
           console.log('')
           console.log('')
           console.log(chalk.red.bold('Following files will be converted'))

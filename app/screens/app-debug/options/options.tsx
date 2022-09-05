@@ -22,7 +22,7 @@ export const Options = observer(() => {
   const toggleStyle = useAnimatedStyle(() => {
     return {
       transform: [
-        { translateY: optionsOpenState.value ? -11 : 0 },
+        { translateY: optionsOpenState.value ? 0 : -11 },
         { rotate: '45deg' },
       ]
     }
