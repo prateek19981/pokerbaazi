@@ -1,21 +1,19 @@
 import React, { useRef } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
-import { makeStyles } from './header-school-learning-button.styles'
+import { ActivityIndicator, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { Device, images } from '@utils'
 import { useTheme, Icon } from '@theme'
-import { useNavigation } from '@react-navigation/native'
-import { CustomImage } from '../custom-image'
-import { Tooltip } from '../tooltip'
-import { config } from '@config'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { translate } from '@translate'
 
-interface HeaderSchoolLearningButtonProps {
-}
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Tooltip } from '../tooltip'
 
-export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningButtonProps) => {
+import { makeStyles } from './header-school-learning-button.styles'
+
+export const HeaderSchoolLearningButton = observer(() => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
   const audienceRef = useRef(null)
@@ -43,18 +41,21 @@ export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningB
         {
           individualStatus.map((item, index) => <React.Fragment key={item.badgeName}>
             <View style={styles.IconContainer}>
-              <CustomTouchableOpacity disabled={item.ratio === '0 / 0' || item.status === 0} onPress={() => { audienceRef.current = true
-                typeRef.current = item.badgeName
-                tooltipToggle()
-              }}
-                style={styles.Icon}>
+              <CustomTouchableOpacity
+                disabled={item.ratio === '0 / 0' || item.status === 0}
+                onPress={() => { audienceRef.current = true
+                  typeRef.current = item.badgeName
+                  tooltipToggle()
+                }}
+                style={styles.Icon}
+              >
                 <CustomImage style={{ opacity: item.status === 2 ? 0.5 : null, backgroundColor: colors.transparent }} source={getRenderIcon(item.badgeName, item.status)} height={48.96} width={59} resizeMode={'contain'}/>
               </CustomTouchableOpacity>
-              <Text style={[styles.IconText, styles.MT8]}>{item.badgeName}</Text>
-              <Text style={styles.IconText}>{translate('pokerSchoolStatic.baazigar')}</Text>
+              <CustomText style={[styles.IconText, styles.MT8]}>{item.badgeName}</CustomText>
+              <CustomText style={styles.IconText}>{translate('pokerSchoolStatic.baazigar')}</CustomText>
               <View style={styles.CourseRatioText}>
                 {(item.status !== 0) && <><Icon name={'course-icon'} size={14.67} />
-                <Text style={styles.IconSubText}>{item.ratio.replace(/\s+/g, '')} {translate('pokerSchoolStatic.course')}</Text></>}
+                <CustomText style={styles.IconSubText}>{item.ratio.replace(/\s+/g, '')} {translate('pokerSchoolStatic.course')}</CustomText></>}
               </View>
             </View>
             {index < 2 &&
@@ -62,8 +63,8 @@ export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningB
                 {item.StatusSubText
                   ? <View style={[styles.IconDivider, { borderColor: item.StatusSubText ? colors.palette.green22 : colors.palette.grey }]} />
                   : <View style={styles.Dashed}>
-                    <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-                      - - - - - - - - - - - - - - </Text>
+                    <CustomText ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+                      - - - - - - - - - - - - - - </CustomText>
                   </View>
                 }
               </>
@@ -80,9 +81,9 @@ export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningB
             tooltipToggle()
           }}
         >
-          <Text style={styles.StartButtonText}>{translate('pokerSchoolStatic.startCourse')}</Text>
+          <CustomText style={styles.StartButtonText}>{translate('pokerSchoolStatic.startCourse')}</CustomText>
         </CustomTouchableOpacity>
-        <Text style={styles.StartCourseNoteText}>{translate('pokerSchoolStatic.startToEarnBadge')}</Text>
+        <CustomText style={styles.StartCourseNoteText}>{translate('pokerSchoolStatic.startToEarnBadge')}</CustomText>
       </View>}
     </View>
   )
@@ -110,7 +111,7 @@ export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningB
         >
           <View style={styles.HeaderTooltipContainer}>
             {currentStatus[0] !== 'Start Learning' && <CustomImage source={images['image_' + currentStatus[0]?.badgeName + '_inactive']} height={24} width={24} />}
-            <Text style={styles.HeaderTooltipButtonText}>{currentStatus[0]?.ratio ? `${currentStatus[0]?.ratio?.replace(/\s+/g, '')}` + " " + `${translate('pokerSchoolStatic.courses')}` : currentStatus[0]}</Text>
+            <CustomText style={styles.HeaderTooltipButtonText}>{currentStatus[0]?.ratio ? `${currentStatus[0]?.ratio?.replace(/\s+/g, '')}` + " " + `${translate('pokerSchoolStatic.courses')}` : currentStatus[0]}</CustomText>
           </View>
         </Tooltip>) : (
           <View style={styles.LoaderContainer}>

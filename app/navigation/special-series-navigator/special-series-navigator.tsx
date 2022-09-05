@@ -1,12 +1,14 @@
 import React, { useCallback } from 'react'
-import * as styles from '../app-navigator/app-navigator.styles'
-import { IconFooter } from '@components'
-import { Text } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+
+import { CustomText, IconFooter } from '@components'
+
 import { Info } from '../../screens/poker-special-series/info/info'
 import { Leaderboard } from '../../screens/poker-special-series/leaderboard/leaderboard'
 import { Offers } from '../../screens/poker-special-series/offers/offers'
 import { Schedule } from '../../screens/poker-special-series/schedule/schedule'
+
+import * as styles from '../app-navigator/app-navigator.styles'
 
 const SpecialSeriesTabs = createBottomTabNavigator()
 
@@ -31,7 +33,7 @@ export const SpecialSeriesTabsNavigator: React.FunctionComponent<SpecialSeriesTa
     })
     return {
       tabBarIcon: ({ focused }) => <IconFooter icon={icon} active={focused} />,
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarShowLabel: true,
     }
   }, [])

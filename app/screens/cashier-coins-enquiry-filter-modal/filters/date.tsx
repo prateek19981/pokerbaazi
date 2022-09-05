@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CustomTouchableOpacity, RNDateTimePickerModal, Text } from '@components'
+import { CustomText, CustomTouchableOpacity, RNDateTimePickerModal } from '@components'
 import { DATE_FORMAT, Device, formatDate } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -45,15 +45,15 @@ export const DateFilter = () => {
   return (
     <View style={styles.DateFilterScreenContainer}>
 
-      <Text style={styles.DateFromText}>From</Text>
+      <CustomText style={styles.DateFromText}>From</CustomText>
       <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.START_DATE)}>
-        <Text style={styles.DateText}>{formatDate(startDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+        <CustomText style={styles.DateText}>{formatDate(startDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
         <Icon name={'calendar'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
       </CustomTouchableOpacity>
 
-      <Text style={styles.DateToText}>To</Text>
+      <CustomText style={styles.DateToText}>To</CustomText>
       <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.END_DATE)}>
-        <Text style={styles.DateText}>{formatDate(endDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+        <CustomText style={styles.DateText}>{formatDate(endDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
         <Icon name={'calendar'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
       </CustomTouchableOpacity>
 

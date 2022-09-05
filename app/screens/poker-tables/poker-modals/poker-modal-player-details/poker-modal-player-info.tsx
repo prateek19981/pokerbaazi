@@ -1,17 +1,17 @@
 import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ScrollView, Text, TextInput, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity } from '@components'
+import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity, CustomText, CustomTextInput } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, FlatList, formatDate, getAvatarIcon, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/allin-or-fold-circular-stats'
+import { EmojiPreset } from './poker-modal-player-details.presets'
 
 import { styles } from './poker-modal-player-details.styles'
-import { EmojiPreset } from './poker-modal-player-details.presets'
 
 interface PlayerInfoProps {
   hideModal: any
@@ -322,7 +322,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
 
   const infoField = useRef((fieldName) => (
       <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress(fieldName) }}>
-        <Text style={styles.CategoryText}>{fieldName}</Text>
+        <CustomText style={styles.CategoryText}>{fieldName}</CustomText>
         <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} />
       </CustomTouchableOpacity>
   )).current
@@ -336,7 +336,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
               statsData.map((item) => (
               <Fragment key={item.title}>
                 <View style={styles.SeparateStatView} key={item.title}>
-                  <TextInput ref={item.ref}
+                  <CustomTextInput ref={item.ref}
                     style={styles.PercentageText}
                     editable={false}
                     underlineColorAndroid={null}
@@ -556,16 +556,16 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
       <View style={styles.ProgressBarContainer}>
         <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
           <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
-          <Text style={styles.OrangeProgressBarText}>WTSD</Text>
+          <CustomText style={styles.OrangeProgressBarText}>WTSD</CustomText>
         </CustomTouchableOpacity>
         <ProgressBar ref={showDownProgressRef}/>
         <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
-          <Text style={styles.BlueProgressBarText}>WSD</Text>
+          <CustomText style={styles.BlueProgressBarText}>WSD</CustomText>
           <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
         </CustomTouchableOpacity>
         <View style={styles.ShowDownProgressContainer}>
-          <TextInput ref={wentToShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
-          <TextInput ref={wonShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={wentToShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={wonShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
         </View>
       </View>
   )).current
@@ -580,153 +580,153 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     ]
 
     return (
-        <>
-          <View ref={tabBarRef} style={styles.TabContainer}>
-            {
-              tabs.map((tab, index) => {
-                return (
-                  <CustomTouchableOpacity onPress={() => onTabChange(index)} key={tab} style={styles.TabLabelContainer}>
-                    <View style={styles.TabLabelContainer}>
-                      <Text style={styles.TabLabelText}>{tab}</Text>
-                    </View>
-                    <View ref={tabRef[index]} style={styles.ActiveTabIndicator} />
-                  </CustomTouchableOpacity>
-                )
-              })
-            }
-          </View>
-          <View ref={allInFoldStatRef}>
-            <AllinOrFoldCircularStats stats={staticStats} />
-          </View>
-          <View ref={gameStatTabRef} style={styles.StatisticContainer}>
-            <StatsRow/>
-            <ShowDownProgress/>
-          </View>
-          <View ref={tournamentStatTabRef} style={styles.TournamentStatisticContainer}>
-            {
-              tournamentStats.map((row, rowIndex) => {
-                return (
-                  <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
-                    {
-                      row.map((item, index) => {
-                        return (
-                          <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
-                            <CustomImage source={images[item.image]} style={styles.StatsImage} />
-                            <TextInput
-                              ref={item.ref}
-                              style={styles.PercentageText}
-                              editable={false}
-                              underlineColorAndroid={null}
-                              defaultValue={'0'}
-                            />
-                            <Text style={styles.CategoryText}>{item.title}</Text>
-                          </View>
-                        )
-                      })
-                    }
+      <>
+        <View ref={tabBarRef} style={styles.TabContainer}>
+          {
+            tabs.map((tab, index) => {
+              return (
+                <CustomTouchableOpacity onPress={() => onTabChange(index)} key={tab} style={styles.TabLabelContainer}>
+                  <View style={styles.TabLabelContainer}>
+                    <CustomText style={styles.TabLabelText}>{tab}</CustomText>
                   </View>
-                )
-              })
-            }
-          </View>
-          <ScrollView ref={tournamentTopScoresTabRef} style={styles.TournamentTopScoresContainer}>
-            {
-              tournamentTopScores.map((row, rowIndex) => {
-                return (
-                  <View ref={row.ref} style={styles.TournamentScoreContainer} key={`top-score${rowIndex}`}>
-                    <View style={styles.TournamentScoreNameDateContainer}>
-                      <TextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
-                        underlineColorAndroid={null}
-                        defaultValue={'-'}/>
-                      <TextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
-                        underlineColorAndroid={null}
-                        defaultValue={'-'}/>
-                    </View>
-                    <View style={styles.TournamentScorePrizeContainer}>
-                      <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
-                      <TextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                    </View>
-                    <View style={styles.TournamentRankContainer}>
-                      <TextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                      <Text style={styles.TournamentRankLabelText}>Rank</Text>
-                    </View>
+                  <View ref={tabRef[index]} style={styles.ActiveTabIndicator} />
+                </CustomTouchableOpacity>
+              )
+            })
+          }
+        </View>
+        <View ref={allInFoldStatRef}>
+          <AllinOrFoldCircularStats stats={staticStats} />
+        </View>
+        <View ref={gameStatTabRef} style={styles.StatisticContainer}>
+          <StatsRow/>
+          <ShowDownProgress/>
+        </View>
+        <View ref={tournamentStatTabRef} style={styles.TournamentStatisticContainer}>
+          {
+            tournamentStats.map((row, rowIndex) => {
+              return (
+                <View key={rowIndex} style={[styles.InfoDataRowWrapper, rowIndex !== 0 && styles.TopBorder]}>
+                  {
+                    row.map((item, index) => {
+                      return (
+                        <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
+                          <CustomImage source={images[item.image]} style={styles.StatsImage} />
+                          <CustomTextInput
+                            ref={item.ref}
+                            style={styles.PercentageText}
+                            editable={false}
+                            underlineColorAndroid={null}
+                            defaultValue={'0'}
+                          />
+                          <CustomText style={styles.CategoryText}>{item.title}</CustomText>
+                        </View>
+                      )
+                    })
+                  }
+                </View>
+              )
+            })
+          }
+        </View>
+        <ScrollView ref={tournamentTopScoresTabRef} style={styles.TournamentTopScoresContainer}>
+          {
+            tournamentTopScores.map((row, rowIndex) => {
+              return (
+                <View ref={row.ref} style={styles.TournamentScoreContainer} key={`top-score${rowIndex}`}>
+                  <View style={styles.TournamentScoreNameDateContainer}>
+                    <CustomTextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
+                      underlineColorAndroid={null}
+                      defaultValue={'-'}/>
+                    <CustomTextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
+                      underlineColorAndroid={null}
+                      defaultValue={'-'}/>
                   </View>
-                )
-              })
-            }
-          </ScrollView>
-          <ScrollView ref={tournamentRecentsTabRef} style={styles.TournamentRecentScoresContainer}>
-            {
-              tournamentRecentScores.map((row, rowIndex) => {
-                return (
-                  <View ref={row.ref} style={styles.TournamentScoreContainer} key={`recent-score${rowIndex}`}>
-                    <View style={styles.TournamentScoreNameDateContainer}>
-                      <TextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
-                        underlineColorAndroid={null}
-                        defaultValue={'-'}/>
-                      <TextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
-                        underlineColorAndroid={null}
-                        defaultValue={'-'}/>
-                    </View>
-                    <View style={styles.TournamentScorePrizeContainer}>
-                      <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
-                      <TextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                    </View>
-                    <View style={styles.TournamentRankContainer}>
-                      <TextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                      <Text style={styles.TournamentRankLabelText}>Rank</Text>
-                    </View>
+                  <View style={styles.TournamentScorePrizeContainer}>
+                    <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                    <CustomTextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
                   </View>
-                )
-              })
-            }
-          </ScrollView>
-        </>
+                  <View style={styles.TournamentRankContainer}>
+                    <CustomTextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
+                    <CustomText style={styles.TournamentRankLabelText}>Rank</CustomText>
+                  </View>
+                </View>
+              )
+            })
+          }
+        </ScrollView>
+        <ScrollView ref={tournamentRecentsTabRef} style={styles.TournamentRecentScoresContainer}>
+          {
+            tournamentRecentScores.map((row, rowIndex) => {
+              return (
+                <View ref={row.ref} style={styles.TournamentScoreContainer} key={`recent-score${rowIndex}`}>
+                  <View style={styles.TournamentScoreNameDateContainer}>
+                    <CustomTextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
+                      underlineColorAndroid={null}
+                      defaultValue={'-'}/>
+                    <CustomTextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
+                      underlineColorAndroid={null}
+                      defaultValue={'-'}/>
+                  </View>
+                  <View style={styles.TournamentScorePrizeContainer}>
+                    <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                    <CustomTextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
+                  </View>
+                  <View style={styles.TournamentRankContainer}>
+                    <CustomTextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
+                    <CustomText style={styles.TournamentRankLabelText}>Rank</CustomText>
+                  </View>
+                </View>
+              )
+            })
+          }
+        </ScrollView>
+      </>
     )
   }).current
 
   const renderThrowingObjectItem = useRef(({ item }) => {
     return (
-        <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
-          <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
-        </CustomTouchableOpacity>
+      <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
+        <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
+      </CustomTouchableOpacity>
     )
   }).current
 
   const ThrowingObjects = () => {
     return (
-        <>
-          <FlatList
-            horizontal={true}
-            data={throwingObjects}
-            renderItem={renderThrowingObjectItem}
-            keyExtractor={item => `${item.id}`}
-            showsHorizontalScrollIndicator={false}
-          />
-        </>
+      <>
+        <FlatList
+          horizontal={true}
+          data={throwingObjects}
+          renderItem={renderThrowingObjectItem}
+          keyExtractor={item => `${item.id}`}
+          showsHorizontalScrollIndicator={false}
+        />
+      </>
     )
   }
 
   const OpponentDetails = useRef(() => (
-        <View style={styles.NotesContainer}>
-          <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
-            <CustomTouchableOpacity onPress={editPlayerNotes} activeOpacity={1}>
-              <TextInput
-                pointerEvents={'none'}
-                editable={false}
-                ref={playerNoteTextRef}
-                style={styles.NotesPlaceholder}
-                placeholder={translate('pokerTable.typePlayerNotes')}
-                placeholderTextColor={colors.palette.grey83}
-                underlineColorAndroid={null}
-                multiline={true}
-                textAlignVertical={'top'}
-              />
-            </CustomTouchableOpacity>
-          </ScrollView>
-          <ColorTags/>
-          <Text style={styles.StaticText}>{translate('pokerTable.colorTagPlayer')}</Text>
-        </View>
+    <View style={styles.NotesContainer}>
+      <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
+        <CustomTouchableOpacity onPress={editPlayerNotes} activeOpacity={1}>
+          <CustomTextInput
+            pointerEvents={'none'}
+            editable={false}
+            ref={playerNoteTextRef}
+            style={styles.NotesPlaceholder}
+            placeholder={translate('pokerTable.typePlayerNotes')}
+            placeholderTextColor={colors.palette.grey83}
+            underlineColorAndroid={null}
+            multiline={true}
+            textAlignVertical={'top'}
+          />
+        </CustomTouchableOpacity>
+      </ScrollView>
+      <ColorTags/>
+      <CustomText style={styles.StaticText}>{translate('pokerTable.colorTagPlayer')}</CustomText>
+    </View>
   )).current
 
   const renderItem = useRef(({ item }) => {
@@ -740,7 +740,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const EmojiListEmptyComponent = () => {
     return (
       <View style={styles.EmojiListEmptyContainer}>
-        <Text style={styles.ComingSoon}>New Emoji's Coming Soon</Text>
+        <CustomText style={styles.ComingSoon}>New Emoji's Coming Soon</CustomText>
       </View>
     )
   }
@@ -827,17 +827,17 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             <View style={styles.UserDetailView}>
               <View style={styles.UserNameLevelContainer}>
                 <View style={styles.InnerContainer}>
-                  <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
-                  <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
+                  <CustomTextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                  <CustomTextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
                 </View>
-                <TextInput ref={userLocationRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                <CustomTextInput ref={userLocationRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
               </View>
               <View style={styles.DeviceDetailContainer}>
                 <View style={styles.InnerContainer}>
-                  <TextInput ref={stakeRef} style={[styles.UserDetailText, styles.StakeText]} editable={false} underlineColorAndroid={null} />
-                  <TextInput ref={stakeInBBRef} style={[styles.UserGroupText, styles.StakeInBBText]} editable={false} underlineColorAndroid={null} />
+                  <CustomTextInput ref={stakeRef} style={[styles.UserDetailText, styles.StakeText]} editable={false} underlineColorAndroid={null} />
+                  <CustomTextInput ref={stakeInBBRef} style={[styles.UserGroupText, styles.StakeInBBText]} editable={false} underlineColorAndroid={null} />
                 </View>
-                <TextInput ref={userDeviceRef} style={styles.DeviceText} editable={false} underlineColorAndroid={null}/>
+                <CustomTextInput ref={userDeviceRef} style={styles.DeviceText} editable={false} underlineColorAndroid={null}/>
               </View>
             </View>
           </View>

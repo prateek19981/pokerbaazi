@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 
 import IncreaseLimitIcon from '../../assets/decrease-limit-popup.svg'
 
@@ -48,11 +48,11 @@ export const Modal = memo(forwardRef((props: ModalProps, ref) => {
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
-            <Text style={styles.TitleText}>{textObj.current.title}</Text>
-            <Text style={styles.InfoText}>{textObj.current.info}</Text>
-            {textObj.current.note && <Text style={styles.NoteText}>{textObj.current.note}</Text>}
+            <CustomText style={styles.TitleText}>{textObj.current.title}</CustomText>
+            <CustomText style={styles.InfoText}>{textObj.current.info}</CustomText>
+            {textObj.current.note && <CustomText style={styles.NoteText}>{textObj.current.note}</CustomText>}
             <CustomTouchableOpacity onPress={onSubmit.current} style={styles.ButtonContainer}>
-              <Text style={styles.ButtonText}>{textObj.current.button}</Text>
+              <CustomText style={styles.ButtonText}>{textObj.current.button}</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>

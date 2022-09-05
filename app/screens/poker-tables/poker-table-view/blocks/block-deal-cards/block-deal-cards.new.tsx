@@ -1,7 +1,7 @@
 import React, { forwardRef, FunctionComponent, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, TextInput } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomAnimatedTextInput, CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, images, isNumber } from '@utils'
 
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
@@ -11,8 +11,6 @@ import { distanceToTable, perspective, scaleRatio } from '../block-open-cards/bl
 import { colors } from '@theme'
 
 const formatCardNo = (index) => `showCardNo${index + 1}`
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   const {
@@ -208,11 +206,11 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   return (
     <>
       {showPercentage
-        ? <AnimatedTextInput
-          ref={percentageRef}
-          style={[styles.Input, anim.percentage]}
-          editable={false}
-          underlineColorAndroid={null}
+        ? <CustomAnimatedTextInput
+            ref={percentageRef}
+            style={[styles.Input, anim.percentage]}
+            editable={false}
+            underlineColorAndroid={null}
         />
         : null}
       <Animated.View style={[styles.Container, anim.card]}>

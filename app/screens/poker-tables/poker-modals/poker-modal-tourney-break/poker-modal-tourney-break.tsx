@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, View } from 'react-native'
+import { View } from 'react-native'
 
-import { SwipeModal, Timer } from '@components'
+import { CustomTextInput, SwipeModal, Timer } from '@components'
 import { colors, Icon } from '@theme'
 
 import { styles } from './poker-modal-tourney-break.styles'
@@ -13,7 +13,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   const breakModalRef = useRef(null)
   const timerRef = useRef(null)
 
-  const headerRef = useRef<TextInput>(null)
+  const headerRef = useRef(null)
   const modalContainerRef = useRef<View>(null)
 
   const hide = () => {
@@ -58,7 +58,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
           <View style={styles.BreakModal}>
             <View style={styles.BreakContainer}>
               <Icon name={'table-break'} size={16} color={colors.palette.white} />
-              <TextInput ref={headerRef} style={styles.BreakLabel} editable={false} underlineColorAndroid={null}/>
+              <CustomTextInput ref={headerRef} style={styles.BreakLabel} editable={false} underlineColorAndroid={null}/>
             </View>
             <Timer ref={timerRef} onTimeFinish={hide}/>
           </View>

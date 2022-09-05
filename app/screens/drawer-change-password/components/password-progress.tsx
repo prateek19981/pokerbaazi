@@ -1,7 +1,7 @@
 import React, { memo, useEffect } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { ProgressBar } from '@components'
+import { CustomText, ProgressBar } from '@components'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules } from '@utils'
 import { useTheme } from '@theme'
 
@@ -55,12 +55,9 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
   return (
     <View style={styles.PasswordStrengthContainer}>
       <View style={styles.PasswordStrengthProgressMeter}>
-        <Text style={{
-          ...styles.PasswordStrengthStatus,
-          color: getPasswordStatusStyle(passwordStrength.status),
-        }}>
+        <CustomText style={[styles.PasswordStrengthStatus, { color: getPasswordStatusStyle(passwordStrength.status) }]}>
           {passwordStrength.status}
-        </Text>
+        </CustomText>
         <ProgressBar style={styles.PasswordStrengthProgress}
           width={Device.windowWidth * 0.75}
           progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
@@ -70,22 +67,12 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
         {passwordStrengthChar.map(item => {
           return (
             <View key={item.header}>
-              <Text
-                style={[
-                  styles.ContentPasswordHeader,
-                  { color: getPasswordStatusColor(item.flag) },
-                ]}
-              >
+              <CustomText style={[styles.ContentPasswordHeader, { color: getPasswordStatusColor(item.flag) }]}>
                 {item.symbol}
-              </Text>
-              <Text
-                style={[
-                  styles.ContentPasswordSymbol,
-                  { color: getPasswordStatusColor(item.flag) },
-                ]}
-              >
+              </CustomText>
+              <CustomText style={[styles.ContentPasswordSymbol, { color: getPasswordStatusColor(item.flag) }]}>
                 {item.header}
-              </Text>
+              </CustomText>
             </View>
           )
         })}

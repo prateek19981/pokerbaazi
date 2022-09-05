@@ -1,8 +1,8 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress, Button } from '@components'
+import { BetterInput, CardView, LoadProgress, Button, CustomText } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
@@ -145,7 +145,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
       <CardView style={styles.Form}>
         <View style={styles.CardTextContainer}>
           <BankCard />
-          <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
+          <CustomText style={styles.AccountDetails}>Enter your Bank Account Details</CustomText>
         </View>
         <View style={styles.InputContainer}>
           <BetterInput
@@ -207,12 +207,12 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
         </View>
       </CardView>
       <View style={styles.NoteTextView}>
-        <Text style={styles.NoteText}>
+        <CustomText style={styles.NoteText}>
           Note:{' '}
-          <Text style={styles.NoteText}>
+          <CustomText style={styles.NoteText}>
             Account holder name of the bank and the name mentioned in your profile should be the same
-          </Text>{' '}
-        </Text>
+          </CustomText>{' '}
+        </CustomText>
       </View>
     </>
   )
@@ -225,8 +225,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             <View style={styles.PanIconTextView}>
               <PanCard />
               <View style={styles.PanTextView}>
-                <Text style={styles.PanTextOne}>Your bank account is being verified</Text>
-                <Text style={styles.PanTextTwo}>Account No: {kycRemainingSteps.docDetails.bankDetails.accountNumber}</Text>
+                <CustomText style={styles.PanTextOne}>Your bank account is being verified</CustomText>
+                <CustomText style={styles.PanTextTwo}>Account No: {kycRemainingSteps.docDetails.bankDetails.accountNumber}</CustomText>
               </View>
             </View>
             <UnderProcess />
@@ -243,34 +243,34 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
           <View style={styles.VerifyCardTextContainer}>
             <View style={styles.VerifyCardTextView}>
               <BankCard />
-              <Text style={styles.AccountDetails}>Bank Account Details</Text>
+              <CustomText style={styles.AccountDetails}>Bank Account Details</CustomText>
             </View>
             <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} />
           </View>
 
           <View style={styles.BankAccountDetailsContainer}>
             <View>
-              <Text style={styles.BankAccountDetailsTextOne}>Account Number</Text>
-              <Text style={styles.BankAccountDetailsTextTwo}>{account.accountNumber}</Text>
+              <CustomText style={styles.BankAccountDetailsTextOne}>Account Number</CustomText>
+              <CustomText style={styles.BankAccountDetailsTextTwo}>{account.accountNumber}</CustomText>
             </View>
             <View style={styles.IfscView}>
-              <Text style={styles.BankAccountDetailsTextOne}>IFSC</Text>
-              <Text style={styles.BankAccountDetailsTextTwo}>{account.ifscCode}</Text>
+              <CustomText style={styles.BankAccountDetailsTextOne}>IFSC</CustomText>
+              <CustomText style={styles.BankAccountDetailsTextTwo}>{account.ifscCode}</CustomText>
             </View>
             <View style={styles.BankNameView}>
-              <Text style={styles.BankAccountDetailsTextOne}>Bank Name</Text>
-              <Text style={styles.BankAccountDetailsTextTwo}>{account.bankName}</Text>
+              <CustomText style={styles.BankAccountDetailsTextOne}>Bank Name</CustomText>
+              <CustomText style={styles.BankAccountDetailsTextTwo}>{account.bankName}</CustomText>
             </View>
           </View>
         </CardView>
 
         <View style={styles.NoteContainer}>
           <View style={styles.NoteView}>
-            <Text style={styles.NoteText}>Note:</Text>
-            <Text style={styles.NoteContentText}>To change your bank details, kindly send in your new</Text>
+            <CustomText style={styles.NoteText}>Note:</CustomText>
+            <CustomText style={styles.NoteContentText}>To change your bank details, kindly send in your new</CustomText>
           </View>
-          <Text style={styles.NoteContentText}>bank details along with the cancelled cheque/passbook copy to</Text>
-          <Text style={styles.NoteContentText}>config.SUPPORT_CONFIG.EMAIL_ID</Text>
+          <CustomText style={styles.NoteContentText}>bank details along with the cancelled cheque/passbook copy to</CustomText>
+          <CustomText style={styles.NoteContentText}>config.SUPPORT_CONFIG.EMAIL_ID</CustomText>
         </View>
       </>
     )

@@ -1,12 +1,14 @@
 import React, { memo } from 'react'
-import { Text, View } from 'react-native'
-import { styles } from './list-item.styles'
-import { CardView, CustomImage } from '@components'
-import { colors } from '@theme'
+import { View } from 'react-native'
+
+import { CardView, CustomImage, CustomText } from '@components'
 import { convertNumberToCommasKLC, getDate, getTime, images, CustomSvg } from '@utils'
+import { colors } from '@theme'
 
 import RibbonUpper from '../assets/ribbon-upper.svg'
 import RibbonLower from '../assets/ribbon-lower.svg'
+
+import { styles } from './list-item.styles'
 
 const ScheduleListItemComponent = props => {
   const {
@@ -28,39 +30,32 @@ const ScheduleListItemComponent = props => {
           <View style={styles.ContentPadding}>
             <CustomImage source={{ uri: icon }} style={styles.RibbonIcon} />
           </View>
-          <View style={[styles.MainContent, featured && { height: 58 }]}>
+          <View style={featured ? styles.MainContent : styles.MainContentFeatured}>
             <View>
-              <Text numberOfLines={2} style={[styles.ContentHeader, featured && styles.FeaturedCardHeaderText]}>
+              <CustomText numberOfLines={2} style={[styles.ContentHeader, featured && styles.FeaturedCardHeaderText]}>
                 {gameCardTitle}
-              </Text>
+              </CustomText>
             </View>
             {specialText.length > 0 && (
-              <Text style={[styles.SpecialText, featured && styles.FeaturedCardText]}>{specialText}</Text>
+              <CustomText style={[styles.SpecialText, featured && styles.FeaturedCardText]}>{specialText}</CustomText>
             )}
 
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyIn}>
-                <Text style={[styles.ContentText, styles.ContentLineHeight, featured && styles.FeaturedCardText]}>
+                <CustomText style={[styles.ContentText, styles.ContentLineHeight, featured && styles.FeaturedCardText]}>
                   Buy-in:
-                </Text>
+                </CustomText>
               </View>
               <View style={styles.BuyInWrapper}>
                 <CustomImage style={[styles.ContentIcon, styles.ContentIconPosition]} source={images['image_cash_games_buyIn_icon']} />
-                <Text
-                  style={[
-                    styles.ContentValue,
-                    styles.BuyInValue,
-                    styles.ContentLineHeight,
-                    featured && styles.FeaturedCardText,
-                  ]}
-                >
+                <CustomText style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight, featured && styles.FeaturedCardText]}>
                   {convertNumberToCommasKLC(buyInValue, true, false, true)}
-                </Text>
+                </CustomText>
               </View>
             </View>
           </View>
           <View style={[styles.TimeContent, styles.ContentPosition]}>
-            <Text style={[styles.ContentText, styles.CurrentDate, featured && styles.FeaturedCardText]}>{date}</Text>
+            <CustomText style={[styles.ContentText, styles.CurrentDate, featured && styles.FeaturedCardText]}>{date}</CustomText>
             <View style={[styles.ContentContainer, featured && styles.FeaturedTimeContainer]}>
               <CustomSvg.Svg style={styles.CurrentTimeGradient} height="20" width="45">
                 <CustomSvg.Defs>
@@ -68,7 +63,7 @@ const ScheduleListItemComponent = props => {
                     <CustomSvg.Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3" />
                     <CustomSvg.Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7" />
                   </CustomSvg.LinearGradient>
-                  <Text style={[styles.CurrentTime, featured && styles.FeaturedCardTimeText]}>{time}</Text>
+                  <CustomText style={[styles.CurrentTime, featured && styles.FeaturedCardTimeText]}>{time}</CustomText>
                 </CustomSvg.Defs>
                 <CustomSvg.Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)" />
               </CustomSvg.Svg>
@@ -81,7 +76,7 @@ const ScheduleListItemComponent = props => {
               <RibbonLower height={22} width={7} />
             </View>
             <RibbonUpper height={34} width={84} style={styles.RibbonShadow}/>
-            <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
+            <CustomText style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</CustomText>
           </View>
         )}
       </CardView>

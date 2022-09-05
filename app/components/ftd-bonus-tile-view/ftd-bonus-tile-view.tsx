@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text, ImageBackground } from 'react-native'
+import { View, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -9,8 +9,7 @@ import { config } from '@config'
 import { images } from '@utils'
 
 import { CardView } from '../card-view'
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { styles } from './ftd-bonus-tile-view-styles'
 
@@ -53,17 +52,19 @@ const BannerFooter = ({ config }) => {
     <View style={styles.TileFooter}>
       {
         buttons.leftButton
-          ? <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
-            <Text style={styles.NoWinningPlayEarnText}>{buttons.leftButton.title}</Text>
-            <ArrowIcon />
-          </CustomTouchableOpacity> : null
+          ? (
+            <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
+              <CustomText style={styles.NoWinningPlayEarnText}>{buttons.leftButton.title}</CustomText>
+              <ArrowIcon />
+            </CustomTouchableOpacity>
+            ) : null
       }
       {buttons.rightButton
         ? (
           <>
             <View style={styles.Divider} />
             <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
-              <Text style={styles.NoWinningPlayEarnText}>{buttons.rightButton.title}</Text>
+              <CustomText style={styles.NoWinningPlayEarnText}>{buttons.rightButton.title}</CustomText>
               <ArrowIcon />
             </CustomTouchableOpacity>
           </>
@@ -82,19 +83,15 @@ export const FTDBonusTileView = observer(() => {
     <View style={styles.ImageBgContentContainer}>
       <CustomImage resizeMode={'contain'} source={images['image_bonus']} style={styles.WinningHeaderIcon} />
       <View style={styles.WinningTitleContainer}>
-        <Text style={styles.TitleText}>Add Cash To Claim Bonus</Text>
-        <Text style={styles.WinningSubTitleText}>{ftdPromotionMsg}</Text>
+        <CustomText style={styles.TitleText}>Add Cash To Claim Bonus</CustomText>
+        <CustomText style={styles.WinningSubTitleText}>{ftdPromotionMsg}</CustomText>
       </View>
     </View>
   )
 
   return (
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
-      <ImageBackground
-        source={images['ftd_home_bg']}
-        style={styles.ImageBgStyle}
-        imageStyle={styles.ImageBgImageStyle}
-      >
+      <ImageBackground source={images['ftd_home_bg']} style={styles.ImageBgStyle} imageStyle={styles.ImageBgImageStyle}>
         <TileView />
       </ImageBackground>
       <BannerFooter config={() => buttonsConfig(ftdFeaturedCode)}/>

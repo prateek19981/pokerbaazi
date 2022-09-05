@@ -1,5 +1,5 @@
 import React from 'react'
-import { FlatList, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { FlatList, TouchableWithoutFeedback, View } from 'react-native'
 import { Picker } from '@react-native-picker/picker'
 
 import { Device } from '@utils'
@@ -7,7 +7,7 @@ import { colors } from '@theme'
 
 import { ReactNativeModal } from '../rn-modal/rn-modal'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { CustomPickerProps } from './custom-picker.props'
 import { styles } from './custom-picker.styles'
@@ -19,10 +19,8 @@ import { styles } from './custom-picker.styles'
 
 export const PickerText = ({ onPress, text, style = { pickerView: {}, pickerText: {} }, disabled = false }) => (
   <TouchableWithoutFeedback onPress={onPress} disabled={disabled}>
-    <View
-      style={[styles.PickerTextView, style.pickerView]}
-    >
-      <Text style={[styles.PickerText, style.pickerText]}>{text}</Text>
+    <View style={[styles.PickerTextView, style.pickerView]}>
+      <CustomText style={[styles.PickerText, style.pickerText]}>{text}</CustomText>
       <View style={styles.triangle} />
     </View>
   </TouchableWithoutFeedback>
@@ -36,9 +34,9 @@ const AndroidPicker = (props: CustomPickerProps) => {
         style={isSelected ? styles.SelectedItemContainerAndroid : styles.ItemContainerAndroid}
         onPress={() => onValueChange(item.value, index)}
       >
-        <Text style={[isSelected ? styles.SelectedItemLabelAndroid : styles.ItemLabelAndroid, pickerItemsStyle]}>
+        <CustomText style={[isSelected ? styles.SelectedItemLabelAndroid : styles.ItemLabelAndroid, pickerItemsStyle]}>
           {item.label}
-        </Text>
+        </CustomText>
       </CustomTouchableOpacity>
     )
   }
@@ -52,7 +50,7 @@ const AndroidPicker = (props: CustomPickerProps) => {
             pickerStyles,
             variableHeight ? styles.HeightContainerAndroid : {}
           ]}>
-          <Text style={[styles.PromptAndroid, promptStyles]}>{prompt}</Text>
+          <CustomText style={[styles.PromptAndroid, promptStyles]}>{prompt}</CustomText>
           <FlatList data={items} renderItem={renderPickerItem} keyExtractor={keyExtractor}/>
         </View>
       </ReactNativeModal>
@@ -76,12 +74,12 @@ const IOSPicker = (props: CustomPickerProps) => {
         containerStyle={styles.ModalContainer}
       >
         <View style={styles.IOSWrapper}>
-          <Text style={styles.IOSPromptText}>
+          <CustomText style={styles.IOSPromptText}>
             {prompt}
-          </Text>
-          <Text style={styles.IOSDoneText} onPress={onPress}>
+          </CustomText>
+          <CustomText style={styles.IOSDoneText} onPress={onPress}>
             {done}
-          </Text>
+          </CustomText>
         </View>
         <Picker {...props} style={styles.IosBackground}>
           {

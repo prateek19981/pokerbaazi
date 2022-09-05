@@ -1,25 +1,15 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Alert, Linking, ScrollView, Text, View } from 'react-native'
+import { Alert, Linking, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  IconAvatar,
-  ScreenHeader,
-  Switch,
-  PulsatingDot,
-} from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, PulsatingDot, ScreenHeader, Switch } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { config } from '@config'
-import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Biometrics, deeplinkNavigate, images, parseBool } from '@utils'
+import { Device, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, deeplinkNavigate, images, parseBool } from '@utils'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 
 interface AppSettingsMainProps {}
 
@@ -103,11 +93,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
               <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
             </View>
             <View style={styles.ProfileInformationContainer}>
-              <Text style={styles.UserNickName}>{userNickname}</Text>
-              <Text ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
+              <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
+              <CustomText ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
                 {helperText1}
-              </Text>
-              <Text style={styles.UserNickNameHelper}>Profile Information, Account Security</Text>
+              </CustomText>
+              <CustomText style={styles.UserNickNameHelper}>Profile Information, Account Security</CustomText>
             </View>
           </View>
           <View style={styles.ProfileArrowContainer}>
@@ -185,7 +175,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
             <View style={[styles.IconContainer, { backgroundColor: item.iconColor }]}>
               <CustomImage source={images[item.iconName]} style={styles.IconImage}/>
             </View>
-            <Text style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{title}</Text>
+            <CustomText style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{title}</CustomText>
           </View>
           {renderRightComponent(item)}
         </View>
@@ -233,7 +223,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
               onPress={openChatBot}
             >
               <Icon name={'more-help'} size={18} color={colors.palette.white} />
-              <Text style={styles.LabelNeedHelp}>Chat with us</Text>
+              <CustomText style={styles.LabelNeedHelp}>Chat with us</CustomText>
             </CustomTouchableOpacity>
           </CardView>
         ) : null

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { View, Text, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, KeyboardAvoidingView, Platform } from 'react-native'
 
-import { BetterInput, BonusTimer, Button, CardView, CustomImage, ScreenHeader } from '@components'
+import { BetterInput, BonusTimer, Button, CardView, CustomImage, CustomText, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 import { translate } from '@translate'
@@ -101,7 +101,7 @@ export const PostSignupBonus = (props: Props) => {
             />
           </View>
           <View style={styles.NoteContainer}>
-            <Text style={styles.NoteText}>Note: Code can be applied before <BonusTimer timer={timer} /></Text>
+            <CustomText style={styles.NoteText}>Note: Code can be applied before <BonusTimer timer={timer} /></CustomText>
           </View>
         </CardView>
         <View style={styles.ImageContainer}>

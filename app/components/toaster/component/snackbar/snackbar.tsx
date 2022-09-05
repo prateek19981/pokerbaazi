@@ -1,16 +1,17 @@
 import React, { useEffect, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
+import { CustomText } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
-import { SwipeModal } from '../../../swipe-modal'
-
 import { SnackbarStatus, SnackbarStatusColor } from '@constants'
+
+import { SwipeModal } from '../../../swipe-modal'
 import { styles } from './snackbar.style'
 
 interface ToastProps {
-  remove: Function,
+  remove: FunctionType,
   message: string,
   duration: number,
   autoHide: boolean,
@@ -46,14 +47,12 @@ export const Snackbar = (props: ToastProps) => {
       showHeader={false}
       enableSwipe={true}
       onModalHide={() => props.remove}
-      onBackdropPress={() => {
-        removeRef.current()
-      }}
+      onBackdropPress={() => removeRef.current()}
       modalStyle={styles.ModalStyle}
       animationDuration={150}
     >
       <View style={[styles.Container, { backgroundColor: SnackbarStatusColor[props.status] }]}>
-        <Text style={styles.Message}>{props.message}</Text>
+        <CustomText style={styles.Message}>{props.message}</CustomText>
       </View>
     </SwipeModal>
   )

@@ -12,10 +12,10 @@ import { IconHeader } from '../icon-header'
 import { ScreenHeader } from '../screen-header'
 import { StatusBar } from '../status-bar'
 import { CustomSafeAreaView } from '../custom-safe-area-view'
+import { CustomTouchableOpacity } from '../custom-native-components'
 
 import { StubTemplateProps } from './stub-template.props'
 import { styles } from './stub-template.styles'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 // FIXME: Known problems:
 //

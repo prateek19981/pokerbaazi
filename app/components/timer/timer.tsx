@@ -1,8 +1,12 @@
-import { Text, TextInput, View } from 'react-native'
-import { styles } from './timer.styles'
-import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
-import { colors } from '@theme'
+import { View } from 'react-native'
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
+
+import { colors } from '@theme'
+
+import { CustomText, CustomTextInput } from '../custom-native-components'
+
+import { styles } from './timer.styles'
 
 interface TimerProps {
   onTimeFinish: () => void
@@ -12,8 +16,8 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
   const { onTimeFinish } = props
   const breakTime = useRef(0)
   const timerInterval = useRef(null)
-  const minutesRef = useRef<Array<TextInput>>([]).current
-  const secondsRef = useRef<Array<TextInput>>([]).current
+  const minutesRef = useRef<Arrayany>([]).current
+  const secondsRef = useRef<Arrayany>([]).current
   const colonRef = useRef<View>(null)
 
   const setTimerValue = useRef((timerValue) => {
@@ -87,7 +91,7 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
         </Defs>
         <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad1)" />
         <View>
-          <TextInput ref={ref => { minutesRef[0] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={ref => { minutesRef[0] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
         </View>
       </Svg>
       <Svg width="28" height="39" style={styles.SVGLabel}>
@@ -99,11 +103,11 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
         </Defs>
         <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad2)" />
         <View>
-          <TextInput ref={ref => { minutesRef[1] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={ref => { minutesRef[1] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
         </View>
       </Svg>
       <View ref={colonRef} style={styles.Colon}>
-        <Text style={styles.TimerColon}>:</Text>
+        <CustomText style={styles.TimerColon}>:</CustomText>
       </View>
       <Svg width="28" height="39" style={styles.SVGLabel}>
         <Defs>
@@ -114,7 +118,7 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
         </Defs>
         <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad3)" />
         <View>
-          <TextInput ref={ref => { secondsRef[0] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={ref => { secondsRef[0] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
         </View>
       </Svg>
       <Svg width="28" height="39" style={styles.SVGLabel}>
@@ -126,7 +130,7 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
         </Defs>
         <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad4)" />
         <View>
-          <TextInput ref={ref => { secondsRef[1] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={ref => { secondsRef[1] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
         </View>
       </Svg>
     </View>

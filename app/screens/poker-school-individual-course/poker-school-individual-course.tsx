@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView, RefreshControl, InteractionManager } from 'react-native'
+import { View, ScrollView, RefreshControl, InteractionManager } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, PokerSchoolCourseCard, GenericErrorLottie, ReadMoreReadLess } from '@components'
+import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, PokerSchoolCourseCard, GenericErrorLottie, ReadMoreReadLess, CustomText } from '@components'
 import { Device, images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -55,7 +55,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
-      await trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_CLICKED, store.AuthStore, { courseId: courseId, courseName: individualCourseDetail.name })
+      await trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_CLICKED, store.AuthStore, { courseId, courseName: individualCourseDetail.name })
     })
   }, [individualCourseDetail])
 
@@ -108,31 +108,31 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
           : individualCourseDetail.courseId?.length > 0 ? <View style={styles.IndividualContainer}>
             <View style={styles.Container}>
               <View style={styles.TagContainer}>
-                <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
+                <CustomText style={styles.Tag}>{individualCourseDetail.type}</CustomText>
               </View>
-              <Text numberOfLines={2}
+              <CustomText numberOfLines={2}
                 lineBreakMode={'tail'}
-                style={styles.Title}>{individualCourseDetail.name}</Text>
+                style={styles.Title}>{individualCourseDetail.name}</CustomText>
 
-              <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
+              <CustomText style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</CustomText>
               <ReadMoreReadLess text={individualCourseDetail?.description?.trim()} numberOfLines={2}/>
             </View>
             <ScrollView style={styles.Scroll}
               refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
-              <Text style={styles.ChapterContains}>{translate('pokerSchoolStatic.whatGet')}</Text>
+              <CustomText style={styles.ChapterContains}>{translate('pokerSchoolStatic.whatGet')}</CustomText>
               <View style={styles.ContentContainer}>
                 <View style={styles.ContentView}>
                   <ChapterIcon size={22} />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.chapterCount} {individualCourseDetail.videoCount > 1 ? `${translate('pokerSchoolStatic.chapters')}` : `${translate('pokerSchoolStatic.chapter')}`}</Text>
+                  <CustomText style={styles.ContainingText}>{individualCourseDetail.chapterCount} {individualCourseDetail.videoCount > 1 ? `${translate('pokerSchoolStatic.chapters')}` : `${translate('pokerSchoolStatic.chapter')}`}</CustomText>
                 </View>
 
                 <View style={styles.ContainingTextView}>
                   <Video />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.videoCount} {individualCourseDetail.videoCount > 1 ? `${translate('pokerSchoolStatic.videos')}` : `${translate('pokerSchoolStatic.video')}`}</Text>
+                  <CustomText style={styles.ContainingText}>{individualCourseDetail.videoCount} {individualCourseDetail.videoCount > 1 ? `${translate('pokerSchoolStatic.videos')}` : `${translate('pokerSchoolStatic.video')}`}</CustomText>
                 </View>
                 <View style={styles.ContainingTextView}>
                   <QuizIcon />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.quizCount} {individualCourseDetail.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</Text>
+                  <CustomText style={styles.ContainingText}>{individualCourseDetail.quizCount} {individualCourseDetail.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</CustomText>
                 </View>
               </View>
               <Button
@@ -150,7 +150,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               {
                 individualCourseDetail.chapter?.length
                   ? <View>
-                    <Text style={styles.ChapterHeader}>{translate('pokerSchoolStatic.chapter').toUpperCase()}</Text>
+                    <CustomText style={styles.ChapterHeader}>{translate('pokerSchoolStatic.chapter').toUpperCase()}</CustomText>
                     <View style={styles.ChapterContainer}>
                       {
                         individualCourseDetail.chapter.map((chapter, index) => {

@@ -1,8 +1,12 @@
-import { IconCard } from '../icon-card/icon-card'
-import { makeStyles } from './overlap-card-holder.styles'
-import { Text, View, ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 import React from 'react'
+
 import { useTheme } from '@theme'
+
+import { CustomText } from '../custom-native-components'
+import { IconCard } from '../icon-card'
+
+import { makeStyles } from './overlap-card-holder.styles'
 
 interface OverlapCardHolderProps {
   cards: any[],
@@ -20,8 +24,8 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
   const { cards, cardOverlapLeftMargin = 18, cardOverlapTopMargin = 24, cardHeight = 37, cardWidth = 24, style = {} } = props
   if (cards[0]?.length <= 0) {
     return (
-      <View style={[styles.CardsContainer, { height: cardHeight, alignItems: 'center' }]}>
-        <Text style={styles.noCardText}>NO CARDS</Text>
+      <View style={[styles.OverlapCardHolderContainer, { height: cardHeight }]}>
+        <CustomText style={styles.NoCardText}>NO CARDS</CustomText>
       </View>
     )
   }
@@ -39,7 +43,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
         <IconCard
           key={`key${i}`}
           card={cards[row][i]}
-          style={[styles.cardIcon, styles.AbsolutePosition,
+          style={[styles.CardIcon, styles.AbsolutePosition,
             { width: cardWidth, height: cardHeight },
             { left: i * cardOverlapLeftMargin, top: row * cardOverlapTopMargin }
           ]}

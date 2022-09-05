@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View, Text, Alert } from 'react-native'
+import { View, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -10,8 +10,9 @@ import {
   PokerSchoolBottomListModal,
   PokerSchoolBottomTile,
   CustomSafeAreaView,
-  PokerSchoolBadgeEarnedModal,
-  PokerSchoolEarnedBadgeCard,
+  CustomText,
+  // PokerSchoolBadgeEarnedModal,
+  // PokerSchoolEarnedBadgeCard,
 } from '@components'
 import {
   CustomSvg,
@@ -100,7 +101,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
         { borderColor: question.answer === AnswerType.CORRECT ? colors.palette.green6F : question.answer === AnswerType.WRONG ? colors.palette.redEB5 : colors.palette.grey454 },
       ]}
     >
-      <Text style={[styles.QuestionScore, { color: question.answer === AnswerType.SKIPPED ? colors.palette.grey454 : colors.palette.white }]}>{index + 1}</Text>
+      <CustomText style={[styles.QuestionScore, { color: question.answer === AnswerType.SKIPPED ? colors.palette.grey454 : colors.palette.white }]}>{index + 1}</CustomText>
     </View>)
     if (scores.length > 5) {
       return [scores.slice(0, 5), scores.slice(5, 10)]
@@ -211,23 +212,23 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
         color={colors.palette.white}
         onPress={() => navigation.navigate(goBackRoute)}
       />
-      <Text style={styles.ScoreText}>{translate(`pokerSchoolStatic.score`)}</Text>
+      <CustomText style={styles.ScoreText}>{translate(`pokerSchoolStatic.score`)}</CustomText>
       <View style={styles.ScoreValueContainer}>
-        <Text style={styles.ScoreValue}>{questionnaireScore.CORRECT}</Text>
+        <CustomText style={styles.ScoreValue}>{questionnaireScore.CORRECT}</CustomText>
       </View>
-      <Text style={styles.OutOfText}>{translate(`pokerSchoolStatic.outOfTotalQuestions`).replace('__TotalQuestion__', totalQuestions)}</Text>
+      <CustomText style={styles.OutOfText}>{translate(`pokerSchoolStatic.outOfTotalQuestions`).replace('__TotalQuestion__', totalQuestions)}</CustomText>
     </View>
     <View style={styles.Divider} />
     <ScrollView>
-      <Text style={styles.QuestionAnalysisText}>{translate(`pokerSchoolStatic.questionAnalysis`)}</Text>
+      <CustomText style={styles.QuestionAnalysisText}>{translate(`pokerSchoolStatic.questionAnalysis`)}</CustomText>
       <View style={styles.ScoreCardContainer}>
         {getUserAnswers().map((item, index) => <View key={index} style={styles.ScoreCards}>{item}</View>)}
       </View>
       <View style={styles.ScoreDetailsContainer}>
         {Object.keys(questionnaireScore).map(score => <View style={styles.ScoreDetails} key={score}>
           <View style={[styles.Bullet, { backgroundColor: score === AnswerType.CORRECT ? colors.palette.green6F : score === AnswerType.WRONG ? colors.palette.redEB5 : colors.palette.grey454 }]} />
-          <Text style={styles.ScoreDetailText}>{score}</Text>
-          <Text style={styles.ScoreDetailsValue}>{questionnaireScore[score]}</Text>
+          <CustomText style={styles.ScoreDetailText}>{score}</CustomText>
+          <CustomText style={styles.ScoreDetailsValue}>{questionnaireScore[score]}</CustomText>
         </View>)}
       </View>
       {/* uncomment next line for badge module */}

@@ -7,8 +7,7 @@ import { images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, Lo
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity, CustomImage } from '../custom-native-components'
 
 import { VideoHomeProps } from './video-home.props'
 import { makeStyles } from './video-home.style'

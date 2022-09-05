@@ -1,19 +1,21 @@
 import React, { memo } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
 import { Device, FlatList } from '@utils'
 import { colors, Icon } from '@theme'
 import { SwipeModal } from '../swipe-modal'
 import { useStores } from '@models'
+import { SchoolItemType } from '@constants'
 
-import { styles } from './poker-school-bottom-list-modal.styles'
+import { CustomText } from '../custom-native-components'
+
 import { PokerSchoolQuizCard } from '../poker-school-quiz-card/poker-school-quiz-card'
 import { PokerSchoolLessonCard } from '../poker-school-lesson-card'
 import { PokerSchoolCourseQuizCard } from '../poker-school-course-quiz-card'
 import { PokerSchoolCourseVideoCard } from '../poker-school-course-video-card'
 
 import { PokerSchoolBottomListProps } from './poker-school-bottom-list-modal.props'
-import { SchoolItemType } from '@constants'
+import { styles } from './poker-school-bottom-list-modal.styles'
 
 export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBottomListProps> = memo((props) => {
 
@@ -74,7 +76,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       />
     } else {
       return <View style={styles.ChapterHeader}>
-        <Text style={styles.HeaderText}>{item.title} {item.chapterNumber}</Text>
+        <CustomText style={styles.HeaderText}>{item.title} {item.chapterNumber}</CustomText>
       </View>
     }
   }
@@ -99,7 +101,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       <View style={styles.ModalContentsContainer}>
         <View style={styles.CloseButtonContainer} />
         {courseName && <View style={styles.CourseHeader}>
-          <Text style={styles.CourseHeaderText}>{courseName}</Text>
+          <CustomText style={styles.CourseHeaderText}>{courseName}</CustomText>
           <Icon name={'header-cross'} size={20} color={colors.palette.grey65} onPress={onModalHide} />
         </View>}
         <FlatList

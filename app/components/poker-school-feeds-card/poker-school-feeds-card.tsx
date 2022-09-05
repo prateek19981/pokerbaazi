@@ -1,21 +1,19 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
-import { styles } from './poker-school-feeds-card.styles'
-
-import { Button } from '../rn-elements'
 import { colors, Icon } from '@theme'
-import { CustomImage } from '../custom-image'
-import { DATE_FORMAT, Device, transformDateTime } from '@utils'
-// import { CustomYoutubeIframe } from '../custom-youtube-iframe'
+import { DATE_FORMAT, transformDateTime } from '@utils'
 import { Reminder } from '@services'
 import { useStores } from '@models'
+
+import { CustomImage, CustomTouchableOpacity, CustomImageBackground, CustomText } from '../custom-native-components'
+import { Button } from '../rn-elements'
 import { HeaderSection } from '../poker-school-home-cards-header'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { CustomImageBackground } from '../custom-image-background'
+
+import { PokerSchoolFeedsCardProps } from './poker-school-feeds-card.props'
+import { styles } from './poker-school-feeds-card.styles'
 
 export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = observer(
   (props: PokerSchoolFeedsCardProps) => {
@@ -23,7 +21,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     const isFocused = useIsFocused()
     const navigation = useNavigation()
 
-    const [playing, setPlaying] = useState(true)
+    // const [playing, setPlaying] = useState(true)
     const [buttonTitle, setButtonTitle] = useState(false)
     // const { isPlaying } = rootStore.PokerSchoolStore.Home
 
@@ -80,8 +78,8 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
         <CustomImage style={styles.Thumbnail} resizeMode={'cover'} source={{ uri: thumbnailSource }} />
         <View style={styles.DetailContainer}>
           <View>
-            <Text style={styles.BroadCast}>{BroadCastDate}</Text>
-            <Text style={styles.BroadCast}>{BroadCastTime}</Text>
+            <CustomText style={styles.BroadCast}>{BroadCastDate}</CustomText>
+            <CustomText style={styles.BroadCast}>{BroadCastTime}</CustomText>
           </View>
           <Button
             title={buttonTitle ? 'Reminder Set' : 'Set Reminder'}
@@ -105,7 +103,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
     /* Revert to commented date for Playing the live Event on Home screen  */
 
-    const LiveEvent = React.memo((props) => (
+    const LiveEvent = React.memo(() => (
       <CustomTouchableOpacity
         style={styles.UpcomingEventContainer}
         onPress={() =>
@@ -132,9 +130,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
         <View style={styles.TitleContainer}>
           <View style={styles.TagContainer}>
             {tags.map((tag) => (
-              <Text key={tag} style={styles.Tag}>
-                {tag}
-              </Text>
+              <CustomText key={tag} style={styles.Tag}>{tag}</CustomText>
             ))}
           </View>
         </View>

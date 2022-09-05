@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { Button, CustomImage, CustomTouchableOpacity } from '@components'
+import { Button, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
 
@@ -30,8 +30,8 @@ export const StoreRewardModalSuccessUI: React.FunctionComponent<StoreRewardModal
       <View style={styles.SuccessImageContainer}>
         <CustomImage resizeMode={'contain'} source={images['image_success_reward']} style={styles.SuccessImage} />
       </View>
-      <Text style={styles.SuccessText}>SUCCESS</Text>
-      <Text style={styles.SuccessSubText}>{successMessage}</Text>
+      <CustomText style={styles.SuccessText}>SUCCESS</CustomText>
+      <CustomText style={styles.SuccessSubText}>{successMessage}</CustomText>
       <Button
         title={'Back to Store'}
         type="solid"

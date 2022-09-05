@@ -1,8 +1,9 @@
-import { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { View } from 'react-native'
+
+import { CustomText, SwipeModal } from '@components'
 import { colors } from '@theme'
-import { Text, View } from 'react-native'
-import { SwipeModal } from '@components'
-import * as React from 'react'
+
 import { styles } from './snackbar.styles'
 
 interface SnackbarProps {}
@@ -36,7 +37,7 @@ export const Snackbar = memo(forwardRef((props: SnackbarProps, ref) => {
       animationDuration={150}
     >
       <View style={styles.Container}>
-        <Text style={styles.Message}>{message.current}</Text>
+        <CustomText style={styles.Message}>{message.current}</CustomText>
       </View>
     </SwipeModal>
   )

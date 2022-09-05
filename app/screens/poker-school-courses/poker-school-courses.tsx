@@ -1,13 +1,13 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { FlatList, RefreshControl, Text, View } from 'react-native'
+import { FlatList, RefreshControl, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CheckBox, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, LoadProgress, PokerSchoolCourseCard, ScreenHeader, StatusBar, SwipeModal } from '@components'
+import { CheckBox, CustomText, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, LoadProgress, PokerSchoolCourseCard, ScreenHeader, StatusBar, SwipeModal } from '@components'
+import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { styles } from './poker-school-courses.style'
 import { FilterButtons } from './filter-buttons/filter-buttons'
@@ -191,10 +191,8 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
       >
         <View style={styles.ModalContainer}>
           <View style={styles.FilterHeaderContainer}>
-            <Text style={styles.FilterModalHeader}>Select {isType}</Text>
-            <Text style={styles.FilterDoneText}
-              onPress={onDonePress}
-            >Done</Text>
+            <CustomText style={styles.FilterModalHeader}>Select {isType}</CustomText>
+            <CustomText style={styles.FilterDoneText} onPress={onDonePress}>Done</CustomText>
           </View>
           {listArray.map((item, index) => {
             return <CheckBox key={index}

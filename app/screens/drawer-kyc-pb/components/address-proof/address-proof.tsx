@@ -1,8 +1,17 @@
 import React, { useEffect, useReducer, useState } from 'react'
-import { Image, InteractionManager, Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
+import { Image, InteractionManager, Keyboard, KeyboardAvoidingView, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImagePicker, CustomPicker, LoadProgress, Button, PickerText } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomImagePicker,
+  CustomPicker,
+  LoadProgress,
+  Button,
+  PickerText,
+  CustomText,
+} from '@components'
 import { colors, Icon } from '@theme'
 import { Device, validate } from '@utils'
 import { useStores } from '@models'
@@ -226,10 +235,10 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
       <CardView style={styles.CardViewContainer}>
         <View style={styles.AddressProofContainer}>
           <IdCard style={styles.AddressProofLogo} />
-          <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
+          <CustomText style={styles.AddressProofDescription}>Upload your address proof</CustomText>
         </View>
         <View style={styles.DocumentTypeContainer}>
-          <Text style={styles.DocumentTypeText}>Document Type</Text>
+          <CustomText style={styles.DocumentTypeText}>Document Type</CustomText>
           <View>
             <PickerText
               text={pickerText || DEFAULT_OPTION.label}
@@ -238,9 +247,9 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
 
           </View>
           {formState.inputValidities.documentType ? (
-            <Text style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</Text>
+            <CustomText style={styles.DocumentTypeErrorText}>{formState.inputValidities.documentType}</CustomText>
           ) : (
-            <Text style={styles.DocumentTypeText}>Select a document type</Text>
+            <CustomText style={styles.DocumentTypeText}>Select a document type</CustomText>
           )}
         </View>
 
@@ -274,11 +283,11 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               ) : (
                 <>
                   <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04} />
-                  <Text style={styles.UploadDocumentButtonTitle}>Front Side</Text>
+                  <CustomText style={styles.UploadDocumentButtonTitle}>Front Side</CustomText>
                 </>
               )}
             </CustomImagePicker>
-            <Text style={styles.ErrorText}>{formState.inputValidities.frontImageName}</Text>
+            <CustomText style={styles.ErrorText}>{formState.inputValidities.frontImageName}</CustomText>
           </View>
           <View style={styles.UploadBackDocument}>
             <CustomImagePicker
@@ -293,20 +302,20 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               ) : (
                 <>
                   <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04} />
-                  <Text style={styles.UploadDocumentButtonTitle}>Back Side</Text>
+                  <CustomText style={styles.UploadDocumentButtonTitle}>Back Side</CustomText>
                 </>
               )}
             </CustomImagePicker>
-            <Text style={styles.ErrorText}>{formState.inputValidities.backImageName}</Text>
+            <CustomText style={styles.ErrorText}>{formState.inputValidities.backImageName}</CustomText>
           </View>
         </View>
         <View style={styles.ImageValidationNoteContainer}>
-          <Text style={styles.ImageValidationNoteNote}>
+          <CustomText style={styles.ImageValidationNoteNote}>
           Note:{' '}
-            <Text style={styles.ImageValidationNoteDescription}>
+            <CustomText style={styles.ImageValidationNoteDescription}>
             Image formats supported are JPG,PNG & JPEG. Maximum size supported is 5MB
-            </Text>
-          </Text>
+            </CustomText>
+          </CustomText>
         </View>
         <View style={styles.VerificationButtonContainer}>
           <Button
@@ -337,8 +346,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
           <View style={styles.CardIconText}>
             <IdCard />
             <View style={styles.CardTextContainer}>
-              <Text style={styles.CardTextOne}>Your address proof is being verified</Text>
-              <Text style={styles.CardTextTwo}>Document No: {kycRemainingSteps.docDetails.address.documentNumber}</Text>
+              <CustomText style={styles.CardTextOne}>Your address proof is being verified</CustomText>
+              <CustomText style={styles.CardTextTwo}>Document No: {kycRemainingSteps.docDetails.address.documentNumber}</CustomText>
             </View>
           </View>
           <UnderProcess />
@@ -354,8 +363,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
           <View style={styles.CardIconText}>
             <IdCard />
             <View style={styles.CardTextContainer}>
-              <Text style={styles.CardTextOne}>Your address proof is verified</Text>
-              <Text style={styles.CardTextTwo}>Document No: {addressProof.documents.documentNumber}</Text>
+              <CustomText style={styles.CardTextOne}>Your address proof is verified</CustomText>
+              <CustomText style={styles.CardTextTwo}>Document No: {addressProof.documents.documentNumber}</CustomText>
             </View>
           </View>
           <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} />

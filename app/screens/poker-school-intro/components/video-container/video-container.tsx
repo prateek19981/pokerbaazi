@@ -1,7 +1,8 @@
 import React from 'react'
-import {View, Text} from 'react-native'
+import { View } from 'react-native'
 
-import { CardView, CustomYoutubeIframe } from '@components'
+import { CardView, CustomText, CustomYoutubeIframe } from '@components'
+
 import { styles } from './video-container.styles'
 
 type VideoContainerProps = {
@@ -11,20 +12,16 @@ type VideoContainerProps = {
 }
 
 export const VideoContainer = (props: VideoContainerProps) => {
-    const {link, title, description } = props
-    const videoId = link.split('v=')[1] || ''
+  const { link, title, description } = props
+  const videoId = link.split('v=')[1] || ''
 
-    return(
-        <CardView style={styles.CardContainer}>
-            <View style={styles.VideoContainer}>
-                <CustomYoutubeIframe videoId={videoId}  />
-            </View>
-            <Text style={styles.Title}>
-                {title}
-            </Text>
-            <Text style={styles.Description}>
-                {description}
-            </Text>
-        </CardView>
-    )
+  return (
+    <CardView style={styles.CardContainer}>
+      <View style={styles.VideoContainer}>
+        <CustomYoutubeIframe videoId={videoId} />
+      </View>
+      <CustomText style={styles.Title}>{title}</CustomText>
+      <CustomText style={styles.Description}>{description}</CustomText>
+    </CardView>
+  )
 }

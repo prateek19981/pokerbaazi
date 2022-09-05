@@ -1,17 +1,16 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Animated, Easing, Text } from 'react-native'
+import { Animated, Easing } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device, AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
+import { FREEROLL_PRACTICE_TABS } from '@constants'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { makeStyles } from './active-table-badge.style'
-import { FREEROLL_PRACTICE_TABS } from '@constants'
-import { Device } from '@baazi-games/rn-utils-device'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
@@ -60,7 +59,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen
 
   const openGameTables = useCallback(() => {
-    navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
+    navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
   }, [])
 
@@ -91,13 +90,13 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   return useMemo(() => {
     return isVisible ? (
       <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} >
-        <Text style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</Text>
+        <CustomText style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</CustomText>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
         <Animated.View style={[
           styles.UserTurnNotification,
           { opacity: turnIndicatorOpacity, transform: [{ scale: turnIndicatorOpacity }] }
         ]}>
-          <Text style={styles.Exclamation}>!</Text>
+          <CustomText style={styles.Exclamation}>!</CustomText>
         </Animated.View>
       </AnimatedTouchableOpacity>
     ) : null

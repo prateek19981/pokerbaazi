@@ -1,13 +1,16 @@
 import React, { FunctionComponent } from 'react'
-import { Text, View } from 'react-native'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { CardView } from '../card-view'
-import { IconAvatar } from '../icon-avatar'
-import { Icon, palette, useTheme } from '@theme'
-import { useStores } from '@models'
-import { makeStyles } from './profile-card.styles'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+
+import { useStores } from '@models'
+import { Icon, palette, useTheme } from '@theme'
+
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CardView } from '../card-view'
+import { IconAvatar } from '../icon-avatar'
+
+import { makeStyles } from './profile-card.styles'
 
 interface ProfileCardProps {
   containerStyle?: any
@@ -35,11 +38,11 @@ export const ProfileCard: FunctionComponent<ProfileCardProps> = observer((props)
             <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
           </View>
           <View style={styles.ProfileInformationContainer}>
-            <Text style={styles.UserNickName}>{userNickname}</Text>
-            <Text ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
+            <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
+            <CustomText ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
               {helperText1}
-            </Text>
-            <Text style={styles.UserNickNameHelper}>Profile Information, Account Security</Text>
+            </CustomText>
+            <CustomText style={styles.UserNickNameHelper}>Profile Information, Account Security</CustomText>
           </View>
         </View>
         <View style={styles.ProfileArrowContainer}>

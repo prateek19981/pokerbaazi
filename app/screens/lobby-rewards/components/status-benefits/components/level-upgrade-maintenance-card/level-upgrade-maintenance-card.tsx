@@ -1,7 +1,7 @@
-import * as React from 'react'
-import { ImageBackground, Text, View } from 'react-native'
+import React from 'react'
+import { ImageBackground, View } from 'react-native'
 
-import { CardView, ProgressBar } from '@components'
+import { CardView, CustomText, ProgressBar } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate } from '@utils'
 import { colors, Icon } from '@theme'
 
@@ -41,8 +41,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
   const trimBoldTags = (str) => {
     const initialText = str.split('<b>')
     const finalText = initialText[1].split('</b>')
-    const finalStr = finalText[0].concat(' ')
-    return finalStr
+    return finalText[0].concat(' ')
   }
 
   const getMessage = (msg) => {
@@ -51,15 +50,15 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
       return msgArray.map((item, index) => {
         if (item.includes('<b')) {
           return (
-            <Text style={styles.ExtraBenefitsText2} key={`msg-key-${item}-${index}`}>
+            <CustomText style={styles.ExtraBenefitsText2} key={`msg-key-${item}-${index}`}>
               {trimBoldTags(item)}
-            </Text>
+            </CustomText>
           )
         }
         return (
-          <Text style={styles.ExtraBenefitsText1} key={`msg-key-${item}-${index}`}>
+          <CustomText style={styles.ExtraBenefitsText1} key={`msg-key-${item}-${index}`}>
             {`${item} `}
-          </Text>
+          </CustomText>
         )
       })
     }
@@ -69,8 +68,8 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
     <CardView style={styles.LeverUpgradeContainer}>
       <View style={styles.LevelUpgradeMaintainContainer}>
         <View style={styles.LevelUpgradeTextContainer}>
-          <Text style={styles.LevelUpgradeHeading}>Level Upgrade & Maintenance</Text>
-          <Text style={styles.MaintainPositionText}>Maintain the Position and Earn to Upgrade.</Text>
+          <CustomText style={styles.LevelUpgradeHeading}>Level Upgrade & Maintenance</CustomText>
+          <CustomText style={styles.MaintainPositionText}>Maintain the Position and Earn to Upgrade.</CustomText>
         </View>
         <View style={styles.ExtraBenefitsTextContainer}>
           <View style={styles.ExtraBenefitsAlert}><Alert /></View>
@@ -82,18 +81,18 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
       <View style={styles.LevelUpgradeDetailsContainer}>
         <View style={styles.LevelBoxContainer}>
           <CardView style={styles.LevelInitialBox}>
-            <Text style={styles.LevelDate}>
+            <CustomText style={styles.LevelDate}>
               {maintenanceInfo && maintenanceInfo.date ? formatDate(maintenanceInfo.date, DATE_FORMAT.DD_MMM_YYYY) : formatDate(null, DATE_FORMAT.DD_MMM_YYYY)}
-            </Text>
-            <Text style={styles.LevelHeading1}>Monthly Coins</Text>
-            <View style={styles.RowCenter}><Text style={styles.LevelCoinsValue1}>
+            </CustomText>
+            <CustomText style={styles.LevelHeading1}>Monthly Coins</CustomText>
+            <View style={styles.RowCenter}><CustomText style={styles.LevelCoinsValue1}>
               {`${currentLevel && currentLevel.coins ? convertNumberToCommasKLC(currentLevel.coins) : 0}`}
-            </Text><MonthlyCoins />
+            </CustomText><MonthlyCoins />
             </View>
           </CardView>
           <View style={styles.Dashed}>
-            <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - -
-              - - - - - - - - -</Text>
+            <CustomText ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - -
+              - - - - - - - - -</CustomText>
           </View>
           {
             maintenanceInfo && maintenanceRequiredRake && maintenanceRequiredRake !== "0"
@@ -103,29 +102,29 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                     size={16}
                     color={colors.palette.grey3E3}
                     style={styles.TickIcon} />
-                  <Text style={styles.LevelDate}>
+                  <CustomText style={styles.LevelDate}>
                     {maintenanceInfo && maintenanceInfo.date ? formatDate(maintenanceInfo.date, DATE_FORMAT.DD_MMM_YYYY) : formatDate(null, DATE_FORMAT.DD_MMM_YYYY)}
-                  </Text>
-                  <Text style={styles.LevelHeading2}>Maintain</Text>
+                  </CustomText>
+                  <CustomText style={styles.LevelHeading2}>Maintain</CustomText>
                   <View style={styles.LevelGradientContainer}>
                     <ImageBackground
                       source={maintenanceBgImage ? { uri: maintenanceBgImage } : null}
                       style={styles.LevelGradient}
                     />
-                    <Text style={styles.LevelText}>{maintenanceLevelName || ''}</Text>
+                    <CustomText style={styles.LevelText}>{maintenanceLevelName || ''}</CustomText>
                   </View>
                   <View style={styles.RowCenter}>
-                    <Text style={styles.LevelCoinsValue2}>
+                    <CustomText style={styles.LevelCoinsValue2}>
                       {`${maintenanceRequiredRake && currentLevel ? convertNumberToCommasKLC(maintenanceRequiredRake) : 0}`}
-                    </Text>
+                    </CustomText>
                     <Dollar />
                   </View>
                 </CardView>
                 {
                   nextLevelRequiredRake
                     ? <View style={styles.Dashed}>
-                      <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - -
-                        - - - - - - - - -</Text>
+                      <CustomText ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - -
+                        - - - - - - - - -</CustomText>
                     </View>
                     : null
                 }
@@ -139,28 +138,28 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                   size={16}
                   color={colors.palette.grey3E3}
                   style={styles.TickIcon} />
-                <Text style={styles.LevelDate}>
+                <CustomText style={styles.LevelDate}>
                   {nextLevelInfo && nextLevelInfo.date ? formatDate(nextLevelInfo.date, DATE_FORMAT.DD_MMM_YYYY) : formatDate(null, DATE_FORMAT.DD_MMM_YYYY)}
-                </Text>
-                <Text style={styles.LevelHeading2}>Upgrade</Text>
+                </CustomText>
+                <CustomText style={styles.LevelHeading2}>Upgrade</CustomText>
                 <View style={styles.LevelGradientContainer}>
                   <ImageBackground
                     source={nextLevelBgImage ? { uri: nextLevelBgImage } : null}
                     style={styles.LevelGradient}
                   />
-                  <Text style={[
+                  <CustomText style={[
                     styles.LevelText,
                     nextLevelName && cardColorStyles[nextLevelName]
                       ? cardColorStyles[nextLevelName]
                       : {}
                   ]}>
                     {nextLevelName || ''}
-                  </Text>
+                  </CustomText>
                 </View>
                 <View style={styles.RowCenter}>
-                  <Text style={styles.LevelCoinsValue2}>
+                  <CustomText style={styles.LevelCoinsValue2}>
                     {`${nextLevelRequiredRake ? convertNumberToCommasKLC(nextLevelRequiredRake) : 0}`}
-                  </Text>
+                  </CustomText>
                   <Dollar />
                 </View>
               </CardView>
@@ -175,21 +174,21 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
           />
         </View>
         <View style={styles.UnlockMilestoneContainer}>
-          <Text style={styles.UnlockMilestoneText1}>Unlock Milestone: </Text>
-          <Text style={styles.UnlockMilestoneText2}>
+          <CustomText style={styles.UnlockMilestoneText1}>Unlock Milestone: </CustomText>
+          <CustomText style={styles.UnlockMilestoneText2}>
             {
               maintenanceRequiredRake
                 ? `${(maintenanceRequiredRake && currentLevel ? 100 * ((currentLevel.coins + maintenanceRequiredRake) - currentLevel.coins) / maintenanceRequiredRake : 0).toFixed(0)}% `
                 : `${(100 - (nextLevelRequiredRake && currentLevel ? (100 * currentLevel.coins) / nextLevelRequiredRake : 0)).toFixed(0)}% `
             }
-          </Text>
-          <Text style={styles.UnlockMilestoneText3}>
+          </CustomText>
+          <CustomText style={styles.UnlockMilestoneText3}>
             {
               maintenanceRequiredRake
                 ? `away from maintaining to ${currentLevel?.levelName}.`
                 : `away from upgrading to ${nextLevelInfo?.nextLevelName}.`
             }
-          </Text>
+          </CustomText>
         </View>
       </View>
     </CardView>

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 
-import { GenericErrorLottie, IconCard } from '@components'
+import { CustomText, GenericErrorLottie, IconCard } from '@components'
 import { convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -80,17 +80,17 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
 
   const renderHandText = (item) => {
     if (item.isFold) {
-      return <Text style={[styles.EventText, styles.FoldText]}>FOLD</Text>
+      return <CustomText style={[styles.EventText, styles.FoldText]}>FOLD</CustomText>
     } else if (item.isMuck) {
-      return <Text style={[styles.EventText, styles.MuckText]}>MUCK</Text>
+      return <CustomText style={[styles.EventText, styles.MuckText]}>MUCK</CustomText>
     } else {
       return (
         <View style={styles.HandTextView}>
           {item.handRank?.map((hand, index) => (
-            <Text key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
+            <CustomText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
               {hand.rank}
               {index !== item.handRank.length - 1 && ', '}
-            </Text>
+            </CustomText>
           ))}
         </View>
       )
@@ -122,7 +122,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
         return (
           <View key={roundName}>
             <View style={styles.ItemHeader}>
-              <Text style={styles.ItemHeaderText} >{RoundNameText[roundName]}</Text>
+              <CustomText style={styles.ItemHeaderText} >{RoundNameText[roundName]}</CustomText>
 
               <View style={styles.ItemHeaderCardContainer}>
                 {communityCards.map((card, index) => {
@@ -137,16 +137,16 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               const isSelf = infoRow.username === store.AuthStore.userNickname
               return (
                 <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
-                  <Text style={styles.EventText}>{infoRow.userPosition}</Text>
+                  <CustomText style={styles.EventText}>{infoRow.userPosition}</CustomText>
 
                   <View style={styles.InfoRowRightBox}>
                     <View style={styles.PlayerEventInfo} >
-                      <Text numberOfLines={1} style={isSelf ? styles.ItemSelfRoundText : styles.ItemText} >{infoRow.username}</Text>
+                      <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfRoundText : styles.ItemText} >{infoRow.username}</CustomText>
 
-                      <Text style={[styles.EventText, { backgroundColor, color }]}>{playerActionText(infoRow.userAction)}</Text>
+                      <CustomText style={[styles.EventText, { backgroundColor, color }]}>{playerActionText(infoRow.userAction)}</CustomText>
 
                     </View>
-                    <Text style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`} {Number(infoRow.amount) === 0 ? '' : `(${store.PokerTables.getFormattedBalance(infoRow.amount, props.bigBlind, false, true)})`}</Text>
+                    <CustomText style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`} {Number(infoRow.amount) === 0 ? '' : `(${store.PokerTables.getFormattedBalance(infoRow.amount, props.bigBlind, false, true)})`}</CustomText>
                   </View>
                 </View>
               )
@@ -157,12 +157,12 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
       })}
       <View style={styles.ItemShowdownHeader}>
         <View ref={summaryRef} style={styles.SummaryItemHeader}>
-          <Text style={styles.ItemHeaderText}>Summary</Text>
+          <CustomText style={styles.ItemHeaderText}>Summary</CustomText>
         </View>
         {playerDetails.length > 0 && (
           <View style={styles.HeaderContainer}>
             <View style={styles.LeftHeaderBox} >
-              <Text numberOfLines={1} style={styles.ItemTextCommunityCards}>Community Cards</Text>
+              <CustomText numberOfLines={1} style={styles.ItemTextCommunityCards}>Community Cards</CustomText>
 
               <View style={styles.CommunityCardContainer}>
                 {communityCards.map((card, index) =>
@@ -178,8 +178,8 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
             </View>
             <View style={styles.RightHeaderBox}>
-              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({store.PokerTables.getFormattedBalance(totalPot, props.bigBlind, false, true)})</Text>
-              <Text style={styles.TotalPotText}>Total Pot</Text>
+              <CustomText style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({store.PokerTables.getFormattedBalance(totalPot, props.bigBlind, false, true)})</CustomText>
+              <CustomText style={styles.TotalPotText}>Total Pot</CustomText>
             </View>
           </View>
         )}
@@ -189,15 +189,15 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
             <View key={item.username} style={styles.ItemContainer}>
               <View style={styles.ItemLeftBox} >
                 <View style={styles.PlayerNameContainer}>
-                  <Text style={styles.PositionText}>{item.userPosition}</Text>
-                  <Text numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</Text>
+                  <CustomText style={styles.PositionText}>{item.userPosition}</CustomText>
+                  <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomText>
                 </View>
                 <HoleCards holeCards={item.holeCards}/>
               </View>
               <View style={styles.ItemRightBox}>
-                <Text style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
+                <CustomText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
                   {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({store.PokerTables.getFormattedBalance(item.winningAmount, props.bigBlind, false, true)})
-                </Text>
+                </CustomText>
                 {renderHandText(item)}
               </View>
             </View>

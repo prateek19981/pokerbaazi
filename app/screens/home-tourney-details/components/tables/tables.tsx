@@ -1,17 +1,17 @@
 import React, { useCallback } from 'react'
-import { FlatList, Text, View, Alert } from 'react-native'
+import { FlatList, View, Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, IconHighlightActiveTable } from '@components'
+import { CardView, CustomImage, CustomText, IconHighlightActiveTable } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { GameVariants, TourneyType } from '@constants'
+import { useTheme } from '@theme'
 
 import TableNumberIcon from '../../assets/icon/table-number-icon.svg'
 
 import { makeStyles } from './tables.styles'
-import { useTheme } from '@theme'
 
 const ITEM_HEIGHT = 59
 
@@ -31,22 +31,19 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const navigateToTableNavigator = (item?) => {
-    navigation.navigate('SwitchTabs', {
-      screen: 'PokerTableMain',
-      params: {
-        openTableIds: [item && {
-          id: item.id,
-          roomId: item.roomId,
-          serverId: item.serverId,
-          tourneyId: item.tourneyId,
-          gameType: item.gameId,
-          lobbyId: item.lobbyId,
-          serverUrl: item.serverUrl,
-          gameId: item.gameId,
-          gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
-        }],
-        disableAnimation: true
-      }
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [item && {
+        id: item.id,
+        roomId: item.roomId,
+        serverId: item.serverId,
+        tourneyId: item.tourneyId,
+        gameType: item.gameId,
+        lobbyId: item.lobbyId,
+        serverUrl: item.serverUrl,
+        gameId: item.gameId,
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+      }],
+      disableAnimation: true
     })
   }
 
@@ -84,17 +81,17 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
           <View style={styles.FirstItemOfRow}>
             <TableNumberIcon style={styles.FirstItemOfRowIcon} />
-            <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
+            <CustomText style={styles.FirstItemOfRowText}>No. {tableNumber}</CustomText>
           </View>
           <View style={styles.SecondItemOfRow}>
             <CustomImage source={images['image_user']} style={styles.SecondItemOfRowIcon} />
-            <Text style={styles.TextPrimary}>{item.playerCount}</Text>
+            <CustomText style={styles.TextPrimary}>{item.playerCount}</CustomText>
           </View>
           <View style={styles.ThirdItemOfRow}>
             <CustomImage source={images['image_games_chip']} style={styles.ThirdItemOfRowIcon} />
-            <Text style={styles.ThirdItemOfRowText}>
+            <CustomText style={styles.ThirdItemOfRowText}>
               {minStake}/{maxStake}
-            </Text>
+            </CustomText>
           </View>
         </CardView>
       </View>
@@ -107,15 +104,15 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderRowContainer}>
             <View style={styles.HeaderFirstItemOfRow}>
-              <Text style={styles.TextCaption}>Table No.</Text>
+              <CustomText style={styles.TextCaption}>Table No.</CustomText>
             </View>
 
             <View style={styles.HeaderSecondItemOfRow}>
-              <Text style={styles.TextCaption}>Players</Text>
+              <CustomText style={styles.TextCaption}>Players</CustomText>
             </View>
 
             <View style={styles.HeaderThirdItemOfRow}>
-              <Text style={styles.TextCaption}>Min/Max</Text>
+              <CustomText style={styles.TextCaption}>Min/Max</CustomText>
             </View>
           </View>
         </View>
@@ -138,7 +135,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
-            <Text style={styles.TextCaption}>There are no tables available.</Text>
+            <CustomText style={styles.TextCaption}>There are no tables available.</CustomText>
           </View>
         }
       />

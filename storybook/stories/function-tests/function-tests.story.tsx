@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { View } from 'react-native'
 
-import { Button, CheckBox, Input, Text } from '@components'
+import { Button, CheckBox, CustomText, Input } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
 
@@ -33,7 +33,7 @@ export const FormattingFunctionsStory = () => {
         <View style={styles.Row}>
 
           <Input label="value" containerStyle={styles.ContainerStyle} onChangeText={value => setValue(parseFloat(value))} />
-          <Text h4 style={result ? styles.ResultText : styles.NoResultText}>{result || '(no result)'}</Text>
+          <CustomText style={result ? styles.ResultText : styles.NoResultText}>{result || '(no result)'}</CustomText>
 
         </View>
 

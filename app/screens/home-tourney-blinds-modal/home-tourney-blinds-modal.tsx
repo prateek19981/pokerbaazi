@@ -1,10 +1,10 @@
 import React, { FunctionComponent } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
+import { CustomSafeAreaView, CustomText, CustomTouchableOpacity, Header } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 
@@ -30,25 +30,25 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
 
   const getCenterComponent = () => (
     <View style={styles.H45}>
-      <Text style={styles.TitleText}>Blind Structure</Text>
+      <CustomText style={styles.TitleText}>Blind Structure</CustomText>
     </View>
   )
 
   const renderTableItem = ({ item }) => (
     <View style={styles.TableItemContainer}>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}> {item.level}</Text>
+        <CustomText style={styles.Paragraph}> {item.level}</CustomText>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}>
+        <CustomText style={styles.Paragraph}>
           {convertNumberToCommasKLC(item.smallBlind, true, false, true)} / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
-        </Text>
+        </CustomText>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}> {convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
+        <CustomText style={styles.Paragraph}> {convertNumberToCommasKLC(item.ante, true, false, true)}</CustomText>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}> {item.levelPeriod}m</Text>
+        <CustomText style={styles.Paragraph}> {item.levelPeriod}m</CustomText>
       </View>
     </View>
   )
@@ -56,16 +56,16 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const renderTableHeader = () => (
     <View style={styles.HeaderBlind}>
       <View style={styles.Column}>
-        <Text style={styles.Minion}> Level</Text>
+        <CustomText style={styles.Minion}> Level</CustomText>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Minion}> Blinds </Text>
+        <CustomText style={styles.Minion}> Blinds </CustomText>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Minion}> Ante</Text>
+        <CustomText style={styles.Minion}> Ante</CustomText>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Minion}> Blinds Up</Text>
+        <CustomText style={styles.Minion}> Blinds Up</CustomText>
       </View>
     </View>
   )
@@ -89,11 +89,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
             stickyHeaderIndices={[0]}
             keyExtractor={(item, index) => `blind-${index}`}
             ListHeaderComponent={renderTableHeader}
-            ListEmptyComponent={() => (
-              <View style={styles.Empty}>
-                <Text>Error in loading data!</Text>
-              </View>
-            )}
+            ListEmptyComponent={() => (<View style={styles.Empty}><CustomText>Error in loading data!</CustomText></View>)}
           />
         </View>
       </View>

@@ -1,8 +1,9 @@
 import React, { MutableRefObject, useRef } from 'react'
-import { Animated, Easing, StyleSheet, Text, TextStyle, ViewStyle } from 'react-native'
+import { Animated, Easing, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { Device } from '@utils'
 import { colors } from '@theme'
+import { CustomText } from '@components'
 
 const styles = StyleSheet.create({
 
@@ -52,7 +53,7 @@ const getEllipseDimensions = (a: number, b: number, centerX = 0, centerY = 0, an
   }
   return {
     totalLength: Math.round(totalLength),
-    points: points,
+    points,
   }
 }
 
@@ -83,7 +84,7 @@ const getLineCoordinates = (xs: number, ys: number, xl: number, yl: number, step
     while (Math.round(offset) < distance) {
       const x = xs
       const y = ys + (isReverse ? -offset : offset)
-      points.push({ x: x, y: y })
+      points.push({ x, y })
       offset += step
     }
   } else {
@@ -578,7 +579,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
             ],
           }]}
         >
-          <Text style={styles.textStyle}>{j}</Text>
+          <CustomText style={styles.textStyle}>{j}</CustomText>
         </Animated.View>),
       ),
     )
@@ -599,7 +600,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               ],
             }]}
           >
-            <Text style={styles.textStyle}>{index}</Text>
+            <CustomText style={styles.textStyle}>{index}</CustomText>
           </Animated.View>
           )
         })

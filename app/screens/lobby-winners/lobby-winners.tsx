@@ -1,24 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  CustomShimmerPlaceholder,
-  HeaderAddCashButton,
-  IconAvatar,
-  LoadProgress,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
+import { CardView, CustomImage, CustomShimmerPlaceholder, CustomText, HeaderAddCashButton, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
+import { config } from '@config'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'
-import { config } from '@config'
 
 export interface LobbyWinnersInterface {}
 
@@ -88,7 +79,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   }
 
   const renderPopover = () => (
-    <Text style={styles.TooltipText}>A Deal was successfully made between the players on the final table</Text>
+    <CustomText style={styles.TooltipText}>A Deal was successfully made between the players on the final table</CustomText>
   )
 
   const tourneyWinners = useCallback(({ item }) => {
@@ -96,14 +87,14 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
       <CardView style={[styles.Margin, styles.CardViewContainer]}>
         <View>
           <View style={styles.TourneyDetailContainer}>
-            <Text style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</Text>
-            <Text style={styles.TourneyDate}>{formatDate(item.date, DATE_FORMAT.Do_MMM)}</Text>
+            <CustomText style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</CustomText>
+            <CustomText style={styles.TourneyDate}>{formatDate(item.date, DATE_FORMAT.Do_MMM)}</CustomText>
           </View>
 
           <View style={styles.BreakLine} />
           <View style={styles.TourneyAmountContainer}>
             <CustomImage style={styles.TotalPrize} source={images['image_tourney_cup']} />
-            <Text style={styles.TourneyAmount}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}</Text>
+            <CustomText style={styles.TourneyAmount}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}</CustomText>
           </View>
           <View style={styles.PH}>
             <ScrollView horizontal={true}
@@ -126,9 +117,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                     }}
                   >
                     <View style={styles.RankContainer}>
-                      <Text style={styles.Rank}>
+                      <CustomText style={styles.Rank}>
                           Rank #{item.rank}
-                      </Text>
+                      </CustomText>
 
                       <View style={styles.DealDoneContainer} >
                         <Tooltip
@@ -147,18 +138,18 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                     </View>
                     <View style={styles.PH}>
 
-                      <Text style={styles.UserName} numberOfLines={1} ellipsizeMode={'tail'}>
+                      <CustomText style={styles.UserName} numberOfLines={1} ellipsizeMode={'tail'}>
                         {item.userName}
-                      </Text>
+                      </CustomText>
                       <View>
                         <IconAvatar icon={'avatar-' + item.image} style={styles.Avatar} />
                       </View>
                     </View>
 
                     <View style={styles.InnerCardBottom}>
-                      <Text style={styles.WinningAmount}>
+                      <CustomText style={styles.WinningAmount}>
                           Won {'\u20B9'}{convertNumberToCommasKLC(item.amount, true, false)}
-                      </Text>
+                      </CustomText>
                     </View>
 
                   </CardView>
@@ -193,9 +184,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
         centerComponent={Device.isFull ? null : <></>}
       />
       <View style={styles.FF}>
-        <Text style={styles.HeadingText}>
+        <CustomText style={styles.HeadingText}>
           Recent Big Tournament Winners
-        </Text>
+        </CustomText>
         {isLoading ? (<LoadingView />)
           : (
             <FlatList

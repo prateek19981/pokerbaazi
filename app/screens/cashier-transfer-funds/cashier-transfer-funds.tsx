@@ -1,13 +1,13 @@
 import * as React from 'react'
 import { useState } from 'react'
-import { Keyboard, Text, View } from 'react-native'
+import { Keyboard, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './cashier-transfer-funds.styles'
 
 import { CashierTransferFundsProps } from './cashier-transfer-funds.props'
-import { BetterInput, CardView, CustomTouchableOpacity, ScreenHeader } from '../../components'
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, ScreenHeader } from '../../components'
 
 export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsProps> = observer(props => {
   const {
@@ -21,10 +21,8 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
       <ScreenHeader title={'Transfer'}/>
       <View style={styles.ContentContainer}>
         <View style={styles.WithdrawalAvailableBalance}>
-          <Text style={styles.WithdrawalAvailableBalanceText1}>Commission Balance</Text>
-          <Text style={styles.WithdrawalAvailableBalanceText2}>
-            ₹{withDrawableAvailableBalance}
-          </Text>
+          <CustomText style={styles.WithdrawalAvailableBalanceText1}>Commission Balance</CustomText>
+          <CustomText style={styles.WithdrawalAvailableBalanceText2}>₹{withDrawableAvailableBalance}</CustomText>
         </View>
         <CardView style={styles.WithdrawContainer}>
           <BetterInput
@@ -34,19 +32,13 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             returnKeyType={'done'}
             keyboardType={'number-pad'}
             value={withdrawalAmount}
-            onChangeText={text => {
-              if (/^\d*$/.test(text)) {
-                setWithdrawalAmount(text)
-              }
-            }}
-            onSubmitEditing={() => {
-              Keyboard.dismiss()
-            }}
+            onChangeText={text => (/^\d*$/.test(text)) && setWithdrawalAmount(text)}
+            onSubmitEditing={() => Keyboard.dismiss()}
             autoFocus
           />
           <CustomTouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>
-            <Text style={styles.WithdrawalButtonText}>TRANSFER</Text>
+            <CustomText style={styles.WithdrawalButtonText}>TRANSFER</CustomText>
           </CustomTouchableOpacity>
         </CardView>
       </View>

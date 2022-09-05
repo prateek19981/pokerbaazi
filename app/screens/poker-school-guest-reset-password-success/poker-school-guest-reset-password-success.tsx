@@ -1,9 +1,9 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CustomImage, CustomImageBackground, ScreenHeader } from '@components'
+import { Button, CustomImage, CustomImageBackground, CustomText, ScreenHeader } from '@components'
 import { makeStyles } from './poker-school-guest-reset-password-success.styles'
 import { useTheme } from '@theme'
 import { images } from '@utils'
@@ -19,9 +19,7 @@ export const PokerSchoolGuestResetPasswordSuccess: React.FunctionComponent = obs
       <ScreenHeader showBackButton={false} containerStyle={styles.HeaderContainer} />
       <View style={styles.ContentContainer}>
         <CustomImage source={images['username_update_success']} style={styles.icon}/>
-        <Text style={styles.label}>
-          Your password has been reset successfully. Proceed to log in now.
-        </Text>
+        <CustomText style={styles.label}>Your password has been reset successfully. Proceed to log in now.</CustomText>
         <View style={styles.ProceedButton}>
           <Button
             title="Proceed to Log in"

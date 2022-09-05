@@ -1,16 +1,16 @@
 import React from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
-import { useNavigation } from '@react-navigation/native'
 
 import Chip from '../../assets/chip.svg'
 
 import { makeStyles } from './detail.styles'
-import { convertNumberToCommasKLC, Device } from '@utils'
 
 const actionThemeColor = (action) => {
   switch (action) {
@@ -32,7 +32,7 @@ const DetailRow = (props) => {
 
   const store = useStores()
   const { handsHistory: { blinds } } = store.GamingHistoryStore
-  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+  const [_, bigBlind] = (blinds || '').toString().split("/")
 
   const navigation = useNavigation()
 
@@ -48,16 +48,16 @@ const DetailRow = (props) => {
   return (
     <View style={styles.DetailRowContainer}>
       <View style={styles.ActionTextContainer}>
-        <Text style={styles.ActionText}>{position}</Text>
+        <CustomText style={styles.ActionText}>{position}</CustomText>
       </View>
       <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePress} style={styles.UsernameContainer}>
-        <Text style={styles.UsernameText}>{username}</Text>
+        <CustomText style={styles.UsernameText}>{username}</CustomText>
       </CustomTouchableOpacity>
       <View style={styles.UserActionTextContainer}>
-        <Text style={[styles.UserActionText, { backgroundColor }]}>{action}</Text>
+        <CustomText style={[styles.UserActionText, { backgroundColor }]}>{action}</CustomText>
       </View>
       <Chip height={12} width={12}/>
-      <Text style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)} ({store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})</Text>
+      <CustomText style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)} ({store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})</CustomText>
     </View>
   )
 }
@@ -70,7 +70,7 @@ const DetailItem = (props) => {
   return (
     <CardView style={styles.CardContainer}>
       <View style={styles.ItemHeaderContainer}>
-        <Text style={styles.ItemHeaderText}>{type}</Text>
+        <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
         <OverlapCardHolder cards={[tableCards || []]}/>
       </View>
       <View style={styles.ItemBodyContainer}>
@@ -87,7 +87,7 @@ export const Detail = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
-  const { handHistoryDetail, isHandHistoryDetailLoading, handsHistory } = rootStore.GamingHistoryStore
+  const { handHistoryDetail, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
   const { flop, preFlop, river, turn } = handHistoryDetail
 
   return (

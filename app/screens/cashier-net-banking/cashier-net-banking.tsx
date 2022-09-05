@@ -1,15 +1,15 @@
 import React, { useCallback, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
+import { FlatList, Keyboard, View } from 'react-native'
 
-import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Juspay } from '@services'
+import { TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-net-banking.styles'
-import { TransactionSuccessRate } from '@constants'
 
 const ScreenId = 'Cashier.NetBanking'
 const ITEM_HEIGHT = 56
@@ -64,13 +64,13 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
         <View style={styles.BankLabelContainer}>
-          <Text style={styles.NameContainer}>{label}</Text>
+          <CustomText style={styles.NameContainer}>{label}</CustomText>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
         </View>
         {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (
           <View style={styles.NoteContainer}>
-            <Text style={styles.NoteBold}>NOTE:</Text>
-            <Text numberOfLines={2} style={styles.Note}>{`${label} is experiencing low success rate`}</Text>
+            <CustomText style={styles.NoteBold}>NOTE:</CustomText>
+            <CustomText numberOfLines={2} style={styles.Note}>{`${label} is experiencing low success rate`}</CustomText>
           </View>
         )}
       </CustomTouchableOpacity>
@@ -88,11 +88,11 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <View style={styles.AddAmountContainer}>
-        <Text style={styles.AddAmountText}>Amount to be added</Text>
-        <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
+        <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
+        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={store.PaymentStore.searchedBankText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70} onChangeText={store.PaymentStore.searchBank} />
+        <CustomTextInput value={store.PaymentStore.searchedBankText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70} onChangeText={store.PaymentStore.searchBank} />
         <CustomTouchableOpacity onPress={store.PaymentStore.clearBankSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>

@@ -1,10 +1,12 @@
-import { colors, Icon } from '@theme'
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
+
+import { colors, Icon } from '@theme'
+
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { CheckboxButtonGlowProps } from './checkbox-button-glow.props'
 import { styles } from './checkbox-button-glow.styles'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 const CheckButton = forwardRef((props: CheckboxButtonGlowProps, ref) => {
   const { title = "Button", containerStyle, titleStyle, isChecked = true, onPress, } = props
@@ -38,7 +40,7 @@ const CheckButton = forwardRef((props: CheckboxButtonGlowProps, ref) => {
     <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress}>
       <View ref={checkContainerRef} style={[styles.CheckedButtonCommon, isChecked ? styles.CheckedButton : styles.UncheckedButton]}>
         <Icon ref={checkIconRef} name={'tick'} size={16} color={isChecked ? colors.palette.blue2F : colors.palette.grey57} />
-        <Text style={[styles.ButtonLabel, titleStyle]} ellipsizeMode={'tail'}>{title}</Text>
+        <CustomText style={[styles.ButtonLabel, titleStyle]} ellipsizeMode={'tail'}>{title}</CustomText>
       </View>
     </CustomTouchableOpacity>
   )

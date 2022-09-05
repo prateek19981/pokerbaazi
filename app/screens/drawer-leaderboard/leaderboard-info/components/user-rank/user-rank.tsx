@@ -1,9 +1,11 @@
 import React from 'react'
+import { View } from 'react-native'
+
+import { CustomImage, CustomText } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, images } from '@utils'
 import { colors } from '@theme'
-import { Text, View } from 'react-native'
+
 import { styles } from './user-rank.styles'
-import { CustomImage } from '@components'
 
 interface UserRankProps {
   rank: number
@@ -28,25 +30,25 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
       <View style={styles.LinearGradientContainer}>
         <View style={styles.LinearGradientContentContainer}>
           <View style={styles.FistItemRowContent}>
-            <Text style={styles.LinearGradientText}>{rank ?? 'N/R'}</Text>
+            <CustomText style={styles.LinearGradientText}>{rank ?? 'N/R'}</CustomText>
           </View>
           <View style={styles.SecondItemRowContent}>
-            <Text style={styles.LinearGradientText} numberOfLines={1} ellipsizeMode={'tail'}>
+            <CustomText style={styles.LinearGradientText} numberOfLines={1} ellipsizeMode={'tail'}>
               {username}{' '}
-            </Text>
+            </CustomText>
           </View>
           <View style={styles.ThirdItemRowContent}>
-            <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(points, true, false) ?? '-'}</Text>
+            <CustomText style={styles.LinearGradientText}>{convertNumberToCommasKLC(points, true, false) ?? '-'}</CustomText>
           </View>
           <View style={styles.FourthItemRowContent}>
             <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
             {prize === '' ? (
-              <Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>
+              <CustomText style={styles.LinearGradientText}>{'\u20B9'} 0</CustomText>
             ) : (
-              <Text style={styles.LinearGradientText}>
+              <CustomText style={styles.LinearGradientText}>
                 {'\u20B9'}
                 {isPodium ? prize : convertNumberToCommasKLC(prize.split(' ')[0], true, false)}
-              </Text>
+              </CustomText>
             )}
           </View>
         </View>

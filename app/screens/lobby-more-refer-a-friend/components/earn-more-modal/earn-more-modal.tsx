@@ -1,13 +1,16 @@
 import React, { forwardRef } from 'react'
-import { Text, View } from 'react-native'
-import { CustomImageBackground, CardView, CustomTouchableButton, SwipeModal } from '@components'
-import { styles } from './earn-more-modal.styles'
+import { View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
+import { CustomImageBackground, CardView, CustomTouchableButton, SwipeModal, CustomText } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
-import { EarnMoreModalProps } from './earn-more-modal.props'
-import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
+
 import { onShare } from '../share/share'
+
+import { EarnMoreModalProps } from './earn-more-modal.props'
+import { styles } from './earn-more-modal.styles'
 
 const EarnMoreModal = observer(forwardRef((props: EarnMoreModalProps, ref) => {
   const { hideEarnMoreModal, onTabChange } = props
@@ -28,7 +31,7 @@ const EarnMoreModal = observer(forwardRef((props: EarnMoreModalProps, ref) => {
             <CardView style={styles.ModalCard}>
               <CustomImageBackground source={images['image_refer_nudge_illustration']} style={styles.ModalImage}>
                 <CustomTouchableButton viewStyle={styles.ModalNudgeButton} onPress={() => onTabChange('Friends')}>
-                  <Text style={styles.ButtonText}>{translate('inviteAndEarn.earnMore.pokeFriendButton')}</Text>
+                  <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.earnMore.pokeFriendButton')}</CustomText>
                 </CustomTouchableButton>
               </CustomImageBackground>
             </CardView>
@@ -36,7 +39,7 @@ const EarnMoreModal = observer(forwardRef((props: EarnMoreModalProps, ref) => {
           <CardView style={styles.ModalCard}>
             <CustomImageBackground source={images['image_refer_invite_illustration']} style={styles.ModalImage}>
               <CustomTouchableButton viewStyle={styles.ModalInviteButton} onPress={() => onShare(store, false, translate('inviteAndEarn.earnMore.inviteButton'), 'Earn More Modal')}>
-                <Text style={styles.ButtonText}>{translate('inviteAndEarn.earnMore.inviteButton')}</Text>
+                <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.earnMore.inviteButton')}</CustomText>
               </CustomTouchableButton>
             </CustomImageBackground>
           </CardView>

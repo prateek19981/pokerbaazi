@@ -1,8 +1,8 @@
 import * as React from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomSafeAreaView, CustomTouchableOpacity, GenericErrorLottie, ScreenHeader } from '@components'
+import { CustomSafeAreaView, CustomText, CustomTouchableOpacity, GenericErrorLottie, ScreenHeader } from '@components'
 import { Device } from '@utils'
 
 import { styles } from './cashier-gift-card-status.styles'
@@ -46,12 +46,12 @@ export const CashierGiftCardStatus: React.FunctionComponent<CashierGiftCardStatu
           containerStyle={styles.Lottie}
         />
         <View>
-          <Text style={styles.Text}>{Heading[status]}</Text>
-          <Text style={styles.SubText}>
+          <CustomText style={styles.Text}>{Heading[status]}</CustomText>
+          <CustomText style={styles.SubText}>
             {msg}
-          </Text>
+          </CustomText>
           <CustomTouchableOpacity style={styles.Button} onPress={() => navigation.navigate(redirectTo)}>
-            <Text style={styles.ButtonText}>{ButtonText[status]}</Text>
+            <CustomText style={styles.ButtonText}>{ButtonText[status]}</CustomText>
           </CustomTouchableOpacity>
         </View>
       </View>

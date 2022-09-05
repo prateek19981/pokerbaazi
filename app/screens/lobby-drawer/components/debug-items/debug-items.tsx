@@ -1,16 +1,15 @@
-import { Text } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, images } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
+import { SnackbarStatus } from '@constants'
 
 import { makeStyles } from './debug-items.styles'
-import { SnackbarStatus } from '@constants'
 
 export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => {
   const store = useStores()
@@ -61,51 +60,51 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
       <>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressMoM3}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{store?.AppStateStore?.isM0M3User ? 'View Normal Journey' : 'View M0-M3 Journey'}</Text>
+          <CustomText style={styles.MenuItemText}>{store?.AppStateStore?.isM0M3User ? 'View Normal Journey' : 'View M0-M3 Journey'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressPokerSchoolIntro}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Poker School Intro</Text>
+          <CustomText style={styles.MenuItemText}>Poker School Intro</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
+          <CustomText style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
+          <CustomText style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{zoomGameConfig.zoomGameEnabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
+          <CustomText style={styles.MenuItemText}>{zoomGameConfig.zoomGameEnabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleAllinOrFoldGame}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{allinOrFoldGameConfig.allinOrFoldGameEnabled ? 'Disable All-in or Fold Game' : 'Enable All-in or Fold Game'}</Text>
+          <CustomText style={styles.MenuItemText}>{allinOrFoldGameConfig.allinOrFoldGameEnabled ? 'Disable All-in or Fold Game' : 'Enable All-in or Fold Game'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onChangeIconPress}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{'Change icon'}</Text>
+          <CustomText style={styles.MenuItemText}>{'Change icon'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</Text>
+          <CustomText style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</Text>
+          <CustomText style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={() => navigateToScreen('FantasyGameView')}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Fantasy Cricket</Text>
+          <CustomText style={styles.MenuItemText}>Fantasy Cricket</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={() => store.DebuggerStore.setShowNetworkLogs(true)}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Show Network Logs</Text>
+          <CustomText style={styles.MenuItemText}>Show Network Logs</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={openChatBot}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Open Chat Bot</Text>
+          <CustomText style={styles.MenuItemText}>Open Chat Bot</CustomText>
         </CustomTouchableOpacity>
       </>
     )

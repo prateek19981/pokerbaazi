@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CircularProgress } from '@components'
+import { CircularProgress, CustomText } from '@components'
 import { colors } from '@theme'
 import { styles } from './allin-or-fold-circular-stats.styles'
 
@@ -17,14 +17,14 @@ export const AllinOrFoldCircularStats = observer((props: AllinOrFoldStatsProps) 
     <View style={styles.Container}>
       {stats.map((stat, index) => (
         <View key={index} style={styles.StatContainer}>
-          <Text style={styles.TitleText}>{stat.title}</Text>
+          <CustomText style={styles.TitleText}>{stat.title}</CustomText>
           <CircularProgress
             size={27}
             width={5}
             value={stat.value}
             renderCap={() => (
               <View style={styles.ValueContainer}>
-                <Text style={styles.ValueText}>{`${stat.value}%`}</Text>
+                <CustomText style={styles.ValueText}>{`${stat.value}%`}</CustomText>
               </View>
             )}
             rotation={0}

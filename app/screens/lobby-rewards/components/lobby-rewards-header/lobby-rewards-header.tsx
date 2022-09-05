@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from "mobx-react-lite"
 import Share from "react-native-share"
 
-import { CardView, Carousel, CustomGradient, CustomImage, CustomTouchableOpacity, Pagination } from '@components'
+import { CardView, Carousel, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, Pagination } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -89,7 +89,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
       <View style={styles.IconContainer}>
         <CustomImage source={{ uri: item.icon }} style={item.title === 'Monthly Diamonds' ? styles.CarouselImage1 : styles.CarouselImage2} />
       </View>
-      <Text style={styles.CarouselLabel}>{item.iconName}</Text>
+      <CustomText style={styles.CarouselLabel}>{item.iconName}</CustomText>
     </CardView>
   }
 
@@ -137,10 +137,10 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
       <View style={CommonStyles.Center}>
         <View style={CommonStyles.RowCenter}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-          <Text style={styles.DiamondValue}>{`${balance ? convertNumberToCommasKLC(balance) : 0}`}</Text>
+          <CustomText style={styles.DiamondValue}>{`${balance ? convertNumberToCommasKLC(balance) : 0}`}</CustomText>
         </View>
         <CustomTouchableOpacity style={CommonStyles.RowCenter} onPress={() => setActiveTab('store')}>
-          <Text style={styles.TotalDiamondsText}>Total Diamonds</Text>
+          <CustomText style={styles.TotalDiamondsText}>Total Diamonds</CustomText>
           <Icon name={'more-arrow'} size={14} color={colors.palette.white} />
         </CustomTouchableOpacity>
       </View>
@@ -150,7 +150,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
     </View>
     <View style={styles.ExclusiveBenefitsContainer}>
       <View style={styles.OverViewExclusiveTextContainer}>
-        <Text style={styles.OverViewText}>OVERVIEW OF</Text>
+        <CustomText style={styles.OverViewText}>OVERVIEW OF</CustomText>
         <View style={styles.ExclusiveBenefitsTextContainer}>
           <CustomSvg.Svg height='27' width='170' style={styles.ExclusiveBenefitsGradient}>
             <CustomSvg.Defs>
@@ -176,7 +176,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
               fill='url(#grad)'
             />
           </CustomSvg.Svg>
-          <Text style={styles.ExclusiveBenefitsText}>EXCLUSIVE BENEFITS</Text>
+          <CustomText style={styles.ExclusiveBenefitsText}>EXCLUSIVE BENEFITS</CustomText>
         </View>
       </View>
       <CustomTouchableOpacity
@@ -188,7 +188,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
             showHeader: false
           })
         }}>
-        <Text style={styles.ViewAllText}>View All</Text>
+        <CustomText style={styles.ViewAllText}>View All</CustomText>
       </CustomTouchableOpacity>
     </View>
     <View style={styles.Card}>

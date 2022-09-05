@@ -1,14 +1,15 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CircularProgress, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CircularProgress, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 
-import { styles } from './poker-modal-rebuy.styles'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+
+import { styles } from './poker-modal-rebuy.styles'
 
 interface PokerModalRebuyProps {
   table: PokerTableView
@@ -20,14 +21,14 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const store = useStores()
 
   const reBuyRef = useRef(null)
-  const balanceInputRef = useRef<TextInput>(null)
-  const reBuyAmountRef = useRef<TextInput>(null)
+  const balanceInputRef = useRef(null)
+  const reBuyAmountRef = useRef(null)
   const mainContentRef = useRef<View>(null)
-  const countDownRef = useRef<TextInput>(null)
+  const countDownRef = useRef(null)
   const circularProgressRef = useRef(null)
 
   const doubleRebuyRef = useRef<View>(null)
-  const doubleRebuyAmountRef = useRef<TextInput>(null)
+  const doubleRebuyAmountRef = useRef(null)
   const doubleRebuyButtonRef = useRef<View>(null)
 
   const timerContainerRef = useRef<View>(null)
@@ -146,13 +147,13 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
         <View style={styles.Header}>
           <View style={styles.Bar} />
-          <Text style={styles.Title}>Re-buy</Text>
+          <CustomText style={styles.Title}>Re-buy</CustomText>
         </View>
 
         <View style={styles.BalanceContainer}>
           <View style={styles.BalanceView}>
-            <Text style={styles.Balance}>Balance: </Text>
-            <TextInput
+            <CustomText style={styles.Balance}>Balance: </CustomText>
+            <CustomTextInput
               ref={balanceInputRef}
               editable={false}
               underlineColorAndroid={null}
@@ -169,7 +170,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
               tintColor={colors.palette.blue06}
               backgroundColor={colors.palette.black}
             />
-            <TextInput
+            <CustomTextInput
               ref={countDownRef}
               style={styles.ProgressNumber}
               pointerEvents={'none'}
@@ -181,8 +182,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
         <View style={styles.ReBuyAmountContainer}>
           <View style={styles.TopUpContainer}>
-            <Text style={styles.TopUpTitleText}>Re-buy cost: </Text>
-            <TextInput
+            <CustomText style={styles.TopUpTitleText}>Re-buy cost: </CustomText>
+            <CustomTextInput
               ref={reBuyAmountRef}
               editable={false}
               underlineColorAndroid={null}
@@ -190,8 +191,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
             />
           </View>
           <View ref={doubleRebuyRef} style={styles.TopUpContainer}>
-            <Text style={styles.TopUpTitleText}>Double Re-buy cost: </Text>
-            <TextInput
+            <CustomText style={styles.TopUpTitleText}>Double Re-buy cost: </CustomText>
+            <CustomTextInput
               ref={doubleRebuyAmountRef}
               style={[styles.TopUpText, styles.TopUpAmt]}
               editable={false}
@@ -203,12 +204,12 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
         <View style={styles.ReBuyButtonContainer}>
           <View style={styles.TopUpButtonContainer}>
             <CustomTouchableOpacity style={styles.TopUpButton} onPress={() => reBuy(false) }>
-              <Text style={styles.TopUpButtonText}>Rebuy</Text>
+              <CustomText style={styles.TopUpButtonText}>Rebuy</CustomText>
             </CustomTouchableOpacity>
           </View>
           <View ref={doubleRebuyButtonRef} style={styles.TopUpButtonContainer}>
             <CustomTouchableOpacity style={styles.TopUpButton} onPress={() => reBuy(true) }>
-              <Text style={styles.TopUpButtonText}>Double Rebuy</Text>
+              <CustomText style={styles.TopUpButtonText}>Double Rebuy</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>

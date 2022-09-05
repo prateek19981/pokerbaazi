@@ -1,21 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Text, View, ScrollView, RefreshControl } from 'react-native'
+import { View, ScrollView, RefreshControl } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  CustomImageBackground,
-  CustomTouchableButton,
-  CustomTouchableOpacity,
-  LoadProgress,
-} from '@components'
+import { CardView, CustomImage, CustomImageBackground, CustomText, CustomTouchableButton, CustomTouchableOpacity, LoadProgress } from '@components'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
+import { useTheme } from '@theme'
 
-import { ReferAndEarnProps } from './refer-&-earn.props'
 import HowItWorks from './components/how-it-works/how-it-works'
 import BonusEarnedBanner from './components/bonus-earned-banner/bonus-earned-banner'
 import FriendsInvitedBanner from './components/friends-invited/friends-invited-banner'
@@ -24,10 +17,10 @@ import InviteBanner from '../invite-banner/invite-banner'
 import EarnMoreModal from '../components/earn-more-modal/earn-more-modal'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 import { onShare } from '../components/share/share'
-
-import { makeStyles } from './refer-&-earn.styles'
-import { useTheme } from '@theme'
 import { WinnersTestimonials } from './components/winner-testimonials-carousel/winner-testimonials-carousel'
+
+import { ReferAndEarnProps } from './refer-&-earn.props'
+import { makeStyles } from './refer-&-earn.styles'
 
 const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props) => {
   const store = useStores()
@@ -102,7 +95,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   const InviteNowButton = () => {
     return (
       <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(store, true, translate('inviteAndEarn.referAndEarn.inviteNow'), "Refer & Earn")}>
-        <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.inviteNow')}</Text>
+        <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.inviteNow')}</CustomText>
       </CustomTouchableButton>
     )
   }
@@ -111,7 +104,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     return (
       <CustomImageBackground source={images[image]} style={styles.FriendsEarningBanner}>
         <CustomTouchableOpacity style={styles.ViewAllBannerButton} onPress={onPress}>
-          <Text style={styles.ViewAllButtonText}>{buttonText}</Text>
+          <CustomText style={styles.ViewAllButtonText}>{buttonText}</CustomText>
           <CustomImage source={images['images_arrow_right']} width={22} height={15} />
         </CustomTouchableOpacity>
       </CustomImageBackground>
@@ -125,10 +118,10 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
           viewStyle={styles.WithdrawNowButton}
           onPress={() => handleNavigation('CashierCommission')}
         >
-          <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.withdrawNow')}</Text>
+          <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.withdrawNow')}</CustomText>
         </CustomTouchableButton>
         <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={openEarnMoreModal}>
-          <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.earnMore')}</Text>
+          <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.earnMore')}</CustomText>
         </CustomTouchableButton>
       </View>
     )

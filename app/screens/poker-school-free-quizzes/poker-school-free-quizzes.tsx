@@ -1,25 +1,18 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, RefreshControl, Text, FlatList } from 'react-native'
+import { View, RefreshControl, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  GenericErrorLottie,
-  LoadProgress,
-  ScreenHeader,
-  PokerSchoolQuizCard,
-  CheckBox,
-  SwipeModal,
-  CustomSafeAreaView,
-} from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader, PokerSchoolQuizCard, CheckBox, SwipeModal, CustomSafeAreaView, CustomText } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Device, images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS } from '@utils'
+import { SchoolQuizVideoFinalStatus } from '@constants'
+
+import { FilterButtons } from './filter-buttons/filter-buttons'
 
 import { styles } from './poker-school-free-quizzes.style'
-import { SchoolQuizVideoFinalStatus } from '@constants'
-import { FilterButtons } from './filter-buttons/filter-buttons'
 
 const screenId = 'PokerSchoolFreeQuizzes'
 
@@ -190,10 +183,8 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       >
         <View style={styles.ModalContainer}>
           <View style={styles.FilterHeaderContainer}>
-            <Text style={styles.FilterModalHeader}>Select {isType}</Text>
-            <Text style={styles.FilterDoneText}
-              onPress={onDonePress}
-            >Done</Text>
+            <CustomText style={styles.FilterModalHeader}>Select {isType}</CustomText>
+            <CustomText style={styles.FilterDoneText} onPress={onDonePress}>Done</CustomText>
           </View>
           {[...new Map(freeQuizzes?.map(item =>
             [item[isType], item])).values()].map((item, index) => {

@@ -1,19 +1,23 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Text, View } from 'react-native'
-import { makeStyles } from './app-updater.style'
+import { Animated, View } from 'react-native'
+import RNBootSplash from 'react-native-bootsplash'
+import { observer } from 'mobx-react-lite'
+
 import { useTheme } from '@theme'
 import { codePush, Device, FlatList, getPackVersion } from '@utils'
-import { LottieView } from '../lottie-view'
-import LottieUpdate from './assets/lottie-update.json'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import RNBootSplash from 'react-native-bootsplash'
-import { Sentry, Updater } from '@services'
 import { config } from '@config'
+import { Sentry, Updater } from '@services'
+import { useStores } from '@models'
+
+import { LottieView } from '../lottie-view'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { ProgressBar } from '../progress-bar'
 import { SwipeModal } from '../swipe-modal'
 import { LoadProgress } from '../load-progress'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+
+import LottieUpdate from './assets/lottie-update.json'
+
+import { makeStyles } from './app-updater.style'
 
 interface UpdateChangeLogProps {
   type: 'modal' | 'screen'
@@ -39,8 +43,8 @@ const UpdateDownloader = ({ styles, progress }) => {
   return (
     <Animated.View style={styles.ProgressBarContainer}>
       <View style={styles.DownloadProgressContainer}>
-        <Text style={styles.UpdateStatus}>Downloading</Text>
-        <Text style={styles.UpdateStatusProgress}> ({progress.progress}%)</Text>
+        <CustomText style={styles.UpdateStatus}>Downloading</CustomText>
+        <CustomText style={styles.UpdateStatusProgress}> ({progress.progress}%)</CustomText>
       </View>
       <ProgressBar
         progress={progress.progress}
@@ -60,14 +64,14 @@ const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, onInstal
           !updateInfo?.force
             ? <CustomTouchableOpacity style={styles.UpdateDialogButton} onPress={onLaterPress}>
               <View style={styles.UpdateDialogButtonNewLater}>
-                <Text style={styles.TextLater}>Later</Text>
+                <CustomText style={styles.TextLater}>Later</CustomText>
               </View>
             </CustomTouchableOpacity>
             : null
         }
         <CustomTouchableOpacity style={styles.UpdateDialogButton} onPress={onUpdatePress}>
           <View style={styles.UpdateDialogButtonNew}>
-            <Text style={styles.TextUpdate}>Update</Text>
+            <CustomText style={styles.TextUpdate}>Update</CustomText>
           </View>
         </CustomTouchableOpacity>
       </View>
@@ -78,7 +82,7 @@ const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, onInstal
         {
           <CustomTouchableOpacity style={styles.UpdateDialogButton} onPress={onInstallUpdatePress}>
             <View style={styles.UpdateDialogButtonNew2}>
-              <Text style={styles.TextUpdate}>{'Install Update'}</Text>
+              <CustomText style={styles.TextUpdate}>{'Install Update'}</CustomText>
             </View>
           </CustomTouchableOpacity>
         }
@@ -91,11 +95,11 @@ const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, onInstal
           updateInfo?.enabled
             ? <CustomTouchableOpacity style={styles.UpdateDialogButton} onPress={onUpdatePress}>
               <View style={styles.UpdateDialogButtonNew2}>
-                <Text style={styles.TextUpdate}>{'Update'}</Text>
+                <CustomText style={styles.TextUpdate}>{'Update'}</CustomText>
               </View>
             </CustomTouchableOpacity>
             : <View style={styles.UpdateDialogButton}>
-              <Text style={styles.TextNoUpdate}>{'Hooray! You are on our latest cutting edge version'}</Text>
+              <CustomText style={styles.TextNoUpdate}>{'Hooray! You are on our latest cutting edge version'}</CustomText>
             </View>
         }
       </View>
@@ -114,12 +118,12 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     const versionTextDebug = `${version} - (${isHard ? 'Hard' : 'Soft'}, ${isForce ? 'Forced' : 'Non-Forced'})`
     return (
       <>
-        <Text style={styles.TextVersion}>{showDebugVersion ? versionTextDebug : versionText}</Text>
+        <CustomText style={styles.TextVersion}>{showDebugVersion ? versionTextDebug : versionText}</CustomText>
         {
           item?.changes?.map((change, i) => (
             <View key={`change-${index}-${i}`} style={styles.ChangeLogItem}>
-              {change?.trim() ? <Text style={styles.Bullet}>♦️</Text> : null}
-              <Text style={styles.TextChange}>{change}</Text>
+              {change?.trim() ? <CustomText style={styles.Bullet}>♦️</CustomText> : null}
+              <CustomText style={styles.TextChange}>{change}</CustomText>
             </View>
           ))
         }
@@ -140,7 +144,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
         <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
           <LottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay loop />
         </CustomTouchableOpacity>
-        <Text style={styles.VersionChangelogTitle}>Version Changelog (Current Version - {getPackVersion()})</Text>
+        <CustomText style={styles.VersionChangelogTitle}>Version Changelog (Current Version - {getPackVersion()})</CustomText>
       </>
     )
   }, [isDark])
@@ -193,7 +197,7 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
   return (
     <View style={styles.UpdateDialogContainer}>
       {type === 'modal' && (
-        <Text style={styles.UpdateDialogTitle}>Upgrading you to an all-new poker experience...</Text>
+        <CustomText style={styles.UpdateDialogTitle}>Upgrading you to an all-new poker experience...</CustomText>
       )}
       <ChangeLog
         styles={styles}

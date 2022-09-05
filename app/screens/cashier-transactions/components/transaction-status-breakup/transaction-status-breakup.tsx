@@ -1,8 +1,10 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
+
+import { CustomText } from '@components'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './transaction-status-breakup.styles'
-import { useTheme } from '@theme'
 
 type ViewStatusProps = {
   data: any
@@ -42,12 +44,12 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
                   }
                 </View>
                 <View style={styles.LabelTextContainer}>
-                  <Text style={item.active ? styles.LabelTextActive : styles.LabelText}>
+                  <CustomText style={item.active ? styles.LabelTextActive : styles.LabelText}>
                     {item.label}
-                  </Text>
-                  <Text style={styles.SubLabelText}>
+                  </CustomText>
+                  <CustomText style={styles.SubLabelText}>
                     {item.subLabel?.replace('__TOURNAMENT__', transaction.tournament || 'Tournament') || ''}
-                  </Text>
+                  </CustomText>
                 </View>
               </View>
           )

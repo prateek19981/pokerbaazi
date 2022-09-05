@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Animated, ScrollView, Text, View } from 'react-native'
+import { Animated, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 
@@ -14,6 +14,7 @@ import { Zoom } from './components/zoom/zoom'
 
 import { LobbyGameProfilePropsProps } from './lobby-game-profile.props'
 import { makeStyles } from './lobby-game-profile.styles'
+import { CustomText } from '@components'
 
 const HEADER_MAX_HEIGHT = 244
 const HEADER_MIN_HEIGHT = 66 + 30
@@ -79,9 +80,9 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
                     activeOpacity={1}
                     style={styles.TabContainer}
                   >
-                    <Text style={[styles.TabTitle, { color: isActiveTab ? colors.palette.white : colors.tabBarInactiveTextColor }]}>
+                    <CustomText style={[styles.TabTitle, { color: isActiveTab ? colors.palette.white : colors.tabBarInactiveTextColor }]}>
                       {tab.name}
-                    </Text>
+                    </CustomText>
                     { isActiveTab ? <View style={styles.ActiveTabIndicator} /> : null }
                   </TouchableOpacity>
               )
