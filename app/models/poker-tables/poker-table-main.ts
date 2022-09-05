@@ -52,6 +52,7 @@ export const initialListSwitchItems = [
   { title: 'Show Stack in BB(Cash games)', isSelected: false },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
+  { title: 'Dealer Voice', isSelected: true },
   { title: 'Vibration', isSelected: true },
 ]
 
