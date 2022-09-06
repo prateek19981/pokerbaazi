@@ -56,8 +56,8 @@ export class GetHandHistory implements BaseApiHandler {
         result.tableRit = hand.table_rit
         return {
           blinds: response.data.tournament_detail?.blinds,
-          bigBlind: hand.big_blind || bigBlind,
-          smallBlind: hand.small_blind || smallBlind,
+          bigBlind: hand.big_blind || !result.tournamentName ? bigBlind : null,
+          smallBlind: hand.small_blind || !result.tournamentName ? smallBlind : null,
           handId: hand.hand_id,
           startDateTime: hand.start_datetime,
           tableRit: hand.table_rit,

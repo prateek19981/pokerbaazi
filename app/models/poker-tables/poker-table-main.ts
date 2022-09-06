@@ -394,7 +394,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
-    if (balance) {
+    if (balance && bigBlind) {
       if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney) || force) {
 
         return convertNumberToCommasKLC(
@@ -408,7 +408,7 @@ const pokerTableMainViews = (self) => ({
         return convertNumberToCommasKLC(balance, false, true, false)
       }
     } else if (force) {
-      return '0BB'
+      return balance || (bigBlind ? '0BB' : '0')
     } else {
       return '0'
     }
