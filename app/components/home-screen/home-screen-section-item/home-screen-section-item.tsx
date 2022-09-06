@@ -1,14 +1,11 @@
 import React, { memo, useRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import FastImage from 'react-native-fast-image'
 
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 
-import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
-
-const AnimatedFastImage = Animated.createAnimatedComponent(FastImage)
 
 export interface HomeScreenSectionItemProps {
   item: any
@@ -18,6 +15,9 @@ export interface HomeScreenSectionItemProps {
   customButtonTextStyle: any
   navigateTo: FunctionType
 }
+
+const TimingInConfig = { duration: 100 }
+const TimingOutConfig = { duration: 300 }
 
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
   const {
@@ -34,20 +34,14 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
 
   const animatedButtonScale = useSharedValue(1)
 
-  const onPressIn = () => {
-    animatedButtonScale.value = withTiming(0.9, { duration: 150 })
-  }
+  const onPressIn = useRef(() => { animatedButtonScale.value = withTiming(0.9, TimingInConfig) }).current
+  const onPressOut = useRef(() => { animatedButtonScale.value = withTiming(1, TimingOutConfig) }).current
+  const onItemPress = useRef(() => { navigateTo(item, section.key) }).current
 
-  const onPressOut = () => {
-    animatedButtonScale.value = withTiming(1, { duration: 250 })
-  }
-
-  const animatedScaleStyle = useRef(useAnimatedStyle(() => {
-    return {
-      borderRadius: 8,
-      transform: [{ scale: animatedButtonScale.value }],
-    }
-  })).current
+  const animatedScaleStyle = useAnimatedStyle(() => {
+    const scale = animatedButtonScale.value
+    return { transform: [{ scale }] }
+  })
 
   let width = section.itemWidth
   let height = section.itemHeight
@@ -75,20 +69,22 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   return (
     <CustomTouchableOpacity
       activeOpacity={1}
-      onPress={() => navigateTo(item, section.key)}
+      onPress={onItemPress}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
       style={[
         styles.SectionBanner,
         section.itemShadow && styles.SectionBannerShadow,
-        { marginBottom: marginBottomFinal, marginRight: marginRightFinal },
+        { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
       ]}
     >
-      <AnimatedFastImage
+    <Animated.View style={animatedScaleStyle}>
+      <CustomImage
+        style={{ width, height, borderRadius }}
         resizeMode={'cover'}
-        style={[animatedScaleStyle, { width, height, borderRadius }]}
         source={{ uri: item.imageUri }}
       />
+    </Animated.View>
       {section.showTitle && (
         <CustomText
           style={[

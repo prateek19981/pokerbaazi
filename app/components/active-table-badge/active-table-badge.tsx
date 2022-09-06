@@ -30,6 +30,9 @@ const NormalScreens = [
   'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes' // School Screens
 ]
 
+const TimingTranslateConfig = { duration: 500 }
+const TimingIndicatorConfig = { duration: 200 }
+
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
 
   if (Device.isSchool) {
@@ -43,18 +46,18 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const navigation = useNavigation()
 
   const turnIndicatorOpacity = useSharedValue(0)
-  const animatedTurnIndicatorOpacity = useRef(useAnimatedStyle(() => {
+  const animatedTurnIndicatorOpacity = useAnimatedStyle(() => {
     return {
-      transform: [{ scale: withTiming(turnIndicatorOpacity.value, { duration: 100 }) }],
-      opacity: withTiming(turnIndicatorOpacity.value, { duration: 100 })
+      transform: [{ scale: withTiming(turnIndicatorOpacity.value, TimingIndicatorConfig) }],
+      opacity: withTiming(turnIndicatorOpacity.value, TimingIndicatorConfig)
     }
-  })).current
+  })
   const translateY = useSharedValue(0)
-  const animatedTranslateStyle = useRef(useAnimatedStyle(() => {
+  const animatedTranslateStyle = useAnimatedStyle(() => {
     return {
-      transform: [{ translateY: withTiming(translateY.value, { duration: 400 }) }],
+      transform: [{ translateY: withTiming(translateY.value, TimingTranslateConfig) }],
     }
-  })).current
+  })
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName

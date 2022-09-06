@@ -21,6 +21,9 @@ export interface HomeScreenSectionHeaderProps {
   navigateTo: FunctionType
 }
 
+const TimingInConfig = { duration: 100 }
+const TimingOutConfig = { duration: 300 }
+
 const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeaderProps> = (props) => {
   const {
     section,
@@ -36,14 +39,14 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
   const styles = makeStyles(colors, isDark)
 
   const animatedButtonScale = useSharedValue(1)
+  const onPressIn = useRef(() => { animatedButtonScale.value = withTiming(0.9, TimingInConfig) }).current
+  const onPressOut = useRef(() => { animatedButtonScale.value = withTiming(1, TimingOutConfig) }).current
+  const animatedScaleStyle = useAnimatedStyle(() => {
+    const scale = animatedButtonScale.value
+    return { transform: [{ scale }] }
+  })
 
-  const onPressIn = () => {
-    animatedButtonScale.value = withTiming(0.9, { duration: 150 })
-  }
-
-  const onPressOut = () => {
-    animatedButtonScale.value = withTiming(1, { duration: 250 })
-  }
+  const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }).current
 
   const customHeaderMainTitleStyle = section.mainTitleStyle
     ? { ...customMainTitleStyle, ...section.mainTitleStyle }
@@ -54,13 +57,6 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     ? { ...customSubTitleStyle, ...section.subTitleStyle }
     : customSubTitleStyle
   const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
-
-  const animatedScaleStyle = useRef(useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: animatedButtonScale.value }],
-    }
-  })).current
-
   return (
     <>
       <View style={styles.SectionHeader}>
@@ -72,7 +68,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
           <CustomTouchableOpacity
             onPressIn={onPressIn}
             onPressOut={onPressOut}
-            onPress={() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }}
+            onPress={onItemPress}
           >
             <Animated.View
               style={[
