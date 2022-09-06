@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
 import { Filter, LoadProgress, CustomFlashList } from '@components'
 import { useTheme } from '@theme'
@@ -8,11 +9,10 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { API_GAME_TYPES } from '@constants'
 
-import { CashGameItem } from '../cash-game-list-item/cash-game-list-item'
-import { TournamentListItem } from '../tournament-list-item/tournament-list-item'
+import { CashGameItem } from '../cash-game-list-item'
+import { TournamentListItem } from '../tournament-list-item'
 
 import { makeStyles } from './table-history-list.styles'
-import { useNavigation } from '@react-navigation/native'
 
 interface TableHistoryListProps {
   gameType: string

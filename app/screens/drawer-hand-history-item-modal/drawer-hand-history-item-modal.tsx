@@ -7,11 +7,11 @@ import { CustomText, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } f
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
+import { API_GAME_TYPES, TOURNEY_TYPE } from '@constants'
 
 import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
 
 import { makeStyles } from './drawer-hand-history-item-modal.styles'
-import { API_GAME_TYPES, TOURNEY_TYPE } from '@constants'
 
 interface DrawerHandHistoryItemModalProps {
   route: {
