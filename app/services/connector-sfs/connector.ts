@@ -502,7 +502,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   leaveSeat() {
-    if (this._roomProperties.gameType === 'Zoom') {
+    if (this._roomProperties?.gameType === 'Zoom') {
       this.leaveZoomGameRequest()
     } else {
       this.leaveSeatRequest()

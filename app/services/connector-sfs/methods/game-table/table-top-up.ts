@@ -25,7 +25,7 @@ function processTopUp(this: RoomHandler, response) {
     this.fireAnimationEvent('table-player-balance', userBalanceDetails)
   }
 
-  if (this.roomProperties.gameType !== GAME_TYPE.All_IN_OR_FOLD) {
+  if (this.roomProperties?.gameType !== GAME_TYPE.All_IN_OR_FOLD) {
     this.fireAnimationEvent('table-top-up-show-status', gameState)
   }
 
