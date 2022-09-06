@@ -110,7 +110,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const setData = useRef(actionData => {
     const { advanceBet, userTurnOptions = {} } = actionData
     const buttons = []
-    if (table.c.roomProperties?.gameType === GAME_TYPES.ALL_IN) {
+    if (table?.isTableAllInFold) {
       const userAdvanceOptions = Object.keys(userTurnOptions)
       if (userAdvanceOptions.includes(ACTION_ID.Fold.toString())) {
         buttons.push(advanceOptions.FOLD)
@@ -120,7 +120,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       }
     }
     else {
-      if (table.c.roomProperties?.gameType !== GAME_TYPES.ZOOM) {
+      if (table?.isZoom) {
         buttons.push(advanceOptions.FOLD_ANY)
       }
       if (advanceBet) {
@@ -183,7 +183,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   )
 
   if (!buttonsData.length && !zoomGameActions?.includes(1)) return null
-  if (table.c.roomProperties?.gameType === GAME_TYPES.ALL_IN) {
+  if (table?.isTableAllInFold) {
     return <AoFAdvanceActionButtons />
   }
   return (
