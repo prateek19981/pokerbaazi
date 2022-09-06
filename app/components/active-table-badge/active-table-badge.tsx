@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Animated, Easing } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -42,8 +42,19 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const store = useStores()
   const navigation = useNavigation()
 
-  const turnIndicatorOpacity = useRef(new Animated.Value(0)).current
-  const translateY = useRef(new Animated.Value(0)).current
+  const turnIndicatorOpacity = useSharedValue(0)
+  const animatedTurnIndicatorOpacity = useRef(useAnimatedStyle(() => {
+    return {
+      transform: [{ scale: withTiming(turnIndicatorOpacity.value, { duration: 100 }) }],
+      opacity: withTiming(turnIndicatorOpacity.value, { duration: 100 })
+    }
+  })).current
+  const translateY = useSharedValue(0)
+  const animatedTranslateStyle = useRef(useAnimatedStyle(() => {
+    return {
+      transform: [{ translateY: withTiming(translateY.value, { duration: 400 }) }],
+    }
+  })).current
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
@@ -64,21 +75,11 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [])
 
   useEffect(() => {
-    Animated.timing(turnIndicatorOpacity, {
-      toValue: isUserTurn ? 1 : 0,
-      duration: 100,
-      easing: Easing.linear,
-      useNativeDriver: true
-    }).start()
+    turnIndicatorOpacity.value = isUserTurn ? 1 : 0
   }, [isUserTurn])
 
   useEffect(() => {
-    Animated.timing(translateY, {
-      toValue: isBottomTab ? -45 : 0,
-      duration: 200,
-      easing: Easing.linear,
-      useNativeDriver: true
-    }).start()
+    translateY.value = isBottomTab ? -45 : 0
   }, [isBottomTab])
 
   useEffect(() => {
@@ -89,13 +90,10 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   return useMemo(() => {
     return isVisible ? (
-      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} >
+      <AnimatedTouchableOpacity style={[styles.OpenTable, animatedTranslateStyle]} onPress={openGameTables} >
         <CustomText style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</CustomText>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
-        <Animated.View style={[
-          styles.UserTurnNotification,
-          { opacity: turnIndicatorOpacity, transform: [{ scale: turnIndicatorOpacity }] }
-        ]}>
+        <Animated.View style={[styles.UserTurnNotification, animatedTurnIndicatorOpacity]}>
           <CustomText style={styles.Exclamation}>!</CustomText>
         </Animated.View>
       </AnimatedTouchableOpacity>
