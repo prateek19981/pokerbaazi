@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -12,7 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ItemContainer: {
-    marginHorizontal: 15,
+    marginHorizontal: 10,
     marginTop: 14
   } as ViewStyle,
 
@@ -33,13 +33,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemHeader: {
     flexDirection: 'row',
+    minHeight: 35,
     paddingLeft: 11,
     paddingRight: 8,
-    paddingVertical: 10,
     justifyContent: 'space-between',
+    alignItems: 'center',
     borderBottomWidth: 1,
     borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
   } as ViewStyle,
+
+  HeaderIconView: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center' } as ViewStyle,
 
   TimeContainer: {
     flexDirection: 'row',
@@ -47,12 +50,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderLeftText: {
-    fontSize: 12,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
-    flex: 1
+    fontSize: 10,
+    lineHeight: 15,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    paddingHorizontal: 13,
+    paddingVertical: 1,
+    backgroundColor: colors.palette.blue67,
+    borderRadius: 2
   } as TextStyle,
+
+  ZoomImage: { marginLeft: 6, width: 89, height: 16 } as ImageStyle,
 
   HeaderRightText: {
     fontSize: 10,
@@ -63,10 +71,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemBody: {
     paddingVertical: 13,
-    paddingHorizontal: 10,
+    paddingHorizontal: 7,
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    alignItems: 'center'
   } as ViewStyle,
 
   CardContentHeader: {
@@ -75,14 +83,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  BlindsTextInfoWrapper: {
+    flex: 0.8
+  } as TextStyle,
+
   TextInfoWrapper: {
-    // flex: 1
+    flex: 1.1,
+    marginLeft: 7,
   } as TextStyle,
 
   CardInfoText: {
     fontFamily: fonts.medium,
     fontSize: 16,
     lineHeight: 23,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  BbInfoText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
@@ -98,6 +118,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  CoinImage: {
+    height: 16,
+    width: 16,
+  } as ViewStyle,
+
   CashImage: {
     height: 16,
     width: 16,
@@ -109,5 +134,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   IconTextRightMargin: {
     marginRight: 4
+  } as ViewStyle,
+
+  Icon: {
+    paddingHorizontal: 2
   } as ViewStyle
 })

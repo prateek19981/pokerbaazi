@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -17,9 +17,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ArrowIcon: {
-    width: 15,
-    height: 15
-  } as ImageStyle,
+    paddingHorizontal: 2
+  } as ViewStyle,
 
   ItemContainer: {
     paddingTop: 14,

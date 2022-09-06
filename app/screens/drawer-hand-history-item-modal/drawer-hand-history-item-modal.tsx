@@ -1,32 +1,47 @@
-import React, { FunctionComponent, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { CustomText, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
 
 import { makeStyles } from './drawer-hand-history-item-modal.styles'
+import { API_GAME_TYPES, TOURNEY_TYPE } from '@constants'
 
-interface DrawerHandHistoryItemModalProps {}
+interface DrawerHandHistoryItemModalProps {
+  route: {
+    params: {
+      handData: any
+      internalRef: string
+    }
+  }
+}
 
-export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItemModalProps> = observer(() => {
+export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemModalProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
-  const { selectedHandIndex, handsHistory } = store.GamingHistoryStore
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handsHistory.hands[selectedHandIndex]
-  const { blinds } = handsHistory
-  const [_, bb] = (blinds || '').split("/")
 
+  const [isLoading, setLoading] = useState(true)
+  const { handData, internalRef } = props?.route?.params || {}
+  const sessionData = store.GamingHistoryStore.sessionData[internalRef] || {}
+
+  const { handId, bigBlind, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handData
+
+  const isWinning = +winLoss > 0
   useEffect(() => {
-    store.GamingHistoryStore.getHandHistoryDetail()
-  }, [])
+    (async () => {
+      setLoading(true)
+      await store.GamingHistoryStore.getHandHistoryDetail(API_GAME_TYPES[TOURNEY_TYPE[sessionData.tourTypeId]] || sessionData.gameName, handId)
+      setLoading(false)
+    })()
+  }, [handId])
 
   return (
     <View style={styles.Container}>
@@ -58,14 +73,14 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           <View style={styles.TextInfoWrapper}>
             <View style={styles.RowCenter}>
               <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-              <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bb, false, true)})</CustomText>
-              <CustomImage source={+winLoss > 0 ? images['image_up_arrow'] : images['image_down_arrow']} style={styles.ArrowIcon}/>
+              <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</CustomText>
+              <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.ArrowIcon}/>
             </View>
             <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
           </View>
         </View>
       </View>
-      <DrawerHandHistoryItemModalTopNavigator/>
+      <DrawerHandHistoryItemModalTopNavigator handData={handData} sessionData={sessionData} isLoading={isLoading}/>
     </View>
   )
 })

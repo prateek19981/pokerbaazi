@@ -4,18 +4,16 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { Device } from '@utils'
-import { HAND_HISTORY_TABS } from '@constants'
-
-import { CashGameHandHistory } from '../../screens/drawer-hand-history/components/cash-game/cash-game'
-import { TournamentHandHistory } from '../../screens/drawer-hand-history/components/tournaments/tournaments'
+import { API_GAME_TYPES, HAND_HISTORY_TABS } from '@constants'
 
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
+import { TableHistoryList } from '../../screens/drawer-hand-history/components/table-history-list/table-history-list'
 
 const Tab = createMaterialTopTabNavigator()
 
 const tabs: any[] = [
-  { name: HAND_HISTORY_TABS.cashGames.name, component: CashGameHandHistory, options: { title: HAND_HISTORY_TABS.cashGames.label } },
-  { name: HAND_HISTORY_TABS.tournaments.name, component: TournamentHandHistory, options: { title: HAND_HISTORY_TABS.tournaments.label } },
+  { name: HAND_HISTORY_TABS.cashGames.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.cashGames.label }, initialProps: { gameType: API_GAME_TYPES.CASH } },
+  { name: HAND_HISTORY_TABS.tournaments.name, component: TableHistoryList, options: { title: HAND_HISTORY_TABS.tournaments.label }, initialProps: { gameType: API_GAME_TYPES.TOURNAMENT } },
 ]
 
 export interface DrawerHandHistoryTopNavigatorProps {}
@@ -30,7 +28,12 @@ export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHi
       initialLayout={{ width: Device.screenWidth, height: 100 }}
       sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
     >
-      {tabs.map((tab) => (<Tab.Screen key={tab.name} {...tab} />))}
+      {tabs.map(({ name, initialProps, component: Screen, options }) => (
+        <Tab.Screen key={name} name={name} options={options}>
+          {props => <Screen {...props} {...initialProps} />}
+        </Tab.Screen>
+      ))}
+
     </Tab.Navigator>
   )
 })

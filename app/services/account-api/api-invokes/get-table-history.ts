@@ -16,38 +16,27 @@ export class GetTableHistory implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { game_type: gameType, list = [], total_records: totalRecords } = response?.data || {}
-    if (gameType === 'cash') {
-      const cashGameTableList = list.map((item) => {
-        const {
-          blinds,
-          buy_in: buyIn,
-          game_type: gameType,
-          internal_ref: internalRef,
-          minigames_type_id: miniGamesTypeId,
-          start_datetime: startGameTime,
-          win_loss: winLoss,
-          game_name: gameName
-        } = item
-        return { blinds, buyIn, gameType, miniGamesTypeId, startGameTime, winLoss, internalRef, gameName }
-      })
-      return { gameType, cashGameTableList, totalRecords }
-    } else if (gameType === "tournament") {
-      const tournamentGameTableList = list.map((item) => {
-        const {
-          rank,
-          buy_in: buyIn,
-          internal_ref: internalRef,
-          minigames_type_id: miniGamesTypeId,
-          start_datetime: startGameTime,
-          tournament_name: tournamentName,
-          win_loss: winLoss
-        } = item
-        return { rank, buyIn, internalRef, miniGamesTypeId, startGameTime, tournamentName, winLoss }
-      })
-      return { gameType, tournamentGameTableList, totalRecords }
-    } else {
-      return response
+    const result = {
+      tableList: [],
+      totalRecords: 0,
+      gameType: ''
     }
+    if (response?.data) {
+      result.gameType = response.data.game_type
+      result.totalRecords = response.data.total_records
+      result.tableList = response.data.list?.map((item) => ({
+        blinds: item.blinds,
+        buyIn: item.buy_in,
+        gameType: item.game_type,
+        miniGamesTypeId: item.minigames_type_id,
+        internalRef: item.internal_ref,
+        startGameTime: item.start_datetime,
+        winLoss: item.win_loss,
+        gameName: item.game_name || (item.tournament_name && 'tournament'),
+        rank: item.rank,
+        tournamentName: item.tournament_name,
+      })) || []
+    }
+    return result
   }
 }

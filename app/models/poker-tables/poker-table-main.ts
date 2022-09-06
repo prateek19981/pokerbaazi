@@ -407,6 +407,8 @@ const pokerTableMainViews = (self) => ({
       } else {
         return convertNumberToCommasKLC(balance, false, true, false)
       }
+    } else if (force) {
+      return '0BB'
     } else {
       return '0'
     }
