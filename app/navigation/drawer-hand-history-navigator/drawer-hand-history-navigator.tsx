@@ -7,7 +7,7 @@ import { Device } from '@utils'
 import { API_GAME_TYPES, HAND_HISTORY_TABS } from '@constants'
 
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
-import { TableHistoryList } from '../../screens/drawer-hand-history/components/table-history-list/table-history-list'
+import { TableHistoryList } from '../../screens/drawer-hand-history/components'
 
 const Tab = createMaterialTopTabNavigator()
 

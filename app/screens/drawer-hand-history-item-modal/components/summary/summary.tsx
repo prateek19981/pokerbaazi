@@ -61,7 +61,7 @@ const HandRecord = props => {
             <CustomText style={styles.AmountText}>
               {convertNumberToCommasKLC(winLoss, true)}
               <CustomText style={styles.BbInfoText}>
-                ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})
+                {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
               </CustomText>
             </CustomText>
             <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
@@ -145,7 +145,12 @@ const HandRitRecord = props => {
           <OverlapCardHolder cards={[playerCards]} />
           <View>
             <View style={styles.AmountTextContainer}>
-              <CustomText style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)} <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</CustomText></CustomText>
+              <CustomText style={styles.AmountText}>
+                {convertNumberToCommasKLC(winLoss, true)}
+                <CustomText style={styles.BbInfoText}>
+                  {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
+                </CustomText>
+              </CustomText>
               <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
               <AnimatedArrow />
             </View>

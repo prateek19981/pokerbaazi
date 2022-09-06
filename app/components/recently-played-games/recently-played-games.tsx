@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { CustomTouchableOpacity, CustomText } from '../custom-native-components'
@@ -57,7 +57,6 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   }, [store.isLobbyConnected, isFocused])
 
   const onViewAll = () => {
-    AudioPlayer.playClickSound()
     navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
   }
 

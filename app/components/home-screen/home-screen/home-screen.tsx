@@ -1,44 +1,41 @@
 import React, { FunctionComponent, memo, useRef } from 'react'
 import { Animated, NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { useTheme } from '@theme'
-import { makeStyles } from './home-screen.styles'
-import { HomeScreenSection } from '../home-screen-section/home-screen-section'
+import { useStores } from '@models'
+import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+
 import { ScrollToTopButton } from '../../scroll-to-top-button'
+import { HomeScreenSection } from '../home-screen-section/home-screen-section'
+
+import { makeStyles } from './home-screen.styles'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
   onRefresh: FunctionType
-  homeConfig: any
-  recentlyPlayedCashGames: any
-  navigateTo: FunctionType
-  isM0M3User: boolean
-  isUsernameChangeAllowed: boolean
-  userNickname: string
-  bannerStore: any
   isHomeScreenLoaded: boolean
-  showFtdTile: boolean
-  appLanguage: any
   isNudgeVisible?: boolean
 }
 
 const SCROLL_THRESHOLD = 300
 
-const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
-  const {
-    isRefreshing,
-    onRefresh,
-    homeConfig,
-    recentlyPlayedCashGames,
-    navigateTo,
-    isM0M3User,
-    isUsernameChangeAllowed,
-    userNickname,
-    bannerStore,
-    isHomeScreenLoaded = false,
-    showFtdTile = false,
-    appLanguage,
-    isNudgeVisible = false
-  } = props
+const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
+  const navigation = useNavigation()
+  const store = useStores()
+
+  const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible } = props
+
+  const { homeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { recentlyPlayedCashGames } = store.PokerTables
+  const { isM0M3User, appLanguage } = store.AppStateStore
+  const { isUsernameChangeAllowed } = store.UserStore
+  const { userNickname = '' } = store.AuthStore
+  const bannerStore = store.AppConfigStore
+  const { ftdBonus } = store.UserStore
+
+  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -46,6 +43,28 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
   const animatedScrollButtonScale = useRef(new Animated.Value(0)).current
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)
+
+  const navigateTo = useRef((data, sectionName = '') => {
+    store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+
+    if (sectionName === 'SIT_AND_GO') {
+      trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
+        screenName: store.NavigationState.currentRouteName,
+      })
+    }
+    if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
+      trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+        VIDEO_NAME: data?.extraParams?.title,
+        VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+      })
+    }
+    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
+      bannerName: data.name || '',
+      bannerText: data.buttonText || '',
+      bannerType: sectionName,
+    })
+    deeplinkNavigate(navigation, data, store, sectionName)
+  }).current
 
   const renderSection = (section, index) => {
     return (
@@ -99,6 +118,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
       />
     </>
   )
-}
+})
 
 export const HomeScreen = memo(HomeScreenComponent)

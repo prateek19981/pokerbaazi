@@ -1,5 +1,6 @@
-import React, { FunctionComponent, memo } from 'react'
-import { Animated, View } from 'react-native'
+import React, { FunctionComponent, memo, useRef } from 'react'
+import { View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
 
@@ -20,6 +21,9 @@ export interface HomeScreenSectionHeaderProps {
   navigateTo: FunctionType
 }
 
+const TimingInConfig = { duration: 100 }
+const TimingOutConfig = { duration: 300 }
+
 const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeaderProps> = (props) => {
   const {
     section,
@@ -34,7 +38,15 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedButtonScale = new Animated.Value(1)
+  const animatedButtonScale = useSharedValue(1)
+  const onPressIn = useRef(() => { animatedButtonScale.value = withTiming(0.9, TimingInConfig) }).current
+  const onPressOut = useRef(() => { animatedButtonScale.value = withTiming(1, TimingOutConfig) }).current
+  const animatedScaleStyle = useAnimatedStyle(() => {
+    const scale = animatedButtonScale.value
+    return { transform: [{ scale }] }
+  })
+
+  const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }).current
 
   const customHeaderMainTitleStyle = section.mainTitleStyle
     ? { ...customMainTitleStyle, ...section.mainTitleStyle }
@@ -45,27 +57,6 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     ? { ...customSubTitleStyle, ...section.subTitleStyle }
     : customSubTitleStyle
   const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
-
-  const onPressIn = () => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 0.95,
-      useNativeDriver: true,
-      duration: 150,
-    }).start()
-  }
-
-  const onPressOut = () => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 1,
-      useNativeDriver: true,
-      duration: 100,
-    }).start()
-  }
-
-  const animatedScaleStyle = {
-    transform: [{ scale: animatedButtonScale }],
-  }
-
   return (
     <>
       <View style={styles.SectionHeader}>
@@ -77,7 +68,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
           <CustomTouchableOpacity
             onPressIn={onPressIn}
             onPressOut={onPressOut}
-            onPress={() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }}
+            onPress={onItemPress}
           >
             <Animated.View
               style={[

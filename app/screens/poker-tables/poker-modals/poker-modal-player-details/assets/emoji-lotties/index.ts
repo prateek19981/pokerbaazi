@@ -15,6 +15,7 @@ import lottie13 from './emoji-lottie-13.json'
 import lottie14 from './emoji-lottie-14.json'
 import lottie16 from './emoji-lottie-16.json'
 import lottie17 from './emoji-lottie-17.json'
+import lottie18 from './emoji-lottie-18.json'
 import lottie19 from './emoji-lottie-19.json'
 import lottie20 from './emoji-lottie-20.json'
 import lottie21 from './emoji-lottie-21.json'
@@ -54,6 +55,7 @@ export const Emoji = {
   lottie14,
   lottie16,
   lottie17,
+  lottie18,
   lottie19,
   lottie20,
   lottie21,
