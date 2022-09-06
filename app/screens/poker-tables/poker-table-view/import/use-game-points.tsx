@@ -198,7 +198,13 @@ const getAoFLayout = (type: 'seats'|'dealer'|'chips', { points, pointsFactor }) 
 
   if (type === 'dealer') {
     layout = {
+      2: [halfPoint + (50 * pointsFactor), Math.ceil(l - 50 * pointsFactor)],
+      3: [halfPoint + (50 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.floor(105 * pointsFactor)],
       4: [halfPoint + (50 * pointsFactor), Math.ceil(l - 200 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(200 * pointsFactor)],
+      5: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(360 * pointsFactor)],
+      6: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(105 * pointsFactor), Math.floor(360 * pointsFactor)],
+      7: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
+      8: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(105 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
     }
   }
 
