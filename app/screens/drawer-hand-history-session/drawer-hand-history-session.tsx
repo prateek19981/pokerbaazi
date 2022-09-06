@@ -51,7 +51,7 @@ const HandItem = ({ data, onItemPress }) => {
         <View>
           <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
             <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-            <CustomText style={styles.BbInfoText}>({covertToBB(winLoss, bigBlind)})</CustomText>
+            <CustomText style={styles.BbInfoText}>{bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : ''}</CustomText>
             <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
           </View>
           <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
@@ -145,7 +145,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           key: 'totalBuyIn',
           label: 'Total Buy-in',
           value: convertNumberToCommasKLC(buyIn, true),
-          subValue: covertToBB(buyIn, bigBlind),
+          subValue: bigBlind ? `(${covertToBB(buyIn, bigBlind)})` : '',
           imageSrc: images['image_cash'],
         },
         {
@@ -154,7 +154,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           value: convertNumberToCommasKLC(winLoss, true),
           icon: +winLoss > 0 ? 'profit' : 'loss',
           iconColor: +winLoss > 0 ? colors.palette.green04A : colors.palette.redA00,
-          subValue: covertToBB(winLoss, bigBlind),
+          subValue: bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : '',
           imageSrc: images['image_cash'],
         },
       ]
@@ -184,7 +184,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
                     <View style={styles.RowCenter}>
                       {item.imageSrc ? <CustomImage style={styles.Coin} source={item.imageSrc} /> : null}
                       <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{item.value}</CustomText>
-                      {item.subValue ? <CustomText style={styles.BbInfoText}>({item.subValue})</CustomText> : null}
+                      {item.subValue ? <CustomText style={styles.BbInfoText}>{item.subValue}</CustomText> : null}
                       {item.icon ? <Icon name={item.icon} color={item.iconColor} style={styles.Icon}/> : null}
                     </View>
                     <CustomText style={styles.CardInfoDescText}>{item.label}</CustomText>

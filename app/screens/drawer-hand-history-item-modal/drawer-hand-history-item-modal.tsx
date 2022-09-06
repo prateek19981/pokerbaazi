@@ -73,7 +73,7 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
           <View style={styles.TextInfoWrapper}>
             <View style={styles.RowCenter}>
               <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-              <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</CustomText>
+              <CustomText style={styles.BbInfoText}>{bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}</CustomText>
               <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.ArrowIcon}/>
             </View>
             <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>

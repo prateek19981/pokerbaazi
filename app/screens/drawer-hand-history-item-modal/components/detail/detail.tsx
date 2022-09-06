@@ -54,7 +54,7 @@ const DetailRow = (props) => {
       </View>
       <Chip height={12} width={12}/>
       <CustomText style={styles.ChipText}>
-        {convertNumberToCommasKLC(bet, true)} ({store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})
+        {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})` : ''}
       </CustomText>
     </View>
   )
