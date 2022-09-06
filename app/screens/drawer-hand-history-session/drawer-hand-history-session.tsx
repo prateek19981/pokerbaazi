@@ -115,6 +115,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           value: convertNumberToCommasKLC(buyIn, true),
           subValue: '',
           imageSrc: images['image_coin'],
+          style: { flex: 1, alignItems: 'flex-start' },
         },
         {
           key: 'winnings',
@@ -124,6 +125,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           iconColor: +winLoss > 0 ? colors.palette.green04A : colors.palette.redA00,
           subValue: '',
           imageSrc: null,
+          style: { flex: 1, alignItems: 'center' },
         },
         {
           key: 'rank',
@@ -131,6 +133,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           value: rank,
           subValue: '',
           imageSrc: null,
+          style: { flex: 1, alignItems: 'flex-end' },
         },
       ]
     : [
@@ -140,6 +143,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           value: stakes,
           subValue: '',
           imageSrc: images['image_coin'],
+          style: { flex: 0.5, alignItems: 'flex-start' },
         },
         {
           key: 'totalBuyIn',
@@ -147,6 +151,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           value: convertNumberToCommasKLC(buyIn, true),
           subValue: bigBlind ? `(${covertToBB(buyIn, bigBlind)})` : '',
           imageSrc: images['image_cash'],
+          style: { flex: 1, alignItems: 'center' },
         },
         {
           key: 'profitLoss',
@@ -156,6 +161,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           iconColor: +winLoss > 0 ? colors.palette.green04A : colors.palette.redA00,
           subValue: bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : '',
           imageSrc: images['image_cash'],
+          style: { flex: 1, alignItems: 'flex-end' },
         },
       ]
 
@@ -180,10 +186,10 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
             <View style={styles.ItemBody}>
               {headerItems.map((item) => {
                 return (
-                  <View key={item.key} >
+                  <View key={item.key} style={item.style}>
                     <View style={styles.RowCenter}>
                       {item.imageSrc ? <CustomImage style={styles.Coin} source={item.imageSrc} /> : null}
-                      <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{item.value}</CustomText>
+                      <CustomText style={styles.CardInfoText}>{item.value}</CustomText>
                       {item.subValue ? <CustomText style={styles.BbInfoText}>{item.subValue}</CustomText> : null}
                       {item.icon ? <Icon name={item.icon} color={item.iconColor} style={styles.Icon}/> : null}
                     </View>

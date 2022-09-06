@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 
 import { CardView, CustomImage, CustomText } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
@@ -14,34 +14,55 @@ export const TournamentListItem = (props) => {
   const { rank, buyIn, startGameTime, tournamentName, winLoss, onItemPress } = props
   const isWinning = +winLoss > 0
 
+  const displayConfig = [
+    {
+      key: 'totalBuyIn',
+      imageSource: images['image_cash'],
+      label: 'Total Buy-in',
+      value: convertNumberToCommasKLC(buyIn, true),
+      style: { flex: 1, alignItems: 'flex-start' },
+      showIcon: false
+    },
+    {
+      key: 'profitLoss',
+      imageSource: null,
+      label: 'Profit/Loss',
+      value: convertNumberToCommasKLC(winLoss, true),
+      style: { flex: 1, alignItems: 'center' },
+      showIcon: true
+    },
+    {
+      key: 'rank',
+      imageSource: null,
+      label: 'Rank',
+      value: rank,
+      style: { flex: 1, alignItems: 'center' },
+      showIcon: false
+    }
+  ]
+
   return (
-    <CardView style={styles.ItemContainer} isTouchable={true} onPress={onItemPress}>
-      <View style={styles.ItemHeader}>
-        <CustomText numberOfLines={1} style={styles.HeaderLeftText}>{tournamentName}</CustomText>
-        <View style={styles.TimeContainer}>
+    <CardView style={styles.Container} isTouchable={true} onPress={onItemPress}>
+      <View style={styles.HeaderContainer}>
+        <CustomText numberOfLines={1} style={styles.TourneyName}>{tournamentName}</CustomText>
+        <View style={styles.TimeIconContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <CustomText style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
+          <CustomText style={styles.StartDate}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
         </View>
       </View>
-      <View style={styles.ItemBody}>
-        <View style={styles.TextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <CustomImage style={styles.CashImage} source={images['image_cash']}/>
-            <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</CustomText>
-          </View>
-          <CustomText style={styles.CardInfoDescText}>Total Buy-in</CustomText>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-            <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
-          </View>
-          <CustomText style={styles.CardInfoDescText}>Winnings</CustomText>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{rank}</CustomText>
-          <CustomText style={styles.CardInfoDescText}>Rank</CustomText>
-        </View>
+      <View style={styles.ContentContainer}>
+        {displayConfig.map((item) => {
+          return (
+            <View key={item.key} style={item.style as ViewStyle}>
+              <View style={styles.DataItemContainer}>
+                {item.imageSource ? <CustomImage style={styles.DataItemImage} source={item.imageSource} /> : null}
+                <CustomText style={styles.DataItemValue}>{item.value}</CustomText>
+                {item.showIcon ? <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.DataItemIcon} /> : null}
+              </View>
+              <CustomText style={styles.DataItemLabel}>{item.label}</CustomText>
+            </View>
+          )
+        })}
         <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
       </View>
     </CardView>

@@ -14,7 +14,7 @@ export const CashGameItem = (props) => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, gameName, onItemPress } = props
+  const { blinds, buyIn, winLoss, miniGamesTypeId, startGameTime, gameName, onItemPress } = props
   const isZoomGame = gameName === 'zoom'
   const isWinning = +winLoss > 0
   let stakes = 'NA'
@@ -24,42 +24,62 @@ export const CashGameItem = (props) => {
       "/" + convertNumberToCommasKLC(bigBlind, true, false, false, false)
   }
 
+  const displayConfig = [
+    {
+      key: 'blinds',
+      imageSource: images['image_coin'],
+      label: 'Blinds',
+      value: stakes || 'NA',
+      subValue: '',
+      style: { flex: 0.7 },
+      showIcon: false
+    },
+    {
+      key: 'totalBuyIn',
+      imageSource: images['image_cash'],
+      label: 'Total Buy-in',
+      value: convertNumberToCommasKLC(buyIn, true),
+      subValue: ` (${store.PokerTables.getFormattedBalance(buyIn, bigBlind, false, true)})`,
+      style: { flex: 1 },
+      showIcon: false
+    },
+    {
+      key: 'profitLoss',
+      imageSource: null,
+      label: 'Profit/Loss',
+      value: convertNumberToCommasKLC(winLoss, true),
+      subValue: ` (${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})`,
+      style: { flex: 1 },
+      showIcon: true
+    }
+  ]
+
   return (
-    <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
-      <View style={styles.ItemHeader}>
-        <View style={styles.HeaderIconView}>
-        <CustomText style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</CustomText>
-          {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomImage} />}
+    <CardView isTouchable={true} style={styles.Container} onPress={onItemPress}>
+      <View style={styles.HeaderContainer}>
+        <View style={styles.HeaderIconContainer}>
+          <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</CustomText>
+          {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomTag} />}
         </View>
-        <View style={styles.TimeContainer}>
+        <View style={styles.TimeIconContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <CustomText style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
+          <CustomText style={styles.StartDate}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
         </View>
       </View>
-      <View style={styles.ItemBody}>
-        <View style={styles.BlindsTextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <CustomImage style={styles.CoinImage} source={images['image_coin']}/>
-            <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes || 'NA'}</CustomText>
-          </View>
-          <CustomText style={styles.CardInfoDescText}>Blinds</CustomText>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <CustomImage style={styles.CashImage} source={images['image_cash']}/>
-            <CustomText style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)} </CustomText>
-            <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(buyIn, bigBlind, false, true)})</CustomText>
-          </View>
-          <CustomText style={styles.CardInfoDescText}>Total Buy-in</CustomText>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-            <CustomText style={styles.BbInfoText}>({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</CustomText>
-            <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
-          </View>
-          <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
-        </View>
+      <View style={styles.ContentContainer}>
+        {displayConfig.map((item) => {
+          return (
+            <View key={item.key} style={item.style}>
+              <View style={styles.DataItemContainer}>
+                {item.imageSource ? <CustomImage style={styles.DataItemImage} source={item.imageSource} /> : null}
+                <CustomText style={styles.DataItemValue}>{item.value}</CustomText>
+                {item.subValue ? <CustomText style={styles.DataItemSubValue}>{item.subValue}</CustomText> : null}
+                {item.showIcon ? <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.DataItemIcon} /> : null}
+              </View>
+              <CustomText style={styles.DataItemLabel}>{item.label}</CustomText>
+            </View>
+          )
+        })}
         <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
       </View>
     </CardView>
