@@ -8,7 +8,7 @@ import { LoadProgress } from "../load-progress"
 
 import { CustomFlashListProps } from "./custom-flash-list.props"
 import { styles } from './custom-flash-list.styles'
-import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 const width = Device.screenWidth
 
@@ -79,7 +79,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
   useEffect(() => {
     const value = isLoading ? 1 : 0
     if (value !== visibility.value) {
-      visibility.value = withTiming(isLoading ? 1 : 0, { duration: 150 })
+      visibility.value = value
     }
   }, [isLoading])
 

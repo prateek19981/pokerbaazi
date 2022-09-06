@@ -87,7 +87,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     <View style={styles.Container}>
       <CustomFlashList
         isLoading={isLoading}
-        estimatedItemSize={ITEM_HEIGHT}
         data={list}
         bounces={true}
         overScrollMode={'always'}

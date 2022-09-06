@@ -245,7 +245,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         <>
           <View style={styles.ListContainer}>
             <CustomFlashList
-              estimatedItemSize={ITEM_HEIGHT}
               // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
               style={styles.FlatListStyle}
               data={itemTables}
