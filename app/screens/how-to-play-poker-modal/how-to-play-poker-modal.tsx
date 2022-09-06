@@ -1,15 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { ResizeMode } from 'react-native-fast-image'
 import { useNavigation } from '@react-navigation/native'
 
+import { CustomButton, CustomTouchableOpacity, CustomImage, ProgressBar } from '@components'
 import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { CustomButton, CustomTouchableOpacity, CustomImage, ProgressBar } from '@components'
-import { makeStyles } from './how-to-play-poker-modal.styles'
-import { ResizeMode } from 'react-native-fast-image'
 import { FREEROLL_PRACTICE_TABS } from '@constants'
+
+import { makeStyles } from './how-to-play-poker-modal.styles'
 
 interface HowToPlayPokerModalProps {}
 
