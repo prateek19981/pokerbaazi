@@ -282,7 +282,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       if (this.parseString(user.userName) === sfsLoginDetails.username) {
         const userSeatedState: any = {}
         const gameState: any = {}
-        gameState.removeChips = false
+        gameState.removeChips = true
 
         userSeatedState.userSeated = true
         userSeatedState.timestamp = null
