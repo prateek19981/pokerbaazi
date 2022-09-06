@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { AudioPlayer, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
+import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -26,7 +26,6 @@ const HeaderRightComponent = observer(() => {
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
 
   const navigateToNotifications = useRef(() => {
-    AudioPlayer.playClickSound()
     navigation.navigate('UserNotifications')
   }).current
 
