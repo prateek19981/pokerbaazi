@@ -69,6 +69,7 @@ export const CustomTabViewComponent = forwardRef((props:CustomTabViewProps, ref)
         style={styles.ScenesContainer}
         scrollEnabled={tabsData.length > 1}
         horizontal={true}
+        showsHorizontalScrollIndicator={false}
         snapToInterval={width}
         disableIntervalMomentum={true}
         keyboardDismissMode="on-drag"
