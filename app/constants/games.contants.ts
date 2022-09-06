@@ -119,3 +119,17 @@ export enum TOURNEY_TYPE {
   CASH = 6,
   ZOOM = 13
 }
+
+export const GAME_TYPES = {
+  CASH: 'cash',
+  TOURNAMENT: 'tournament',
+  ZOOM: 'Zoom',
+  ALL_IN: 'Allinfold',
+}
+
+export const API_GAME_TYPES = {
+  CASH: 'cash',
+  TOURNAMENT: 'tournament',
+  OFC: 'ofc',
+  ZOOM: 'zoompoker'
+}

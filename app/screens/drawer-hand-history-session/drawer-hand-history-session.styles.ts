@@ -113,10 +113,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  TextInfoWrapper: {
-    // flex: 1
-  } as TextStyle,
-
   CardInfoText: {
     fontFamily: fonts.medium,
     fontSize: 16,
@@ -134,14 +130,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardInfoDescText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
     textAlign: 'center'
   } as TextStyle,
 
   RowCenter: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   Cash: {
@@ -167,6 +163,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OverlappedCard: {
     marginBottom: 12,
     marginTop: 12
-  } as ViewStyle
+  } as ViewStyle,
 
+  Icon: {
+    paddingHorizontal: 2
+  } as ViewStyle
 })

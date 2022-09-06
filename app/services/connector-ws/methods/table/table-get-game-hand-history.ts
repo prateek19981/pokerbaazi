@@ -121,7 +121,8 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
         communityCardsRIT: getFormattedCards.call(this, this.parseString(hand.communityCardsRIT?.join() || '')),
         playerDetails: getPlayerDetails.call(this, hand.playerDetails),
         roundDetails: getRoundDetails.call(this, hand.roundDetails),
-        totalPot: this.parseFloat(hand.totalPot)
+        totalPot: this.parseFloat(hand.totalPot),
+        bigBlind: this.parseFloat(hand.bigBlind)
       })
     }
   }

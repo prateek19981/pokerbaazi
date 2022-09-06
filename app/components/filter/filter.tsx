@@ -10,8 +10,9 @@ import { makeStyles } from './filter.style'
 interface FilterProps {
   selectedFilter: string
   onChange: any
-  filterList: { name: string, id?: number }[]
+  filterList: any[]
   filterKey?: string
+  labelKey?: string
   icon?: string,
   filterButtonStyle?: any
 }
@@ -20,22 +21,22 @@ export const Filter = (props: FilterProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { onChange, selectedFilter, filterList, filterKey = 'name' } = props
+  const { onChange, selectedFilter, filterList, filterKey = 'key', labelKey = 'label' } = props
   return (
     <View style={styles.FilterContainer}>
       {filterList.map((filter, index) => {
         const isSelected = selectedFilter === filter[filterKey]
         return (
           <CustomTouchableOpacity
-            key={filter.name}
-            onPress={() => onChange(filter)}
+            key={filter[filterKey]}
+            onPress={() => onChange(filter[filterKey])}
             style={[
               styles.FilterButton,
               props.filterButtonStyle ? props.filterButtonStyle : {},
               index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter
             ]}
           >
-            <CustomText style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</CustomText>
+            <CustomText style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter[labelKey]}</CustomText>
             {isSelected && (
               <View style={styles.RemoveFilter}>
                 <Icon name={'tick-icon'} size={14} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />

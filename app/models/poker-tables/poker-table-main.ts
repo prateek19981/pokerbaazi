@@ -37,6 +37,7 @@ export enum SETTINGS_OPTIONS {
   showStackInBBCashGame,
   muckHand,
   sounds,
+  dealerVoice,
   vibration
 }
 
@@ -365,6 +366,11 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
   },
 
+  get isDealerVoiceSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.dealerVoice].isSelected
+  },
+
   get isShowHandStrengthSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
@@ -401,6 +407,8 @@ const pokerTableMainViews = (self) => ({
       } else {
         return convertNumberToCommasKLC(balance, false, true, false)
       }
+    } else if (force) {
+      return '0BB'
     } else {
       return '0'
     }

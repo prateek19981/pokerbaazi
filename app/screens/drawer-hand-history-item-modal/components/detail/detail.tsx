@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomText, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, OverlapCardHolder } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
@@ -27,22 +27,18 @@ const DetailRow = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { action, bet, position, username, userId } = props
-  const backgroundColor = actionThemeColor(action)
-
   const store = useStores()
-  const { handsHistory: { blinds } } = store.GamingHistoryStore
-  const [_, bigBlind] = (blinds || '').toString().split("/")
-
   const navigation = useNavigation()
+
+  const { action, bet, position, username, userId, bigBlind } = props
+  const backgroundColor = actionThemeColor(action)
 
   const handlePress = () => {
     if (Device.isFull) {
-      navigation.navigate('DrawerMyCareer', {
-        userId,
-        userName: username,
-      })
-    } else store.AppBannersStore.showBanner(true)
+      navigation.navigate('DrawerMyCareer', { userId, userName: username })
+    } else {
+      store.AppBannersStore.showBanner(true)
+    }
   }
 
   return (
@@ -57,7 +53,9 @@ const DetailRow = (props) => {
         <CustomText style={[styles.UserActionText, { backgroundColor }]}>{action}</CustomText>
       </View>
       <Chip height={12} width={12}/>
-      <CustomText style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)} ({store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})</CustomText>
+      <CustomText style={styles.ChipText}>
+        {convertNumberToCommasKLC(bet, true)} ({store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})
+      </CustomText>
     </View>
   )
 }
@@ -66,7 +64,7 @@ const DetailItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { type, tableCards, usersAction } = props
+  const { type, tableCards, usersAction, bigBlind } = props
   return (
     <CardView style={styles.CardContainer}>
       <View style={styles.ItemHeaderContainer}>
@@ -74,34 +72,33 @@ const DetailItem = (props) => {
         <OverlapCardHolder cards={[tableCards || []]}/>
       </View>
       <View style={styles.ItemBodyContainer}>
-        {(usersAction || []).map((item, index) => {
-          return <DetailRow key={index} {...item}/>
-        })}
+        {(usersAction || []).map((item, index) => <DetailRow key={index} {...item} bigBlind={bigBlind}/>)}
       </View>
     </CardView>
   )
 }
 
-export const Detail = observer(() => {
+interface DetailProps {
+  sessionData: any
+  handData: any
+}
+
+export const Detail = observer((props:DetailProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
-  const rootStore = useStores()
-  const { handHistoryDetail, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
-  const { flop, preFlop, river, turn } = handHistoryDetail
+  const { handData } = props
+  const { bigBlind, handId } = handData
+
+  const { flop, preFlop, river, turn } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
 
   return (
     <ScrollView style={styles.FullFlex}>
-      {isHandHistoryDetailLoading ? (
-        <LoadProgress visible={true}/>
-      ) : (
-        <>
-          {preFlop.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} />}
-          {flop.usersAction && <DetailItem type={'FLOP'} {...flop} />}
-          {turn.usersAction && <DetailItem type={'TURN'} {...turn} />}
-          {river.usersAction && <DetailItem type={'RIVER'} {...river} />}
-        </>
-      )}
+      {preFlop?.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} bigBlind={bigBlind}/>}
+      {flop?.usersAction && <DetailItem type={'FLOP'} {...flop} bigBlind={bigBlind} />}
+      {turn?.usersAction && <DetailItem type={'TURN'} {...turn} bigBlind={bigBlind}/>}
+      {river?.usersAction && <DetailItem type={'RIVER'} {...river} bigBlind={bigBlind}/>}
     </ScrollView>
   )
 })

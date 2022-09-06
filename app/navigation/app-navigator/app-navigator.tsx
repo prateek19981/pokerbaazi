@@ -379,7 +379,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierBalanceDetails' component={Screens.CashierBalanceDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistory' component={Screens.DrawerHandHistory} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistorySession' component={Screens.DrawerHandHistorySession} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='DrawerHandHistoryItemModal' component={Screens.DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='DrawerHandHistoryItemModal' component={Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyCareer' component={Screens.LobbyGameProfile} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerAddEmail' component={Screens.DrawerAddEmail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierPaymentStatus' component={Screens.CashierPaymentStatus} options={styles.mainScreenConfig}/>
@@ -647,10 +647,7 @@ const MainStackNavigator = observer((props) => {
       tabBar={() => null}
       {...props}
     >
-      {!Device.isRelease && <>
-        <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
-        <MainTabs.Screen name='Storybook' component={Storybook} />
-      </>}
+
       {!store.AuthStore.isLoggedIn ? (
         <MainTabs.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} />
       ) : (<>
@@ -659,6 +656,10 @@ const MainStackNavigator = observer((props) => {
         <MainTabs.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal}/>
       </>
       )}
+      {!Device.isRelease && <>
+        <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
+        <MainTabs.Screen name='Storybook' component={Storybook} />
+      </>}
     </MainTabs.Navigator>
   )
 })
