@@ -1,11 +1,14 @@
 import React, { memo, useRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import FastImage from 'react-native-fast-image'
 
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
+
+const AnimatedFastImage = Animated.createAnimatedComponent(FastImage)
 
 export interface HomeScreenSectionItemProps {
   item: any
@@ -41,6 +44,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
 
   const animatedScaleStyle = useRef(useAnimatedStyle(() => {
     return {
+      borderRadius: 8,
       transform: [{ scale: animatedButtonScale.value }],
     }
   })).current
@@ -80,16 +84,11 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
         { marginBottom: marginBottomFinal, marginRight: marginRightFinal },
       ]}
     >
-       <Animated.View style={animatedScaleStyle}>
-        <CustomImage
-          resizeMode={'cover'}
-          style={[
-            styles.SectionBannerImage,
-            { width, height, borderRadius }
-          ]}
-          source={{ uri: item.imageUri }}
-        />
-       </Animated.View>
+      <AnimatedFastImage
+        resizeMode={'cover'}
+        style={[animatedScaleStyle, { width, height, borderRadius }]}
+        source={{ uri: item.imageUri }}
+      />
       {section.showTitle && (
         <CustomText
           style={[
