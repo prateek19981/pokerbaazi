@@ -135,10 +135,11 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     const translateY = positionY.value
     const scale = scaleProgress.value
     const opacity = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? visibilityProgress.value : 1
+    const offset = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? 0 : (1 - visibilityProgress.value) * (BET_CHIP_AMOUNT_WIDTH / 2)
 
     return {
       opacity,
-      transform: [{ translateX }, { translateY }, { scale }],
+      transform: [{ translateX }, { translateX: offset }, { translateY }, { scale }],
     }
   })
 
@@ -150,7 +151,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     if (visibilityType.value === BlockBankChipVisibilityAnimationType.Move) {
       opacity = visibilityProgress.value
       scale = interpolate(visibilityProgress.value, [0, 1], [0.8, 1])
-      translateX = (1 - visibilityProgress.value) * BET_CHIP_WIDTH
+      translateX = (1 - visibilityProgress.value) * (-1 * BET_CHIP_WIDTH)
     }
 
     return {
@@ -165,19 +166,16 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   const innerStyle = useAnimatedStyle(() => {
     const scale = scaleProgress.value
     const opacity = visibilityProgress.value
-    const size = scale * BET_CHIP_AMOUNT_WIDTH
 
     let rotate = 0
-    let translateX = 0
 
     if (visibilityType.value === BlockBankChipVisibilityAnimationType.Move) {
       rotate = (1 - visibilityProgress.value) * 180
-      translateX = translateX + ((1 - visibilityProgress.value) * size)
     }
 
     return {
       opacity,
-      transform: [{ translateX }, { rotate: `${rotate}deg` }, { scale }],
+      transform: [{ rotate: `${rotate}deg` }, { scale }],
     }
   })
 
@@ -450,7 +448,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         potChips.map(async (chip) => {
           if (!chip.getVisibility()) return null
           const position = {
-            x: points.bank.x - (BET_CHIP_AMOUNT_WIDTH / 2),
+            x: points.bank.x,
             y: points.bank.y,
           }
 
