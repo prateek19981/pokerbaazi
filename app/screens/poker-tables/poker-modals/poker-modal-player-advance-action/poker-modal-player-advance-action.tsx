@@ -120,7 +120,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       }
     }
     else {
-      if (table?.isZoom) {
+      if (!table?.isZoom) {
         buttons.push(advanceOptions.FOLD_ANY)
       }
       if (advanceBet) {
