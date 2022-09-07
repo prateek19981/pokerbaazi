@@ -6,6 +6,7 @@ import { Sentry } from '@services'
 import { Environment } from '../environment'
 import { RootStore, RootStoreModel } from './root-store'
 import { initialListSwitchItems } from '../poker-tables'
+import { config } from '@config'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -118,6 +119,13 @@ export async function initStore() {
         dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
         dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateSettingsOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions)
       }
+
+      if (dataFromStorage.AppStaticConfigStore.uatConfig.uatEnabled) {
+        config.SFS_SERVER.address = 'zoomain.alphabetabox.com:8080'
+        config.POKER_GAME_LOBBY_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/zm-uat'
+        config.POKER_NEW_GAME_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/ngv1-uat'
+      }
+
       rootStore = RootStoreModel.create(dataFromStorage, env)
       await env.setup(rootStore)
 
