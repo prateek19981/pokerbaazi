@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, images } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
-import { SnackbarStatus } from '@constants'
+import { LOBBY_ID, SnackbarStatus } from '@constants'
 
 import { makeStyles } from './debug-items.styles'
 
@@ -23,6 +23,28 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
 
   const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
   const [imageChanged, setImagechanged] = useState(false)
+
+  const openTutorial = useRef(() => {
+    closeDrawer?.()
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [
+        {
+          id: 'Tutorial',
+          roomId: 'Tutorial',
+          serverAddress: '',
+          lobbyId: LOBBY_ID.TUTORIAL,
+          gameId: 1,
+          uniquePlayerId: 100,
+          zoomConfigId: 1,
+          numberOfSeats: 4,
+          isSitOutDummyTable: false,
+          isDummy: true,
+          showTutorial: true,
+        },
+      ],
+      disableAnimation: true,
+    })
+  }).current
 
   const openChatBot = useRef(() => {
     closeDrawer?.()
@@ -105,6 +127,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
         <CustomTouchableOpacity style={styles.Button} onPress={openChatBot}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Open Chat Bot</CustomText>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={openTutorial}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Open Interactive Tutorial</CustomText>
         </CustomTouchableOpacity>
       </>
     )

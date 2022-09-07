@@ -468,6 +468,7 @@ const authSessionActions = (self) => ({
     self.rootStore.OtpStore.clearOtpData()
     self.rootStore.BiometricsStore.toggleBiometrics(false, false)
     self.rootStore.PokerTables.exitAllTables(false)
+    self.rootStore.LeaderboardStore.clearLeaderboardCache()
   }),
 
   onLoginError: flow(function* () {
