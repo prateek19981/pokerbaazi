@@ -7,6 +7,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -122,11 +123,9 @@ export const HomeCashGamesGroupsListModel = types
     fetchZoomList: flow(function* () {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
-          const response = yield Api.getZoomLobbyList()
-          // const res = yield Api.getAllInFoldList()
-          // console.log(res,'res')
+          const response = Device.isProd ? yield Api.getZoomLobbyList() : yield Api.getLobbyList({ lobbyId: [11] })
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
-          return self.convertZoomList(response?.msg?.zoomList)
+          return self.convertZoomList(response?.msg?.list)
         } catch (e) {
           Sentry.log(`Error in fetching lobby list -${e}`)
         }
