@@ -656,8 +656,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-spinner-timing-hide') {
         blocks.timing?.current?.getByIndex().hide()
       } else if (event === 'table-spinner-timing-stop') {
-        // blocks.timing?.current?.stop(params.seatId)
-        blocks.timing?.current?.getByIndex().hide()
+        const timing = points.timings.find(point => point.seatId === params.seatI)
+        if (timing) {
+          blocks.timing?.current?.getByIndex().hide()
+        }
       } else if (event === 'table-dealer-show') {
         blocks.dealer?.current?.getByIndex().show(shouldAnimate, params.dealSeatId)
       } else if (event === 'table-dealer-hide') {
