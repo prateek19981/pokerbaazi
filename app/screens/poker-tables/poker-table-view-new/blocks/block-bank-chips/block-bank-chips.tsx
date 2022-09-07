@@ -307,7 +307,7 @@ export interface BlockBankChipsRef {
   updatePotsAmounts: (animate: boolean, amounts: { potsRit: Array<number | string>; pots: Array<number | string> }) => Promise<void>
   updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => void
   reset: (animate: boolean) => Promise<void>
-  isLock: () => Promise<void>
+  isWait: () => Promise<void>
 }
 
 export interface BlockBankChipsProps {
@@ -434,7 +434,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }
 
   useImperativeHandle(ref, () => ({
-    isLock: async () => {
+    isWait: async () => {
       if (isLock.current) {
         return new Promise((resolve) => {
           queueRef.current.push(resolve)

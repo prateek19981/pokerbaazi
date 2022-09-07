@@ -214,6 +214,7 @@ export const NewTableAnimationStory = () => {
 
     const onWin = async () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
+      await blocks.bankChips.current?.isWait()
       await Promise.all([
         blocks.bankChips.current?.winChips(true, winnerInfo),
         blocks.dealCards.current.bump(true, winnerInfo),
@@ -1253,7 +1254,7 @@ export const NewTableAnimationStory = () => {
   const ResetUseCase = () => {
     const onWin = async () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
-      await blocks.bankChips.current?.isLock()
+      await blocks.bankChips.current?.isWait()
       await Promise.all([
         blocks.bankChips.current?.winChips(true, winnerInfo),
         blocks.dealCards.current.bump(true, winnerInfo),
