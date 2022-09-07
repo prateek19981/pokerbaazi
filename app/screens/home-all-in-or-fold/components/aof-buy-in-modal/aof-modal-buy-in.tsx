@@ -2,7 +2,15 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  IconHeader,
+  SwipeModal,
+} from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -122,49 +130,52 @@ const AOFModalBuyInComponent = memo(
         loaderRef={modalLoaderRef}
         loaderContainerRef={modalLoaderContainerRef}
       >
+        <CustomImageBackground
+          source={images['image_aof_buyin_bg']}
+          resizeMode={'contain'}
+          style={styles.ContainerImage}
+        >
         <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+          <View style={styles.Nodge} />
           <View style={styles.Header}>
-            <View style={styles.Nodge} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <CustomText style={styles.Title}>
                 {`${bigBlind}/${smallBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
               </CustomText>
             </View>
-          </View>
-          <View>
-            <View style={styles.ContentContainer}>
-              <View style={styles.AddCashProgressContainer} ref={addCashContainerRef}>
-                <View style={styles.BalanceContainer}>
-                  <CustomText style={styles.Balance}>{translate('pokerTable.balance')}: </CustomText>
-                  <CustomTextInput
-                    ref={balanceTextRef}
-                    style={[styles.Balance, styles.FS17]}
-                    editable={false}
-                    pointerEvents={'none'}
-                    underlineColorAndroid={null}
-                  />
-                </View>
-                <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
-                  <CustomText style={styles.SmallText}>
-                    {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                  </CustomText>
-                </CustomTouchableOpacity>
-              </View>
-              <View ref={errorFalseRef}>
-                <CustomText style={styles.BuyInText}>{translate('pokerTable.buyIn')}</CustomText>
+            <View style={styles.AddCashProgressContainer} ref={addCashContainerRef}>
+              <View style={styles.BalanceContainer}>
+                <CustomText style={styles.Balance}>{translate('pokerTable.balance')}:  </CustomText>
                 <CustomTextInput
-                  ref={inputRef}
-                  style={styles.BuyInInput}
-                  keyboardType={'number-pad'}
-                  maxLength={7}
-                  returnKeyType={'done'}
-                  underlineColorAndroid={null}
+                  ref={balanceTextRef}
+                  style={[styles.Balance, styles.FS17]}
                   editable={false}
+                  pointerEvents={'none'}
+                  underlineColorAndroid={null}
                 />
-
+              </View>
+              <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
+                <CustomText style={styles.SmallText}>
+                  {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                </CustomText>
+              </CustomTouchableOpacity>
+            </View>
+          </View>
+          <View style={styles.ContentContainer}>
+              <View ref={errorFalseRef}>
                 <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
-                  <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
+                  <CustomText style={styles.BuyInButtonText}>Buy-in: ₹</CustomText>
+                  <CustomTextInput
+                    ref={inputRef}
+                    style={styles.BuyInInput}
+                    keyboardType={'number-pad'}
+                    maxLength={7}
+                    returnKeyType={'done'}
+                    underlineColorAndroid={null}
+                    editable={false}
+                  />
+                  <IconHeader icon={'header-back'} size={26} color={colors.palette.white} style={styles.IconBack} />
                   <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
                     <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>
                   </View>
@@ -181,8 +192,8 @@ const AOFModalBuyInComponent = memo(
                 />
               </View>
             </View>
-          </View>
         </CustomTouchableOpacity>
+        </CustomImageBackground>
       </SwipeModal>
     )
   }),

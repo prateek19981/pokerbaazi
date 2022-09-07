@@ -434,6 +434,7 @@ export const images = {
   'image_aof_fold_button_pressed': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button-pressed.webp')),
   'image_aof_allin_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-allin.webp')),
   'image_aof_fold_tile': getSource(require('../../components/game-list/all-in-or-fold/aof-game-list-item/assets/aof-tile-fold.webp')),
+  'image_aof_buyin_bg': getSource(require('../../screens/home-all-in-or-fold/components/aof-buy-in-modal/assets/aof-buy-in-bg.webp')),
 
   'image_big_paytm': getSource(require('../../screens/cashier-add-cash-method/assets/Paytm-big/paytm.png')),
   'image_rupay_logo': getSource(require('../../screens/cashier-add-cash-method/assets/Rupay-Logo/Rupay-Logo.png')),
