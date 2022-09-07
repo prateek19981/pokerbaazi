@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useRef } from 'react'
-import { Animated, NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
-import { ScrollToTopButton } from '../../scroll-to-top-button'
+import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { makeStyles } from './home-screen.styles'
@@ -40,9 +40,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedScrollButtonScale = useRef(new Animated.Value(0)).current
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)
+  const scrollButtonRef = useRef<ScrollToTopButtonRef>()
 
   const navigateTo = useRef((data, sectionName = '') => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
@@ -86,15 +86,19 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     )
   }
 
+  const onScrollPress = useRef(() => {
+    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+  }).current
+
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const showScrollToTop = e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD
     if (showScrollToTop !== isScrollToTopVisible.current) {
       isScrollToTopVisible.current = showScrollToTop
-      Animated.timing(animatedScrollButtonScale, {
-        toValue: showScrollToTop ? 1 : 0,
-        useNativeDriver: true,
-        duration: 200,
-      }).start()
+      if (showScrollToTop) {
+        scrollButtonRef?.current.show()
+      } else {
+        scrollButtonRef?.current.hide()
+      }
     }
   }
 
@@ -111,8 +115,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         <View style={styles.SectionParentContainer}>{homeConfig.sections.map(renderSection)}</View>
       </ScrollView>
       <ScrollToTopButton
-        scrollRef={homeScrollRef}
-        scrollScale={animatedScrollButtonScale}
+        ref={scrollButtonRef}
+        onPress={onScrollPress}
         useBlurViewForIOS={true}
         containerStyle={isNudgeVisible ? { bottom: 140 } : {}}
       />
