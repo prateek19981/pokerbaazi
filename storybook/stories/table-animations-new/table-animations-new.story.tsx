@@ -223,8 +223,8 @@ export const NewTableAnimationStory = () => {
     }
 
     const onStacks = (animation = true, multiplier = 1) => {
-      const length = 2
-      const ritLength = 2
+      const length = 3
+      const ritLength = 3
       blocks.bankChips.current.updatePotsAmounts(animation, {
         pots: new Array(length).fill(0).map((_, i) => `${(i + multiplier) * 1}.10`),
         potsRit: new Array(ritLength).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
