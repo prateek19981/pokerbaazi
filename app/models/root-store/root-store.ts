@@ -58,6 +58,7 @@ import { DebuggerModel } from '../debugger'
 import { AppStateModel } from '../app-state'
 import { AppUpdateModel } from '../app-update'
 import { HomeAllInOrFoldModel, HomeAOFTablesListModel } from '../home-all-in-or-fold'
+import { PersonalisedTargetModel } from '../personalised-targets/personalised-targets-store'
 
 const rootStoreProps = {
 
@@ -121,6 +122,8 @@ const rootStoreProps = {
   WinnersStore: types.optional(WinnersModel, {}),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, {}),
+
+  PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {})
 }
 
 const rootStoreVolatileProps = () => ({
