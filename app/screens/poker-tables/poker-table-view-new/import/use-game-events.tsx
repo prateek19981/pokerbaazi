@@ -939,11 +939,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         blocks.userChips?.current?.betChips(shouldAnimate, userChips)
       } else if (event === 'table-move-chips-win-chips') {
         play('chipDistribution').then(() => {})
-        Promise.all([
-          blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
-          blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
-          Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId).bump(shouldAnimate)))
-        ])
+        (async () => {
+          await blocks.bankChips?.current?.isLock()
+          await Promise.all([
+            blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
+            blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
+            Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId).bump(shouldAnimate)))
+          ])
+        })()
       } else if (event === 'table-move-chips-collect-chips') {
         play('chipCollection').then(() => {})
         Promise.all([
