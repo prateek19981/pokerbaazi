@@ -33,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ItemContainer: {
-    marginHorizontal: 15,
+    marginHorizontal: 8,
     marginTop: 14,
   } as ViewStyle,
 
