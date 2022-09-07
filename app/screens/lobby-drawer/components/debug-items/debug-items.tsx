@@ -78,13 +78,13 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
 
   const toggleUAT = () => {
     if (uatConfig.uatEnabled) {
-      config.SFS_SERVER.address = '3.6.194.29:8080'
-      config.POKER_GAME_LOBBY_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/zm'
-      config.POKER_NEW_GAME_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/ngv1'
+      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
+      config.POKER_GAME_LOBBY_BASE_URL = config.POKER_GAME_LOBBY_BASE_URL_QA
+      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_QA
     } else {
-      config.SFS_SERVER.address = 'zoomain.alphabetabox.com:8080'
-      config.POKER_GAME_LOBBY_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/zm-uat'
-      config.POKER_NEW_GAME_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/ngv1-uat'
+      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
+      config.POKER_GAME_LOBBY_BASE_URL = config.POKER_GAME_LOBBY_BASE_URL_UAT
+      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
     }
     store.AppStaticConfigStore.toggleUAT()
   }
@@ -106,10 +106,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</CustomText>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.Button} onPress={toggleUAT}>
+        {!Device.isProd && <CustomTouchableOpacity style={styles.Button} onPress={toggleUAT}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{uatConfig.uatEnabled ? 'Disable UAT' : 'Enable UAT'}</CustomText>
-        </CustomTouchableOpacity>
+        </CustomTouchableOpacity>}
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</CustomText>
