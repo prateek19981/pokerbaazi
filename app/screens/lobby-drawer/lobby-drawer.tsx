@@ -41,6 +41,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
 
+  const closeDrawer = useRef(() => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+  }).current
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={() => {
@@ -214,7 +218,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </CustomTouchableOpacity>
         )}
 
-        <DebugItems navigateToScreen={onPressNavigateToScreen}/>
+        <DebugItems navigateToScreen={onPressNavigateToScreen} closeDrawer={closeDrawer}/>
 
         <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />

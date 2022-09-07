@@ -9,6 +9,9 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
+// Leaderboard cache interval of 10 mins
+const CACHE_AGE = 10 * 60 * 1000
+
 export const LeaderboardModel = types
   .model('Leaderboard', {
     filterDetails: types.optional(LeaderboardListFilterModel, {}),
@@ -41,7 +44,8 @@ export const LeaderboardModel = types
     howItWorks: '',
     userEarningDetails: {},
     winningLedger: { totalRecords: 0, list: [] },
-    ledgerItemsOffset: 0
+    ledgerItemsOffset: 0,
+    leaderboardCache: {}
   }))
   .views(self => ({
 
@@ -63,6 +67,8 @@ export const LeaderboardModel = types
     updateCashListData: (cashListData) => { self.cashListData = cashListData },
 
     updateCashPromotion: (selectedCashPromotion) => { self.selectedCashPromotion = selectedCashPromotion },
+
+    clearLeaderboardCache: () => { self.leaderboardCache = {} },
 
     updateLeaderboardUsers: (data) => {
       self.leaderboardUserList = !self.isDummyList ? data.filter(tournament =>
@@ -102,10 +108,18 @@ export const LeaderboardModel = types
     },
 
     fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, gameId: number, gameBigBlind: number) {
-      const params = { leaderboard_type: gameType, gameId, gameBigBlind }
+      const params = { leaderboard_type: gameType }
       try {
         self.isLoading = true
+        const cachedData = self.leaderboardCache[`${gameType}-${gameId}-${gameBigBlind}`]
+        if (cachedData) {
+          if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
+            return { msg: cachedData.msg }
+          }
+        }
         const { msg } = yield Api.getLeaderboard(params)
+        self.leaderboardCache[`${gameType}-${gameId}-${gameBigBlind}`] = { msg, cachedTime: Date.now() }
+
         if (gameType === "cash") {
           self.cashData = msg.leaderboardList
           self.totalPromotionWinnings = msg.totalPromotionWinnings
@@ -113,6 +127,7 @@ export const LeaderboardModel = types
           self.tournamentData = msg.leaderboardList
         }
         self.isLoading = false
+        return msg
       } catch (error) {
         self.isLoading = false
         self.rootStore.showApiError({ error, defaultError: 'getLeaderboardFailed', sentryLogText: 'getLeaderboard' })

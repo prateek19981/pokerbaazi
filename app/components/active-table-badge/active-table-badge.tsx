@@ -17,7 +17,7 @@ const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchabl
 interface ActiveTableBadgeProps {}
 
 const BottomTabScreens = [
-  'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', // Lobby Screens
+  'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', 'Referral', // Lobby Screens
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds' // School Lobby Screens
 ]
 

@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } from '@components'
+import { CustomText, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -25,7 +24,6 @@ interface DrawerHandHistoryItemModalProps {
 export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemModalProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const navigation = useNavigation()
   const store = useStores()
 
   const [isLoading, setLoading] = useState(true)
@@ -45,14 +43,7 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title={`Hand ID: ${handId}`}
-        leftComponent={
-          <CustomTouchableOpacity onPress={() => navigation.goBack()}>
-            <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-          </CustomTouchableOpacity>
-        }
-      />
+      <ScreenHeader title={`Hand ID: ${handId}`} />
       <View style={styles.ItemContainer}>
         <View style={styles.ItemHeader}>
           <CustomText style={styles.ItemLeftText}>Hand ID: <CustomText style={styles.HandIdText}>{handId}</CustomText></CustomText>
