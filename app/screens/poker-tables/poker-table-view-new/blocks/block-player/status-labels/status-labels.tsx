@@ -103,7 +103,11 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   })
 
   const blackoutStyle = useAnimatedStyle(() => {
-    return { opacity: blackoutProgress.value * 0.5 }
+    const scale = interpolate(blackoutProgress.value, [0, 1], [0.75, 1])
+    return {
+      opacity: blackoutProgress.value * 0.5,
+      transform: [{ scale }]
+    }
   })
 
   const inputProps = useAnimatedProps(() => {

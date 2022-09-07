@@ -877,8 +877,12 @@ export const NewTableAnimationStory = () => {
     const hide = (animation) => {
       blocks.players.current.getAll().forEach(async (player) => {
         await player.getSeat().setVisibility(false, false)
-        await player.setVisibility(false)
-        await player.getSeat().setVisibility(true)
+        await Promise.all([
+          player.setVisibility(true, false),
+          player.getStatus().showBlackout(true, false)
+        ])
+        await player.getSeat().setVisibility(true, true)
+
       })
     }
 
