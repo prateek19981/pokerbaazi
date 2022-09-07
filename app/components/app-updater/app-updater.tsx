@@ -262,7 +262,7 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
   if (type === 'modal') {
     return (
       <SwipeModal
-        isVisible={!!updateInfo}
+        isVisible={updateInfo && !updateInfo.silentUpdate}
         inOutAnimation={'slide'}
         enableSwipe={false}
         showHeader={false}
