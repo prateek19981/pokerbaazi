@@ -16,7 +16,7 @@ export interface HomeScreenSectionItemProps {
   navigateTo: FunctionType
 }
 
-const TimingInConfig = { duration: 100 }
+const TimingInConfig = { duration: 300 }
 const TimingOutConfig = { duration: 300 }
 
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
