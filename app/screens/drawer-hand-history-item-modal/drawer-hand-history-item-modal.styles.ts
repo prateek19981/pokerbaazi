@@ -22,7 +22,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemContainer: {
     paddingTop: 14,
-    paddingHorizontal: 15,
+    paddingHorizontal: 8,
     backgroundColor: colors.cardViewBackgroundColor,
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyEDE
