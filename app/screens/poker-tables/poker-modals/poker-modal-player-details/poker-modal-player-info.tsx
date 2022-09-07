@@ -732,14 +732,14 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const renderItem = useRef(({ item }) => {
     return (
       <CustomTouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
-        <CustomImage style={styles.LottieIcon} source={item.image} />
+        <CustomImage style={styles.LottieIcon} source={item.image} tintColor={item.disabled ? colors.palette.grey2B : null} />
       </CustomTouchableOpacity>
     )
   }).current
 
   const EmojiListEmptyComponent = () => {
     return (
-      <View style={styles.EmojiListEmptyContainer}>
+      <View style={styles.EmojiListEmptyTextContainer}>
         <CustomText style={styles.ComingSoon}>New Emoji's Coming Soon</CustomText>
       </View>
     )
@@ -749,6 +749,11 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     const [selectedSectionId, setSelectedSectionId] = useState('0')
 
     const emojiList = emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))
+    const emptyEmojiList = !emojiList?.length
+      ? emojiData.map((emoji) => {
+        return { ...emoji, disabled: true }
+      })
+      : []
     const width = Device.screenWidth / Object.keys(emojiConfig?.sections).length
     return (
       <>
@@ -789,7 +794,18 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
               columnWrapperStyle={styles.EmojiColumnContainer}
             />
           ) : (
-            <EmojiListEmptyComponent/>
+            <View style={styles.EmptyEmojiContainer}>
+              <EmojiListEmptyComponent/>
+              <FlatList
+                data={emptyEmojiList.slice(0, 8)}
+                numColumns={4}
+                renderItem={renderItem}
+                keyExtractor={item => `${item.id}`}
+                maxToRenderPerBatch={8}
+                columnWrapperStyle={styles.EmojiColumnContainer}
+                scrollEnabled={false}
+              />
+            </View>
           )
         }
       </>

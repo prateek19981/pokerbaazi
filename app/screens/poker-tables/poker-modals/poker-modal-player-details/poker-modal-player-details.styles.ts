@@ -14,6 +14,16 @@ export const styles = StyleSheet.create({
     paddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL,
   },
 
+  EmptyEmojiContainer: {
+    position: 'absolute',
+    flex: 1,
+    top: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    padding: 10,
+  } as ViewStyle,
+
   PlayerIconStyle: {
     position: 'absolute',
     zIndex: 3,
@@ -418,16 +428,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black1C,
   } as ViewStyle,
 
-  EmojiListEmptyContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center'
+  EmojiListEmptyTextContainer: {
+    position: 'absolute',
+    zIndex: 9,
+    elevation: 9,
   } as ViewStyle,
 
   ComingSoon: {
-    color: colors.palette.white48,
+    color: colors.palette.white75,
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 18,
   } as TextStyle,
 
   LottieHeaderContainer: {
