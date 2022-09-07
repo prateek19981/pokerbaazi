@@ -120,7 +120,7 @@ export async function initStore() {
         dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateSettingsOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions)
       }
 
-      if (dataFromStorage.AppStaticConfigStore.uatConfig.uatEnabled) {
+      if (dataFromStorage?.AppStaticConfigStore?.uatConfig?.uatEnabled) {
         config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
         config.POKER_GAME_LOBBY_BASE_URL = config.POKER_GAME_LOBBY_BASE_URL_UAT
         config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
