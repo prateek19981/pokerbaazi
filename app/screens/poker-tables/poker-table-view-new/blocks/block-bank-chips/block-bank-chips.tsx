@@ -348,6 +348,9 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   const { current: winChips } = useRef<BlockBankWinRef[]>([])
   const { current: potChips } = useRef<BlockBankChipsInternalChips[]>([])
 
+  const isCollect = useRef<boolean>(false)
+  const onWinRef = useRef<any>([])
+
   const setTotalPotAmount = async (amount, hidePot = false, animate = true) => {
     const noAmount = amount === '0' || amount === '0BB'
     const opacity = (hidePot || noAmount) ? 0 : 1
@@ -431,6 +434,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
   useImperativeHandle(ref, () => ({
     winChips: async (animate = true, chips = []) => {
+
+      if (isCollect.current) {
+        onWinRef.current.push(chips)
+        return
+      }
+
       const duration = DURATION.BANK_CHIPS_WIN / 2
 
       await Promise.all(
@@ -569,6 +578,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     },
 
     collectChips: async (animate = true, chips = []) => {
+      isCollect.current = true
+
       const duration = DURATION.USER_CHIPS_COLLECTION / 2
 
       chips.forEach(({ seatId }) => {
@@ -585,16 +596,28 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
       })
+
       await animateTiming(collectProgress, 1, animate && { delay: duration * 0.95, duration })
+
       collectProgress.value = 0
       winChips.forEach(chip => {
         chip.timeline.value = 0
         chip.position.value = { x: 0, y: 0, reverse: false, active: false }
       })
+
+      isCollect.current = false
+
+      for (const data in onWinRef.current) {
+        await (ref as any).current.winChips(animate, data)
+      }
+
+      onWinRef.current = []
     },
 
     reset: async (animate = true) => {
       await animateTiming(totalPotOpacity, 0, animate && { duration: DURATION.RESET })
+      isCollect.current = false
+      onWinRef.current = []
       potChips.forEach(chip => chip.reset())
       winChips.forEach(chip => {
         chip.timeline.value = 0

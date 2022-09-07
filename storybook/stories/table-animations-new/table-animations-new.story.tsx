@@ -1251,6 +1251,23 @@ export const NewTableAnimationStory = () => {
   }
 
   const ResetUseCase = () => {
+    const onWin = async () => {
+      const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
+      await Promise.all([
+        blocks.bankChips.current?.winChips(true, winnerInfo),
+        blocks.dealCards.current.bump(true, winnerInfo),
+        Promise.all(winnerInfo.map(({ seatId }) => blocks.players.current?.getByIndex(seatId).bump()))
+      ])
+    }
+
+    const onCollect = async (animation = true) => {
+      console.log('onCollect')
+      blocks.userChips.current.collectChips(animation)
+      blocks.bankChips.current.collectChips(true, SEAT_IDS.map((seatId) => ({ seatId })))
+
+      onWin()
+    }
+
     const reset = () => {
       Promise.all([
         blocks.openCards.current?.reset(true),
@@ -1277,6 +1294,13 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Reset animation">
         <View style={styles.Column}>
+            <Button
+            title="onCollect"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => onCollect()}
+            containerStyle={styles.ButtonContainer}
+          />
           <Button
             title="Reset"
             titleStyle={styles.TableButtonTitle}
@@ -1326,19 +1350,19 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <ResetUseCase/>
+            <BankUseCase/>
+            <ChipsUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
-            <BankUseCase/>
             <DealCardsUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerHandStrengthUseCase/>
-            <ResetUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
             <SeatsSpinUseCase/>
-            <ChipsUseCase/>
             <EmojiUseCase/>
             <ChatsBubbleUseCase/>
             <ThrowObjectUseCase/>
