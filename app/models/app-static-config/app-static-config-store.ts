@@ -42,6 +42,7 @@ import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
+import { uatConfig } from './static-uat-env-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -78,7 +79,8 @@ export const AppStaticConfigData = {
   tutorialConfig,
   tutorialUsersData,
   myCareerConfig,
-  emojiConfig
+  emojiConfig,
+  uatConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -135,7 +137,8 @@ export const AppStaticConfigModel = types
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
     myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
-    emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig)
+    emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
+    uatConfig: types.frozen(AppStaticConfigData.uatConfig),
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -202,6 +205,9 @@ export const AppStaticConfigModel = types
         enabled: !self.biometricsConfig.force ? true : self.biometricsConfig.enabled,
         force: !self.biometricsConfig.force
       }
+    },
+    toggleUAT: () => {
+      self.uatConfig = { ...self.uatConfig, uatEnabled: !self.uatConfig.uatEnabled }
     },
   }))
   .actions((self) => ({

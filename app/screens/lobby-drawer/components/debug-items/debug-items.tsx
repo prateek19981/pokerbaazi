@@ -10,6 +10,7 @@ import { Logger, UpdateAppIcon } from '@services'
 import { LOBBY_ID, SnackbarStatus } from '@constants'
 
 import { makeStyles } from './debug-items.styles'
+import { config } from '@config'
 
 export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => {
   const store = useStores()
@@ -19,7 +20,7 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
   const styles = makeStyles(colors, isDark)
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
 
   const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
   const [imageChanged, setImagechanged] = useState(false)
@@ -75,6 +76,19 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
+  const toggleUAT = () => {
+    if (uatConfig.uatEnabled) {
+      config.SFS_SERVER.address = '3.6.194.29:8080'
+      config.POKER_GAME_LOBBY_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/zm'
+      config.POKER_NEW_GAME_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/ngv1'
+    } else {
+      config.SFS_SERVER.address = 'zoomain.alphabetabox.com:8080'
+      config.POKER_GAME_LOBBY_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/zm-uat'
+      config.POKER_NEW_GAME_BASE_URL = 'https://nxtgenapiqa.alphabetabox.com/ngv1-uat'
+    }
+    store.AppStaticConfigStore.toggleUAT()
+  }
+
   if (Device.isRelease) {
     return null
   } else {
@@ -91,6 +105,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
         <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</CustomText>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={toggleUAT}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>{uatConfig.uatEnabled ? 'Disable UAT' : 'Enable UAT'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
