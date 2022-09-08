@@ -149,6 +149,7 @@ import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
 import { GetRecentClaims } from '../api-invokes/get-recent-claims'
+import { GetClaimDetails } from '../api-invokes/get-claimed-details'
 
 /**
  * Manages all requests to the API.
@@ -1211,5 +1212,12 @@ export class Api {
    */
   static async getRecentClaims(params) {
     return new GetRecentClaims().invoke(params)
+  }
+
+  /**
+   * Get Claimed Details
+   */
+  static async getClaimDetails(params) {
+    return new GetClaimDetails().invoke(params)
   }
 }

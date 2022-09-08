@@ -296,7 +296,8 @@
     "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started",
     "somethingWentWrong": "Something went wrong. Please try again",
     "cashierWithdrawRemoveFeeText": "Remove this fee by playing more",
-    "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby."
+    "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby.",
+    "TournamentPopupHeader": "All Tickets"
   },
 
   "authApi": {
@@ -372,7 +373,8 @@
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
     "noTicketsAvailableActionText": "VIEW OFFERS",
     "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again",
-    "noClaimedTargets": "You have not claimed any rewards between this date range"
+    "noClaimedTargets": "You have not claimed any rewards between this date range",
+    "noClaimedDetails": "No Coin Details Found"
   },
 
   "tableTourneyMessages": {

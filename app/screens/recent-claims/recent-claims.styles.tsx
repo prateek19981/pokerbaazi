@@ -9,9 +9,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Header: {
     flex: 1,
     flexDirection: 'row',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyBEB,
-    marginBottom: 8,
     paddingBottom: 14,
   } as ViewStyle,
   LeftContainer: {

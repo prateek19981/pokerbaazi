@@ -1,1 +1,1 @@
-import {PersonalisedTargetModel} from './personalised-targets-store'
+import { PersonalisedTargetModel } from './personalised-targets-store'

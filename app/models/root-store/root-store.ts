@@ -122,7 +122,6 @@ const rootStoreProps = {
   WinnersStore: types.optional(WinnersModel, {}),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, {}),
-
   PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {})
 }
 

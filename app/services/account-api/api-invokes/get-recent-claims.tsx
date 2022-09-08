@@ -26,9 +26,17 @@ export class GetRecentClaims implements BaseApiHandler {
         target_name: targetName = '',
         prizes = {},
       } = claim
-      const { commission = 0, claim_date: claimDate } = prizes
+      const { commission, claim_date: claimDate, tournament, tournament_start_date: tournamentStartDate, rcb, rcc } = prizes
       const claimItem = {
-        targetName, hands, coins, commission, claimDate
+        targetName,
+        hands,
+        coins,
+        claimDate,
+        commission: commission || null,
+        tournament: tournament || null,
+        tournamentStartDate: tournamentStartDate || null,
+        rcb: rcb || null,
+        rcc: rcc || null
       }
       claimsList.push(claimItem)
     })

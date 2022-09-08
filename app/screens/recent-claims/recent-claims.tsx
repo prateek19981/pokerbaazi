@@ -22,6 +22,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
   const { recentClaims, isLoadingRecentClaims } = store.UserStore
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  console.log("recentClaims", recentClaims)
 
   useEffect(() => {
     store.UserStore.fetchRecentClaims()
@@ -75,7 +76,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
                   {
                     recentClaims && recentClaims.length > 0 ? (
                       <FlatList
-                        keyExtractor={(item) => item.targetName}
+                        keyExtractor={(item, index) => `${item.targetName}${index}`}
                         data={recentClaims}
                         renderItem={renderItem}
                         ListHeaderComponent={<ListHeader/>}
