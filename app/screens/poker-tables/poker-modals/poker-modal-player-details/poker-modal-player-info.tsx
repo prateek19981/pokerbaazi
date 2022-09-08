@@ -731,7 +731,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
 
   const renderItem = useRef(({ item }) => {
     return (
-      <CustomTouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
+      <CustomTouchableOpacity disabled={item.disabled} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
         <CustomImage style={styles.LottieIcon} source={item.image} tintColor={item.disabled ? colors.palette.grey2B : null} />
       </CustomTouchableOpacity>
     )
