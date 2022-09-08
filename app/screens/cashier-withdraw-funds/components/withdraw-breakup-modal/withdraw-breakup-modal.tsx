@@ -57,16 +57,23 @@ export const WithdrawBreakupModal = (props: WithdrawBreakupModalProps) => {
             </CustomText>
           </View>
           <View style={styles.WithdrawBreakupContainer}>
-            {data.map(({ info, value }, index) => (
-              <View key={index} style={styles.BreakupRowContainer}>
-                {!!info && <CustomText style={styles.BreakupTitle}>{info}</CustomText>}
-                {!!value && (
-                  <CustomText style={styles.BreakupValue}>
-                    {value ? '\u20B9' : ''}
-                    {value}
-                  </CustomText>
-                )}
-              </View>
+            {data.map(({ info, value, note }, index) => (
+              <>
+                <View key={index} style={styles.BreakupRowContainer}>
+                  {!!info && <CustomText style={styles.BreakupTitle}>{info}</CustomText>}
+                  {!!value && (
+                    <CustomText style={styles.BreakupValue}>
+                      {value ? '\u20B9' : ''}
+                      {value}
+                    </CustomText>
+                  )}
+                </View>
+                {note ? (
+                  <View style={styles.BreakupNoteContainer}>
+                    <CustomText style={styles.BreakupNote}>{note}</CustomText>
+                  </View>
+                ) : null}
+              </>
             ))}
           </View>
           <View style={styles.SeparatorView} />

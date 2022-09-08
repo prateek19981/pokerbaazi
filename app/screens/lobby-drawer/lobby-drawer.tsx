@@ -245,7 +245,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <CustomText style={styles.HelpText}>Helpdesk</CustomText>
           <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
         </View>
-        <View style={styles.AppVersionContainer}>
+        <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={() => onPressNavigateToScreen('AppDebug')} disabled={Device.isRelease}>
           <CustomText style={styles.AppVersionText}>App Version: {getDisplayVersion()}</CustomText>
           {Device.isIOS &&
             <View style={styles.AppVersionLogoContainer}>
@@ -267,7 +267,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
             </View>
           }
-        </View>
+        </CustomTouchableOpacity>
       </CustomTouchableOpacity>
     </View>
   )

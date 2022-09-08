@@ -346,10 +346,10 @@ android {
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-      debuggable false
+      debuggable true
       applicationIdSuffix ".pokerbaazi.new"
       signingConfig signingConfigs.release
-      minifyEnabled enableProguardInReleaseBuilds
+      minifyEnabled false
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
       buildConfigField 'String', 'MODE', '"prod"'
       buildConfigField 'String', 'BUILD_TYPE', '"staging"'
@@ -376,9 +376,9 @@ android {
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-      debuggable false
+      debuggable true
       signingConfig signingConfigs.debug
-      minifyEnabled enableProguardInReleaseBuilds
+      minifyEnabled false
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
       applicationIdSuffix ".pokerbaaziqa.new"
       buildConfigField 'String', 'MODE', '"test"'
