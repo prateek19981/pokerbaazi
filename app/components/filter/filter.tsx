@@ -25,7 +25,7 @@ export const Filter = (props: FilterProps) => {
   return (
     <View style={styles.FilterContainer}>
       {filterList.map((filter, index) => {
-        const isSelected = selectedFilter === filter[filterKey]
+        const isSelected = String(selectedFilter) === String(filter[filterKey])
         return (
           <CustomTouchableOpacity
             key={filter[filterKey]}

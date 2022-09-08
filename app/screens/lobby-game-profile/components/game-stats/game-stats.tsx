@@ -332,8 +332,9 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         <>
           <Filter
             filterKey={'id'}
+            labelKey={'name'}
             selectedFilter={filter[gameType]}
-            onChange={(item) => { item && store.MyCareerStore.setFilter(gameType, item.id) }}
+            onChange={(item) => { store.MyCareerStore.setFilter(gameType, item) }}
             filterList={filters}
             filterButtonStyle={styles.FilterButton}
           />
