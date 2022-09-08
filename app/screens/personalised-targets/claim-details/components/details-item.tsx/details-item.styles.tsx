@@ -6,7 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FriendReferralStage: {
     flexDirection: 'row',
-    marginLeft: 5
+    marginLeft: 5,
   } as ViewStyle,
 
   AlignItemCenter: {
@@ -16,9 +16,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InactiveLineIndicator: {
     height: 95,
     width: 0,
-    borderRightColor: colors.palette.blue208,
+    borderColor: colors.palette.blue208,
     borderRightWidth: 1,
-    borderStyle: 'dashed'
+    borderStyle: 'dotted',
+    borderRadius: 1,
+    borderWidth: 1
   } as ViewStyle,
 
   InactiveIndicator: {
