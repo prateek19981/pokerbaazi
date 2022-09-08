@@ -1,6 +1,5 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, images } from '@utils'
 

@@ -6,6 +6,7 @@ import { images } from '@utils'
 import {styles} from './target-details.styles'
 import { TargetProgressBar } from './components/target-progress-bar/target-progress-bar'
 import { TargetMilestone } from './components/target-milestone/target-milestone'
+import { useNavigation } from '@react-navigation/native'
 
 export enum MILESTONE_STATUS {
     COMPLETED = 'completed',
@@ -62,14 +63,18 @@ export const TargetDetails = () => {
     const [milestoneHeight, setMilestoneHeight] = useState(0)
     const [lastMilestoneHeight, setLastMilestoneHeight] = useState(0)
 
+    const navigation = useNavigation()
+
     const getLayout = (event: LayoutChangeEvent ) => {
         const {width, height} = event.nativeEvent.layout;
         progressBarDimensions.current.width = width
         progressBarDimensions.current.height = height
     }
-    
-    
 
+    const handleOnPress = () => {
+        // navigation.navigate('ExpiredTargetsList')
+    }
+    
     return(
         <CustomImageBackground source={images['target_details_bg']} style={styles.ImageBackground}>
             <ScreenHeader containerStyle={styles.Header} title={'Target Details'} />
@@ -126,7 +131,7 @@ export const TargetDetails = () => {
                     </View>
                 </View>
                 <View>
-                    <CustomTouchableOpacity style={styles.ViewDetailsButton}>
+                    <CustomTouchableOpacity onPress={handleOnPress} style={styles.ViewDetailsButton}>
                         <Text style={styles.ViewDetailsText}>
                             VIEW DETAILS
                         </Text>

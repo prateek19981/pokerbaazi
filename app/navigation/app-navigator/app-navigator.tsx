@@ -395,6 +395,10 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='RecentClaims' component={Screens.RecentClaims} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='RecentClaimsFilterModal' component={Screens.RecentClaimsFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='TargetDetails' component={Screens.TargetDetails} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='ExpiredTargetsList' component={Screens.ExpiredTargetsList} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='ExpiredTargetDetails' component={Screens.ExpiredTargetDetails} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='TargetSummary' component={Screens.TargetSummary} options={styles.mainScreenConfig} />
+
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />

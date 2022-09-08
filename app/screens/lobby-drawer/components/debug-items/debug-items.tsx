@@ -61,6 +61,11 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     navigateToScreen('TargetDetails')
   }
 
+  const onPressTargetSummary = () => {
+    navigateToScreen('TargetSummary')
+  }
+
+
   if (Device.isRelease) {
     return null
   } else {
@@ -85,6 +90,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
         <CustomTouchableOpacity style={styles.Button} onPress={onPressTargetDetail}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <Text style={styles.MenuItemText}>Target Details</Text>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={onPressTargetSummary}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <Text style={styles.MenuItemText}>Target Summary</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />

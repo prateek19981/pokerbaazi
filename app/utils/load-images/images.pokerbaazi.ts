@@ -825,5 +825,19 @@ export const images = {
   'milestone_money': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-money.png')),
   'milestone_coin_shadow': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-coin-shadow.png')),
   'money_coin': getSource(require('../../screens/personalised-targets/target-details/assets/money-coin.png')),
-  'thin_arrow_down': getSource(require('../../screens/personalised-targets/target-details/assets/thin-arrow-down.png'))
+  'thin_arrow_down': getSource(require('../../screens/personalised-targets/target-details/assets/thin-arrow-down.png')),
+  'expired_bg': getSource(require('../../screens/personalised-targets/expired-targets/assets/expired-bg.png')),
+  'expired_bg_overlay': getSource(require('../../screens/personalised-targets/expired-targets/assets/expired-bg-overlay.png')),
+  'expired_tag': getSource(require('../../screens/personalised-targets/expired-targets/assets/expired-tag.png')),
+  'expired_details_bg': getSource(require('../../screens/personalised-targets/expired-targets/assets/expired-details-bg.png')),
+  'expired_target_milestone_bg': getSource(require('../../screens/personalised-targets/expired-targets/assets/expired-target-milestone-bg.png')),
+  'target_summary_bg': getSource(require('../../screens/personalised-targets/target-summary/assets/target-summary-bg.png')),
+  'target_icon': getSource(require('../../screens/personalised-targets/target-summary/assets/target-icon.png')),
+  'no_claim_icon': getSource(require('../../screens/personalised-targets/target-summary/assets/no-claim-icon.png')),
+  'active_target_bg': getSource(require('../../screens/personalised-targets/target-summary/assets/active-target-bg.png')),
+  'active_target_overlay': getSource(require('../../screens/personalised-targets/target-summary/assets/active-target-overlay.png')),
+  'active_target_tag': getSource(require('../../screens/personalised-targets/target-summary/assets/active-target-tag.png')),
+  'recent_claim_target_icon': getSource(require('../../screens/personalised-targets/target-summary/assets/recent-claim-icon.png')),
+  'target_trophy': getSource(require('../../screens/personalised-targets/target-summary/assets/target-trophy.png')),
+  'no_active_target': getSource(require('../../screens/personalised-targets/target-summary/assets/no-active-target.png'))
 }
