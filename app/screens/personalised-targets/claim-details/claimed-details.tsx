@@ -54,7 +54,6 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
                 data={claimDetails}
                 renderItem={renderItem}
                 showsVerticalScrollIndicator={false}
-                // style={{ flex: 1 }}
               />
             ) : (
               <GenericErrorLottie

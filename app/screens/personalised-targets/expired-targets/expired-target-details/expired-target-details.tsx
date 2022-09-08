@@ -6,6 +6,7 @@ import { images, ScrollView } from '@utils'
 import {styles} from './expired-target-details.styles'
 import { colors, fonts } from '@theme'
 import { ExpiredTargetMilestoneList } from './components/expired-target-milestone-list/expired-target-milestone-list'
+import { TargetClaimDetail } from './components/target-claim-detail/target-claim-detail'
 
 export const ExpiredTargetDetails : React.FunctionComponent = () => {
 
@@ -116,6 +117,11 @@ export const ExpiredTargetDetails : React.FunctionComponent = () => {
                         </Text>
                     </View>
                 </View>
+                {/* <View style={{
+                    margin: 20,
+                }}>
+                    <TargetClaimDetail />
+                </View> */}
             </ScrollView>
         </CustomImageBackground>
     )

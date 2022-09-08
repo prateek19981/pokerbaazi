@@ -22,7 +22,7 @@ export const RecentClaimHeader = () => {
                     </View>
                 </View>
                 <View style={{
-                    flex: 0.4,
+                    flex: 0.5,
                     justifyContent: 'center',
                     alignItems: 'flex-start'
                 }}>
@@ -32,7 +32,7 @@ export const RecentClaimHeader = () => {
                     </View>
                 </View>
             </View>
-            <View style={styles.Divider} />
+            {/* <View style={styles.Divider} /> */}
         </View>
     )
 }

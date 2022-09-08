@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeftContainer: {
@@ -10,14 +11,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RightContainer: {
     flexDirection: 'column',
     alignItems: 'flex-start',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
   Container: {
     flex: 1,
     flexDirection: 'row',
     borderTopWidth: 1,
     borderTopColor: colors.palette.greyBEB,
-    paddingVertical: 13
+    paddingVertical: 13,
+    width: Device.screenWidth - 32,
   } as ViewStyle,
   Heading: {
     fontSize: 12,

@@ -54,18 +54,8 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
-  const onPressClaims = () => {
-    navigateToScreen('RecentClaims', {})
-  }
-  const onPressTargetDetail = () => {
-    navigateToScreen('TargetDetails')
-  }
-
   const onPressTargetSummary = () => {
     navigateToScreen('TargetSummary')
-  }
-  const onPressClaimDetail = () => {
-    navigateToScreen('ClaimedDetails', {})
   }
 
   if (Device.isRelease) {
@@ -81,21 +71,9 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <Text style={styles.MenuItemText}>Poker School Intro</Text>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.Button} onPress={onPressClaims}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Recent Claims</Text>
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.Button} onPress={onPressClaimDetail}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Claim Details</Text>
-        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <Text style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.Button} onPress={onPressTargetDetail}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Target Details</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressTargetSummary}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />

@@ -59,7 +59,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
         containerStyle={styles.HeaderContainer}
         title={'Recent Claims'}
         titleColor={colors.headerTitleColor}
-        isModal={true}
+        isModal={false}
       />
       <View style={styles.InnerContainer}>
         <CustomTouchableOpacity onPress={handleShowFilterModal} style={styles.FilterIconContainer}>
@@ -68,7 +68,6 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
               Filter
             </Text>
           </CustomTouchableOpacity>
-          {/* <ScrollView style={styles.DetailsContainer} scrollEnabled={(Device.windowHeight <= 740)} showsVerticalScrollIndicator={false}> */}
           {
             isLoadingRecentClaims
               ? <LoadProgress visible={true} /> : (
@@ -93,7 +92,6 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
                 </>
               )
           }
-        {/* </ScrollView> */}
       </View>
     </View>
   )

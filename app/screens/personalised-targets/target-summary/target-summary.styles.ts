@@ -9,5 +9,15 @@ export const styles = StyleSheet.create({
     },
     LottieContainerStyle: {
         backgroundColor: colors.palette.white,
+        maxHeight: 427,
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingTop: 36
     },
+    EmptyListContainer: {
+        minHeight: 193,
+        width: 270,
+    }
 })

@@ -25,14 +25,13 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
         }}>
             <View style={{
                 position: 'absolute',
-                bottom: 0,
+                bottom: 25,
                 zIndex: 1,
                 alignSelf: 'center',
-                // borderWidth: 1,
             }}>
                 <CustomImageBackground resizeMode={'contain'} source={images['active_target_bg']} style={{
                     width: 270,
-                    minHeight: 124 + 25,
+                    minHeight: 124 ,
                 }}>
                     <View style={{
                         left: -5,
@@ -48,7 +47,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                         marginTop: 16,
                         flexDirection: 'row',
                         justifyContent: 'center',
-                        alignItems: 'center'
+                        alignItems: 'center',
                     }}>
                         <Text style={{
                             fontSize: 12,

@@ -72,7 +72,7 @@ export const TargetDetails = () => {
     }
 
     const handleOnPress = () => {
-        // navigation.navigate('ExpiredTargetsList')
+        navigation.navigate('ClaimedDetails')
     }
     
     return(
