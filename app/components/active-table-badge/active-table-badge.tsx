@@ -21,6 +21,10 @@ const BottomTabScreens = [
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds' // School Lobby Screens
 ]
 
+if (Device.isSchool) {
+  BottomTabScreens.push(FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name)
+}
+
 const NormalScreens = [
   'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
   'HomeAllInOrFold', 'HomeAofGamesItemModal', // AoF Screens
@@ -36,10 +40,6 @@ const TimingIndicatorConfig = { duration: 200 }
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
 
-  if (Device.isSchool) {
-    BottomTabScreens.push(FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name)
-  }
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -49,16 +49,16 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const turnIndicatorOpacity = useSharedValue(0)
   const animatedTurnIndicatorOpacity = useAnimatedStyle(() => {
     return {
-      transform: [{ scale: withTiming(turnIndicatorOpacity.value, TimingIndicatorConfig) }],
-      opacity: withTiming(turnIndicatorOpacity.value, TimingIndicatorConfig)
+      transform: [{ scale: turnIndicatorOpacity.value }],
+      opacity: turnIndicatorOpacity.value
     }
-  })
+  }, [])
   const translateY = useSharedValue(0)
   const animatedTranslateStyle = useAnimatedStyle(() => {
     return {
-      transform: [{ translateY: withTiming(translateY.value, TimingTranslateConfig) }],
+      transform: [{ translateY: translateY.value }],
     }
-  })
+  }, [])
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
@@ -79,12 +79,14 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [])
 
   useEffect(() => {
-    turnIndicatorOpacity.value = isUserTurn ? 1 : 0
+    turnIndicatorOpacity.value = withTiming(isUserTurn ? 1 : 0, TimingIndicatorConfig)
   }, [isUserTurn])
 
   useEffect(() => {
-    translateY.value = isBottomTab ? -45 : 0
-  }, [isBottomTab])
+    if (currentRouteName !== 'PokerTableMain') {
+      translateY.value = withTiming(isBottomTab ? -45 : 0, TimingTranslateConfig)
+    }
+  }, [isBottomTab, isAllowedScreen])
 
   useEffect(() => {
     if (isUserTurn && isVibrationSelected) {
