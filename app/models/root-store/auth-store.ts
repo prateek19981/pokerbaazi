@@ -211,7 +211,7 @@ const authSessionActions = (self) => ({
     if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       const userJoinedLobbies = {}
       try {
-        if (Device.isRelease) {
+        if (Device.isProd) {
           const response = yield Api.getUserJoinedRoomsOld()
           const { msg } = response
           Object.keys(msg.serverRoomSetMap).forEach((serverAddress) => {

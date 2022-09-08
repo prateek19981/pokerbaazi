@@ -16,7 +16,7 @@ async function processJoinTable(this: SfsConnector, response) {
     uniquePlayerId: response.uniquePlayerId,
     previousTableName: response.previousTableName,
     startingPlayerChips: response.playerChips || 0,
-    lobbyId: response.lobbyId
+    lobbyId: response.lobbyId || 11
   }
   this.fireLobbyDataEvent('zoom-go-to-table', result)
 }
