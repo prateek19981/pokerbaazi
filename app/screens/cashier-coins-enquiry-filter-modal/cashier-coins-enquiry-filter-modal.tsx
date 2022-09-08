@@ -119,13 +119,9 @@ const CashierCoinsEnquiryFilterModalComponent = observer((props:CashierCoinsEnqu
     }
   }
 
-  const onHideFilterModal = useRef(() => {
-    onModalClose?.()
-  }).current
-
   const onApplyFiltersPress = useRef(async () => {
     await store.UserStore.fetchUserCoins()
-    onHideFilterModal()
+    onModalClose?.()
   }).current
 
   useEffect(() => {
@@ -136,7 +132,7 @@ const CashierCoinsEnquiryFilterModalComponent = observer((props:CashierCoinsEnqu
     return () => {
       store.UserStore.resetFilters()
     }
-  }, [])
+  }, [isVisible])
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={store.UserStore.clearFilters}>
