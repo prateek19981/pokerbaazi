@@ -486,6 +486,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FeeAlertContainer: {
     marginHorizontal: 8
   },
+
   AlertContainer: {
     marginTop: 3,
     flexDirection: 'row'
@@ -493,16 +494,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AlertImage: {
     height: 16,
     width: 16,
-    backgroundColor: isDark ? colors.palette.red4E : colors.palette.redA80,
     borderRadius: 8,
-    transform: [{'rotate': '180deg'}]
+    transform: [{ 'rotate': '180deg' }]
   },
+
   AlertText: {
     fontSize: 12,
     lineHeight: 15,
-    color: isDark ? colors.palette.red4E :  colors.palette.redA80,
+    color: isDark ? colors.palette.red4E : colors.palette.redA80,
     marginLeft: 8,
   },
+
   RemoveFeeContainer: {
     marginTop: 16,
     flexDirection: 'row',

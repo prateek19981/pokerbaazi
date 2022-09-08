@@ -454,7 +454,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const WithdrawFeeAlert = () => (
     <View style={styles.FeeAlertContainer}>
       <View style={styles.AlertContainer}>
-        <CustomImage source={images['image_info']} tintColor={isDark ? colors.palette.black00 : colors.palette.white} style={styles.AlertImage} />
+        <CustomImage source={images['image_info']} tintColor={isDark ? colors.palette.red : colors.palette.red} style={styles.AlertImage} />
         <CustomText style={styles.AlertText}>{`${feePercentage}% Withdrawal fee applicable`}</CustomText>
       </View>
       <View style={styles.RemoveFeeContainer}>
@@ -599,10 +599,23 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               isVisible={isTDSDialogOpen}
               setIsVisible={(status: boolean) => { store.WithDrawStore.toggleTDSDialog(status) }}
               data={[
-                { info: 'Amount Eligible Without Tax', value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, true, true)) },
-                { info: 'Taxable Amount', value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, true, true)) },
-                { info: `Fee Deductions @${feePercentage}%`, value: addCommasToNumber(fixedToDecimal(fee, 2, true, true)) },
-                { info: `TDS on winnings @${tdsPercentage || 30}%`, value: addCommasToNumber(fixedToDecimal(tds, 2, true, true)) },
+                {
+                  info: 'Amount Eligible Without Tax',
+                  value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, true, true)),
+                },
+                {
+                  info: 'Taxable Amount',
+                  value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, true, true)),
+                },
+                {
+                  info: `Fee Deductions @${feePercentage}%`,
+                  value: addCommasToNumber(fixedToDecimal(fee, 2, true, true)),
+                  note: `Unwagered deposit amounts will be subject to a ${feePercentage}% fee`,
+                },
+                {
+                  info: `TDS on winnings @${tdsPercentage || 30}%`,
+                  value: addCommasToNumber(fixedToDecimal(tds, 2, true, true)),
+                },
               ]}
               onConfirm={onTdsProceed}
               netPayAmount={addCommasToNumber(amount)}
