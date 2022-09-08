@@ -34,15 +34,15 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
     store.AuthStore.logout()
   }).current
 
-  const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
-    navigation.dispatch(DrawerActions.closeDrawer())
-    screen && navigation.navigate(screen, params)
-  }).current
-
   const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
 
   const closeDrawer = useRef(() => {
     navigation.dispatch(DrawerActions.closeDrawer())
+  }).current
+
+  const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
+    closeDrawer()
+    screen && navigation.navigate(screen, params)
   }).current
 
   return (

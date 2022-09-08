@@ -21,12 +21,14 @@ export const fadeScreenConfig: NativeStackNavigationOptions = {
   animation: 'fade',
 }
 
-export const baseModalConfig: NativeStackNavigationOptions = {
-  presentation: Device.isIOS ? 'modal' : 'push',
-  stackAnimation: Device.isIOS ? 'default' : 'fade',
-  headerShown: false,
-  contentStyle: { backgroundColor: 'transparent' },
-}
+export const baseModalConfig: NativeStackNavigationOptions =
+  Device.isAndroid
+    ? mainScreenConfig
+    : {
+        presentation: 'modal',
+        headerShown: false,
+        contentStyle: { backgroundColor: 'transparent' },
+      }
 
 export const fadeModalConfig: NativeStackNavigationOptions = {
   animation: 'none',
