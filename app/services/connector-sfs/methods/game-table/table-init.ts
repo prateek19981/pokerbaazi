@@ -5,6 +5,7 @@ import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
+import { joinRoomQueue } from '@services'
 
 async function tableInitRequest(this:RoomHandler) {
   this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
@@ -537,6 +538,8 @@ function getRemoveChipsData(this:RoomHandler, params) {
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   Logger.log('Table Init')
+  Logger.log(joinRoomQueue, 'JoinRoomQueue', this.room.name)
+  joinRoomQueue.roomJoinAcknowledgement(this.room.name)
   try {
     const gameState: any = { }
     const dealerState: any = { }
