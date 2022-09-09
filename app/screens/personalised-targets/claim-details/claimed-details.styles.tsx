@@ -8,6 +8,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InnerContainer: {
     margin: 40,
     marginTop: 20,
+    marginHorizontal: 34,
     flex: 1
   } as ViewStyle,
   HeaderContainer: {
