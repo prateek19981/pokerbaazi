@@ -425,6 +425,7 @@ const pokerTableMainInstances = () => ({
   isFocused: false,
   isEventQueueEnabled: false,
   loadUserTables: false,
+  selectedEmojiSectionId: '0',
 
   zoomLobbyName: '',
   zoomLobbyAddress: '',
@@ -527,8 +528,12 @@ const pokerTableSettingsActions = self => ({
       }
       self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
     }
+  },
+  setSelectedEmojiSectionId: (selectedId) => {
+    if (self.selectedEmojiSectionId !== selectedId) {
+      self.selectedEmojiSectionId = selectedId
+    }
   }
-
 })
 
 const newServerTableMainActions = (self) => ({
@@ -565,6 +570,7 @@ const newServerTableMainActions = (self) => ({
       Logger.info('joinRoomRequest called successfully')
       return { lobbyConnector, joinRoomResponse }
     }
+    return null
   }),
 
   leaveZoomLobby: flow(function* () {

@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, Fragment, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -746,15 +746,17 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   }
   const Emojis = () => {
     const emojiConfig = store.AppStaticConfigStore.emojiConfig
-    const [selectedSectionId, setSelectedSectionId] = useState('0')
+    const [selectedSectionId, setSelectedSectionId] = useState(store.PokerTables.selectedEmojiSectionId)
 
     const emojiList = emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))
-    const emptyEmojiList = !emojiList?.length
-      ? emojiData.map((emoji) => {
-        return { ...emoji, disabled: true }
-      })
-      : []
+    const emptyEmojiList = !emojiList?.length ? emojiData.map((emoji) => ({ ...emoji, disabled: true })) : []
+
     const width = Device.screenWidth / Object.keys(emojiConfig?.sections).length
+
+    useEffect(() => {
+      store.PokerTables.setSelectedEmojiSectionId(selectedSectionId)
+    }, [selectedSectionId])
+
     return (
       <>
         <View style={styles.LottieHeaderContainer}>
@@ -877,5 +879,4 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
         </View>
       </SwipeModal>
   )
-}),
-)
+}))
