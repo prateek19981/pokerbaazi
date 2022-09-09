@@ -521,6 +521,9 @@ android {
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "Poker School"
+      resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
+      resValue "string", "BranchDomain", '"y88jc.app.link"'
+      resValue "string", "UriScheme", '"pokerschool"'
       resValue "string", "facebook_app_id", '"1986716021515237"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
@@ -534,6 +537,9 @@ android {
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "Poker School"
+      resValue "string", "BranchKey", '"key_test_kk60ocFNamf8KUhwjeFRynpnrxlYmjbI"'
+      resValue "string", "BranchDomain", '"y88jc.test-app.link"'
+      resValue "string", "UriScheme", '"pokerschoolstaging"'
       resValue "string", "facebook_app_id", '"578496056538134"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
@@ -547,6 +553,9 @@ android {
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "Poker School"
+      resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
+      resValue "string", "BranchDomain", '"y88jc.app.link"'
+      resValue "string", "UriScheme", '"pokerschool"'
       resValue "string", "CodePushDeploymentKey", '"PQsm-3Yb5WqvVjNhjhGjXJSp6wWoEoxq7tqe7"'
       resValue "string", "facebook_app_id", '"1986716021515237"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
@@ -561,6 +570,9 @@ android {
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "Poker School"
+      resValue "string", "BranchKey", '"key_test_kk60ocFNamf8KUhwjeFRynpnrxlYmjbI"'
+      resValue "string", "BranchDomain", '"y88jc.test-app.link"'
+      resValue "string", "UriScheme", '"pokerschoolstaging"'
       resValue "string", "CodePushDeploymentKey", '"knEo2L_sO9YBhnLDv7dPad930bNXig19FETiU"'
       resValue "string", "facebook_app_id", '"578496056538134"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
@@ -579,6 +591,9 @@ android {
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "Poker School"
+      resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
+      resValue "string", "BranchDomain", '"y88jc.app.link"'
+      resValue "string", "UriScheme", '"pokerschool"'
       resValue "string", "CodePushDeploymentKey", '"1CLgXQgfm697MMcqnVY6UWPP6OkxK_i2NaVPF"'
       resValue "string", "facebook_app_id", '"1986716021515237"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'

@@ -309,7 +309,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     >
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableRemoveChipsButton removeChipsRef={modals.removeChips} gameState={gameState} table={table} />
+      <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
 

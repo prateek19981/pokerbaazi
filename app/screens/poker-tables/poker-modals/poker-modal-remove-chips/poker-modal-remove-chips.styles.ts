@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { Device } from '@utils'
 
 const COMMON_HORIZONTAL_PADDING = 20
 const COMMON_VERTICL_PADDING = 30
@@ -8,11 +9,11 @@ const COMMON_VERTICL_PADDING = 30
 export const styles = StyleSheet.create({
   BuyInLabelContainer: {
     flexDirection: 'row',
-    width: 400,
+    width: Device.screenWidth - 20,
     alignSelf: 'center',
     justifyContent: 'space-between',
-    paddingLeft: 14,
-    paddingRight: 14,
+    paddingLeft: 10,
+    paddingRight: 10,
   } as ViewStyle,
 
   BuyInLabel: {
@@ -59,9 +60,9 @@ export const styles = StyleSheet.create({
 
   SliderContainer: {
     width: '100%',
-    alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: COMMON_VERTICL_PADDING,
+    paddingHorizontal: 12
   } as ViewStyle,
 
   Title: {
@@ -244,5 +245,5 @@ export const styles = StyleSheet.create({
   blueF8: {
     backgroundColor: colors.palette.blue4A
   },
-  
+
 })

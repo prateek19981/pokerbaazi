@@ -16,10 +16,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RemoveChipsIcon: {
-    height: 40,
-    width: 40,
-    backgroundColor: colors.palette.black00,
-    borderRadius: 20
+    height: 38,
+    width: 38,
   } as ImageStyle,
 
 })

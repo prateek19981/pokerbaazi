@@ -18,7 +18,7 @@ const RemoveChipsModalComponent = memo(
     const { gameBigBlind, gameSmallBlind, gameId, currentChips, userStake, removeChips } = removeChipsData
     const sliderData = useRef({
       sliderContent: `0`,
-      gameMinBuyIn: 0
+      gameMinBuyIn: 0,
     }).current
 
     const removeChipsRef = useRef(null)
@@ -138,12 +138,17 @@ const RemoveChipsModalComponent = memo(
                 {gameSmallBlind}/{translate('pokerTable.rupee')}
                 {gameBigBlind}
               </CustomText>
-              <CustomText style={styles.GameId}>{translate('pokerTable.allinOrFold')} {gameId ? GameVariants[gameId].toUpperCase() : ''}</CustomText>
+              <CustomText style={styles.GameId}>
+                {translate('pokerTable.allinOrFold')} {gameId ? GameVariants[gameId].toUpperCase() : ''}
+              </CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.CurrentChipsContainer}>
               <CustomText style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</CustomText>
-              <CustomText style={styles.CurrentChipsValue}>{translate('pokerTable.rupee')}{currentChips}</CustomText>
+              <CustomText style={styles.CurrentChipsValue}>
+                {translate('pokerTable.rupee')}
+                {currentChips}
+              </CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.SliderContainer}>
@@ -165,8 +170,18 @@ const RemoveChipsModalComponent = memo(
                 disabled={removeChips || userStake <= sliderData.gameMinBuyIn}
               />
               <View style={styles.BuyInLabelContainer}>
-                <CustomTextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
-                <CustomTextInput ref={userStakeRef} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+                <CustomTextInput
+                  ref={minBuyInText}
+                  style={styles.BuyInLabel}
+                  editable={false}
+                  underlineColorAndroid={null}
+                />
+                <CustomTextInput
+                  ref={userStakeRef}
+                  style={styles.BuyInLabel}
+                  editable={false}
+                  underlineColorAndroid={null}
+                />
               </View>
             </View>
             <View style={styles.Divider} />
@@ -202,7 +217,9 @@ const RemoveChipsModalComponent = memo(
                       <CustomImage source={images['image_checkbox_icon']} style={styles.CheckBoxIcon} />
                     ) : null}
                   </View>
-                  <CustomText style={styles.CheckboxLabel}>{translate('pokerTable.removeChipsCheckboxLabel')}</CustomText>
+                  <CustomText style={styles.CheckboxLabel}>
+                    {translate('pokerTable.removeChipsCheckboxLabel')}
+                  </CustomText>
                 </View>
               </CustomTouchableOpacity>
               <View style={styles.ButtonsContainer}>
@@ -225,6 +242,7 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   const store = useStores()
   const removeChipsModalRef = useRef(null)
   const currGameState = useRef(null)
+  const _table = store.PokerTables.activeTable
 
   const [data, setData] = useState({
     gameBigBlind: null,
@@ -266,6 +284,9 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   }
 
   const show = useRef((gameState) => {
+    if (!gameState.isAllInFold) {
+      return
+    }
     StatusBar.setHidden(false)
     currGameState.current = gameState
     const currentUser = gameState.userSeats.find((user) => user.username === sfsLoginDetails.username)
@@ -286,7 +307,6 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     if (enableAutoBuyout !== data.removeChips) {
       setData({ ...data, removeChips: enableAutoBuyout })
     }
-    const _table = store.PokerTables.activeTable
     _table.c.removeUserChips(enableAutoBuyout, maxChips)
   }
 

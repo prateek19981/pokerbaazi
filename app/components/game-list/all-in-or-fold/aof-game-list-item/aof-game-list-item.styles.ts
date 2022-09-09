@@ -85,12 +85,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     TopContent: {
       width: 100,
-      left: 80,
+      left: 70,
       bottom: AOF_TILE_OFFSET,
     } as ViewStyle,
 
     MiddleContent: {
-      width: 60,
+      width: 100,
       top: AOF_TILE_OFFSET,
       left: 30,
     } as ViewStyle,

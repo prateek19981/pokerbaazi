@@ -276,9 +276,10 @@ const rootNavStateActions = (self) => {
       const previousRouteName = routeName.current
       const currentRouteName = getActiveRouteName(navState)
       if (currentRouteName && (previousRouteName !== currentRouteName)) {
-        if (currentRouteName.includes('table-')) {
-          const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
-          const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
+        if (currentRouteName.includes('PokerTableMain')) {
+          // const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
+          // const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
+          const gameType = ''
           self.AppStateStore.setShowVideoPlayer(false, "")
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
         } else {

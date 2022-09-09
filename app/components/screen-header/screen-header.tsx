@@ -56,6 +56,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       size={34}
       color={backButtonColor}
       style={styles.IconBack}
+      hitSlop={styles.IconBackHitSlop}
     />
   )
 

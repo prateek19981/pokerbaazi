@@ -117,6 +117,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ViewStatusButton: {
     flexDirection: 'row',
     marginTop: 10,
+    padding: 6
   } as ViewStyle,
 
   ViewStatusText: {

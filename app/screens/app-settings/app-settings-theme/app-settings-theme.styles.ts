@@ -55,11 +55,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AppThemeImage: {
     width: IMAGE_WIDTH,
     height: IMAGE_HEIGHT,
-    marginHorizontal: IMAGE_MARGIN_HORIZONTAL,
+  } as ImageStyle,
+
+  AppThemeImageContainer: {
     borderRadius: 12,
     overflow: 'hidden',
     marginVertical: 16,
-  },
+    marginHorizontal: IMAGE_MARGIN_HORIZONTAL,
+  } as ViewStyle,
 
   AppThemeImageActive: {
     borderWidth: 2,

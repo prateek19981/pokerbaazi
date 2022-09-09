@@ -55,7 +55,16 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
         <View style={styles.ThemeTitleTextContainer}>
           <CustomText style={styles.ThemeTitleText}>{item.title}</CustomText>
         </View>
-        <CustomImage style={[styles.AppThemeImage, userAppTheme === item.appTheme ? styles.AppThemeImageActive : styles.AppThemeImageInActive]} source={item.image} />
+        <View style={styles.AppThemeImageContainer}>
+        <CustomImage
+          style={[
+            styles.AppThemeImage,
+            userAppTheme === item.appTheme ? styles.AppThemeImageActive : styles.AppThemeImageInActive
+          ]}
+          resizeMode={'contain'}
+          source={item.image}
+        />
+        </View>
         <View style={[styles.CheckBoxContainer, userAppTheme === item.appTheme ? styles.CheckBoxContainerActive : styles.CheckBoxContainerInActive]}>
           <CustomImage style={userAppTheme === item.appTheme ? styles.CheckBoxActiveImage : styles.CheckBoxImage} source={images['image_checkbox']} tintColor={colors.palette.white}/>
         </View>
