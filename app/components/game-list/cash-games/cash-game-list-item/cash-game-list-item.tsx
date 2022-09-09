@@ -25,7 +25,7 @@ const getBlindsText = (item) => {
 
 const DataItem = (props:any) => {
   const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
-  const showActiveTableBadge: boolean = (label === 'Playing' && activeTableCount)
+  const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
   if (type === 'big-label') {
     return (
       <View style={containerStyle}>
