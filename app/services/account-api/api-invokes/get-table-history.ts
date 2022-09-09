@@ -27,7 +27,7 @@ export class GetTableHistory implements BaseApiHandler {
       result.tableList = response.data.list?.map((item) => ({
         blinds: item.blinds,
         buyIn: item.buy_in,
-        gameType: item.game_type,
+        gameType: response.data.game_type,
         miniGamesTypeId: item.minigames_type_id,
         internalRef: item.internal_ref,
         startGameTime: item.start_datetime,
