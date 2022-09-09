@@ -18,8 +18,7 @@ export class GetClaimDetails implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const { list = [] } = response.data
 
-    const claimsList = []
-    list.forEach((claim) => {
+    const claimsList = list.map((claim) => {
       const {
         from_date: fromDate,
         to_date: toDate,
@@ -27,10 +26,9 @@ export class GetClaimDetails implements BaseApiHandler {
         game_type: gameType = '',
         blinds,
       } = claim
-      const claimItem = {
+      return {
         fromDate, toDate, coins, gameType, blinds
       }
-      claimsList.push(claimItem)
     })
 
     return { claimsList }

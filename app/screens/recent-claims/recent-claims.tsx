@@ -22,7 +22,6 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
   const { recentClaims, isLoadingRecentClaims } = store.UserStore
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  console.log("recentClaims", recentClaims)
 
   useEffect(() => {
     store.UserStore.fetchRecentClaims()
