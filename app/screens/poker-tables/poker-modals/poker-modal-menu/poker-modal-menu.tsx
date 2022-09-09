@@ -449,10 +449,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }, [gameState])
 
-  const handleOpenRemoveChipsModal = useRef(() => {
+  const handleOpenRemoveChipsModal = () => {
     hide()
     removeChipsRef?.current && removeChipsRef?.current.show(gameState)
-  }).current
+  }
 
   return (
     <View style={styles.Container}>
@@ -612,9 +612,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         {gameState?.userSeated && table.activeTable?.isTableAllInFold && (
           <CustomTouchableOpacity onPress={handleOpenRemoveChipsModal} style={styles.DrawerRowContainer}>
             <View style={styles.RightRowContainer}>
-              {/* TODO: change icon name */}
-              {/* FIXME: GameState is not updating when user takes seat, userSeats - undefined */}
-              <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
+              <Icon name={'table-drawer-remove-chip'} color={colors.palette.white} size={20} />
               <CustomText style={styles.MenuItemText}>Remove Chips</CustomText>
             </View>
           </CustomTouchableOpacity>
