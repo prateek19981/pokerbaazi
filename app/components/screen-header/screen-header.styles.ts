@@ -1,4 +1,4 @@
-import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, Insets, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { fonts } from '@theme'
 
@@ -42,6 +42,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 32,
     width: 32,
   } as ViewStyle,
+
+  IconBackHitSlop: {
+    top: 44,
+    bottom: 44,
+    left: 44,
+    right: 44
+  } as Insets,
 
   IconAvatar: {
     height: 36,
