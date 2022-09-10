@@ -55,7 +55,7 @@ const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
-const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
+// const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
@@ -592,26 +592,26 @@ const GuestStackNavigator = observer((props) => {
   )
 })
 
-const GuestSchoolStackNavigator = observer((props) => {
-
-  const store = useStores()
-  return (
-    <GuestSchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-      {store.AuthStore.autoLogout && (
-        <GuestSchoolStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
-      )}
-      <GuestSchoolStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
-      <GuestSchoolStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
-    </GuestSchoolStack.Navigator>
-  )
-})
+// const GuestSchoolStackNavigator = observer((props) => {
+//
+//   const store = useStores()
+//   return (
+//     <GuestSchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+//       {store.AuthStore.autoLogout && (
+//         <GuestSchoolStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
+//       )}
+//       <GuestSchoolStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
+//       <GuestSchoolStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
+//     </GuestSchoolStack.Navigator>
+//   )
+// })
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
@@ -648,18 +648,15 @@ const MainStackNavigator = observer((props) => {
       tabBar={() => null}
       {...props}
     >
+      <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
+      <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
 
-      {!store.AuthStore.isLoggedIn ? (
-        <MainTabs.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} />
-      ) : (<>
-        <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
-        <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
-      </>
+      {!Device.isRelease && (
+        <>
+          <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
+          <MainTabs.Screen name='Storybook' component={Storybook} />
+        </>
       )}
-      {!Device.isRelease && <>
-        <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
-        <MainTabs.Screen name='Storybook' component={Storybook} />
-      </>}
     </MainTabs.Navigator>
   )
 })

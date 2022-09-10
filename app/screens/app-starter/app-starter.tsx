@@ -84,7 +84,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [timeline])
 
-  const hide = useCallback(async () => {
+  const hide = useRef(async () => {
     timeline.setValue(STEPS.STATUS_END)
     Animated.timing(visible, {
       toValue: 0,
@@ -95,7 +95,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       store.AppStateStore.setSplashVisible(false)
       setRemove(true)
     })
-  }, [visible])
+  }).current
 
   const disconnect = useCallback(async () => {
     Animated.timing(timeline, {
