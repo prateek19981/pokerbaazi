@@ -21,9 +21,12 @@ import { makeStyles } from './app-updater.style'
 
 interface UpdateChangeLogProps {
   type: 'modal' | 'screen'
+  enabled?: boolean
   onUpdateLaterPress?: any
   ref: any
 }
+
+const enableUpdates = !Device.isDebug
 
 const update = new Updater({
   version: config.VERSION_ROW,
@@ -33,9 +36,9 @@ const update = new Updater({
   history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
   provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
   enabled: {
-    apk: !Device.isDebug && Device.isAndroid,
-    ipa: !Device.isDebug && Device.isIOS,
-    app: !Device.isDebug,
+    apk: enableUpdates && Device.isAndroid,
+    ipa: enableUpdates && Device.isIOS,
+    app: enableUpdates,
   }
 })
 
@@ -225,7 +228,7 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
 
 export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) => {
 
-  const { type } = props
+  const { type, enabled = true } = props
   const store = useStores()
   const { updateInfo, isCheckingUpdates } = store.AppUpdateStore
 
@@ -236,7 +239,7 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
     store.AppUpdateStore.setCheckingUpdates(true)
     let updateInfoResponse = null
 
-    if (!Device.isDebug) {
+    if (enableUpdates) {
       try {
         updateInfoResponse = await update.checkForUpdate(type === 'screen')
       } catch (err) {
@@ -253,30 +256,26 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
     return updateInfoResponse
   }).current
 
-  const onLaterPress = useCallback(async () => {
-    props.onUpdateLaterPress && props.onUpdateLaterPress()
-  }, [])
-
   useImperativeHandle(ref, () => ({ checkForUpdate }))
 
   if (type === 'modal') {
     return (
       <SwipeModal
-        isVisible={updateInfo && !updateInfo.silentUpdate}
+        isVisible={updateInfo && !updateInfo.silentUpdate && enabled}
         inOutAnimation={'slide'}
         enableSwipe={false}
         showHeader={false}
         containerStyle={styles.SwipeContentStyle}
         animatedContainerStyle={styles.AnimatedContainerStyle}
       >
-        <AppUpdaterView type={type} onLaterPress={onLaterPress} />
+        <AppUpdaterView type={type} onLaterPress={props.onUpdateLaterPress} />
       </SwipeModal>
     )
   } else {
     return (
       isCheckingUpdates
         ? <LoadProgress />
-        : <AppUpdaterView type={type} onLaterPress={onLaterPress} />
+        : <AppUpdaterView type={type} onLaterPress={props.onUpdateLaterPress} />
     )
   }
 }))
