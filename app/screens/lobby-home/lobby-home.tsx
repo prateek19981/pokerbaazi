@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -161,7 +161,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
       getRequiredDetails(isInitialDataFetched.current)
       StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
       isInitialDataFetched.current = true
