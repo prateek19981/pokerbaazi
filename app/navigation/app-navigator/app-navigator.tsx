@@ -102,6 +102,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
+      tabBarLabelPosition: 'below-icon',
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
