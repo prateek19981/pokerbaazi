@@ -13,7 +13,7 @@ export class GetCashierData implements BaseApiHandler {
       return `'${key}'`
     })
     const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_CASHIER_DATA}?info_params=[${queryString}]`,
+      `${API_PATH.USER_PROFILE}?info_params=[${queryString}]`,
       {
         transformResponse: this.transformResponse
       }

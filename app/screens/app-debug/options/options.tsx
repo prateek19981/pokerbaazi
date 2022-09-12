@@ -2,13 +2,15 @@ import { Text, View } from 'react-native'
 import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
 import { Switch, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { deeplinkNavigate, images, Storage } from '@utils'
 import { Logger } from '@services'
-import { styles } from './options.styles'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { Icon } from '@theme'
+
+import { styles } from './options.styles'
 
 export const Options = observer(() => {
   const store = useStores()

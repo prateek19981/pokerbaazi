@@ -14,6 +14,14 @@ export const CleverTap: any = {
       3,
       true
     )
+  },
+
+  addNotificationClickedListener: (listener) => {
+    CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, listener)
+  },
+
+  removeNotificationClickedListener: () => {
+    CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
   }
 }
 
