@@ -17,6 +17,7 @@ import {
   deeplinkNavigate,
   Device,
   getPackVersion,
+  getCommonParams,
   initRemoteImages,
   initSounds,
   setRootNavigation,
@@ -120,6 +121,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     initRemoteImages()
     initSounds()
+    getCommonParams(true)
     await Promise.all([
       initFonts(),
       initIcons(),

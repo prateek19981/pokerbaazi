@@ -5,7 +5,16 @@ import { BetterInput, BonusTimer, Button, CardView, CustomImage, CustomText, Scr
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 import { translate } from '@translate'
-import { images, trackCustomEventFirebase, TRACK_EVENTS, TIME_HANDS, DATE_FORMAT, getDeviceFingerprintId, Device, getDateDifferenceWithInputFormat, trackEventCleverTap } from '@utils'
+import {
+  images,
+  trackCustomEventFirebase,
+  TRACK_EVENTS,
+  TIME_HANDS,
+  DATE_FORMAT,
+  getDateDifferenceWithInputFormat,
+  trackEventCleverTap,
+  getCommonParams
+} from "@utils"
 
 import { styles } from './post-signup-bonus.styles'
 
@@ -53,9 +62,10 @@ export const PostSignupBonus = (props: Props) => {
     trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_ENTERED_CASHIER, store.AuthStore, {
       invite_code: bonusCode || ''
     })
+    const commonParams = await getCommonParams()
     const payload = {
-      app_type: Device.appType,
-      fingerprint_id: getDeviceFingerprintId() || '',
+      app_type: commonParams.app_type,
+      fingerprint_id: commonParams.device_fingerprint,
       campaign_code: bonusCode
     }
     const apiResp = await store.UserStore.redeemPostSignupBonusCode(payload)

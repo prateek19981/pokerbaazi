@@ -35,7 +35,7 @@
     "@baazi-games/js-common-utils": "0.2.5",
     "@baazi-games/rn-services-logger": "0.1.4",
     "@baazi-games/rn-utils-biometrics": "0.1.7",
-    "@baazi-games/rn-utils-device": "0.1.12",
+    "@baazi-games/rn-utils-device": "0.1.13",
     "@react-native-async-storage/async-storage": "1.17.7",
     "@react-native-camera-roll/camera-roll": "5.0.2",
     "@react-native-community/blur": "4.2.0",
