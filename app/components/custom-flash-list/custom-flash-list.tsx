@@ -53,15 +53,15 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
       )
     } else {
       return (
-           <View style={styles.FlashListEmptyView}>
-             <GenericErrorLottie
-               title={emptyListTitle}
-               detail={emptyListMessage}
-               lottieSource={images['image_no_results']}
-               isLottie={false}
-               isImage
-             />
-           </View>
+        <View style={styles.FlashListEmptyView}>
+          <GenericErrorLottie
+            title={emptyListTitle}
+            detail={emptyListMessage}
+            lottieSource={images['image_no_results']}
+            isLottie={false}
+            isImage
+          />
+        </View>
       )
     }
   }
@@ -127,4 +127,9 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
         </Reanimated.View>
     </>
   )
+}, (prevProps, nextProps) => {
+  if (prevProps.data === nextProps.data && prevProps.isLoading === nextProps.isLoading) {
+    return true
+  }
+  return false
 })

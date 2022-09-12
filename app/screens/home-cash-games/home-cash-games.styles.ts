@@ -14,6 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
     height: '100%',
+    width: '100%',
   } as ViewStyle,
 
   ImageContainer: {

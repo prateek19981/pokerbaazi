@@ -151,7 +151,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [store.isLobbyConnected])
 
   useEffect(() => {
-
     return () => {
       store.HomeCashGamesTables.clearList()
     }
@@ -162,10 +161,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : `No table`}
     </Text>
   )
-
-  const getItemLayout = useCallback((data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }, [ITEM_HEIGHT])
 
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack
@@ -240,37 +235,32 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }
 
   const renderFlatListContent = () => {
-    if (!loading && !isFetchingData) {
-      return (
-        <>
-          <View style={styles.ListContainer}>
-            <CustomFlashList
-              // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
-              style={styles.FlatListStyle}
-              data={itemTables}
-              bounces={true}
-              scrollEnabled={!loading}
-              overScrollMode={'always'}
-              renderItem={_renderListItem}
-              ListHeaderComponent={() => <View style={styles.FlatListContainer} />}
-              ListHeaderComponentStyle={{}}
-              ListFooterComponent={() => <View style={styles.FooterContainer} />}
-              keyExtractor={item => item.id.toString()}
-              extraData={item}
-              // getItemLayout={getItemLayout}
-              ListEmptyComponent={() => (
-                <View style={styles.EmptyList}>
-                  <Text style={styles.TextCaption}>
-                    All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
-                  </Text>
-                </View>
-              )}
-            />
-          </View>
-        </>
-      )
-    }
-    return <ActivityIndicator size="large" animating={true} color={colors.inverseLoaderColor} />
+
+    return (
+        <CustomFlashList
+          isLoading={loading || isFetchingData}
+          // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
+          style={styles.FlatListStyle}
+          data={itemTables}
+          extraData={item}
+          bounces={true}
+          scrollEnabled={!loading}
+          overScrollMode={'always'}
+          renderItem={_renderListItem}
+          ListHeaderComponent={() => <View style={styles.FlatListContainer} />}
+          ListHeaderComponentStyle={{}}
+          ListFooterComponent={() => <View style={styles.FooterContainer} />}
+          keyExtractor={item => item.id.toString()}
+          ListEmptyComponent={() => (
+            <View style={styles.EmptyList}>
+              <Text style={styles.TextCaption}>
+                All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
+              </Text>
+            </View>
+          )}
+        />
+
+    )
   }
 
   const renderContent = () => {

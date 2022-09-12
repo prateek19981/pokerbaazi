@@ -2,7 +2,7 @@ import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
 import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard, BlockCardVisibilityAnimationType } from './block-card'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
-import { Device } from '@utils'
+import { delay, Device } from '@utils'
 
 export interface BlockOpenCardsRef {
   open: (animate: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
@@ -121,16 +121,30 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
             case CardOpenAnimationType.Flop:
 
+              // eslint-disable-next-line no-case-declarations
+              const move = { delay: (DURATION.OPEN_CARDS_MOVE) * cardRef.index, duration: (DURATION.OPEN_CARDS_MOVE) }
               await Promise.all([
-                cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_MOVE }),
-                cardRef.setPosition({ x: firstX, y }, { duration: DURATION.OPEN_CARDS_MOVE }),
-                cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_MOVE })
+                cardRef.setFlip(true, false),
+                cardRef.setVisibility(true, move),
+                cardRef.setPosition({ x: firstX, y }, move),
+                cardRef.setShadow(1, enableElevation, move),
+                cardRef.setScale(1, move),
+                cardRef.setShadow(0.5, enableElevation, move),
               ])
+
+              await delay((DURATION.OPEN_CARDS_MOVE * 4) - move.delay)
+
               await Promise.all([
-                cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_MOVE }),
-                cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_MOVE }),
-                cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_DROP, delay: DURATION.OPEN_CARDS_MOVE - (3 - cardRef.index) * DURATION.OPEN_CARDS_MOVE / 3 }),
+                cardRef.setPosition({ x: firstX + (((width / 2) + (cardRef.rit ? 1.5 : 0)) * cardRef.index), y }, { duration: DURATION.OPEN_CARDS_DROP }),
+                delay(DURATION.OPEN_CARDS_DROP)
               ])
+
+              await delay((DURATION.OPEN_CARDS_MOVE / 2) * cardRef.index)
+              await Promise.all([
+                cardRef.setFlip(false, { duration: (DURATION.OPEN_CARDS_MOVE) }),
+                cardRef.setPosition({ x, y },{ duration: (DURATION.OPEN_CARDS_MOVE) })
+              ])
+
               break
 
             case CardOpenAnimationType.Turn:

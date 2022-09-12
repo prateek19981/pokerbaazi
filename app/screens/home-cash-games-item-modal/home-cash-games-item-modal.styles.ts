@@ -14,6 +14,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
+    height: '100%',
+    width: '100%',
     margin: 0,
     backgroundColor: colors.screenBackgroundColorLow,
     zIndex: 3,
