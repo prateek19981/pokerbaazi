@@ -16,8 +16,8 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
   const { onTimeFinish } = props
   const breakTime = useRef(0)
   const timerInterval = useRef(null)
-  const minutesRef = useRef<Arrayany>([]).current
-  const secondsRef = useRef<Arrayany>([]).current
+  const minutesRef = useRef<any[]>([]).current
+  const secondsRef = useRef<any[]>([]).current
   const colonRef = useRef<View>(null)
 
   const setTimerValue = useRef((timerValue) => {
