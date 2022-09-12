@@ -117,12 +117,14 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
             return
           }
 
+          const FLOP_DEAL_DELAY = (DURATION.OPEN_CARDS_MOVE * 0.3)
+
           switch (cardRef.type) {
 
             case CardOpenAnimationType.Flop:
 
               // eslint-disable-next-line no-case-declarations
-              const move = { delay: (DURATION.OPEN_CARDS_MOVE) * cardRef.index, duration: (DURATION.OPEN_CARDS_MOVE) }
+              const move = { delay: FLOP_DEAL_DELAY * cardRef.index, duration: DURATION.OPEN_CARDS_MOVE }
               await Promise.all([
                 cardRef.setFlip(true, false),
                 cardRef.setVisibility(true, move),
@@ -132,7 +134,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
                 cardRef.setShadow(0.5, enableElevation, move),
               ])
 
-              await delay((DURATION.OPEN_CARDS_MOVE * 4) - move.delay)
+              await delay((FLOP_DEAL_DELAY * 3) - move.delay)
 
               await Promise.all([
                 cardRef.setPosition({ x: firstX + (((width / 2) + (cardRef.rit ? 1.5 : 0)) * cardRef.index), y }, { duration: DURATION.OPEN_CARDS_DROP }),
@@ -142,7 +144,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
               await delay((DURATION.OPEN_CARDS_MOVE / 2) * cardRef.index)
               await Promise.all([
                 cardRef.setFlip(false, { duration: (DURATION.OPEN_CARDS_MOVE) }),
-                cardRef.setPosition({ x, y },{ duration: (DURATION.OPEN_CARDS_MOVE) })
+                cardRef.setPosition({ x, y }, { duration: (DURATION.OPEN_CARDS_MOVE) })
               ])
 
               break
