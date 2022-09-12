@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/allin-or-fold-circular-stats'
 import { EmojiPreset } from './poker-modal-player-details.presets'
 
-import { styles } from './poker-modal-player-details.styles'
+import { NO_OF_EMOJIS_PER_ROW, styles } from './poker-modal-player-details.styles'
 import { POPUP_WIDTH } from '../constants'
 
 interface PlayerInfoProps {
@@ -790,10 +790,10 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           emojiList.length ? (
             <FlatList
               data={emojiList}
-              numColumns={4}
+              numColumns={NO_OF_EMOJIS_PER_ROW}
               renderItem={renderItem}
               keyExtractor={item => `${item.id}`}
-              maxToRenderPerBatch={8}
+              maxToRenderPerBatch={NO_OF_EMOJIS_PER_ROW * 2}
               columnWrapperStyle={styles.EmojiColumnContainer}
             />
           ) : (

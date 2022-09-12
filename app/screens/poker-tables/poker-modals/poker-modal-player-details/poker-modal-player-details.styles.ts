@@ -3,8 +3,13 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { POPUP_WIDTH } from '../constants'
 
+export const NO_OF_EMOJIS_PER_ROW = 4
 const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
-const EMOJI_WIDTH_HEIGHT = ((POPUP_WIDTH - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)) / 4) - 10
+const EMOJI_WIDTH_HEIGHT = (
+  (
+    POPUP_WIDTH - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)
+  ) / NO_OF_EMOJIS_PER_ROW
+) - 10
 
 export const styles = StyleSheet.create({
   EmojiContainer: {
