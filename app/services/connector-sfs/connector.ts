@@ -79,8 +79,6 @@ export const joinedZoomLobby = new Map()
 export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
 export const SFS_UNKNOWN_DISCONNECTION = SFS2X.ClientDisconnectionReason.UNKNOWN
 
-const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
-
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 
   protected sfs: SFS2X.SmartFox
@@ -779,7 +777,7 @@ export class SfsConnector extends SfSBaseConnector {
       }
     } else {
       Logger.log(`Disconnected from ${this.address}`)
-      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+      if (this.address === config.SFS_SERVER.address) {
         sfsLoginDetails.setSessionId(null)
       }
       if (!this.willReconnect) {
@@ -794,7 +792,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
-      if (sfsLoginDetails.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
+      if (sfsLoginDetails.sessionId && this.address !== config.SFS_SERVER.address) {
         this.loginRequest(sfsLoginDetails.username, sfsLoginDetails.sessionId, sfsLoginDetails.firebaseToken)
       } else {
         this.loginRequest(sfsLoginDetails.username, null, sfsLoginDetails.firebaseToken)
@@ -833,7 +831,7 @@ export class SfsConnector extends SfSBaseConnector {
 
     this.willReconnect = false
 
-    if (!sfsLoginDetails.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
+    if (!sfsLoginDetails.sessionId || this.address === config.SFS_SERVER.address) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       sfsLoginDetails.setSessionId(sessionId)
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
@@ -1017,7 +1015,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (!this.isConnectionInProgress && !this.isLoginInProgress && !this.sfs?.isConnected) {
       this.removeAllSfsListeners()
       // when reconnecting we want to get the latest session id from main lobby
-      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+      if (this.address === config.SFS_SERVER.address) {
         sfsLoginDetails.setSessionId(null)
       }
       this.connected = false
