@@ -1,5 +1,5 @@
 import React, { memo, useRef } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { Animated } from 'react-native'
 
 import { Device } from '@utils'
 import { useTheme } from '@theme'
@@ -32,16 +32,27 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedButtonScale = useSharedValue(1)
+  const animatedButtonScale = useRef(new Animated.Value(1)).current
 
-  const onPressIn = useRef(() => { animatedButtonScale.value = withTiming(0.9, TimingInConfig) }).current
-  const onPressOut = useRef(() => { animatedButtonScale.value = withTiming(1, TimingOutConfig) }).current
+  const onPressIn = useRef(() => {
+    Animated.timing(animatedButtonScale, {
+      toValue: 0.9,
+      duration: TimingInConfig.duration,
+      useNativeDriver: true
+    }).start()
+  }).current
+
+  const onPressOut = useRef(() => {
+    Animated.timing(animatedButtonScale, {
+      toValue: 1,
+      duration: TimingOutConfig.duration,
+      useNativeDriver: true
+    }).start()
+  }).current
+
   const onItemPress = useRef(() => { navigateTo(item, section.key) }).current
 
-  const animatedScaleStyle = useAnimatedStyle(() => {
-    const scale = animatedButtonScale.value
-    return { transform: [{ scale }] }
-  })
+  const animatedScaleStyle = useRef({ transform: [{ scale: animatedButtonScale }] }).current
 
   let width = section.itemWidth
   let height = section.itemHeight

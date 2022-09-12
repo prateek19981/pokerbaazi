@@ -95,9 +95,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     if (showScrollToTop !== isScrollToTopVisible.current) {
       isScrollToTopVisible.current = showScrollToTop
       if (showScrollToTop) {
-        scrollButtonRef?.current.show()
+        scrollButtonRef.current?.show()
       } else {
-        scrollButtonRef?.current.hide()
+        scrollButtonRef.current?.hide()
       }
     }
   }

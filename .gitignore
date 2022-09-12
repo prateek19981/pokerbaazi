@@ -33,6 +33,8 @@ xcuserdata
 #
 local.properties
 *.iml
+*.hprof
+.cxx/
 .gradle
 *.keystore
 *.aab

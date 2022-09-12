@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { Animated, Easing } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -35,9 +35,6 @@ const NormalScreens = [
   'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes' // School Screens
 ]
 
-const TimingTranslateConfig = { duration: 500 }
-const TimingIndicatorConfig = { duration: 200 }
-
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
 
   const { colors, isDark } = useTheme()
@@ -46,19 +43,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const store = useStores()
   const navigation = useNavigation()
 
-  const turnIndicatorOpacity = useSharedValue(0)
-  const animatedTurnIndicatorOpacity = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: turnIndicatorOpacity.value }],
-      opacity: turnIndicatorOpacity.value
-    }
-  }, [])
-  const translateY = useSharedValue(0)
-  const animatedTranslateStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateY: translateY.value }],
-    }
-  }, [])
+  const turnIndicatorOpacity = useRef(new Animated.Value(0)).current
+  const translateY = useRef(new Animated.Value(0)).current
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
@@ -79,12 +65,22 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [])
 
   useEffect(() => {
-    turnIndicatorOpacity.value = withTiming(isUserTurn ? 1 : 0, TimingIndicatorConfig)
+    Animated.timing(turnIndicatorOpacity, {
+      toValue: isUserTurn ? 1 : 0,
+      duration: 100,
+      easing: Easing.linear,
+      useNativeDriver: true
+    }).start()
   }, [isUserTurn])
 
   useEffect(() => {
     if (currentRouteName !== 'PokerTableMain') {
-      translateY.value = withTiming(isBottomTab ? -45 : 0, TimingTranslateConfig)
+      Animated.timing(translateY, {
+        toValue: isBottomTab ? -45 : 0,
+        duration: 200,
+        easing: Easing.linear,
+        useNativeDriver: true
+      }).start()
     }
   }, [isBottomTab, isAllowedScreen])
 
@@ -96,10 +92,13 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   return useMemo(() => {
     return isVisible ? (
-      <AnimatedTouchableOpacity style={[styles.OpenTable, animatedTranslateStyle]} onPress={openGameTables} >
+      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} >
         <CustomText style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</CustomText>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
-        <Animated.View style={[styles.UserTurnNotification, animatedTurnIndicatorOpacity]}>
+        <Animated.View style={[
+          styles.UserTurnNotification,
+          { opacity: turnIndicatorOpacity, transform: [{ scale: turnIndicatorOpacity }] }
+        ]}>
           <CustomText style={styles.Exclamation}>!</CustomText>
         </Animated.View>
       </AnimatedTouchableOpacity>

@@ -18,8 +18,7 @@ module.exports = api => {
   const plugins = [
     ['@babel/plugin-proposal-decorators', { legacy: true }],
     ['@babel/plugin-proposal-optional-catch-binding'],
-    ['module-resolver', { alias: aliases }],
-    ['react-native-reanimated/plugin']
+    ['module-resolver', { alias: aliases }]
   ]
 
   return {
