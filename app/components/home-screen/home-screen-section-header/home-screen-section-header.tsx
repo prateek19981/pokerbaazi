@@ -1,6 +1,5 @@
 import React, { FunctionComponent, memo, useRef } from 'react'
-import { View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { Animated, View } from 'react-native'
 
 import { useTheme } from '@theme'
 
@@ -38,15 +37,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedButtonScale = useSharedValue(1)
-  const onPressIn = useRef(() => { animatedButtonScale.value = withTiming(0.9, TimingInConfig) }).current
-  const onPressOut = useRef(() => { animatedButtonScale.value = withTiming(1, TimingOutConfig) }).current
-  const animatedScaleStyle = useAnimatedStyle(() => {
-    const scale = animatedButtonScale.value
-    return { transform: [{ scale }] }
-  })
-
-  const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }).current
+  const animatedButtonScale = useRef(new Animated.Value(1)).current
 
   const customHeaderMainTitleStyle = section.mainTitleStyle
     ? { ...customMainTitleStyle, ...section.mainTitleStyle }
@@ -57,6 +48,29 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     ? { ...customSubTitleStyle, ...section.subTitleStyle }
     : customSubTitleStyle
   const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
+
+  const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }).current
+
+  const onPressIn = useRef(() => {
+    Animated.timing(animatedButtonScale, {
+      toValue: 0.95,
+      useNativeDriver: true,
+      duration: TimingInConfig.duration,
+    }).start()
+  }).current
+
+  const onPressOut = useRef(() => {
+    Animated.timing(animatedButtonScale, {
+      toValue: 1,
+      useNativeDriver: true,
+      duration: TimingOutConfig.duration,
+    }).start()
+  }).current
+
+  const animatedScaleStyle = {
+    transform: [{ scale: animatedButtonScale }],
+  }
+
   return (
     <>
       <View style={styles.SectionHeader}>

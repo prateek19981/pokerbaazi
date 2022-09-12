@@ -1,7 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import { Animated, View } from 'react-native'
 import { BlurView } from '@react-native-community/blur'
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
 import { Device } from '@utils'
@@ -25,33 +24,39 @@ interface ScrollToTopButtonProps {
 
 const TimingConfig = { duration: 400 }
 
-export const ScrollToTopButton: React.FunctionComponent<ScrollToTopButtonProps> = forwardRef((props, ref: Ref<ScrollToTopButtonRef>) => {
+export const ScrollToTopButton = forwardRef((props:ScrollToTopButtonProps, ref: Ref<ScrollToTopButtonRef>) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { containerStyle, useBlurViewForIOS = true, onPress } = props
-  const scrollRef = useRef(null)
-  const animatedScrollScale = useSharedValue(0)
 
-  const animatedScrollStyle = useAnimatedStyle(() => {
-    const scale = animatedScrollScale.value
-    return { transform: [{ scale }] }
-  })
+  const scrollRef = useRef(null)
+  const animatedScrollScale = useRef(new Animated.Value(0)).current
 
   const ScrollButton = Device.isIOS && useBlurViewForIOS ? BlurView : View
 
   const scrollStyle = [
     styles.ScrollToTopContainer,
     !(Device.isIOS && useBlurViewForIOS) ? styles.ScrollToTopContainerNonBlur : {},
-    containerStyle
+    containerStyle,
   ]
 
-  const show = () => {
-    animatedScrollScale.value = withTiming(1, TimingConfig)
-  }
+  const animatedScrollStyle = useRef({ transform: [{ scale: animatedScrollScale }] }).current
 
-  const hide = () => {
-    animatedScrollScale.value = withTiming(0, TimingConfig)
-  }
+  const show = useRef(() => {
+    Animated.timing(animatedScrollScale, {
+      toValue: 1,
+      duration: TimingConfig.duration,
+      useNativeDriver: true
+    }).start()
+  }).current
+
+  const hide = useRef(() => {
+    Animated.timing(animatedScrollScale, {
+      toValue: 0,
+      duration: TimingConfig.duration,
+      useNativeDriver: true
+    }).start()
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
