@@ -12,6 +12,7 @@ import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/
 import { EmojiPreset } from './poker-modal-player-details.presets'
 
 import { styles } from './poker-modal-player-details.styles'
+import { POPUP_WIDTH } from '../constants'
 
 interface PlayerInfoProps {
   hideModal: any
@@ -92,7 +93,7 @@ interface ProgressBarRef {
 
 const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<ProgressBarRef>) => {
   const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })
-  const progressWidth = Device.horizontalScale(270)
+  const progressWidth = POPUP_WIDTH - 105
   const updateShowDownProgress = useRef((data) => {
     const isData = Object.keys(data).length !== 0
     setProgress({
@@ -751,7 +752,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     const emojiList = emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))
     const emptyEmojiList = !emojiList?.length ? emojiData.map((emoji) => ({ ...emoji, disabled: true })) : []
 
-    const width = Device.screenWidth / Object.keys(emojiConfig?.sections).length
+    const width = POPUP_WIDTH / Object.keys(emojiConfig?.sections).length
 
     useEffect(() => {
       store.PokerTables.setSelectedEmojiSectionId(selectedSectionId)

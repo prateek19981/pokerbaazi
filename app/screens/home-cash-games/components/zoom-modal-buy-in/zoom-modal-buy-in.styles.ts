@@ -165,13 +165,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: MODAL_BORDER_RADIUS,
     height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
-    marginHorizontal: MODAL_MARGIN_HORIZONTAL,
     marginBottom: MODAL_MARGIN_BOTTOM,
   } as ViewStyle,
 
   ModalContainer: {
     backgroundColor: colors.palette.black50,
     justifyContent: 'flex-end',
+    alignItems: 'center',
   } as ViewStyle,
 
   Modal: {

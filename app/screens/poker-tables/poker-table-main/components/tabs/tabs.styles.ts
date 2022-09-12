@@ -64,13 +64,13 @@ export const styles = StyleSheet.create({
 
   PokerTableTabsButtonJoinTitle: {
     color: colors.palette.whiteFF,
-    fontSize: 10 * Device.tableScale,
+    fontSize: 10,
     fontFamily: fonts.regular,
   },
 
   PokerTableTabsButtonJoinIcon: {
     marginTop: -4 * Device.tableScale,
-    fontSize: 12 * Device.tableScale,
+    fontSize: 12,
   },
 
   Exclamation: {

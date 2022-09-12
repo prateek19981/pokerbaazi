@@ -47,6 +47,7 @@ export const styles = StyleSheet.create({
     width: Device.tableWidth,
     height: Device.tableHeight,
     marginTop: Device.tableShift,
+    marginHorizontal: Device.tableShiftHorizontal,
     zIndex: 0 // This should be zero in order to handle chat modal opening when buy-in modal is opened and to fix tourney message visibility
     // padding: 30, // Use this to control the size of a table image
   } as ViewStyle,
