@@ -10,7 +10,7 @@ export const DEAL_CARD_SCALE = 0.4
 export const DEAL_CARD_SCALE_OPEN = 0.85
 export const DEAL_CARD_SCALE_OPEN_USER_CURRENT = 1
 export const DEAL_CARD_OFFSET_HORIZONTAL = (CARD_WIDTH / 2)
-export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 26 * Device.tableScale
+export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 20 * Device.tableScale
 export const DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL = 12 * Device.tableScale
 
 export const PERCENTAGE_WIDTH = 38 * Device.tableScale
