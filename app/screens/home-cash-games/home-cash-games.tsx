@@ -260,7 +260,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
-  console.log('render')
+  console.log('Render HomeCashGames')
 
   return (
     <View style={styles.Container}>
