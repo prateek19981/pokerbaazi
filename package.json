@@ -34,7 +34,7 @@
   "dependencies": {
     "@baazi-games/js-common-utils": "0.2.5",
     "@baazi-games/rn-services-logger": "0.1.4",
-    "@baazi-games/rn-utils-biometrics": "0.1.7",
+    "@baazi-games/rn-utils-biometrics": "0.1.9",
     "@baazi-games/rn-utils-device": "0.1.13",
     "@react-native-async-storage/async-storage": "1.17.7",
     "@react-native-camera-roll/camera-roll": "5.0.2",
@@ -84,7 +84,7 @@
     "react-native-advertising-id": "1.0.11",
     "react-native-appearance": "0.3.4",
     "react-native-audio-recorder-player": "3.5.1",
-    "react-native-biometrics": "2.2.2",
+    "react-native-biometrics": "3.0.1",
     "react-native-bootsplash": "3.1.2",
     "react-native-branch": "5.5.0",
     "react-native-calendar-events": "2.2.0",
