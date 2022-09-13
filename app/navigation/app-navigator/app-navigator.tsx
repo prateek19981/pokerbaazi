@@ -39,6 +39,7 @@ import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -46,7 +47,12 @@ export const canExit = (route: string) => exitRoutes.includes(route)
 const lightBlurType = Device.isIOS ? "xlight" : "light"
 const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
-const MainTabs = createBottomTabNavigator()
+const MainTabs = createMaterialTopTabNavigator()
+const MainTabsScreenOptions = {
+  lazy: false,
+  headerShown: false,
+  swipeEnabled: false,
+}
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
@@ -84,26 +90,22 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
             style={styles.rewardsTab} /></View>
         case 'footer-refer':
           return <View>{getRewardsIcon()}</View>
-        case 'footer-more':
-          return (
-            <View>
-              { parseBool(store?.AppUpdateStore?.updateInfo?.enabled)
-                ? <View style={styles.tabBarNudgeViewStyle} />
-                : null
-              }
-              <IconFooter icon={icon} active={focused} />
-            </View>
-          )
         default:
           return <IconFooter icon={icon} active={focused} />
       }
     }
+
+    const tabBarBadgeValue =
+      (label === 'More' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
+        ? 1
+        : null
 
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarLabelPosition: 'below-icon',
       tabBarShowLabel: true,
+      tabBarBadge: tabBarBadgeValue,
       tabBarBackground: () => (
         Device.isIOS
           ? <BlurView
@@ -117,7 +119,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   }, [colors, isDark])
 
   return (
-    <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
+    <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'} detachInactiveScreens={true}>
       <LobbyTabs.Screen name='Home' component={Screens.LobbyHome} options={getTabOptions('footer-home', 'Home')} />
       {
         store.AppStaticConfigStore.rewardsConfig.rewardsEnabled
@@ -616,6 +618,7 @@ const GuestStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+  const { colors } = useTheme()
   const appOpenScript = async () => {
     const installParams = await getBranchInstallParams()
     if (installParams['~channel']) {
@@ -641,12 +644,17 @@ const MainStackNavigator = observer((props) => {
   if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator
   else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
 
+  const SceneContainerStyle = {
+    backgroundColor: colors.headerColor
+  }
+
   return (
     <MainTabs.Navigator
-      screenOptions={{ lazy: false, headerShown: false }}
-      detachInactiveScreens={false}
+      screenOptions={MainTabsScreenOptions}
+      // detachInactiveScreens={false}
       backBehavior={'history'}
       tabBar={() => null}
+      sceneContainerStyle={SceneContainerStyle}
       {...props}
     >
       <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
