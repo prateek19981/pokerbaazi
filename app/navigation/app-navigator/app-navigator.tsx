@@ -19,7 +19,7 @@ import {
   BonusModal,
   CustomImage,
   IconFooter,
-  LottieView,
+  LottieView, PersonalisedTargetsBottomModal,
   ScreenBlocker,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -91,10 +91,10 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
       tabBarBackground: () => (
         Device.isIOS
           ? <BlurView
-              style={styles.tabBarBlurView}
-              blurRadius={10}
-              blurAmount={80}
-              blurType={isDark ? darkBlurType : lightBlurType}
+            style={styles.tabBarBlurView}
+            blurRadius={10}
+            blurAmount={80}
+            blurType={isDark ? darkBlurType : lightBlurType}
           />
           : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
       ),
@@ -223,10 +223,10 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       tabBarBackground: () => (
         Device.isIOS
           ? <BlurView
-              style={styles.tabBarBlurView}
-              blurRadius={10}
-              blurAmount={80}
-              blurType={lightBlurType}
+            style={styles.tabBarBlurView}
+            blurRadius={10}
+            blurAmount={80}
+            blurType={lightBlurType}
           />
           : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
       ),
@@ -395,16 +395,17 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='ClaimedDetails' component={Screens.ClaimDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='RecentClaims' component={Screens.RecentClaims} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='RecentClaimsFilterModal' component={Screens.RecentClaimsFilterModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='TargetDetails' component={Screens.TargetDetails} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name= 'AllTickets' component={Screens.AllTickets} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='ExpiredTargetsList' component={Screens.ExpiredTargetsList} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='ExpiredTargetDetails' component={Screens.ExpiredTargetDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='TargetSummary' component={Screens.TargetSummary} options={styles.mainScreenConfig} />
-
+        <LobbyStack.Screen name='TargetDetails' component={Screens.TargetDetails} options={styles.mainScreenConfig} />
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />
       <BonusModal/>
+      <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>

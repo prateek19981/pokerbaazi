@@ -31,7 +31,8 @@ export class GetProfileDetails implements BaseApiHandler {
       lifetime_lb_winnings: lifetimeLbWinnings,
       ftd_details: ftdDetails,
       username_status: userNameChangeDetails,
-      post_signup_bonus_code: postSignupBonus
+      post_signup_bonus_code: postSignupBonus,
+      personalized_target: personalisedTarget
     } = response.data
 
     let resultantObject = {}
@@ -143,6 +144,46 @@ export class GetProfileDetails implements BaseApiHandler {
         bonusExpiry: postSignupBonus.bonus_expiry || ''
       }
       resultantObject = { ...resultantObject, postSignupBonusCode }
+    }
+
+    if (personalisedTarget) {
+      const { active_targets: activeTargets } = personalisedTarget
+      const personalisedTargets = {
+        hasActiveTargets: personalisedTarget.has_active_targets || false,
+        hasExpiredTargets: personalisedTarget.has_expired_targets || false,
+        activeTargets: activeTargets.map((target) => {
+          return {
+            targetId: target.target_id,
+            targetName: target.target_name,
+            expireOn: target.expire_on,
+            createdOn: target.created_on,
+            isSeen: target.is_seen,
+            totalCoinsEarned: target.total_coins_earned,
+            totalCoinsConsumed: target.total_coins_consumed,
+            totalEligibleCoins: Math.round(target.total_coins_earned - target.total_coins_consumed),
+            prizes: target?.milestones.reduce((prizes, current) => {
+              const { rcb = 0, rcc = 0, tournament = '', commission = 0, tournament_start_date: tournamentStartDate = '' } = current.prizes
+              rcb && prizes.push({ type: 'rcb', value: rcb })
+              rcc && prizes.push({ type: 'rcc', value: rcc })
+              tournament && prizes.push({ type: 'tournament', value: tournament })
+              commission && prizes.push({ type: 'commission', value: commission })
+              return prizes
+            }, []).sort((a, b) => {
+              const nameA = a.type.toUpperCase()
+              const nameB = b.type.toUpperCase()
+              if (nameA < nameB) {
+                return 1
+              }
+              if (nameA > nameB) {
+                return -1
+              }
+              return 0
+            }),
+            activeMilestone: target?.milestones.find((milestone) => milestone.coins > (target.total_coins_earned - target.total_coins_consumed))
+          }
+        })
+      }
+      resultantObject = { ...resultantObject, personalisedTargets }
     }
     resultantObject = { ...resultantObject, dailyLbWinnings, lifetimeLbWinnings }
     return resultantObject

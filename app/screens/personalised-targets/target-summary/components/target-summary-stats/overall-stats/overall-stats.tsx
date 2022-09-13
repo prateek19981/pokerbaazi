@@ -1,14 +1,17 @@
 import { observer } from 'mobx-react-lite'
-import React from 'react'
+import React, { useRef } from 'react'
 import {View, Text} from 'react-native'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { colors, fonts } from '@theme'
 import { addCommasToNumber, images } from '@utils'
+import { useNavigation } from '@react-navigation/native'
 
 export const OverallStats = observer((props: any) => {
     const store = useStores()
+    const navigation = useNavigation()
+
     const {
         totalTicketsAmount = 0,
         totalRccAmount = 0,
@@ -39,12 +42,14 @@ export const OverallStats = observer((props: any) => {
         }
     }
 
+    const handleTicketsOnPress = useRef(() => navigation.navigate('AllTickets')).current
+
     return(
         <View style={{
             marginBottom: 32,
             flexDirection: 'row',
             minHeight: 43,
-            justifyContent: 'space-around' 
+            justifyContent: 'space-around'
         }}>
             {
                 Object.keys(statsMapping).map((stat, index) => {
@@ -72,11 +77,11 @@ export const OverallStats = observer((props: any) => {
                                         color: colors.palette.grey050,
                                         textAlign: 'center'
                                     }}>
-                                    {statsMapping[stat].title} 
+                                    {statsMapping[stat].title}
                                     </Text>
                                     {
-                                        showInfoIcon ? 
-                                        <CustomTouchableOpacity>
+                                        showInfoIcon ?
+                                        <CustomTouchableOpacity onPress={handleTicketsOnPress}>
                                             <CustomImage tintColor={colors.palette.grey050} source={images['image_info']} style={{
                                                 width: 13.3,
                                                 height: 13.3,

@@ -149,8 +149,11 @@ import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
 import { GetRecentClaims } from '../api-invokes/get-recent-claims'
+import { GetPersonalisedTargetTickets } from '../api-invokes/get-personalised-target-tickets'
 import { GetClaimDetails } from '../api-invokes/get-claimed-details'
+import { PutTargetSeen } from '../api-invokes/put-target-seen'
 import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
+
 
 /**
  * Manages all requests to the API.
@@ -626,6 +629,13 @@ export class Api {
    */
   static async getUserTickets(params): Promise<Types.APIResult> {
     return new GetUserTickets().invoke(params)
+  }
+
+  /**
+   * Get User Personalised Target Tickets data
+   */
+  static async getPersonalisedTargetTickets(params): Promise<Types.APIResult> {
+    return new GetPersonalisedTargetTickets().invoke(params)
   }
 
   /**
@@ -1223,6 +1233,19 @@ export class Api {
   }
 
   /**
+   * Get User target summary
+   */
+  static async getUserTargetSummary() {
+    return new GetUserTargetSummary().invoke()
+  }
+
+  /**
+   * Put Target Seen
+   */
+  static async putTargetSeen(params) {
+    return new PutTargetSeen().invoke(params)
+  }
+  /*
    * Get User target summary
    */
   static async getUserTargetSummary() {

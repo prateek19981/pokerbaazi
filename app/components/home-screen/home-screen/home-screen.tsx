@@ -18,6 +18,7 @@ export interface HomeScreenProps {
   isHomeScreenLoaded: boolean
   showFtdTile: boolean
   appLanguage: any
+  activeTargets: Array<any>
 }
 
 const SCROLL_THRESHOLD = 300
@@ -36,6 +37,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
     isHomeScreenLoaded = false,
     showFtdTile = false,
     appLanguage,
+    activeTargets
   } = props
 
   const { colors, isDark } = useTheme()
@@ -61,6 +63,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
         showFtdTile={showFtdTile}
         appLanguage={appLanguage}
         key={`section-${section.key}-${index}`}
+        activeTargets={activeTargets}
       />
     )
   }

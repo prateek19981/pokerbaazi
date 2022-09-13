@@ -101,6 +101,9 @@ export const userInitialData = {
     activeMethod: '',
     addressDocuments: []
   },
+  personalisedTargets: {},
+  isPersonalisedTargetModalSeen: true,
+  personalisedTargetModalData: {},
   totalCoins: '',
   supportedDocuments: [],
   dailyLbWinnings: 0,

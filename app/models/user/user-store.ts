@@ -14,9 +14,11 @@ import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
 const userActions = self => ({
+  setShowPersonalisedTargetModal: (value: boolean) => {
+    self.isPersonalisedTargetModalSeen = value
+  },
   updateUserDetail: (data) => {
-    const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus, userNameDetails, postSignupBonusCode } = data
-
+    const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus, userNameDetails, postSignupBonusCode, personalisedTargets } = data
     if (personalInformation) {
       self.personalInformation = personalInformation
       if (personalInformation.username) {
@@ -49,6 +51,14 @@ const userActions = self => ({
     }
     if (postSignupBonusCode) {
       self.postSignupBonusCode = postSignupBonusCode
+    }
+    if (personalisedTargets) {
+      self.personalisedTargets = personalisedTargets
+      const activeTarget = personalisedTargets.activeTargets?.find((target) => !target.isSeen)
+      if (activeTarget) {
+        self.personalisedTargetModalData = activeTarget
+        self.isPersonalisedTargetModalSeen = activeTarget.isSeen
+      }
     }
   },
 
@@ -644,6 +654,21 @@ const personalisedTargetsActions = self => ({
   updateClaimsFilters: (filters) => {
     self.recentClaimsFiltersEdited = { ...self.recentClaimsFiltersEdited, ...filters }
   },
+
+  setTargetSeen: flow(function* (targetId) {
+    const params: any = {
+      target_id: targetId
+    }
+    try {
+      const result = yield Api.putTargetSeen(params)
+      const data = result?.msg
+      return data
+    }
+    catch (error) {
+      self.rootStore.showApiError({ error, defaultError: 'setTargetSeenFailed', sentryLogText: 'setTargetSeen' })
+      return false
+    }
+  })
 })
 
 export const UserModel = types

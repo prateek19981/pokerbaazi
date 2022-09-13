@@ -166,6 +166,7 @@ export const API_PATH = {
   // Personalised targets endpoints
   RETRIEVE_USER_RECENT_CLAIMS: '/user/target/claim',
   RETRIEVE_USER_CLAIMED_DETAILS: '/user/target/coin-details',
+  TARGET_SEEN: '/user/target/seen',
   GET_USER_TARGET_SUMMARY: '/user/target'
 
 }

@@ -57,14 +57,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const { avatarImage, userNickname = '' } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
-  const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
+  const { ftdBonus, isUsernameChangeAllowed, personalisedTargets } = store.UserStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
   const branchUnsubscribe = useRef(null)
 
   const getRequiredDetails = async (isInitialDataFetched) => {
     store.CashierStore.getCashierData(false, false)
-    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code']
+    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target']
     if (ftdHomeTileConfig?.showBannerOnHome) {
       params.push('ftd_details')
     }
@@ -140,7 +140,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       if (store.AppStateStore.showHowToPlayPokerModal) {
         navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
       }
-
       setLoaded(true)
     })()
 
@@ -248,6 +247,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
               isHomeScreenLoaded={isLoaded}
               showFtdTile={showFtdTile}
               appLanguage={store.AppStateStore.appLanguage}
+              activeTargets={personalisedTargets?.activeTargets || []}
             />
             {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' ? (
               <Nudge

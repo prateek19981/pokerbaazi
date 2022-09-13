@@ -28,7 +28,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
     const getCoinProgress = () => {
         const eligibleCoins = totalCoinsEarned - totalCoinsConsumed;
         let tempMilestoneProgress = 0, tempCoinsLeftToEarn = 0
-        const getNextMilestoneData = eligibleCoins ? milestones.find(item => item.coins > eligibleCoins) : null        
+        const getNextMilestoneData = eligibleCoins ? milestones.find(item => item.coins > eligibleCoins) : null
         if(getNextMilestoneData?.coins) {
             const {coins = 0} = getNextMilestoneData
             tempMilestoneProgress = coins ? (100 * eligibleCoins)/coins : 0
@@ -44,8 +44,8 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             getCoinProgress()
         }
     }, [targetData])
-    
-    const getTargetHoodHeight: number = nextMilestoneData && Object.keys(nextMilestoneData.prizes).filter(item => !!nextMilestoneData.prizes[item]).length > 1 ? 124 + 30 : 124     
+
+    const getTargetHoodHeight: number = nextMilestoneData && Object.keys(nextMilestoneData.prizes).filter(item => !!nextMilestoneData.prizes[item]).length > 1 ? 124 + 30 : 124
 
     const PrizeView = ({appendType, value}) => (
         <View style={{
@@ -56,9 +56,9 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             width: 36 + 6 + 160,
             alignSelf: 'center',
         }}>
-            <CustomImage 
-            resizeMode={'contain'} 
-            source={images[appendType === 'tournament' ? 'image_prize_ticket_icon' : 'milestone_money']} 
+            <CustomImage
+            resizeMode={'contain'}
+            source={images[appendType === 'tournament' ? 'image_prize_ticket_icon' : 'milestone_money']}
             style={{
                 width: 36,
                 height: 26
@@ -82,15 +82,15 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             return <View />
         }
         switch(key) {
-            case 'rcc': 
+            case 'rcc':
                         return <PrizeView appendType={'RCC'} value={value} />
-            case 'rcb': 
+            case 'rcb':
                         return <PrizeView appendType={'RCB'} value={value} />
-            case 'tournament': 
+            case 'tournament':
                         return <PrizeView appendType={'tournament'} value={value} />
-            case 'commission': 
+            case 'commission':
                         return <PrizeView appendType={''} value={value} />
-            default : 
+            default :
                         return <PrizeView appendType={''} value={value} />
         }
     }
@@ -147,8 +147,8 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                         }} />
                     </View>
                     {
-                        nextMilestoneData ? 
-                            Object.keys(nextMilestoneData.prizes).map(prize => getPrizeView(prize, nextMilestoneData.prizes[prize]) )
+                        nextMilestoneData ?
+                            Object.keys(nextMilestoneData.prizes).map((prize, index) => <View key={`prize-view-${prize}-${index}`}>{getPrizeView(prize, nextMilestoneData.prizes[prize])}</View> )
                             :
                             null
                     }
@@ -199,7 +199,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                         <ProgressBar progressPercentage={milestoneProgress} />
                         <View style={styles.ProgressContentContainer}>
                             <Text style={styles.EarnText}>
-                                {`${milestoneProgress}% completed. Earn`} 
+                                {`${milestoneProgress}% completed. Earn`}
                             </Text>
                             <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                             <Text style={styles.InProgressMoreCoinText}>

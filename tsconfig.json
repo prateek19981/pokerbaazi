@@ -14,7 +14,8 @@
     "sourceMap": true,
     "target": "esnext",
     "lib": [
-      "esnext"
+      "esnext",
+      "webworker"
     ],
     "skipLibCheck": true,
     "baseUrl": ".",
@@ -29,7 +30,7 @@
       "@theme": ["./app/theme"],
       "@utils": ["./app/utils"],
       "@translate": ["./app/i18n"],
-      "@constants": ["./app/constants"],
+      "@constants": ["./app/constants"]
     }
   },
   "exclude": [

@@ -116,6 +116,7 @@ export * from './authorization'
 export * from './how-to-play-poker-modal'
 export * from './recent-claims'
 export * from './recent-claims-filter-modal'
+export * from './personalised-targets/all-tickets'
 
 //* ***************************************************************************************
 // POKER SCHOOL SCREENS

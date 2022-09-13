@@ -22,6 +22,8 @@ export const UserTicketsModel = types
     pastTickets: [],
     totalCurrentRecords: 0,
     totalPastRecords: 0,
+    personalisedTargetTickets: [],
+    isLoadingPersonalisedTargetTickets: false
   }))
   .actions((self) => ({
     updateTickets: (result: any, reset: boolean) => {
@@ -45,6 +47,10 @@ export const UserTicketsModel = types
       } else {
         self.pastTickets = [...self.pastTickets, ...Object.values(ticketList)]
       }
+    },
+
+    updatePersonalisedTicketsData: (result: any, reset: boolean) => {
+      self.personalisedTargetTickets = result
     },
 
     resetData: () => {
@@ -85,6 +91,23 @@ export const UserTicketsModel = types
           })
         }
       } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
+      }
+    }),
+    getPersonalisedTargetTickets: flow(function* (screenId: string, type = 'past', source:'personalized_target') {
+      try {
+        self.isLoadingPersonalisedTargetTickets = true
+        const params = [
+          { key: 'type', value: type },
+          { key: 'source', value: source },
+          { key: 'sub_type', value: 'app' }
+        ]
+        const data = yield Api.getPersonalisedTargetTickets(params)
+        self.personalisedTargetTickets = data.msg
+        self.isLoadingPersonalisedTargetTickets = false
+        return data.msg
+      } catch (error) {
+        self.isLoadingPersonalisedTargetTickets = false
         self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
       }
     })

@@ -41,6 +41,7 @@ import { privateTableConfig } from './private-table-config'
 import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
+import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -76,7 +77,8 @@ export const AppStaticConfigData = {
   privateTableConfig,
   tutorialConfig,
   tutorialUsersData,
-  myCareerConfig
+  myCareerConfig,
+  personalisedTargetHomeConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -128,7 +130,8 @@ export const AppStaticConfigModel = types
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
-    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig)
+    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
+    personalisedTargetHomeconfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -292,6 +295,9 @@ export const AppStaticConfigModel = types
             }
             if (self.howToPlayPokerTileConfig.showBannerOnHome) {
               sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
+            }
+            if(self.personalisedTargetHomeconfig) {
+              sections.push({order: self.personalisedTargetHomeconfig.homeBannerOrder, key: self.personalisedTargetHomeconfig.key})
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

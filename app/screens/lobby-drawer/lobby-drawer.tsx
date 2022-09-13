@@ -3,7 +3,7 @@ import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
+import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomImageBackground } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
@@ -39,6 +39,8 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
     screen && navigation.navigate(screen, params)
   }).current
 
+  const handleOnTargetTilePress = useRef(() => onPressNavigateToScreen('TargetSummary', { goBackRoute: null })).current
+
   const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
 
   return (
@@ -71,6 +73,20 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
+
+            <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={handleOnTargetTilePress}>
+              <CustomImageBackground source={images['image_personalised_target']} resizeMode={'contain'} style={styles.PersonalisedTileBackground} >
+                <View style={styles.TargetIconContainer}>
+                  <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetIcon}/>
+                </View>
+               <View>
+                 <Text style={styles.HeaderText}>Check all your targets</Text>
+                 <Text style={styles.DescriptionText}>earn coins and win prize</Text>
+               </View>
+                  <CustomImage source={images['image_right_arrow_icon']} style={styles.RightArrowIcon}/>
+              </CustomImageBackground>
+            </CustomTouchableOpacity>
+
         <CustomTouchableOpacity style={styles.Button} onPress={() => {
           onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
           Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })

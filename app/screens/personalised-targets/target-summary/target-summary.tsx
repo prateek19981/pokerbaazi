@@ -26,10 +26,10 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
         activeTargets = [],
         hasExpiredTargets = false,
         totalWinningAmount = 0,
+        isLoadingUserTargetSumary: isLoading
     } = store.PersonalisedTargetStore
 
     const [isRefreshing, setRefreshing] = useState(false)
-    const [isLoading, setIsLoading] = useState(false)
 
     const getSummaryData = () => {
         store.UserStore.fetchRecentClaims()
@@ -37,13 +37,8 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     }
 
     useEffect(() => {
-        (async () => {
-            setIsLoading(true)
-            await getSummaryData()
-            setIsLoading(false)
-
-        })()
-    }, [])
+        getSummaryData()
+    }, [])    
 
     const hasActiveTargets = !!activeTargets?.length
 
@@ -179,7 +174,6 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
             paddingHorizontal: 16,
         }}>
             <View style={{
-                // borderTopWidth: 1,
                 minHeight: 77,
                 alignItems: 'center',
                 paddingTop: 10,
