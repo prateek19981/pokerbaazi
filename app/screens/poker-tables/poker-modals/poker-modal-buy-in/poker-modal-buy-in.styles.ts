@@ -102,13 +102,11 @@ export const styles = StyleSheet.create({
 
   BuyInLabelContainer: {
     flexDirection: 'row',
-    width: 350,
+    width: Math.min(350, Device.screenWidth - 12),
     marginTop: 5,
     alignSelf: 'center',
     justifyContent: 'space-between',
-    paddingLeft: 25,
-    paddingRight: 5,
-    marginBottom: 15,
+    marginBottom: 6,
   } as ViewStyle,
 
   BuyInLabel: {

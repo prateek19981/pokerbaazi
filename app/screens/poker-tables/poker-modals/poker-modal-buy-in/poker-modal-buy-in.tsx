@@ -323,6 +323,7 @@ const PokerModalBuyInComponent = memo(
                     value={100}
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
+                    fill={0}
                   />
                   <CustomTextInput
                     ref={countDownRef}
@@ -344,6 +345,10 @@ const PokerModalBuyInComponent = memo(
                 returnKeyType={'done'}
                 underlineColorAndroid={null}
               />
+              <View style={styles.BuyInLabelContainer}>
+                <CustomTextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+                <CustomTextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+              </View>
               <View style={styles.SliderContainer}>
                 <RangeSlider
                   ref={sliderRef}
@@ -359,10 +364,6 @@ const PokerModalBuyInComponent = memo(
                   onValueChange={setSliderValue}
                   debounceDelay={0}
                 />
-              </View>
-              <View style={styles.BuyInLabelContainer}>
-                <CustomTextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
-                <CustomTextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
               </View>
               <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>

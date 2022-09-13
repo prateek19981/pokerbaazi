@@ -227,6 +227,20 @@ const ZoomModalBuyInComponent = memo(
                   returnKeyType={'done'}
                   underlineColorAndroid={null}
                 />
+                <View style={styles.BuyInLabelContainer}>
+                  <CustomTextInput
+                    ref={minBuyInText}
+                    style={styles.BuyInLabel}
+                    editable={false}
+                    underlineColorAndroid={null}
+                  />
+                  <CustomTextInput
+                    ref={maxBuyInText}
+                    style={styles.BuyInLabel}
+                    editable={false}
+                    underlineColorAndroid={null}
+                  />
+                </View>
                 <View style={styles.SliderContainer}>
                   <RangeSlider
                     ref={sliderRef}
@@ -243,20 +257,6 @@ const ZoomModalBuyInComponent = memo(
                     debounceDelay={0}
                     sliderMax={buyInData.maxBuyIn}
                     sliderMin={buyInData.minBuyIn}
-                  />
-                </View>
-                <View style={styles.BuyInLabelContainer}>
-                  <CustomTextInput
-                    ref={minBuyInText}
-                    style={styles.BuyInLabel}
-                    editable={false}
-                    underlineColorAndroid={null}
-                  />
-                  <CustomTextInput
-                    ref={maxBuyInText}
-                    style={styles.BuyInLabel}
-                    editable={false}
-                    underlineColorAndroid={null}
                   />
                 </View>
                 <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
