@@ -300,15 +300,15 @@ interface UserList {
 }
 
 export class RoomHandler extends SfSBaseConnector {
-  protected room: any
-  protected userList: Array<UserList> = []
+  room: any
+  userList: Array<UserList> = []
   private _roomProperties: any
-  protected gameHandId: number
+  gameHandId: number
   protected seatAnimShown = false
-  protected findingOpponentTimeout = null
+  findingOpponentTimeout = null
   protected tableInitialized = false
-  protected previousUserSeatId = null
-  protected gameState = new GameState()
+  previousUserSeatId = null
+  gameState = new GameState()
 
   get roomProperties(): any {
     return this._roomProperties

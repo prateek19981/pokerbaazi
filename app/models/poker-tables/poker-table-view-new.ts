@@ -322,7 +322,8 @@ const pokerTableModelHooks = (self) => ({
       const currentUser = data.respList.find(user => user.playerName === currentUserName)
       if (currentUser) {
         self.sitOutRefId = currentUser.id
-        const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
+        const currentUserFromList = self.room.userList.find(user => user.username === currentUserName)
+        const seatId = currentUserFromList?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
           self.room.setSeatAnimShown(false)
@@ -342,6 +343,7 @@ const pokerTableModelHooks = (self) => ({
           })
           self.room.setUserList(self.room.userList
             .filter((users) => users.username === currentUserName))
+
           const tableGameState = self.room.gameState
           tableGameState.replaceZoomGameState()
           self.roomId = String(self.uniquePlayerId)
@@ -353,6 +355,18 @@ const pokerTableModelHooks = (self) => ({
             timestamp: null,
           }
           self.room.fireAnimationEvent('table-player-status', result)
+
+          // In Case of topUp
+          if (currentUserFromList && currentUser.playerChips !== currentUserFromList.stake) {
+            const userBalanceDetails = { betChipsInfo: [], timestamp: null }
+            userBalanceDetails.betChipsInfo = [{
+              balance: currentUser.playerChips,
+              seatId,
+            }]
+            self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
+            self.room.fireAnimationEvent('table-top-up-show-status', { topUpMessage: 'Topup Successful' })
+            self.room.setUserList([{ ...currentUserFromList, stake: currentUser.playerChips }])
+          }
 
           self.sitOutAmount = currentUser.playerChips
           if (currentUser.playerChips === 0) {
