@@ -21,6 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexGrow: 2,
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'flex-start',
     flexDirection: 'row',
   } as ViewStyle,
 

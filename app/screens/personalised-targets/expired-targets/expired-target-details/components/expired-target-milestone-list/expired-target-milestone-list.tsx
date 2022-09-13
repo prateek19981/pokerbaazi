@@ -1,115 +1,121 @@
-import { CustomImage, CustomImageBackground } from '@components';
-import { colors, fonts } from '@theme';
-import { images } from '@utils';
-import React from 'react';
-import {View, Text} from 'react-native'
+import { CustomImage, CustomImageBackground } from '@components'
+import { colors, fonts } from '@theme'
+import { addCommasToNumber, images } from '@utils'
+import React from 'react'
+import { View, Text } from 'react-native'
 
-export const ExpiredTargetMilestoneList = () => {
-    return(
+export const ExpiredTargetMilestoneList = (props) => {
+  const {
+    milestoneId,
+    totalClaimedPrizeAmount,
+    totalCoinsSpent,
+    claimCount
+  } = props.item
+  return (
         <CustomImageBackground resizeMode={'contain'} source={images['expired_target_milestone_bg']} style={{
-            width: 152,
-            height: 185,
-            paddingVertical: 11,
+          width: 152,
+          height: 185,
+          paddingVertical: 11,
         }}>
             <View style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginHorizontal: 11
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginHorizontal: 11
             }}>
                 <Text style={{
-                    fontFamily: fonts.medium,
-                    fontSize: 10,
-                    lineHeight: 12,
-                    color: colors.palette.white
+                  fontFamily: fonts.medium,
+                  fontSize: 10,
+                  lineHeight: 12,
+                  color: colors.palette.white
                 }}>
-                    1ST MILESTONE
+                    {milestoneId}ST MILESTONE
                 </Text>
                 <Text style={{
-                    fontSize: 10,
-                    lineHeight: 12,
-                    color: colors.palette.redFF9
+                  fontSize: 10,
+                  lineHeight: 12,
+                  color: colors.palette.redFF9
                 }}>
                     EXPIRED
                 </Text>
             </View>
             <View style={{
-                marginTop: 10,
-                height: 20,
-                maxWidth: 89,
-                justifyContent: 'center',
-                alignItems: 'center',
-                backgroundColor: colors.palette.green087,
-                borderRadius: 2,
-                marginHorizontal: 11
+              marginTop: 10,
+              height: 20,
+              maxWidth: 89,
+              justifyContent: 'center',
+              alignItems: 'center',
+              backgroundColor: colors.palette.green087,
+              borderRadius: 2,
+              marginHorizontal: 11
             }}>
                 <Text style={{
-                    fontSize: 10,
-                    lineHeight: 12,
-                    color: colors.palette.white
-                }}>Claimed: 5 times</Text>
+                  fontSize: 10,
+                  lineHeight: 12,
+                  color: colors.palette.white
+                }}>Claimed: {claimCount} times</Text>
             </View>
             <View style={{
-                height: 1,
-                width: "100%",
-                backgroundColor: colors.palette.grey194,
-                marginVertical: 12
+              height: 1,
+              width: "100%",
+              backgroundColor: colors.palette.grey194,
+              marginVertical: 12
             }} />
             <View style={{
-                paddingHorizontal: 11
+              paddingHorizontal: 11
             }}>
                 <Text style={{
-                    color: colors.palette.grey065,
-                    fontSize: 10,
-                    lineHeight: 12
+                  color: colors.palette.grey065,
+                  fontSize: 10,
+                  lineHeight: 12
                 }}>
                     Total Prize  claimed
                 </Text>
                 <Text style={{
-                    fontFamily: fonts.medium,
-                    fontSize: 14,
-                    lineHeight: 16,
-                    color: colors.palette.white,
-                    marginTop: 4
+                  fontFamily: fonts.medium,
+                  fontSize: 14,
+                  lineHeight: 16,
+                  color: colors.palette.white,
+                  marginTop: 4
                 }}>
-                    ₹ 3,45,000 
+                    ₹ {addCommasToNumber(totalClaimedPrizeAmount)}
                 </Text>
             </View>
             <View style={{
-                height: 1,
-                width: "100%",
-                backgroundColor: colors.palette.grey194,
-                marginVertical: 12
+              height: 1,
+              width: "100%",
+              backgroundColor: colors.palette.grey194,
+              marginVertical: 12
             }} />
             <View style={{
-                paddingHorizontal: 11
+              paddingHorizontal: 11
             }}>
                 <Text style={{
-                    color: colors.palette.grey065,
-                    fontSize: 10,
-                    lineHeight: 12
+                  color: colors.palette.grey065,
+                  fontSize: 10,
+                  lineHeight: 12
                 }}>
                     Total coins spent
                 </Text>
                 <View style={{
-                    flexDirection: 'row',
-                    marginTop: 4
+                  flexDirection: 'row',
+                  marginTop: 4
                 }}>
                     <CustomImage source={images['money_coin']} style={{
-                        height: 16,
-                        width: 16
+                      height: 16,
+                      width: 16
                     }} />
                     <Text style={{
-                        fontFamily: fonts.medium,
-                        fontSize: 14,
-                        lineHeight: 16,
-                        color: colors.palette.white,
-                        marginLeft: 4
+                      fontFamily: fonts.medium,
+                      fontSize: 14,
+                      lineHeight: 16,
+                      color: colors.palette.white,
+                      marginLeft: 4
                     }}>
-                        45,000 
+                        {addCommasToNumber(totalCoinsSpent)}
                     </Text>
                 </View>
             </View>
         </CustomImageBackground>
-    )
+  )
 }

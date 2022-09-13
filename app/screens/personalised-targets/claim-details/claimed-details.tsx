@@ -26,13 +26,21 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
 
   useEffect(() => {
     store.PersonalisedTargetStore.fetchClaimDetails(targetId)
-  }, [])
+  }, [targetId])
 
   const renderItem = ({ item, index }) => {
     const isEnd = index === claimDetails.length - 1
     return (
       <DetailItem {...item} index={index} isEnd={isEnd} />
     )
+  }
+
+  const error = () => {
+    return <View style={styles.ErrorContainer}>
+      <CustomImage resizeMode={'contain'} style={styles.LottieView} source={images['no_claimed_details']} />
+      <Text style={styles.ErrorDetail}>{translate(`emptyStateMessages.noClaimedTitle`)}</Text>
+      <Text style={styles.ErrorInfo}>{translate(`emptyStateMessages.noClaimedDetails`)}</Text>
+    </View>
   }
 
   return (
@@ -55,14 +63,7 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
                 renderItem={renderItem}
                 showsVerticalScrollIndicator={false}
               />
-            ) : (
-              <GenericErrorLottie
-                detail={translate(`emptyStateMessages.noClaimedDetails`)}
-                lottieSource={images['image_no_results']}
-                isLottie={false}
-                isImage={true}
-              />
-            )
+            ) : error()
           }
           </>
           )

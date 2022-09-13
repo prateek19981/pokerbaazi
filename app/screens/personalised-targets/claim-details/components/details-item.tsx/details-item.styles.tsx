@@ -77,10 +77,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 12,
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'row',
+    flexBasis: 0,
     borderRadius: 6,
     justifyContent: 'space-around',
     padding: 14,
-    alignItems: 'center'
+    alignItems: 'center',
+    minHeight: 62
   } as ViewStyle,
   SubHeading: {
     fontSize: 10,
@@ -88,7 +90,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.black80
   } as TextStyle,
   Heading: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.semibold,
     color: colors.palette.black21,
     marginLeft: 4
@@ -100,7 +102,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ImageContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'center'
   } as ViewStyle,
   Divider: {
     height: 30,
@@ -114,5 +116,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 25,
     borderTopColor: colors.palette.blueF4,
     borderTopWidth: 1
-  }
+  },
+  DateContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginLeft: 2
+  } as ViewStyle,
+  Blinds: {
+    fontSize: 12.5,
+    fontFamily: fonts.semibold,
+    color: colors.palette.black21,
+    marginLeft: 4
+  } as TextStyle,
+  CoinsContainer: {
+    flexBasis: '45%',
+    alignItems: 'center'
+  } as ViewStyle,
+
 })

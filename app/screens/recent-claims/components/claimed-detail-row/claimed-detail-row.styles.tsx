@@ -11,8 +11,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RightContainer: {
     flexDirection: 'column',
     alignItems: 'flex-start',
-    justifyContent: 'center',
   } as ViewStyle,
+  JustifyStart: {
+    justifyContent: 'flex-start'
+  },
+  JustifyCenter: {
+    justifyContent: 'center'
+  },
   Container: {
     flex: 1,
     flexDirection: 'row',
@@ -49,7 +54,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Tournament: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
   },
   Commission: {
     fontSize: 10,
@@ -58,24 +63,39 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
   PopUpContainer: {
     backgroundColor: colors.palette.greyF2,
-    borderRadius: 2,
+    borderRadius: 4,
     minHeight: 70,
     minWidth: 300,
     flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'space-around',
+    alignItems: 'center'
   } as ViewStyle,
   TourneyName: {
     fontSize: 14,
     lineHeight: 16,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    marginTop: 15,
   } as TextStyle,
   TourneyTime: {
-    fontSize: 12,
     fontFamily: fonts.regular,
     lineHeight: 16,
+    fontSize: 12,
+    color: colors.palette.black2E
+  },
+  DateContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  TourneyDate: {
+    fontSize: 10,
+    lineHeight: 12,
+    marginRight: 8
+  },
+  Gradient: {
+    borderRadius: 4,
     paddingHorizontal: 6,
     paddingVertical: 2,
-    backgroundColor: colors.palette.grey81
-  }
+  },
 })

@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 
-import { addCommasToNumber, DATE_FORMAT, formatDate, getDurationFromNow, images } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, images } from '@utils'
 
 import { makeStyles } from './details-item.styles'
 import { useTheme } from '@theme'
@@ -44,7 +44,7 @@ const DetailsItem: React.FunctionComponent<DetailsItemProps> = (props) => {
             {!isEnd && <View style={styles.InactiveLineIndicator} />}
         </View>
       <View style={styles.RightComponent}>
-        <View style={styles.ImageContainer}>
+        <View style={styles.DateContainer}>
         <View>
           <Text style={styles.Date}>{formatDate(fromDate, DATE_FORMAT.Do_MMM)} {formatDate(fromDate, DATE_FORMAT.YYYY)} | {formatDate(fromDate, DATE_FORMAT.HH)}:{formatDate(fromDate, DATE_FORMAT.MM)}</Text>
         </View>
@@ -59,19 +59,19 @@ const DetailsItem: React.FunctionComponent<DetailsItemProps> = (props) => {
             shadowRatio={0.1}
             style={styles.CardView}
           >
-            <View>
+            <View style={styles.CoinsContainer}>
               <View style={styles.ImageContainer}>
               <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
-                <Text style={styles.Heading}>{addCommasToNumber(coins)}</Text>
+                <Text style={styles.Heading}>{convertNumberToCommasKLC(coins)}</Text>
               </View>
 
               <Text style={styles.SubHeading}>Coins Earned</Text>
             </View>
             <View style={styles.Divider}></View>
-            <View>
+            <View style={styles.CoinsContainer}>
               <View style={styles.ImageContainer}>
               <CustomImage source={images['blinds_icon']} style={styles.TargetCoinImage} />
-                <Text style={styles.Heading}>{blinds}</Text>
+                <Text style={styles.Blinds}>{blinds}</Text>
               </View>
               <Text style={styles.SubHeading}>Blinds</Text>
             </View>

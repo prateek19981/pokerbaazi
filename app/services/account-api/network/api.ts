@@ -153,6 +153,7 @@ import { GetPersonalisedTargetTickets } from '../api-invokes/get-personalised-ta
 import { GetClaimDetails } from '../api-invokes/get-claimed-details'
 import { PutTargetSeen } from '../api-invokes/put-target-seen'
 import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
+import { GetTargetDetails } from '../api-invokes/get-target-details'
 
 
 /**
@@ -1216,6 +1217,13 @@ export class Api {
    */
   static async getCoinsEnquiryFiltersList() {
     return new GetCoinsEnquiryFiltersList().invoke()
+  }
+
+  /**
+   * Get Target Details
+   */
+  static async getTargetDetails(params) {
+    return new GetTargetDetails().invoke(params)
   }
 
   /**

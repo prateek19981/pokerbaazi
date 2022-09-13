@@ -166,9 +166,9 @@ export const API_PATH = {
   // Personalised targets endpoints
   RETRIEVE_USER_RECENT_CLAIMS: '/user/target/claim',
   RETRIEVE_USER_CLAIMED_DETAILS: '/user/target/coin-details',
+  GET_USER_TARGET_SUMMARY: '/user/target',
+  RETRIEVE_TARGET_DETAILS: '/user/target/details',
   TARGET_SEEN: '/user/target/seen',
-  GET_USER_TARGET_SUMMARY: '/user/target'
-
 }
 
 // Axios config

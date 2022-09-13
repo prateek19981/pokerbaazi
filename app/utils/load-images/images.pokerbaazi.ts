@@ -851,4 +851,6 @@ export const images = {
   'image_coins_stack': getSource(require('../../components/personalised-targets-home-screen-tile/components/home-screen-tile/assets/coins-stack.webp')),
   'image_ticket_stub_bg': getSource(require('../../screens/personalised-targets/all-tickets/assets/ticket-stub-bg.webp')),
   'image_dotted_divider': getSource(require('../../screens/personalised-targets/all-tickets/assets/dotted-divider-line.webp')),
+  'no_claimed_details': getSource(require('../../screens/personalised-targets/claim-details/assets/no-claimed-details.png'))
+
 }

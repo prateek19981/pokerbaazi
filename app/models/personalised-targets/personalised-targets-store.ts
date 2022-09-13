@@ -17,6 +17,9 @@ export const PersonalisedTargetModel = types
     totalRccAmount: 0,
     totalRcbAmount: 0,
     totalCashAmount: 0,
+    isLoadingTargetDetails: false,
+    targetDetails: {},
+    milestoneDetails: [],
     isLoadingUserTargetSumary: true
   }))
   .actions((self) => ({
@@ -48,7 +51,7 @@ export const PersonalisedTargetModel = types
       }
     }),
     fetchUserTargetSummary: flow(function* () {
-      try{
+      try {
         const apiResp = yield Api.getUserTargetSummary()
         const {
           activeTargets = [],
@@ -58,7 +61,7 @@ export const PersonalisedTargetModel = types
           totalRccAmount = 0,
           totalRcbAmount = 0,
           totalCashAmount = 0,
-        } = apiResp?.msg
+        } = apiResp.msg
         self.activeTargets = activeTargets
         self.hasExpiredTargets = hasExpiredTargets
         self.totalWinningAmount = totalWinningAmount
@@ -77,5 +80,29 @@ export const PersonalisedTargetModel = types
           sentryLogText: 'fetchUserTargetSummary',
         })
       }
-    })
+    }),
+    fetchTargetDetails: flow (function* (targetId: number) {
+      try {
+        self.isLoadingTargetDetails = true
+        const params: any = {
+          target_id: targetId,
+        }
+
+        const data = yield Api.getTargetDetails(params)
+        self.milestoneDetails = data.msg.targetList
+        const { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount } = data.msg
+        self.targetDetails = { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount }
+        self.isLoadingTargetDetails = false
+        return data.msg
+      } catch (error) {
+        self.isLoadingTargetDetails = false
+        self.targetDetails = {}
+        self.milestoneDetails = []
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'userTargetDetailsFailed',
+          sentryLogText: 'fetchTargetDetails',
+        })
+      }
+    }),
   }))

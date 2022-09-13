@@ -38,7 +38,7 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
 
     useEffect(() => {
         getSummaryData()
-    }, [])    
+    }, [])
 
     const hasActiveTargets = !!activeTargets?.length
 
@@ -67,89 +67,89 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
                 info={'Your completed targets and rewards will be shown here.'}
                 style={styles.EmptyListContainer}
             />
-        )
-    }
+    )
+  }
 
-    const ViewExpiredTargets = () => (
+  const ViewExpiredTargets = () => (
         <CustomTouchableOpacity onPress={handleViewExpiredTargets} style={{
-            paddingVertical: 24,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
+          paddingVertical: 24,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}>
             <Text style={{
-                fontSize: 14,
-                lineHeight: 16.8,
-                color: colors.palette.white
+              fontSize: 14,
+              lineHeight: 16.8,
+              color: colors.palette.white
             }}>
                 View expired targets
             </Text>
             <CustomImage tintColor={colors.palette.white} resizeMode={'contain'} source={images['thin_arrow_down']} style={{
-                height: 5,
-                width: 9,
-                marginLeft: 6,
-                transform: [{ rotate: '-90deg' }]
+              height: 5,
+              width: 9,
+              marginLeft: 6,
+              transform: [{ rotate: '-90deg' }]
             }} />
         </CustomTouchableOpacity>
-    )
+  )
 
-    const handleViewAllClaimPress = useRef(() => navigation.navigate('RecentClaims')).current
+  const handleViewAllClaimPress = useRef(() => navigation.navigate('RecentClaims')).current
 
-    const ViewAllClaims = () => (
+  const ViewAllClaims = () => (
         <View style={{
-            paddingTop: 24,
-            backgroundColor: colors.palette.white,
+          paddingTop: 24,
+          backgroundColor: colors.palette.white,
         }}>
             <CustomTouchableOpacity onPress={handleViewAllClaimPress} style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'center',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
             }}>
                 <Text style={{
-                    fontSize: 14,
-                    lineHeight: 16.8,
-                    color: colors.palette.black,
-                    fontFamily: fonts.medium,
+                  fontSize: 14,
+                  lineHeight: 16.8,
+                  color: colors.palette.black,
+                  fontFamily: fonts.medium,
                 }}>
                     VIEW ALL CLAIMS
                 </Text>
                 <CustomImage tintColor={colors.palette.black} resizeMode={'contain'} source={images['thin_arrow_down']} style={{
-                    height: 5,
-                    width: 9,
-                    marginLeft: 6,
-                    transform: [{ rotate: '-90deg' }]
+                  height: 5,
+                  width: 9,
+                  marginLeft: 6,
+                  transform: [{ rotate: '-90deg' }]
                 }} />
             </CustomTouchableOpacity>
         </View>
-    )
+  )
 
-    const NoActiveTargets = () => {
-        return (
+  const NoActiveTargets = () => {
+    return (
             <View style={{
-                justifyContent: 'center',
-                alignItems: 'center',
-                marginBottom: 24,
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginBottom: 24,
             }}>
                 <CustomImage source={images['no_active_target']} style={{
-                    width: Device.screenWidth - 32,
-                    height: 134,
+                  width: Device.screenWidth - 32,
+                  height: 134,
                 }} />
                 {
-                    hasExpiredTargets ?
-                        <ViewExpiredTargets /> : null
+                    hasExpiredTargets
+                      ? <ViewExpiredTargets /> : null
                 }
             </View>
-        )
-    }
+    )
+  }
 
-    const handleActiveTargetPress = useRef((id: number) => {
-        navigation.navigate('TargetDetails', { targetId: id })
-    }).current
+  const handleActiveTargetPress = useRef((id: number) => {
+    navigation.navigate('TargetDetails', { targetId: id })
+  }).current
 
-    const GetActiveTargets = () => {
-        return (
+  const GetActiveTargets = () => {
+    return (
             <View style={{
-                marginBottom: 24,
+              marginBottom: 24,
             }}>
                 {
                     activeTargets.map((target, index) =>
@@ -161,17 +161,17 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
                     )
                 }
                 {
-                    hasExpiredTargets ?
-                        <ViewExpiredTargets /> : null
+                    hasExpiredTargets
+                      ? <ViewExpiredTargets /> : null
                 }
             </View>
-        )
-    }
+    )
+  }
 
-    const RecentClaimItem = ({ item }) => (
+  const RecentClaimItem = ({ item }) => (
         <View style={{
-            backgroundColor: colors.palette.white,
-            paddingHorizontal: 16,
+          backgroundColor: colors.palette.white,
+          paddingHorizontal: 16,
         }}>
             <View style={{
                 minHeight: 77,
@@ -182,41 +182,41 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
                 <ClaimedDetailItem {...item} />
             </View>
         </View>
-    )
+  )
 
-    const renderItem = ({ item }) => {
-        switch (item.type) {
-            case 'targetSummaryStats':
-                return <TargetSummaryStats totalWinningAmount={totalWinningAmount} />
-            case 'noActiveTargets':
-                return <NoActiveTargets />
-            case 'activeTargets':
-                return <GetActiveTargets />
-            case 'recentClaimsEmptyList':
-                return <EmptyListItem />
-            case 'recentClaimsHeader':
-                return <RecentClaimHeader />
-            case 'viewAllClaims':
-                return <ViewAllClaims />
-            default:
-                return <RecentClaimItem item={item} />
-        }
+  const renderItem = ({ item }) => {
+    switch (item.type) {
+      case 'targetSummaryStats':
+        return <TargetSummaryStats totalWinningAmount={totalWinningAmount} />
+      case 'noActiveTargets':
+        return <NoActiveTargets />
+      case 'activeTargets':
+        return <GetActiveTargets />
+      case 'recentClaimsEmptyList':
+        return <EmptyListItem />
+      case 'recentClaimsHeader':
+        return <RecentClaimHeader />
+      case 'viewAllClaims':
+        return <ViewAllClaims />
+      default:
+        return <RecentClaimItem item={item} />
     }
+  }
 
-    const onRefresh = async () => {
-        setRefreshing(true)
-        await getSummaryData()
-        setRefreshing(false)
-    }
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await getSummaryData()
+    setRefreshing(false)
+  }
 
-    return (
+  return (
         <CustomImageBackground style={{
-            flex: 1
+          flex: 1
         }} source={images['target_summary_bg']}>
             <ScreenHeader
                 title={'Your Targets'}
                 containerStyle={{
-                    backgroundColor: 'transparent'
+                  backgroundColor: 'transparent'
                 }}
             />
             {!isRefreshing && isLoading ? (
@@ -240,5 +240,5 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
                 />
             )}
         </CustomImageBackground>
-    )
+  )
 })

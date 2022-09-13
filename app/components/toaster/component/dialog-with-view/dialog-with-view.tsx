@@ -9,6 +9,7 @@ import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
+import Ticket from '../../assets/ticket-icon.svg'
 
 import { styles } from './dialog-with-view.style'
 
@@ -33,10 +34,12 @@ interface DialogWithViewProps {
 const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
 
 const getInfoIcon = (status) => {
+  console.log("status", status)
   switch (status) {
     case 'requested': return <OrangeInfoIcon height={76} width={76}/>
     case 'failure': return <OrangeInfoIcon height={76} width={76}/>
     case 'success': return <SuccessInfoIcon height={76} width={76}/>
+    case 'tourneyTicket': return <Ticket height={76} width={76}/>
     default: return <BlueInfoIcon height={76} width={76}/>
   }
 }
