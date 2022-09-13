@@ -652,7 +652,7 @@ const MainStackNavigator = observer((props) => {
       <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
       <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
 
-      {!Device.isRelease && (
+      {Device.isDebug && (
         <>
           <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
           <MainTabs.Screen name='Storybook' component={Storybook} />
