@@ -1,13 +1,13 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, Text, View } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { StyleSheet, Alert, Text, View } from 'react-native'
 import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, CashGameList } from '@components'
+import { FlashGameListCompact, CashGameListItemFree, HowToPlayTile, TinyCarousel, LoadProgress, CashGameListItem, CustomFlashList, CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, CashGameList } from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { countOccurrences, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 
@@ -53,8 +53,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const styles = makeStyles(colors, isDark)
 
   const isFocused = useIsFocused()
-
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, activeLeaderboards } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
@@ -62,33 +60,37 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
   const applyFilters = parseBool(route?.params?.applyFilters || false)
 
-  const isFlashList = applyFilters && parseBool(route?.params?.flash)
-  const filterDetails = isFlashList ? zoomFilterDetails : cashFilterDetails
-  const filteredList = isFlashList ? zoomGameList : cashGameList
-
   const zoomGameSelected = useRef(null)
   const zoomGameBuyInRef = useRef(null)
-
-  const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
-  const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
-
-  const [isRefreshing, setRefreshing] = useState(false)
-  // const [isFetchingData, setFetchingData] = useState(true)
-
+  const flashListRef = useRef(null)
   const tooltipRef = useRef(null)
 
   const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
   const listBanners = isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
 
-  const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
+  const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
+  const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
+
+  const openTablesConfigIds = store.PokerTables.openTablesConfigIds
+  const showEmptyFooter = gameListType === GAME_LIST_TYPE.PRACTICE_GAME
+  const isFlashList = applyFilters && parseBool(route?.params?.flash)
+  const filterDetails = isFlashList ? store.HomeCashGamesGroupsStore.zoomFilterDetails : store.HomeCashGamesGroupsStore.filterDetails
+  const filteredList = isFlashList ? store.HomeCashGamesGroupsStore.zoomGameList : store.HomeCashGamesGroupsStore.filteredList
+  const list = practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList
+
+  const banners = (listBanners && showBanners) ? listBanners : null
+  const activeLeaderboards = store.PokerTables.activeLeaderboards
+  const isFailed = store.PokerTables.isFailed
+
+  const openDialog = useCallback((header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-  }
+  }, [])
 
-  const showServerFullDialog = useRef(() => {
+  const showServerFullDialog = useCallback(async () => {
     openDialog('accountApi.warning', 'accountApi.allTablesOccupied')
-  }).current
+  }, [])
 
-  const showAlert = () => {
+  const showAlert = useCallback(() => {
     Alert.alert(translate(`commonMessages.maximumTableOpened`), translate(`commonMessages.3TablesAllowed`), [
       {
         text: translate(`commonMessages.gotoMyTables`),
@@ -101,18 +103,18 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },
     ])
-  }
+  }, [])
 
-  const handleJoinZoomLobby = async (item) => {
+  const handleJoinZoomLobby = useCallback(async (item) => {
     if (!store.PokerTables.canJoinTables) {
       return showAlert()
     }
     store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
     zoomGameSelected.current = item
     zoomGameBuyInRef.current.show(item)
-  }
+  }, [])
 
-  const onPress = useRef((item) => {
+  const onPress = useCallback(async (item) => {
     trackCustomEventFirebase(
       item.coinType === COIN_TYPE.CASH || item.coinTypeId === COIN_TYPE.CASH
         ? TRACK_EVENTS.CASH_STAKE_SELECTED
@@ -126,19 +128,17 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     else {
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
-  }).current
+  }, [])
 
-  const fetchData = useRef(async () => {
+  const fetchData = useCallback(async () => {
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
-  }).current
+  }, [])
 
-  const onRefresh = useRef(async () => {
-    setRefreshing(true)
+  const onRefresh = useCallback(async () => {
     await fetchData()
-    setRefreshing(false)
-  }).current
+  }, [])
 
-  const onBackButtonPress = async () => {
+  const onBackButtonPress = useCallback(async () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
       navigation.setParams({ goBackRoute: null, goBackRouteParams: null } as never)
@@ -146,9 +146,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
       navigation.navigate('LobbyNavigator')
     }
-  }
+  }, [goBackRoute])
 
-  const applyInitialFilters = () => {
+  const applyInitialFilters = useCallback(() => {
     if (applyFilters) {
       const filters = {}
       Object.keys(route?.params).forEach(key => {
@@ -156,7 +156,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       })
       filterDetails.applyFilter(filters)
     }
-  }
+  }, [applyFilters])
 
   useEffect(() => {
     if (!isFocused) {
@@ -164,20 +164,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [isFocused])
 
-  useEffect(() => {
-    if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
-      navigation.setParams({ from: null } as never)
-    }
-  }, [store.PokerTables.isFocused])
-
-  useEffect(() => {
-    (async () => {
-      if (store.isLobbyConnected) {
-        await fetchData()
-        // setFetchingData(false)
-      }
-    }) ()
-  }, [store.isLobbyConnected])
+  // useEffect(() => {
+  //   if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
+  //     navigation.setParams({ from: null } as never)
+  //   }
+  // }, [store.PokerTables.isFocused])
 
   useEffect(() => {
     if (applyFilters) {
@@ -189,11 +180,22 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Device.isFree) {
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
-    store.HomeCashGamesGroupsStore.getActiveLeaderboards()
+
+    (async () => {
+      if (store.isLobbyConnected && isFocused) {
+        flashListRef.current.show()
+        await Promise.all([
+          fetchData(),
+          store.HomeCashGamesGroupsStore.getActiveLeaderboards()
+        ])
+        flashListRef.current.hide()
+      }
+    }) ()
+
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
-  }, [])
+  }, [store.isLobbyConnected, isFocused])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -227,6 +229,39 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
+  const renderListItem = useCallback(
+    ({ item }) => {
+      const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
+      item = {
+        ...item,
+        isActiveLeaderBoard
+      }
+      if (Device.isFull) {
+        return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      } else {
+        return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      }
+    },
+    [onPress, openTablesConfigIds, activeLeaderboards],
+  )
+
+  const HeaderComponent = () => {
+    return (
+      <>
+        { banners ? <TinyCarousel tournamentBanners={true} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null }
+        <FlashGameListCompact onPress={onPress} filterDetails={filterDetails} gameListType={gameListType} />
+      </>
+    )
+  }
+
+  const FreeHowToPlayPoker = () => (
+    <View style={styles.FreeHowToPlayPoker}>
+      <HowToPlayTile />
+    </View>
+  )
+
+  console.log('render')
+
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -254,25 +289,35 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               isImage={true}
               onPress={fetchData}
             />
-          ) : (
-              <CashGameList
-                isLoading={isLoading}
-                isRefreshing={isRefreshing}
-                list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
-                onRefresh={onRefresh}
-                onItemPress={onPress}
-                showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
-                gameListType={gameListType}
-                openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-                filterDetails={filterDetails}
-                banners={(listBanners && showBanners) ? listBanners : null}
-                activeLeaderboards={activeLeaderboards}
-              />
+          ) : isFocused && (
+            <CustomFlashList
+              data={list}
+              bounces={true}
+              ref={flashListRef}
+              overScrollMode={'always'}
+              scrollEventThrottle={16}
+              renderItem={renderListItem}
+              onRefresh={onRefresh}
+              loaderComponent={<LoadProgress visible containerStyle={StyleSheet.absoluteFillObject}/>}
+              ListEmptyComponent={() => (
+                <GenericErrorLottie
+                  detail={translate(`emptyStateMessages.noGamesAvailable`)}
+                  lottieSource={images['image_no_results']}
+                  isLottie={false}
+                  isImage={true}
+                />
+              )}
+              ListHeaderComponent={() => (list.length === 0 ? null : HeaderComponent())}
+              ListFooterComponent={() => (
+                Device.isFull
+                  ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null
+                  : <FreeHowToPlayPoker />
+              )}
+            />
           )}
         </View>
       </CustomImageBackground>
-      {!isLoading &&
-        store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled &&
+      {store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled &&
         <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
 
     </View>

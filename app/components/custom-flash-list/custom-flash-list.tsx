@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useEffect } from "react"
+import React, { FunctionComponent, memo, forwardRef, useImperativeHandle, useEffect } from "react"
 import { FlashList } from "@shopify/flash-list"
 import { View } from "react-native"
 import { images, Device } from "@utils"
@@ -8,11 +8,11 @@ import { LoadProgress } from "../load-progress"
 
 import { CustomFlashListProps } from "./custom-flash-list.props"
 import { styles } from './custom-flash-list.styles'
-import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 const width = Device.screenWidth
 
-export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((props: CustomFlashListProps) => {
+export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo(forwardRef((props, ref) => {
 
   const {
     data,
@@ -95,9 +95,18 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     }
   })
 
+  useImperativeHandle(ref, () => ({
+    show: () => {
+      visibility.value = 1
+    },
+    hide: () => {
+      visibility.value = 0
+    },
+  }))
+
   return (
       <>
-        <Reanimated.View style={[containerStyle, { height: listHeight, width: listWidth }]}>
+        <Reanimated.View style={[containerStyle, { height: listHeight, width: listWidth }]} >
           <FlashList
             style={style}
             scrollEventThrottle={scrollEventThrottle}
@@ -111,6 +120,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
             renderItem={renderItem}
             onRefresh={onRefresh}
             estimatedItemSize={estimatedItemSize}
+            estimatedListSize={{ height: estimatedItemSize, width }}
             ListEmptyComponent={renderEmptyComponent}
             keyExtractor={keyExtractor}
             ListFooterComponent={renderFooterComponent}
@@ -127,7 +137,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
         </Reanimated.View>
     </>
   )
-}, (prevProps, nextProps) => {
+}), (prevProps, nextProps) => {
   if (prevProps.data === nextProps.data && prevProps.isLoading === nextProps.isLoading) {
     return true
   }

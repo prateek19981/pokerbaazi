@@ -303,7 +303,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
-      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props} >
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGamesFilterModal' component={Screens.HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AllinOrFoldFilterModal' component={Screens.AllinOrFoldFilterModal} options={styles.baseModalConfig}/>
@@ -625,7 +625,7 @@ const MainStackNavigator = observer((props) => {
 
   return (
     <MainTabs.Navigator
-      screenOptions={{ lazy: false, headerShown: false }}
+      screenOptions={{ lazy: false, headerShown: false, }}
       detachInactiveScreens={false}
       backBehavior={'history'}
       tabBar={() => null}

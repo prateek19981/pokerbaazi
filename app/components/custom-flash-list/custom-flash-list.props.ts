@@ -1,6 +1,14 @@
 import { ViewStyle, StyleProp } from "react-native"
+import { Ref } from 'react'
+
+export interface CustomFlashListRef {
+  show?: () => void
+  hide?: () => void
+}
 
 export interface CustomFlashListProps {
+  ref?: Ref<CustomFlashListRef>
+
   isLoading?: boolean
 
   listHeight?: number

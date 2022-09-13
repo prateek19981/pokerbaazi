@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Alert, Animated, InteractionManager, Text, View } from 'react-native'
+import { useNavigation, useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomFlashList, CardView, CustomImage, CustomTouchableOpacity, IconHighlightActiveTable, ScreenHeader } from '@components'
@@ -78,7 +78,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { gameId } = item || {}
   const store = useStores()
   const navigation = useNavigation()
-
+  const isFocused = useIsFocused()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -236,7 +236,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const renderFlatListContent = () => {
 
-    return (
+    return isFocused && (
         <CustomFlashList
           isLoading={loading || isFetchingData}
           // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
