@@ -12,7 +12,7 @@ import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-
 
 const width = Device.screenWidth
 
-export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo(forwardRef((props, ref) => {
+export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardRef((props, ref) => {
 
   const {
     data,
@@ -120,7 +120,6 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo(for
             renderItem={renderItem}
             onRefresh={onRefresh}
             estimatedItemSize={estimatedItemSize}
-            estimatedListSize={{ height: estimatedItemSize, width }}
             ListEmptyComponent={renderEmptyComponent}
             keyExtractor={keyExtractor}
             ListFooterComponent={renderFooterComponent}
@@ -137,9 +136,4 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo(for
         </Reanimated.View>
     </>
   )
-}), (prevProps, nextProps) => {
-  if (prevProps.data === nextProps.data && prevProps.isLoading === nextProps.isLoading) {
-    return true
-  }
-  return false
 })

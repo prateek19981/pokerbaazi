@@ -260,8 +260,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
-  console.log('Render HomeCashGames')
-
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -293,6 +291,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             <CustomFlashList
               data={list}
               bounces={true}
+              isLoading={false}
               ref={flashListRef}
               overScrollMode={'always'}
               scrollEventThrottle={16}

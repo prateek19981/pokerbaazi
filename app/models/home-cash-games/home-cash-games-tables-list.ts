@@ -67,6 +67,8 @@ export const HomeCashGamesTablesListModel = types
         self.setList(response.list)
         return response.list
       }
+
+      self.isLoading = false
     })
 
   }))

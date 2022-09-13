@@ -84,10 +84,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const itemTables = store.HomeCashGamesTables.filteredList
   const filters = store.HomeCashGamesTables.filterDetails
-  const loading = store.HomeCashGamesTables.isLoading
+  const isLoading = store.HomeCashGamesTables.isLoading
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-
-  const [isFetchingData, setFetchingData] = useState(true)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
 
@@ -145,7 +143,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     (async () => {
       if (store.isLobbyConnected) {
         await store.HomeCashGamesTables.getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
-        setFetchingData(false)
       }
     })()
   }, [store.isLobbyConnected])
@@ -235,31 +232,29 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }
 
   const renderFlatListContent = () => {
-
     return isFocused && (
-        <CustomFlashList
-          isLoading={loading || isFetchingData}
-          // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
-          style={styles.FlatListStyle}
-          data={itemTables}
-          extraData={item}
-          bounces={true}
-          scrollEnabled={!loading}
-          overScrollMode={'always'}
-          renderItem={_renderListItem}
-          ListHeaderComponent={() => <View style={styles.FlatListContainer} />}
-          ListHeaderComponentStyle={{}}
-          ListFooterComponent={() => <View style={styles.FooterContainer} />}
-          keyExtractor={item => item.id.toString()}
-          ListEmptyComponent={() => (
-            <View style={styles.EmptyList}>
-              <Text style={styles.TextCaption}>
-                All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
-              </Text>
-            </View>
-          )}
-        />
-
+      <CustomFlashList
+        isLoading={isLoading}
+        // contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
+        style={styles.FlatListStyle}
+        data={itemTables}
+        extraData={item}
+        bounces={true}
+        scrollEnabled={!isLoading}
+        overScrollMode={'always'}
+        renderItem={_renderListItem}
+        ListHeaderComponent={() => <View style={styles.FlatListContainer} />}
+        ListHeaderComponentStyle={{}}
+        ListFooterComponent={() => <View style={styles.FooterContainer} />}
+        keyExtractor={item => item.id.toString()}
+        ListEmptyComponent={() => (
+          <View style={styles.EmptyList}>
+            <Text style={styles.TextCaption}>
+              All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
+            </Text>
+          </View>
+        )}
+      />
     )
   }
 
