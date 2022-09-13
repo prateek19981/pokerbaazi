@@ -171,12 +171,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   // }, [store.PokerTables.isFocused])
 
   useEffect(() => {
-    if (applyFilters) {
-      applyInitialFilters()
-    }
-  }, [applyFilters])
-
-  useEffect(() => {
     if (Device.isFree) {
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
@@ -184,10 +178,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     (async () => {
       if (store.isLobbyConnected && isFocused) {
         flashListRef.current.show()
+
+        if (applyFilters) {
+          applyInitialFilters()
+        }
+
         await Promise.all([
           fetchData(),
           store.HomeCashGamesGroupsStore.getActiveLeaderboards()
         ])
+
         flashListRef.current.hide()
       }
     }) ()
@@ -260,6 +260,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
+  console.log('Render HomeCashGames')
+
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -291,7 +293,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             <CustomFlashList
               data={list}
               bounces={true}
-              isLoading={false}
               ref={flashListRef}
               overScrollMode={'always'}
               scrollEventThrottle={16}
