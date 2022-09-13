@@ -150,6 +150,7 @@ import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
 import { GetRecentClaims } from '../api-invokes/get-recent-claims'
 import { GetClaimDetails } from '../api-invokes/get-claimed-details'
+import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
 
 /**
  * Manages all requests to the API.
@@ -1219,5 +1220,12 @@ export class Api {
    */
   static async getClaimDetails(params) {
     return new GetClaimDetails().invoke(params)
+  }
+
+  /**
+   * Get User target summary
+   */
+  static async getUserTargetSummary() {
+    return new GetUserTargetSummary().invoke()
   }
 }

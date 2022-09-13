@@ -8,7 +8,14 @@ export const PersonalisedTargetModel = types
   .volatile(() => ({
     isNextActiveTargetModalSeen: false,
     claimDetails: [],
-    isLoadingClaimDetails: false
+    isLoadingClaimDetails: false,
+    activeTargets: [],
+    hasExpiredTargets: false,
+    totalWinningAmount: 0,
+    totalTicketsAmount: 0,
+    totalRccAmount: 0,
+    totalRcbAmount: 0,
+    totalCashAmount: 0,
   }))
   .actions((self) => ({
     fetchClaimDetails: flow (function* (targetId: number) {
@@ -31,4 +38,33 @@ export const PersonalisedTargetModel = types
         })
       }
     }),
+    fetchUserTargetSummary: flow(function* () {
+      try{
+        const apiResp = yield Api.getUserTargetSummary()
+        const {
+          activeTargets = [], 
+          hasExpiredTargets = false, 
+          totalWinningAmount = 0,
+          totalTicketsAmount = 0,
+          totalRccAmount = 0,
+          totalRcbAmount = 0,
+          totalCashAmount = 0,
+        } = apiResp?.msg
+        self.activeTargets = activeTargets
+        self.hasExpiredTargets = hasExpiredTargets
+        self.totalWinningAmount = totalWinningAmount
+        self.totalTicketsAmount = totalTicketsAmount 
+        self.totalRccAmount = totalRccAmount
+        self.totalRcbAmount = totalRcbAmount
+        self.totalCashAmount = totalCashAmount
+        return apiResp?.msg
+      }
+      catch (error) {
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'fetchUserTargetSummaryFailed',
+          sentryLogText: 'fetchUserTargetSummary',
+        })
+      }
+    })
   }))

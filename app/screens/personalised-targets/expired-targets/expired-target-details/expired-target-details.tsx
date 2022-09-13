@@ -117,11 +117,12 @@ export const ExpiredTargetDetails : React.FunctionComponent = () => {
                         </Text>
                     </View>
                 </View>
-                {/* <View style={{
+                <View style={{
                     margin: 20,
+                    zIndex: -1
                 }}>
                     <TargetClaimDetail />
-                </View> */}
+                </View>
             </ScrollView>
         </CustomImageBackground>
     )
