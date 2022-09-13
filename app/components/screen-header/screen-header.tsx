@@ -1,4 +1,4 @@
-import React, { memo, useRef, ReactNode } from 'react'
+import React, { memo, ReactNode } from 'react'
 import { View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -44,6 +44,8 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const totalOnlinePlayers = totalPlayers + zoomOnlinePlayers
 
+  const openDrawer = DrawerActions.toggleDrawer()
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -58,15 +60,15 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     />
   )
 
-  const onAvatarPress = useRef(async () => {
+  const onAvatarPress = async () => {
     AudioPlayer.playClickSound()
     trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {
-      navigation.dispatch(DrawerActions.openDrawer())
+      navigation.dispatch(openDrawer)
     }
-  }).current
+  }
 
   const getUserAvatarComponent = () => (
     <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>

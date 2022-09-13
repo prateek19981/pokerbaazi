@@ -1,4 +1,8 @@
 apply plugin: "com.android.application"
+
+
+import org.apache.tools.ant.taskdefs.condition.Os
+
 /**
  * The react.gradle file registers a task for each build variant (e.g. bundleDebugJsAndAssets
  * and bundleReleaseJsAndAssets).
@@ -172,7 +176,6 @@ def isNewArchitectureEnabled() {
   // - Set an environment variable `ORG_GRADLE_PROJECT_newArchEnabled=true`
   return project.hasProperty("newArchEnabled") && project.newArchEnabled == "true"
 }
-
 android {
   ndkVersion rootProject.ext.ndkVersion
 
@@ -192,65 +195,77 @@ android {
 
     buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
 
+      if (isNewArchitectureEnabled()) {
+        // We configure the NDK build only if you decide to opt-in for the New Architecture.
+        externalNativeBuild {
+          ndkBuild {
+            arguments "APP_PLATFORM=android-21",
+              "APP_STL=c++_shared",
+              "NDK_TOOLCHAIN_VERSION=clang",
+              "GENERATED_SRC_DIR=$buildDir/generated/source",
+              "PROJECT_BUILD_DIR=$buildDir",
+              "REACT_ANDROID_DIR=$rootDir/../node_modules/react-native/ReactAndroid",
+              "REACT_ANDROID_BUILD_DIR=$rootDir/../node_modules/react-native/ReactAndroid/build",
+              "REACT_NATIVE_DIR=$rootDir/../node_modules/react-native",
+              "NODE_MODULES_DIR=$rootDir/../node_modules"
+            cFlags "-Wall", "-Werror", "-fexceptions", "-frtti", "-DWITH_INSPECTOR=1"
+            cppFlags "-std=c++17"
+            // Make sure this target name is the same you specify inside the
+            // src/main/jni/Android.mk file for the `LOCAL_MODULE` variable.
+            targets "pokerbaazi_appmodules"
+            // Fix for windows limit on number of character in file paths and in command lines
+            if (Os.isFamily(Os.FAMILY_WINDOWS)) {
+              arguments "NDK_APP_SHORT_COMMANDS=true"
+            }
+          }
+        }
+        if (!enableSeparateBuildPerCPUArchitecture) {
+          ndk {
+            abiFilters (*reactNativeArchitectures())
+          }
+        }
+      }
+    }
+
     if (isNewArchitectureEnabled()) {
-      // We configure the CMake build only if you decide to opt-in for the New Architecture.
+      // We configure the NDK build only if you decide to opt-in for the New Architecture.
       externalNativeBuild {
-        cmake {
-          arguments "-DPROJECT_BUILD_DIR=$buildDir",
-            "-DREACT_ANDROID_DIR=$rootDir/../node_modules/react-native/ReactAndroid",
-            "-DREACT_ANDROID_BUILD_DIR=$rootDir/../node_modules/react-native/ReactAndroid/build",
-            "-DNODE_MODULES_DIR=$rootDir/../node_modules",
-            "-DANDROID_STL=c++_shared"
+        ndkBuild {
+          path "$projectDir/src/main/jni/Android.mk"
         }
       }
-      if (!enableSeparateBuildPerCPUArchitecture) {
-        ndk {
-          abiFilters(*reactNativeArchitectures())
-        }
+      def reactAndroidProjectDir = project(':ReactAndroid').projectDir
+      def packageReactNdkDebugLibs = tasks.register("packageReactNdkDebugLibs", Copy) {
+        dependsOn(":ReactAndroid:packageReactNdkDebugLibsForBuck")
+        from("$reactAndroidProjectDir/src/main/jni/prebuilt/lib")
+        into("$buildDir/react-ndk/exported")
       }
-    }
-  }
+      def packageReactNdkReleaseLibs = tasks.register("packageReactNdkReleaseLibs", Copy) {
+        dependsOn(":ReactAndroid:packageReactNdkReleaseLibsForBuck")
+        from("$reactAndroidProjectDir/src/main/jni/prebuilt/lib")
+        into("$buildDir/react-ndk/exported")
+      }
+      afterEvaluate {
+        // If you wish to add a custom TurboModule or component locally,
+        // you should uncomment this line.
+        // preBuild.dependsOn("generateCodegenArtifactsFromSchema")
+        preDebugBuild.dependsOn(packageReactNdkDebugLibs)
+        preReleaseBuild.dependsOn(packageReactNdkReleaseLibs)
 
-
-  if (isNewArchitectureEnabled()) {
-    // We configure the NDK build only if you decide to opt-in for the New Architecture.
-    externalNativeBuild {
-      cmake {
-        path "$projectDir/src/main/jni/CMakeLists.txt"
-      }
-    }
-    def reactAndroidProjectDir = project(':ReactAndroid').projectDir
-    def packageReactNdkDebugLibs = tasks.register("packageReactNdkDebugLibs", Copy) {
-      dependsOn(":ReactAndroid:packageReactNdkDebugLibsForBuck")
-      from("$reactAndroidProjectDir/src/main/jni/prebuilt/lib")
-      into("$buildDir/react-ndk/exported")
-    }
-    def packageReactNdkReleaseLibs = tasks.register("packageReactNdkReleaseLibs", Copy) {
-      dependsOn(":ReactAndroid:packageReactNdkReleaseLibsForBuck")
-      from("$reactAndroidProjectDir/src/main/jni/prebuilt/lib")
-      into("$buildDir/react-ndk/exported")
-    }
-    afterEvaluate {
-      // If you wish to add a custom TurboModule or component locally,
-      // you should uncomment this line.
-      // preBuild.dependsOn("generateCodegenArtifactsFromSchema")
-      preDebugBuild.dependsOn(packageReactNdkDebugLibs)
-      preReleaseBuild.dependsOn(packageReactNdkReleaseLibs)
-
-      // Due to a bug inside AGP, we have to explicitly set a dependency
-      // between configureCMakeDebug* tasks and the preBuild tasks.
-      // This can be removed once this is solved: https://issuetracker.google.com/issues/207403732
-      configureCMakeRelWithDebInfo.dependsOn(preReleaseBuild)
-      configureCMakeDebug.dependsOn(preDebugBuild)
-      reactNativeArchitectures().each { architecture ->
-        tasks.findByName("configureCMakeDebug[${architecture}]")?.configure {
-          dependsOn("preDebugBuild")
-        }
-        tasks.findByName("configureCMakeRelWithDebInfo[${architecture}]")?.configure {
-          dependsOn("preReleaseBuild")
+        // Due to a bug inside AGP, we have to explicitly set a dependency
+        // between configureNdkBuild* tasks and the preBuild tasks.
+        // This can be removed once this is solved: https://issuetracker.google.com/issues/207403732
+        configureNdkBuildRelease.dependsOn(preReleaseBuild)
+        configureNdkBuildDebug.dependsOn(preDebugBuild)
+        reactNativeArchitectures().each { architecture ->
+          tasks.findByName("configureNdkBuildDebug[${architecture}]")?.configure {
+            dependsOn("preDebugBuild")
+          }
+          tasks.findByName("configureNdkBuildRelease[${architecture}]")?.configure {
+            dependsOn("preReleaseBuild")
+          }
         }
       }
-    }
   }
 
   splits {
@@ -626,12 +641,12 @@ dependencies {
   implementation "com.facebook.react:react-native:+"  // From node_modules
   implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
   implementation 'androidx.multidex:multidex:2.0.1'
-  implementation "io.branch.sdk.android:library:5.2.0"
+  implementation "io.branch.sdk.android:library:5.1.0"
   implementation 'com.facebook.android:facebook-share:9.0.0'
   implementation 'com.clevertap.android:push-templates:1.0.2'
-  implementation 'com.clevertap.android:clevertap-android-sdk:4.6.0'
+  implementation 'com.clevertap.android:clevertap-android-sdk:4.4.0'
   implementation 'com.google.android.gms:play-services-base:18.1.0'
-  implementation 'com.google.firebase:firebase-messaging:23.0.8'// No version!
+  implementation 'com.google.firebase:firebase-messaging:23.0.6'// No version!
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   //noinspection GradleDynamicVersion
