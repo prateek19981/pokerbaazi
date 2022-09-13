@@ -2,8 +2,7 @@ import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-n
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-
-export const MODAL_WIDTH = Device.screenWidth * 0.8
+import { MODAL_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
 

@@ -1,5 +1,6 @@
 import React, { memo, useRef } from 'react'
-import { Animated } from 'react-native'
+// import { Animated } from 'react-native'
+import Animated, { Easing } from 'react-native-reanimated'
 
 import { Device } from '@utils'
 import { useTheme } from '@theme'
@@ -16,8 +17,28 @@ export interface HomeScreenSectionItemProps {
   navigateTo: FunctionType
 }
 
-const TimingInConfig = { duration: 300 }
-const TimingOutConfig = { duration: 300 }
+const TimingInConfig = {
+  // Chose below for Reanimated 1
+  duration: 200,
+  toValue: 0.92,
+  easing: Easing.out(Easing.ease),
+  // Chose below for Animated
+  // duration: 150,
+  // toValue: 0.95,
+  // useNativeDriver: true,
+}
+const TimingOutConfig = {
+  // Chose below for Reanimated 1
+  duration: 150,
+  toValue: 1,
+  easing: Easing.out(Easing.ease),
+  // Chose below for Animated
+  // duration: 100,
+  // toValue: 1,
+  // useNativeDriver: true,
+}
+
+const AnimatedTouchable = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
   const {
@@ -35,19 +56,11 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const animatedButtonScale = useRef(new Animated.Value(1)).current
 
   const onPressIn = useRef(() => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 0.9,
-      duration: TimingInConfig.duration,
-      useNativeDriver: true
-    }).start()
+    Animated.timing(animatedButtonScale, TimingInConfig).start()
   }).current
 
   const onPressOut = useRef(() => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 1,
-      duration: TimingOutConfig.duration,
-      useNativeDriver: true
-    }).start()
+    Animated.timing(animatedButtonScale, TimingOutConfig).start()
   }).current
 
   const onItemPress = useRef(() => { navigateTo(item, section.key) }).current
@@ -78,7 +91,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   }
 
   return (
-    <CustomTouchableOpacity
+    <AnimatedTouchable
       activeOpacity={1}
       onPress={onItemPress}
       onPressIn={onPressIn}
@@ -86,16 +99,15 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
       style={[
         styles.SectionBanner,
         section.itemShadow && styles.SectionBannerShadow,
+        animatedScaleStyle,
         { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
       ]}
     >
-    <Animated.View style={animatedScaleStyle}>
       <CustomImage
         style={{ width, height, borderRadius }}
         resizeMode={'cover'}
         source={{ uri: item.imageUri }}
       />
-    </Animated.View>
       {section.showTitle && (
         <CustomText
           style={[
@@ -106,7 +118,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
           {item.buttonText}
         </CustomText>
       )}
-    </CustomTouchableOpacity>
+    </AnimatedTouchable>
   )
 }
 

@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device, trackEventFirebasePurchase } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
@@ -102,18 +102,21 @@ export const CashierPaymentStatus = observer(() => {
   }, [])
 
   useEffect(() => {
-    if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
-      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
-      if (fppBonus) {
-        navigation.dispatch(StackActions.popToTop())
-        navigation.navigate('FTDBonusDetails')
+    if (lastTransaction?.paymentStatus) {
+      if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
+        trackEventFirebasePurchase(store.AuthStore, lastTransaction.txnid, amount, lastTransaction.appliedDepositCode)
+        trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
+        if (fppBonus) {
+          navigation.dispatch(StackActions.popToTop())
+          navigation.navigate('FTDBonusDetails')
+        }
+      } else if (paymentStatus === PAYMENT_STATUS.PENDING) {
+        trackCustomEventFB(TRACK_EVENTS.ADD_CASH_PENDING, store.AuthStore)
+      } else if (paymentStatus === PAYMENT_STATUS.FAILED) {
+        trackCustomEventFB(TRACK_EVENTS.ADD_CASH_FAILED, store.AuthStore)
       }
-    } else if (paymentStatus === PAYMENT_STATUS.PENDING) {
-      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_PENDING, store.AuthStore)
-    } else if (paymentStatus === PAYMENT_STATUS.FAILED) {
-      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_FAILED, store.AuthStore)
     }
-  }, [fppBonus])
+  }, [lastTransaction])
 
   const isRcbExist = !!(rcb + '').trim()
   return (

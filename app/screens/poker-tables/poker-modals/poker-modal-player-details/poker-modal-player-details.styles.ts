@@ -1,8 +1,15 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { POPUP_WIDTH } from '../constants'
 
+export const NO_OF_EMOJIS_PER_ROW = 4
 const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
+const EMOJI_WIDTH_HEIGHT = (
+  (
+    POPUP_WIDTH - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)
+  ) / NO_OF_EMOJIS_PER_ROW
+) - 10
 
 export const styles = StyleSheet.create({
   EmojiContainer: {
@@ -32,7 +39,8 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    width: Device.windowWidth,
+    width: POPUP_WIDTH,
+    marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
     backgroundColor: colors.palette.black18,
     borderWidth: 1,
     borderColor: colors.palette.black4E,
@@ -314,7 +322,7 @@ export const styles = StyleSheet.create({
   ShowDownProgressContainer: {
     position: 'absolute',
     top: 0,
-    width: Device.horizontalScale(270),
+    width: POPUP_WIDTH - 105,
     height: 40,
     justifyContent: 'space-between',
     flexDirection: 'row',
@@ -468,8 +476,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   LottieIcon: {
-    height: Device.horizontalScale(72),
-    width: Device.horizontalScale(72)
+    height: EMOJI_WIDTH_HEIGHT,
+    width: EMOJI_WIDTH_HEIGHT,
   } as ImageStyle,
 
   NotesInputContainer: {

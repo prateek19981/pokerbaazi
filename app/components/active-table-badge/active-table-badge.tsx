@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { Device, AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { FREEROLL_PRACTICE_TABS } from '@constants'
+import { FREEROLL_PRACTICE_TABS, HAND_HISTORY_TABS, LEADERBOARD_TABS } from '@constants'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
@@ -32,7 +32,14 @@ const NormalScreens = [
   'HomeSitAndGo', // Sit and Go
   FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name, // Freeroll Practice Screens
   'HomePrivateGames',
-  'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes' // School Screens
+  'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes', // School Screens
+  'CashierOffers', // Deposit Offers
+  'DrawerMyCareer', // My Career
+  'Deposits', 'Withdrawals', 'Fantasy Cricket', 'Commission', 'TDS', 'Bonus', 'Rewards', 'Tournament Figures', // My Transactions
+  'CURRENT TICKETS', 'PAST TICKETS', // My Tickets
+  LEADERBOARD_TABS.cashGames.name, LEADERBOARD_TABS.tournaments.name, // Leaderboard
+  HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, // Hand History
+  'DrawerMyInfo'
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {

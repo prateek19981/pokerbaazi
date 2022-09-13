@@ -1,5 +1,23 @@
 [
   {
+    "time": "2022-09-12T12:02:44.003Z",
+    "version": "2.2.336+staging-prod.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.336.apk"
+  },
+  {
+    "time": "2022-09-12T09:01:02.541Z",
+    "version": "2.2.335+staging-prod.soft",
+    "changes": [
+      "Tablet/Samsung Fold UI fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.335.apk"
+  },
+  {
     "time": "2022-09-12T05:57:31.784Z",
     "version": "2.2.334+staging-prod.hard",
     "changes": [
