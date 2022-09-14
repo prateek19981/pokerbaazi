@@ -52,6 +52,7 @@ export const trackEventFirebasePurchase = async (authDetails:any, transactionId:
     })
   } catch (e) {}
 }
+
 export const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams, screenId) => {
   const eventData = { clicked_item_text: '', clicked_item_section: screenId, invite_code_used: !!signUpCode || "", invite_code: signUpCode }
   try {
