@@ -108,7 +108,7 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     textAlign: 'center',
     left: 0,
-    top: 2.5 * Device.tableScale,
+    top: 4,
     right: 0,
     bottom: 0,
     padding: 0,

@@ -12,8 +12,8 @@ export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.black18,
     borderColor: colors.palette.black1A,
-    width: POPUP_WIDTH - 80,
-    marginHorizontal: (Device.screenWidth - (POPUP_WIDTH - 80)) / 2,
+    width: POPUP_WIDTH - 60,
+    marginHorizontal: (Device.screenWidth - (POPUP_WIDTH - 60)) / 2,
     borderRadius: 4,
   } as ViewStyle,
 

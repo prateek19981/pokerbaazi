@@ -1,6 +1,7 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet } from 'react-native'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
   Modal: {
@@ -103,7 +104,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   SliderContainerBottom: {
-    marginBottom: 50,
+    marginBottom: (Device.insetBottom || 4) + 20,
   },
   ItemContainer: {
     flexDirection: 'row',

@@ -3,14 +3,14 @@ import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
-const barWidth = 18 * Device.tableScale
+const barWidth = 20
 
 export const styles = StyleSheet.create({
 
   Container: {
     flexDirection: 'column-reverse',
     display: 'none',
-    top: Device.tableHeight / 2 + 290 * Device.tableScale,
+    bottom: ((Device.screenHeight - Device.tableHeight) / 2) + 46,
     position: 'relative',
     left: 2 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,

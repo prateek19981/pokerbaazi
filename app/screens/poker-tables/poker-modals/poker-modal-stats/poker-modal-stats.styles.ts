@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     width: MODAL_WIDTH,
-    paddingTop: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) / 2,
+    paddingTop: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 4) / 2,
     paddingBottom: Device.insetBottom / 3,
     alignSelf: 'flex-end',
     borderColor: colors.palette.black13,
