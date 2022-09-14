@@ -21,6 +21,7 @@ export const handleBranchDeeplink = (navigation, params, store) => {
         subGameType: '',
         signUpCode: '',
         inviteCode: '',
+        showHeader: true,
         extraParams: {}
       }
     }
@@ -36,6 +37,7 @@ export const handleBranchDeeplink = (navigation, params, store) => {
     branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type || '1'
     branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code || ''
     branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code || ''
+    branchDeepLinkItem.redirectionParams.showHeader = params.show_header !== '0'
     try {
       branchDeepLinkItem.redirectionParams.extraParams = params.extra_params ? JSON.parse(params.extra_params) : {}
     } catch (error) {

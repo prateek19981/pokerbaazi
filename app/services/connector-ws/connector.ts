@@ -3,8 +3,7 @@ import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
 import { Buffer } from 'buffer'
 
-import { Logger } from '@baazi-games/rn-services-logger'
-import { Device, hash } from '@utils'
+import { Logger, Device, hash } from '@utils'
 
 import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
@@ -350,7 +349,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         }
 
+        Logger.log('Sending Request - ', this.getTag(), request)
+
         this._socket.emit('request', request, (err, data) => {
+          Logger.log('Got Response - ', request, err, data)
           if (!waitForResponses) {
             clearTimeout(this._responseTimers[type])
             delete this._responseTimers[type]
