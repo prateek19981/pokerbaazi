@@ -238,6 +238,7 @@ const pokerTableModelHooks = (self) => ({
   roomJoinFailureListener: (data) => {
     if (isAlive(self) && data.roomName === self.roomId) {
       Logger.log(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
+      joinRoomQueue.roomJoinAcknowledgement(self.roomId)
       if (data.errorCode === ROOM_JOIN_ERROR.ALREADY_JOINED) {
         if (!self.initialized) {
           self.room.initRequest()
@@ -322,7 +323,8 @@ const pokerTableModelHooks = (self) => ({
       const currentUser = data.respList.find(user => user.playerName === currentUserName)
       if (currentUser) {
         self.sitOutRefId = currentUser.id
-        const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
+        const currentUserFromList = self.room.userList.find(user => user.username === currentUserName)
+        const seatId = currentUserFromList?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
           self.room.setSeatAnimShown(false)
@@ -342,6 +344,7 @@ const pokerTableModelHooks = (self) => ({
           })
           self.room.setUserList(self.room.userList
             .filter((users) => users.username === currentUserName))
+
           const tableGameState = self.room.gameState
           tableGameState.replaceZoomGameState()
           self.roomId = String(self.uniquePlayerId)
@@ -353,6 +356,18 @@ const pokerTableModelHooks = (self) => ({
             timestamp: null,
           }
           self.room.fireAnimationEvent('table-player-status', result)
+
+          // In Case of topUp
+          if (currentUserFromList && currentUser.playerChips !== currentUserFromList.stake) {
+            const userBalanceDetails = { betChipsInfo: [], timestamp: null }
+            userBalanceDetails.betChipsInfo = [{
+              balance: currentUser.playerChips,
+              seatId,
+            }]
+            self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
+            self.room.fireAnimationEvent('table-top-up-show-status', { topUpMessage: 'Topup Successful' })
+            self.room.setUserList([{ ...currentUserFromList, stake: currentUser.playerChips }])
+          }
 
           self.sitOutAmount = currentUser.playerChips
           if (currentUser.playerChips === 0) {
@@ -568,6 +583,10 @@ const pokerTableModelHooks = (self) => ({
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
 
+      if (self.replacingTableData) {
+        self.replacingTableData = null
+      }
+
     } catch (e) {
       Logger.log(`Error in change to new table - ${e}`)
     }
@@ -665,7 +684,7 @@ const pokerTableModelHooks = (self) => ({
         self.quitLobby()
       } else {
         self.c.leaveSeat()
-        self.lobbyId !== LOBBY_ID.ZOOM_GAME && self.connector.leaveRoomRequest(self.roomId)
+        self.connector.leaveRoomRequest(self.roomId)
       }
 
     } catch (err) {}
@@ -712,6 +731,7 @@ const pokerTableSetActions = (self) => ({
   },
 
   setBlocksReady: (value: boolean) => {
+    Logger.log(`${self.roomId} - setBlocksReady`)
     if (self.blocksReady !== value) self.blocksReady = value
     if (self.blocksReady && self.replacingTableData) {
       self.changeToNewTable(self.replacingTableData)
