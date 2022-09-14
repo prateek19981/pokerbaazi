@@ -65,22 +65,24 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const flashListRef = useRef(null)
   const tooltipRef = useRef(null)
 
-  const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
-  const listBanners = isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
+  const IsNotInitialization = !store.HomeCashGamesGroupsStore.initialization
 
-  const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
-  const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
+  const showBanners = IsNotInitialization ? false : !store.AppStaticConfigStore.playStoreHideDetails
+  const listBanners = IsNotInitialization ? false : isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
 
-  const openTablesConfigIds = store.PokerTables.openTablesConfigIds
+  const showCustomPracticeGame = IsNotInitialization ? null : isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
+  const practiceGamesItem = IsNotInitialization ? null : showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
+
+  const openTablesConfigIds = IsNotInitialization ? [] : store.PokerTables.openTablesConfigIds
   const showEmptyFooter = gameListType === GAME_LIST_TYPE.PRACTICE_GAME
   const isFlashList = applyFilters && parseBool(route?.params?.flash)
-  const filterDetails = isFlashList ? store.HomeCashGamesGroupsStore.zoomFilterDetails : store.HomeCashGamesGroupsStore.filterDetails
-  const filteredList = isFlashList ? store.HomeCashGamesGroupsStore.zoomGameList : store.HomeCashGamesGroupsStore.filteredList
+  const filterDetails = IsNotInitialization ? [] : isFlashList ? store.HomeCashGamesGroupsStore.zoomFilterDetails : store.HomeCashGamesGroupsStore.filterDetails
+  const filteredList = IsNotInitialization ? [] : isFlashList ? store.HomeCashGamesGroupsStore.zoomGameList : store.HomeCashGamesGroupsStore.filteredList
   const list = practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList
 
   const banners = (listBanners && showBanners) ? listBanners : null
-  const activeLeaderboards = store.PokerTables.activeLeaderboards
-  const isFailed = store.PokerTables.isFailed
+  const activeLeaderboards = IsNotInitialization ? [] : store.PokerTables.activeLeaderboards
+  const isFailed = IsNotInitialization ? false : store.PokerTables.isFailed
 
   const openDialog = useCallback((header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
@@ -177,18 +179,23 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
     (async () => {
       if (store.isLobbyConnected && isFocused) {
-        flashListRef.current.show()
-
-        if (applyFilters) {
-          applyInitialFilters()
-        }
+        flashListRef?.current?.show()
 
         await Promise.all([
           fetchData(),
           store.HomeCashGamesGroupsStore.getActiveLeaderboards()
         ])
 
-        flashListRef.current.hide()
+        flashListRef?.current?.hide()
+
+        if (applyFilters) {
+          applyInitialFilters()
+        }
+
+        store.HomeCashGamesGroupsStore.setInitialization(true)
+
+      } else {
+        store.HomeCashGamesGroupsStore.setInitialization(false)
       }
     }) ()
 

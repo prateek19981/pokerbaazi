@@ -22,6 +22,7 @@ export const HomeCashGamesGroupsListModel = types
     list: [],
     zoomList: [],
     isLoading: true,
+    initialization: false,
     isFailed: false,
     zoomLobbyServerAddress: '',
     openSelectedTable: {},
@@ -49,6 +50,9 @@ export const HomeCashGamesGroupsListModel = types
     setList: (list) => {
       self.list = list || []
       self.filterDetails.setBuyInRange(list)
+    },
+    setInitialization: (initialization) => {
+      self.initialization = initialization || false
     },
     setZoomList: (list) => {
       self.zoomList = list || []
