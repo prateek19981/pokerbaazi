@@ -315,7 +315,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
       }
 
-      const setAvatar = (avatarId?: number) => { playerRef.avatarRef.current && playerRef.avatarRef.current.setIcon(getAvatarIcon(avatarId)) }
+      const setAvatar = (avatarId?: number) => { playerRef.avatarRef.current?.setIcon(getAvatarIcon(avatarId, store)) }
 
       const setUserOnFire = (onFire: boolean) => {
         playerRef.fireRimRef.current && playerRef.fireRimRef.current.setNativeProps({ opacity: onFire ? 1 : 0 })

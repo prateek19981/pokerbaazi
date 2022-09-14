@@ -130,6 +130,9 @@ const ChatItem = memo((props: ChatItemProps) => {
     currentAudio,
     setAudio,
   } = props
+
+  const store = useStores()
+
   const translateX = useRef(new Animated.Value(0)).current
   const opacity = useRef(new Animated.Value(0)).current
   const isSwiped = useRef(false)
@@ -239,7 +242,7 @@ const ChatItem = memo((props: ChatItemProps) => {
               { transform: [{ translateX }] },
             ]}
           >
-            <IconAvatar icon={getAvatarIcon(avatarId)} style={styles.AvatarStyle} />
+            <IconAvatar icon={getAvatarIcon(avatarId, store)} style={styles.AvatarStyle} />
             <CustomGradient
               colors={
                 isSelf
@@ -650,7 +653,7 @@ const PokerModalChatComponent = memo(
           closeUserSheet()
         }}
       >
-        <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.UserListAvatarStyle} />
+        <IconAvatar icon={getAvatarIcon(item.avatarId, store)} style={styles.UserListAvatarStyle} />
         <CustomText style={[styles.ChatPhrasesText, styles.UserNameText]}>{item.username}</CustomText>
       </CustomTouchableOpacity>
     )).current

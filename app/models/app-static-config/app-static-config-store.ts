@@ -43,6 +43,7 @@ import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
 import { uatConfig } from './static-uat-env-config'
+import { userAvatarConfig } from './static-user-avatar-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -80,6 +81,7 @@ export const AppStaticConfigData = {
   tutorialUsersData,
   myCareerConfig,
   emojiConfig,
+  userAvatarConfig,
   uatConfig
 }
 
@@ -138,6 +140,7 @@ export const AppStaticConfigModel = types
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
     myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
+    userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     uatConfig: types.frozen(AppStaticConfigData.uatConfig),
   })
   .extend(withRootStore)
@@ -296,6 +299,9 @@ export const AppStaticConfigModel = types
           if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
 
           if (data.emojiConfig) self.emojiConfig = data.emojiConfig
+
+          if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
+          self.userAvatarConfig = AppStaticConfigData.userAvatarConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {
