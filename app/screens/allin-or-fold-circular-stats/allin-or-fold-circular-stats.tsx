@@ -27,7 +27,6 @@ export const AllinOrFoldCircularStats = observer((props: AllinOrFoldStatsProps) 
                 <CustomText style={styles.ValueText}>{`${stat.value}%`}</CustomText>
               </View>
             )}
-            rotation={0}
             tintColor={stat.color}
             backgroundColor={colors.palette.blue48}
           />

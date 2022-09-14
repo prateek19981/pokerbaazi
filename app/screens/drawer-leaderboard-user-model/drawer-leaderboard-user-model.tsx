@@ -14,7 +14,7 @@ import {
 } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images } from '@utils'
 
 import TotalPoints from './assets/points-icon.svg'
 import Score from './assets/score.svg'
@@ -105,7 +105,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       <View style={styles.MainContainer}>
         <CardView style={styles.UserInfoCard}>
           <View style={styles.UserInfoMainView}>
-            <IconAvatar icon={'avatar-' + dataName?.img} style={styles.Avatar} />
+            <IconAvatar icon={getAvatarIcon(dataName?.img, store)} style={styles.Avatar} />
             <View style={styles.Flx}>
               {dataName?.username === null ? <CustomText style={styles.UserName}>- -</CustomText>
                 : <CustomText style={styles.UserName}>{dataName?.username}</CustomText>}

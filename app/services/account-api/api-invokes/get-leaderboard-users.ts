@@ -1,6 +1,6 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getAvatarId, getQueryString } from '@utils'
+import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
@@ -38,7 +38,7 @@ export class GetLeaderboardUsers implements BaseApiHandler {
       currentUserData = {
         rank: currentUser.rank,
         fullName: currentUser.full_name,
-        img: getAvatarId(currentUser.img),
+        img: Number(currentUser.img),
         mobile: currentUser.mobile,
         location: currentUser.location,
         regDate: currentUser.reg_date,
@@ -66,7 +66,7 @@ export class GetLeaderboardUsers implements BaseApiHandler {
         topUsers['rank' + item.rank] = {
           rank: item.rank,
           fullName: item.full_name,
-          img: getAvatarId(item.img),
+          img: Number(item.img),
           mobile: item.mobile,
           location: item.location,
           regDate: item.reg_date,
@@ -85,7 +85,7 @@ export class GetLeaderboardUsers implements BaseApiHandler {
       return {
         rank: item.rank,
         fullName: item.full_name,
-        img: getAvatarId(item.img),
+        img: Number(item.img),
         mobile: item.mobile,
         location: item.location,
         regDate: item.reg_date,

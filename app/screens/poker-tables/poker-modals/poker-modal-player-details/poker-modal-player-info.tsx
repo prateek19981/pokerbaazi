@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity, CustomText, CustomTextInput } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, FlatList, formatDate, getAvatarIcon, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, FlatList, formatDate, getAvatarIcon, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -504,7 +504,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     userDeviceRef.current.setNativeProps({ text: device })
 
     // Setting user avatar id
-    avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId))
+    avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId, store))
 
     // Setting user stake
     stakeRef.current.setNativeProps({ text: `₹${infoData.stakeInKLC}` })
@@ -849,7 +849,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           <View style={styles.SubUserDetailContainer}>
             <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer} />
-              <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
+              <IconAvatar ref={avatarRef} icon={getAvatarIcon(0, store)} style={styles.PlayerIconStyle} />
               <CustomImage style={styles.SunFlareImage} source={images['image_sun_flare']} />
               <CustomTouchableOpacity ref={editAvatarRef} style={styles.EditAvatarContainer} onPress={onPressUserInfo}>
                 <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar}/>

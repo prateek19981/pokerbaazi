@@ -73,9 +73,9 @@ end
 #end
 #
 #foreach i ( 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 )
-#  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}.png -q 80 resize 70 70
-#  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@2x.png -q 80 resize 140 140
-#  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@3x.png -q 80 resize 210 210
+#  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/image_avatar_${i}.png -q 80 resize 70 70
+#  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/image_avatar_${i}@2x.png -q 80 resize 140 140
+#  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/image_avatar_${i}@3x.png -q 80 resize 210 210
 #end
 #
 ## Generate Splash Screen

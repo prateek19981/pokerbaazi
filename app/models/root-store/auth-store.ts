@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt } from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { ChatBot, Logger, Sentry, SfsConnector } from '@services'
 import { config } from '@config'
@@ -53,7 +53,7 @@ const authInstance = () => ({
 
 const authViews = (self) => ({
   get avatarImage() {
-    return 'avatar-' + self.avatarId
+    return getAvatarIcon(self.avatarId, self.rootStore)
   },
   get user() {
     return getFirebaseInstance()?.auth()?.currentUser
@@ -391,7 +391,7 @@ const authSessionActions = (self) => ({
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = getAvatarId(userSessionData?.['user_details']?.['avatar_id'])
+              self.avatarId = Number(userSessionData?.['user_details']?.['avatar_id'])
               // self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true

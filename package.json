@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.345+staging-prod.soft",
+  "version": "2.2.346+staging-prod.hard",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "npm-run-all watchman:clean && npx react-native start --reset-cache",
@@ -89,10 +89,9 @@
     "react-native-branch": "5.5.0",
     "react-native-calendar-events": "2.2.0",
     "react-native-calendars": "1.1289.0",
-    "react-native-circular-progress": "1.3.7",
     "react-native-code-push": "7.0.5",
     "react-native-codegen": "0.69.2",
-    "react-native-device-info": "10.1.1",
+    "react-native-device-info": "10.1.2",
     "react-native-dropdown-picker": "5.4.2",
     "react-native-elements": "2.3.2",
     "react-native-fast-image": "8.6.1",

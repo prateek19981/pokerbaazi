@@ -647,7 +647,7 @@ PODS:
     - React-Core
   - RNDateTimePicker (6.3.2):
     - React-Core
-  - RNDeviceInfo (10.1.1):
+  - RNDeviceInfo (10.1.2):
     - React-Core
   - RNFastImage (8.6.1):
     - React-Core
@@ -1225,7 +1225,7 @@ SPEC CHECKSUMS:
   RNCMaskedView: cb9670ea9239998340eaab21df13fa12a1f9de15
   RNCPicker: 0b65be85fe7954fbb2062ef079e3d1cde252d888
   RNDateTimePicker: 4f1fc917f5af9d9ae4c5fc0c63a4474d61338693
-  RNDeviceInfo: 89bc4fe36cf4c8955965609b140d29a335d5350d
+  RNDeviceInfo: 4a2d995e05823cf364e8791bfa450d8f2f461c42
   RNFastImage: 3207b9eb17c2425d574ca40db35185db6e324f4e
   RNFBAnalytics: a38c9ae20b61b7b3dbbad40b4fe3c7dc984799c3
   RNFBApp: 1b3411b5134a4e27e92fbf9df7f97603f6c7029a
@@ -1258,6 +1258,6 @@ SPEC CHECKSUMS:
   Yoga: 82c9e8f652789f67d98bed5aef9d6653f71b04a9
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 383d8b08ab7c9ab14417c66c5d5c74c3b8a4d1ed
+PODFILE CHECKSUM: 63d377004f4ece26ca9a3260f3ab31dd66113614
 
 COCOAPODS: 1.11.3
