@@ -69,13 +69,7 @@ class CircularProgressComponent extends React.PureComponent<CircularProgressComp
     const radius = size / 2 - maxWidthCircle / 2 - padding / 2
 
     const currentFillAngle = (arcSweepAngle * clampFill(fill)) / 100
-    const backgroundPath = calculateCirclePath(
-      sizeWithPadding,
-      sizeWithPadding,
-      radius,
-      tintTransparency ? 0 : currentFillAngle,
-      arcSweepAngle,
-    )
+    const backgroundPath = calculateCirclePath(sizeWithPadding, sizeWithPadding, radius, tintTransparency ? 0 : currentFillAngle, arcSweepAngle,)
     const circlePath = calculateCirclePath(sizeWithPadding, sizeWithPadding, radius, 0, currentFillAngle)
     const coordinate = polarToCartesian(sizeWithPadding, sizeWithPadding, radius, currentFillAngle)
 
@@ -118,13 +112,20 @@ export interface CircularProgressRef {
   animate?: (value: number) => void
 }
 
-interface CircularProgressProps extends CircularProgressComponentProps {
+interface CircularProgressProps {
   value?: number
+  size?: number
+  width: number
   maxValue?: number
+  rotation?: number
   defaultDuration?: number
   defaultEasing?: EasingFunction
+  tintColor?: string
   tintColorSecondary?: string
+  backgroundColor?: string
   onAnimationComplete?: FunctionType
+  style?: ViewStyle
+  renderCap?: () => Element
 }
 
 const AnimatedCircularProgress = Animated.createAnimatedComponent(CircularProgressComponent)

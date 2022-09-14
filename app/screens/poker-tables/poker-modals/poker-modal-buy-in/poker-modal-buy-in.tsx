@@ -323,7 +323,6 @@ const PokerModalBuyInComponent = memo(
                     value={100}
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
-                    fill={0}
                   />
                   <CustomTextInput
                     ref={countDownRef}
