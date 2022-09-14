@@ -10,8 +10,6 @@ import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from '
 import { styles } from './block-throw-objects.styles'
 import { isNumber } from '@utils'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
-
 const ThrowObject = memo(
   forwardRef((props: ThrowObjectProps, ref: any) => {
     const { seatId, points, onThrowObjectPress } = props
@@ -113,7 +111,7 @@ const ThrowObject = memo(
 
     if (throwObjectSource) {
       return (
-        <AnimatedTouchableOpacity
+        <CustomTouchableOpacity
           ref={throwObjectAnimatedContainerRef}
           onPress={onPress}
           style={[
@@ -130,7 +128,7 @@ const ThrowObject = memo(
             stubImage={throwObjectSource.stubImage}
             style={[styles.LottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
           />
-        </AnimatedTouchableOpacity>
+        </CustomTouchableOpacity>
       )
     } else {
       return null

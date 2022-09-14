@@ -9,8 +9,6 @@ import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.pr
 import { scaleAvatar, styles } from './block-player.styles'
 import { useStores } from '@models'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
-
 const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
@@ -188,7 +186,7 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         <CustomTextInput ref={playerRef.balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
       </Animated.View>
 
-      <AnimatedTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} activeOpacity={1}/>
+      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} activeOpacity={1}/>
     </>
   )
 })

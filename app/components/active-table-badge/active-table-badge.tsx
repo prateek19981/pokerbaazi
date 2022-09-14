@@ -12,8 +12,6 @@ import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { makeStyles } from './active-table-badge.style'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
-
 interface ActiveTableBadgeProps {}
 
 const BottomTabScreens = [
@@ -99,7 +97,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   return useMemo(() => {
     return isVisible ? (
-      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} >
+      <CustomTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} >
         <CustomText style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</CustomText>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
         <Animated.View style={[
@@ -108,7 +106,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
         ]}>
           <CustomText style={styles.Exclamation}>!</CustomText>
         </Animated.View>
-      </AnimatedTouchableOpacity>
+      </CustomTouchableOpacity>
     ) : null
   }, [isVisible, activeTablesCount])
 })

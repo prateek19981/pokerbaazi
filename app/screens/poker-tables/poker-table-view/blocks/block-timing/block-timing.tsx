@@ -7,8 +7,6 @@ import { images, isNumber } from '@utils'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { styles } from './block-timing.styles'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
-
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
     const { points, duration, onShowAnimationStart, onTimerPress, sharedComponents, tableIndex } = props
@@ -213,9 +211,9 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         <Animated.View ref={containerRef} style={[styles.SpinnerContainer, anim.container]}>
           <CustomTextInput ref={timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
         </Animated.View>
-        <AnimatedTouchableOpacity ref={spinnerRef} activeOpacity={1} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
+        <CustomTouchableOpacity ref={spinnerRef} activeOpacity={1} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
           <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={images['image_progress']} />
-        </AnimatedTouchableOpacity>
+        </CustomTouchableOpacity>
         <Animated.View ref={glowRef} style={[styles.GlowImageContainer, anim.glow]}>
           <CustomImage source={images['image_winner_top_glow']} style={styles.GlowImage} resizeMode={'contain'} />
         </Animated.View>
