@@ -238,6 +238,7 @@ const pokerTableModelHooks = (self) => ({
   roomJoinFailureListener: (data) => {
     if (isAlive(self) && data.roomName === self.roomId) {
       Logger.log(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
+      joinRoomQueue.roomJoinAcknowledgement(self.roomId)
       if (data.errorCode === ROOM_JOIN_ERROR.ALREADY_JOINED) {
         if (!self.initialized) {
           self.room.initRequest()
@@ -582,6 +583,10 @@ const pokerTableModelHooks = (self) => ({
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
 
+      if (self.replacingTableData) {
+        self.replacingTableData = null
+      }
+
     } catch (e) {
       Logger.log(`Error in change to new table - ${e}`)
     }
@@ -679,7 +684,7 @@ const pokerTableModelHooks = (self) => ({
         self.quitLobby()
       } else {
         self.c.leaveSeat()
-        self.lobbyId !== LOBBY_ID.ZOOM_GAME && self.connector.leaveRoomRequest(self.roomId)
+        self.connector.leaveRoomRequest(self.roomId)
       }
 
     } catch (err) {}
@@ -726,6 +731,7 @@ const pokerTableSetActions = (self) => ({
   },
 
   setBlocksReady: (value: boolean) => {
+    Logger.log(`${self.roomId} - setBlocksReady`)
     if (self.blocksReady !== value) self.blocksReady = value
     if (self.blocksReady && self.replacingTableData) {
       self.changeToNewTable(self.replacingTableData)
