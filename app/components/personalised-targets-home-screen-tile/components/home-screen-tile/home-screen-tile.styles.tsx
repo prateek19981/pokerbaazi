@@ -1,10 +1,11 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HomeScreenTileContainer: {
     height: 182,
-    minWidth: 344,
+    width: Device.screenWidth - 32,
     marginLeft: 18,
     marginVertical: 14
   } as ViewStyle,

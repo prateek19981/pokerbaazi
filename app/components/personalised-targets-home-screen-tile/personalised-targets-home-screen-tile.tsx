@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { View, FlatList } from 'react-native'
 
 import { useTheme } from '@theme'
@@ -16,8 +16,10 @@ export const PersonalisedTargetsHomeScreenTile: React.FunctionComponent<Personal
   const store = useStores()
   const { personalisedTargets = {} } = store.UserStore
   const { activeTargets = [] } = personalisedTargets
+  
+  const listKeyExtractor = useRef((item, index) => `RenderKey-${index}`).current
 
-  const Item = ({ eligibleCoins, prizes, coinsToEarn, expireOn, percentageCompleted }) => (
+  const Item = ({ eligibleCoins = 0, prizes, coinsToEarn = 0, expireOn = '', percentageCompleted = 0 }) => (
     <HomeScreenTile totalEligibleCoins={eligibleCoins}
       prizes={prizes}
       coinsToEarnMore={coinsToEarn}
@@ -26,11 +28,11 @@ export const PersonalisedTargetsHomeScreenTile: React.FunctionComponent<Personal
   )
 
   const renderItem = ({ item }) => (
-    <Item eligibleCoins={item.totalEligibleCoins}
-      prizes={item.activeMilestone.prizes}
-      coinsToEarn={item.activeMilestone.coins - item.totalEligibleCoins}
-      expireOn={item.expireOn}
-      percentageCompleted={Math.round((item.totalEligibleCoins / item.activeMilestone.coins) * 100)} />
+    <Item eligibleCoins={item?.totalEligibleCoins}
+      prizes={item?.activeMilestone?.prizes}
+      coinsToEarn={item?.activeMilestone?.coins - item?.totalEligibleCoins}
+      expireOn={item?.expireOn}
+      percentageCompleted={Math.round((item?.totalEligibleCoins / item?.activeMilestone?.coins) * 100)} />
   )
 
   return (
@@ -38,7 +40,7 @@ export const PersonalisedTargetsHomeScreenTile: React.FunctionComponent<Personal
         <FlatList
           data={activeTargets}
           renderItem={renderItem}
-          keyExtractor={(item, index) => `RenderKey-${index}`}
+          keyExtractor={listKeyExtractor}
           showsVerticalScrollIndicator={false}
           showsHorizontalScrollIndicator={false}
           horizontal={true}

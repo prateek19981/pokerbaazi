@@ -169,6 +169,7 @@ export const API_PATH = {
   GET_USER_TARGET_SUMMARY: '/user/target',
   RETRIEVE_TARGET_DETAILS: '/user/target/details',
   TARGET_SEEN: '/user/target/seen',
+  RETRIEVE_USER_EXPIRED_TARGETS: '/user/target/expired'
 }
 
 // Axios config

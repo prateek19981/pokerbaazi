@@ -10,21 +10,20 @@ import { TargetClaimDetail } from './components/target-claim-detail/target-claim
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 
-interface ExpiredTargetDetailsProps
- {
-  targetId: string
+interface ExpiredTargetDetailsProps {
+  route: {params: {targetId: number | string}}
  }
 
 export const ExpiredTargetDetails : React.FunctionComponent<ExpiredTargetDetailsProps> = observer((props) => {
   const store = useStores()
-  const { targetId = '31' } = props
+  const params = props.route.params || {targetId: 0}
   const { targetDetails, isLoadingTargetDetails, milestoneDetails } = store.PersonalisedTargetStore
 
   const { toDate = '', totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
 
   useEffect(() => {
-    targetId && store.PersonalisedTargetStore.fetchTargetDetails(targetId)
-  }, [targetId])
+    params?.targetId && store.PersonalisedTargetStore.fetchTargetDetails(params?.targetId)
+  }, [params])
 
   const renderExpiredTargetMilestone = (item) => {
     return <ExpiredTargetMilestoneList {...item} />
@@ -136,12 +135,15 @@ export const ExpiredTargetDetails : React.FunctionComponent<ExpiredTargetDetails
                         </Text>
                     </View>
                 </View>
-                <View style={{
-                  margin: 20,
-                  zIndex: -1
-                }}>
-                    <TargetClaimDetail targetId={targetId} />
-                </View>
+                {
+                  params?.targetId ? 
+                    <View style={{
+                      margin: 20,
+                      zIndex: -1
+                    }}>
+                        <TargetClaimDetail targetId={params?.targetId.toString()} />
+                    </View> : null
+                }
             </ScrollView>
             </>)}
         </CustomImageBackground>

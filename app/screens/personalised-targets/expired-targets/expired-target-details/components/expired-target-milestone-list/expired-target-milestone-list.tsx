@@ -29,7 +29,7 @@ export const ExpiredTargetMilestoneList = (props) => {
                   lineHeight: 12,
                   color: colors.palette.white
                 }}>
-                    {milestoneId}ST MILESTONE
+                    {milestoneId} MILESTONE
                 </Text>
                 <Text style={{
                   fontSize: 10,

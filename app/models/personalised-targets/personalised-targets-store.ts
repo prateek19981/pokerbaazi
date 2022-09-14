@@ -20,10 +20,11 @@ export const PersonalisedTargetModel = types
     isLoadingTargetDetails: false,
     targetDetails: {},
     milestoneDetails: [],
-    isLoadingUserTargetSumary: true
+    isLoadingUserTargetSumary: true,
+    expiredTargets: []
   }))
   .actions((self) => ({
-    fetchClaimDetails: flow (function* (targetId: number) {
+    fetchClaimDetails: flow(function* (targetId: number) {
       try {
         self.isLoadingClaimDetails = true
         const params: any = {
@@ -105,4 +106,22 @@ export const PersonalisedTargetModel = types
         })
       }
     }),
+    fetchExpiredTargets: flow(function* (limit: number, offset: number) {
+      try {
+        const params: any = {
+          limit,
+          offset
+        }
+        const data = yield Api.getExpiredTargets(params)
+        self.expiredTargets = data.msg.expiredTargets
+        return data.msg
+      }
+      catch (error) {
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'userExpiredTargetsFailed',
+          sentryLogText: 'fetchExpiredTargets'
+        })
+      }
+    })
   }))

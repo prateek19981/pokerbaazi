@@ -7,7 +7,7 @@ import { makeStyles } from './home-screen-tile.styles'
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity } from '@components'
 import { FlatList, images } from '@utils'
 import { ProgressBar } from '../../../../screens/personalised-targets/components/progress-bar'
-import { cooldownDaysCalculator } from '@baazi-games/js-common-utils/src/date'
+import { getTimeLeft } from '@baazi-games/js-common-utils/src/date'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
 type HomeScreenTileProps = {
@@ -76,14 +76,14 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   }
   return (
     <CustomTouchableOpacity onPress={navigateToRoute}>
-      <CustomImageBackground source={images['image_home_screen_tile']} resizeMode={'cover'} style={styles.HomeScreenTileContainer}>
+      <CustomImageBackground source={images['image_home_screen_tile']} resizeMode={'stretch'} style={styles.HomeScreenTileContainer}>
         <View style={styles.ActiveIconContainer}>
           <CustomImage source={images['active_target_tag']} resizeMode={'cover'} style={styles.ActiveIcon}/>
         </View>
         <View style={styles.Header}>
           <View style={styles.ExpiryContainer}>
             <Text style={styles.ExpiryText}> {`Expiring in `}
-              <Text style={styles.HighlightedText}>{`${Math.abs(cooldownDaysCalculator(expireOn))} days`}</Text>
+              <Text style={styles.HighlightedText}>{getTimeLeft(expireOn)}</Text>
             </Text>
           </View>
           <View style={styles.CoinsContainer}>
@@ -102,7 +102,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
         </View>
         <View style={styles.ProgressContainer}>
-          <ProgressBar progressPercentage={percentageCompleted} />
+          <ProgressBar progressPercentage={percentageCompleted || 0} />
           <View style={styles.ProgressContentContainer}>
             <Text style={styles.EarnText}>
               {`${percentageCompleted}% completed. Earn`}

@@ -6,12 +6,16 @@ import { images } from '@utils'
 import {styles} from './target-details.styles'
 import { TargetProgressBar } from './components/target-progress-bar/target-progress-bar'
 import { TargetMilestone } from './components/target-milestone/target-milestone'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useRoute } from '@react-navigation/native'
 
 export enum MILESTONE_STATUS {
     COMPLETED = 'completed',
     IN_PROGRESS = 'inProgress',
     NOT_STARTED = 'notStarted'
+}
+
+type TargetDetailsProps = {
+    route: {params: {targetId: number | string}}
 }
 
 const data = {
@@ -56,8 +60,8 @@ const data = {
     "isExpired": true
 }
 
-export const TargetDetails = () => {
-
+export const TargetDetails = (props: TargetDetailsProps) => {
+    const {targetId = 0} = props.route.params
     const progressBarDimensions = useRef({width: 0, height: 0})
 
     const [milestoneHeight, setMilestoneHeight] = useState(0)
@@ -72,7 +76,7 @@ export const TargetDetails = () => {
     }
 
     const handleOnPress = () => {
-        navigation.navigate('ClaimedDetails')
+        navigation.navigate('ClaimedDetails', {targetId})
     }
     
     return(

@@ -1,17 +1,17 @@
-import { colors } from "@theme";
-import { StyleSheet } from "react-native";
+import { colors } from "@theme"
+import { StyleSheet } from "react-native"
 
 export const styles = StyleSheet.create({
-    Header: {
-        backgroundColor: 'transparent'
-    },
-    Container: {
-        flexGrow: 1,
-        backgroundColor: colors.palette.blue092
-    },
-    ExpiredTargetListContainer: {
-        flex: 1,
-        marginBottom: 16
-    }
+  Header: {
+    backgroundColor: 'transparent'
+  },
+  Container: {
+    flexGrow: 1,
+    backgroundColor: colors.palette.blue092
+  },
+  ExpiredTargetListContainer: {
+    flex: 1,
+    marginBottom: 16
+  }
 
 })

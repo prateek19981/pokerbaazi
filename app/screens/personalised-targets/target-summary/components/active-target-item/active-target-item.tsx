@@ -3,7 +3,7 @@ import {Text, View} from 'react-native'
 
 import { CustomImageBackground, CustomImage } from '@components'
 import { colors, fonts } from '@theme'
-import { addCommasToNumber, Device, getTimeLeft, images } from '@utils'
+import { addCommasToNumber, Device, fixedToDecimal, getTimeLeft, images } from '@utils'
 import {styles} from './active-target-item.styles'
 import { ProgressBar } from '../../../components/progress-bar'
 import { ActiveTargetDataType, MilestoneType } from '../../model'
@@ -20,7 +20,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
         milestones,
         expireOn
     } = targetData
-
+    
     const [milestoneProgress, setMilestoneProgress]  = useState(0)
     const [nextMilestoneData, setNextMilestoneData] = useState<MilestoneType>(null)
     const [coinsLeftToEarn, setCoinsLeftToEarn] = useState(0)
@@ -89,7 +89,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             case 'tournament':
                         return <PrizeView appendType={'tournament'} value={value} />
             case 'commission':
-                        return <PrizeView appendType={''} value={value} />
+                        return <PrizeView appendType={'Commission'} value={value} />
             default :
                         return <PrizeView appendType={''} value={value} />
         }
@@ -199,11 +199,11 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                         <ProgressBar progressPercentage={milestoneProgress} />
                         <View style={styles.ProgressContentContainer}>
                             <Text style={styles.EarnText}>
-                                {`${milestoneProgress}% completed. Earn`}
+                                {`${fixedToDecimal(milestoneProgress, 0 ,true)}% completed. Earn`}
                             </Text>
                             <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                             <Text style={styles.InProgressMoreCoinText}>
-                                {`${addCommasToNumber(coinsLeftToEarn)} more coins to win prize.`}
+                                {`${fixedToDecimal(addCommasToNumber(coinsLeftToEarn), 0 ,true)} more coins to win prize.`}
                             </Text>
                         </View>
                     </View>

@@ -154,6 +154,7 @@ import { GetClaimDetails } from '../api-invokes/get-claimed-details'
 import { PutTargetSeen } from '../api-invokes/put-target-seen'
 import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
 import { GetTargetDetails } from '../api-invokes/get-target-details'
+import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
 
 
 /**
@@ -1254,9 +1255,9 @@ export class Api {
     return new PutTargetSeen().invoke(params)
   }
   /*
-   * Get User target summary
-   */
-  static async getUserTargetSummary() {
-    return new GetUserTargetSummary().invoke()
+  * Get User expired targets
+  */
+  static async getExpiredTargets(params) {
+    return new GetExpiredTargets().invoke(params)
   }
 }
