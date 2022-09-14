@@ -5,7 +5,7 @@ import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-tab
 
 const MODAL_BORDER_RADIUS = 46
 const MODAL_MARGIN_HORIZONTAL = 8
-const MODAL_MARGIN_BOTTOM = 22
+const MODAL_MARGIN_BOTTOM = 16
 const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
 const MODAL_WIDTH = MODAL_MAX_WIDTH - (2 * MODAL_MARGIN_HORIZONTAL)
 const MODAL_HEIGHT = MODAL_WIDTH * 900 / 1456
@@ -203,10 +203,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LoaderContainer: {
     position: 'absolute',
     alignSelf: 'center',
+    alignItems: 'center',
     borderRadius: MODAL_BORDER_RADIUS,
     height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
-    marginHorizontal: MODAL_MARGIN_HORIZONTAL,
     marginBottom: MODAL_MARGIN_BOTTOM,
     backgroundColor: isDark ? colors.palette.black18 : colors.palette.white
   } as ViewStyle,

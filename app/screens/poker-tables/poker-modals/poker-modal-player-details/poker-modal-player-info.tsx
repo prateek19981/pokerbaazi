@@ -53,6 +53,10 @@ interface PlayerInfoRef {
 
 const formatStatsData = data => key => `${data[key] ?? 0}%`
 
+const PROGRESS_BAR_TIMING_CONFIG = {
+  duration: 300,
+}
+
 const statsInfo = [
   { title: 'VPIP', label: 'vpip' },
   { title: 'PFR', label: 'pfr' },
@@ -113,6 +117,10 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
         unfilledColor={colors.palette.black}
         width={progressWidth}
         height={7}
+        animated={true}
+        useNativeDriver={true}
+        animationType={'timing'}
+        animationConfig={PROGRESS_BAR_TIMING_CONFIG}
       />
       <View style={styles.OverlappedProgressView}>
         <RNProgress.Bar
@@ -120,6 +128,10 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
           color={colors.palette.blueE3}
           width={progress.wonShowDownProgress}
           height={5}
+          animated={true}
+          useNativeDriver={true}
+          animationType={'timing'}
+          animationConfig={PROGRESS_BAR_TIMING_CONFIG}
         />
       </View>
     </View>
