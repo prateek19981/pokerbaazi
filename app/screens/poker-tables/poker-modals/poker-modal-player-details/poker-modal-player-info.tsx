@@ -2,7 +2,7 @@ import React, { ForwardedRef, forwardRef, Fragment, memo, useEffect, useImperati
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity, CustomText, CustomTextInput } from '@components'
+import { IconAvatar, SwipeModal, CustomImage, CustomTouchableOpacity, CustomText, CustomTextInput } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, FlatList, formatDate, getAvatarIcon, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/allin-or-fold-circular-stats'
 import { EmojiPreset } from './poker-modal-player-details.presets'
 
-import { NO_OF_EMOJIS_PER_ROW, styles } from './poker-modal-player-details.styles'
+import { NO_OF_EMOJIS_PER_ROW, PROGRESS_WIDTH, styles } from './poker-modal-player-details.styles'
 import { POPUP_WIDTH } from '../constants'
 
 interface PlayerInfoProps {
@@ -53,10 +53,6 @@ interface PlayerInfoRef {
 
 const formatStatsData = data => key => `${data[key] ?? 0}%`
 
-const PROGRESS_BAR_TIMING_CONFIG = {
-  duration: 300,
-}
-
 const statsInfo = [
   { title: 'VPIP', label: 'vpip' },
   { title: 'PFR', label: 'pfr' },
@@ -96,44 +92,27 @@ interface ProgressBarRef {
 }
 
 const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<ProgressBarRef>) => {
-  const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })
-  const progressWidth = POPUP_WIDTH - 105
+  const wtsdProgress = useRef(null)
+  const wsdProgress = useRef(null)
   const updateShowDownProgress = useRef((data) => {
     const isData = Object.keys(data).length !== 0
-    setProgress({
-      wentToShowDownProgress: isData ? data.wtsd / 100 : 0,
-      wonShowDownProgress: isData ? data.wsd * (data.wtsd / 100) * progressWidth / 100 : 0
-    })
+    const wtsdWidth = isData && data.wtsd
+      ? data.wtsd * (PROGRESS_WIDTH / 100)
+      : 0
+    const wsdWidth = isData && data.wsd
+      ? (data.wsd * data.wtsd / 100) * (PROGRESS_WIDTH / 100)
+      : 0
+    wtsdProgress.current.setNativeProps({ width: wtsdWidth })
+    wsdProgress.current.setNativeProps({ width: wsdWidth })
   }).current
 
   useImperativeHandle(ref, () => ({ updateShowDownProgress }))
 
   return (
     <View>
-      <RNProgress.Bar
-        progress={progress.wentToShowDownProgress}
-        color={colors.palette.yellow42}
-        borderColor={colors.palette.black}
-        unfilledColor={colors.palette.black}
-        width={progressWidth}
-        height={7}
-        animated={true}
-        useNativeDriver={true}
-        animationType={'timing'}
-        animationConfig={PROGRESS_BAR_TIMING_CONFIG}
-      />
-      <View style={styles.OverlappedProgressView}>
-        <RNProgress.Bar
-          progress={1}
-          color={colors.palette.blueE3}
-          width={progress.wonShowDownProgress}
-          height={5}
-          animated={true}
-          useNativeDriver={true}
-          animationType={'timing'}
-          animationConfig={PROGRESS_BAR_TIMING_CONFIG}
-        />
-      </View>
+      <View style={styles.ShowDownProgressBackground} />
+      <View ref={wtsdProgress} style={[styles.OverlappedShowdownProgress, styles.WentToShowdownProgress]} />
+      <View ref={wsdProgress} style={[styles.OverlappedShowdownProgress, styles.WonAtShowdownProgress]} />
     </View>
   )
 }))

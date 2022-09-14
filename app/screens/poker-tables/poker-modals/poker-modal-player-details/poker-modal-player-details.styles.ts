@@ -3,6 +3,8 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { POPUP_WIDTH } from '../constants'
 
+export const PROGRESS_WIDTH = POPUP_WIDTH - 105
+
 export const NO_OF_EMOJIS_PER_ROW = 4
 const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
 const EMOJI_WIDTH_HEIGHT = (
@@ -126,9 +128,27 @@ export const styles = StyleSheet.create({
     color: colors.palette.black2EE6
   } as ViewStyle,
 
-  OverlappedProgressView: {
+  ShowDownProgressBackground: {
+    width: PROGRESS_WIDTH,
+    height: 8,
+    backgroundColor: colors.palette.black,
+    borderRadius: 100,
+  } as ViewStyle,
+
+  OverlappedShowdownProgress: {
     position: 'absolute',
     top: 1,
+    height: 6,
+    borderRadius: 100,
+    width: 0,
+  } as ViewStyle,
+
+  WentToShowdownProgress: {
+    backgroundColor: colors.palette.yellow42,
+  } as ViewStyle,
+
+  WonAtShowdownProgress: {
+    backgroundColor: colors.palette.blueE3,
   } as ViewStyle,
 
   CenteredAligned: {
