@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
 
   TableTabs: {
     position: 'absolute',
-    top: 7 * Device.tableScale + (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight * Device.tableScale) : Device.insetTop),
+    top: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 6,
     left: 55,
     right: 55,
     flexDirection: 'row',

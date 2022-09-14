@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -7,7 +7,9 @@ export const styles = StyleSheet.create({
   TableTabs: {
     flexDirection: 'row',
     justifyContent: 'center',
-    top: -4,
+    height: 42,
+    top: 0,
+    alignItems: 'center'
   },
   Button: {
     flex: 1,
@@ -17,19 +19,20 @@ export const styles = StyleSheet.create({
     height: '100%',
   },
   PokerTableTabsButton: {
-    width: 80 * Device.tableScale,
-    height: 34 * Device.tableScale,
+    width: 80,
+    height: 34,
     justifyContent: 'center',
-    marginStart: 3 * Device.tableScale,
+    marginStart: Device.screenWidth * 0.012,
+    marginHorizontal: Device.screenWidth * 0.006,
   },
 
   JoinSimilarTableTabButton: {
     position: 'absolute',
-    width: 80 * Device.tableScale,
-    height: 34 * Device.tableScale,
+    width: 80,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
-    right: 0,
+    right: 3,
     elevation: 100,
   },
   JoinSimilarSubContainer: {
@@ -46,7 +49,7 @@ export const styles = StyleSheet.create({
 
   PokerTableTabsButtonTitle: {
     color: colors.palette.whiteFF,
-    fontSize: 12 * Device.tableScale,
+    fontSize: 14,
     includeFontPadding: false,
     position: 'absolute',
     width: '100%',
@@ -75,7 +78,7 @@ export const styles = StyleSheet.create({
 
   Exclamation: {
     color: colors.palette.whiteFF,
-    fontSize: 13 * Device.tableScale,
+    fontSize: 13,
     fontFamily: fonts.regular,
     textAlign: 'center',
     includeFontPadding: false
@@ -83,10 +86,10 @@ export const styles = StyleSheet.create({
 
   UserTurnNotification: {
     position: 'absolute',
-    width: 19 * Device.tableScale,
-    height: 19 * Device.tableScale,
-    top: -5 * Device.tableScale,
-    right: -5 * Device.tableScale,
+    width: 20,
+    height: 20,
+    top: -6,
+    right: -6,
     backgroundColor: colors.palette.redCC0,
     borderRadius: 500,
     justifyContent: 'center',

@@ -5,13 +5,13 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   TableRemoveChipsButton: {
-    height: 40 * Device.tableScale,
-    width: 40 * Device.tableScale,
+    height: 44,
+    width: 44,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + (62 * Device.tableScale),
-    left: 10 * Device.tableScale,
+    top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 60,
+    left: 10,
     zIndex: Z_INDEX_BLOCKS.TOP_UP,
   } as ViewStyle,
 

@@ -59,16 +59,16 @@ export const styles = StyleSheet.create({
 
   DailyEarningsText: {
     color: colors.palette.blue04,
-    fontSize: 14,
+    fontSize: 13,
     lineHeight: 24,
     fontWeight: '500',
-    marginLeft: 3.5,
+    marginLeft: 2,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   DailyEarningsIcon: {
-    width: 20,
-    height: 14.4
+    width: 16,
+    height: 11.5
   },
 
   DailyEarningsContainer: {
@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 12,
     borderRadius: 4,
-    paddingHorizontal: 8,
+    paddingHorizontal: 4,
     backgroundColor: colors.palette.blueDCF
   },
 
@@ -93,6 +93,13 @@ export const styles = StyleSheet.create({
   TitleText: {
     fontSize: 14,
     fontWeight: '500',
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.white
+  } as TextStyle,
+
+  TitleTextSub: {
+    fontSize: 10,
     lineHeight: 17,
     fontFamily: fonts.regular,
     color: colors.palette.white
@@ -123,8 +130,8 @@ export const styles = StyleSheet.create({
   },
 
   WinningHeaderIcon: {
-    width: 34,
-    height: 34
+    width: 30,
+    height: 30
   },
 
   NoWinningSubTitleText: {

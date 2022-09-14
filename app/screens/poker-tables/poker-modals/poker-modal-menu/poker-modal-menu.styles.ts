@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    paddingTop: Device.insetTop ? Device.insetTop : StatusBar.currentHeight,
+    paddingTop: Device.insetTop || 12,
     height: '100%',
     backgroundColor: colors.palette.green29,
     // paddingBottom: Device.insetBottom,

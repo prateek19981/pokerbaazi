@@ -52,7 +52,10 @@ const TitleContainer = (props:any) => {
   if (leaderboardType === 'LEADERBOARD_WINNINGS') {
     return (
       <View style={styles.WinningTitleContainer}>
-        <CustomText style={styles.TitleText}>{dailyLbWinnings ? `Today's Leaderboard Winnings` : `Lifetime Leaderboard Winnings`}</CustomText>
+        <CustomText style={styles.TitleText}>
+          Leaderboard Winnings
+          <CustomText style={styles.TitleTextSub}>{dailyLbWinnings ? ` (Today)` : ` (Lifetime)`}</CustomText>
+        </CustomText>
         <View style={{ flexDirection: 'row' }}>
           <CustomText style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
           <SectionRedirection fill={colors.palette.white} width={12}/>
