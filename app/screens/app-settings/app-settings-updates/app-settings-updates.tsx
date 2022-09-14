@@ -26,7 +26,7 @@ export const AppSettingsUpdates: FunctionComponent<AppSettingsUpdatesProps> = ()
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader containerStyle={styles.HeaderContainer} title={'App Updates'} titleColor={colors.headerTitleColor} isModal={true}/>
+      <ScreenHeader containerStyle={styles.HeaderContainer} title={'App Updates'} titleColor={colors.inverseBlackWhiteColor} isModal={true} backButtonColor={colors.inverseBlackWhiteColor}/>
       <View style={styles.ContentContainer}>
         <AppUpdater ref={appUpdaterRef} type={'screen'} />
       </View>

@@ -16,7 +16,8 @@ export const AppStateModel = types
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
-    showHowToUnlockFtd: types.optional(types.boolean, true)
+    showHowToUnlockFtd: types.optional(types.boolean, true),
+    isBottom: types.optional(types.boolean, false),
   })
   .volatile(() => ({
     isSplashVisible: true,
@@ -77,6 +78,9 @@ export const AppStateModel = types
           screenName: self.rootStore?.NavigationState.currentRouteName
         }
       )
+    },
+    toggleTabType: () => {
+      self.isBottom = !self.isBottom
     },
     hideHowToUnlockFtdBonus: () => {
       self.showHowToUnlockFtd = false

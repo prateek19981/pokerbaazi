@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt } from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { ChatBot, Logger, Sentry, SfsConnector } from '@services'
 import { config } from '@config'
@@ -44,7 +44,6 @@ const authInstance = () => ({
   totalPlayers: 0,
   totalTournaments: 0,
   userPromoBalance: 0,
-  isLoginError: false,
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
@@ -53,7 +52,7 @@ const authInstance = () => ({
 
 const authViews = (self) => ({
   get avatarImage() {
-    return 'avatar-' + self.avatarId
+    return getAvatarIcon(self.avatarId, self.rootStore)
   },
   get user() {
     return getFirebaseInstance()?.auth()?.currentUser
@@ -131,19 +130,6 @@ const authSessionActions = (self) => ({
       }
     }
     return { success: false }
-  }),
-
-  onFailure: flow(function*(error:string) {
-    yield self.reset(true, false)
-    yield signOutFirebase()
-    yield self.clearUserSession()
-
-    self.rootStore.ToasterStore.showSnackbar({
-      status: SnackbarStatus.ERROR,
-      error,
-    }, { priority: ToasterPriority.HIGH })
-    self.isLoginError = true
-
   }),
 
   updateTotalPlayersCount: flow(function* (totalPlayersData) {
@@ -363,7 +349,6 @@ const authSessionActions = (self) => ({
               } catch (err) {
                 Sentry.log(`Lobby connection failed: ${err}`)
                 lobbyConnector && lobbyConnector.disconnect()
-                // self.onFailure('authApi.lobbyConnectionFailed')
                 return { success: false, message: translate('authApi.lobbyConnectionFailed') }
               }
 
@@ -378,12 +363,10 @@ const authSessionActions = (self) => ({
                   Sentry.addBreadcrumb(`Got user info from lobby for user : ${gameUserId}, response : ${JSON.stringify(userInfo)} `)
                 } else {
                   Sentry.log(`Get user info failed for user: ${gameUserId}, error: Failed to fetch user info`)
-                  // self.onFailure('authApi.getUserInfoFailed')
                   return { success: false, message: translate('authApi.getUserInfoFailed') }
                 }
               } catch (error) {
                 Sentry.log(`Get user info failed for user: ${gameUserId}, error: ${error}`)
-                // self.onFailure('authApi.getUserInfoFailed')
                 return { success: false, message: translate('authApi.getUserInfoFailed') }
               }
 
@@ -391,7 +374,7 @@ const authSessionActions = (self) => ({
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = getAvatarId(userSessionData?.['user_details']?.['avatar_id'])
+              self.avatarId = Number(userSessionData?.['user_details']?.['avatar_id'])
               // self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
@@ -472,7 +455,6 @@ const authSessionActions = (self) => ({
   }),
 
   onLoginError: flow(function* () {
-    self.isLoginError = false
     self.isLoggedIn = false
     self.isGameLoggedIn = false
   }),

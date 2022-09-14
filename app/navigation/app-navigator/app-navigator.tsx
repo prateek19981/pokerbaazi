@@ -47,7 +47,6 @@ export const canExit = (route: string) => exitRoutes.includes(route)
 const lightBlurType = Device.isIOS ? "xlight" : "light"
 const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
-const MainTabs = createMaterialTopTabNavigator()
 const MainTabsScreenOptions = {
   lazy: false,
   headerShown: false,
@@ -648,10 +647,12 @@ const MainStackNavigator = observer((props) => {
     backgroundColor: colors.headerColor
   }
 
+  const MainTabs = store.AppStateStore.isBottom ? createBottomTabNavigator() : createMaterialTopTabNavigator()
+
   return (
     <MainTabs.Navigator
       screenOptions={MainTabsScreenOptions}
-      // detachInactiveScreens={false}
+      detachInactiveScreens={false}
       backBehavior={'history'}
       tabBar={() => null}
       sceneContainerStyle={SceneContainerStyle}

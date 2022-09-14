@@ -1,6 +1,6 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getAvatarId, getQueryString } from '@utils'
+import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
@@ -36,7 +36,7 @@ export class GetWinners implements BaseApiHandler {
         winners: item.winners.map(item => {
           return {
             amount: item.amount,
-            image: getAvatarId(item.image),
+            image: Number(item.image),
             rank: item.rank,
             userName: item.username,
             winnerId: item.winner_id,

@@ -117,10 +117,10 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     const version = item.version?.split('+')[0] || '9.9.9'
     const isHard = (item.version?.split('+')[1] || '')?.split('.')[1] === 'hard'
     const isForce = (item.version?.split('+')[1] || '')?.split('.')[2] === 'force'
-    const versionText = `${version}`
-    const versionTextDebug = `${version} - (${isHard ? 'Hard' : 'Soft'}, ${isForce ? 'Forced' : 'Non-Forced'})`
+    const versionText = `Version ${version}`
+    const versionTextDebug = `Version ${version} - (${isHard ? 'Hard' : 'Soft'}, ${isForce ? 'Forced' : 'Non-Forced'})`
     return (
-      <>
+      <View style={styles.ChangeLogContainer}>
         <CustomText style={styles.TextVersion}>{showDebugVersion ? versionTextDebug : versionText}</CustomText>
         {
           item?.changes?.map((change, i) => (
@@ -130,7 +130,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
             </View>
           ))
         }
-      </>)
+      </View>)
   }, [updateInfo?.promo, showDebugVersion, isDark])
 
   const EmptyChangeLogItem = useMemo(() => {
@@ -147,7 +147,8 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
         <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
           <LottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay loop />
         </CustomTouchableOpacity>
-        <CustomText style={styles.VersionChangelogTitle}>Version Changelog (Current Version - {getPackVersion()})</CustomText>
+        <CustomText style={styles.VersionChangelogTitle}>What's New</CustomText>
+        <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {getPackVersion()})</CustomText>
       </>
     )
   }, [isDark])
@@ -198,9 +199,9 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
   }
 
   return (
-    <View style={styles.UpdateDialogContainer}>
+    <View style={[styles.UpdateDialogContainer, type === 'modal' && styles.UpdateDialogContainerModal]}>
       {type === 'modal' && (
-        <CustomText style={styles.UpdateDialogTitle}>Upgrading you to an all-new poker experience...</CustomText>
+        <CustomText style={styles.UpdateDialogTitle}>New Update Available</CustomText>
       )}
       <ChangeLog
         styles={styles}

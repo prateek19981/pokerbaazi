@@ -55,7 +55,7 @@ const TitleContainer = (props:any) => {
         <CustomText style={styles.TitleText}>{dailyLbWinnings ? `Today's Leaderboard Winnings` : `Lifetime Leaderboard Winnings`}</CustomText>
         <View style={{ flexDirection: 'row' }}>
           <CustomText style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-          <SectionRedirection fill={colors.palette.white} width={20}/>
+          <SectionRedirection fill={colors.palette.white} width={12}/>
         </View>
       </View>
     )

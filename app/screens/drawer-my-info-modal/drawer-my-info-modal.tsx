@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -26,6 +26,11 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
 
   const { isUpdatingProfileDetails } = store.UserStore
   const authDetails = store.AuthStore
+  const disabledAvatars = store.AppStaticConfigStore.userAvatarConfig.disabledAvatars
+
+  const availableIcons = useMemo(() => {
+    return Object.keys(icons).filter(iconKey => !disabledAvatars.length || !disabledAvatars.includes(Number(iconKey.replace('image_avatar_', ''))))
+  }, [disabledAvatars])
 
   const onBackButtonPress = () => {
     goBackRoute && navigation.goBack()
@@ -87,7 +92,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
       <ScreenHeader title={'Select Avatar'} leftComponent={getLeftComponent()} onBackButtonPress={onBackButtonPress}/>
       {isUpdatingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       <ScrollView contentContainerStyle={styles.IconContainer} style={styles.IconContentContainer}>
-        {Object.keys(icons).map((icon) => (
+        {availableIcons.map((icon) => (
           <CustomTouchableOpacity
             key={icon}
             style={styles.Icon}

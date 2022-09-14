@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomShimmerPlaceholder, CustomText, HeaderAddCashButton, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, getAvatarIcon, images } from '@utils'
 import { useTheme } from '@theme'
 import { config } from '@config'
 
@@ -142,7 +142,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                         {item.userName}
                       </CustomText>
                       <View>
-                        <IconAvatar icon={'avatar-' + item.image} style={styles.Avatar} />
+                        <IconAvatar icon={getAvatarIcon(item.image, store)} style={styles.Avatar} />
                       </View>
                     </View>
 

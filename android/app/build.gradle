@@ -331,10 +331,10 @@ android {
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-      debuggable true
+      debuggable false
       applicationIdSuffix ".pokerbaazi.new"
       signingConfig signingConfigs.release
-      minifyEnabled false
+      minifyEnabled enableProguardInReleaseBuilds
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
       buildConfigField 'String', 'MODE', '"prod"'
       buildConfigField 'String', 'BUILD_TYPE', '"staging"'

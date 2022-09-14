@@ -10,6 +10,7 @@ export const styles = StyleSheet.create({
   ImageBgContentContainer: {
     flexDirection: 'row',
     padding: 12,
+    paddingHorizontal: 8,
     width: '100%',
     alignContent: 'center',
     alignItems: 'center',
@@ -66,8 +67,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   DailyEarningsIcon: {
-    width: 27,
-    height: 19.5
+    width: 20,
+    height: 14.4
   },
 
   DailyEarningsContainer: {
@@ -85,6 +86,7 @@ export const styles = StyleSheet.create({
     lineHeight: 12,
     color: colors.palette.white,
     marginTop: 8,
+    marginRight: 2,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -121,8 +123,8 @@ export const styles = StyleSheet.create({
   },
 
   WinningHeaderIcon: {
-    width: 56,
-    height: 54
+    width: 34,
+    height: 34
   },
 
   NoWinningSubTitleText: {

@@ -6,6 +6,7 @@ import { View } from 'react-native'
 import { HomeScreenSectionItem } from '../home-screen-section-item/home-screen-section-item'
 import { useTheme } from '@theme'
 import { makeStyles } from './home-screen-section-body.styles'
+import { Device } from '@utils'
 
 export interface HomeScreenSectionBodyProps {
   section: any
@@ -58,9 +59,13 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
         />
       )
     } else {
-      const width = `${100 / (section.itemsPerRow || 1)}%`
+      let itemsPerRow = section.itemsPerRow
+      if (Device.screenWidth > 500) {
+        itemsPerRow = itemsPerRow + 1
+      }
+      const width = `${100 / (itemsPerRow || 1)}%`
       return (
-        <View style={styles.SectionBannersScrollableVerticalView}>
+        <View style={[styles.SectionBannersScrollableVerticalView, section.itemsPerRow === 1 && { justifyContent: 'center' }]}>
           {section?.items?.map((item, index) => {
             return (
               <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>

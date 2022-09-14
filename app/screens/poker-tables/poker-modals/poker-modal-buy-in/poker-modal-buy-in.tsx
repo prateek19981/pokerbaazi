@@ -362,6 +362,7 @@ const PokerModalBuyInComponent = memo(
                   value={+buyInData.sliderContent}
                   onValueChange={setSliderValue}
                   debounceDelay={0}
+                  containerStyle={styles.SliderStyle}
                 />
               </View>
               <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
