@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
 import { useKeepAwake } from 'expo-keep-awake'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, Toaster } from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
@@ -30,10 +30,11 @@ import {
 import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 
-import { LoginErrorModal } from './components/error-login'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 ReactScreens.enableScreens()
+const GestureRootViewStyle = { flex: 1 }
 
 const APP_VERSION_KEY = 'APP_VERSION'
 
@@ -50,15 +51,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const appNavRef = useRef<NavigationContainerRef<any>>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
-  const screenshotShareModalRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
-  const loginErrorModalRef = useRef(null)
 
   let store = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
   const isLoggedIn = !!store?.AuthStore?.isLoggedIn
-  const isLoginError = !!store?.AuthStore?.isLoginError
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -266,15 +264,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   useEffect(() => {
-    if (isLoginError) {
-      loginErrorModalRef.current?.show()
-    } else {
-      loginErrorModalRef.current?.hide()
-    }
-
-  }, [isLoginError])
-
-  useEffect(() => {
     (async () => {
       setSentryUserData(isLoggedIn)
 
@@ -322,23 +311,23 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     const initialState = store.initialNavState()
 
     return (
-      <AppearanceProvider>
-        <RootStoreProvider value={store}>
-          <CustomThemeProvider>
-            <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
-                <RootNavigator />
-              </NavigationContainer>
-              <Toaster />
-              <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
-              <NetworkLogs/>
-              <LoginErrorModal ref={loginErrorModalRef} />
-              <ScreenshotShareModal ref={screenshotShareModalRef} />
-              <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
-            </CustomSafeAreaAssets.SafeAreaProvider>
-          </CustomThemeProvider>
-        </RootStoreProvider>
-      </AppearanceProvider>
+      <GestureHandlerRootView style={GestureRootViewStyle}>
+        <AppearanceProvider>
+          <RootStoreProvider value={store}>
+            <CustomThemeProvider>
+              <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
+                <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+                  <RootNavigator />
+                </NavigationContainer>
+                <Toaster />
+                <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+                <NetworkLogs />
+                <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
+              </CustomSafeAreaAssets.SafeAreaProvider>
+            </CustomThemeProvider>
+          </RootStoreProvider>
+        </AppearanceProvider>
+      </GestureHandlerRootView>
     )
 
   }, [canRenderApp])

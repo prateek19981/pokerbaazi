@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, images } from '@utils'
+import { codePush, deeplinkNavigate, Device, images } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
 import { LOBBY_ID, SnackbarStatus } from '@constants'
 
@@ -76,6 +76,11 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
+  const onPressSwitchTabs = () => {
+    store?.AppStateStore?.toggleTabType()
+    codePush.default.restartApp(false)
+  }
+
   const toggleUAT = () => {
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
@@ -94,6 +99,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
   } else {
     return (
       <>
+        <CustomTouchableOpacity style={styles.Button} onPress={onPressSwitchTabs}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>{store?.AppStateStore?.isBottom ? 'Change To Top Tab' : 'Change To Bottom Tab'}</CustomText>
+        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressMoM3}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{store?.AppStateStore?.isM0M3User ? 'View Normal Journey' : 'View M0-M3 Journey'}</CustomText>
