@@ -117,44 +117,46 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
             return
           }
 
-          const FLOP_DEAL_DELAY = (DURATION.OPEN_CARDS_MOVE * 0.3)
+          const flopDealDelay = (DURATION.OPEN_CARDS_MOVE * 0.3)
+          const flopConfig = { delay: flopDealDelay * cardRef.index, duration: DURATION.OPEN_CARDS_MOVE }
 
           switch (cardRef.type) {
 
             case CardOpenAnimationType.Flop:
-
-              // eslint-disable-next-line no-case-declarations
-              const move = { delay: FLOP_DEAL_DELAY * cardRef.index, duration: DURATION.OPEN_CARDS_MOVE }
               await Promise.all([
                 cardRef.setFlip(true, false),
-                cardRef.setVisibility(true, move),
-                cardRef.setPosition({ x: firstX, y }, move),
-                cardRef.setShadow(1, enableElevation, move),
-                cardRef.setScale(1, move),
-                cardRef.setShadow(0.5, enableElevation, move),
+                cardRef.setVisibility(true, flopConfig),
+                cardRef.setPosition({ x: firstX, y }, flopConfig),
+                cardRef.setShadow(1, enableElevation, flopConfig),
+                cardRef.setScale(1, flopConfig),
+                cardRef.setShadow(0.5, enableElevation, flopConfig),
               ])
 
-              await delay((FLOP_DEAL_DELAY * 3) - move.delay)
+              await delay((flopDealDelay * 3) - flopConfig.delay)
 
               await Promise.all([
-                cardRef.setPosition({ x: firstX + (((width / 2) + (cardRef.rit ? 1.5 : 0)) * cardRef.index), y }, { duration: DURATION.OPEN_CARDS_DROP }),
-                delay(DURATION.OPEN_CARDS_DROP)
+                cardRef.setPosition(
+                  { x: firstX + (((width / 2) + (cardRef.rit ? 1.5 : 0)) * cardRef.index), y },
+                  { duration: DURATION.OPEN_CARDS_DROP * 0.5 }
+                ),
+                delay(DURATION.OPEN_CARDS_DROP * 0.5)
               ])
 
-              await delay((DURATION.OPEN_CARDS_MOVE / 2) * cardRef.index)
+              await delay((DURATION.OPEN_CARDS_MOVE * 0.2) * cardRef.index)
+
               await Promise.all([
-                cardRef.setFlip(false, { duration: (DURATION.OPEN_CARDS_MOVE) }),
-                cardRef.setPosition({ x, y }, { duration: (DURATION.OPEN_CARDS_MOVE) })
+                cardRef.setFlip(false, { duration: (DURATION.OPEN_CARDS_FLIP) }),
+                cardRef.setPosition({ x, y }, { duration: (DURATION.OPEN_CARDS_FLIP) })
               ])
 
               break
 
             case CardOpenAnimationType.Turn:
-              await cardRef.setShadow(1, false)
               await Promise.all([
+                cardRef.setShadow(1, false),
                 cardRef.setFlip(true, false),
-                cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_MOVE }),
-                cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_MOVE * 0.8 }),
+                cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_MOVE * 0.8 }),
               ])
               await Promise.all([
                 cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_OPEN }),

@@ -32,7 +32,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
 
     const active = interpolate(timeline.value + collectProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
     const rotate = (1 - active) * 60
-    const opacity = interpolate(active, [0, 0.001, 0.99, 1], position.value.reverse ? [0, 1, 0, 0] : [0, 1, 0, 0])
+    const opacity = interpolate(active, [0, 0.05, 0.95, 1], position.value.reverse ? [0, 1, 0, 0] : [0, 1, 0, 0])
     const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
     const translateY = interpolate(active, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
 
