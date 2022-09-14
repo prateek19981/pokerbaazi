@@ -9,6 +9,7 @@ const MODAL_MARGIN_HORIZONTAL = 8
 const MODAL_MARGIN_BOTTOM = 16
 const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
 const MODAL_WIDTH = MODAL_MAX_WIDTH - (2 * MODAL_MARGIN_HORIZONTAL)
+const SLIDER_WIDTH = MODAL_WIDTH - 40
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddCashProgressContainer: {
@@ -49,7 +50,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BuyInLabelContainer: {
     flexDirection: 'row',
-    width: Math.min(350, Device.screenWidth - 12),
+    width: SLIDER_WIDTH - 20,
     marginTop: 5,
     alignSelf: 'center',
     justifyContent: 'space-between',
@@ -85,6 +86,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: '100%',
     justifyContent: 'center',
     paddingHorizontal: 20,
+  } as ViewStyle,
+
+  SliderStyle: {
+    width: SLIDER_WIDTH,
   } as ViewStyle,
 
   SmallText: {

@@ -72,9 +72,13 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   let marginHorizontalMultiple = 2
   let marginBottomFinal = 16
   let marginRightFinal = section.marginRight
+  let itemsPerRow = section.itemsPerRow
+  if (Device.screenWidth > 500) {
+    itemsPerRow = itemsPerRow + 1
+  }
   if (!section.isHorizontal) {
-    marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
-    width = (Device.screenWidth - screenMargin * marginHorizontalMultiple) / section.itemsPerRow
+    marginHorizontalMultiple = marginHorizontalMultiple + (itemsPerRow - 1)
+    width = (Device.screenWidth - screenMargin * marginHorizontalMultiple) / itemsPerRow
     if (section.forceDimensionsOverride && width > section.itemWidth) width = section.itemWidth
     height = (width * section.itemHeight) / section.itemWidth
     marginBottomFinal = section.marginBottom

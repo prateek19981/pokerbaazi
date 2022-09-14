@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionMainTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontFamily: fonts.medium,
   } as TextStyle,
 

@@ -17,7 +17,7 @@ const arrFilters = [
   // { title: 'Heads Up', key: 'headsUp' },
   { title: '🔥 Turbo Tables', key: 'turbo' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
-  { title: 'Hide Full Tables', key: 'hideFullTables' }
+  { title: 'Hide Full', key: 'hideFullTables' }
 ]
 
 const ITEM_HEIGHT = 65

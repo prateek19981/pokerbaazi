@@ -257,6 +257,7 @@ const ZoomModalBuyInComponent = memo(
                     debounceDelay={0}
                     sliderMax={buyInData.maxBuyIn}
                     sliderMin={buyInData.minBuyIn}
+                    containerStyle={styles.SliderStyle}
                   />
                 </View>
                 <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>

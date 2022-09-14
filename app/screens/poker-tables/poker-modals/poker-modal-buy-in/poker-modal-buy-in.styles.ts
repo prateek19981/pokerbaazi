@@ -3,6 +3,8 @@ import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
 
+const SLIDER_WIDTH = Device.screenWidth - 40
+
 export const styles = StyleSheet.create({
 
   AddCashProgressContainer: {
@@ -102,7 +104,7 @@ export const styles = StyleSheet.create({
 
   BuyInLabelContainer: {
     flexDirection: 'row',
-    width: Math.min(350, Device.screenWidth - 12),
+    width: SLIDER_WIDTH - 20,
     marginTop: 5,
     alignSelf: 'center',
     justifyContent: 'space-between',
@@ -194,6 +196,10 @@ export const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'center',
     paddingHorizontal: 20
+  } as ViewStyle,
+
+  SliderStyle: {
+    width: SLIDER_WIDTH,
   } as ViewStyle,
 
   SmallText: {
