@@ -117,7 +117,7 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         width: 182,
         borderRadius: 4,
-        backgroundColor: colors.palette.blue0B3
+        backgroundColor: colors.palette.purple401
     },
     ProgressContainer: {
         marginTop: 13.64

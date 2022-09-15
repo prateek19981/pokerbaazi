@@ -28,14 +28,14 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
     const getCoinProgress = () => {
         const eligibleCoins = totalCoinsEarned - totalCoinsConsumed;
         let tempMilestoneProgress = 0, tempCoinsLeftToEarn = 0
-        const getNextMilestoneData = eligibleCoins ? milestones.find(item => item.coins > eligibleCoins) : null
+        const getNextMilestoneData = eligibleCoins ? milestones.find(item => item.coins > eligibleCoins) || milestones[milestones.length - 1] : null
         if(getNextMilestoneData?.coins) {
             const {coins = 0} = getNextMilestoneData
             tempMilestoneProgress = coins ? (100 * eligibleCoins)/coins : 0
             tempCoinsLeftToEarn = coins - eligibleCoins
         }
         setNextMilestoneData(getNextMilestoneData)
-        setMilestoneProgress(tempMilestoneProgress)
+        setMilestoneProgress(tempMilestoneProgress < 100 ? tempMilestoneProgress : 100)
         setCoinsLeftToEarn(tempCoinsLeftToEarn)
     }
 
@@ -78,6 +78,9 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
     )
 
     const getPrizeView = (key: string, value: number | string) => {
+        if(key === 'tournament_start_date') {
+            return <View />
+        }
         if(!value) {
             return <View />
         }
@@ -199,12 +202,21 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                         <ProgressBar progressPercentage={milestoneProgress} />
                         <View style={styles.ProgressContentContainer}>
                             <Text style={styles.EarnText}>
-                                {`${fixedToDecimal(milestoneProgress, 0 ,true)}% completed. Earn`}
+                                {`${fixedToDecimal(milestoneProgress, 0 ,true)}% completed.`}
                             </Text>
-                            <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
-                            <Text style={styles.InProgressMoreCoinText}>
-                                {`${fixedToDecimal(addCommasToNumber(coinsLeftToEarn), 0 ,true)} more coins to win prize.`}
-                            </Text>
+                            {
+                                milestoneProgress < 100 ? 
+                                <View style={{
+                                    flexDirection: 'row',
+                                    marginLeft: 1
+                                }}>
+                                    <Text style={styles.EarnText}>Earn</Text>
+                                    <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+                                    <Text style={styles.InProgressMoreCoinText}>
+                                        {`${fixedToDecimal(addCommasToNumber(coinsLeftToEarn), 0 ,true)} more coins to win prize.`}
+                                    </Text>
+                                </View> : null
+                            }
                         </View>
                     </View>
                 </CustomImageBackground>

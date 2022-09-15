@@ -82,13 +82,13 @@ export const styles = StyleSheet.create({
     },
     ContentContainer: {
         flex: 1,
-        marginTop: 15,
+        marginBottom: 50
     },
     ProgressContainer: {
         flexDirection: 'row',
     },
     MilestoneContainer: {
-        marginTop: 80,
+        // marginTop: 80,
         marginLeft: 4
     },
     TermsConditionsContainer: {
@@ -97,8 +97,8 @@ export const styles = StyleSheet.create({
         left: 16,
         right: 16,
         bottom: 34,
-        position: 'absolute',
-        alignSelf: 'flex-end',
+        // position: 'absolute',
+        // alignSelf: 'flex-end',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -137,5 +137,19 @@ export const styles = StyleSheet.create({
         paddingBottom: 6,
         borderBottomColor: colors.palette.white,
         alignItems: 'center'
-    }
+    },
+    ProgressHead: {
+        width: 42,
+        height: 56,
+        alignItems: 'center',
+        paddingVertical: 5,
+        zIndex: 4,
+        marginTop: 30,
+        marginLeft: 16,
+        top: 10
+    },
+    UserAvatar: {
+        height: 28,
+        width: 28,
+    },
 })
