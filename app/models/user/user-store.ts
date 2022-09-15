@@ -54,7 +54,7 @@ const userActions = self => ({
     }
     if (personalisedTargets) {      
       self.personalisedTargets = personalisedTargets
-      const activeTarget = personalisedTargets.activeTargets?.find((target) => target.isSeen)
+      const activeTarget = personalisedTargets.activeTargets?.find((target) => !target.isSeen)
       if (activeTarget) {
         self.personalisedTargetModalData = activeTarget
         self.isPersonalisedTargetModalSeen = activeTarget.isSeen

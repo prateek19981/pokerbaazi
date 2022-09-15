@@ -15,6 +15,9 @@ export const makeStyles = (colors: any, isDark: boolean) => {
     },
     HeaderStyle: {
       backgroundColor: colors.headerColor,
-    }
+    },
+    ActivityIndicator: {
+      marginVertical: 20
+    } as ViewStyle,
   })
 }

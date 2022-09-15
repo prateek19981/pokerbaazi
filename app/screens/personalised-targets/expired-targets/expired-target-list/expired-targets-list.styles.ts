@@ -1,5 +1,5 @@
 import { colors } from "@theme"
-import { StyleSheet } from "react-native"
+import { StyleSheet, ViewStyle } from "react-native"
 
 export const styles = StyleSheet.create({
   Header: {
@@ -12,6 +12,9 @@ export const styles = StyleSheet.create({
   ExpiredTargetListContainer: {
     flex: 1,
     marginBottom: 16
-  }
+  }, 
+  ActivityIndicator: {
+    marginVertical: 20
+  } as ViewStyle,
 
 })

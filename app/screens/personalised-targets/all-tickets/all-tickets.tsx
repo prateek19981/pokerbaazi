@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { View, FlatList, RefreshControl } from 'react-native'
+import { View, FlatList, RefreshControl, ActivityIndicator } from 'react-native'
 import { useTheme } from '@theme'
 import { makeStyles } from './all-tickets.styles'
 import { ScreenHeader, LoadProgress, GenericErrorLottie } from '@components'
@@ -16,7 +16,9 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { personalisedTargetTickets = {} } = store.UserTicketsStore
+  const { personalisedTargetTickets = {}, totalRecords = 0, getPersonalisedTargetTickets } = store.UserTicketsStore
+  const [pageNum, setPageNum] = useState(INITIAL_PAGE_NUM)
+  const [isLoadingFromBottom, setisLoadingFromBottom] = useState(false)
 
   const screenId = 'AllTickets'
   const { tickets = {} } = personalisedTargetTickets
@@ -34,9 +36,27 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
 
   const onRefresh = async () => {
     setIsRefreshing(true)
-    await store.UserTicketsStore.getPersonalisedTargetTickets(screenId, 'past', 'personalized_target')
+    await store.UserTicketsStore.getPersonalisedTargetTickets(screenId, 'past', 'personalized_target', 0)
     setIsRefreshing(false)
   }
+
+  const onEndReached = async () => {
+    if (isLoadingFromBottom || totalRecords < RECORD_LIMIT * (pageNum + 1)) return
+    setisLoadingFromBottom(true)
+    await getPersonalisedTargetTickets(screenId, 'past', 'personalized_target', pageNum + 1)
+    setPageNum(pageNum + 1)
+    setisLoadingFromBottom(false)
+  }
+
+  const listFooterComponent = () =>
+    isLoadingFromBottom ? (
+      <ActivityIndicator
+        style={styles.ActivityIndicator}
+        hidesWhenStopped={true}
+        color={colors.palette.white}
+        size="large"
+      />
+    ) : null
 
   const Item = ({ name, ticketDate }) => (
     <TicketStub ticketHeader={name} ticketDate={ticketDate.split(',')[0]} ticketTime={ticketDate.split(',')[1]} />
@@ -65,6 +85,13 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
                   keyExtractor={(item, index) => `RenderItem${index}`}
                   showsVerticalScrollIndicator={false}
                   showsHorizontalScrollIndicator={false}
+                  refreshing={isRefreshing}
+                  refreshControl={
+                    <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />
+                  }
+                  onEndReached={onEndReached}
+                  onEndReachedThreshold={0.5}
+                  ListFooterComponent={listFooterComponent}
                 />
                 :
                 <GenericErrorLottie

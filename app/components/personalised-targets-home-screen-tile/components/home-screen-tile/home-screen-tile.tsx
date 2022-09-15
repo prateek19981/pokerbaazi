@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -41,7 +41,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   }
 
   const getHomeTileData = () => {
-    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []    
+    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
     const getNextMilestoneData: any = totalEligibleCoins ? milestones.find(item => item.coins > totalEligibleCoins) || milestones[milestones.length - 1] : milestones?.[0] || null
     if (getNextMilestoneData?.coins >= 0) {
       const { coins = 0, prizes = {} } = getNextMilestoneData
@@ -58,7 +58,28 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     if (totalCoinsConsumed >= 0 && totalCoinsEarned >= 0) {
       getHomeTileData()
     }
-  }, [targetData])  
+  }, [targetData])
+
+  const getHomeTileData = () => {
+    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
+    const getNextMilestoneData = totalEligibleCoins >= 0 ? activeMilestone || milestones[milestones.length - 1] : null
+    if (getNextMilestoneData?.coins >= 0) {
+      const { coins = 0, prizes = {} } = getNextMilestoneData
+      const percentage = coins ? (100 * totalEligibleCoins) / coins : 0
+      tempMilestoneProgress = percentage >= 100 ? 100 : percentage
+      tempCoinsLeftToEarn = coins - totalEligibleCoins
+      tempPrizes = prizes['type'] ? [prizes] : Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
+    }
+    setPercentageCompleted(Math.round(tempMilestoneProgress < 100 ? tempMilestoneProgress : 100))
+    setCoinsToEarn(tempCoinsLeftToEarn)
+    setPrizeList(tempPrizes)
+  }
+
+  useEffect(() => {
+    if (totalCoinsConsumed >= 0 && totalCoinsEarned >= 0) {
+      getHomeTileData()
+    }
+  }, [targetData])
 
   const renderItem = ({ item }) => {
     switch (item.type) {
