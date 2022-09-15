@@ -4,6 +4,17 @@ import { ACTION_ID } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
+function updateUserSeatInfo(this:RoomHandler, params:any) {
+  const findUserIndex = this.userList.findIndex((user) => user.username === params.userName)
+  if (findUserIndex > -1) {
+    this.userList[findUserIndex] = {
+      ...this.userList[findUserIndex],
+      state: params.caption === 'Sitout' ? 'sitOut' : this.parseString(params.caption).toLowerCase(),
+      stake: params.userChips,
+    }
+  }
+}
+
 function callUserAction(this: RoomHandler, id, potValue?) {
   const params = {
     userAction: id,
@@ -29,6 +40,8 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
   result.isFolded = result.status === 'fold'
   result.gameHandId = this.parseInt(params.gameHandId)
   result.timestamp = params.timestamp
+
+  updateUserSeatInfo.call(this, params)
 
   return result
 }

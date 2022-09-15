@@ -146,6 +146,18 @@ function getOtherUserCards(this:RoomHandler, params, seatId) {
   return new Array(gameNumberOfCards).fill('CB')
 }
 
+function getUserCaption(this: RoomHandler, user) {
+  if (user.caption === 'Sitout') {
+    return 'sitOut'
+  } else if (user.lastAction === 'Fold') {
+    return 'fold'
+  } else if (user.caption === 'Inuse') {
+    return this.roomProperties?.gameType === GAME_TYPE.ZOOM_GAME ? 'none' : user.isPlaying ? 'none' : 'waitingForBlinds'
+  } else {
+    return user.caption.toLowerCase()
+  }
+}
+
 function getUserSeatInfo(this: RoomHandler, params: any) {
   const result = { seats: [], timestamp: 0 }
 
@@ -158,14 +170,14 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     }
 
     userList.forEach((user) => {
-      const state = user.lastAction?.toLowerCase() ?? 'none'
+      const state = getUserCaption.call(this, user)
       let cards
       if (user.userName === sfsLoginDetails.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
       } else {
-        cards = state === 'fold' || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
+        cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(user.state) || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
       }
       const userData = getUserData.call(this, user.userName)
 

@@ -120,24 +120,25 @@ function getCurrentUser(this:RoomHandler) {
 }
 
 function getDealCardsInfo(this: RoomHandler, response: any) {
-  const result = { userSeats: [], userCards: [], userSeatId: -1, timestamp: 0 }
+  const result = { userSeats: [], userCards: [], userSeatId: -1, timestamp: 0, dealCards: false }
 
-  const userCards = response.playerCards
+  const userCards = response.playerCards ?? []
   const currentUser = getCurrentUser.call(this, response)
   const userSeatId = currentUser?.seatId ?? -1
-  if (userSeatId === -1 || currentUser.state === 'sitOut') {
+  if (userSeatId === -1 || ['sitOut', 'waitingForBlinds'].includes(currentUser?.state)) {
     const gameNumberOfCards = getGameNumberOfCards.call(this)
-    this.userList.filter(user => user.state !== 'sitOut').forEach(user => {
+    this.userList.forEach(user => {
       if (user.username === sfsLoginDetails.username) {
         user.cards = getFormattedCards.call(this, userCards)
       } else {
-        user.cards = user.state === 'fold' ? [] : new Array(gameNumberOfCards).fill('CB')
+        user.cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(user.state) ? [] : new Array(gameNumberOfCards).fill('CB')
       }
     })
 
     result.userCards = userCards?.length ? getFormattedCards.call(this, userCards) : []
 
     result.userSeatId = userSeatId // to be derived from userList in sfs
+    result.dealCards = userSeatId === -1 || ['sitOut', 'waitingForBlinds'].includes(currentUser?.state)
     result.userSeats = cloneDeep(this.userList) // to be derived from userList in sfs
     result.timestamp = response.timestamp
   }
@@ -151,7 +152,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     const userSeatedState: any = {}
     const extraTime: any = {}
     const hideState: any = { }
-    const dealCards = getDealCardsInfo.call(this, params)
+    const dealCardsInfo = getDealCardsInfo.call(this, params)
 
     const {
       userSeated,
@@ -206,8 +207,8 @@ async function processGameStartDetails(this: RoomHandler, params) {
 
     // If current user is seating on table
     // firing deal cards when we get table player info event
-    if (dealCards.userSeatId === -1) {
-      this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
+    if (dealCardsInfo.dealCards) {
+      this.fireAnimationEvent('table-deal-cards-deal-cards', dealCardsInfo)
     }
   } catch (err) {
     console.error('Error in start details', err)
