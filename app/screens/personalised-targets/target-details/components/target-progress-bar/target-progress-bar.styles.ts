@@ -4,18 +4,6 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
     Container: {
         paddingHorizontal: 16,
-        // paddingTop: 15
-    },
-    ProgressHead: {
-        width: 42,
-        height: 56,
-        alignItems: 'center',
-        paddingVertical: 5,
-        zIndex: 4
-    },
-    UserAvatar: {
-        height: 28,
-        width: 28,
     },
     ProgressRemaining: {
         width: 8,
@@ -28,11 +16,18 @@ export const styles = StyleSheet.create({
         position: 'absolute',
         width: 8,
         zIndex: -1,
-        top: 57,
-        left: 17 + 16,
+        top: 0,
+        left: 17 ,
     },
     ProgressCoin: {
         height: 8,
         width: 8
+    },
+    ProgressIndicator: {
+        position: 'absolute',
+        left: 17,
+        width: 10,
+        height: 10,
+        borderRadius: 5,
     }
 })

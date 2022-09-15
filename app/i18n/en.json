@@ -880,6 +880,26 @@
     "successPokerBreakMessage": "Your poker break has been successfully enabled",
     "surityLimitChangesHeader": "Are you sure, you want to change limit?",
     "surityLimitChangesMessage": "Please, note that once you change the limit, you will be restricted to play the games only within those limits."
-
+  },
+  "personalisedTarget": {
+    "prizeToBeClaimed": "PRIZE TO BE CLAIMED",
+    "claimAlert": "Are you sure, you want to claim?",
+    "totalCoinsToBeUsed": "TOTAL COINS TO BE USED",
+    "claimMilestoneText": "Yes, Claim",
+    "inProgressTargetMilestoneText": "Complete the target and win prize",
+    "completedTargetMilestoneText": "Target completed. Claim the prize",
+    "eligibleCoins": "ELIGIBLE COINS",
+    "prizeClaimed": "Prize claimed",
+    "totalClaimsDone": "Total Claims Done",
+    "viewDetails": "VIEW DETAILS",
+    "earnAndWin": "EARN & WIN",
+    "recentClaims": "Recent Claims",
+    "completedTarget": "Completed Target",
+    "totalWinings": "Total Winnings",
+    "checkCoinsEarned": "Check Coins earned",
+    "noClaimsText": "No Claims Yet!",
+    "completedTargetShowMsg": "Your completed targets and rewards will be shown here.",
+    "viewExpiredTargets": "View expired targets",
+    "viewAllClaims": "VIEW ALL CLAIMS"
   }
 }

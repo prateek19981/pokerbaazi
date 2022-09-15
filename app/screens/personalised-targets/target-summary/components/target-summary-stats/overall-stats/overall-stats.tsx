@@ -1,12 +1,13 @@
-import { observer } from 'mobx-react-lite'
 import React, { useRef } from 'react'
 import {View, Text} from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { addCommasToNumber, images } from '@utils'
-import { useNavigation } from '@react-navigation/native'
+import {styles} from './overall-stats.styles'
 
 export const OverallStats = observer((props: any) => {
     const store = useStores()
@@ -45,48 +46,24 @@ export const OverallStats = observer((props: any) => {
     const handleTicketsOnPress = useRef(() => navigation.navigate('AllTickets')).current
 
     return(
-        <View style={{
-            marginBottom: 32,
-            flexDirection: 'row',
-            minHeight: 43,
-            justifyContent: 'space-around'
-        }}>
+        <View style={styles.Container}>
             {
                 Object.keys(statsMapping).map((stat, index) => {
                     if(statsMapping[stat].displayAmount) {
                         const showInfoIcon = stat === "tickets"
                         return(
                             <View key={`overall-target-stat-${stat}-${index}`}>
-                                <Text style={{
-                                    fontFamily: fonts.medium,
-                                    fontSize: 18,
-                                    lineHeight: 21.6,
-                                    color: colors.palette.white,
-                                    textAlign: 'center'
-                                }}>
+                                <Text style={styles.DisplayAmount}>
                                     {statsMapping[stat].displayAmount}
                                 </Text>
-                                <View style={{
-                                    flexDirection: 'row',
-                                    marginTop: 6,
-                                    justifyContent: 'center'
-                                }}>
-                                    <Text style={{
-                                        fontSize: 12,
-                                        lineHeight: 14.4,
-                                        color: colors.palette.grey050,
-                                        textAlign: 'center'
-                                    }}>
+                                <View style={styles.StatContainer}>
+                                    <Text style={styles.StatTitle}>
                                     {statsMapping[stat].title}
                                     </Text>
                                     {
                                         showInfoIcon ?
                                         <CustomTouchableOpacity onPress={handleTicketsOnPress}>
-                                            <CustomImage tintColor={colors.palette.grey050} source={images['image_info']} style={{
-                                                width: 13.3,
-                                                height: 13.3,
-                                                marginLeft: 4.3
-                                            }}  />
+                                            <CustomImage tintColor={colors.palette.grey050} source={images['image_info']} style={styles.InfoIcon}  />
                                         </CustomTouchableOpacity> : null
                                     }
                                 </View>

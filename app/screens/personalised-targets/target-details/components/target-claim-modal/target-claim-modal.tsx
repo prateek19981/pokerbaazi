@@ -2,11 +2,11 @@ import React, { useRef } from 'react'
 import { View, Text } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
-import { addCommasToNumber, addKLCToNumber, Device, fixedToDecimal, images } from '@utils'
+import { addCommasToNumber, addKLCToNumber, fixedToDecimal, images } from '@utils'
 import { styles } from './target-claim-modal.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { translate } from '@translate'
 
 type TargetClaimModalProps = {
     onConfirm: (milestoneId: number) => void
@@ -48,42 +48,14 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
             slideDirection={'top'}
         >
             <CustomImageBackground resizeMode={'stretch'} source={images['target_claim_bg']}
-            imageStyle={{
-                borderRadius: 16,
-            }} 
-            style={{
-                minHeight: 400,
-                width: Device.screenWidth - 20,
-                alignSelf: 'center',
-                alignItems: 'center',
-            }} >
-                <View style={{
-                    marginTop: 20,
-                    zIndex: 9
-                }}>
-                    <CustomImage source={images['target_icon']} style={{
-                        width: 182,
-                        height: 134,
-                    }} />
+            imageStyle={styles.BgImage} 
+            style={styles.ImageContainer} >
+                <View style={styles.TargetIconContainer}>
+                    <CustomImage source={images['target_icon']} style={styles.TargetIcon} />
                 </View>
-                <View style={{
-                    backgroundColor: colors.palette.blue061,
-                    minHeight: 178 ,
-                    width: '80%',
-                    borderRadius: 8,
-                    top: -50,
-                    zIndex: 1,
-                    alignItems: 'center',
-                    paddingTop: 29,
-                    paddingBottom: 16,
-                }}>
-                    <Text style={{
-                        color: colors.palette.greyE9E,
-                        fontSize: 14,
-                        lineHeight: 16.8,
-                        textAlign: 'center'
-                    }}>
-                        TOTAL COINS TO BE USED
+                <View style={styles.PrizeContainer}>
+                    <Text style={styles.CoinsText}>
+                        {translate('personalisedTarget.totalCoinsToBeUsed')}
                     </Text>
                     <View style={styles.TargetCoinContainer}>
                         <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
@@ -91,21 +63,9 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
                             {addCommasToNumber(fixedToDecimal(coins, 2, true))}
                         </Text>
                     </View>
-                    <View style={{
-                        width: 50,
-                        height: 1,
-                        backgroundColor: colors.palette.grey037,
-                        alignSelf: 'center',
-                        marginVertical: 8
-                    }} />
-                    <Text style={{
-                        color: colors.palette.greyE9E,
-                        fontSize: 14,
-                        lineHeight: 16.8,
-                        textAlign: 'center',
-                        marginTop: 9
-                    }}>
-                        PRIZE TO BE CLAIMED
+                    <View style={styles.Divider} />
+                    <Text style={[styles.CoinsText, styles.PrizeToClaimText]}>
+                        {translate('personalisedTarget.prizeToBeClaimed')}
                     </Text>
                     <View>
                         {
@@ -146,57 +106,20 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
                         }
                     </View>
                 </View>
-                <View style={{
-                    marginTop: 24,
-                    top: -50,
-                }}>
-                    <Text style={{
-                        fontSize: 16,
-                        lineHeight: 20,
-                        color: colors.palette.greyF2,
-                        textAlign: 'center'
-                    }}>
-                        Are you sure, you want to claim?
+                <View style={styles.FooterContainer}>
+                    <Text style={styles.ClaimAlertText}>
+                        {translate('personalisedTarget.claimAlert')}
                     </Text>
-                    <View style={{
-                        flexDirection: 'row',
-                        justifyContent: 'center',
-                        marginTop: 19,
-                    }}>
-                        <CustomTouchableOpacity onPress={closeModal} style={{
-                            height: 39,
-                            paddingHorizontal: 40,
-                            borderWidth: 1,
-                            borderRadius: 5,
-                            borderColor: colors.palette.greyBDB,
-                            justifyContent: 'center',
-                            alignItems: 'center'
-                        }}>
-                            <Text style={{
-                                fontSize: 16,
-                                lineHeight: 19,
-                                color: colors.palette.greyBDB,
-                            }}>
-                                Cancel
+                    <View style={styles.FooterButtonContainer}>
+                        <CustomTouchableOpacity onPress={closeModal} style={styles.CancelButton}>
+                            <Text style={styles.CancelText}>
+                                {translate('pokerTable.cancel')}
                             </Text>
                         </CustomTouchableOpacity>
-                        <View style={{
-                            width: 24
-                        }} />
-                        <CustomTouchableOpacity onPress={handleClaim} style={{
-                            height: 39,
-                            paddingHorizontal: 25,
-                            borderRadius: 5,
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            backgroundColor: colors.palette.green22
-                        }}>
-                            <Text style={{
-                                fontSize: 16,
-                                lineHeight: 19,
-                                color: colors.palette.white
-                            }}>
-                                Yes, Claim
+                        <View style={styles.Separator} />
+                        <CustomTouchableOpacity onPress={handleClaim} style={styles.ClaimButton}>
+                            <Text style={styles.ClaimText}>
+                                {translate('personalisedTarget.claimMilestoneText')}
                             </Text>
                         </CustomTouchableOpacity>
                     </View>

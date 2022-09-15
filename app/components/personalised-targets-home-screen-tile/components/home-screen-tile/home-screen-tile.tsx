@@ -103,7 +103,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
         </View>
         <View style={styles.ProgressContainer}>
-          <ProgressBar progressPercentage={percentageCompleted || 0} />
+          <ProgressBar progressPercentage={percentageCompleted || 0} progressBackgroundColor={colors.palette.blue385} />
           <View style={styles.ProgressContentContainer}>
             <Text style={styles.EarnText}>
               {`${percentageCompleted}% completed. Earn`}

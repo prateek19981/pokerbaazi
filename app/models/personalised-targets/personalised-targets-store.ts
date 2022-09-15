@@ -207,3 +207,25 @@ export const PersonalisedTargetModel = types
     })
     return { fetchClaimDetails, fetchExpiredTargets, fetchTargetDetails, fetchUserTargetSummary, fetchRecentClaims, clearClaimsFilters, updateClaimsFilters, resetClaims, setClaimModalVisible, setMilestoneClaimId }
   })
+  .actions((self) => ({
+    claimTargetMilestone: flow(function* (milestoneId: number, targetId: number) {
+      try {
+        const params: any = {
+          target_id: targetId,
+          milestone_id: milestoneId
+        }
+        const data = yield Api.postClaimTargetMilestone(params)
+        self.isTargetClaimModalVisible = false
+        self.milestoneClaimId = 0
+        self.fetchTargetDetails(targetId)
+        return data?.msg
+      }
+      catch (error) {
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'claimTargetMilestoneFailed',
+          sentryLogText: 'claimTargetMilestone'
+        })
+      }
+    }),
+  }))

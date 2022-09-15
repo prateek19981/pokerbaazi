@@ -22,27 +22,11 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
 
     const Progress = () => (
         <LinearGradient colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]} 
-        style={[
-            {
-                height: progressGradientHeight - lastMilestoneHeight + 18,
-                position: 'absolute',
-                width: 8,
-                zIndex: -1,
-                top: 0,
-                left: 17 ,
-            }
-        ]} />
+        style={[styles.ProgressAchieved, {height: progressGradientHeight - lastMilestoneHeight + 18}]} />
     )
 
     const ProgressIndicator = () => (
-        <View style={{
-            top: progressGradientHeight - lastMilestoneHeight + 18,
-            position: 'absolute',
-            left: 17,
-            width: 10,
-            height: 10,
-            borderRadius: 5,
-        }}>
+        <View style={[styles.ProgressIndicator, {top: progressGradientHeight - lastMilestoneHeight + 18}]}>
             <CustomImage resizeMode={'contain'} source={images['progress_coin']} style={styles.ProgressCoin} />
         </View>
     )

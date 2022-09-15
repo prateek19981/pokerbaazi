@@ -1,15 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { View, Text, LayoutChangeEvent } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { View, Text } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 import { addCommasToNumber, fixedToDecimal, getTimeLeft, images, ScrollView } from '@utils'
 import { styles } from './target-details.styles'
 import { TargetProgressBar } from './components/target-progress-bar/target-progress-bar'
 import { TargetMilestone } from './components/target-milestone/target-milestone'
-import { useNavigation, useRoute } from '@react-navigation/native'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import { TargetClaimModal } from './components/target-claim-modal/target-claim-modal'
+import { translate } from '@translate'
 
 export enum MILESTONE_STATUS {
     COMPLETED = 'completed',
@@ -23,7 +24,6 @@ type TargetDetailsProps = {
 
 export const TargetDetails = observer((props: TargetDetailsProps) => {
     const { targetId = 0 } = props.route.params
-    const progressBarDimensions = useRef({ width: 0, height: 0 })
 
     const [milestoneHeight, setMilestoneHeight] = useState(0)
     const [lastMilestoneHeight, setLastMilestoneHeight] = useState(0)
@@ -32,6 +32,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     const store = useStores()
 
     const { fetchTargetDetails, targetDetails = {}, isLoadingTargetDetails = false, milestoneDetails = [], isTargetClaimModalVisible, claimTargetMilestone } = store.PersonalisedTargetStore
+    const { avatarImage } = store.AuthStore
     const { toDate = '', totalCoinsConsumed = 0, totalCoinsEarned = 0, isExpired = '', totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
 
     const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
@@ -40,7 +41,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
         if (targetId) {
             fetchTargetDetails(targetId)
         }
-    }, [targetId])
+    }, [targetId])    
 
     const handleOnPress = () => {
         navigation.navigate('ClaimedDetails', { targetId })
@@ -67,7 +68,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                         </View>
                         <View style={styles.EligibleContainer}>
                             <Text style={styles.EligibleText}>
-                                ELIGIBLE COINS
+                                {translate('personalisedTarget.eligibleCoins')}
                             </Text>
                             <View style={styles.TargetCoinContainer}>
                                 <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
@@ -81,7 +82,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                                         {addCommasToNumber(fixedToDecimal(totalClaimedPrizeAmount, 2, true))}
                                     </Text>
                                     <Text style={styles.PrizeClaimTitle}>
-                                        Prize claimed
+                                        {translate('personalisedTarget.prizeClaimed')}
                                     </Text>
                                 </View>
                                 <View style={styles.TotalClaimContainer}>
@@ -89,13 +90,13 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                                         {totalClaimsCount}
                                     </Text>
                                     <Text style={styles.PrizeClaimTitle}>
-                                        Total Claims Done
+                                        {translate('personalisedTarget.totalClaimsDone')}
                                     </Text>
                                 </View>
                             </View>
                         </View>
                         <CustomImageBackground source={images['progress_head']} style={styles.ProgressHead} >
-                            <CustomImage resizeMode={'contain'} source={images['image_avatar_9']} style={styles.UserAvatar} />
+                            <IconAvatar icon={avatarImage} style={styles.UserAvatar} />
                         </CustomImageBackground>
                         <ScrollView bounces={false} style={styles.ContentContainer}>
                             <View style={styles.ProgressContainer}>
@@ -119,7 +120,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                             <View>
                                 <CustomTouchableOpacity onPress={handleOnPress} style={styles.ViewDetailsButton}>
                                     <Text style={styles.ViewDetailsText}>
-                                        VIEW DETAILS
+                                        {translate('personalisedTarget.viewDetails')}
                                     </Text>
                                     <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ViewDetailsIcon} />
                                 </CustomTouchableOpacity>
@@ -127,7 +128,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                         </ScrollView>
                         <CustomTouchableOpacity onPress={null} style={styles.TermsConditionsContainer}>
                             <Text style={styles.TncText}>
-                                Terms and conditions
+                                {translate('auth.termsAndCondition')}
                             </Text>
                             <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.TncIcon} />
                         </CustomTouchableOpacity>

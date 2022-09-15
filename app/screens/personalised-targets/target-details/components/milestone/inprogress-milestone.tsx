@@ -5,6 +5,7 @@ import { addCommasToNumber, addKLCToNumber, fixedToDecimal, images } from '@util
 import { CustomImage } from '@components';
 import { ProgressBar } from '../../../components/progress-bar';
 import { styles } from './milestone.styles';
+import { translate } from '@translate';
 
 
 type InProgressMilestoneProps = {
@@ -34,7 +35,7 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
             <View style={styles.Container}>
                 <Text style={styles.MilestoneTitle}>1ST MILESTONE</Text>
                 <Text style={styles.TargetCompletedText}>
-                    Complete the target and win prize
+                    {translate('personalisedTarget.inProgressTargetMilestoneText')}
                 </Text>
                 {
                     rcc ?

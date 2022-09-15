@@ -4,6 +4,7 @@ import {View, Text} from 'react-native'
 import { addKLCToNumber, images } from '@utils';
 import { CustomImage } from '@components';
 import {styles} from './milestone.styles';
+import { translate } from '@translate';
 
 type NotStartedMilestoneProps = {
     milestoneData: any
@@ -27,7 +28,7 @@ export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
             <View style={styles.Container}>
                 <Text style={styles.MilestoneTitle}>1ST MILESTONE</Text>
                 <Text style={styles.TargetCompletedText}>
-                    Complete the target and win prize
+                    {translate('personalisedTarget.inProgressTargetMilestoneText')}
                 </Text>
                 {
                     rcc ? 

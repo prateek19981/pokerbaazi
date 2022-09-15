@@ -5,6 +5,7 @@ import { addKLCToNumber, images } from '@utils';
 import { CustomImage, CustomTouchableOpacity } from '@components';
 import {styles} from './milestone.styles'
 import { useStores } from '@models';
+import { translate } from '@translate';
 
 type CompletedMilestoneProps = {
     milestoneData: any
@@ -39,7 +40,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                 <View>
                     <Text style={styles.MilestoneTitle}>1ST MILESTONE</Text>
                     <Text style={styles.TargetCompletedText}>
-                        Target completed. Claim the prize
+                        {translate('personalisedTarget.completedTargetMilestoneText')}
                     </Text>
                     {
                         rcc ?

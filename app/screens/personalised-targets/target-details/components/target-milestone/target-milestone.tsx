@@ -81,7 +81,9 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
                 milestones.map((item, index) => {
                     const status =  getMilestoneStatus(item)
                     return(
-                        <View onLayout={(event: LayoutChangeEvent) => index === (milestones.length - 1) ?  getLastMilestoneHeight(event) : null} style={styles.MilestoneContainer}>
+                        <View key={`target-milestones-view-${item.milestoneId}-${index}`} 
+                        onLayout={(event: LayoutChangeEvent) => index === (milestones.length - 1) ?  getLastMilestoneHeight(event) : null} 
+                        style={styles.MilestoneContainer}>
                             <View>
                                 {statusView[status]}
                             </View>

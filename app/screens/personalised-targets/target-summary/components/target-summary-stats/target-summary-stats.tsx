@@ -1,20 +1,19 @@
 import React, { useRef, useState } from 'react'
-import {View, Text} from 'react-native'
+import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { colors, fonts } from '@theme'
 import { addCommasToNumber, images } from '@utils'
 import { OverallStats } from './overall-stats/overall-stats'
+import { styles } from './target-summary-stats.styles'
+import { translate } from '@translate'
 
 type TargetSummaryStatsProps = {
     totalWinningAmount: number
 }
 
 export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
-    const {
-        totalWinningAmount = 0,
-    } = props
+    const { totalWinningAmount = 0 } = props
 
     const navigation = useNavigation()
 
@@ -28,80 +27,38 @@ export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
         navigation.navigate('CashierCoinsEnquiry')
     }).current
 
-    return(
-        <View style={{
-            marginTop: 40,
-            marginHorizontal: 30
-        }}>
-            <View style={{
-                flexDirection: 'row',
-            }}>
-                <CustomImage resizeMode={'contain'} source={images['target_icon']} style={{
-                    width: 169,
-                    height: 124
-                }} />
-                <View style={{
-                    marginLeft: 8
-                }}>
-                    <Text style={{
-                        fontFamily: fonts.medium,
-                        fontSize: 32,
-                        lineHeight: 38.4,
-                        color: colors.palette.white
-                    }}>
+    return (
+        <View style={styles.Container}>
+            <View style={styles.ContentContainer}>
+                <CustomImage resizeMode={'contain'} source={images['target_icon']} style={styles.TargetIcon} />
+                <View style={styles.InnerContainer}>
+                    <Text style={styles.TotalWinningAmount}>
                         {`₹ ${addCommasToNumber(totalWinningAmount)}`}
                     </Text>
-                    <CustomTouchableOpacity disabled={!totalWinningAmount} onPress={handleWinningPress} style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        marginTop: 4
-                    }}>
-                        <Text style={{
-                            fontSize: 14,
-                            lineHeight: 16.8,
-                            color: colors.palette.white
-                        }}>
-                            Total Winnings 
+                    <CustomTouchableOpacity disabled={!totalWinningAmount} onPress={handleWinningPress} style={styles.TotalWiningsButton}>
+                        <Text style={styles.TotalWiningsText}>
+                            {translate('personalisedTarget.totalWinings')}
                         </Text>
                         {
-                            totalWinningAmount ? 
-                            <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={{
-                                height: 6,
-                                width: 11.25,
-                                marginLeft: 6,
-                                transform: [{rotate: showStats ? '180deg' : '0deg'}]
-                            }} /> : null
+                            totalWinningAmount ?
+                                <CustomImage
+                                    resizeMode={'contain'}
+                                    source={images['thin_arrow_down']}
+                                    style={[styles.ArrowDown, { transform: [{ rotate: showStats ? '180deg' : '0deg' }] }]} />
+                                :
+                                null
                         }
                     </CustomTouchableOpacity>
-                    <CustomTouchableOpacity onPress={checkCoinEarnedPress} style={{
-                        flexDirection: 'row',
-                        backgroundColor: colors.palette.green22,
-                        height: 24,
-                        marginTop: 16,
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        paddingHorizontal: 10,
-                        borderRadius: 4
-                    }}>
-                        <Text style={{
-                            fontFamily: fonts.medium,
-                            fontSize: 14,
-                            lineHeight: 16.8,
-                            color: colors.palette.white
-                        }}>
-                            Check Coins earned
+                    <CustomTouchableOpacity onPress={checkCoinEarnedPress} style={styles.CheckCoinsEarnedButton}>
+                        <Text style={styles.CheckCoinsEarnedText}>
+                            {translate('personalisedTarget.checkCoinsEarned')}
                         </Text>
-                        <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={{
-                            height: 4.5,
-                            width: 8,
-                            marginLeft: 6,
-                            transform: [{rotate: '-90deg'}]
-                        }} />
+                        <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDownDefault} />
                     </CustomTouchableOpacity>
                 </View>
             </View>
             {
-                showStats && <OverallStats  />
+                showStats && <OverallStats />
             }
         </View>
     )

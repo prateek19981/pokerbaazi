@@ -25,6 +25,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: colors.palette.blue036,
+    height: 29,
+    paddingHorizontal: 10,
+    borderRadius: 4,
   },
   TargetCoinImage: {
     width: 16,
