@@ -5,7 +5,7 @@ import Video from 'react-native-video'
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
 
@@ -39,7 +39,7 @@ const TimingOutConfig = {
   // useNativeDriver: true,
 }
 
-const AnimatedTouchable = Animated.createAnimatedComponent(CustomTouchableOpacity)
+const AnimatedPressable = Animated.createAnimatedComponent(CustomPressable)
 
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
   const {
@@ -99,8 +99,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const uri = item.imageUri
 
   return (
-    <AnimatedTouchable
-      activeOpacity={1}
+    <AnimatedPressable
       onPress={onItemPress}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
@@ -130,7 +129,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
           {item.buttonText}
         </CustomText>
       )}
-    </AnimatedTouchable>
+    </AnimatedPressable>
   )
 }
 

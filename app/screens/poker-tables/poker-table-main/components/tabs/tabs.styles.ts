@@ -1,6 +1,5 @@
-import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
 
@@ -22,8 +21,7 @@ export const styles = StyleSheet.create({
     width: 80,
     height: 34,
     justifyContent: 'center',
-    marginStart: Device.screenWidth * 0.012,
-    marginHorizontal: Device.screenWidth * 0.006,
+    marginHorizontal: 2,
   },
 
   JoinSimilarTableTabButton: {
@@ -32,7 +30,7 @@ export const styles = StyleSheet.create({
     height: 34,
     alignItems: 'center',
     justifyContent: 'center',
-    right: 3,
+    right: 0,
     elevation: 100,
   },
   JoinSimilarSubContainer: {
@@ -59,10 +57,10 @@ export const styles = StyleSheet.create({
 
   TabsButtonTitleWithCards: {
     position: 'absolute',
-    height: 26 * Device.tableScale,
-    lineHeight: 30 * Device.tableScale,
+    height: 26,
+    lineHeight: 30,
     color: colors.palette.whiteFF,
-    fontSize: 12 * Device.tableScale,
+    fontSize: 12,
   },
 
   PokerTableTabsButtonJoinTitle: {
@@ -72,7 +70,7 @@ export const styles = StyleSheet.create({
   },
 
   PokerTableTabsButtonJoinIcon: {
-    marginTop: -4 * Device.tableScale,
+    marginTop: -4,
     fontSize: 12,
   },
 
@@ -99,7 +97,7 @@ export const styles = StyleSheet.create({
   TabCardsContainer: {
     position: 'absolute',
     flexDirection: 'row',
-    paddingEnd: 2 * Device.tableScale,
+    paddingEnd: 2,
     width: '100%',
     height: '100%',
     justifyContent: 'center',
@@ -107,19 +105,19 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabCard: {
-    width: 15 * Device.tableScale,
+    width: 17,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 
   TabCardPLO: {
-    width: 14 * Device.tableScale,
-    marginRight: -1.5 * Device.tableScale,
+    width: 14,
+    marginRight: -1.5,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 
   TabCardPLO6: {
-    width: 14 * Device.tableScale,
-    marginRight: -4 * Device.tableScale,
+    width: 14,
+    marginRight: -2.5,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 

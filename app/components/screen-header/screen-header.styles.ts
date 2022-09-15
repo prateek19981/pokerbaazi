@@ -7,11 +7,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomWidth: 0,
     paddingHorizontal: 21,
     backgroundColor: colors.headerColor,
-  } as ViewStyle,
-
-  AndroidContainer: {
-    paddingTop: StatusBar.currentHeight,
-    height: 50 + StatusBar.currentHeight,
+    paddingTop: Device.statusBarHeight,
+    height: (Device.isIOS ? 44 : 50) + Device.statusBarHeight,
   } as ViewStyle,
 
   IosModalContainer: {
