@@ -156,7 +156,6 @@ import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
 import { GetTargetDetails } from '../api-invokes/get-target-details'
 import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
 
-
 /**
  * Manages all requests to the API.
  */
@@ -1254,6 +1253,7 @@ export class Api {
   static async putTargetSeen(params) {
     return new PutTargetSeen().invoke(params)
   }
+
   /*
   * Get User expired targets
   */

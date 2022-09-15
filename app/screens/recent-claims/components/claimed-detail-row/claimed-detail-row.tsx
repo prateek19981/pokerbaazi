@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, getFormattedDateInUTC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, getFormattedDateInUTC, images, TextInput } from '@utils'
 
 import { makeStyles } from './claimed-detail-row.styles'
 import { useTheme } from '@theme'
@@ -74,15 +74,15 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
     </View>
     <View style={{ ...styles.RightContainer, ...styling }}>
       {tournament && <View style={styles.Tournament}>
-        <Text style={{ ...styles.Commission, ...styles.LeftBorder }}>TOURNAMENT TICKET</Text>
+        <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={'TOURNAMENT TICKET'} placeholderTextColor={'black'} selectionColor={'black'} />
         <CustomTouchableOpacity onPress={onPress}>
         <CustomImage style={styles.InfoIcon} source={images['image_info']} />
         </CustomTouchableOpacity>
       </View>
       }
-      { commission && <Text style={{ ...styles.Commission, ...styles.LeftBorder }}>{convertNumberToCommasKLC(commission)} COMMISSION</Text>}
-      { rcc && <Text style={{ ...styles.Commission, ...styles.LeftBorder }}>{convertNumberToCommasKLC(rcc)} RCC</Text>}
-      { rcb && <Text style={{ ...styles.Commission, ...styles.LeftBorder }}>{convertNumberToCommasKLC(rcb)} RCB</Text>}
+      { commission && <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(commission)} COMMISSION`}/>}
+      { rcc && <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcc)} RCC`}/>}
+      { rcb && <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcb)} RCB`}/>}
     </View>
     </View>
   )

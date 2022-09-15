@@ -21,11 +21,11 @@ export const RewardTypeFilter = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { recentClaimsFiltersEdited } = store.UserStore
+  const { recentClaimsFiltersEdited, updateClaimsFilters } = store.PersonalisedTargetStore
 
   const onFilterPress = useRef((key, value) => {
-    store.UserStore.updateClaimsFilters({ [key]: value })
-    store.UserStore.updateClaimsFilters({ 'type': key })
+    updateClaimsFilters({ [key]: value })
+    updateClaimsFilters({ 'type': key })
   }).current
 
   return (

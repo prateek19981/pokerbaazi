@@ -16,7 +16,7 @@ export class GetRecentClaims implements BaseApiHandler {
 
   /** func to transform api response */
   transformResponse = ({ response }) => {
-    const { list = [] } = response.data
+    const { list = [], total_records: totalRecords } = response.data
 
     const claimsList = []
     list.forEach((claim) => {
@@ -41,6 +41,6 @@ export class GetRecentClaims implements BaseApiHandler {
       claimsList.push(claimItem)
     })
 
-    return { claimsList }
+    return { claimsList, totalRecords }
   }
 }

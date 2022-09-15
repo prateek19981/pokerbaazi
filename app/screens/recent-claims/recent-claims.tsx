@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useEffect, useRef } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { FlatList, Text, View, RefreshControl } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
@@ -12,6 +12,7 @@ import { makeStyles } from './recent-claims.styles'
 import { useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
 import { ClaimedDetailItem } from './components/claimed-detail-row/claimed-detail-row'
+import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT } from '@constants'
 
 interface RecentClaimsProps
  {}
@@ -19,13 +20,51 @@ interface RecentClaimsProps
 export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const { recentClaims, isLoadingRecentClaims } = store.UserStore
+  const { recentClaims, isLoadingRecentClaims, fetchRecentClaims, totalClaims, clearClaimsFilters,  } = store.PersonalisedTargetStore
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const [pageRefresh, setPageRefresh] = useState(false)
+  const [pageNum, setPageNum] = useState(CLAIMS_INITIAL_PAGE_NUM)
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   useEffect(() => {
-    store.UserStore.fetchRecentClaims()
+    fetchRecentClaims(CLAIMS_INITIAL_PAGE_NUM)
+    return () => {
+      clearClaimsFilters()
+    }
   }, [])
+
+  const setPageToInitialNum = () => {
+    if (pageNum !== CLAIMS_INITIAL_PAGE_NUM) {
+      setPageNum(CLAIMS_INITIAL_PAGE_NUM)
+    }
+  }
+  useEffect(() => {
+    if (isLoadingRecentClaims) return
+    if (pageRefresh) {
+      setPageToInitialNum()
+      ;(async () => {
+        await fetchRecentClaims(
+          CLAIMS_INITIAL_PAGE_NUM
+        )
+        setPageRefresh(false)
+      })()
+    }
+  }, [pageRefresh])
+
+  const onRefresh = useCallback(() => {
+    setPageRefresh(true)
+  }, [])
+
+  const onEndReached = async () => {
+    if (isRefreshingFromBottom || totalClaims <= CLAIMS_LIMIT * (pageNum + 1)) return
+    setIsRefreshingFromBottom(true)
+    await fetchRecentClaims(
+      pageNum + 1
+    )
+    setIsRefreshingFromBottom(false)
+    setPageNum(pageNum + 1)
+  }
 
   const handleShowFilterModal = useRef(() => {
     navigation.navigate('RecentClaimsFilterModal')
@@ -68,7 +107,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
             </Text>
           </CustomTouchableOpacity>
           {
-            isLoadingRecentClaims
+            isLoadingRecentClaims && recentClaims?.length === 0
               ? <LoadProgress visible={true} /> : (
                 <>
                   {
@@ -77,6 +116,9 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
                         keyExtractor={(item, index) => `${item.targetName}${index}`}
                         data={recentClaims}
                         renderItem={renderItem}
+                        refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
+                        onEndReachedThreshold={0.2}
+                        onEndReached={onEndReached}
                         ListHeaderComponent={<ListHeader/>}
                       />
                     ) : (

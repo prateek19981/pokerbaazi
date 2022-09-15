@@ -19,7 +19,7 @@ export const DateFilter = () => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { recentClaimsFiltersEdited } = store.UserStore
+  const { recentClaimsFiltersEdited, updateClaimsFilters } = store.PersonalisedTargetStore
 
   const { startDate, endDate } = recentClaimsFiltersEdited
 
@@ -34,7 +34,7 @@ export const DateFilter = () => {
 
   const onConfirmDate = useRef((date) => {
     hideDatePicker()
-    store.UserStore.updateClaimsFilters({ [activeDatePicker.current]: date })
+    updateClaimsFilters({ [activeDatePicker.current]: date })
   }).current
 
   const showDatePicker = useRef((type) => {

@@ -12,6 +12,7 @@ import { DateFilter, RewardTypeFilter } from './filters'
 import { makeStyles } from './recent-claims-enquiry-filter-modal.styles'
 import { useNavigation } from '@react-navigation/native'
 import { MENU_ITEM_HEIGHT } from '../home-cash-games-filter-modal/home-cash-games-filter-modal.styles'
+import { CLAIMS_INITIAL_PAGE_NUM } from '@constants'
 
 export enum CLAIM_FILTERS {
   PRIZE_TYPE = 'type',
@@ -89,7 +90,7 @@ const RecentClaimsFilterModalComponent = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { isLoadingRecentClaims } = store.UserStore
+  const { isLoadingRecentClaims, fetchRecentClaims, clearClaimsFilters } = store.PersonalisedTargetStore
 
   const [activeFilter, setActiveFilter] = useState<CLAIM_FILTERS | string>(CLAIM_FILTERS.PRIZE_TYPE)
 
@@ -109,19 +110,12 @@ const RecentClaimsFilterModalComponent = observer(() => {
   }).current
 
   const onApplyFiltersPress = useRef(async () => {
-    await store.UserStore.fetchRecentClaims()
+    await fetchRecentClaims()
     onHideFilterModal()
   }).current
 
-  useEffect(() => {
-
-    return () => {
-      store.UserStore.clearClaimsFilters()
-    }
-  }, [])
-
   const getRightComponent = () => (
-    <CustomTouchableOpacity onPress={store.UserStore.clearClaimsFilters}>
+    <CustomTouchableOpacity onPress={clearClaimsFilters}>
       <Text style={styles.ClearAllButton}>Clear All</Text>
     </CustomTouchableOpacity>
   )

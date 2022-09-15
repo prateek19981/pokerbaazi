@@ -16,6 +16,7 @@ type HomeScreenTileProps = {
   coinsToEarnMore: number,
   expireOn: string,
   percentageCompleted: number,
+  targetId: string|number
 }
 
 export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (props) => {
@@ -23,11 +24,11 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   const navigation = useNavigation()
   const styles = makeStyles(colors, isDark)
 
-  const { totalEligibleCoins = 0, prizes = {}, coinsToEarnMore = 0, expireOn = '', percentageCompleted = 0 } = props
+  const { totalEligibleCoins = 0, prizes = {}, coinsToEarnMore = 0, expireOn = '', percentageCompleted = 0, targetId } = props
   const prizeList = Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
 
   const navigateToRoute = useRef(() => {
-    navigation.navigate('TargetDetails', { goBackRoute: null })
+    navigation.navigate('TargetDetails', { goBackRoute: null, targetId })
   }).current
 
   const renderItem = ({ item }) => {

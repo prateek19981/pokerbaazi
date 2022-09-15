@@ -59,6 +59,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Commission: {
     fontSize: 10,
     fontFamily: fonts.regular,
+    color: colors.palette.black00,
     marginVertical: 3
   } as TextStyle,
   PopUpContainer: {

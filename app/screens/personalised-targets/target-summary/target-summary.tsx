@@ -21,7 +21,7 @@ interface TargetSummaryScreenProps {
 export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = observer((props) => {
     const navigation = useNavigation()
     const store = useStores()
-    const { recentClaims: list, isLoadingRecentClaims } = store.UserStore
+    const { recentClaims: list, isLoadingRecentClaims, fetchRecentClaims, recentClaimsFiltersEdited } = store.PersonalisedTargetStore
     const {
         activeTargets = [],
         hasExpiredTargets = false,
@@ -32,9 +32,13 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     const [isRefreshing, setRefreshing] = useState(false)
 
     const getSummaryData = () => {
-        store.UserStore.fetchRecentClaims()
+        fetchRecentClaims()
         store.PersonalisedTargetStore.fetchUserTargetSummary()
     }
+
+    useEffect(() => {
+        fetchRecentClaims()
+    }, [recentClaimsFiltersEdited])
 
     useEffect(() => {
         getSummaryData()
@@ -177,7 +181,7 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
                 minHeight: 77,
                 alignItems: 'center',
                 paddingTop: 10,
-                borderColor: colors.palette.grey
+                // borderColor: colors.palette.grey
             }}>
                 <ClaimedDetailItem {...item} />
             </View>

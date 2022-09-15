@@ -1,33 +1,65 @@
-import React, { FunctionComponent, useEffect, useRef } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { CleverTap } from '@services'
-import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { makeStyles } from './claimed-details.styles'
-import { useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
 import { DetailItem } from './components/details-item.tsx'
+import { DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT } from '@constants'
 
 interface ClaimDetailsProps
  {
-  targetId: string
+  route: {params: {targetId: number | string}}
  }
 
 export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((props) => {
   const store = useStores()
-  const { claimDetails, isLoadingClaimDetails } = store.PersonalisedTargetStore
+  const { claimDetails, isLoadingClaimDetails, fetchClaimDetails, totalDetails } = store.PersonalisedTargetStore
   const { colors, isDark } = useTheme()
-  const { targetId = 31 } = props
+  const { targetId = 31 } = props.route.params
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const [pageRefresh, setPageRefresh] = useState(false)
+  const [pageNum, setPageNum] = useState(DETAILS_INITIAL_PAGE_NUM)
   const styles = makeStyles(colors, isDark)
 
   useEffect(() => {
-    store.PersonalisedTargetStore.fetchClaimDetails(targetId)
+    fetchClaimDetails(targetId, pageNum)
   }, [targetId])
 
+  const onEndReached = async () => {
+    if (isRefreshingFromBottom || totalDetails <= DETAILS_LIMIT * (pageNum + 1)) return
+    setIsRefreshingFromBottom(true)
+    await fetchClaimDetails(targetId,
+      pageNum + 1,
+    )
+    setIsRefreshingFromBottom(false)
+    setPageNum(pageNum + 1)
+  }
+  const setPageToInitialNum = () => {
+    if (pageNum !== DETAILS_INITIAL_PAGE_NUM) {
+      setPageNum(DETAILS_INITIAL_PAGE_NUM)
+    }
+  }
+  useEffect(() => {
+    if (isLoadingClaimDetails) return
+    if (pageRefresh) {
+      setPageToInitialNum()
+      ;(async () => {
+        await fetchClaimDetails(targetId,
+          DETAILS_INITIAL_PAGE_NUM,
+        )
+        setPageRefresh(false)
+      })()
+    }
+  }, [pageRefresh])
+
+  const onRefresh = useCallback(() => {
+    setPageRefresh(true)
+  }, [])
   const renderItem = ({ item, index }) => {
     const isEnd = index === claimDetails.length - 1
     return (
@@ -52,7 +84,7 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
       />
       <View style={styles.InnerContainer}>
       {
-        isLoadingClaimDetails
+        isLoadingClaimDetails && claimDetails?.length === 0
           ? <LoadProgress visible={true} /> : (
           <>
           {
@@ -62,6 +94,9 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
                 data={claimDetails}
                 renderItem={renderItem}
                 showsVerticalScrollIndicator={false}
+                refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
+                        onEndReachedThreshold={0.2}
+                        onEndReached={onEndReached}
               />
             ) : error()
           }

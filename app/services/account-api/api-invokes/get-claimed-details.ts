@@ -16,7 +16,7 @@ export class GetClaimDetails implements BaseApiHandler {
 
   /** func to transform api response */
   transformResponse = ({ response }) => {
-    const { list = [] } = response.data
+    const { list = [], total_records: totalRecords } = response.data
 
     const claimsList = list.map((claim) => {
       const {
@@ -31,6 +31,6 @@ export class GetClaimDetails implements BaseApiHandler {
       }
     })
 
-    return { claimsList }
+    return { claimsList, totalRecords }
   }
 }

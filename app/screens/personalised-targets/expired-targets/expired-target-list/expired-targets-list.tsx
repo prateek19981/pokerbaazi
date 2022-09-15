@@ -26,10 +26,8 @@ export const ExpiredTargetsList = () => {
     })()
   }, [])
 
-  console.log('Expired Targets are: ', expiredTargets)
-
   const handleExpireTargetItemPress = (id: number) => {
-    navigation.navigate('ExpiredTargetDetails', {targetId: id})
+    navigation.navigate('ExpiredTargetDetails', { targetId: id })
   }
 
   const onRefresh = async() => {

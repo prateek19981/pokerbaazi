@@ -1,57 +1,128 @@
-import { SNACKBAR_STATUS } from "@constants"
+import { DATE_FORMAT, formatDate } from "@baazi-games/js-common-utils"
+import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT, DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT, SNACKBAR_STATUS } from "@constants"
 import { Api } from "@services"
 import { flow, types } from "mobx-state-tree"
 import { withRootStore } from "../extensions/with-root-store"
+import { claimsFilterValues, targetInitialData } from "./targets-data"
 
 export const PersonalisedTargetModel = types
   .model('PersonalisedTargetStore')
   .extend(withRootStore)
   .volatile(() => ({
-    isNextActiveTargetModalSeen: false,
-    claimDetails: [],
-    isLoadingClaimDetails: false,
-    activeTargets: [],
-    hasExpiredTargets: false,
-    totalWinningAmount: 0,
-    totalTicketsAmount: 0,
-    totalRccAmount: 0,
-    totalRcbAmount: 0,
-    totalCashAmount: 0,
-    isLoadingTargetDetails: false,
-    targetDetails: {},
-    milestoneDetails: [],
-    isLoadingUserTargetSumary: true,
-    expiredTargets: []
+    ...targetInitialData
   }))
-  .actions((self) => ({
-    fetchClaimDetails: flow(function* (targetId: number) {
+  .actions((self) => {
+    const updateDetailsData = (data) => {
+      self.claimDetails = data
+    }
+
+    const updateTotalRecords = (data) => {
+      self.totalDetails = data
+    }
+
+    const fetchClaimDetails = flow(function* (targetId: number, pageNum = 0) {
       try {
         self.isLoadingClaimDetails = true
-        const params: any = {
-          target_id: targetId,
-        }
+        const params = [
+          { key: 'offset', value: pageNum },
+          { key: 'target_id', value: targetId },
+          { key: 'limit', value: DETAILS_LIMIT },
+        ]
         const data = yield Api.getClaimDetails(params)
-        self.claimDetails = data.msg.claimsList
+        const { claimsList, totalRecords } = data.msg
+        let updatedDetailsList
+        if (pageNum === DETAILS_INITIAL_PAGE_NUM) {
+          updatedDetailsList = claimsList
+        } else {
+          updatedDetailsList = [...self.claimDetails, ...claimsList]
+        }
+        updateDetailsData(updatedDetailsList)
+        updateTotalRecords(totalRecords)
         self.isLoadingClaimDetails = false
         return data.msg
       } catch (error) {
         self.isLoadingClaimDetails = false
-        const errCode = error?.code, errMessage = error?.message
-        switch(errCode){
+        const errCode = error?.code
+        switch (errCode) {
           case 422209: self.rootStore.ToasterStore.showSnackbar({
-                        status: SNACKBAR_STATUS.ERROR,
-                        error: error.message,
-                      })
+            status: SNACKBAR_STATUS.ERROR,
+            error: error.message,
+          })
+            break
           default:
-                    self.rootStore.showApiError({
-                      error,
-                      defaultError: 'userClaimDetailsFailed',
-                      sentryLogText: 'fetchClaimDetails',
-                    })
+            self.rootStore.showApiError({
+              error,
+              defaultError: 'userClaimDetailsFailed',
+              sentryLogText: 'fetchClaimDetails',
+            })
         }
       }
-    }),
-    fetchUserTargetSummary: flow(function* () {
+    })
+
+    const updateClaimsData = (data) => {
+      self.recentClaims = data
+    }
+
+    const updateClaimRecords = (data) => {
+      self.totalClaims = data
+    }
+
+    const resetClaims = () => {
+      self.recentClaims = []
+    }
+
+    const fetchRecentClaims = flow (function* (pageNum = 0) {
+      let areFiltersUnchanged = true
+      Object.keys(self.recentClaimsFiltersEdited).forEach(filterKey => {
+        areFiltersUnchanged = areFiltersUnchanged && self.recentClaimsFiltersEdited[filterKey] === self.recentClaimsFilters[filterKey]
+      })
+
+      if (!areFiltersUnchanged || self.totalClaims > CLAIMS_LIMIT * (pageNum + 1) || pageNum === CLAIMS_INITIAL_PAGE_NUM) {
+        try {
+          const { startDate, endDate, type } = self.recentClaimsFiltersEdited
+          self.recentClaimsFilters = { ...self.recentClaimsFiltersEdited }
+          self.isLoadingRecentClaims = true
+          const params = [
+            { key: 'offset', value: pageNum },
+            { key: 'limit', value: CLAIMS_LIMIT },
+            { key: 'from_date', value: formatDate(startDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) },
+            { key: 'to_date', value: formatDate(endDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) },
+          ]
+
+          if (type) params.push({ key: 'prize_type', value: String(type) })
+
+          const data = yield Api.getRecentClaims(params)
+          const { claimsList, totalRecords } = data.msg
+          let updatedClaimsList
+          if (pageNum === CLAIMS_INITIAL_PAGE_NUM) {
+            updatedClaimsList = claimsList
+          } else {
+            updatedClaimsList = [...self.recentClaims, ...claimsList]
+          }
+          updateClaimsData(updatedClaimsList)
+          updateClaimRecords(totalRecords)
+          self.isLoadingRecentClaims = false
+          return data.msg
+        } catch (error) {
+          self.isLoadingRecentClaims = false
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'userRecentClaimsFailed',
+            sentryLogText: 'fetchRecentClaims',
+          })
+        }
+      }
+    })
+
+    const clearClaimsFilters = () => {
+      self.recentClaimsFiltersEdited = { ...claimsFilterValues }
+    }
+
+    const updateClaimsFilters = (filters) => {
+      self.recentClaimsFiltersEdited = { ...self.recentClaimsFiltersEdited, ...filters }
+    }
+
+    const fetchUserTargetSummary = flow(function* () {
       try {
         const apiResp = yield Api.getUserTargetSummary()
         const {
@@ -81,8 +152,8 @@ export const PersonalisedTargetModel = types
           sentryLogText: 'fetchUserTargetSummary',
         })
       }
-    }),
-    fetchTargetDetails: flow (function* (targetId: number) {
+    })
+    const fetchTargetDetails = flow (function* (targetId: number) {
       try {
         self.isLoadingTargetDetails = true
         const params: any = {
@@ -105,8 +176,8 @@ export const PersonalisedTargetModel = types
           sentryLogText: 'fetchTargetDetails',
         })
       }
-    }),
-    fetchExpiredTargets: flow(function* (limit: number, offset: number) {
+    })
+    const fetchExpiredTargets = flow(function* (limit: number, offset: number) {
       try {
         const params: any = {
           limit,
@@ -124,4 +195,5 @@ export const PersonalisedTargetModel = types
         })
       }
     })
-  }))
+    return { fetchClaimDetails, fetchExpiredTargets, fetchTargetDetails, fetchUserTargetSummary, fetchRecentClaims, clearClaimsFilters, updateClaimsFilters, resetClaims }
+  })

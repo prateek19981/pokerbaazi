@@ -1,12 +1,13 @@
 import { CustomImage } from '@components'
 import { images } from '@utils'
 import React from 'react'
-import {View, Text} from 'react-native'
+import { View, Text } from 'react-native'
+import Trophy from '../../assets/trophy.svg'
 
-import {styles} from './recent-claims-header.styles'
+import { styles } from './recent-claims-header.styles'
 
 export const RecentClaimHeader = () => {
-    return(
+  return (
         <View style={styles.Container}>
             <View style={styles.TitleContentContainer}>
                 <View style={styles.TitleContainer}>
@@ -14,25 +15,16 @@ export const RecentClaimHeader = () => {
                     <Text style={styles.HeaderTitle}>Recent Claims</Text>
                 </View>
             </View>
-            <View style={styles.LedgerHeaderContainer}>
-                <View style={styles.HeaderGameTypeContainer}>
-                    <View style={styles.GameTypeContentContainer}>
-                        <CustomImage source={images['target_trophy']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-                        <Text style={styles.LedgerHeaderText}>Completed Target</Text>
-                    </View>
+            <View style={styles.Header}>
+                <View style={styles.LeftContainer}>
+                <Trophy width={12} height={13} />
+                <Text style={styles.Heading}>Completed Target</Text>
                 </View>
-                <View style={{
-                    flex: 0.5,
-                    justifyContent: 'center',
-                    alignItems: 'flex-start'
-                }}>
-                    <View style={styles.GameTypeContentContainer}>
-                        <CustomImage source={images['milestone_money']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-                        <Text style={styles.LedgerHeaderText}>Prize</Text>
-                    </View>
+                <View style={styles.RightContainer}>
+                <CustomImage source={images['image_money']} style={styles.ImageIcon} />
+                <Text style={styles.Heading}>Prize</Text>
                 </View>
-            </View>
-            {/* <View style={styles.Divider} /> */}
+                </View>
         </View>
-    )
+  )
 }
