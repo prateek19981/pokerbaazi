@@ -4,7 +4,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { codePush, Device, FlatList, getPackVersion } from '@utils'
+import { codePush, Device, FlatList, getPackVersion, formatDate, DATE_FORMAT } from '@utils'
 import { config } from '@config'
 import { Sentry, Updater } from '@services'
 import { useStores } from '@models'
@@ -114,6 +114,14 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
   const keyExtractor = useRef((_, i) => `changelog-${i}`).current
 
   const renderChangeLogItem = useCallback(({ item, index = 0 }) => {
+
+    let time = ''
+    try {
+      time = formatDate(item.time, DATE_FORMAT.DD_MMM_YYYY)
+    } catch (e) {
+      Sentry.log(`'APP_UPDATE_PARSE_TIME_ERROR': ${e}`)
+    }
+
     const version = item.version?.split('+')[0] || '9.9.9'
     const isHard = (item.version?.split('+')[1] || '')?.split('.')[1] === 'hard'
     const isForce = (item.version?.split('+')[1] || '')?.split('.')[2] === 'force'
@@ -121,7 +129,10 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     const versionTextDebug = `Version ${version} - (${isHard ? 'Hard' : 'Soft'}, ${isForce ? 'Forced' : 'Non-Forced'})`
     return (
       <View style={styles.ChangeLogContainer}>
-        <CustomText style={styles.TextVersion}>{showDebugVersion ? versionTextDebug : versionText}</CustomText>
+        <View style={styles.TextVersionContainer}>
+          <CustomText style={styles.TextVersion}>{showDebugVersion ? versionTextDebug : versionText}</CustomText>
+          <CustomText style={styles.TextVersionDate}>{time}</CustomText>
+        </View>
         {
           item?.changes?.map((change, i) => (
             <View key={`change-${index}-${i}`} style={styles.ChangeLogItem}>
@@ -145,7 +156,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     return (
       <>
         <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
-          <LottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay loop />
+          <LottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay={true} loop={true} />
         </CustomTouchableOpacity>
         <CustomText style={styles.VersionChangelogTitle}>What's New</CustomText>
         <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {getPackVersion()})</CustomText>
