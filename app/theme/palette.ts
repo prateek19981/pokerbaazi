@@ -28,6 +28,7 @@ export const palette = {
   purpleBCA: '#BCA2FC',
   purple89B: '#89B0FD',
   purple512: '#5124BD',
+  purple401: '#4017A0',
   greyDivider: '#144354',
   grey7b: '#7b7b7b',
   lightblue: '#208ef7',
@@ -451,6 +452,7 @@ export const palette = {
   blue32A: '#32A5FC',
   blue092: '#092264',
   blue0719: '#071949',
+  blue061: '#06194B',
 
   red: '#FF0000',
   red45: '#DD4545',

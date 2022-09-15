@@ -20,14 +20,14 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   const store = useStores()
   const { claimDetails, isLoadingClaimDetails, fetchClaimDetails, totalDetails } = store.PersonalisedTargetStore
   const { colors, isDark } = useTheme()
-  const { targetId = 31 } = props.route.params
+  const { targetId } = props.route.params
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(DETAILS_INITIAL_PAGE_NUM)
   const styles = makeStyles(colors, isDark)
 
   useEffect(() => {
-    fetchClaimDetails(targetId, pageNum)
+    targetId && fetchClaimDetails(targetId, pageNum)
   }, [targetId])
 
   const onEndReached = async () => {

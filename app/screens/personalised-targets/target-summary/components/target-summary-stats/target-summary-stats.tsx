@@ -1,9 +1,10 @@
-import { CustomImage, CustomTouchableOpacity } from '@components'
-import { useNavigation } from '@react-navigation/native'
-import { colors, fonts } from '@theme'
-import { addCommasToNumber, images } from '@utils'
 import React, { useRef, useState } from 'react'
 import {View, Text} from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
+import { CustomImage, CustomTouchableOpacity } from '@components'
+import { colors, fonts } from '@theme'
+import { addCommasToNumber, images } from '@utils'
 import { OverallStats } from './overall-stats/overall-stats'
 
 type TargetSummaryStatsProps = {
