@@ -21,7 +21,9 @@ export const PersonalisedTargetModel = types
     targetDetails: {},
     milestoneDetails: [],
     isLoadingUserTargetSumary: true,
-    expiredTargets: []
+    expiredTargets: [],
+    isTargetClaimModalVisible: false,
+    milestoneClaimId: 0
   }))
   .actions((self) => ({
     fetchClaimDetails: flow(function* (targetId: number) {
@@ -123,5 +125,34 @@ export const PersonalisedTargetModel = types
           sentryLogText: 'fetchExpiredTargets'
         })
       }
+    }),
+    setClaimModalVisible: flow(function* (status: boolean) {
+      self.isTargetClaimModalVisible = status
+    }),
+
+    setMilestoneClaimId: flow(function* (milestoneId: number) {
+      self.milestoneClaimId = milestoneId
     })
+  }))
+  .actions((self) => ({
+    claimTargetMilestone: flow(function* (milestoneId: number, targetId: number) {
+      try {
+        const params: any = {
+          target_id: targetId,
+          milestone_id: milestoneId
+        }
+        const data = yield Api.postClaimTargetMilestone(params)
+        self.isTargetClaimModalVisible = false
+        self.milestoneClaimId = 0
+        self.fetchTargetDetails(targetId)
+        return data?.msg
+      }
+      catch (error) {
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'claimTargetMilestoneFailed',
+          sentryLogText: 'claimTargetMilestone'
+        })
+      }
+    }),
   }))

@@ -14,7 +14,7 @@ type InProgressMilestoneProps = {
 
 export const InprogressMilestone = (props: InProgressMilestoneProps) => {
     const {milestoneData = {}, eligibleCoins = 0} = props
-    const { 
+    const {
         hands = 0,
         coins = 0,
         claimCount = 0,
@@ -25,10 +25,7 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
     } = milestoneData
 
     const progress = eligibleCoins < coins ? (100 * eligibleCoins) / coins : 100
-    const leftCoinsToEarn =  coins - eligibleCoins
-
-    console.log(" incomplete data ====> ", milestoneData);
-    
+    const leftCoinsToEarn =  coins - eligibleCoins    
 
     return(
         <View style={styles.InProgressContainer}>
@@ -40,7 +37,7 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
                     Complete the target and win prize
                 </Text>
                 {
-                    rcc ? 
+                    rcc ?
                     <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                         <Text style={styles.PrizeText}>
@@ -49,7 +46,7 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
                     </View> : null
                 }
                 {
-                    rcb ? 
+                    rcb ?
                     <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                         <Text style={styles.PrizeText}>
@@ -58,7 +55,7 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
                     </View> : null
                 }
                 {
-                    tournament ? 
+                    tournament ?
                     <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['image_prize_ticket_icon']} style={styles.MoneyIcon} />
                         <Text numberOfLines={1} style={styles.PrizeText}>
@@ -67,7 +64,7 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
                     </View> : null
                 }
                 {
-                    commission ? 
+                    commission ?
                     <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                         <Text style={styles.PrizeText}>
@@ -79,7 +76,7 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
                     <ProgressBar progressPercentage={progress} />
                     <View style={styles.ProgressContentContainer}>
                         <Text style={styles.EarnText}>
-                            {`${Math.round(progress)}% completed. Earn`} 
+                            {`${Math.round(progress)}% completed. Earn`}
                         </Text>
                         <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                         <Text style={styles.InProgressMoreCoinText}>

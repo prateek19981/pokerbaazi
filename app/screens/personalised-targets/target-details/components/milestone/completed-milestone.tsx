@@ -1,28 +1,36 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {View, Text} from 'react-native'
 
 import { addKLCToNumber, images } from '@utils';
 import { CustomImage, CustomTouchableOpacity } from '@components';
 import {styles} from './milestone.styles'
+import { useStores } from '@models';
 
 type CompletedMilestoneProps = {
     milestoneData: any
 }
 
 export const CompletedMilestone = (props: CompletedMilestoneProps) => {
+    const store = useStores()
+
+    const {setClaimModalVisible, setMilestoneClaimId} = store.PersonalisedTargetStore
+
     const {milestoneData = {}} = props
-    const { 
-        hands = 0,
-        coins = 0,
+    const {
         claimCount = 0,
         commission = 0,
         tournament = "",
         rcb = 0,
-        rcc = 0
+        rcc = 0,
+        milestoneId=0
     } = milestoneData
-    console.log("milestoneData==>  ", milestoneData);
-    
-    
+
+    const handleTargetClaimPress = () => {
+        setClaimModalVisible(true)
+        setMilestoneClaimId(milestoneId)
+    }
+
+
     return(
         <View style={styles.CompletedContainer}>
             <View style={styles.CompletedAbsoluteContainer}/>
@@ -34,7 +42,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                         Target completed. Claim the prize
                     </Text>
                     {
-                        rcc ? 
+                        rcc ?
                         <View style={styles.CompletedPrizeContainer}>
                             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                             <Text style={styles.PrizeText}>
@@ -43,7 +51,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                         </View> : null
                     }
                     {
-                        rcb ? 
+                        rcb ?
                         <View style={styles.CompletedPrizeContainer}>
                             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                             <Text style={styles.PrizeText}>
@@ -52,7 +60,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                         </View> : null
                     }
                     {
-                        tournament ? 
+                        tournament ?
                         <View style={styles.CompletedPrizeContainer}>
                             <CustomImage resizeMode={'contain'} source={images['image_prize_ticket_icon']} style={styles.MoneyIcon} />
                             <Text numberOfLines={1} style={styles.PrizeText}>
@@ -61,7 +69,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                         </View> : null
                     }
                     {
-                        commission ? 
+                        commission ?
                         <View style={styles.CompletedPrizeContainer}>
                             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                             <Text style={styles.PrizeText}>
@@ -74,7 +82,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                     <Text style={styles.ClaimedText}>
                         {`CLAIMED: ${claimCount || 0}`}
                     </Text>
-                    <CustomTouchableOpacity style={styles.ClaimButton}>
+                    <CustomTouchableOpacity onPress={handleTargetClaimPress} style={styles.ClaimButton}>
                         <View style={styles.ClaimCutView} />
                         <Text style={styles.ClaimText}>
                             CLAIM

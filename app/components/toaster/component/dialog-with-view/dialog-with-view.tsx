@@ -34,7 +34,6 @@ interface DialogWithViewProps {
 const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
 
 const getInfoIcon = (status) => {
-  console.log("status", status)
   switch (status) {
     case 'requested': return <OrangeInfoIcon height={76} width={76}/>
     case 'failure': return <OrangeInfoIcon height={76} width={76}/>

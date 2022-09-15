@@ -155,6 +155,7 @@ import { PutTargetSeen } from '../api-invokes/put-target-seen'
 import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
 import { GetTargetDetails } from '../api-invokes/get-target-details'
 import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
+import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-milestone'
 
 
 /**
@@ -1259,5 +1260,12 @@ export class Api {
   */
   static async getExpiredTargets(params) {
     return new GetExpiredTargets().invoke(params)
+  }
+
+  /**
+   * Post Claim milestone
+   */
+  static async postClaimTargetMilestone(params) {
+    return new PostClaimTargetMilestone().invoke(params)
   }
 }

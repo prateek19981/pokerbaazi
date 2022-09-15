@@ -1,31 +1,35 @@
-import React, { FunctionComponent, useEffect, useRef } from 'react'
+import React, { FunctionComponent, useEffect } from 'react'
 import { FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { CleverTap } from '@services'
-import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images } from '@utils'
 import { makeStyles } from './claimed-details.styles'
-import { useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
 import { DetailItem } from './components/details-item.tsx'
 
 interface ClaimDetailsProps
  {
-  targetId: string
+   route: {
+     params: {
+       targetId: number
+      }
+    }
  }
 
 export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((props) => {
   const store = useStores()
   const { claimDetails, isLoadingClaimDetails } = store.PersonalisedTargetStore
   const { colors, isDark } = useTheme()
-  const { targetId = 31 } = props
+  const { targetId = 0 } = props.route.params
   const styles = makeStyles(colors, isDark)
-
+  
   useEffect(() => {
-    store.PersonalisedTargetStore.fetchClaimDetails(targetId)
+    if(targetId){
+      store.PersonalisedTargetStore.fetchClaimDetails(targetId)
+    }
   }, [targetId])
 
   const renderItem = ({ item, index }) => {
