@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-09-15T12:49:41.675Z",
+    "version": "2.2.357+staging-test.soft",
+    "changes": [
+      "Extra donkey emoji removed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.357.apk"
+  },
+  {
     "time": "2022-09-15T12:05:39.467Z",
     "version": "2.2.356+staging-prod.soft",
     "changes": [
