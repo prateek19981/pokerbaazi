@@ -189,13 +189,13 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
 
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
-    // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
+    table.c.fireAnimationEvent('table-shift-players', { roomId: 125221 })
     // testTourneyWinner('refund')
     // testTableThemes()
     // testTabCards()
     // throwObjects()
     // testPlayerShifting()
-    testMaintenance()
+    // testMaintenance()
   }, [])
 
   const renderButtons = useCallback(() => {

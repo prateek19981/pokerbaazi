@@ -1,7 +1,12 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { CustomImageBackground, CustomImage, CustomTouchableOpacity, CustomTextInput } from '@components'
+import {
+  CustomImageBackground,
+  CustomImage,
+  CustomTextInput,
+  AnimatedCustomPressable,
+} from '@components'
 import { images, isNumber } from '@utils'
 
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
@@ -211,9 +216,9 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         <Animated.View ref={containerRef} style={[styles.SpinnerContainer, anim.container]}>
           <CustomTextInput ref={timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
         </Animated.View>
-        <CustomTouchableOpacity ref={spinnerRef} activeOpacity={1} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
+        <AnimatedCustomPressable ref={spinnerRef} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
           <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={images['image_progress']} />
-        </CustomTouchableOpacity>
+        </AnimatedCustomPressable>
         <Animated.View ref={glowRef} style={[styles.GlowImageContainer, anim.glow]}>
           <CustomImage source={images['image_winner_top_glow']} style={styles.GlowImage} resizeMode={'contain'} />
         </Animated.View>

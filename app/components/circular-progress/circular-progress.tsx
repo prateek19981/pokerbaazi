@@ -3,6 +3,7 @@ import { Animated, Easing, EasingFunction, View, ViewStyle } from 'react-native'
 import { G, Path, Svg } from 'react-native-svg'
 
 import { colors } from '@theme'
+import { isNumber } from 'validate.js'
 
 const polarToCartesian = (centerX, centerY, radius, angleInDegrees) => {
   const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180.0
@@ -145,7 +146,7 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
   const animatedProgress = useRef(new Animated.Value(0)).current
 
   const animate = useRef((toValue: number, duration = defaultDuration, easing = defaultEasing) => {
-    if (toValue < 0) toValue = value
+    if (!toValue || !isNumber(toValue) || toValue < 0 || toValue > 100) toValue = value
 
     const useNativeDriver = false
 
