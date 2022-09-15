@@ -1,12 +1,13 @@
 import React, { memo, useRef } from 'react'
 // import { Animated } from 'react-native'
 import Animated, { Easing } from 'react-native-reanimated'
-
+import Video from 'react-native-video'
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 export interface HomeScreenSectionItemProps {
   item: any
@@ -94,6 +95,9 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
     return null
   }
 
+  const CustomImageVideo = parseBool(item.redirectionParams?.extraParams?.isVideo) ? Video : CustomImage
+  const uri = item.imageUri
+
   return (
     <AnimatedTouchable
       activeOpacity={1}
@@ -107,10 +111,14 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
         { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
       ]}
     >
-      <CustomImage
+      <CustomImageVideo
         style={{ width, height, borderRadius }}
         resizeMode={'cover'}
-        source={{ uri: item.imageUri }}
+        source={{ uri }}
+        paused={false}
+        muted={true}
+        repeat={true}
+        controls={false}
       />
       {section.showTitle && (
         <CustomText

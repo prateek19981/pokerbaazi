@@ -66,7 +66,11 @@ const PokerModalBuyInComponent = memo(
 
     const setCountDown = useRef((value) => {
       countDownRef.current?.setNativeProps({ text: `${value}` })
-      circularProgressRef.current?.animate((100 * value) / buyInData.reserveTimer, 500)
+      if (buyInData.reserveTimer && value) {
+        circularProgressRef.current?.animate((100 * value) / buyInData.reserveTimer, 500)
+      } else {
+        circularProgressRef.current?.animate(0, 500)
+      }
     }).current
 
     const setBuyInInput = (value) => {

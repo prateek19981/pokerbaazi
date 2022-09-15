@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -17,7 +18,7 @@ export const AppStateModel = types
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
-    isBottom: types.optional(types.boolean, false),
+    isBottom: types.optional(types.boolean, Device.isIOS),
   })
   .volatile(() => ({
     isSplashVisible: true,
