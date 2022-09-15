@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
 import { StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { observer } from 'mobx-react-lite'
@@ -39,7 +40,6 @@ import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
 export const canExit = (route: string) => exitRoutes.includes(route)

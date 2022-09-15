@@ -1,5 +1,46 @@
 [
   {
+    "time": "2022-09-15T12:49:41.675Z",
+    "version": "2.2.357+staging-test.soft",
+    "changes": [
+      "Extra donkey emoji removed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.357.apk"
+  },
+  {
+    "time": "2022-09-15T12:05:39.467Z",
+    "version": "2.2.356+staging-prod.soft",
+    "changes": [
+      "iPhone 14 Pro header height fix",
+      "Table tab cards sizing optimised"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.356.apk"
+  },
+  {
+    "time": "2022-09-15T09:09:06.015Z",
+    "version": "2.2.355+staging-prod.soft",
+    "changes": [
+      "Crash fix while shifting table",
+      "Time hanging when turn gets over",
+      "Video support for banners on home-screen",
+      "Samsung Galaxy Fold UI enhancements",
+      "iPhone 8 UI enhancements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.355.apk"
+  },
+  {
+    "time": "2022-09-15T08:08:16.139Z",
+    "version": "2.2.354+staging-prod.soft",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.354.apk"
+  },
+  {
     "time": "2022-09-15T02:33:36.551Z",
     "version": "2.2.353+staging-prod.hard",
     "changes": [

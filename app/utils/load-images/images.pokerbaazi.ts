@@ -516,7 +516,6 @@ export const images = {
   'emoji_image_24': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-24.webp')),
   'emoji_image_25': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-25.webp')),
   'emoji_image_26': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-26.webp')),
-  'emoji_image_27': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-27.webp')),
 
   'emoji_image_100': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-100.webp')),
   'emoji_image_101': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-101.webp')),

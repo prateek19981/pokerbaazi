@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.353+staging-prod.hard",
+  "version": "2.2.357+staging-test.soft",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "npm-run-all watchman:clean && npx react-native start --reset-cache",
@@ -35,7 +35,7 @@
     "@baazi-games/js-common-utils": "0.2.5",
     "@baazi-games/rn-services-logger": "0.1.4",
     "@baazi-games/rn-utils-biometrics": "0.1.9",
-    "@baazi-games/rn-utils-device": "0.1.14",
+    "@baazi-games/rn-utils-device": "0.1.15",
     "@react-native-async-storage/async-storage": "1.17.7",
     "@react-native-camera-roll/camera-roll": "5.0.2",
     "@react-native-community/blur": "4.2.0",

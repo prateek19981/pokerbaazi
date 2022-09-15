@@ -154,13 +154,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ChangeLogContainer: {
     marginHorizontal: 16,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: isDark ? colors.palette.grey2B : colors.palette.greyCC,
+  } as ViewStyle,
+
+  TextVersionContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   TextVersion: {
     fontFamily: fonts.medium,
-    fontSize: 14,
+    fontSize: 15,
     paddingVertical: 14,
     color: colors.inverseBlackWhiteColor,
+  },
+
+  TextVersionDate: {
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    paddingVertical: 14,
+    color: isDark ? colors.palette.grey838383 : colors.palette.grey838383,
   },
 
   ChangeLogItem: {
@@ -189,9 +204,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    paddingVertical: 40,
   },
   ImageAvailable: {
-    width: 180,
-    height: 180,
+    width: 200,
+    height: 200,
   },
 })

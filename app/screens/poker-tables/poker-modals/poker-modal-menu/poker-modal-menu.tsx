@@ -20,7 +20,8 @@ import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { MODAL_WIDTH, styles } from './poker-modal-menu.styles'
+import { styles } from './poker-modal-menu.styles'
+import { MODAL_WIDTH } from '../constants'
 
 interface PokerModalMenuComponentProps {
   gameState

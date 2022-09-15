@@ -2,7 +2,7 @@ import React, { memo, forwardRef, useImperativeHandle, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
 import { IconCard, LottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput } from '@components'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import { colors, Icon } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
 import { Logger } from '@services'
@@ -240,7 +240,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 opacity: tabInfo.visibility,
                 transform: [
                   { scale: tabInfo.visibility },
-                  { translateX: index === 0 ? Animated.multiply(Animated.subtract(1, tabsInfo[1].visibility), 39 * Device.tableScale) : 0 }
+                  { translateX: index === 0 ? Animated.multiply(Animated.subtract(1, tabsInfo[1].visibility), 39) : 0 }
                 ]
               },
             ]}
@@ -308,7 +308,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
             opacity: Animated.subtract(joinSimilarInfo.visibility, tabsInfo[tabsInfo.length - 1].visibility),
             transform: [
               { scale: Animated.subtract(joinSimilarInfo.visibility, tabsInfo[tabsInfo.length - 1].visibility) },
-              { translateX: Animated.multiply(Animated.subtract(1, tabsInfo[1].visibility), -39 * Device.tableScale) }
+              { translateX: Animated.multiply(Animated.subtract(1, tabsInfo[1].visibility), -39) }
             ]
           },
         ]}
