@@ -6,6 +6,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
+import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import {
@@ -574,6 +575,14 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
 const GuestStackNavigator = observer((props) => {
 
   const store = useStores()
+  const navigation = useNavigation()
+
+  useEffect(() => {
+    if (store.AuthStore.autoLogout) {
+      navigation.navigate('HomeNavigator')
+    }
+  }, [store.AuthStore.autoLogout])
+
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {store.AuthStore.autoLogout && (
@@ -653,7 +662,7 @@ const MainStackNavigator = observer((props) => {
     <MainTabs.Navigator
       screenOptions={MainTabsScreenOptions}
       detachInactiveScreens={false}
-      backBehavior={'history'}
+      backBehavior={'firstRoute'}
       tabBar={() => null}
       sceneContainerStyle={SceneContainerStyle}
       {...props}
