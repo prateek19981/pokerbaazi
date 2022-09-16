@@ -9,26 +9,26 @@ import { CleverTap } from '@services'
 import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import Trophy from './assets/trophy.svg'
 import { makeStyles } from './recent-claims.styles'
-import { useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
 import { ClaimedDetailItem } from './components/claimed-detail-row/claimed-detail-row'
 import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT } from '@constants'
+import { RecentClaimsFilterModal } from '../recent-claims-filter-modal'
 
 interface RecentClaimsProps
  {}
 
 export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() => {
   const store = useStores()
-  const navigation = useNavigation()
-  const { recentClaims, isLoadingRecentClaims, fetchRecentClaims, totalClaims, clearClaimsFilters,  } = store.PersonalisedTargetStore
+  const { recentClaims, isLoadingRecentClaims, fetchRecentClaims, totalClaims, clearClaimsFilters, recentClaimsFiltersEdited } = store.PersonalisedTargetStore
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(CLAIMS_INITIAL_PAGE_NUM)
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const [showAllFilters, setShowAllFilters] = useState(false)
 
   useEffect(() => {
-    fetchRecentClaims(CLAIMS_INITIAL_PAGE_NUM)
+    fetchRecentClaims(recentClaimsFiltersEdited, CLAIMS_INITIAL_PAGE_NUM)
     return () => {
       clearClaimsFilters()
     }
@@ -44,7 +44,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
     if (pageRefresh) {
       setPageToInitialNum()
       ;(async () => {
-        await fetchRecentClaims(
+        await fetchRecentClaims(recentClaimsFiltersEdited,
           CLAIMS_INITIAL_PAGE_NUM
         )
         setPageRefresh(false)
@@ -56,19 +56,23 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
     setPageRefresh(true)
   }, [])
 
+  const onViewAllFiltersPress = useRef(() => {
+    setShowAllFilters(true)
+  }).current
+
+  const onHideAllFilters = useRef(() => {
+    setShowAllFilters(false)
+  }).current
+
   const onEndReached = async () => {
     if (isRefreshingFromBottom || totalClaims <= CLAIMS_LIMIT * (pageNum + 1)) return
     setIsRefreshingFromBottom(true)
-    await fetchRecentClaims(
+    await fetchRecentClaims(recentClaimsFiltersEdited,
       pageNum + 1
     )
     setIsRefreshingFromBottom(false)
     setPageNum(pageNum + 1)
   }
-
-  const handleShowFilterModal = useRef(() => {
-    navigation.navigate('RecentClaimsFilterModal')
-  }).current
 
   const renderItem = useRef(({ item }) => {
     return (
@@ -100,7 +104,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
         isModal={false}
       />
       <View style={styles.InnerContainer}>
-        <CustomTouchableOpacity onPress={handleShowFilterModal} style={styles.FilterIconContainer}>
+        <CustomTouchableOpacity onPress={onViewAllFiltersPress} style={styles.FilterIconContainer}>
             <CustomImage source={images['filter_icon']} tintColor={ colors.palette.greyA6A } style={styles.FilterIcon} resizeMode={'contain'} />
             <Text style={styles.FilterText}>
               Filter
@@ -134,6 +138,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
               )
           }
       </View>
+      <RecentClaimsFilterModal isVisible={showAllFilters} onModalClose={onHideAllFilters} />
     </View>
   )
 })

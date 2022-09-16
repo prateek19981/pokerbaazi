@@ -43,12 +43,12 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     const [isRefreshing, setRefreshing] = useState(false)
 
     const getSummaryData = () => {
-        fetchRecentClaims()
+        fetchRecentClaims(recentClaimsFiltersEdited)
         store.PersonalisedTargetStore.fetchUserTargetSummary()
     }
 
     useEffect(() => {
-        fetchRecentClaims()
+        fetchRecentClaims(recentClaimsFiltersEdited)
     }, [recentClaimsFiltersEdited])
 
     useEffect(() => {

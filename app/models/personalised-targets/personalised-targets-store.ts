@@ -3,7 +3,7 @@ import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT, DETAILS_INITIAL_PAGE_NUM, DETAIL
 import { Api } from "@services"
 import { flow, types } from "mobx-state-tree"
 import { withRootStore } from "../extensions/with-root-store"
-import { claimsFilterValues, targetInitialData } from "./targets-data"
+import { defaultFilterValues, targetInitialData } from "./targets-data"
 
 export const PersonalisedTargetModel = types
   .model('PersonalisedTargetStore')
@@ -73,25 +73,31 @@ export const PersonalisedTargetModel = types
       self.recentClaims = []
     }
 
-    const fetchRecentClaims = flow (function* (pageNum = 0) {
+    const fetchRecentClaims = flow (function* (filters, pageNum = 0) {
       let areFiltersUnchanged = true
-      Object.keys(self.recentClaimsFiltersEdited).forEach(filterKey => {
-        areFiltersUnchanged = areFiltersUnchanged && self.recentClaimsFiltersEdited[filterKey] === self.recentClaimsFilters[filterKey]
+      Object.keys(filters).forEach(filterKey => {
+        areFiltersUnchanged = areFiltersUnchanged && filters[filterKey] === self.recentClaimsFilters[filterKey]
       })
 
       if (!areFiltersUnchanged || self.totalClaims > CLAIMS_LIMIT * (pageNum + 1) || pageNum === CLAIMS_INITIAL_PAGE_NUM) {
         try {
-          const { startDate, endDate, type } = self.recentClaimsFiltersEdited
-          self.recentClaimsFilters = { ...self.recentClaimsFiltersEdited }
+          const { startDate, endDate, prizeTypeRCC, prizeTypeRCB, prizeTypeCommission, prizeTypeTicket } = filters
+          self.recentClaimsFilters = { ...filters }
           self.isLoadingRecentClaims = true
           const params = [
-            { key: 'offset', value: pageNum },
+            { key: 'offset', value: pageNum || 0 },
             { key: 'limit', value: CLAIMS_LIMIT },
             { key: 'from_date', value: formatDate(startDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) },
             { key: 'to_date', value: formatDate(endDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) },
           ]
-
-          if (type) params.push({ key: 'prize_type', value: String(type) })
+          if (prizeTypeRCC || prizeTypeRCB || prizeTypeCommission || prizeTypeTicket) {
+            const type = []
+            prizeTypeRCC && type.push('rcc')
+            prizeTypeRCB && type.push('rcb')
+            prizeTypeCommission && type.push('commission')
+            prizeTypeTicket && type.push('ticket')
+            params.push({ key: 'prize_type', value: type.join(',') })
+          }
 
           const data = yield Api.getRecentClaims(params)
           const { claimsList, totalRecords } = data.msg
@@ -117,7 +123,7 @@ export const PersonalisedTargetModel = types
     })
 
     const clearClaimsFilters = () => {
-      self.recentClaimsFiltersEdited = { ...claimsFilterValues }
+      self.recentClaimsFiltersEdited = { ...defaultFilterValues }
     }
 
     const updateClaimsFilters = (filters) => {
