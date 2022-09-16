@@ -10,7 +10,7 @@ function getUserCaption(this: RoomHandler, user) {
   } else if (user.lastAction === 'Fold') {
     return 'fold'
   } else if (user.caption === 'Inuse') {
-    return 'none'
+    return this.roomProperties?.gameType === GAME_TYPE.ZOOM_GAME ? 'none' : user.isPlaying ? 'none' : 'waitingForBlinds'
   } else {
     return user.caption.toLowerCase()
   }

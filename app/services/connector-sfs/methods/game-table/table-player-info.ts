@@ -76,11 +76,11 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
   const userCards = response.playerCards
   const userSeatId = getCurrentUserSeatId.call(this, response)
   const gameNumberOfCards = getGameNumberOfCards.call(this)
-  this.userList.filter(user => user.state !== 'sitOut').forEach(user => {
+  this.userList.forEach(user => {
     if (user.username === sfsLoginDetails.username) {
       user.cards = getFormattedCards.call(this, userCards)
     } else {
-      user.cards = user.state === 'fold' ? [] : new Array(gameNumberOfCards).fill('CB')
+      user.cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(user.state) ? [] : new Array(gameNumberOfCards).fill('CB')
     }
   })
 
