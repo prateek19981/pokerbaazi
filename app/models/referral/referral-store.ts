@@ -54,7 +54,6 @@ export const ReferralModel = types
     referralTransaction: [],
     /** @param referralList: {ReferralListTypes} */
     referralList: [],
-    shareTextInHindi: false,
     totalRecords: 0,
     /** @param friendsSelectedFilter: {FriendsSelectedFilterTypes} */
     friendsSelectedFilter: {},
@@ -72,10 +71,6 @@ export const ReferralModel = types
 
     const updateReferralListData = (data) => {
       self.referralList = data
-    }
-
-    const updateShareTextInHindi = (value) => {
-      self.shareTextInHindi = value
     }
 
     const updateTotalRecords = (value) => {
@@ -131,7 +126,7 @@ export const ReferralModel = types
         self.referralList = self.referralList.filter(item => {
           const currentDate = getDateInUTC(new Date(), true)
           const _registrationDate = getDateInUTC(new Date(item.registrationDate))
-          return getDateDifference( currentDate, _registrationDate, TIME_HANDS.DAYS ) > 90
+          return getDateDifference(currentDate, _registrationDate, TIME_HANDS.DAYS) > 90
         })
       } else if (filterCriteria === 'highToLow') {
         self.referralList = self.referralList.sort((a, b) => a.totalBonusEarned - b.totalBonusEarned)
@@ -176,7 +171,6 @@ export const ReferralModel = types
       fetchReferralList,
       hideHowItWorksSection,
       filterFriendReferralList,
-      updateShareTextInHindi,
       updateReferralTransactionData,
       updateReferralListData,
       updateTotalRecords,

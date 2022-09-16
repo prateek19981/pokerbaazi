@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
+import { MODAL_WIDTH } from '../../screens/poker-tables/poker-modals/constants'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    width: Device.screenWidth * 0.8,
+    width: MODAL_WIDTH,
     backgroundColor: colors.palette.black2F,
     alignSelf: 'center',
     alignItems: 'center',

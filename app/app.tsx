@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
 import { useKeepAwake } from 'expo-keep-awake'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, Toaster } from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
@@ -17,6 +17,7 @@ import {
   deeplinkNavigate,
   Device,
   getPackVersion,
+  getCommonParams,
   initRemoteImages,
   initSounds,
   setRootNavigation,
@@ -29,7 +30,6 @@ import {
 import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 
-import { LoginErrorModal } from './components/error-login'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
@@ -46,22 +46,17 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
-  const [starterReady, setStarterReady] = useState(false) // #2 - This is how we know RN-based splash screen is ready.
-  const [canRenderNav, setCanRenderNav] = useState(false) // #3 - Only render navigation after session has been checked.
 
   const starterRef = useRef<IntroScreenRef>()
   const appNavRef = useRef<NavigationContainerRef<any>>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
-  const screenshotShareModalRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
-  const loginErrorModalRef = useRef(null)
 
   let store = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
-  let isLoggedIn = !!store?.AuthStore?.isLoggedIn
-  let isLoginError = !!store?.AuthStore?.isLoginError
+  const isLoggedIn = !!store?.AuthStore?.isLoggedIn
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -85,6 +80,23 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   }).current
 
+  const onNotificationClickedListener = useRef((event) => {
+    try {
+      if (event?.data) {
+        const item = JSON.parse(event.data)
+        if (item) {
+          deeplinkNavigate(appNavRef.current, item, store)
+        }
+
+        if (Device.isIOS) {
+          Sentry.log(`IOS ClevertapNotification : ${JSON.stringify(event.data)}`)
+        }
+      }
+    } catch (e) {
+      Sentry.log('Error CleverTapPushNotificationClicked', e)
+    }
+  }).current
+
   const appInitialize = async () => {
     await Storage.migrateFromAsyncStorage()
     rootTheme = rootThemeRef.current = await initTheme()
@@ -105,6 +117,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     initRemoteImages()
     initSounds()
+    getCommonParams(true)
     await Promise.all([
       initFonts(),
       initIcons(),
@@ -124,6 +137,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     AppState.addEventListener('change', appStateListener)
     CleverTap.createNotificationChannel()
     CleverTap.registerForPush()
+    CleverTap.addNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
 
@@ -198,10 +212,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   }
 
-  const handleStarterRendered = useCallback(() => {
-    setStarterReady(true)
-  }, [])
-
   const setSentryUserData = useCallback((isLoggedIn) => {
     if (isLoggedIn && !Device.isDebug) {
       Sentry.setUser({
@@ -220,7 +230,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         await store.validateNavState()
 
         starterRef.current?.updateInitStatus('')
-        setCanRenderNav(true)
+        await starterRef.current?.hide()
       } else {
         starterRef.current.disconnect()
       }
@@ -254,56 +264,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   useEffect(() => {
-
-    (async () => {
-
-      // STEP #2 - Do all kinds of slow initialisations.
-      // We MAY NOT render navigation before our session is initialized.
-      // This is why we need canRenderNav variable.
-      //
-      if (starterReady && canRenderApp && !canRenderNav) {
-        await performInitialChecks()
-      }
-
-      // Adding CleverTap listener when NavigationContainer is ready
-      if (canRenderNav) {
-        CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, event => {
-          try {
-            if (event?.data) {
-              const item = JSON.parse(event.data)
-              if (item) {
-                deeplinkNavigate(appNavRef.current, item, store)
-              }
-
-              if (Device.isIOS) {
-                Sentry.log(`IOS ClevertapNotification : ${JSON.stringify(event.data)}`)
-              }
-            }
-          } catch (e) {
-            Sentry.log('Error CleverTapPushNotificationClicked', e)
-          }
-        })
-      }
-      // STEP #3 - Hide RN-based splash screen.
-      if (starterReady && canRenderApp && canRenderNav) {
-        await starterRef.current?.hide()
-      }
-
-      if (isLoginError) {
-        await loginErrorModalRef.current?.show()
-      } else {
-        await loginErrorModalRef.current?.hide()
-      }
-
-    })()
-
-    return () => {
-      CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
-    }
-
-  }, [starterReady, canRenderApp, canRenderNav, isLoginError])
-
-  useEffect(() => {
     (async () => {
       setSentryUserData(isLoggedIn)
 
@@ -325,6 +285,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       }
 
     })()
+
+    return () => {
+      CleverTap.removeNotificationClickedListener()
+    }
+
   }, [])
 
   return useMemo(() => {
@@ -342,10 +307,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       CustomSafeAreaAssets.initialWindowMetrics?.insets && (CustomSafeAreaAssets.initialWindowMetrics.insets.bottom = 0)
     }
 
-    // Otherwise, we're ready to render the app.
-    isLoggedIn = store.AuthStore.isLoggedIn
-    isLoginError = store.AuthStore.isLoginError
-
     // Get initial navigation state from AsyncStorage.
     const initialState = store.initialNavState()
 
@@ -355,18 +316,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           <RootStoreProvider value={store}>
             <CustomThemeProvider>
               <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-                {
-                  canRenderNav && (
-                    <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
-                      <RootNavigator />
-                    </NavigationContainer>
-                  )
-                }
+                <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+                  <RootNavigator />
+                </NavigationContainer>
                 <Toaster />
-                <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
-                <NetworkLogs/>
-                <LoginErrorModal ref={loginErrorModalRef} />
-                <ScreenshotShareModal ref={screenshotShareModalRef} />
+                <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+                <NetworkLogs />
                 <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
               </CustomSafeAreaAssets.SafeAreaProvider>
             </CustomThemeProvider>
@@ -375,7 +330,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       </GestureHandlerRootView>
     )
 
-  }, [isLoggedIn, canRenderApp, canRenderNav])
+  }, [canRenderApp])
 
 })
 

@@ -1,12 +1,12 @@
 import React, { FunctionComponent, memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
+import { CardView, CustomImage, CustomText, LinearGradientProgress, Tooltip } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useTheme } from '@theme'
 import { GameVariants } from '@constants'
-import Presets from './sng-list-compact-item.presets'
 
+import Presets from './sng-list-compact-item.presets'
 import { SngListCompactItemProps } from './sng-list-compact-item.props'
 import { makeStyles } from './sng-list-compact-item.styles'
 
@@ -50,7 +50,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
         containerStyle={{}}
         backgroundColor={colors.palette.black}
         overlayColor={colors.palette.transparent}
-        popover={<Text style={styles.ToolTipText}>{text}</Text>}
+        popover={<CustomText style={styles.ToolTipText}>{text}</CustomText>}
         height={height}
         width={width}
         toggleOnPress={true}
@@ -68,31 +68,31 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
     <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
       <View style={styles.UserInfoContainer}>
         <View style={styles.CenterSpacedRow}>
-          <Text numberOfLines={1} style={styles.EntryTitle}>Prize Pool</Text>
-          <Text style={styles.EntryTitle}>Entry</Text>
+          <CustomText numberOfLines={1} style={styles.EntryTitle}>Prize Pool</CustomText>
+          <CustomText style={styles.EntryTitle}>Entry</CustomText>
         </View>
         <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
           <View style={styles.IconRowWrapper}>
             <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
             {isPrizeTicket ? (
               <View style={styles.CenterRow}>
-                <Text style={styles.ContentValue}>{prizeTicketsCount || ''}</Text>
+                <CustomText style={styles.ContentValue}>{prizeTicketsCount || ''}</CustomText>
                 <CustomImage source={images['image_prize_ticket_icon']} style={[styles.ContentIcon, styles.TicketAlignment]}/>
               </View>
             ) : (
-              <Text style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</Text>
+              <CustomText style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</CustomText>
             )}
           </View>
           {isEntryTicket ? (
             <View style={styles.IconRowWrapper}>
               <CustomImage style={styles.CashIcon} source={images['image_ticket_icon']} />
-              <Text style={styles.BuyInTicketValue}>(Ticket)</Text>
+              <CustomText style={styles.BuyInTicketValue}>(Ticket)</CustomText>
             </View>
           ) : (
             <View style={styles.IconRowWrapperEntry}>
-              <Text style={styles.BuyInValue}>
+              <CustomText style={styles.BuyInValue}>
                 ₹{convertNumberToCommasKLC(buyIn, true, false, true)}
-              </Text>
+              </CustomText>
             </View>
           )}
         </View>
@@ -104,8 +104,8 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
             endColor={colors.palette.red103}
           />
           <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-            <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
-            <Text style={styles.EntryTitle}>{`${playerCount}/${tourneyMaxPlayers}`}</Text>
+            <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
+            <CustomText style={styles.EntryTitle}>{`${playerCount}/${tourneyMaxPlayers}`}</CustomText>
           </View>
         </View>
       </View>
@@ -118,7 +118,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
                   style={styles.PlayerIcon}
                   source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']}
                 />
-                <Text style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</Text>
+                <CustomText style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
               </View>
             ), {
               text: timerTournament ? `Tournament ends after ${timerTournamentEndLevel}th level` : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
@@ -128,7 +128,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
           </View>
         </View>
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</Text>
+          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
         </View>
       </View>
     </CardView>

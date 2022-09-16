@@ -1,8 +1,8 @@
 import React from 'react'
-import { Image, Text, View } from 'react-native'
-import { CustomImagePicker } from '@components'
+import { Image, View } from 'react-native'
+import { CustomImagePicker, CustomText } from '@components'
 import { makeStyles } from './image-picker.styles'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 interface ImagePickerProps {
   onCancel: () => void
@@ -54,11 +54,11 @@ export const ImagePicker: React.FunctionComponent<ImagePickerProps> = (props) =>
         ) : (
           <>
             <Icon name={'addition-rounded'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
-            <Text style={styles.UploadDocumentButtonTitle}>{titleText}</Text>
+            <CustomText style={styles.UploadDocumentButtonTitle}>{titleText}</CustomText>
           </>
         )}
       </CustomImagePicker>
-      {!!descriptionText && <Text style={styles.ErrorText}>{descriptionText}</Text>}
+      {!!descriptionText && <CustomText style={styles.ErrorText}>{descriptionText}</CustomText>}
     </View>
   )
 }

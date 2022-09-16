@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 import { translate } from '@translate'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
 
 import OrangeInfoIcon from './assets/orange-info-icon.svg'
@@ -74,8 +74,8 @@ export const UsernameUpdateConfirmationModal = observer(() => {
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
-            <Text style={styles.TitleText}>{header}</Text>
-            { note ? <View style={styles.NoteContainer}><Text style={styles.NoteText}>{note}</Text></View> : null }
+            <CustomText style={styles.TitleText}>{header}</CustomText>
+            { note ? <View style={styles.NoteContainer}><CustomText style={styles.NoteText}>{note}</CustomText></View> : null }
             <View style={styles.ButtonWrapper}>
 
               {
@@ -83,7 +83,7 @@ export const UsernameUpdateConfirmationModal = observer(() => {
                   const { button, text } = style || {}
                   return (
                     <CustomTouchableOpacity key={actionText} onPress={onPress} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
-                      <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
+                      <CustomText style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</CustomText>
                     </CustomTouchableOpacity>
                   )
                 })

@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, TextInput, ViewStyle } from 'react-native'
+import { Animated, Easing, ViewStyle } from 'react-native'
 
-import { IconChip, IconChipTypes } from '@components'
-import { Device, interpolate, isNumber, createAnimatedComponentForwardingRef } from '@utils'
+import { CustomAnimatedTextInput, CustomTextInput, IconChip, IconChipTypes } from '@components'
+import { Device, interpolate, isNumber } from '@utils'
 
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
@@ -44,8 +44,6 @@ const getChipType = index => {
       return IconChipTypes.Default
   }
 }
-
-const AnimatedTextInput = createAnimatedComponentForwardingRef(TextInput)
 
 const Pot: React.FunctionComponent<any> = memo(
   props => {
@@ -95,7 +93,7 @@ const Pot: React.FunctionComponent<any> = memo(
     return (
       <Animated.View style={[styles.Container, animatedStyles.container]} >
         <Animated.View style={[styles.PotContainer, animatedStyles.background]}>
-          <TextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null}/>
+          <CustomTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null}/>
         </Animated.View>
         <Animated.View style={animatedStyles.chip}>
           <IconChip type={getChipType(potsCount < 2 ? 1 : index)} style={styles.Image} />
@@ -229,7 +227,7 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
       <Animated.View style={[styles.Container, animatedCollectionStyles]}>
         <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
         <IconChip animated={true} style={[styles.Image, animatedBetStyle.image] as ViewStyle} />
-        <AnimatedTextInput
+        <CustomAnimatedTextInput
           ref={amountRef}
           style={[styles.Text, animatedBetStyle.text] as ViewStyle}
           editable={false}
@@ -268,7 +266,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       pot: null,
     }).current
 
-    const totalPotAmountRef = useRef<TextInput>(null)
+    const totalPotAmountRef = useRef(null)
     const totalChipsAmounts = useRef(initialChips.map(() => []))
     const potsAmounts = useRef([])
     const currentPots = useRef([])
@@ -850,12 +848,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     return (
       <>
-        <TextInput
-          ref={totalPotAmountRef}
-          style={styles.TextTotalPot}
-          editable={false}
-          underlineColorAndroid={null}
-        />
+        <CustomTextInput ref={totalPotAmountRef} style={styles.TextTotalPot} editable={false} underlineColorAndroid={null} />
         {winComponents}
         {potsComponents}
         {chipsComponents}

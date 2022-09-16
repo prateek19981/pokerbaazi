@@ -1,8 +1,12 @@
 import React from 'react'
-import { Image, View, Text } from 'react-native'
-import { makeStyles } from './linear-progress.styles'
+import { Image, View } from 'react-native'
+
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useTheme } from '@theme'
+
+import { CustomText } from '../custom-native-components'
+
+import { makeStyles } from './linear-progress.styles'
 
 interface LinearProgressProps {
   width: number
@@ -28,7 +32,7 @@ export const LinearProgress: React.FunctionComponent<LinearProgressProps> = (pro
         <Image style={styles.Image} source={images['progress_drag_icon']} resizeMode='cover' />
       </View>
       <View style={[styles.TextContainer, { left: (progress * width - 2) }]}>
-        <Text style={styles.LimitText}>{convertNumberToCommasKLC(limit, false, true)}</Text>
+        <CustomText style={styles.LimitText}>{convertNumberToCommasKLC(limit, false, true)}</CustomText>
       </View>
     </View>
   )

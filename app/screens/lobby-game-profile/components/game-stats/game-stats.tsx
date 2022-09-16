@@ -1,12 +1,12 @@
 import React, { useMemo, useRef } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 
 import {
   CardView,
   CareerProgressBar,
   CircleProgress,
   CircleProgressLabelValue,
-  CustomImage,
+  CustomImage, CustomText,
   CustomTouchableOpacity,
   Filter,
   IconCard,
@@ -107,7 +107,7 @@ const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.
   return (
     <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
       {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
-      <Text numberOfLines={1} style={textStyle}>{text}</Text>
+      <CustomText numberOfLines={1} style={textStyle}>{text}</CustomText>
       {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
     </CustomTouchableOpacity>
   )
@@ -281,44 +281,44 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
       <CardView style={styles.ListItemContainer}>
         <View style={styles.AmountBlindContainer}>
           <View style={styles.WinAmountContainer}>
-            <Text style={[styles.WinAmountText, (item.win < 0) && styles.LossAmountText]}>{`${plusSign}${convertNumberToCommasKLC(item.win, true, false, false, false)}`}</Text>
-            <Text style={styles.LabelText}>Winnings</Text>
+            <CustomText style={[styles.WinAmountText, (item.win < 0) && styles.LossAmountText]}>{`${plusSign}${convertNumberToCommasKLC(item.win, true, false, false, false)}`}</CustomText>
+            <CustomText style={styles.LabelText}>Winnings</CustomText>
           </View>
           <View style={styles.BlindsContainer}>
             <View style={styles.BlindIconValueContainer}>
               <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.BlindIcon} />
-              <Text style={styles.BlindAmountText}>{getContentValue(smallBlind, item.bigBlind)}</Text>
+              <CustomText style={styles.BlindAmountText}>{getContentValue(smallBlind, item.bigBlind)}</CustomText>
             </View>
-            <Text style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</Text>
+            <CustomText style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</CustomText>
           </View>
         </View>
         <View style={styles.CardsContainer}>
           <View style={styles.SelfCardsContainer}>
-            <Text style={[styles.LabelText, styles.LabelTextCards]}>Hole Cards</Text>
+            <CustomText style={[styles.LabelText, styles.LabelTextCards]}>Hole Cards</CustomText>
             <HoleCards cardType={"HOLE"} overlap={true} holeCards={playerCards}/>
           </View>
           <View style={styles.CommunityCardsContainer}>
             <View style={styles.FlopContainer}>
-              <Text style={[styles.LabelText, styles.LabelTextCards]}>Flop</Text>
+              <CustomText style={[styles.LabelText, styles.LabelTextCards]}>Flop</CustomText>
               <HoleCards cardType={"FLOP"} overlap={false} holeCards={flop}/>
             </View>
             <View style={styles.TurnContainer}>
-              <Text style={[styles.LabelText, styles.LabelTextCards]}>Turn</Text>
+              <CustomText style={[styles.LabelText, styles.LabelTextCards]}>Turn</CustomText>
               <HoleCards cardType={"TURN"} overlap={false} holeCards={turn}/>
             </View>
             <View style={styles.RiverContainer}>
-              <Text style={[styles.LabelText, styles.LabelTextCards]}>River</Text>
+              <CustomText style={[styles.LabelText, styles.LabelTextCards]}>River</CustomText>
               <HoleCards cardType={"RIVER"} overlap={false} holeCards={river}/>
             </View>
           </View>
         </View>
         <View style={styles.DateContainer}>
-          <Text style={styles.Date}>
+          <CustomText style={styles.Date}>
             {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
-          </Text>
+          </CustomText>
         </View>
         <View style={[styles.GameTypeBadge, GameVariantColorPresets[miniGamesTypeId]]}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[miniGamesTypeId] ? GameVariants[miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
+          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[miniGamesTypeId] ? GameVariants[miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</CustomText>
         </View>
       </CardView>
     )
@@ -332,8 +332,9 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         <>
           <Filter
             filterKey={'id'}
+            labelKey={'name'}
             selectedFilter={filter[gameType]}
-            onChange={(item) => { item && store.MyCareerStore.setFilter(gameType, item.id) }}
+            onChange={(item) => { store.MyCareerStore.setFilter(gameType, item) }}
             filterList={filters}
             filterButtonStyle={styles.FilterButton}
           />
@@ -371,7 +372,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                     <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grey92} infoIconSize={13}/>
                   </View>
                   <View style={styles.StealProgressContainer}>
-                    <Text style={styles.ProgressText}>{steal}%</Text>
+                    <CustomText style={styles.ProgressText}>{steal}%</CustomText>
                     <CareerProgressBar progress={steal} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
                   </View>
                 </View>
@@ -380,7 +381,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                     <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal} infoIconColor={colors.palette.grey92} infoIconSize={13}/>
                   </View>
                   <View style={styles.StealProgressContainer}>
-                    <Text style={styles.ProgressText}>{checkRaise}%</Text>
+                    <CustomText style={styles.ProgressText}>{checkRaise}%</CustomText>
                     <CareerProgressBar progress={checkRaise} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
                   </View>
                 </View>
@@ -393,9 +394,9 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                 ? <View style={styles.ScoreContainer}>
                     <View style={styles.ScoreTitleContainer}>
                       <CustomImage source={images['my_career_score']} style={styles.ImageIcon} />
-                      <Text style={styles.ScoreTitle}>
-                        Top 5 Hands <Text style={styles.ScoreSubText}>(Last 3 Months)</Text>
-                      </Text>
+                      <CustomText style={styles.ScoreTitle}>
+                        Top 5 Hands <CustomText style={styles.ScoreSubText}>(Last 3 Months)</CustomText>
+                      </CustomText>
                     </View>
                   {
                     topScoresCash.map((item, index) => {
@@ -410,7 +411,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                 : null
             }
             <View style={styles.PoweredByContainer}>
-              <Text style={styles.PoweredByText}>Powered By PokerShots</Text>
+              <CustomText style={styles.PoweredByText}>Powered By PokerShots</CustomText>
             </View>
           </ScrollView>
         </>

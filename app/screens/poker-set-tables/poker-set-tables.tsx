@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { AudioPlayer, RootNavigation } from '@utils'
 import { translate } from '@translate'
-import { MAX_OPEN_TABLES } from '@constants'
+import { LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
 import { Sentry, Logger } from '@services'
 
 export const PokerSetTables = observer(() => {
@@ -16,25 +16,18 @@ export const PokerSetTables = observer(() => {
     Logger.log('openPokerTable', table)
     if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
       // open game table right away
-      RootNavigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: [table],
-          disableAnimation: true,
-        }
+      RootNavigation.navigate('PokerTableMain', {
+        openTableIds: [table],
+        disableAnimation: true,
       })
-      RootNavigation.navigate('SwitchTabs')
 
     } else {
       if (table.isZoom) {
         const alreadyOpenTable = store.PokerTables.openTables.find(openTable => openTable.uniquePlayerId === table.uniquePlayerId)
         if (alreadyOpenTable) {
-          RootNavigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: [table],
-              disableAnimation: true,
-            }
+          RootNavigation.navigate('PokerTableMain', {
+            openTableIds: [table],
+            disableAnimation: true,
           }) } else {
           Alert.alert(
             translate(`zoomGame.startingZoom`),
@@ -62,24 +55,21 @@ export const PokerSetTables = observer(() => {
       openPokerTable(data.userTourneyTable)
       tourneyTables.current = null
     } else if (event === 'current-playing-table') {
-      RootNavigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: data,
-          disableAnimation: true,
-        }
+      RootNavigation.navigate('PokerTableMain', {
+        openTableIds: data,
+        disableAnimation: true,
       })
     } else if (event === 'zoom-go-to-table') {
       try {
         const { zoomTable } = data
-        const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
-
+        const alreadyOpenTable = zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
+          : store.PokerTables.openTables.find(table => table.roomId === zoomTable.roomId)
         Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
         if (alreadyOpenTable) {
           alreadyOpenTable.changeToNewTable(zoomTable)
         } else {
-          if (store.PokerTables.isSoundSelected) {
+          if (store.PokerTables.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
             AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
           }
           openPokerTable(zoomTable)

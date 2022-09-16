@@ -1,12 +1,20 @@
 import React, { useCallback } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView, Header, IconAvatar, LoadProgress, CustomTouchableOpacity } from '@components'
+import {
+  CustomImage,
+  CardView,
+  Header,
+  IconAvatar,
+  LoadProgress,
+  CustomTouchableOpacity,
+  CustomText,
+} from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images } from '@utils'
 
 import TotalPoints from './assets/points-icon.svg'
 import Score from './assets/score.svg'
@@ -52,7 +60,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{dataName?.username}</Text>
+      <CustomText style={styles.TitleText}>{dataName?.username}</CustomText>
     </View>
   )
 
@@ -97,12 +105,12 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       <View style={styles.MainContainer}>
         <CardView style={styles.UserInfoCard}>
           <View style={styles.UserInfoMainView}>
-            <IconAvatar icon={'avatar-' + dataName?.img} style={styles.Avatar} />
+            <IconAvatar icon={getAvatarIcon(dataName?.img, store)} style={styles.Avatar} />
             <View style={styles.Flx}>
-              {dataName?.username === null ? <Text style={styles.UserName}>- -</Text>
-                : <Text style={styles.UserName}>{dataName?.username}</Text>}
-              <Text style={styles.UserPhone}>Phone
-                Number: {dataName?.mobile || 'N/A'}</Text>
+              {dataName?.username === null ? <CustomText style={styles.UserName}>- -</CustomText>
+                : <CustomText style={styles.UserName}>{dataName?.username}</CustomText>}
+              <CustomText style={styles.UserPhone}>Phone
+                Number: {dataName?.mobile || 'N/A'}</CustomText>
             </View>
 
           </View>
@@ -110,24 +118,24 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           <View style={styles.UserOtherInfoMain}>
             <View style={styles.UserHistoryView}>
               <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
-              <Text style={styles.UserHistoryInfo}>{dataName?.location || 'N/A'}</Text>
+              <CustomText style={styles.UserHistoryInfo}>{dataName?.location || 'N/A'}</CustomText>
             </View>
             <View style={styles.Row}>
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-              <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
-                Since </Text>
-              <Text style={styles.UserHistoryInfo}>{dataName?.regDate ? formatDate(dataName.regDate, DATE_FORMAT.MMM_yyyy) : 'N/A'}</Text>
+              <CustomText style={[styles.UserHistoryInfo, styles.FF]}>Playing
+                Since </CustomText>
+              <CustomText style={styles.UserHistoryInfo}>{dataName?.regDate ? formatDate(dataName.regDate, DATE_FORMAT.MMM_yyyy) : 'N/A'}</CustomText>
             </View>
           </View>
         </CardView>
 
         <View style={styles.InnerHeadingView}>
-          <Text style={styles.LeaderboardName}>
+          <CustomText style={styles.LeaderboardName}>
             {dataName?.gameName}
-          </Text>
-          <Text style={styles.UserRank}>
+          </CustomText>
+          <CustomText style={styles.UserRank}>
             Rank: {dataName?.rank ?? 'N/R'}
-          </Text>
+          </CustomText>
         </View>
 
         <ScrollView showsVerticalScrollIndicator={false} scrollEnabled={gameType !== 'cash'}>
@@ -142,9 +150,9 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
                         {item.svg ? <Path height={30} width={30} />
                           : <CustomImage style={styles.StatusIcon} source={Path} />}
-                        <Text numberOfLines={1}
-                          style={styles.InfoValueText}>{item.isAmount && item.value !== '-' ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</Text>
-                        <Text style={styles.InfoTitleText}>{item.title}</Text>
+                        <CustomText numberOfLines={1}
+                          style={styles.InfoValueText}>{item.isAmount && item.value !== '-' ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</CustomText>
+                        <CustomText style={styles.InfoTitleText}>{item.title}</CustomText>
                       </View>
                     )
                   })}

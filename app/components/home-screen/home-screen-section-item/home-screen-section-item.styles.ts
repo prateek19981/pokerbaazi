@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -20,10 +20,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowRadius: 8,
     elevation: 4,
   } as ViewStyle,
-
-  SectionBannerImage: {
-    borderRadius: 8,
-  } as ImageStyle,
 
   ItemTitle: {
     fontSize: 10,

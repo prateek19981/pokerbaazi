@@ -1,8 +1,8 @@
 import React, { useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BonusTimer, CardView, CustomImage } from '@components'
+import { BonusTimer, CardView, CustomImage, CustomText } from '@components'
 
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
@@ -35,8 +35,8 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
           <CustomImage source={images[icon]} style={styles.CardIconOffset} />
         </View>
         <View style={styles.ButtonTextContainer}>
-          <Text style={styles.OtherGreyStaticText}>{title}</Text>
-          <Text style={styles.OtherGreySubText}>{description} <BonusTimer timer={timer} /></Text>
+          <CustomText style={styles.OtherGreyStaticText}>{title}</CustomText>
+          <CustomText style={styles.OtherGreySubText}>{description} <BonusTimer timer={timer} /></CustomText>
         </View>
       </View>
       <View style={styles.ArrowContainer}>

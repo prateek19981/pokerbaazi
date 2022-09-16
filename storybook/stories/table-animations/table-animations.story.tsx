@@ -133,7 +133,8 @@ export const TableAnimationsStory = () => {
       isPLO6,
       currentUserSeated: false,
       isAnonymousTable: false,
-      seatsTaken: []
+      seatsTaken: [],
+      isZoomGame: false
     },
     animatedValues: {
       isTourney: new Animated.Value(0),
@@ -283,7 +284,7 @@ export const TableAnimationsStory = () => {
 
   useEffect(() => {
     if (!ready) {
-      points.initialize(numberOfSeats, numberOfCards, 500)
+      points.initialize(numberOfSeats, numberOfCards, 500, false)
       points.shiftSeats(0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(1, points.winner[0])
@@ -314,9 +315,9 @@ export const TableAnimationsStory = () => {
         <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} />
         <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} />
-        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} />
+        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} />
         <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} />
-        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} isZoom={false}/>
+        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} isZoom={false} blocksCommonValues={blocksCommonValues}/>
         <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} />
         <BlockDealer ref={dealerRef} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
         <BlockChatBubble ref={chatBubbleRef} points={points} blocksCommonValues={blocksCommonValues}/>
@@ -1479,6 +1480,7 @@ export const TableAnimationsStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <DealerUseCase />
             <DealCardsUseCase />
             <SeatsSpinUseCase />
             <BetChipsUseCase />
@@ -1489,7 +1491,6 @@ export const TableAnimationsStory = () => {
             <WinnerAnimationUseCase />
             <WinTheButtonAnimationUseCase />
             <SpinnerUseCase />
-            <DealerUseCase />
             <ChatBubbleUseCase />
             <UpdateCommonValuesUseCase />
             <ThrowEmojiUseCase />

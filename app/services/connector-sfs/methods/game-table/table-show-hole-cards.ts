@@ -18,7 +18,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in TableInitNewEnigne: ${JSON.stringify({ rank })}`)
+    Sentry.log(`Not found rank in ShowHoleCards: ${JSON.stringify({ rank })}`)
     return null
   }
 }

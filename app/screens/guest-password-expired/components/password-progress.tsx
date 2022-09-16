@@ -1,7 +1,7 @@
 import React, { memo, useEffect } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { ProgressBar } from '@components'
+import { CustomText, ProgressBar } from '@components'
 import { Device, PasswordStrengthType, PasswordValidationRules, getPasswordStrength } from '@utils'
 import { colors } from '@theme'
 
@@ -45,12 +45,9 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
   return (
     <View style={styles.PasswordStrengthContainer}>
       <View style={styles.PasswordStrengthProgressMeter}>
-        <Text style={{
-          ...styles.PasswordStrengthStatus,
-          color: getPasswordStatusStyle(passwordStrength.status),
-        }}>
+        <CustomText style={[styles.PasswordStrengthStatus, { color: getPasswordStatusStyle(passwordStrength.status) }]}>
           {passwordStrength.status}
-        </Text>
+        </CustomText>
         <ProgressBar style={styles.PasswordStrengthProgress}
           width={Device.windowWidth * 0.75}
           progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
@@ -60,22 +57,12 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
         {passwordStrengthChar.map(item => {
           return (
             <View key={item.header}>
-              <Text
-                style={[
-                  styles.ContentPasswordHeader,
-                  { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
-                ]}
-              >
+              <CustomText style={[styles.ContentPasswordHeader, { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 }]}>
                 {item.symbol}
-              </Text>
-              <Text
-                style={[
-                  styles.ContentPasswordSymbol,
-                  { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
-                ]}
-              >
+              </CustomText>
+              <CustomText style={[styles.ContentPasswordSymbol, { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 }]}>
                 {item.header}
-              </Text>
+              </CustomText>
             </View>
           )
         })}

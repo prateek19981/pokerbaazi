@@ -260,6 +260,7 @@ const paymentActions = (self) => ({
       self.lastTransaction = {
         ...self.lastTransaction,
         paymentStatus: self.paymentStatusInfo?.paymentStatus,
+        txnid: self.paymentStatusInfo?.txnid,
       }
       self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
       self.isGettingPaymentStatus = false

@@ -1,8 +1,9 @@
 import React, { MutableRefObject, useRef } from 'react'
-import { Animated, Easing, StyleSheet, Text, TextStyle, ViewStyle } from 'react-native'
+import { Animated, Easing, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { Device } from '@utils'
 import { colors } from '@theme'
+import { CustomText } from '@components'
 
 const styles = StyleSheet.create({
 
@@ -52,7 +53,7 @@ const getEllipseDimensions = (a: number, b: number, centerX = 0, centerY = 0, an
   }
   return {
     totalLength: Math.round(totalLength),
-    points: points,
+    points,
   }
 }
 
@@ -83,7 +84,7 @@ const getLineCoordinates = (xs: number, ys: number, xl: number, yl: number, step
     while (Math.round(offset) < distance) {
       const x = xs
       const y = ys + (isReverse ? -offset : offset)
-      points.push({ x: x, y: y })
+      points.push({ x, y })
       offset += step
     }
   } else {
@@ -190,6 +191,26 @@ const getLayout = (type: 'seats'|'dealer'|'chips', { points, pointsFactor }) => 
   return { points, layout }
 }
 
+const getAoFLayout = (type: 'seats'|'dealer'|'chips', { points, pointsFactor }) => {
+  let layout
+  const l = points.length
+  const halfPoint = Math.round(l / 2)
+
+  if (type === 'dealer') {
+    layout = {
+      2: [halfPoint + (50 * pointsFactor), Math.ceil(l - 50 * pointsFactor)],
+      3: [halfPoint + (50 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.floor(105 * pointsFactor)],
+      4: [halfPoint + (50 * pointsFactor), Math.ceil(l - 200 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(200 * pointsFactor)],
+      5: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(360 * pointsFactor)],
+      6: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(105 * pointsFactor), Math.floor(360 * pointsFactor)],
+      7: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
+      8: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(105 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
+    }
+  }
+
+  return { points, layout }
+}
+
 export interface AnimatedPoint {
   x: Animated.Value
   y: Animated.Value
@@ -202,7 +223,7 @@ interface ThrowingObjectConfig {
   duration?: number
 }
 export interface PlayerPoints {
-  initialize: (numberOfSeats: number, numberOfCards: number, numberOfPoints: number) => void,
+  initialize: (numberOfSeats: number, numberOfCards: number, numberOfPoints: number, isAoF: boolean) => void,
 
   shiftSeats?: (seatId: number, animationDuration?: number, viaCenter?: boolean, tableShifting?: boolean) => void,
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
@@ -235,7 +256,7 @@ export interface PlayerPoints {
   pots?: AnimatedPoint[],
 }
 
-const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: number, numberOfCards: number, numberOfPoints: number) {
+const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: number, numberOfCards: number, numberOfPoints: number, isAoF: boolean) {
 
   const bank: AnimatedPoint = {
     x: new Animated.Value(0),
@@ -243,8 +264,9 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   }
   const { points, layout } = getLayout('seats', getEllipsePoints(145, 140, 150, 110, 210, Device.tableScale, numberOfPoints))
   const { points: chipsPoints, layout: chipsLayout } = getLayout('chips', getEllipsePoints(85, 80, 75, 70, 170, Device.tableScale, numberOfPoints))
-  const { points: dealerPoints, layout: dealerLayout } = getLayout('dealer', getEllipsePoints(135, 110, 110, 120, 220, Device.tableScale, numberOfPoints))
 
+  const { points: dealerPoints, layout: dealerLayout } = isAoF ? getAoFLayout('dealer', getEllipsePoints(130, 80, 100, 100, 200, Device.tableScale, numberOfPoints))
+    : getLayout('dealer', getEllipsePoints(135, 110, 110, 120, 220, Device.tableScale, numberOfPoints))
   const playerPoints = layout[numberOfSeats]
   const midPoint = Math.floor(numberOfSeats / 2)
 
@@ -578,7 +600,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
             ],
           }]}
         >
-          <Text style={styles.textStyle}>{j}</Text>
+          <CustomText style={styles.textStyle}>{j}</CustomText>
         </Animated.View>),
       ),
     )
@@ -599,7 +621,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               ],
             }]}
           >
-            <Text style={styles.textStyle}>{index}</Text>
+            <CustomText style={styles.textStyle}>{index}</CustomText>
           </Animated.View>
           )
         })
@@ -640,8 +662,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
 export const useGamePoints = (): PlayerPoints => {
   const points = useRef<PlayerPoints>({
-    initialize: (numberOfSeats = 8, numberOfCards = 5, numberOfPoints = 500) => {
-      initialize(points, numberOfSeats, numberOfCards, numberOfPoints)
+    initialize: (numberOfSeats = 8, numberOfCards = 5, numberOfPoints = 500, isAoF = false) => {
+      initialize(points, numberOfSeats, numberOfCards, numberOfPoints, isAoF)
     },
 
     renderTestPoints: () => <></>,

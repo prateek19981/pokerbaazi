@@ -156,6 +156,8 @@ import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
 import { GetTargetDetails } from '../api-invokes/get-target-details'
 import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
 import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-milestone'
+import { GetUserJoinedRoomsOld } from '../api-invokes/get-user-joined-rooms-old'
+
 
 /**
  * Manages all requests to the API.
@@ -1144,6 +1146,13 @@ export class Api {
    */
   static async getZoomLobbyList(): Promise<Types.APIResult> {
     return new GetZoomLobbyList().invoke()
+  }
+
+  /**
+   * get user joined rooms
+   */
+  static async getUserJoinedRoomsOld(): Promise<Types.APIResult> {
+    return new GetUserJoinedRoomsOld().invoke()
   }
 
   /**

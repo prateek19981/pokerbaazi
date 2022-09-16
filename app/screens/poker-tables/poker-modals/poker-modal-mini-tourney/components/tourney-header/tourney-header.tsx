@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage } from '@components'
+import { CustomImage, CustomText } from '@components'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -71,7 +71,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
   return (
     <View style={styles.Container}>
       <View style={styles.TourneyNameHeader}>
-        <Text style={styles.TitleLabel}>{tourneyName}</Text>
+        <CustomText style={styles.TitleLabel}>{tourneyName}</CustomText>
       </View>
       <View style={styles.ContentContainer}>
         <View style={styles.ContentHeader} />
@@ -79,42 +79,42 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
           <View style={styles.ContentFirstRowContainer}>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
               <View style={styles.LevelContainer}>
-                <Text style={styles.InnerHeader}>Level {gameLevel}</Text>
-                <Text style={styles.Contents}>{formattedCurrentLevel}</Text>
+                <CustomText style={styles.InnerHeader}>Level {gameLevel}</CustomText>
+                <CustomText style={styles.Contents}>{formattedCurrentLevel}</CustomText>
               </View>
               <View style={styles.BlindsContainer}>
-                <Text style={styles.InnerHeader}>Blinds up in</Text>
+                <CustomText style={styles.InnerHeader}>Blinds up in</CustomText>
                 <View style={styles.BlindsUpContainer}>
-                  <Text style={[styles.Contents, styles.BlindsUpText]}>{nextLevelIn || '-'}</Text>
-                  <Text style={[styles.Contents, styles.BlindsUpMinuteText]}>{nextLevelIn ? 'm' : ''}</Text>
+                  <CustomText style={[styles.Contents, styles.BlindsUpText]}>{nextLevelIn || '-'}</CustomText>
+                  <CustomText style={[styles.Contents, styles.BlindsUpMinuteText]}>{nextLevelIn ? 'm' : ''}</CustomText>
                   {(nextLevelIn &&
                     <Icon name={'arrow-up'} style={styles.Arrow} size={26} />
                   )}
                 </View>
               </View>
               <View style={styles.NextLevelContainer}>
-                <Text style={styles.InnerHeader}>Next Level</Text>
-                <Text style={styles.Contents}>{formattedNextLevel}</Text>
+                <CustomText style={styles.InnerHeader}>Next Level</CustomText>
+                <CustomText style={styles.Contents}>{formattedNextLevel}</CustomText>
               </View>
             </View>
             <View style={[styles.InnerContainer, styles.MiddleRowContainer]}>
               <View style={styles.RankingContainer}>
-                <Text style={styles.InnerHeader}>Rank</Text>
-                <Text style={styles.Contents}>{rank}</Text>
+                <CustomText style={styles.InnerHeader}>Rank</CustomText>
+                <CustomText style={styles.Contents}>{rank}</CustomText>
               </View>
               <View style={styles.PrizeAmtContainer}>
                 <CustomImage style={styles.CupImage} source={images['image_cup']} />
-                <Text style={[styles.Contents, styles.ContentValue]}>{formatPrizeAmount}</Text>
+                <CustomText style={[styles.Contents, styles.ContentValue]}>{formatPrizeAmount}</CustomText>
               </View>
               <View style={styles.EntrantsContainer}>
-                <Text style={styles.InnerHeader}>Entrants</Text>
-                <Text style={styles.Contents}>{entrants || '-'}</Text>
+                <CustomText style={styles.InnerHeader}>Entrants</CustomText>
+                <CustomText style={styles.Contents}>{entrants || '-'}</CustomText>
                 {
                   remainingPlayers
                     ? (
                         <View style={styles.RemainingPlayersContainer}>
-                          <Text style={styles.RemainingPlayerText}>{`${remainingPlayers} `}</Text>
-                          <Text style={styles.RemainingPlayerText}>Remaining</Text>
+                          <CustomText style={styles.RemainingPlayerText}>{`${remainingPlayers} `}</CustomText>
+                          <CustomText style={styles.RemainingPlayerText}>Remaining</CustomText>
                         </View>
                       )
                     : null
@@ -123,57 +123,57 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
             </View>
             <View style={[styles.InnerContainer, styles.TourneyBreakRowContainer]}>
               <View style={styles.EntrantsContainer}>
-                <Text style={styles.InnerHeader}>Paid</Text>
-                <Text style={styles.Contents}>{paidPlayers || '-'}</Text>
+                <CustomText style={styles.InnerHeader}>Paid</CustomText>
+                <CustomText style={styles.Contents}>{paidPlayers || '-'}</CustomText>
               </View>
               <View style={styles.LateRegContainer}>
                 <>
                   <View style={[styles.LateRegButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
-                    <Text style={[styles.Contents, styles.PD0]}>{tourneyBadge.title}</Text>
+                    <CustomText style={[styles.Contents, styles.PD0]}>{tourneyBadge.title}</CustomText>
                   </View>
                   {lateRegAvailable ? (
-                    <Text style={[styles.Contents, styles.FS11]}>
+                    <CustomText style={[styles.Contents, styles.FS11]}>
                       {lateRegValue}
-                    </Text>
+                    </CustomText>
                   ) : null }
                   {isTourneyOnBreak ? (
-                    <Text style={[styles.Contents, styles.touneyBreakText, styles.FS11]}>
+                    <CustomText style={[styles.Contents, styles.touneyBreakText, styles.FS11]}>
                       Tournament is on break
-                    </Text>)
+                    </CustomText>)
                     : null }
                 </>
               </View>
               <View style={styles.EntrantsContainer}>
-                <Text style={styles.InnerHeader}>{isAddOnAvailable ? 'Re-buys' : 'Re-entries'}</Text>
-                <Text style={styles.Contents}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A` : (reEntries || '-')}</Text>
+                <CustomText style={styles.InnerHeader}>{isAddOnAvailable ? 'Re-buys' : 'Re-entries'}</CustomText>
+                <CustomText style={styles.Contents}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A` : (reEntries || '-')}</CustomText>
               </View>
             </View>
           </View>
           <View style={styles.Separator} />
           <View style={[styles.InnerContainer, styles.PD8]}>
             <View style={styles.EntrantsContainer}>
-              <Text style={styles.InnerHeader}>Largest</Text>
-              <Text style={styles.Contents}>{formattedLargestStake}</Text>
+              <CustomText style={styles.InnerHeader}>Largest</CustomText>
+              <CustomText style={styles.Contents}>{formattedLargestStake}</CustomText>
             </View>
             <View style={styles.LateRegContainer}>
-              <Text style={styles.InnerHeader}>Average</Text>
-              <Text style={styles.Contents}>{formattedAverageStake}</Text>
+              <CustomText style={styles.InnerHeader}>Average</CustomText>
+              <CustomText style={styles.Contents}>{formattedAverageStake}</CustomText>
             </View>
             <View style={styles.EntrantsContainer}>
-              <Text style={styles.InnerHeader}>Smallest</Text>
-              <Text style={styles.Contents}>{formattedSmallestStake}</Text>
+              <CustomText style={styles.InnerHeader}>Smallest</CustomText>
+              <CustomText style={styles.Contents}>{formattedSmallestStake}</CustomText>
             </View>
           </View>
         </View>
         {isBounty && (
           <View style={[styles.InnerContainer, styles.BountyContainer]}>
             <View style={styles.EntrantsContainer}>
-              <Text style={styles.InnerHeader}>Players Eliminated</Text>
-              <Text style={styles.Contents}>{playersEliminated}</Text>
+              <CustomText style={styles.InnerHeader}>Players Eliminated</CustomText>
+              <CustomText style={styles.Contents}>{playersEliminated}</CustomText>
             </View>
             <View style={styles.EntrantsContainer}>
-              <Text style={styles.InnerHeader}>Bounty Collected</Text>
-              <Text style={styles.Contents}>{convertNumberToCommasKLC(bountyCollected, true, false, true)}</Text>
+              <CustomText style={styles.InnerHeader}>Bounty Collected</CustomText>
+              <CustomText style={styles.Contents}>{convertNumberToCommasKLC(bountyCollected, true, false, true)}</CustomText>
             </View>
           </View>
         )}

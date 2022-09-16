@@ -2,13 +2,14 @@ import { Sentry } from '@services'
 import { translate } from '@translate'
 import { generateBranchObjectLink, TRACK_EVENTS, trackCustomEventFB, trackCustomEventFirebase } from '@utils'
 import Share from 'react-native-share'
+import { AppLanguage } from '../../../../models/app-state'
 
 export const onShare = async (store: any, trackEvent = false, text, section) => {
-  const { referralCode, shareTextInHindi } = store.ReferralStore
+  const { referralCode } = store.ReferralStore
 
   const referShareTitle = translate(`inviteAndEarn.referShareTitle`)
   const referShareMessage = translate(
-    shareTextInHindi ? 'inviteAndEarn.referShareMessageHindiMoreOption' : `inviteAndEarn.referShareMessageMoreOption`,
+    store.AppStateStore.appLanguage === AppLanguage.HINDI ? 'inviteAndEarn.referShareMessageHindiMoreOption' : `inviteAndEarn.referShareMessageMoreOption`,
   )
     .replace('__REFERRAL_CODE__', referralCode.referralCode)
     .replace('__REFERRER_NAME__', store.AuthStore.userNickname)

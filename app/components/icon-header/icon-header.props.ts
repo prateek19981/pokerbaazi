@@ -1,4 +1,4 @@
-import { StyleProp, ViewStyle } from 'react-native'
+import { Insets, StyleProp, ViewStyle } from 'react-native'
 
 export interface IconHeaderProps {
   icon: string
@@ -7,4 +7,5 @@ export interface IconHeaderProps {
   onPress?(): void
   color?: string
   size?: number
+  hitSlop?: Insets | undefined
 }

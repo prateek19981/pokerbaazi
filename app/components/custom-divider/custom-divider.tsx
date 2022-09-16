@@ -1,5 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
+
+import { CustomText } from '../custom-native-components'
+
 import { styles } from './custom-divider.styles'
 
 export const CustomDivider = () => {
@@ -7,7 +10,7 @@ export const CustomDivider = () => {
     <View style={styles.DividerContainer}>
       <View style={styles.DividerLine} />
       <View style={styles.OrTextContainer}>
-        <Text style={styles.DividerText}>OR</Text>
+        <CustomText style={styles.DividerText}>OR</CustomText>
       </View>
       <View style={styles.DividerLine} />
     </View>

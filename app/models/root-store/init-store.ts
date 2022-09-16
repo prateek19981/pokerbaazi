@@ -5,6 +5,8 @@ import { Sentry } from '@services'
 
 import { Environment } from '../environment'
 import { RootStore, RootStoreModel } from './root-store'
+import { initialListSwitchItems } from '../poker-tables'
+import { config } from '@config'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -87,6 +89,13 @@ function migrateBetOptions(betOptions:Array<{isSelected:boolean, label:string, v
   return betOptions.map(option => ({ ...option, value: data[option.value] }))
 }
 
+function migrateSettingsOptions(settingOptions:Array<{isSelected:boolean, title:string}>) {
+  if (settingOptions.length !== initialListSwitchItems.length) {
+    settingOptions.splice(5, 0, initialListSwitchItems[5])
+  }
+  return settingOptions
+}
+
 export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
@@ -96,10 +105,6 @@ export async function initStore() {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       if (dataFromStorage) {
         Storage.remove(ROOT_STATE_STORAGE_KEY, false)
-        if (dataFromStorage.PokerTables.pokerTableSettings) {
-          dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
-          dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
-        }
       } else {
         dataFromStorage = {}
         for await (const store of storesToBackup) {
@@ -109,6 +114,18 @@ export async function initStore() {
           }
         }
       }
+      if (dataFromStorage?.PokerTables?.pokerTableSettings) {
+        dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
+        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
+        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateSettingsOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions)
+      }
+
+      if (dataFromStorage?.AppStaticConfigStore?.uatConfig?.uatEnabled) {
+        config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
+        config.POKER_GAME_LOBBY_BASE_URL = config.POKER_GAME_LOBBY_BASE_URL_UAT
+        config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+      }
+
       rootStore = RootStoreModel.create(dataFromStorage, env)
       await env.setup(rootStore)
 

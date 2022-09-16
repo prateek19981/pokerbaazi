@@ -6,7 +6,7 @@ import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@
 import { colors } from '@theme'
 import { Logger } from '@services'
 
-import { CustomImage } from '../custom-image'
+import { CustomImage } from '../custom-native-components'
 
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'

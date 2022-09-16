@@ -1,8 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { View, Text, ActivityIndicator, FlatList, ImageBackground } from 'react-native'
+import { View, ActivityIndicator, FlatList, ImageBackground } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  LoadProgress,
+} from '@components'
 import { CaptureShot, convertNumberToCommasKLC, Device, images, RNShare } from '@utils'
 import { TabNames } from '@constants'
 import { useStores } from '@models'
@@ -104,16 +111,16 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
               <View style={styles.ProductImageContainer}>
                 <CustomImage resizeMode={'contain'} source={{ uri: item.image3x }} style={styles.ProductImage} />
               </View>
-              <Text style={[styles.ProductText1, { color: item.titleTextColor }]}>{item.title}</Text>
-              <Text style={[styles.ProductText2, { color: item.subTitleTextColor }]}>{item.subTitle}</Text>
+              <CustomText style={[styles.ProductText1, { color: item.titleTextColor }]}>{item.title}</CustomText>
+              <CustomText style={[styles.ProductText2, { color: item.subTitleTextColor }]}>{item.subTitle}</CustomText>
             </View>
             <View style={styles.ButtonContainer} ref={claimButtonRef}>
               <View style={[styles.RewardsPointsButton, { backgroundColor: item.diamondBtnBgColor }]}>
                 <CustomImage source={images['image_diamond_reward_icon']} style={styles.RewardDiamondIcon} />
-                <Text style={[styles.ProductPointsText, { color: item.diamondBtnTextColor }]}>{item.diamondsRequired}</Text>
+                <CustomText style={[styles.ProductPointsText, { color: item.diamondBtnTextColor }]}>{item.diamondsRequired}</CustomText>
               </View>
               <CardView style={[styles.ClaimButton, { backgroundColor: claimButtonState ? colors.palette.white48 : item.claimBtnBgColor }]} onPress={() => onClaim(item, item.rewardDeliveryType.toLowerCase())} isTouchable={true} disabled={claimButtonState}>
-                <Text style={[styles.ClaimButtonText, { color: item.claimBtnTextColor }]}>Claim</Text>
+                <CustomText style={[styles.ClaimButtonText, { color: item.claimBtnTextColor }]}>Claim</CustomText>
               </CardView>
             </View>
           </ImageBackground>
@@ -151,12 +158,12 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
     <View style={styles.Container}>
       <View style={styles.RewardsHeadingContainer}>
         <View>
-          <Text style={styles.RewardsText1}>Reward Store</Text>
-          <Text style={styles.RewardsText2}>Use Diamonds to claim exciting rewards.</Text>
+          <CustomText style={styles.RewardsText1}>Reward Store</CustomText>
+          <CustomText style={styles.RewardsText2}>Use Diamonds to claim exciting rewards.</CustomText>
         </View>
         <View style={styles.RewardsPointsContainer}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
-          <Text style={styles.RewardsPointsText}>{convertNumberToCommasKLC(statusBenefitData.data ? statusBenefitData.data?.diamondBalance : 0)}</Text>
+          <CustomText style={styles.RewardsPointsText}>{convertNumberToCommasKLC(statusBenefitData.data ? statusBenefitData.data?.diamondBalance : 0)}</CustomText>
         </View>
       </View>
       <View style={styles.FilterButtons}>

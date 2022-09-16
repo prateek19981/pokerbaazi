@@ -1,11 +1,11 @@
 import React from 'react'
-import { ImageBackground, Linking, Text, View } from 'react-native'
+import { ImageBackground, Linking, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
 
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { DATE_FORMAT, formatDate, generateBranchObjectLink, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { CustomImage, CustomTouchableOpacity } from '@components'
 
 import Facebook from '../../assets/facebook.svg'
 import Twitter from '../../assets/twitter.svg'
@@ -89,8 +89,8 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   }
 
   return (<View style={styles.Container}>
-    <Text style={styles.MemberShipStatus}>MEMBERSHIP STATUS</Text>
-    <Text style={styles.MemberShipStatusInfo}>You earn benefits as per current status.</Text>
+    <CustomText style={styles.MemberShipStatus}>MEMBERSHIP STATUS</CustomText>
+    <CustomText style={styles.MemberShipStatusInfo}>You earn benefits as per current status.</CustomText>
     <View style={styles.MemberShipStatusCardContainer}>
       <ImageBackground
         source={
@@ -102,7 +102,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
         <View style={styles.MemberShipStatusCard}>
           <View>
             <View style={styles.MemberShipStatusValidity}>
-              <Text
+              <CustomText
                 style={[
                   styles.UserMemberShipStatusText,
                   membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
@@ -110,8 +110,8 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                     : {}
                 ]}>
                 {membershipInfo?.currentLevel?.levelName}
-              </Text>
-              <Text
+              </CustomText>
+              <CustomText
                 style={[
                   styles.MemberShipValidity,
                   membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
@@ -119,7 +119,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                     : {}
                 ]}>
                 {`Valid till ${membershipInfo && membershipInfo.currentLevel && membershipInfo.currentLevel.levelExpiry ? formatDate(membershipInfo.currentLevel.levelExpiry, DATE_FORMAT.MMM_DD_YYYY) : formatDate(null, DATE_FORMAT.MMM_DD_YYYY)}`}
-              </Text>
+              </CustomText>
             </View>
             <View style={[
               styles.MemberShipSeparator,
@@ -127,33 +127,33 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                 ? { backgroundColor: cardColorStyles[membershipInfo.currentLevel.levelName].color }
                 : {}
             ]} />
-            <Text style={[
+            <CustomText style={[
               styles.MemberName,
               membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
                 ? cardColorStyles[membershipInfo.currentLevel.levelName]
                 : {}
             ]}>
               {membershipInfo?.name}
-            </Text>
+            </CustomText>
           </View>
           <View style={styles.MemberShipShareContainer}>
             <View style={styles.ShareTextContainer}>
-              <Text style={[
+              <CustomText style={[
                 styles.ShareText1,
                 membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
                   ? cardColorStyles[membershipInfo.currentLevel.levelName]
                   : {}
               ]}>
                 Share w
-              </Text>
-              <Text style={[
+              </CustomText>
+              <CustomText style={[
                 styles.ShareText2,
                 membershipInfo && membershipInfo.currentLevel && cardColorStyles[membershipInfo.currentLevel.levelName]
                   ? cardColorStyles[membershipInfo.currentLevel.levelName]
                   : {}
               ]}>
                 ith Your Friends
-              </Text>
+              </CustomText>
             </View>
             <View style={styles.SocialIconContainer}>
               <View style={styles.SocialIcons}>

@@ -4,6 +4,8 @@ import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { actionBottomPlacement } from './../constants'
 import { colors, fonts } from '@theme'
 
+const AOF_BUTTON_WIDTH = 128
+
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
@@ -36,5 +38,36 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'center'
-  }
+  },
+
+  AofContainer: {
+    bottom: actionBottomPlacement,
+    zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
+    alignItems: 'center',
+    flexDirection: 'row',
+    display: 'flex',
+    pointerEvents: 'auto',
+    position: 'absolute'
+  },
+
+  AofSubContainer: {
+    flex: 1,
+    width: AOF_BUTTON_WIDTH,
+    height: 48,
+  } as ViewStyle,
+
+  ButtonCommonAof: {
+    width: '100%',
+    height: '100%',
+    position: 'absolute',
+    bottom: 0,
+  },
+
+  ButtonAofFold: {
+
+  },
+
+  ButtonAofAllin: {
+
+  },
 })

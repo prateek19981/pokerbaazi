@@ -1,10 +1,14 @@
-import React, { FunctionComponent, memo } from 'react'
+import React, { FunctionComponent, memo, useRef } from 'react'
+import { Animated, View } from 'react-native'
+
 import { useTheme } from '@theme'
-import { makeStyles } from './home-screen-section-header.styles'
-import { Animated, Text, View } from 'react-native'
-import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
-import SectionRedirection from '../../common-assets/section-redirection.svg'
+
+import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
 import { LangToggle } from '../../lang-toggle'
+
+import SectionRedirection from '../../common-assets/section-redirection.svg'
+
+import { makeStyles } from './home-screen-section-header.styles'
 
 export interface HomeScreenSectionHeaderProps {
   section: any
@@ -15,6 +19,9 @@ export interface HomeScreenSectionHeaderProps {
   customRedirectionIconStyle: any
   navigateTo: FunctionType
 }
+
+const TimingInConfig = { duration: 100 }
+const TimingOutConfig = { duration: 300 }
 
 const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeaderProps> = (props) => {
   const {
@@ -30,7 +37,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedButtonScale = new Animated.Value(1)
+  const animatedButtonScale = useRef(new Animated.Value(1)).current
 
   const customHeaderMainTitleStyle = section.mainTitleStyle
     ? { ...customMainTitleStyle, ...section.mainTitleStyle }
@@ -42,21 +49,23 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     : customSubTitleStyle
   const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
 
-  const onPressIn = () => {
+  const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }).current
+
+  const onPressIn = useRef(() => {
     Animated.timing(animatedButtonScale, {
       toValue: 0.95,
       useNativeDriver: true,
-      duration: 150,
+      duration: TimingInConfig.duration,
     }).start()
-  }
+  }).current
 
-  const onPressOut = () => {
+  const onPressOut = useRef(() => {
     Animated.timing(animatedButtonScale, {
       toValue: 1,
       useNativeDriver: true,
-      duration: 100,
+      duration: TimingOutConfig.duration,
     }).start()
-  }
+  }).current
 
   const animatedScaleStyle = {
     transform: [{ scale: animatedButtonScale }],
@@ -66,14 +75,14 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     <>
       <View style={styles.SectionHeader}>
         <View style={styles.SectionHeaderTextContainer}>
-          {!(section.mainTitle === '') && <Text style={headerMainTitleStyle}>{section.mainTitle}</Text>}
-          {!(section.subTitle === '') && <Text style={headerSubTitleStyle}>{section.subTitle}</Text>}
+          {!(section.mainTitle === '') && <CustomText style={headerMainTitleStyle}>{section.mainTitle}</CustomText>}
+          {!(section.subTitle === '') && <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>}
         </View>
         {section.sectionRedirection?.redirectionAvailable ? (
           <CustomTouchableOpacity
             onPressIn={onPressIn}
             onPressOut={onPressOut}
-            onPress={() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }}
+            onPress={onItemPress}
           >
             <Animated.View
               style={[
@@ -85,7 +94,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
               ]}
             >
               {!(section.sectionRedirection?.redirectionText === '') && (
-                <Text
+                <CustomText
                   style={[
                     styles.SectionRedirectionText,
                     section.sectionRedirection.redirectionTextStyle
@@ -94,7 +103,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
                   ]}
                 >
                   {section.sectionRedirection?.redirectionText}
-                </Text>
+                </CustomText>
               )}
               <SectionRedirection
                 fill={customRedirectionIconStyle?.fill || '#000'}

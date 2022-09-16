@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { View, Text, FlatList } from 'react-native'
+import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CardView, CheckBox, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { Button, CardView, CheckBox, CustomText, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { images, isEmpty } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
@@ -83,7 +83,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       return (
         <>
           {index === 1 ? <View style={styles.ListHeader}>
-            <Text style={styles.ListHeaderText}>OTHER ADDRESS</Text>
+            <CustomText style={styles.ListHeaderText}>OTHER ADDRESS</CustomText>
           </View> : null}
         </>
       )
@@ -119,16 +119,16 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
           <View style={styles.AddressContainer}>
             <View style={styles.FullNameTagContainer}>
               <View style={styles.FullNameContainer}>
-                <Text style={styles.FullNameText}>{item.fullName} </Text>
+                <CustomText style={styles.FullNameText}>{item.fullName} </CustomText>
               </View>
               <View style={styles.AddressTagContainer}>
-                <Text style={styles.AddressTag}>{item.addressLabel.toUpperCase()}</Text>
+                <CustomText style={styles.AddressTag}>{item.addressLabel.toUpperCase()}</CustomText>
               </View>
             </View>
-            <Text style={styles.Address}>{getCombinedAddress(item)}</Text>
+            <CustomText style={styles.Address}>{getCombinedAddress(item)}</CustomText>
             <View style={styles.MobileContainer}>
-              <Text style={styles.MobileText}>Mobile: </Text>
-              <Text style={styles.MobileNo}>{item.mobile}</Text>
+              <CustomText style={styles.MobileText}>Mobile: </CustomText>
+              <CustomText style={styles.MobileNo}>{item.mobile}</CustomText>
             </View>
             <AnimatedCard removeAddress={() => removeHandler(item.addressId)} editAddress = {() => editHandler(item)} cardToAnimate={currentIndex === index} />
           </View>
@@ -143,7 +143,7 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
         {
           allAddresses.length ? (
             <View style={styles.ListHeader}>
-              <Text style={styles.ListHeaderText}>{isEmpty(defaultAddress) ? 'ADDRESS' : 'DEFAULT ADDRESS'}</Text>
+              <CustomText style={styles.ListHeaderText}>{isEmpty(defaultAddress) ? 'ADDRESS' : 'DEFAULT ADDRESS'}</CustomText>
             </View>
           ) : null
         }

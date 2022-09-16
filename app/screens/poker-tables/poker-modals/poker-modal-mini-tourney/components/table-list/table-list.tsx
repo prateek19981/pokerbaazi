@@ -1,11 +1,10 @@
 import React, { FunctionComponent, memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, IconHighlightActiveTable } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { FlatList, images } from '@utils'
-
 
 import { TableListProps } from './table-list.props'
 import { styles } from './table-list.styles'
@@ -32,21 +31,21 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
         {isOpenTable && <IconHighlightActiveTable icon='yellow' iconDirection={'left'}/>}
         <View style={styles.TableDetailsContainer}>
           <View style={styles.TableCircle}>
-            <Text style={styles.TableDetails}>{tableNumber}</Text>
+            <CustomText style={styles.TableDetails}>{tableNumber}</CustomText>
           </View>
         </View>
         <View style={styles.TableDetailsContainer}>
           <View style={styles.TableContentIcon}>
             <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
-            <Text style={styles.TableDetails}>{item.playerCount}</Text>
+            <CustomText style={styles.TableDetails}>{item.playerCount}</CustomText>
           </View>
         </View>
         <View style={styles.TableDetailsContainer}>
           <View style={styles.TableContentIcon}>
             <CustomImage source={images['image_chips']} style={styles.MR5} />
-            <Text style={styles.TableDetails}>
+            <CustomText style={styles.TableDetails}>
               {store.PokerTables.getFormattedBalance(item.maxStake, gameState?.gameBigBlind, gameState?.isTourney)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState?.gameBigBlind, gameState?.isTourney)}
-            </Text>
+            </CustomText>
           </View>
         </View>
         <View style={[styles.TableDetailsContainer, styles.Flex01]}>
@@ -59,9 +58,9 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
   const ListHeader = () => {
     return (
       <View style={[styles.HeaderContainer, styles.H30]}>
-        <Text style={[styles.TableDetails, styles.TableHeaderText]}>Table</Text>
-        <Text style={[styles.TableDetails, styles.TableHeaderText]}>Players</Text>
-        <Text style={[styles.TableDetails, styles.TableHeaderText]}>Min/Max</Text>
+        <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Table</CustomText>
+        <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Players</CustomText>
+        <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Min/Max</CustomText>
       </View>
     )
   }
@@ -76,7 +75,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader />}
       keyExtractor={item => item.tableId.toString()}
-      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+      ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
       stickyHeaderIndices={[0]}
       initialNumToRender={8}
       style={styles.ListContainer}

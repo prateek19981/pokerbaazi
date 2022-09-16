@@ -24,6 +24,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonText: {
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ButtonContainer: {

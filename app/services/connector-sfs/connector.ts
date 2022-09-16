@@ -79,8 +79,6 @@ export const joinedZoomLobby = new Map()
 export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
 export const SFS_UNKNOWN_DISCONNECTION = SFS2X.ClientDisconnectionReason.UNKNOWN
 
-const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
-
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 
   protected sfs: SFS2X.SmartFox
@@ -302,15 +300,15 @@ interface UserList {
 }
 
 export class RoomHandler extends SfSBaseConnector {
-  protected room: any
-  protected userList: Array<UserList> = []
+  room: any
+  userList: Array<UserList> = []
   private _roomProperties: any
-  protected gameHandId: number
+  gameHandId: number
   protected seatAnimShown = false
-  protected findingOpponentTimeout = null
+  findingOpponentTimeout = null
   protected tableInitialized = false
-  protected previousUserSeatId = null
-  protected gameState = new GameState()
+  previousUserSeatId = null
+  gameState = new GameState()
 
   get roomProperties(): any {
     return this._roomProperties
@@ -502,7 +500,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   leaveSeat() {
-    if (this._roomProperties.gameType === 'Zoom') {
+    if (this._roomProperties?.gameType === 'Zoom') {
       this.leaveZoomGameRequest()
     } else {
       this.leaveSeatRequest()
@@ -779,7 +777,7 @@ export class SfsConnector extends SfSBaseConnector {
       }
     } else {
       Logger.log(`Disconnected from ${this.address}`)
-      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+      if (this.address === config.SFS_SERVER.address) {
         sfsLoginDetails.setSessionId(null)
       }
       if (!this.willReconnect) {
@@ -794,7 +792,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
-      if (sfsLoginDetails.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
+      if (sfsLoginDetails.sessionId && this.address !== config.SFS_SERVER.address) {
         this.loginRequest(sfsLoginDetails.username, sfsLoginDetails.sessionId, sfsLoginDetails.firebaseToken)
       } else {
         this.loginRequest(sfsLoginDetails.username, null, sfsLoginDetails.firebaseToken)
@@ -833,7 +831,7 @@ export class SfsConnector extends SfSBaseConnector {
 
     this.willReconnect = false
 
-    if (!sfsLoginDetails.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
+    if (!sfsLoginDetails.sessionId || this.address === config.SFS_SERVER.address) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       sfsLoginDetails.setSessionId(sessionId)
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
@@ -843,7 +841,6 @@ export class SfsConnector extends SfSBaseConnector {
       const userJoinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
-          // TODO - refactor API
           serverRoomSetMap[serverAddress].forEach(({ roomName, miniGameTypeId, lobbyId }) => {
             const [address] = serverAddress.split(';')
             if (roomName && roomName.includes('Lobby_ZOOM_')) {
@@ -869,29 +866,32 @@ export class SfsConnector extends SfSBaseConnector {
       })
       this.emit('join-zoom-lobby', { userJoinedLobbies })
 
-      userJoinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
-        const result = {
-          zoomTable: null,
-          error: null,
-        }
-        const uniquePlayerId = Date.now()
-
-        result.zoomTable = {
-          uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
-          isSuccess: true,
-          lobbyId: table.lobbyId,
-          isZoom: false,
-          id: String(uniquePlayerId) + uuid(),
-          roomId: table.tableName,
-          serverAddress: table.serverAddress || '',
-          newGameEngine: true,
-          gameId: table.miniGameTypeId || 1,
-        }
-        this.fireLobbyDataEvent('zoom-go-to-table', result)
-      })
+      this.autoOpenTables(userJoinedTables)
 
     }
-    // this.emit('login_success', evtParams)
+  }
+
+  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number}>) {
+    joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
+      const result = {
+        zoomTable: null,
+        error: null,
+      }
+      const uniquePlayerId = Date.now()
+
+      result.zoomTable = {
+        uniquePlayerId,
+        isSuccess: true,
+        lobbyId: table.lobbyId,
+        isZoom: false,
+        id: String(uniquePlayerId) + uuid(),
+        roomId: table.tableName,
+        serverAddress: table.serverAddress || '',
+        newGameEngine: true,
+        gameId: table.gameId || 1,
+      }
+      this.fireLobbyDataEvent('zoom-go-to-table', result)
+    })
   }
 
   public closeExtraTables(zoomConfigId : string|number, userTables: any[]) {
@@ -938,7 +938,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   setZoomLobbyData(data, restored = false) {
     // This method is just for zoom lobby
-    // Saving and connecting to user's lobby when zoom lobby is connected
+    // Saving and connecting to user's lobby when server is connected
     data.forEach((tableName) => {
       if (tableName.includes('Lobby_ZOOM_')) {
         if (!restored) {
@@ -1015,7 +1015,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (!this.isConnectionInProgress && !this.isLoginInProgress && !this.sfs?.isConnected) {
       this.removeAllSfsListeners()
       // when reconnecting we want to get the latest session id from main lobby
-      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+      if (this.address === config.SFS_SERVER.address) {
         sfsLoginDetails.setSessionId(null)
       }
       this.connected = false

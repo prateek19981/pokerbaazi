@@ -6,9 +6,8 @@ import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
-import { CustomImage } from '../custom-image'
+import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
 import { Device } from '@baazi-games/rn-utils-device'

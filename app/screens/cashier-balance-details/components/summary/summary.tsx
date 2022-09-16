@@ -1,13 +1,13 @@
 import React, { FunctionComponent } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress } from '@components'
+import { CardView, CustomText, LoadProgress } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './summary.styles'
-import { useTheme } from '@theme'
 
 interface FieldProps {
   title: string
@@ -22,10 +22,10 @@ const Field = (props: FieldProps) => {
   return (
     <View style={styles.FieldRow}>
       <View>
-        <Text style={styles.TitleText}>{title}</Text>
-        {description && <Text style={styles.DescriptionText}>{description}</Text>}
+        <CustomText style={styles.TitleText}>{title}</CustomText>
+        {description && <CustomText style={styles.DescriptionText}>{description}</CustomText>}
       </View>
-      <Text style={styles.AmountText}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
+      <CustomText style={styles.AmountText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
     </View>
   )
 }

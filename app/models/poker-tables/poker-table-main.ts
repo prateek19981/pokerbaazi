@@ -37,6 +37,7 @@ export enum SETTINGS_OPTIONS {
   showStackInBBCashGame,
   muckHand,
   sounds,
+  dealerVoice,
   vibration
 }
 
@@ -52,6 +53,7 @@ export const initialListSwitchItems = [
   { title: 'Show Stack in BB(Cash games)', isSelected: false },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
+  { title: 'Dealer Voice', isSelected: true },
   { title: 'Vibration', isSelected: true },
 ]
 
@@ -364,6 +366,11 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
   },
 
+  get isDealerVoiceSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.dealerVoice].isSelected
+  },
+
   get isShowHandStrengthSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
@@ -387,7 +394,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
-    if (balance) {
+    if (balance && bigBlind) {
       if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney) || force) {
 
         return convertNumberToCommasKLC(
@@ -400,6 +407,8 @@ const pokerTableMainViews = (self) => ({
       } else {
         return convertNumberToCommasKLC(balance, false, true, false)
       }
+    } else if (force) {
+      return balance || (bigBlind ? '0BB' : '0')
     } else {
       return '0'
     }
@@ -416,6 +425,7 @@ const pokerTableMainInstances = () => ({
   isFocused: false,
   isEventQueueEnabled: false,
   loadUserTables: false,
+  selectedEmojiSectionId: '0',
 
   zoomLobbyName: '',
   zoomLobbyAddress: '',
@@ -518,8 +528,12 @@ const pokerTableSettingsActions = self => ({
       }
       self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
     }
+  },
+  setSelectedEmojiSectionId: (selectedId) => {
+    if (self.selectedEmojiSectionId !== selectedId) {
+      self.selectedEmojiSectionId = selectedId
+    }
   }
-
 })
 
 const newServerTableMainActions = (self) => ({
@@ -556,6 +570,7 @@ const newServerTableMainActions = (self) => ({
       Logger.info('joinRoomRequest called successfully')
       return { lobbyConnector, joinRoomResponse }
     }
+    return null
   }),
 
   leaveZoomLobby: flow(function* () {

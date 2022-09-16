@@ -1,15 +1,14 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
+
 import { CustomTouchableOpacity, LottieView } from '@components'
-
-import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal-player-details.presets'
-
-import { styles } from './block-emoji.styles'
-import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 import { isNumber } from '@utils'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
+import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
+
+import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
+import { styles } from './block-emoji.styles'
 
 const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
   const { point, seatId, onPressEmoji } = props
@@ -20,11 +19,11 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
   const lottieRef = useRef(null)
   const emojiAnimatedContainerRef = useRef(null)
 
-  const anim = useMemo(() => {
-    const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
+  const animationStyle = useMemo(() => {
     return {
-      transform,
-    }
+      transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+      opacity
+    } as any
   }, [point])
 
   const hideEmoji = useRef(() => {
@@ -62,10 +61,10 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
 
   const showEmoji = useRef((emojiId, selfEmoji) => {
     hideEmoji()
-    const lottie = Preset.lotties.find(lottie => lottie.id === emojiId)
+    const lottie = EmojiPreset.lotties.find(lottie => lottie.id === emojiId)
     setEmojiSource({
-      lottieSource: lottie?.source || Preset.lotties[0].source,
-      stubImage: lottie?.image || Preset.lotties[0].image,
+      lottieSource: lottie?.source || EmojiPreset.lotties[0].source,
+      stubImage: lottie?.image || EmojiPreset.lotties[0].image,
       selfEmoji,
     })
 
@@ -89,10 +88,10 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
   useImperativeHandle(ref, () => ({ hideEmoji, showEmoji }))
   if (emojiSource) {
     return (
-        <AnimatedTouchableOpacity
+        <CustomTouchableOpacity
           ref={emojiAnimatedContainerRef}
           onPress={_onPressEmoji}
-          style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity }]}
+          style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, animationStyle]}
           activeOpacity={1}
         >
           <LottieView
@@ -102,7 +101,7 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
             stubImage={emojiSource.stubImage}
             style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
           />
-        </AnimatedTouchableOpacity>
+        </CustomTouchableOpacity>
     )
   } else {
     return null

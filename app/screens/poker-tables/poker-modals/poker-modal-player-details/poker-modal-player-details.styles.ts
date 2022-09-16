@@ -1,16 +1,37 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { POPUP_WIDTH } from '../constants'
+
+export const PROGRESS_WIDTH = POPUP_WIDTH - 105
+
+export const NO_OF_EMOJIS_PER_ROW = 4
+const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
+const EMOJI_WIDTH_HEIGHT = (
+  (
+    POPUP_WIDTH - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)
+  ) / NO_OF_EMOJIS_PER_ROW
+) - 10
 
 export const styles = StyleSheet.create({
   EmojiContainer: {
     alignItems: 'center',
+    width: '25%',
   },
 
   EmojiColumnContainer: {
-    justifyContent: "space-between",
-    paddingHorizontal: 8,
+    paddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL,
   },
+
+  EmptyEmojiContainer: {
+    position: 'absolute',
+    flex: 1,
+    top: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    padding: 10,
+  } as ViewStyle,
 
   PlayerIconStyle: {
     position: 'absolute',
@@ -20,7 +41,8 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    width: Device.windowWidth,
+    width: POPUP_WIDTH,
+    marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
     backgroundColor: colors.palette.black18,
     borderWidth: 1,
     borderColor: colors.palette.black4E,
@@ -106,9 +128,27 @@ export const styles = StyleSheet.create({
     color: colors.palette.black2EE6
   } as ViewStyle,
 
-  OverlappedProgressView: {
+  ShowDownProgressBackground: {
+    width: PROGRESS_WIDTH,
+    height: 8,
+    backgroundColor: colors.palette.black,
+    borderRadius: 100,
+  } as ViewStyle,
+
+  OverlappedShowdownProgress: {
     position: 'absolute',
     top: 1,
+    height: 6,
+    borderRadius: 100,
+    width: 0,
+  } as ViewStyle,
+
+  WentToShowdownProgress: {
+    backgroundColor: colors.palette.yellow42,
+  } as ViewStyle,
+
+  WonAtShowdownProgress: {
+    backgroundColor: colors.palette.blueE3,
   } as ViewStyle,
 
   CenteredAligned: {
@@ -302,7 +342,7 @@ export const styles = StyleSheet.create({
   ShowDownProgressContainer: {
     position: 'absolute',
     top: 0,
-    width: Device.horizontalScale(270),
+    width: POPUP_WIDTH - 105,
     height: 40,
     justifyContent: 'space-between',
     flexDirection: 'row',
@@ -372,7 +412,7 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     backgroundColor: colors.palette.black1C,
-    height: 219,
+    height: 260,
   } as ViewStyle,
 
   BlackImageContainer: {
@@ -416,9 +456,48 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black1C,
   } as ViewStyle,
 
+  EmojiListEmptyTextContainer: {
+    position: 'absolute',
+    zIndex: 9,
+    elevation: 9,
+  } as ViewStyle,
+
+  ComingSoon: {
+    color: colors.palette.white75,
+    fontFamily: fonts.regular,
+    fontSize: 18,
+  } as TextStyle,
+
+  LottieHeaderContainer: {
+    flexDirection: 'row',
+    width: '100%',
+    height: 44,
+    backgroundColor: colors.palette.black00,
+    marginBottom: 5,
+  } as ViewStyle,
+
+  LottieHeaderButton: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 4,
+    marginHorizontal: 6,
+  } as ViewStyle,
+
+  SelectedLottieHeaderIconContainer: {
+    backgroundColor: colors.palette.black4E,
+    borderRadius: 6
+  } as ViewStyle,
+
+  LottieHeaderIcon: {
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
+  } as ImageStyle,
+
   LottieIcon: {
-    height: Device.horizontalScale(72),
-    width: Device.horizontalScale(72)
+    height: EMOJI_WIDTH_HEIGHT,
+    width: EMOJI_WIDTH_HEIGHT,
   } as ImageStyle,
 
   NotesInputContainer: {

@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text } from 'react-native'
+
+import { CustomText, CustomTouchableOpacity } from '@components'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 import { styles } from './poker-modal-add-on-action.styles'
-import { CustomTouchableOpacity } from '@components'
 
 interface PokerModalAddOnActionProps {
   table: PokerTableView
@@ -33,7 +33,7 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
 
   return (
     <CustomTouchableOpacity ref={addOnButtonRef} style={styles.AddOnButton} onPress={getUserAddOnAvailability}>
-      <Text style={styles.AddOnButtonText}>Add on</Text>
+      <CustomText style={styles.AddOnButtonText}>Add on</CustomText>
     </CustomTouchableOpacity>
   )
 }),

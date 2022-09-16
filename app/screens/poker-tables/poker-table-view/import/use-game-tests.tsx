@@ -1,6 +1,7 @@
 import React, { useCallback, useRef } from 'react'
-import { StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
-import { Button } from '@components'
+import { StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
+
+import { Button, CustomText } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { translate } from '@translate'
@@ -188,20 +189,20 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
 
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
-    // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
+    table.c.fireAnimationEvent('table-shift-players', { roomId: 125221 })
     // testTourneyWinner('refund')
     // testTableThemes()
     // testTabCards()
     // throwObjects()
     // testPlayerShifting()
-    testMaintenance()
+    // testMaintenance()
   }, [])
 
   const renderButtons = useCallback(() => {
     return !Device.isRelease ? (
       <View style={styles.TestButtonsContainer}>
         {Device.isDebug ? (<Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>) : (<></>)}
-        <Text style={styles.TestRoomId}>{table?.zoomConfigId ? table?.zoomConfigId : ''} {table.roomId}</Text>
+        <CustomText style={styles.TestRoomId}>{table?.zoomConfigId ? table?.zoomConfigId : ''} {table.roomId}</CustomText>
       </View>
     ) : null
   }, [])

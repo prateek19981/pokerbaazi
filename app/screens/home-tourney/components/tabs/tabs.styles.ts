@@ -20,6 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginVertical: 5,
     textAlign: "center",
     color: colors.tabBarActiveTextColor,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   IndicatorStyle: {

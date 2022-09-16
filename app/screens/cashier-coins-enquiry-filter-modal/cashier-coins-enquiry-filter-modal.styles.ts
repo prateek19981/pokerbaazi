@@ -1,37 +1,22 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { MENU_ITEM_HEIGHT } from '../home-cash-games-filter-modal/home-cash-games-filter-modal.styles'
+
+export const MENU_ITEM_HEIGHT = 48
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
-    margin: 0,
   } as ViewStyle,
 
-  Flex: {
-    flex: 1
-  },
-
-  CloseButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingBottom: 6,
-    paddingTop: 15,
-  } as ViewStyle,
-
-  CloseHandleContainer: {
-    backgroundColor: colors.palette.grey9D,
-    height: 4,
+  IconBack: {
+    height: 32,
     width: 32,
-    borderRadius: 5,
-    alignSelf: 'center',
   } as ViewStyle,
 
   ContentContainer: {
-    height: '100%',
+    height: 500,
     backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
@@ -45,9 +30,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderWidth: 0,
-    borderColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingTop: 0,
+    maxHeight: 70
   } as ViewStyle,
 
   FilterCategory: {
@@ -59,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: '40%',
     backgroundColor: colors.screenBackgroundColorLow,
     borderRightWidth: 1,
-    borderColor: colors.palette.greyD3D
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyD3D
   } as ViewStyle,
 
   FilterContainer: {
@@ -68,17 +54,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FooterContainer: {
-    height: 80,
     borderTopWidth: 1,
-    borderColor: colors.palette.greyD3D,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyD3D,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingVertical: 20
   } as ViewStyle,
 
   ApplyButtonContainer: {
     height: 40,
     minWidth: 192,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green04,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 5,
+  } as ViewStyle,
+
+  DisabledApplyButtonContainer: {
+    height: 40,
+    minWidth: 192,
+    backgroundColor: isDark ? colors.palette.grey2B : colors.palette.greyDB,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5,
@@ -111,8 +106,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 16,
     color: colors.palette.blue04
   } as TextStyle,
-
-  //= ==========================
 
   FilterOptions: {
     flex: 3,

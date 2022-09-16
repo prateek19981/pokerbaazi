@@ -133,7 +133,7 @@ export default {
   SECURITY_PRIVACY_POLICY: 'https://www.pokerbaazi.com/privacy-policy?type=app',
   RNG_CERTIFICATIONS: 'https://www.pokerbaazi.com/rngcertification?type=app',
   JOBS: 'https://www.pokerbaazi.com/careers?type=app',
-  ABOUT_US: 'https://www.pokerbaazi.com/aboutus?type=app',
+  ABOUT_US: 'https://www.pokerbaazi.com/our-story?type=app',
   TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use?type=app',
   TERMS_OF_USE_FREE: 'https://www.pokerbaazi.net/terms-of-use?type=app',
   LEGALITY: 'https://www.pokerbaazi.com/legality?type=app',

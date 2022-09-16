@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
@@ -10,6 +10,7 @@ import { countOccurrences, TRACK_EVENTS, trackCustomEventFirebase } from '@utils
 import { CashGameListItem } from '../../cash-games/cash-game-list-item/cash-game-list-item'
 import FlashIcon from './assets/flash.svg'
 import { CustomHorizontalList } from '../../../custom-horizontal-list'
+import { CustomText } from '../../../custom-native-components'
 
 import { makeStyles } from './flash-game-list-compact.styles'
 
@@ -25,7 +26,7 @@ const HeaderComponent = (props: any) => {
   return (
     <View style={styles.FlashIconContainer}>
       <FlashIcon style={styles.FlashIcon} width={30} height={30} />
-      <Text style={styles.FlashIconText}>Try Flash</Text>
+      <CustomText style={styles.FlashIconText}>Try Flash</CustomText>
     </View>
   )
 }
@@ -87,7 +88,7 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
   return (
     <View style={styles.SectionContainer}>
       <View style={styles.SectionHeader}>
-        <Text style={styles.SectionMainTitle}>⚡ Fold & switch to new table instantly</Text>
+        <CustomText style={styles.SectionMainTitle}>⚡ Fold & switch to new table instantly</CustomText>
       </View>
       <CustomHorizontalList
         keyExtractor={(item, index) => (`FLASH-${String(index)}`)}

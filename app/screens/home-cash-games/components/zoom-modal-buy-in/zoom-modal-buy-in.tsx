@@ -1,9 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Keyboard, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import { convertNumberToCommasKLC, Device, Logger, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -12,7 +12,6 @@ import { useStores } from '@models'
 
 import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 import { makeStyles } from './zoom-modal-buy-in.styles'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 const ZoomModalBuyInComponent = memo(
   forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
@@ -27,15 +26,15 @@ const ZoomModalBuyInComponent = memo(
 
     const buyInRef = useRef(null)
 
-    const inputRef = useRef<TextInput>(null)
-    const balanceTextRef = useRef<TextInput>(null)
+    const inputRef = useRef(null)
+    const balanceTextRef = useRef(null)
     const sliderRef = useRef(null)
-    const topUpMessageRef = useRef<TextInput>(null)
+    const topUpMessageRef = useRef(null)
     const errorTrueRef = useRef<View>(null)
     const addCashContainerRef = useRef<View>(null)
 
-    const minBuyInText = useRef<TextInput>(null)
-    const maxBuyInText = useRef<TextInput>(null)
+    const minBuyInText = useRef(null)
+    const maxBuyInText = useRef(null)
 
     const setBuyInInput = useRef((value) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
@@ -192,17 +191,17 @@ const ZoomModalBuyInComponent = memo(
             <View style={styles.Nodge} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <Text style={styles.Title}>
+              <CustomText style={styles.Title}>
                 {`${bigBlind}/${smallBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
-              </Text>
+              </CustomText>
             </View>
           </View>
           <View>
             <View style={styles.ContentContainer}>
               <View style={styles.AddCashProgressContainer} ref={addCashContainerRef}>
                 <View style={styles.BalanceContainer}>
-                  <Text style={styles.Balance}>{translate('pokerTable.balance')}: </Text>
-                  <TextInput
+                  <CustomText style={styles.Balance}>{translate('pokerTable.balance')}: </CustomText>
+                  <CustomTextInput
                     ref={balanceTextRef}
                     style={[styles.Balance, styles.FS17]}
                     editable={false}
@@ -211,14 +210,14 @@ const ZoomModalBuyInComponent = memo(
                   />
                 </View>
                 <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
-                  <Text style={styles.SmallText}>
+                  <CustomText style={styles.SmallText}>
                     {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                  </Text>
+                  </CustomText>
                 </CustomTouchableOpacity>
               </View>
               <View ref={errorFalseRef}>
-                <Text style={styles.BuyInText}>{translate('pokerTable.buyIn')}</Text>
-                <TextInput
+                <CustomText style={styles.BuyInText}>{translate('pokerTable.buyIn')}</CustomText>
+                <CustomTextInput
                   ref={inputRef}
                   style={styles.BuyInInput}
                   onChangeText={changeText}
@@ -228,6 +227,20 @@ const ZoomModalBuyInComponent = memo(
                   returnKeyType={'done'}
                   underlineColorAndroid={null}
                 />
+                <View style={styles.BuyInLabelContainer}>
+                  <CustomTextInput
+                    ref={minBuyInText}
+                    style={styles.BuyInLabel}
+                    editable={false}
+                    underlineColorAndroid={null}
+                  />
+                  <CustomTextInput
+                    ref={maxBuyInText}
+                    style={styles.BuyInLabel}
+                    editable={false}
+                    underlineColorAndroid={null}
+                  />
+                </View>
                 <View style={styles.SliderContainer}>
                   <RangeSlider
                     ref={sliderRef}
@@ -244,31 +257,18 @@ const ZoomModalBuyInComponent = memo(
                     debounceDelay={0}
                     sliderMax={buyInData.maxBuyIn}
                     sliderMin={buyInData.minBuyIn}
-                  />
-                </View>
-                <View style={styles.BuyInLabelContainer}>
-                  <TextInput
-                    ref={minBuyInText}
-                    style={styles.BuyInLabel}
-                    editable={false}
-                    underlineColorAndroid={null}
-                  />
-                  <TextInput
-                    ref={maxBuyInText}
-                    style={styles.BuyInLabel}
-                    editable={false}
-                    underlineColorAndroid={null}
+                    containerStyle={styles.SliderStyle}
                   />
                 </View>
                 <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
-                  <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
+                  <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
                   <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
                     <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>
                   </View>
                 </CustomTouchableOpacity>
               </View>
               <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
-                <TextInput
+                <CustomTextInput
                   ref={topUpMessageRef}
                   style={styles.AvailabilityMessage}
                   editable={false}

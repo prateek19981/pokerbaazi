@@ -143,6 +143,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.redD5,
     fontSize: 10,
     lineHeight: 12,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   PromoCardBottomContainer: {

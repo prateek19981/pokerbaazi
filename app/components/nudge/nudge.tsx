@@ -1,11 +1,10 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { images } from '@utils'
 import { Icon, useTheme } from '@theme'
 
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { makeStyles } from './nudge.style'
 
@@ -17,33 +16,37 @@ interface NudgeProps {
   onAction: () => void
   onClose: () => void
   containerStyle?: any
+  showDismissIcon?: boolean
 }
 
 export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
-  const { title, description, actionText, onAction, onClose, icon, containerStyle } = props
+  const { title, description, actionText, onAction, onClose, icon, containerStyle, showDismissIcon = true } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <View style={[styles.NudgeContainer, containerStyle]}>
+    <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={onAction} activeOpacity={0.9}>
       <View style={styles.NudgeWrapper}>
         <View style={styles.CenteredRow}>
           <CustomImage source={images[icon || 'image_payment_nudge_icon']} style={styles.NudgeImage}/>
         </View>
         <View style={styles.NudgeTextContainer}>
-          <Text style={styles.PaymentNudgeTitle}>{title}</Text>
-          <Text style={styles.PaymentNudgeDesc}>{description}</Text>
+          <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
+          <CustomText style={styles.PaymentNudgeDesc}>{description}</CustomText>
         </View>
         <View style={styles.CenteredRow}>
-          <CustomTouchableOpacity onPress={onAction} style={styles.RetryButtonContainer}>
-            <Text style={styles.RetryButtonText}>{actionText}</Text>
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>
-            <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
-          </CustomTouchableOpacity>
+          <View style={styles.RetryButtonContainer}>
+            <CustomText style={styles.RetryButtonText}>{actionText}</CustomText>
+          </View>
+          { showDismissIcon
+            ? <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>
+                <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
+              </CustomTouchableOpacity>
+            : null
+          }
         </View>
       </View>
-    </View>
+    </CustomTouchableOpacity>
   )
 }

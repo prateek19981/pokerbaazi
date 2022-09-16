@@ -2,6 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { MODAL_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
   BottomContainer: {
@@ -49,7 +50,7 @@ export const styles = StyleSheet.create({
   LoaderContainer: {
     flex: 1,
     backgroundColor: colors.palette.black2F,
-    width: Device.screenWidth * 0.8,
+    width: MODAL_WIDTH,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -74,7 +75,7 @@ export const styles = StyleSheet.create({
 
   ModalContainer: {
     flex: 1,
-    width: Device.screenWidth * 0.8,
+    width: MODAL_WIDTH,
     alignSelf: 'flex-end',
   } as ViewStyle,
 

@@ -548,15 +548,9 @@ const coinEnquiryActions = self => ({
 
   fetchUserCoins: flow(function* () {
 
-    let areFiltersUnchanged = true
-    Object.keys(self.coinEnquiryFiltersEdited).forEach(filterKey => {
-      areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
-    })
-
-    if (!areFiltersUnchanged || !self.coinsFetched) {
+    if (self.filtersUpdated || !self.coinsFetched) {
       try {
         const { startDate, endDate, blindsFrom, blindsTo, gameTypeTexas, gameTypePlo4, gameTypePlo5, gameTypePlo6, gameFormatCashGame, gameFormatZoom } = self.coinEnquiryFiltersEdited
-        self.coinEnquiryFilters = { ...self.coinEnquiryFiltersEdited }
         self.coinsFetched = false
         self.isLoadingCoinsEnquiry = true
         const params: any = {
@@ -583,6 +577,7 @@ const coinEnquiryActions = self => ({
 
         const data = yield Api.getUserCoinsEnquiry(params)
 
+        self.coinEnquiryFilters = { ...self.coinEnquiryFiltersEdited }
         self.totalCoins = data.msg.totalCoins
         self.isLoadingCoinsEnquiry = false
         self.coinsFetched = true
@@ -667,5 +662,15 @@ export const UserModel = types
       counts.total += counts.gameFormat
 
       return counts
+    },
+
+    get filtersUpdated () {
+      let areFiltersUnchanged = true
+      Object.keys(self.coinEnquiryFiltersEdited).forEach(filterKey => {
+        areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
+      })
+
+      return !areFiltersUnchanged
     }
+
   }))

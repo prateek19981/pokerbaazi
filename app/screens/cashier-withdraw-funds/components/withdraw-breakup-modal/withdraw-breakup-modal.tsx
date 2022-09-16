@@ -1,9 +1,10 @@
 import React, { useRef } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { addCommasToNumber, images } from '@utils'
 import { useTheme } from '@theme'
+
 import { makeStyles } from './withdraw-breakup-modal.style'
 
 type WithdrawBreakupModalProps = {
@@ -47,37 +48,44 @@ export const WithdrawBreakupModal = (props: WithdrawBreakupModalProps) => {
           </CustomTouchableOpacity>
         </View>
         <View style={styles.WithdrawTitleContainer}>
-          <Text style={styles.WithdrawTitle}>Withdrawal Breakup</Text>
+          <CustomText style={styles.WithdrawTitle}>Withdrawal Breakup</CustomText>
           <View>
-            <Text style={styles.WithdrawSubText}>Withdrawal Requested</Text>
-            <Text style={styles.WithdrawAmount}>
-              <Text style={styles.RupeeText}>{'\u20B9'}</Text>
+            <CustomText style={styles.WithdrawSubText}>Withdrawal Requested</CustomText>
+            <CustomText style={styles.WithdrawAmount}>
+              <CustomText style={styles.RupeeText}>{'\u20B9'}</CustomText>
               {addCommasToNumber(withdrawalAmount)}
-            </Text>
+            </CustomText>
           </View>
           <View style={styles.WithdrawBreakupContainer}>
-            {data.map(({ info, value }, index) => (
-              <View key={index} style={styles.BreakupRowContainer}>
-                {!!info && <Text style={styles.BreakupTitle}>{info}</Text>}
-                {!!value && (
-                  <Text style={styles.BreakupValue}>
-                    {value ? '\u20B9' : ''}
-                    {value}
-                  </Text>
-                )}
-              </View>
+            {data.map(({ info, value, note }, index) => (
+              <>
+                <View key={index} style={styles.BreakupRowContainer}>
+                  {!!info && <CustomText style={styles.BreakupTitle}>{info}</CustomText>}
+                  {!!value && (
+                    <CustomText style={styles.BreakupValue}>
+                      {value ? '\u20B9' : ''}
+                      {value}
+                    </CustomText>
+                  )}
+                </View>
+                {note ? (
+                  <View style={styles.BreakupNoteContainer}>
+                    <CustomText style={styles.BreakupNote}>{note}</CustomText>
+                  </View>
+                ) : null}
+              </>
             ))}
           </View>
           <View style={styles.SeparatorView} />
           <View style={styles.NetAmountContainer}>
-            <Text style={styles.NetPayAmount}>Net amount to be paid</Text>
-            <Text style={styles.NetPayAmount}>
+            <CustomText style={styles.NetPayAmount}>Net amount to be paid</CustomText>
+            <CustomText style={styles.NetPayAmount}>
               {'\u20B9'}
               {netPayAmount || 0}
-            </Text>
+            </CustomText>
           </View>
           <CustomTouchableOpacity onPress={onConfirm} style={styles.ButtonContainer}>
-            <Text style={styles.ButtonText}>{'PROCEED'}</Text>
+            <CustomText style={styles.ButtonText}>{'PROCEED'}</CustomText>
           </CustomTouchableOpacity>
         </View>
       </View>

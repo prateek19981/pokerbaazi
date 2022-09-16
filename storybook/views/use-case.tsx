@@ -1,5 +1,7 @@
-import * as React from 'react'
-import { Text, TextStyle, View, ViewStyle } from 'react-native'
+import React from 'react'
+import { TextStyle, View, ViewStyle } from 'react-native'
+
+import { CustomText } from '@components'
 
 const Root: ViewStyle = {
   backgroundColor: '#eee',
@@ -84,12 +86,12 @@ export function UseCase(props: UseCaseProps) {
       {props.text ? (
         <View style={Header}>
           <View style={UseCaseWrapper}>
-            <Text style={UseCaseText}>Use Case</Text>
+            <CustomText style={UseCaseText}>Use Case</CustomText>
           </View>
           <View style={TitleWrapper}>
-            <Text style={Title}>{props.text}</Text>
+            <CustomText style={Title}>{props.text}</CustomText>
           </View>
-          {props.usage ? <Text style={Usage}>{props.usage}</Text> : null}
+          {props.usage ? <CustomText style={Usage}>{props.usage}</CustomText> : null}
         </View>
       ) : null}
       <View style={style}>{props.children}</View>

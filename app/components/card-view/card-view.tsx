@@ -3,7 +3,7 @@ import { Animated, View } from 'react-native'
 
 import { useTheme } from '@theme'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity } from '../custom-native-components'
 
 import { CardViewProps } from './card-view.props'
 import { shadow, makeStyles } from './card-view.styles'

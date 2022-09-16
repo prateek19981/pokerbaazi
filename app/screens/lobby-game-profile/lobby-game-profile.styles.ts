@@ -54,6 +54,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TabTitle: {
     fontSize: 14,
     lineHeight: 16.8,
+    fontFamily: fonts.regular,
   },
   ActiveTabIndicator: {
     height: 2,

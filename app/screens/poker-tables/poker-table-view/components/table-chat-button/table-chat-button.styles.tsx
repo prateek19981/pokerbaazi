@@ -6,12 +6,12 @@ export const styles = StyleSheet.create({
 
   ButtonChat: {
     position: 'absolute',
-    bottom: Device.tableScale,
-    right: 20 * Device.tableScale,
-    height: 40 * Device.tableScale,
-    width: 40 * Device.tableScale,
-    borderRadius: 40 * Device.tableScale,
-    borderWidth: 2 * Device.tableScale,
+    bottom: 0,
+    right: 10 - Device.tableShiftHorizontal,
+    height: 44,
+    width: 44,
+    borderRadius: 44,
+    borderWidth: 2,
     borderColor: colors.palette.blue48,
     backgroundColor: colors.palette.black0E,
     justifyContent: 'center',

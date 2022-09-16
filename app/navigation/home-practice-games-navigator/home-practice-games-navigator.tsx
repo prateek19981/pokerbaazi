@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
-import { useTheme } from '@theme'
+import { fonts, useTheme } from '@theme'
 import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
 import { Device } from '@utils'
 
@@ -43,7 +43,7 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
     >
 
       {tabs.map(({ initialParams, name, label, component: Screen, props: initialProps }) => (
-        <Tab.Screen key={name} name={name} initialParams={initialParams} options={{ tabBarLabel: label }}>
+        <Tab.Screen key={name} name={name} initialParams={initialParams} options={{ tabBarLabel: label, tabBarLabelStyle: { fontFamily: fonts.regular, fontSize: 12, } }}>
           {props => <Screen {...props} {...initialProps} />}
         </Tab.Screen>
       ))}

@@ -308,6 +308,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RegistrationText: {
     fontSize: 14,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   Arrow: {

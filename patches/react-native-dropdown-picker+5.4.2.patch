@@ -1,0 +1,90 @@
+diff --git a/node_modules/react-native-dropdown-picker/index.d.ts b/node_modules/react-native-dropdown-picker/index.d.ts
+index 9beba11..037a1ca 100644
+--- a/node_modules/react-native-dropdown-picker/index.d.ts
++++ b/node_modules/react-native-dropdown-picker/index.d.ts
+@@ -268,6 +268,7 @@ declare module 'react-native-dropdown-picker' {
+     closeOnBackPressed?: boolean;
+     hideSelectedItemIcon?: boolean;
+     extendableBadgeContainer?: boolean;
++    ScrollComponent?: any;
+   }
+ 
+   interface DropDownPickerSingleProps<T> {
+diff --git a/node_modules/react-native-dropdown-picker/src/components/Picker.js b/node_modules/react-native-dropdown-picker/src/components/Picker.js
+index 9bbacc7..8073a7b 100644
+--- a/node_modules/react-native-dropdown-picker/src/components/Picker.js
++++ b/node_modules/react-native-dropdown-picker/src/components/Picker.js
+@@ -159,8 +159,10 @@ function Picker({
+     testID,
+     closeOnBackPressed = false,
+     extendableBadgeContainer = false,
+-    onSelectItem = (item) => {}
++    onSelectItem = (item) => {},
++    ScrollComponent
+ }) {
++
+     const [necessaryItems, setNecessaryItems] = useState([]);
+     const [searchText, setSearchText] = useState('');
+     const [pickerHeight, setPickerHeight] = useState(0);
+@@ -1695,22 +1697,26 @@ function Picker({
+      * The dropdown flatlist component.
+      * @returns {JSX.Element}
+      */
+-    const DropDownFlatListComponent = useMemo(() => (
+-        <FlatList
+-            ref={flatListRef}
+-            style={styles.flex}
+-            contentContainerStyle={THEME.flatListContentContainer}
+-            ListEmptyComponent={_ListEmptyComponent}
+-            data={_items}
+-            renderItem={__renderListItem}
+-            keyExtractor={keyExtractor}
+-            extraData={_value}
+-            ItemSeparatorComponent={ItemSeparatorComponent}
+-            stickyHeaderIndices={stickyHeaderIndices}
+-            onScrollToIndexFailed={onScrollToIndexFailed}
+-            {...flatListProps}
++    const DropDownFlatListComponent = useMemo(() => {
++      const FinalFlatList =  ScrollComponent || FlatList
++
++      return (
++        <FinalFlatList
++          ref={flatListRef}
++          style={styles.flex}
++          contentContainerStyle={THEME.flatListContentContainer}
++          ListEmptyComponent={_ListEmptyComponent}
++          data={_items}
++          renderItem={__renderListItem}
++          keyExtractor={keyExtractor}
++          extraData={_value}
++          ItemSeparatorComponent={ItemSeparatorComponent}
++          stickyHeaderIndices={stickyHeaderIndices}
++          onScrollToIndexFailed={onScrollToIndexFailed}
++          {...flatListProps}
+         />
+-    ), [
++      )
++    }, [
+         _items,
+         _value,
+         __renderListItem,
+@@ -1726,8 +1732,9 @@ function Picker({
+      * @returns {JSX.Element}
+      */
+     const DropDownScrollViewComponent = useMemo(() => {
++        const FinalScrollView =  ScrollComponent || ScrollView
+         return (
+-            <ScrollView ref={scrollViewRef} nestedScrollEnabled={true} stickyHeaderIndices={stickyHeaderIndices} {...scrollViewProps}>
++            <FinalScrollView ref={scrollViewRef} nestedScrollEnabled={true} stickyHeaderIndices={stickyHeaderIndices} {...scrollViewProps}>
+                 {_items.map((item, index) => {
+                     return (
+                         <Fragment key={item[_itemKey]}>
+@@ -1737,7 +1744,7 @@ function Picker({
+                     );
+                 })}
+                 {_items.length === 0 && _ListEmptyComponent()}
+-            </ScrollView>
++            </FinalScrollView>
+         );
+     }, [__renderListItem, _itemKey, scrollViewProps, _ListEmptyComponent]);
+ 

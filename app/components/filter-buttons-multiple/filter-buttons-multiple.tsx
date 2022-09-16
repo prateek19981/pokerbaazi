@@ -3,7 +3,7 @@ import { Animated, View, ScrollView } from 'react-native'
 
 import { colors } from '@theme'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity, CustomAnimatedText } from '../custom-native-components'
 
 import { FilterButtonsMultipleProps } from './filter-buttons-multiple.props'
 import { styles } from './filter-button-multiple.styles'
@@ -119,7 +119,7 @@ export const FilterButtonsMultiple: React.FunctionComponent<FilterButtonsMultipl
             <CustomTouchableOpacity key={'button-' + index} style={styles.ButtonContainer} onPress={() => handleFilterButtonPress(index)}>
               <Animated.View style={styles.ButtonBackground}>
                 <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                  <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{el.title}</Animated.Text>
+                  <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{el.title}</CustomAnimatedText>
                 </Animated.View>
               </Animated.View>
             </CustomTouchableOpacity>

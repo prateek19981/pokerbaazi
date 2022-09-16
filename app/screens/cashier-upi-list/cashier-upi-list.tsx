@@ -1,9 +1,9 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, Text, TextInput, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
@@ -26,7 +26,7 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
   const renderItem = useRef(({ item }) => {
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={onItemPress}>
-        <Text>{item.name}</Text>
+        <CustomText>{item.name}</CustomText>
         <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
       </CustomTouchableOpacity>
     )
@@ -40,11 +40,11 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
     <View style={styles.Container}>
       <ScreenHeader title={'UPIs'} />
       <View style={styles.AddAmountContainer}>
-        <Text style={styles.AddAmountText}>Amount to be added</Text>
-        <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
+        <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
+        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={searchedUpiText} style={styles.SearchInput} placeholder={'Search for UPI'} onChangeText={store.PaymentStore.searchUpi} />
+        <CustomTextInput value={searchedUpiText} style={styles.SearchInput} placeholder={'Search for UPI'} onChangeText={store.PaymentStore.searchUpi} />
         <CustomTouchableOpacity onPress={store.PaymentStore.clearUpiSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>

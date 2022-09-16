@@ -1,19 +1,19 @@
-import React, { FunctionComponent } from 'react'
-import { Text } from 'react-native'
-import { LottieView } from '../lottie-view'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import React from 'react'
+import { observer } from 'mobx-react-lite'
+
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { makeStyles } from './lang-toggle.styles'
-import { observer } from 'mobx-react-lite'
-import { AppLanguage } from '../../models/app-state'
 import { translate } from '@translate'
+
+import { LottieView } from '../lottie-view'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { AppLanguage } from '../../models/app-state'
+
 import LangSwitch from './assets/lang-switch-hindi.json'
 
-interface LangToggleProps {
-}
+import { makeStyles } from './lang-toggle.styles'
 
-export const LangToggle: FunctionComponent<LangToggleProps> = observer((props) => {
+export const LangToggle = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -28,7 +28,7 @@ export const LangToggle: FunctionComponent<LangToggleProps> = observer((props) =
       style={styles.LangToggleContainer}
       onPress={store?.AppStateStore?.toggleAppLanguage}
     >
-      <Text style={styles.LangSwitchText}>{text}</Text>
+      <CustomText style={styles.LangSwitchText}>{text}</CustomText>
       <LottieView style={styles.LangSwitchLottie} source={LangSwitch} autoPlay loop />
     </CustomTouchableOpacity>
   )

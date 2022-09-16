@@ -1,5 +1,6 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { fonts } from '@theme'
 
 const TOTAL_WIDTH = Device.windowWidth - 32
 
@@ -38,6 +39,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ButtonText: {
     fontSize: 14,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   },
 
   WithdrawNowButton: {
@@ -82,6 +84,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ViewAllButtonText: {
     color: colors.palette.white,
     fontSize: 14,
-    marginRight: 8
-  }
+    marginRight: 8,
+    fontFamily: fonts.regular,
+  } as TextStyle,
 })

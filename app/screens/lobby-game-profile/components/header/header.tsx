@@ -1,9 +1,9 @@
 import React from 'react'
-import { ActivityIndicator, Animated, Text, View } from 'react-native'
+import { ActivityIndicator, Animated, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedFastImage, CustomTouchableOpacity } from '@components'
+import { AnimatedFastImage, CustomAnimatedText, CustomText, CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
@@ -64,28 +64,23 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
       {
         (myCareerConfig?.showWhatAreStats && myCareerConfig?.whatAreStatsLink && myCareerConfig?.whatAreStatsText)
           ? <CustomTouchableOpacity onPress={onPressWhatAreStats} style={styles.WhatAreStats}>
-              <Text style={styles.WhatAreStatsText}>{myCareerConfig?.whatAreStatsText}</Text>
+              <CustomText style={styles.WhatAreStatsText}>{myCareerConfig?.whatAreStatsText}</CustomText>
             </CustomTouchableOpacity>
           : null
       }
-      <Animated.Text
-        style={[
-          styles.HeaderTitle,
-          { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }
-        ]}
-      >Game Career</Animated.Text>
+      <CustomAnimatedText style={[styles.HeaderTitle, { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }]}>
+        Game Career
+      </CustomAnimatedText>
       <Animated.View style={[styles.HeaderUserDetails, { marginTop: headerHeight || 0 }]}>
-        <Animated.View style={[styles.OverlayView, {
-          opacity: Animated.add(0.5, Animated.multiply(offset, 0.1))
-        }]} />
+        <Animated.View style={[styles.OverlayView, { opacity: Animated.add(0.5, Animated.multiply(offset, 0.1)) }]} />
         <View style={styles.UserNamePhoneDetails}>
-          <Text style={styles.UserName}>{userName}</Text>
+          <CustomText style={styles.UserName}>{userName}</CustomText>
           <View style={styles.PhoneNoContainer}>
             <MobileIcon/>
             {
               isBasicUserDetailLoading
                 ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails}/>
-                : <Text style={styles.PhoneNo}>{finalMobile || "99xxxxxx71"}</Text>
+                : <CustomText style={styles.PhoneNo}>{finalMobile || "99xxxxxx71"}</CustomText>
             }
           </View>
         </View>
@@ -95,7 +90,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             {
               isBasicUserDetailLoading
                 ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
-                : <Text style={styles.Location}>{location || "-"}</Text>
+                : <CustomText style={styles.Location}>{location || "-"}</CustomText>
             }
           </View>
           <View style={styles.PlayingStatusContainer}>
@@ -103,7 +98,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             {
               isBasicUserDetailLoading
                 ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
-                : <Text style={styles.PlayingStatus}>{`Playing Since ${formatDate(regDate, DATE_FORMAT.MMM_YYYY)}`}</Text>
+                : <CustomText style={styles.PlayingStatus}>{`Playing Since ${formatDate(regDate, DATE_FORMAT.MMM_YYYY)}`}</CustomText>
             }
           </View>
         </View>

@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { MODAL_WIDTH } from '../constants'
 
 const chatContainerHeight = Device.isIOS ? 105 : 85
 
@@ -10,7 +11,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   MainContainer: {
-    width: Device.screenWidth * 0.8,
+    width: MODAL_WIDTH,
     backgroundColor: colors.palette.blue112,
     height: Device.screenHeight,
     paddingTop: 20,
@@ -41,7 +42,7 @@ export const styles = StyleSheet.create({
 
   ModalContainer: {
     height: Device.screenHeight,
-    width: Device.screenWidth * 0.8,
+    width: MODAL_WIDTH,
     alignSelf: 'flex-end',
   } as ViewStyle,
 
@@ -57,7 +58,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ModalSheetStyle: {
-    width: Device.screenWidth * 0.8,
+    width: MODAL_WIDTH,
     height: Device.screenHeight - chatContainerHeight,
   } as ViewStyle,
 

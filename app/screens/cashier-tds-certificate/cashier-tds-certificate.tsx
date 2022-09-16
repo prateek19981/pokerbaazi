@@ -1,15 +1,15 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { View, Text, RefreshControl, FlatList, Animated, ActivityIndicator } from 'react-native'
+import { View, RefreshControl, FlatList, Animated, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { zip } from 'react-native-zip-archive'
 import * as RNFileSystem from 'react-native-fs'
 import { useNavigation } from '@react-navigation/core'
 
-import { Button, CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader, Tooltip } from '@components'
+import { Button, CardView, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader, Tooltip } from '@components'
 import { images, getLastFourSession, yearlyQuarters, RNShare, Device } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 
@@ -197,15 +197,15 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
               </Animated.View>
             </View>
             <View style={styles.CertificateInfo}>
-              <Text style={styles.CertificateNoText} >{`Q${item.quarter}`}</Text>
-              <Text style={styles.CertificateDate} >{yearlyQuarters[item.quarter - 1].from}</Text>
-              <Text style={styles.CertificateDate} >-</Text>
-              <Text style={styles.CertificateDate}>{yearlyQuarters[item.quarter - 1].to}</Text>
+              <CustomText style={styles.CertificateNoText} >{`Q${item.quarter}`}</CustomText>
+              <CustomText style={styles.CertificateDate} >{yearlyQuarters[item.quarter - 1].from}</CustomText>
+              <CustomText style={styles.CertificateDate} >-</CustomText>
+              <CustomText style={styles.CertificateDate}>{yearlyQuarters[item.quarter - 1].to}</CustomText>
             </View>
           </View>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.DownloadButton} onPress={() => saveCertificate(item)}>
-          <Text style={styles.DownloadText} >{translate(`tdsCertificate.download`)}</Text>
+          <CustomText style={styles.DownloadText} >{translate(`tdsCertificate.download`)}</CustomText>
         </CustomTouchableOpacity>
       </CardView>
     )
@@ -246,7 +246,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
     return <>
       {sessions.map((session) => (
         <CustomTouchableOpacity key={session} style={styles.ChangeSessionButton} onPress={() => onFinancialYearChange(session)}>
-          <Text style={styles.ChangeSessionText}>{session}</Text>
+          <CustomText style={styles.ChangeSessionText}>{session}</CustomText>
         </CustomTouchableOpacity>))
       }
     </>
@@ -256,7 +256,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
     <View style={styles.Flex}>
       <ScreenHeader title={customProps.title} />
       <View style={styles.LeaderboardInfoSection}>
-        <Text style={styles.LeaderboardInfoText}>{translate(`tdsCertificate.tdsTitle`).replace('YEAR', financialYear)}</Text>
+        <CustomText style={styles.LeaderboardInfoText}>{translate(`tdsCertificate.tdsTitle`).replace('YEAR', financialYear)}</CustomText>
         <Tooltip
           skipAndroidStatusBar={true}
           ref={tooltipRef}
@@ -268,7 +268,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           width={customProps.dropDownWidth}
         >
           <CustomTouchableOpacity onPress={tooltipToggle} >
-            <Text style={styles.SelectLeaderboard}>{translate(`tdsCertificate.selectDifferentYear`)}</Text>
+            <CustomText style={styles.SelectLeaderboard}>{translate(`tdsCertificate.selectDifferentYear`)}</CustomText>
           </CustomTouchableOpacity>
 
         </Tooltip>

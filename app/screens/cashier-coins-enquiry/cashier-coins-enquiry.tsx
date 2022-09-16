@@ -1,9 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomSafeAreaView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, RNDateTimePickerModal, ScreenHeader } from '@components'
+import {
+  CustomImage,
+  CustomSafeAreaView,
+  CustomText,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  LoadProgress,
+  RNDateTimePickerModal,
+  ScreenHeader,
+} from '@components'
 import { addCommasToNumber, DATE_FORMAT, Device, fixedToDecimal, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -11,22 +19,11 @@ import { Icon, useTheme } from '@theme'
 
 import CoinsAccumulated from './assets/coins-accumulated.svg'
 import { DATE_FILTERS } from '../cashier-coins-enquiry-filter-modal/filters'
+import { CashierCoinsEnquiryFilterModal } from '../cashier-coins-enquiry-filter-modal'
 
 import { makeStyles } from './cashier-coins-enquiry.styles'
 
-export interface CashierCoinEnquiryProps {}
-
-export type CoinSummaryFilterType = {
-  startDate: string
-  endDate: string
-  gameTypes?: Array<number>
-  tournamentTypes?: Array<number>,
-  stakeFrom?: number,
-  stakeTo?: number
-}
-
-const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryProps> = observer(() => {
-  const navigation = useNavigation()
+const CashierCoinsEnquiryComponent = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -36,6 +33,7 @@ const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryPr
   const { startDate, endDate } = coinEnquiryFiltersEdited
 
   const [datePickerVisible, setDatePickerVisible] = useState('')
+  const [showAllFilters, setShowAllFilters] = useState(false)
 
   const activeDatePicker = useRef('')
 
@@ -56,13 +54,17 @@ const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryPr
     setDatePickerVisible(type)
   }).current
 
+  const onViewAllFiltersPress = useRef(() => {
+    setShowAllFilters(true)
+  }).current
+
+  const onHideAllFilters = useRef(() => {
+    setShowAllFilters(false)
+  }).current
+
   useEffect(() => {
     store.UserStore.fetchUserCoins()
   }, [])
-
-  const handleShowFilterModal = useRef(() => {
-    navigation.navigate('CashierCoinsEnquiryFilterModal')
-  }).current
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
@@ -70,42 +72,42 @@ const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryPr
       <View style={styles.InnerContainer}>
         <View>
           <View style={styles.DateSectionContainer}>
+            <CustomTouchableOpacity style={styles.FilterIconContainer} onPress={onViewAllFiltersPress} >
+              <CustomImage source={images['filter_icon']} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
+              <CustomText style={styles.FilterText}>Filter</CustomText>
+            </CustomTouchableOpacity>
+            <View style={styles.DateSeparator}/>
             <CustomTouchableOpacity style={styles.DateContainer} onPress={() => showDatePicker(DATE_FILTERS.START_DATE)}>
-              <Text style={styles.DateText}>{formatDate(startDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+              <CustomText style={styles.DateText}>{formatDate(startDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
               <View style={styles.IconContainer}>
-                <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
+                <Icon name={'calendar'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
               </View>
             </CustomTouchableOpacity>
-            <Text style={styles.DateSeparator}> - </Text>
+            <View style={styles.DateSeparator}/>
             <CustomTouchableOpacity style={styles.DateContainer} onPress={() => showDatePicker(DATE_FILTERS.END_DATE)}>
-              <Text style={styles.DateText}>{formatDate(endDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+              <CustomText style={styles.DateText}>{formatDate(endDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
               <View style={styles.IconContainer}>
-                <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
+                <Icon name={'calendar'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
               </View>
             </CustomTouchableOpacity>
           </View>
 
-          <Text style={styles.DescriptionText}>Select start and end date to view your accumulated coins</Text>
-          <CustomTouchableOpacity onPress={handleShowFilterModal} style={styles.FilterIconContainer}>
-            <CustomImage source={images['filter_icon']} tintColor={ isDark ? colors.palette.grey9E : colors.palette.blue04} style={styles.FilterIcon} resizeMode={'contain'} />
-            <Text style={styles.FilterText}>
-              Filter
-            </Text>
-          </CustomTouchableOpacity>
+          <CustomText style={styles.DescriptionText}>Select start and end date to view your accumulated coins</CustomText>
+
         </View>
 
-        <ScrollView style={styles.DetailsContainer} scrollEnabled={(Device.windowHeight <= 740)} showsVerticalScrollIndicator={false}>
+        <View style={styles.DetailsContainer}>
           {
             isLoadingCoinsEnquiry
-              ? <LoadProgress visible={true} /> : (
+              ? <LoadProgress visible={true} absoluteCenter={true}/> : (
                 <>
                   {
                     totalCoins ? (
                       <>
                         <CoinsAccumulated style={styles.CoinsIcon} />
-                        <Text style={styles.CoinAccumulatedText}>TOTAL COINS ACCUMULATED</Text>
-                        <Text style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</Text>
-                        <Text style={styles.CoinAccumulatedValueText}>{addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}</Text>
+                        <CustomText style={styles.CoinAccumulatedText}>TOTAL COINS ACCUMULATED</CustomText>
+                        <CustomText style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</CustomText>
+                        <CustomText style={styles.CoinAccumulatedValueText}>{addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}</CustomText>
                       </>
                     ) : (
                       <GenericErrorLottie
@@ -119,10 +121,9 @@ const CashierCoinsEnquiryComponent: React.FunctionComponent<CashierCoinEnquiryPr
                 </>
               )
           }
-        </ScrollView>
-
+        </View>
       </View>
-
+      <CashierCoinsEnquiryFilterModal isVisible={showAllFilters} onModalClose={onHideAllFilters}/>
       <RNDateTimePickerModal
         date={new Date(coinEnquiryFiltersEdited[datePickerVisible])}
         customCancelButtonIOS={() => null}

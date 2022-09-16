@@ -1,14 +1,14 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity, CustomText } from '../custom-native-components'
 import { CustomHorizontalList } from '../custom-horizontal-list'
 import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item'
 
@@ -24,9 +24,9 @@ const FooterComponent = (props: any) => {
 
   return (
     <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
-      <Text style={styles.FooterText}>More Cash Games</Text>
+      <CustomText style={styles.FooterText}>More Cash Games</CustomText>
       <View style={styles.FooterContainerButton}>
-        <Text style={styles.FooterTextButton}>View All</Text>
+        <CustomText style={styles.FooterTextButton}>View All</CustomText>
       </View>
     </CustomTouchableOpacity>
   )
@@ -57,7 +57,6 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   }, [store.isLobbyConnected, isFocused])
 
   const onViewAll = () => {
-    AudioPlayer.playClickSound()
     navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
   }
 

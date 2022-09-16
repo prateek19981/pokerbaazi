@@ -84,7 +84,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 11,
     color: colors.cardViewSecondaryLabelColor,
     paddingRight: 20,
-
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProfileArrowContainer: {
@@ -195,5 +195,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaddingBottom: {
     height: 200,
+  } as ViewStyle,
+
+  TabBarNudgeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TabBarNudge: {
+    marginRight: 10,
   } as ViewStyle,
 })

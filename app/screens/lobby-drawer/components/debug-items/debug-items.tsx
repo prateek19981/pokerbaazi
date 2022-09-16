@@ -1,16 +1,16 @@
-import { Text } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, images } from '@utils'
+import { codePush, deeplinkNavigate, Device, images } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
+import { LOBBY_ID, SnackbarStatus } from '@constants'
 
 import { makeStyles } from './debug-items.styles'
-import { SnackbarStatus } from '@constants'
+import { config } from '@config'
 
 export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => {
   const store = useStores()
@@ -20,10 +20,32 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
   const styles = makeStyles(colors, isDark)
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
 
   const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
   const [imageChanged, setImagechanged] = useState(false)
+
+  const openTutorial = useRef(() => {
+    closeDrawer?.()
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [
+        {
+          id: 'Tutorial',
+          roomId: 'Tutorial',
+          serverAddress: '',
+          lobbyId: LOBBY_ID.TUTORIAL,
+          gameId: 1,
+          uniquePlayerId: 100,
+          zoomConfigId: 1,
+          numberOfSeats: 4,
+          isSitOutDummyTable: false,
+          isDummy: true,
+          showTutorial: true,
+        },
+      ],
+      disableAnimation: true,
+    })
+  }).current
 
   const openChatBot = useRef(() => {
     closeDrawer?.()
@@ -54,58 +76,88 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
+  const onPressSwitchTabs = () => {
+    store?.AppStateStore?.toggleTabType()
+    codePush.default.restartApp(false)
+  }
+
+  const toggleUAT = () => {
+    if (uatConfig.uatEnabled) {
+      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
+      config.POKER_GAME_LOBBY_BASE_URL = config.POKER_GAME_LOBBY_BASE_URL_QA
+      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_QA
+    } else {
+      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
+      config.POKER_GAME_LOBBY_BASE_URL = config.POKER_GAME_LOBBY_BASE_URL_UAT
+      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+    }
+    store.AppStaticConfigStore.toggleUAT()
+  }
+
   if (Device.isRelease) {
     return null
   } else {
     return (
       <>
+        <CustomTouchableOpacity style={styles.Button} onPress={onPressSwitchTabs}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>{store?.AppStateStore?.isBottom ? 'Change To Top Tab' : 'Change To Bottom Tab'}</CustomText>
+        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressMoM3}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{store?.AppStateStore?.isM0M3User ? 'View Normal Journey' : 'View M0-M3 Journey'}</Text>
+          <CustomText style={styles.MenuItemText}>{store?.AppStateStore?.isM0M3User ? 'View Normal Journey' : 'View M0-M3 Journey'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressPokerSchoolIntro}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Poker School Intro</Text>
+          <CustomText style={styles.MenuItemText}>Poker School Intro</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
+          <CustomText style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</CustomText>
         </CustomTouchableOpacity>
+        {!Device.isProd && <CustomTouchableOpacity style={styles.Button} onPress={toggleUAT}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>{uatConfig.uatEnabled ? 'Disable UAT' : 'Enable UAT'}</CustomText>
+        </CustomTouchableOpacity>}
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
+          <CustomText style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{zoomGameConfig.zoomGameEnabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
+          <CustomText style={styles.MenuItemText}>{zoomGameConfig.zoomGameEnabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleAllinOrFoldGame}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{allinOrFoldGameConfig.allinOrFoldGameEnabled ? 'Disable All-in or Fold Game' : 'Enable All-in or Fold Game'}</Text>
+          <CustomText style={styles.MenuItemText}>{allinOrFoldGameConfig.allinOrFoldGameEnabled ? 'Disable All-in or Fold Game' : 'Enable All-in or Fold Game'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onChangeIconPress}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{'Change icon'}</Text>
+          <CustomText style={styles.MenuItemText}>{'Change icon'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</Text>
+          <CustomText style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</Text>
+          <CustomText style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={() => navigateToScreen('FantasyGameView')}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Fantasy Cricket</Text>
+          <CustomText style={styles.MenuItemText}>Fantasy Cricket</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={() => store.DebuggerStore.setShowNetworkLogs(true)}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Show Network Logs</Text>
+          <CustomText style={styles.MenuItemText}>Show Network Logs</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={openChatBot}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Open Chat Bot</Text>
+          <CustomText style={styles.MenuItemText}>Open Chat Bot</CustomText>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={openTutorial}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Open Interactive Tutorial</CustomText>
         </CustomTouchableOpacity>
       </>
     )

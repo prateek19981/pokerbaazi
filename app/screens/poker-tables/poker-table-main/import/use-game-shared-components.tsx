@@ -12,6 +12,7 @@ import {
   PokerModalStats,
   PokerModalTheme,
   PokerModalTopup,
+  PokerModalRemoveChips
 } from '../../poker-modals'
 
 import { TableTabs } from '../components/table-tabs/table-tabs'
@@ -85,6 +86,7 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
+      {config.ENABLED_MODALS.removeChips && <PokerModalRemoveChips ref={componentsRef.removeChips}/>}
     </>
   ), [])
 

@@ -7,136 +7,136 @@ export class GameState {
   gameId = 2
 
   gameTitle = null
-  
+
   userInGame = false
-  
+
   userSeated = false
-  
+
   userSeats = []
-  
+
   userSeatId = null
-  
+
   gameSmallBlind = null
-  
+
   gameName = ''
-  
+
   anteAmount = 0
-  
+
   gameBigBlind = null
-  
+
   userStake = null
-  
+
   isSitOut = false
-  
+
   isFolded = false
-  
+
   flopState = null
-  
+
   currentBetAmount = 0
-  
+
   userNotes = []
-  
+
   gameTotalPotAmount = null
-  
+
   gameNumberOfSeats = 0
-  
+
   isTourney = false
-  
+
   isAutoSitout = false
-  
+
   gameNumberOfCards = null
-  
+
   gameAntiBankingTime = null
-  
+
   openCards = []
-  
+
   turnSeatId = null
-  
+
   sitOutNextHand = null
-  
+
   gameReBuyAllowed = false
-  
+
   gameAutoReBuyAllowed = false
-  
+
   gameAutoDoubleReBuyAllowed = false
-  
+
   gameAutoAddOnAllowed = false
-  
+
   gameOptionAutoDoubleReBuyChecked = false
-  
+
   gameOptionAutoReBuyChecked = false
-  
+
   gameOptionAutoAddOnChecked = false
-  
+
   gameOptionStraddleChecked = false
-  
+
   gameOptionRitChecked = false
-  
+
   gameRitAllowed = false
-  
+
   gameStraddleAllowed = false
-  
+
   gameAnonymous = false
-  
+
   reserveSeatTimer = null
-  
+
   reservedSeatId = null
-  
+
   reserveSeatMessage = null
-  
+
   isTopUpAllowed = false
-  
+
   topUpAvailabilityMessage = null
-  
+
   topUpMessageStatus = null
-  
+
   tourneyId = null
-  
+
   gameType = null
-  
+
   gameMinBuyIn = null
-  
+
   gameMaxBuyIn = null
-  
+
   gameTourneyStakeDetails = []
-  
+
   isProgressiveBounty = false
-  
+
   isPrivateTable = false
-  
+
   chatMessages = []
-  
+
   isFinalGame = false
-  
+
   isBuyInOpen = false
-  
+
   isPracticeGame = false
-  
+
   gameHandId = null
-  
+
   lastGameResetHandId = null
-  
+
   tableThemeId = 0
-  
+
   finalTableThemeId = 0
-  
+
   isDealMaking = false
-  
+
   isSng = false
-  
+
   isFreeRollTourney = false
-  
+
   isChatBlocked = false
-  
+
   isZoomGame = false
-  
+
   isJoinSimilarTableAllowed = false
-  
+
   maxTablesPerUser = 0
-  
+
   isAllInFold = false
-  
-  removeChips= true
+
+  removeChips = true
 
   setGameState = this.setState
 

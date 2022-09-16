@@ -1,13 +1,15 @@
 import React, { memo, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
+
+import { GameVariantsImages } from '@constants'
+import { useTheme } from '@theme'
+import { convertNumberToCommasKLC, images } from '@utils'
 
 import { CardView } from '../../../card-view/card-view'
-import { CustomImage } from '../../../custom-image/custom-image'
-import { COIN_TYPE, GAME_LIST_TYPE, GameVariantsImages } from '@constants'
-import { useTheme } from '@theme'
+import { CustomImage, CustomText } from '../../../custom-native-components'
+
 import { ListItemProps } from './cash-game-list-item-free.props'
 import { makeStyles } from './cash-game-list-item-free.styles'
-import { convertNumberToCommasKLC, images } from '@utils'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -20,24 +22,24 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
+  const { imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
   const showActiveTableBadge: boolean = (label === 'Playing' && activeTableCount)
   return (
     <View style={containerStyle}>
       <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
-      <View style={{ flexDirection: 'row' }}>
-        <Text style={styles.ContentValue}>{value}</Text>
+      <View style={styles.DataContainer}>
+        <CustomText style={styles.ContentValue}>{value}</CustomText>
         { showActiveTableBadge
           ? (
             <View style={styles.PlayingIconWrapper} >
               <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-              <Text style={styles.PlayingIconValue}>{activeTableCount}</Text>
+              <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
             </View>
             )
           : null
         }
       </View>
-      <Text style={styles.ContentText}>{label}</Text>
+      <CustomText style={styles.ContentText}>{label}</CustomText>
     </View>
   )
 }
@@ -58,9 +60,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0 } = props
+  const { item, onPress, activeTableCount = 0 } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0 } = item
 
   const onItemPress = useRef(() => {
     onPress(item)

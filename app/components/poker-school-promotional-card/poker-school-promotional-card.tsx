@@ -1,7 +1,7 @@
 import React from 'react'
 import { ImageBackground, View } from 'react-native'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity } from '../custom-native-components'
 
 import { PokerSchoolPromotionalCardProps } from './poker-school-promotional-card.props'
 import { styles } from './poker-school-promotional-card.styles'

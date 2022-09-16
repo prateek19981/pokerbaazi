@@ -1,51 +1,73 @@
 import React, { FunctionComponent, memo, useRef } from 'react'
-import { Animated, NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { useTheme } from '@theme'
-import { makeStyles } from './home-screen.styles'
+import { useStores } from '@models'
+import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+
+import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
-import { ScrollToTopButton } from '../../scroll-to-top-button'
+
+import { makeStyles } from './home-screen.styles'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
   onRefresh: FunctionType
-  homeConfig: any
-  recentlyPlayedCashGames: any
-  navigateTo: FunctionType
-  isM0M3User: boolean
-  isUsernameChangeAllowed: boolean
-  userNickname: boolean
-  bannerStore: any
   isHomeScreenLoaded: boolean
   showFtdTile: boolean
   appLanguage: any
   activeTargets: Array<any>
+  isNudgeVisible?: boolean
 }
 
 const SCROLL_THRESHOLD = 300
 
-const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
-  const {
-    isRefreshing,
-    onRefresh,
-    homeConfig,
-    recentlyPlayedCashGames,
-    navigateTo,
-    isM0M3User,
-    isUsernameChangeAllowed,
-    userNickname,
-    bannerStore,
-    isHomeScreenLoaded = false,
-    showFtdTile = false,
-    appLanguage,
-    activeTargets
-  } = props
+const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
+  const navigation = useNavigation()
+  const store = useStores()
+
+  const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible, activeTargets } = props
+
+  const { homeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { recentlyPlayedCashGames } = store.PokerTables
+  const { isM0M3User, appLanguage } = store.AppStateStore
+  const { isUsernameChangeAllowed } = store.UserStore
+  const { userNickname = '' } = store.AuthStore
+  const bannerStore = store.AppConfigStore
+  const { ftdBonus } = store.UserStore
+
+  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedScrollButtonScale = useRef(new Animated.Value(0)).current
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)
+  const scrollButtonRef = useRef<ScrollToTopButtonRef>()
+
+  const navigateTo = useRef((data, sectionName = '') => {
+    store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+
+    if (sectionName === 'SIT_AND_GO') {
+      trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
+        screenName: store.NavigationState.currentRouteName,
+      })
+    }
+    if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
+      trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+        VIDEO_NAME: data?.extraParams?.title,
+        VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+      })
+    }
+    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
+      bannerName: data.name || '',
+      bannerText: data.buttonText || '',
+      bannerType: sectionName,
+    })
+    deeplinkNavigate(navigation, data, store, sectionName)
+  }).current
 
   const renderSection = (section, index) => {
     return (
@@ -68,15 +90,19 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
     )
   }
 
+  const onScrollPress = useRef(() => {
+    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+  }).current
+
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const showScrollToTop = e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD
     if (showScrollToTop !== isScrollToTopVisible.current) {
       isScrollToTopVisible.current = showScrollToTop
-      Animated.timing(animatedScrollButtonScale, {
-        toValue: showScrollToTop ? 1 : 0,
-        useNativeDriver: true,
-        duration: 200,
-      }).start()
+      if (showScrollToTop) {
+        scrollButtonRef.current?.show()
+      } else {
+        scrollButtonRef.current?.hide()
+      }
     }
   }
 
@@ -93,12 +119,13 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = (props) => {
         <View style={styles.SectionParentContainer}>{homeConfig.sections.map(renderSection)}</View>
       </ScrollView>
       <ScrollToTopButton
-        scrollRef={homeScrollRef}
-        scrollScale={animatedScrollButtonScale}
+        ref={scrollButtonRef}
+        onPress={onScrollPress}
         useBlurViewForIOS={true}
+        containerStyle={isNudgeVisible ? { bottom: 140 } : {}}
       />
     </>
   )
-}
+})
 
 export const HomeScreen = memo(HomeScreenComponent)

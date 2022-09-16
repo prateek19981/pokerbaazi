@@ -1,7 +1,7 @@
 import React from 'react'
-import { FlatList, Text } from 'react-native'
+import { FlatList } from 'react-native'
 
-import { CardView, CustomTouchableOpacity } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
@@ -26,9 +26,7 @@ export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorP
   } = store.ReferralStore
 
   const tabs = {
-    ReferAndEarn: {
-      name: 'Invite and Earn',
-    },
+    ReferAndEarn: { name: 'Invite and Earn', },
     Transactions: { name: 'Transactions' },
     Friends: { name: 'Friends Invited' },
     HowItWorks: { name: 'How It Works' },
@@ -50,7 +48,7 @@ export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorP
         onPress={() => handleOnPress(item)}
         style={[styles.TabBarContentContainerStyle, activeTab === item ? styles.ActiveTabContainerStyle : {}]}
       >
-        <Text style={[styles.LabelStyle, activeTab === item ? styles.ActiveLabelStyle : {}]}>{tabs[item].name}</Text>
+        <CustomText style={[styles.LabelStyle, activeTab === item ? styles.ActiveLabelStyle : {}]}>{tabs[item].name}</CustomText>
       </CustomTouchableOpacity>
     )
   }

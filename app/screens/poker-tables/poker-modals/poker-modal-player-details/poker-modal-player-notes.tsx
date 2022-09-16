@@ -1,7 +1,7 @@
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
+import { KeyboardAvoidingView, StatusBar, View } from 'react-native'
 
-import { CardView, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CardView, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './poker-modal-player-details.styles'
@@ -63,7 +63,7 @@ export const NotesInput = memo(
           <CustomTouchableOpacity style={styles.Flex} activeOpacity={1} onPress={closeModal}>
             <View style={styles.NotesInputContainer}>
               <View style={styles.NotesHeader}>
-                <TextInput
+                <CustomTextInput
                   ref={userNameRef}
                   style={styles.UserDetailText}
                   editable={false}
@@ -73,7 +73,7 @@ export const NotesInput = memo(
               </View>
 
               <CustomTouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
-                <TextInput
+                <CustomTextInput
                   ref={playerNoteRef}
                   multiline={true}
                   maxLength={250}
@@ -85,12 +85,12 @@ export const NotesInput = memo(
                 />
               </CustomTouchableOpacity>
 
-              <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
+              <CustomText style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</CustomText>
 
               <View style={styles.ButtonContainer}>
                 <CustomTouchableOpacity onPress={closeModal}>
                   <CardView style={styles.CancelButton}>
-                    <Text style={styles.ButtonText}>Cancel</Text>
+                    <CustomText style={styles.ButtonText}>Cancel</CustomText>
                   </CardView>
                 </CustomTouchableOpacity>
 
@@ -101,7 +101,7 @@ export const NotesInput = memo(
                     playerNotesHandler()
                   }}>
                   <CardView style={styles.SaveButton}>
-                    <Text style={styles.ButtonText}>Save</Text>
+                    <CustomText style={styles.ButtonText}>Save</CustomText>
                   </CardView>
                 </CustomTouchableOpacity>
               </View>

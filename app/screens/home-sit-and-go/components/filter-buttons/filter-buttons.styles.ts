@@ -1,4 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
@@ -43,6 +44,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 8,
     alignSelf: 'center',
     marginTop: -1,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   FilterOverlayIconContainer: {
@@ -68,6 +70,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
     fontSize: 12,
     marginVertical: 5,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   IconContainer: {

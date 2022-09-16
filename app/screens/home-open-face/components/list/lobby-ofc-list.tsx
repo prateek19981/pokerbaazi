@@ -1,9 +1,10 @@
 import * as React from 'react'
 import { useState } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { LobbyOfcListItem } from '../list-item/lobby-ofc-list-item'
 import { styles } from './lobby-ofc-list.styles'
 import data from './data/data.json'
+import { CustomText } from '@components'
 
 export interface LobbyOfcListProps {
 }
@@ -18,7 +19,7 @@ export const LobbyOfcList: React.FunctionComponent<LobbyOfcListProps> = () => {
   const _renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListContainer}>
-        <Text>No tables match your filter criteria.</Text>
+        <CustomText>No tables match your filter criteria.</CustomText>
       </View>
     )
   }
