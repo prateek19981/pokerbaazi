@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { Animated } from 'react-native'
 
 import { Device } from '@utils'
@@ -52,10 +52,6 @@ export const CustomTabViewComponent = forwardRef((props:CustomTabViewProps, ref)
       }
     }
     tabPositionData.currentTabsLength = tabsData.length
-  }, [tabsData.length])
-
-  useMemo(() => {
-
   }, [tabsData.length])
 
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))

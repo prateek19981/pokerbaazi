@@ -199,6 +199,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   useEffect(() => {
+    const tableIndex = store.PokerTables.openTables.findIndex((table) => table === store.PokerTables.activeTable)
+    tableTabViewRef.current?.setActiveTabIndex(tableIndex > 0 ? tableIndex : 0, false)
+  }, [store.PokerTables.openTables.length])
+
+  useEffect(() => {
     Logger.log(`PokerTableMain - MOUNT`)
     return () => {
       Logger.log(`PokerTableMain - UNMOUNT`)

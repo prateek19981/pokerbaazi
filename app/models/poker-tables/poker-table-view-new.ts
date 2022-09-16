@@ -450,9 +450,6 @@ const pokerTableModelHooks = (self) => ({
       self.roomId = roomId
       tableGameState.setState({ userInGame: false, userSeated: false })
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
-      if (self.rootStore.PokerTables.openTables.length === 1) {
-        self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
-      }
       self.autoExitTable()
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
       const playerHide = { timestamp: null, seatId: 0 }
@@ -668,11 +665,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   autoExitTable: flow(function* () {
-    const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-    if (exitTableIndex >= 0) {
-      const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
-      yield self.rootStore.PokerTables.exitTable(exitTable, false)
-    }
+    yield self.rootStore.PokerTables.exitTable(self, false)
   }),
 
   reconnectTable: flow(function* () {
@@ -685,7 +678,7 @@ const pokerTableModelHooks = (self) => ({
         self.quitLobby()
       } else {
         self.c.leaveSeat()
-        self.connector.leaveRoomRequest(self.roomId)
+        self.lobbyId !== LOBBY_ID.ZOOM_GAME && self.connector.leaveRoomRequest(self.roomId)
       }
 
     } catch (err) {}

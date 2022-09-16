@@ -37,7 +37,7 @@ interface PokerModalMenuComponentProps {
 const isOFC = false
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { gameState, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef, tabsRef } = props
+  const { gameState, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -290,12 +290,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       }
 
       await store.PokerTables.exitTable(tableToExit, true)
-
-      if (store.PokerTables.openTables.length > 0) {
-        tabsRef.current.onTabPress(store.PokerTables.openTables.length - 1) // join the latest table
-      }
     }
-
   }
 
   const onGoBackToLobby = () => {
@@ -673,7 +668,6 @@ interface PokerModalMenuProps {
 }
 
 export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
-  const navigation = useNavigation()
   const store = useStores()
 
   const { settings, theme, topUp, commonModal, removeChips, tabs } = props.componentsRef || {}
@@ -694,12 +688,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
     gameMenuModalRef.current?.hide()
   }).current
 
-  const exitZoomTable = useRef(() => {
-    commonModal.current?.hide()
-    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
-  }).current
-
-  useImperativeHandle(ref, () => ({ show, hide, exitZoomTable }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
     <SwipeModal
