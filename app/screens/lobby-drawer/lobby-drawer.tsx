@@ -3,7 +3,7 @@ import { Linking, ScrollView, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomImageBackground, CustomText } from '@components'
+import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomImageBackground, CustomText, Text } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
@@ -76,7 +76,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
       <ScrollView {...props}>
 
-            <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={handleOnTargetTilePress}>
+            <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={() => onPressNavigateToScreen('TargetSummary', { goBackRoute: null })}>
               <CustomImageBackground source={images['image_personalised_target']} resizeMode={'contain'} style={styles.PersonalisedTileBackground} >
                 <View style={styles.TargetIconContainer}>
                   <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetIcon}/>
