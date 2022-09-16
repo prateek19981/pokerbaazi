@@ -1,117 +1,48 @@
-import { CustomImage, CustomImageBackground } from '@components'
-import { colors, fonts } from '@theme'
-import { addCommasToNumber, images } from '@utils'
 import React from 'react'
 import { View, Text } from 'react-native'
 
+import { CustomImage, CustomImageBackground } from '@components'
+import { addCommasToNumber, images } from '@utils'
+import {styles } from './expired-target-milestone-list.styles'
+import { translate } from '@translate'
+
 export const ExpiredTargetMilestoneList = (props) => {
   const {
-    milestoneId,
-    totalClaimedPrizeAmount,
-    totalCoinsSpent,
-    claimCount
+    milestoneId = 0,
+    totalClaimedPrizeAmount = 0,
+    totalCoinsSpent = 0,
+    claimCount = 0
   } = props.item
   return (
-        <CustomImageBackground resizeMode={'contain'} source={images['expired_target_milestone_bg']} style={{
-          width: 152,
-          height: 185,
-          paddingVertical: 11,
-        }}>
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginHorizontal: 11
-            }}>
-                <Text style={{
-                  fontFamily: fonts.medium,
-                  fontSize: 10,
-                  lineHeight: 12,
-                  color: colors.palette.white
-                }}>
+        <CustomImageBackground resizeMode={'contain'} source={images['expired_target_milestone_bg']} style={styles.Container}>
+            <View style={styles.MilestoneTagContainer}>
+                <Text style={styles.MilestoneText}>
                     {milestoneId} MILESTONE
                 </Text>
-                <Text style={{
-                  fontSize: 10,
-                  lineHeight: 12,
-                  color: colors.palette.redFF9
-                }}>
+                <Text style={styles.ExpiredText}>
                     EXPIRED
                 </Text>
             </View>
-            <View style={{
-              marginTop: 10,
-              height: 20,
-              maxWidth: 89,
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.palette.green087,
-              borderRadius: 2,
-              marginHorizontal: 11
-            }}>
-                <Text style={{
-                  fontSize: 10,
-                  lineHeight: 12,
-                  color: colors.palette.white
-                }}>Claimed: {claimCount} times</Text>
+            <View style={styles.ClaimContainer}>
+                <Text style={styles.ClaimText}>Claimed: {claimCount} times</Text>
             </View>
-            <View style={{
-              height: 1,
-              width: "100%",
-              backgroundColor: colors.palette.grey194,
-              marginVertical: 12
-            }} />
-            <View style={{
-              paddingHorizontal: 11
-            }}>
-                <Text style={{
-                  color: colors.palette.grey065,
-                  fontSize: 10,
-                  lineHeight: 12
-                }}>
-                    Total Prize  claimed
+            <View style={styles.Divider} />
+            <View style={styles.PrizeContainer}>
+                <Text style={styles.TotalPrizeClaimed}>
+                    {translate('personalisedTarget.totalPrizeClaimed')}
                 </Text>
-                <Text style={{
-                  fontFamily: fonts.medium,
-                  fontSize: 14,
-                  lineHeight: 16,
-                  color: colors.palette.white,
-                  marginTop: 4
-                }}>
+                <Text style={styles.TotalClaimAmount}>
                     ₹ {addCommasToNumber(totalClaimedPrizeAmount)}
                 </Text>
             </View>
-            <View style={{
-              height: 1,
-              width: "100%",
-              backgroundColor: colors.palette.grey194,
-              marginVertical: 12
-            }} />
-            <View style={{
-              paddingHorizontal: 11
-            }}>
-                <Text style={{
-                  color: colors.palette.grey065,
-                  fontSize: 10,
-                  lineHeight: 12
-                }}>
-                    Total coins spent
+            <View style={styles.Divider} />
+            <View style={styles.CoinContainer}>
+                <Text style={styles.CoinText}>
+                    {translate('personalisedTarget.totalCoinsSpent')}
                 </Text>
-                <View style={{
-                  flexDirection: 'row',
-                  marginTop: 4
-                }}>
-                    <CustomImage source={images['money_coin']} style={{
-                      height: 16,
-                      width: 16
-                    }} />
-                    <Text style={{
-                      fontFamily: fonts.medium,
-                      fontSize: 14,
-                      lineHeight: 16,
-                      color: colors.palette.white,
-                      marginLeft: 4
-                    }}>
+                <View style={styles.CoinSpentContainer}>
+                    <CustomImage source={images['money_coin']} style={styles.MoneyIcon} />
+                    <Text style={styles.CoinSpentText}>
                         {addCommasToNumber(totalCoinsSpent)}
                     </Text>
                 </View>
