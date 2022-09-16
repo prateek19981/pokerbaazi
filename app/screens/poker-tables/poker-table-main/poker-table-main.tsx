@@ -199,8 +199,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   useEffect(() => {
-    const tableIndex = store.PokerTables.openTables.findIndex((table) => table === store.PokerTables.activeTable)
-    tableTabViewRef.current?.setActiveTabIndex(tableIndex > 0 ? tableIndex : 0, false)
+    if (store.PokerTables.openTables.length) {
+      const tableIndex = store.PokerTables.openTables.findIndex((table) => table === store.PokerTables.activeTable)
+      tableTabViewRef.current?.setActiveTabIndex(tableIndex > 0 ? tableIndex : 0, false)
+    } else {
+      navigation.navigate('HomeNavigator')
+    }
   }, [store.PokerTables.openTables.length])
 
   useEffect(() => {
