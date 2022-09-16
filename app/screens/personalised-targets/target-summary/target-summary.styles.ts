@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     ClaimItemContainer: {
         minHeight: 77,
         alignItems: 'center',
-        paddingTop: 10,
-        borderColor: colors.palette.grey
+        paddingTop: 15,
+        borderColor: colors.palette.grey,
     }
 })
