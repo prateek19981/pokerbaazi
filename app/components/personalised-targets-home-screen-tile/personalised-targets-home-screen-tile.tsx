@@ -1,5 +1,4 @@
 import React, { useRef } from 'react'
-import { View, FlatList } from 'react-native'
 
 import { useTheme } from '@theme'
 import { makeStyles } from './personalised-targets-home-screen-tile.styles'
@@ -8,36 +7,30 @@ import {
 } from './components/home-screen-tile/home-screen-tile'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { CustomHorizontalList } from '../custom-horizontal-list'
 
-type PersonalisedTargetsHomeScreenTileProps = {}
-
-export const PersonalisedTargetsHomeScreenTile = observer((props: PersonalisedTargetsHomeScreenTileProps) => {
+export const PersonalisedTargetsHomeScreenTile = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { personalisedTargets = {} } = store.UserStore
   const { activeTargets = [] } = personalisedTargets
+  console.log("activeTargets", activeTargets)
 
   const listKeyExtractor = useRef((item, index) => `RenderKey-${index}`).current
-
 
   const renderItem = useRef(({ item }) => (
     <HomeScreenTile targetData={item} />
   )).current
 
   return (
-    <View style={styles.FlatListContainer}>
-      {
-        activeTargets?.length ? 
-          <FlatList
-          data={activeTargets}
-          renderItem={renderItem}
-          keyExtractor={listKeyExtractor}
-          showsVerticalScrollIndicator={false}
-          showsHorizontalScrollIndicator={false}
-          horizontal={true}
-        /> : null
-      }
-    </View>
+    <CustomHorizontalList
+    keyExtractor={listKeyExtractor}
+    containerStyle={styles.FlatListContainer}
+    data={activeTargets}
+    scrollEnabled={activeTargets?.length > 1}
+    renderItem={renderItem}
+    showIndicator={activeTargets?.length > 1}
+     />
   )
 })
