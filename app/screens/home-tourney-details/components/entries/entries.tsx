@@ -36,22 +36,20 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
 
   const renderItem = useRef(({ item }) => {
     return (
-      <View style={styles.ItemContainer}>
-        <CardView isTouchable={!!item.userId} style={styles.CardContainer} onPress={() => onItemPress(item)}>
-          <View style={styles.FistItemRowContent}>
-            <CustomText style={styles.TextParagraph}>{item.rank || '-'}</CustomText>
-          </View>
-          <View style={styles.SecondItemRowContent}>
-            <CustomText style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </CustomText>
-          </View>
-          <View style={styles.ThirdItemRowContent}>
-            <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
-            <CustomText style={styles.TextPrimaryBlack}>
-              {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
-            </CustomText>
-          </View>
-        </CardView>
-      </View>
+      <CardView isTouchable={!!item.userId} style={styles.CardContainer} onPress={() => onItemPress(item)}>
+        <View style={styles.FistItemRowContent}>
+          <CustomText style={styles.TextParagraph}>{item.rank || '-'}</CustomText>
+        </View>
+        <View style={styles.SecondItemRowContent}>
+          <CustomText style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </CustomText>
+        </View>
+        <View style={styles.ThirdItemRowContent}>
+          <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
+          <CustomText style={styles.TextPrimaryBlack}>
+            {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
+          </CustomText>
+        </View>
+      </CardView>
     )
   }).current
 

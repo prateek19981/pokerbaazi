@@ -1,4 +1,5 @@
 import { palette } from './palette'
+import { Device } from '@utils'
 
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
@@ -99,7 +100,7 @@ export const colors = {
 
   inverseBlackWhiteColor: palette.black00,
   inverseWhiteBlackColor: palette.white,
-  shadowColor: palette.black00,
+  shadowColor: Device.isAndroid ? palette.black35 : palette.black00,
 
   toolTipContainerBackgroundColor: palette.white,
   toolTipPointerColor: palette.white,

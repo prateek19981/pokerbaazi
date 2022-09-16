@@ -71,28 +71,30 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
   )
 
   return (
-      <>
-         {isLoading
-           ? <LoaderComponent />
-           : <View style={{ height: listHeight, width: listWidth }}>
-               <FlashList
-                  refreshing={isRefreshing}
-                  data={data}
-                  renderItem={renderItem}
-                  onRefresh={onRefresh}
-                  estimatedItemSize={estimatedItemSize}
-                  ListEmptyComponent={renderEmptyComponent}
-                  keyExtractor={keyExtractor}
-                  ListFooterComponent={renderFooterComponent}
-                  ListHeaderComponent={ListHeaderComponent}
-                  ItemSeparatorComponent={ItemSeparatorComponent}
-                  contentContainerStyle={contentContainerStyle}
-                  onEndReached={onEndReached}
-                  onEndReachedThreshold={onEndReachedThreshold}
-               />
-            </View>
-         }
-      </>
+    <>
+      {isLoading
+        ? <LoaderComponent />
+        : <View style={{ height: listHeight, width: listWidth }}>
+          <FlashList
+            refreshing={isRefreshing}
+            data={data}
+            renderItem={renderItem}
+            onRefresh={onRefresh}
+            estimatedItemSize={estimatedItemSize}
+            ListEmptyComponent={renderEmptyComponent}
+            keyExtractor={keyExtractor}
+            ListFooterComponent={renderFooterComponent}
+            ListHeaderComponent={ListHeaderComponent}
+            ItemSeparatorComponent={ItemSeparatorComponent}
+            contentContainerStyle={contentContainerStyle}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={onEndReachedThreshold}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+          />
+        </View>
+      }
+    </>
   )
 
 })

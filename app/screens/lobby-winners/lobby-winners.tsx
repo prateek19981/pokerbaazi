@@ -3,7 +3,18 @@ import { ActivityIndicator, FlatList, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomShimmerPlaceholder, CustomText, HeaderAddCashButton, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomShimmerPlaceholder,
+  CustomText,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  IconAvatar,
+  LoadProgress,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, getAvatarIcon, images } from '@utils'
 import { useTheme } from '@theme'
@@ -96,15 +107,13 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
             <CustomImage style={styles.TotalPrize} source={images['image_tourney_cup']} />
             <CustomText style={styles.TourneyAmount}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}</CustomText>
           </View>
-          <View style={styles.PH}>
             <ScrollView horizontal={true}
               style={styles.InnerCardContainer}
               showsHorizontalScrollIndicator={false}>
               {item.winners.map((item, i) => {
                 return (
-                  <CardView key={i}
+                  <CustomTouchableOpacity key={i}
                     style={styles.InnerCard}
-                    isTouchable={true}
                     onPress={() => {
                       if (Device.isFull) {
                         navigation.navigate('DrawerMyCareer', {
@@ -152,12 +161,11 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                       </CustomText>
                     </View>
 
-                  </CardView>
+                  </CustomTouchableOpacity>
                 )
               },
               )}
             </ScrollView>
-          </View>
         </View>
       </CardView>
     )
@@ -200,6 +208,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
               ListFooterComponent={renderFooterListComponent}
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}
+              showsVerticalScrollIndicator={false}
             />
             )
         }
