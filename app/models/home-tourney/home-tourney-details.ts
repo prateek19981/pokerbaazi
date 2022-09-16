@@ -78,7 +78,6 @@ export const HomeTourneyDetailsModel = types
 
     },
     setRegStatus: (data) => {
-      self.isUserRegistered = data.isUserRegistered
       self.regMessage = data.regMessage
       // self.tourneyStatus = data.tourneyStatus
     },
