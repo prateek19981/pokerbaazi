@@ -400,7 +400,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   const updateGender = async (value) => {
     setIsUpdatingProfileDetails(true)
-    await store.UserStore.updateProfileDetails(screenId, { gender: value })
+    await store.UserStore.updateProfileDetails({ gender: value })
     setIsUpdatingProfileDetails(false)
   }
 
@@ -424,7 +424,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           actionText: 'CONFIRM',
           action: async () => {
             setIsLoadingProfileDetails(true)
-            await store.UserStore.updateProfileDetails(screenId, { username: newUsername })
+            await store.UserStore.updateProfileDetails({ username: newUsername })
             store.AuthStore.saveUsername(newUsername)
             store.UserStore.changeUserNameStatusDetails()
             setIsLoadingProfileDetails(false)
@@ -626,11 +626,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     resetTimer={resetTimer}
                     isIncorrectOtp={otpError}
                     onOTPSubmit={async (otp, emailOtp) => {
-                      const resp = await store.UserStore.updateProfileDetails(screenId, {
-                        'mobile': newMobile,
-                        otp,
-                        'email_otp': emailOtp,
-                      })
+                      const resp = await store.UserStore.updateProfileDetails({ mobile: newMobile, otp, email_otp: emailOtp })
                       if (resp !== null) {
                         store.OtpStore.toggleOTPDialog(screenId, false)
                         setIsUpdatingPhoneNumber(false)

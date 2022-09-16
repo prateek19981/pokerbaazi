@@ -33,10 +33,7 @@ const UserNameInput = () => {
     const fullName = name.trim().split(' ')
     const firstName = fullName.splice(0, 1)[0]
     const lastName = fullName.join(' ')
-    store.UserStore.updateProfileDetails(ScreenId, {
-      first_name: firstName,
-      last_name: lastName,
-    })
+    store.UserStore.updateProfileDetails({ first_name: firstName, last_name: lastName })
   }
 
   const onNameChange = useRef((text) => {
