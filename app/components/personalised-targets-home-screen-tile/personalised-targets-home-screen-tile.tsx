@@ -7,10 +7,11 @@ import {
   HomeScreenTile
 } from './components/home-screen-tile/home-screen-tile'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 type PersonalisedTargetsHomeScreenTileProps = {}
 
-export const PersonalisedTargetsHomeScreenTile: React.FunctionComponent<PersonalisedTargetsHomeScreenTileProps> = props => {
+export const PersonalisedTargetsHomeScreenTile = observer((props: PersonalisedTargetsHomeScreenTileProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
@@ -19,24 +20,24 @@ export const PersonalisedTargetsHomeScreenTile: React.FunctionComponent<Personal
 
   const listKeyExtractor = useRef((item, index) => `RenderKey-${index}`).current
 
-  const Item = ({ targetData }) => (
-    <HomeScreenTile targetData={targetData} />
-  )
 
-  const renderItem = ({ item }) => (
-    <Item targetData={item} />
-  )
+  const renderItem = useRef(({ item }) => (
+    <HomeScreenTile targetData={item} />
+  )).current
 
   return (
     <View style={styles.FlatListContainer}>
-      <FlatList
-        data={activeTargets}
-        renderItem={renderItem}
-        keyExtractor={listKeyExtractor}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        horizontal={true}
-      />
+      {
+        activeTargets?.length ? 
+          <FlatList
+          data={activeTargets}
+          renderItem={renderItem}
+          keyExtractor={listKeyExtractor}
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
+          horizontal={true}
+        /> : null
+      }
     </View>
   )
-}
+})

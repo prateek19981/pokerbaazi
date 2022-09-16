@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -29,15 +29,16 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     expireOn = '',
     activeMilestone = {},
     totalEligibleCoins = 0,
+    targetId = 0
   } = targetData
 
   const [percentageCompleted, setPercentageCompleted] = useState(0)
   const [coinsToEarn, setCoinsToEarn] = useState(0)
   const [prizeList, setPrizeList] = useState([])
 
-  const navigateToRoute = useRef(() => {
-    navigation.navigate('TargetDetails', { goBackRoute: null })
-  }).current
+  const navigateToRoute = () => {
+    navigation.navigate('TargetDetails', {targetId} )
+  }
 
   const getHomeTileData = () => {
     let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
@@ -57,7 +58,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     if (totalCoinsConsumed >= 0 && totalCoinsEarned >= 0) {
       getHomeTileData()
     }
-  }, [targetData])
+  }, [targetData])  
 
   const renderItem = ({ item }) => {
     switch (item.type) {

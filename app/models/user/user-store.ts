@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { claimsFilterValues, defaultFilterValues, KycStep, userInitialData } from './user-data'
+import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { GAME_ID, SNACKBAR_STATUS, TOURNEY_TYPE } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
@@ -52,7 +52,7 @@ const userActions = self => ({
     if (postSignupBonusCode) {
       self.postSignupBonusCode = postSignupBonusCode
     }
-    if (personalisedTargets) {
+    if (personalisedTargets) {      
       self.personalisedTargets = personalisedTargets
       const activeTarget = personalisedTargets.activeTargets?.find((target) => target.isSeen)
       if (activeTarget) {

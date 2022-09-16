@@ -130,10 +130,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const { homeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
 
-  const { avatarImage, userNickname = '' } = store.AuthStore
-  const { isNewNotificationsAvailable } = store.UserNotificationsStore
-  const { lastTransaction } = store.PaymentStore
-  const { ftdBonus, isUsernameChangeAllowed, personalisedTargets } = store.UserStore
+  const { avatarImage } = store.AuthStore
+  const { personalisedTargets } = store.UserStore  
 
   const branchUnsubscribe = useRef(null)
 
@@ -229,7 +227,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       }
       setLoaded(true)
     })()
-
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
@@ -256,7 +253,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         onRefresh={getAppConfig}
         isHomeScreenLoaded={isLoaded}
         isNudgeVisible={showUpdatePrompt}
-        activeTargets={personalisedTargets?.activeTargets || []}
 
       />
     )
