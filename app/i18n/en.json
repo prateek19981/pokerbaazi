@@ -903,6 +903,8 @@
     "viewAllClaims": "VIEW ALL CLAIMS",
     "rcc": "RCC",
     "rcb": "RCB",
-    "comission": "Comission"
+    "comission": "Comission",
+    "totalPrizeClaimed": "Total Prize claimed",
+    "totalCoinsSpent": "Total coins spent"
   }
 }
