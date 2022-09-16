@@ -148,7 +148,17 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         <CurrentStatsItem title={'This Week'} amount={currentWeekEarnings} onPress={() => showItemDetails('Week')}/>
         <CurrentStatsItem title={'This Month'} amount={currentMonthEarnings} onPress={() => showItemDetails('Month')}/>
       </View>
-
+      {
+        promotionEarnings?.cashAnniversary ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.cashAnniversary.label || 'Cash Anniversary'}
+            amount={promotionEarnings.cashAnniversary.earnings || '0'}
+            isActive={promotionEarnings.cashAnniversary.isActive}
+            imageSource={promotionEarnings.cashAnniversary.imageUrl }
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashAnniversary.id)}
+          />
+        ) : null
+      }
       {
         promotionEarnings?.cashRoyale ? (
           <LeaderboardGroupItem
@@ -156,7 +166,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashRoyale.earnings || '0'}
             isActive={promotionEarnings.cashRoyale.isActive}
             imageSource={promotionEarnings.cashRoyale.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem('cash_royale')}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashRoyale.id)}
           />
         ) : null
       }
@@ -167,7 +177,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashSmash.earnings || '0'}
             isActive={promotionEarnings.cashSmash.isActive}
             imageSource={promotionEarnings.cashSmash.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem('cash')}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashSmash.id)}
           />
         ) : null
       }
@@ -178,7 +188,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.lic.earnings || '0' }
             isActive={promotionEarnings.lic.isActive}
             imageSource={promotionEarnings.lic.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem('lic')}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.lic.id)}
           />
         ) : null}
     </View>
