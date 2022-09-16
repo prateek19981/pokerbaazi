@@ -82,8 +82,8 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
                   <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetIcon}/>
                 </View>
                <View>
-                 <Text style={styles.HeaderText}>Check all your targets</Text>
-                 <Text style={styles.DescriptionText}>earn coins and win prize</Text>
+                 <Text style={styles.HeaderText}>CHECK ALL YOUR TARGETS</Text>
+                 <Text style={styles.DescriptionText}>Earn Coins and Win Prize</Text>
                </View>
                   <CustomImage source={images['image_right_arrow_icon']} style={styles.RightArrowIcon}/>
               </CustomImageBackground>

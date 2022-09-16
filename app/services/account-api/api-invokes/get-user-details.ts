@@ -178,7 +178,8 @@ export class GetProfileDetails implements BaseApiHandler {
               }
               return 0
             }),
-            activeMilestone: target?.milestones.find((milestone) => milestone.coins > (target.total_coins_earned - target.total_coins_consumed))
+            activeMilestone: target?.milestones.find((milestone) => milestone.coins > (target.total_coins_earned - target.total_coins_consumed)),
+            milestones: target?.milestones
           }
         })
       }

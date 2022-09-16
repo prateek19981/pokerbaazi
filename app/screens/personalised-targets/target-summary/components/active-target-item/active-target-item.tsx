@@ -39,7 +39,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
         milestones,
         expireOn
     } = targetData
-    
+
     const [milestoneProgress, setMilestoneProgress]  = useState(0)
     const [nextMilestoneData, setNextMilestoneData] = useState<MilestoneType>(null)
     const [coinsLeftToEarn, setCoinsLeftToEarn] = useState(0)
@@ -47,7 +47,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
     const getCoinProgress = () => {
         const eligibleCoins = totalCoinsEarned - totalCoinsConsumed;
         let tempMilestoneProgress = 0, tempCoinsLeftToEarn = 0
-        const getNextMilestoneData = eligibleCoins ? milestones.find(item => item.coins > eligibleCoins) || milestones[milestones.length - 1] : null
+        const getNextMilestoneData = eligibleCoins ? milestones.find(item => item.coins > eligibleCoins) || milestones[milestones.length - 1] : milestones?.[0] || null
         if(getNextMilestoneData?.coins) {
             const {coins = 0} = getNextMilestoneData
             tempMilestoneProgress = coins ? (100 * eligibleCoins)/coins : 0
@@ -59,7 +59,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
     }
 
     useEffect(() => {
-        if(totalCoinsConsumed && totalCoinsEarned) {
+        if(targetData) {
             getCoinProgress()
         }
     }, [targetData])
@@ -102,9 +102,9 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
     return(
         <View style={styles.Container}>
             <View style={styles.HeaderContainer}>
-                <CustomImageBackground 
-                resizeMode={'stretch'} 
-                source={images['active_target_bg']} 
+                <CustomImageBackground
+                resizeMode={'stretch'}
+                source={images['active_target_bg']}
                 style={[styles.BgIcon, {minHeight: getTargetHoodHeight}]}>
                     <View style={styles.ActiveTargetTagContainer}>
                         <CustomImage resizeMode={'contain'} source={images['active_target_tag']} style={styles.ActiveTargetTag} />
@@ -113,9 +113,9 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                         <Text style={styles.EarnWinText}>
                             {translate('personalisedTarget.earnAndWin')}
                         </Text>
-                        <CustomImage 
-                        resizeMode={'contain'} 
-                        source={images['thin_arrow_down']} 
+                        <CustomImage
+                        resizeMode={'contain'}
+                        source={images['thin_arrow_down']}
                         style={styles.ArrowIcon} />
                     </View>
                     {
@@ -143,7 +143,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                                 {`${fixedToDecimal(milestoneProgress, 0 ,true)}% completed.`}
                             </Text>
                             {
-                                milestoneProgress < 100 ? 
+                                milestoneProgress < 100 ?
                                 <View style={styles.MilestoneProgressContainer}>
                                     <Text style={styles.EarnText}>Earn</Text>
                                     <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />

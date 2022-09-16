@@ -8,7 +8,9 @@ import { CustomImage, CustomImageBackground, CustomTouchableOpacity } from '@com
 import { FlatList, images } from '@utils'
 import { ProgressBar } from '../../../../screens/personalised-targets/components/progress-bar'
 import { getTimeLeft } from '@baazi-games/js-common-utils/src/date'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { addCommasToNumber, convertNumberToCommasKLC, fixedToDecimal } from '@baazi-games/js-common-utils'
+import { translate } from '@translate'
+import { PRIZE_TYPES } from '@constants'
 
 type HomeScreenTileProps = {
   totalEligibleCoins: number,
@@ -31,6 +33,26 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     navigation.navigate('TargetDetails', { goBackRoute: null, targetId })
   }).current
 
+  const getHomeTileData = () => {
+    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
+    const getNextMilestoneData = totalEligibleCoins >= 0 ? activeMilestone || milestones[milestones.length - 1] : null
+    if (getNextMilestoneData?.coins >= 0) {
+      const { coins = 0, prizes = {} } = getNextMilestoneData
+      tempMilestoneProgress = coins ? (100 * totalEligibleCoins) / coins : 0
+      tempCoinsLeftToEarn = coins - totalEligibleCoins
+      tempPrizes = prizes['type'] ? [prizes] : Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
+    }
+    setPercentageCompleted(Math.round(tempMilestoneProgress < 100 ? tempMilestoneProgress : 100))
+    setCoinsToEarn(tempCoinsLeftToEarn)
+    setPrizeList(tempPrizes)
+  }
+
+  useEffect(() => {
+    if (totalCoinsConsumed >= 0 && totalCoinsEarned >= 0) {
+      getHomeTileData()
+    }
+  }, [targetData])
+
   const renderItem = ({ item }) => {
     switch (item.type) {
       case 'tournament':
@@ -38,7 +60,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           <View style={styles.TargetView}>
             <CustomImage source={images['image_prize_ticket_icon']} style={styles.TargetIconContainer} resizeMode={'cover'}
             />
-            <Text numberOfLines={1} style={[styles.TargetText, { textTransform: 'uppercase' }]}>{`ticket: `}
+            <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`ticket: `}
               <Text style={styles.TargetText}>{`${item.value}`}</Text>
             </Text>
           </View>
@@ -47,8 +69,8 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
-            <Text numberOfLines={1} style={[styles.TargetText, { textTransform: 'uppercase' }]}>{`${convertNumberToCommasKLC(item.value)} `}
-            <Text style={styles.TargetText} >real cash commission</Text>
+            <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value)} `}
+              <Text style={styles.TargetText} >{translate("personalisedTargetsPrizeTypes.rcc")}</Text>
             </Text>
           </View>
         )
@@ -56,8 +78,8 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'contain'} />
-            <Text numberOfLines={1} style={[styles.TargetText, { textTransform: 'uppercase' }]}>{`${convertNumberToCommasKLC(item.value)} `}
-              <Text style={styles.TargetText} >commission</Text>
+            <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value)} `}
+              <Text style={styles.TargetText} >{translate("personalisedTargetsPrizeTypes.commission")}</Text>
             </Text>
           </View>
         )
@@ -65,8 +87,8 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
-            <Text numberOfLines={1} style={[styles.TargetText, { textTransform: 'uppercase' }]}>{`${convertNumberToCommasKLC(item.value)} `}
-              <Text style={styles.TargetText} >real cash bonus</Text>
+            <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value)} `}
+              <Text style={styles.TargetText} >{translate("personalisedTargetsPrizeTypes.rcb")}</Text>
             </Text>
           </View>
         )
@@ -89,7 +111,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
           <View style={styles.CoinsContainer}>
             <CustomImage source={images['image_coins_stack']} resizeMode={'contain'} style={styles.CoinIcon} />
-            <Text style={styles.CoinText}>{`Eligible Coins: ${totalEligibleCoins}`}</Text>
+            <Text style={styles.CoinText}>{`Eligible Coins: ${addCommasToNumber(fixedToDecimal(totalEligibleCoins, 2, true))}`}</Text>
           </View>
         </View>
         <View style={styles.MiddleView}>
@@ -103,19 +125,29 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
         </View>
         <View style={styles.ProgressContainer}>
-          <ProgressBar progressPercentage={percentageCompleted || 0} progressBackgroundColor={colors.palette.blue385} />
-          <View style={styles.ProgressContentContainer}>
-            <Text style={styles.EarnText}>
-              {`${percentageCompleted}% completed. Earn`}
-            </Text>
-            <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
-            <Text style={styles.InProgressMoreCoinText}>
-              {`${coinsToEarnMore} more coins `}
-            </Text>
-            <Text style={styles.EarnText}>
-              to win prize.
-            </Text>
-          </View>
+          <ProgressBar progressPercentage={percentageCompleted || 0} />
+          {
+            percentageCompleted !== 100 ? (
+              <View style={styles.ProgressContentContainer}>
+                <Text style={styles.EarnText}>
+                  {`${percentageCompleted}% completed. Earn`}
+                </Text>
+                <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+                <Text style={styles.InProgressMoreCoinText}>
+                  {`${addCommasToNumber(fixedToDecimal(coinsToEarnMore, 2, true))} more coins `}
+                </Text>
+                <Text style={styles.EarnText}>
+                  to win prize.
+                </Text>
+              </View>
+            ) : (
+              <View style={styles.ProgressContentContainer}>
+                <Text style={styles.EarnText}>
+                  {`${percentageCompleted}% completed.`}
+                </Text>
+              </View>
+            )
+          }
         </View>
       </CustomImageBackground>
     </CustomTouchableOpacity>

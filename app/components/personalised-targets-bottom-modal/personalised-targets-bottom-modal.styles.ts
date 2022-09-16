@@ -4,7 +4,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ModalContainer: {
-    minHeight: 587,
+    maxHeight: Device.screenHeight * 0.7,
     width: Device.screenWidth,
     backgroundColor: colors.palette.blue04,
     borderTopRightRadius: 32,
@@ -24,16 +24,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 113,
     width: 153,
     zIndex: 1,
-    top: -50,
+    top: -60,
   },
   StarImage: {
     marginTop: 43,
-    minHeight: 291 - 45,
+    minHeight: Device.screenHeight * 0.34,
     width: Device.screenWidth - 48,
     alignItems: 'center',
     flexDirection: 'column',
     justifyContent: 'flex-start',
-    marginBottom: 24,
   },
   TargetView: {
     borderRadius: 5,
@@ -78,13 +77,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ExpiryContainer: {
     borderBottomRightRadius: 8,
     borderBottomLeftRadius: 8,
-    backgroundColor: '#3B466C',
+    backgroundColor: colors.palette.blue3B4,
     height: 20,
     width: Device.screenWidth - 48,
     alignItems: 'center',
     justifyContent: 'center',
-    bottom: -19,
-    position: 'absolute'
+    marginBottom: 24
   },
   DescriptionText: {
     color: colors.palette.white,
@@ -96,14 +94,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     letterSpacing: 0.4,
-    color: '#FF8F94'
+    color: colors.palette.redFF8
   },
   ButtonBackground: {
     height: 85,
     width: Device.screenWidth - 20,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 30
+    marginBottom: 30,
   },
   ButtonText: {
     fontSize: 16,
@@ -118,8 +116,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   ScrollContainer: {
     flex: 1,
-    marginVertical: 5,
+    marginTop: 12,
     width: Device.screenWidth - 48,
     paddingHorizontal: 24
+  },
+  ContainerStyle: {
+    justifyContent: 'flex-end'
   }
 })

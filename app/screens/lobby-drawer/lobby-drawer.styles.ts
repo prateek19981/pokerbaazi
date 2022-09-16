@@ -221,17 +221,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderText: {
     marginLeft: 5,
     paddingBottom: 5,
-    marginTop: 12,
+    marginTop: 10,
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 12,
-    textTransform: 'uppercase',
   },
   DescriptionText: {
     marginLeft: 5,
     color: colors.palette.whiteEA,
     fontFamily: fonts.regular,
     fontSize: 11,
-    textTransform: 'capitalize',
   },
 })

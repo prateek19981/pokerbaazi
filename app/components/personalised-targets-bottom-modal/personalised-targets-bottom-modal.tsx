@@ -11,8 +11,9 @@ import {
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { GAME_LIST_TYPE } from '@constants'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { GAME_LIST_TYPE, PRIZE_TYPES } from '@constants'
+import { convertNumberToCommasKLC, getTimeLeft } from '@baazi-games/js-common-utils'
+import { translate } from '@translate'
 
 export const PersonalisedTargetsBottomModal = observer(() => {
   const navigation = useNavigation()
@@ -21,10 +22,17 @@ export const PersonalisedTargetsBottomModal = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const { isPersonalisedTargetModalSeen = true, personalisedTargetModalData = {}, isLoadingProfileDetails = false, setTargetSeen } = store.UserStore
+  const { prizes = [], targetId = '', expireOn = '' } = personalisedTargetModalData
 
-  const closeBottomModal = useRef(() => {
+  const closeBottomModal = () => {
     store.UserStore.setShowPersonalisedTargetModal(true)
-  }).current
+    setTargetSeen(targetId)
+  }
+
+  const handleButtonPress = () => {
+    closeBottomModal()
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+  }
 
   const renderItem = ({ item }) => {
     switch (item.type) {
@@ -65,22 +73,14 @@ export const PersonalisedTargetsBottomModal = observer(() => {
     }
   }
 
-  const { prizes = [], targetId = '', expireOn = '' } = personalisedTargetModalData
-
   const ListOfTargets = () => {
     return (
       <CustomImageBackground source={images['image_star_background']} resizeMode={'cover'} style={styles.StarImage}>
         <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetImage} />
-        <Text style={styles.PrizeText}>PRIZE TO BE WON</Text>
-        <View style={styles.ScrollContainer}>
-          <FlatList showsVerticalScrollIndicator={false} data={prizes} renderItem={renderItem} keyExtractor={(item, index) => `PickerItem-${index}`} />
-        </View>
-        <View style={styles.ExpiryContainer}>
-          <Text style={styles.DescriptionText}>
-            {`Expire in `}
-            <Text style={styles.HighlightedText}>{Math.abs(cooldownDaysCalculator(expireOn))} days</Text>
-          </Text>
-        </View>
+          <Text style={styles.PrizeText}>PRIZE TO BE WON</Text>
+          <View style={styles.ScrollContainer}>
+            <FlatList showsVerticalScrollIndicator={false} data={prizes} renderItem={renderItem} keyExtractor={(item, index) => `PickerItem-${index}`} />
+          </View>
       </CustomImageBackground>
     )
   }
@@ -88,36 +88,37 @@ export const PersonalisedTargetsBottomModal = observer(() => {
     {
     !isLoadingProfileDetails &&
       <SwipeModal
-        onModalHide={closeBottomModal}
         enableSwipe={true}
         onBackdropPress={closeBottomModal}
         showHeader={false}
         isVisible={!isPersonalisedTargetModalSeen}
         inOutAnimation={'slide'}
         slideDirection={'bottom'}
-        containerStyle={{ justifyContent: 'flex-end' }}
+        containerStyle={styles.ContainerStyle}
         animationOffset={-350}
       >
         <View style={styles.ModalContainer}>
           <CustomImage source={images['image_you_are_chosen']} resizeMode={'cover'} style={styles.HeaderImage} />
           <ListOfTargets />
+          <View style={styles.ExpiryContainer}>
+          <Text style={styles.DescriptionText}>
+            {`Expire in `}
+            <Text style={styles.HighlightedText}>{getTimeLeft(expireOn)}</Text>
+          </Text>
+        </View>
 
-              <CustomTouchableOpacity
-                onPress={() => {
-                  closeBottomModal()
-                  navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
-                  setTargetSeen(targetId)
-                }}
-              >
-                <CustomImageBackground
-                  source={images['button_start_earning']}
-                  resizeMode={'cover'}
-                  style={styles.ButtonBackground}
-                >
-                  <Text style={styles.ButtonText}>START EARNING</Text>
-                </CustomImageBackground>
-              </CustomTouchableOpacity>
-            </View>
+          <CustomTouchableOpacity
+            onPress={ handleButtonPress }
+          >
+            <CustomImageBackground
+              source={images['button_start_earning']}
+              resizeMode={'cover'}
+              style={styles.ButtonBackground}
+            >
+              <Text style={styles.ButtonText}>START EARNING</Text>
+            </CustomImageBackground>
+          </CustomTouchableOpacity>
+        </View>
       </SwipeModal>
     }
     </>

@@ -150,4 +150,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 2,
     fontWeight: 'bold'
   },
+  UppercaseStyle: {
+    textTransform: 'uppercase'
+  },
 })
