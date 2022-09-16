@@ -19,3 +19,13 @@ export type ActiveTargetDataType = {
     totalCoinsConsumed: number,
     totalCoinsEarned: number
 }
+
+export type HomeScreenTileDataType = {
+    expireOn: string,
+    milestones: Array<MilestoneType>,
+    activeMilestone: object,
+    targetId: number,
+    totalCoinsConsumed: number,
+    totalCoinsEarned: number,
+    totalEligibleCoins: number
+}

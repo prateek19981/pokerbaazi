@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -11,31 +11,37 @@ import { getTimeLeft } from '@baazi-games/js-common-utils/src/date'
 import { addCommasToNumber, convertNumberToCommasKLC, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { translate } from '@translate'
 import { PRIZE_TYPES } from '@constants'
+import { HomeScreenTileDataType } from '../../../../screens/personalised-targets/target-summary/model'
 
 type HomeScreenTileProps = {
-  totalEligibleCoins: number,
-  prizes: object,
-  coinsToEarnMore: number,
-  expireOn: string,
-  percentageCompleted: number,
-  targetId: string|number
+  targetData: HomeScreenTileDataType | any
 }
 
 export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (props) => {
   const { colors, isDark } = useTheme()
   const navigation = useNavigation()
   const styles = makeStyles(colors, isDark)
+  const { targetData = {} } = props
+  const {
+    totalCoinsConsumed = 0,
+    totalCoinsEarned = 0,
+    milestones = [],
+    expireOn = '',
+    activeMilestone = {},
+    totalEligibleCoins = 0,
+  } = targetData
 
-  const { totalEligibleCoins = 0, prizes = {}, coinsToEarnMore = 0, expireOn = '', percentageCompleted = 0, targetId } = props
-  const prizeList = Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
+  const [percentageCompleted, setPercentageCompleted] = useState(0)
+  const [coinsToEarn, setCoinsToEarn] = useState(0)
+  const [prizeList, setPrizeList] = useState([])
 
   const navigateToRoute = useRef(() => {
-    navigation.navigate('TargetDetails', { goBackRoute: null, targetId })
+    navigation.navigate('TargetDetails', { goBackRoute: null })
   }).current
 
   const getHomeTileData = () => {
     let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
-    const getNextMilestoneData = totalEligibleCoins >= 0 ? activeMilestone || milestones[milestones.length - 1] : null
+    const getNextMilestoneData: any = totalEligibleCoins >= 0 ? activeMilestone || milestones[milestones.length - 1] : null
     if (getNextMilestoneData?.coins >= 0) {
       const { coins = 0, prizes = {} } = getNextMilestoneData
       tempMilestoneProgress = coins ? (100 * totalEligibleCoins) / coins : 0
@@ -55,7 +61,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
 
   const renderItem = ({ item }) => {
     switch (item.type) {
-      case 'tournament':
+      case PRIZE_TYPES.TOURNAMENT:
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_prize_ticket_icon']} style={styles.TargetIconContainer} resizeMode={'cover'}
@@ -65,7 +71,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
             </Text>
           </View>
         )
-      case 'rcc':
+      case PRIZE_TYPES.RCC:
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
@@ -74,7 +80,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
             </Text>
           </View>
         )
-      case 'commission':
+      case PRIZE_TYPES.COMMISSION:
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'contain'} />
@@ -83,7 +89,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
             </Text>
           </View>
         )
-      case 'rcb':
+      case PRIZE_TYPES.RCB:
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
@@ -101,7 +107,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     <CustomTouchableOpacity onPress={navigateToRoute}>
       <CustomImageBackground source={images['image_home_screen_tile']} resizeMode={'stretch'} style={styles.HomeScreenTileContainer}>
         <View style={styles.ActiveIconContainer}>
-          <CustomImage source={images['active_target_tag']} resizeMode={'cover'} style={styles.ActiveIcon}/>
+          <CustomImage source={images['active_target_tag']} resizeMode={'cover'} style={styles.ActiveIcon} />
         </View>
         <View style={styles.Header}>
           <View style={styles.ExpiryContainer}>
@@ -134,7 +140,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
                 </Text>
                 <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                 <Text style={styles.InProgressMoreCoinText}>
-                  {`${addCommasToNumber(fixedToDecimal(coinsToEarnMore, 2, true))} more coins `}
+                  {`${addCommasToNumber(fixedToDecimal(coinsToEarn, 2, true))} more coins `}
                 </Text>
                 <Text style={styles.EarnText}>
                   to win prize.

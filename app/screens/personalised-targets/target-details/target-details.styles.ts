@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
         backgroundColor: 'transparent'
     },
     ExpiringContainer: {
-        marginTop: 25,
+        marginTop: 18,
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
