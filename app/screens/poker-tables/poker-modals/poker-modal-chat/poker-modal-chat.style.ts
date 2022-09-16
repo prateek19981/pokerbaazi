@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ModalSheetStyle: {
-    width: Device.screenWidth * 0.8,
+    width: MODAL_WIDTH,
     height: Device.screenHeight - chatContainerHeight,
   } as ViewStyle,
 
