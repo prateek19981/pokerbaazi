@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.palette.black1C,
-    paddingLeft: Device.horizontalScale(10),
+    paddingLeft: 10,
     minHeight: Device.isIOS ? 85 : 65,
     maxHeight: Device.isIOS ? 135 : 115,
     paddingVertical: 10,
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ChatActionIcon: {
-    marginLeft: Device.horizontalScale(15),
+    marginLeft: 10,
   } as ViewStyle,
 
   FlatListContainerStyle: {
@@ -89,11 +89,12 @@ export const styles = StyleSheet.create({
   InputStyle: {
     flex: 1,
     paddingHorizontal: 16,
+    paddingLeft: 9,
     paddingVertical: 6,
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.white,
-    maxWidth: Device.horizontalScale(230),
+    maxWidth: MODAL_WIDTH - 50,
     marginRight: 30,
   } as TextStyle,
 
@@ -411,7 +412,7 @@ export const styles = StyleSheet.create({
     padding: 0,
     color: colors.palette.blue82,
     fontSize: 12,
-    width: Device.tableScale * 55,
+    width: 55,
     textAlign: 'center',
   },
 
@@ -454,7 +455,7 @@ export const styles = StyleSheet.create({
 
   WaveBar: {
     height: 1,
-    width: Device.tableScale * 4,
+    width: 4,
     backgroundColor: colors.palette.blue82,
     marginHorizontal: 2,
   },

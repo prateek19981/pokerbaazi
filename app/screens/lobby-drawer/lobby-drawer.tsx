@@ -74,7 +74,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
       <Divider style={styles.Divider} />
 
-      <ScrollView {...props}>
+      <ScrollView showsVerticalScrollIndicator={false} {...props}>
         <CustomTouchableOpacity style={styles.Button} onPress={() => {
           onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
           Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })
