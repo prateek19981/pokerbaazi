@@ -52,7 +52,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   const onStateSelect = async (state) => {
     setShowLoader(true)
     const payload = { 'state': state?.label || '', 'state_id': state?.value || '' }
-    await store.UserStore.updateProfileDetails(screenId, payload, null, ['address_proof'])
+    await store.UserStore.updateProfileDetails(payload, ['address_proof'])
     setShowLoader(false)
   }
 

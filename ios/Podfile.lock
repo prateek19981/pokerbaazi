@@ -696,11 +696,11 @@ PODS:
     - Sentry (= 7.24.1)
   - RNShare (7.9.0):
     - React-Core
-  - RNSound (0.11.2):
-    - React-Core
-    - RNSound/Core (= 0.11.2)
-  - RNSound/Core (0.11.2):
-    - React-Core
+  - RNSound (0.11.0):
+    - React
+    - RNSound/Core (= 0.11.0)
+  - RNSound/Core (0.11.0):
+    - React
   - RNSVG (13.1.0):
     - React-Core
   - RNVectorIcons (9.2.0):
@@ -1243,7 +1243,7 @@ SPEC CHECKSUMS:
   RNScreens: 0df01424e9e0ed7827200d6ed1087ddd06c493f9
   RNSentry: 2569f6b6065d3fee890f26e9ceb775221419eba8
   RNShare: be91a5c149585affb02c25b351bd07ba927c7006
-  RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
+  RNSound: da030221e6ac7e8290c6b43f2b5f2133a8e225b0
   RNSVG: 1153e8eeb34c788841016c517dba9f57f20b762f
   RNVectorIcons: fcc2f6cb32f5735b586e66d14103a74ce6ad61f8
   RNZipArchive: 3f89b114cfeb89dac027fc5c7afd7e58d3dc4ebf

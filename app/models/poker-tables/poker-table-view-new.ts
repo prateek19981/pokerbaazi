@@ -57,6 +57,7 @@ const pokerTableInitState = () => ({
 
   userKickedOut: false,
   numberOfSeats: 0,
+  isTableExiting: false,
 })
 
 const pokerTableGameState = (self) => ({
@@ -800,6 +801,10 @@ const pokerTableSetActions = (self) => ({
 
   setNumberOfSeats(value:number) {
     if (value !== self.numberOfSeats) self.numberOfSeats = value
+  },
+
+  setTableExiting(value:boolean) {
+    if (value !== self.isTableExiting) self.isTableExiting = value
   },
 })
 

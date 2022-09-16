@@ -42,7 +42,8 @@ const pokerTableInitState = () => ({
   sitOutAmount: null,
   sitOutRefId: null,
   userKickedOut: false,
-  isTableClosed: false
+  isTableClosed: false,
+  isTableExiting: false
 
 })
 
@@ -280,6 +281,10 @@ const pokerTableSetActions = (self) => ({
 
   setNumberOfSeats(value:number) {
     if (value !== self.numberOfSeats) self.numberOfSeats = value
+  },
+
+  setTableExiting(value:boolean) {
+    if (value !== self.isTableExiting) self.isTableExiting = value
   },
 })
 

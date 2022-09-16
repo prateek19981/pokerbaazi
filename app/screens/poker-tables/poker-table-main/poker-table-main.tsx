@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
-import { Alert, BackHandler, InteractionManager, View } from 'react-native'
+import { Alert, BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -39,11 +39,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenMenu = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const table = store.PokerTables.activeTable
-    const gameState = table?.roomId ? table?.c?.gameState : { state: {} }
+    const gameState = table?.c?.gameState
     if (gameState?.isBuyInOpen) {
       table.closeTableBuyIn()
     }
-    sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
+    sharedComponents.componentsRef.menu.current?.show()
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
       bigBlind: gameState?.gameBigBlind,
