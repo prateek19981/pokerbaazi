@@ -100,7 +100,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TargetText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    textTransform: 'capitalize',
     fontSize: 12,
     letterSpacing: 0.4,
     lineHeight: 16,

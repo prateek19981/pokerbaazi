@@ -900,6 +900,9 @@
     "noClaimsText": "No Claims Yet!",
     "completedTargetShowMsg": "Your completed targets and rewards will be shown here.",
     "viewExpiredTargets": "View expired targets",
-    "viewAllClaims": "VIEW ALL CLAIMS"
+    "viewAllClaims": "VIEW ALL CLAIMS",
+    "rcc": "RCC",
+    "rcb": "RCB",
+    "comission": "Comission"
   }
 }
