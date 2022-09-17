@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -353,7 +353,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
 
-  const showLoader = isLoading || isValidateDepositAmountLoading || isUpdatingProfileDetails
   const userFirstNameAvailable = personalInformation.firstName && personalInformation.firstName !== 'none'
   const headerTitle = userFirstNameAvailable ? 'Add Cash' : 'Enter Name'
 
@@ -414,12 +413,13 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     <View style={styles.Container}>
       <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
       {
-        showLoader
+        isLoading
           ? <Loader />
           : userFirstNameAvailable
             ? <AddCashView amount={amount}/>
             : <UserNameInput/>
       }
+      {isValidateDepositAmountLoading || isUpdatingProfileDetails ? <LoadProgress absoluteCenter={true}/> : null}
     </View>
   )
 })
