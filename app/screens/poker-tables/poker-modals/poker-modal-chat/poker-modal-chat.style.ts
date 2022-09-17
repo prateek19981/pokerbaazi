@@ -296,6 +296,7 @@ export const styles = StyleSheet.create({
   },
 
   ChatBlockContainer: {
+    width: '80%'
   },
 
   BlockTitle: {

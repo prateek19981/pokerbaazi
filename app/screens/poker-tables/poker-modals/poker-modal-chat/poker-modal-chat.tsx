@@ -1018,7 +1018,7 @@ const PokerModalChatComponent = memo(
           <CustomImage source={images['image_block_sign']} style={styles.BlockSignImage}/>
           <View style={styles.ChatBlockContainer}>
             <CustomText style={styles.BlockTitle}>You have been blocked due to misconduct</CustomText>
-            <CustomText style={styles.BlockDescription}>Please contact support</CustomText>
+            <CustomText style={styles.BlockDescription}>Please contact player relations</CustomText>
           </View>
         </View>
         <SwipeModal
