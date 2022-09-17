@@ -10,7 +10,7 @@ import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
 // Leaderboard cache interval of 10 mins
-const CACHE_AGE = 10 * 60 * 1000
+const CACHE_AGE = 0
 
 export const LeaderboardModel = types
   .model('Leaderboard', {
