@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button, CustomTouchableOpacity, CustomText } from '@components'
 import { colors, Icon } from '@theme'
-import { trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
+import { trackCustomEventFirebase, TRACK_EVENTS, validate, Device } from '@utils'
 import { useStores } from '@models'
 
 import MobileLogo from './assets/mobile-logo.svg'
@@ -243,7 +243,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                     />
                   </View>
                 </View>
-                <View style={styles.ChangeButtonContainer}>
+                {Device.isFull && <View style={styles.ChangeButtonContainer}>
                   <Button
                     title="CONTINUE WITH KYC"
                     type="solid"
@@ -253,7 +253,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                     onPress={onNavigationHandler}
                     containerStyle={styles.ButtonRadius}
                   />
-                </View>
+                </View>}
               </>
             )}
           </ScrollView>

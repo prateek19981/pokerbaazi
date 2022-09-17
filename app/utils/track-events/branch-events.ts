@@ -4,6 +4,7 @@ import { Sentry } from '../../services/sentry'
 import { RNBranch } from '../../services/branch'
 import { deeplinkNavigate } from '../deeplink-navigate'
 import { parseString } from '../helper'
+import { getAppInstanceId } from './firebase-events'
 
 export const handleBranchDeeplink = (navigation, params, store) => {
   if (params.redirection_type) {
@@ -92,6 +93,23 @@ export const trackEventBranchPurchase = async (userId, username, signUpCode, met
     event.logEvent().then(() => {})
   } catch (e) {
     Sentry.log(`trackEventBranchPurchase: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+  }
+}
+
+export const trackCustomBranchEvent = async (eventName = "customEvent", authDetails: any, extraParams:any = {}) => {
+  try {
+    const event = new RNBranch.BranchEvent(eventName)
+    event.customData = {
+      'userId': parseString(authDetails?.userId),
+      'username': parseString(authDetails?.username),
+      'app_instance_id': await getAppInstanceId(),
+      'user_login_status': parseString(!!authDetails.isLoggedIn),
+      'user_registration_status': parseString(!!authDetails.isLoggedIn),
+      ...extraParams
+    }
+    event.logEvent().then(() => {})
+  } catch (e) {
+    Sentry.log(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, extraParams })}`)
   }
 }
 

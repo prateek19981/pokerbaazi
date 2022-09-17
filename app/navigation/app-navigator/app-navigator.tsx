@@ -556,6 +556,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.modalConfig}/>
         <LobbySchoolStack.Screen name='Cashier' component={Screens.CashierMain} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='CashierVerifyAccount' component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig}/>
       </LobbySchoolStack.Navigator>
       <ActiveTableBadge/>
       {/* Uncomment next line for badge module */}
