@@ -13,6 +13,7 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
   const {
     title,
     isLoading,
+    style,
     containerStyle,
     disabledContainerStyle,
     disabledTitleStyle,
@@ -33,6 +34,7 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
       style={
       [
         isSolid ? styles.SolidButtonContainer : styles.CustomButtonContainer,
+        style,
         containerStyle,
         disabled ? disabledContainerStyle : null
       ]}

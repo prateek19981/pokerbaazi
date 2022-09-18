@@ -5,7 +5,7 @@ import { Device } from '@utils'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Flex: {
     flex: 1,
-  },
+  } as ViewStyle,
   AbsoluteCenter: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -17,6 +17,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 0,
     elevation: 7,
   } as ViewStyle,
+
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorLow,
@@ -45,12 +46,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingTop: 25,
     paddingBottom: 62,
   } as ViewStyle,
+
   WithdrawalAvailableBalance: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 8,
     marginHorizontal: 15,
   } as ViewStyle,
+
   WithdrawalAvailableBalanceText1: {
     color: isDark ? colors.palette.whiteEA : colors.palette.black933,
     fontFamily: fonts.regular,
@@ -83,52 +86,65 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 15,
     paddingVertical: 10,
   } as ViewStyle,
+
   WithdrawLimitHeaderView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 5,
-  },
-  WithdrawLimitSlider: { paddingVertical: 5, marginBottom: 10 },
+  } as ViewStyle,
+
+  WithdrawLimitSlider: {
+    paddingVertical: 5, marginBottom: 10
+  } as ViewStyle,
+
   WithdrawLimitDivider: {
     borderRadius: 2,
     height: 0.5,
     backgroundColor: colors.palette.greyDB,
     marginBottom: 10,
-  },
+  } as ViewStyle,
+
   RangeSliderWrapper: {
     marginLeft: -18 / 2,
     marginRight: -15 / 2,
   } as ViewStyle,
+
   WithdrawInput: {
     color: isDark ? colors.palette.whiteEA : colors.palette.blue67,
     fontFamily: fonts.regular,
     fontSize: 22,
   } as TextStyle,
+
   WithdrawalInputBoxContainer: {
     height: 42,
     borderBottomColor: colors.palette.greyBF,
     borderBottomWidth: 1,
     marginBottom: 20,
   } as ViewStyle,
+
   ButtonContainer: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
+
   CenteredRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     flex: 1,
-  },
+  } as ViewStyle,
+
   ButtonIconPosition: {
     marginLeft: 6,
-  },
+  } as ViewStyle,
+
   ButtonTextContainer: {
     marginLeft: 10,
     flexDirection: 'column',
     flex: 1,
-  },
+  } as ViewStyle,
+
   WithdrawalInputBox: {
     color: colors.palette.blue04,
     fontSize: 22,
@@ -136,6 +152,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 52,
     paddingLeft: 13,
   } as ViewStyle,
+
   WithdrawalButton: {
     marginTop: 14,
     backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
@@ -143,12 +160,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 16,
     marginHorizontal: 8,
   } as ViewStyle,
+
   WithdrawalButtonText: {
     color: colors.palette.white,
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
+
   BalanceDetailsContainer: {
     backgroundColor: colors.palette.white,
     borderRadius: 8,
@@ -160,7 +179,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingBottom: 15,
-    padding: 0
+    padding: 0,
   } as ViewStyle,
 
   BalanceDetailsItem: {
@@ -172,7 +191,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InfoIcon: {
     width: 14,
     height: 14,
-  },
+  } as ViewStyle,
+
   TotalCashTextContainer: {
     flexDirection: 'row',
   } as ViewStyle,
@@ -189,21 +209,30 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 14,
     marginRight: 10,
   } as TextStyle,
+
+  DetailButton: {
+    paddingHorizontal: 10,
+  } as ViewStyle,
+
   TotalCashBalanceText: {
     color: colors.cardViewPrimaryLabelColor,
     fontFamily: fonts.regular,
     fontSize: 14,
   } as TextStyle,
+
   SupportMailText: {
     color: colors.palette.blue67,
     fontFamily: fonts.medium,
   } as TextStyle,
+
   KYCTextGreenColor: {
     color: colors.palette.green22,
   } as TextStyle,
+
   KYCTextRedColor: {
     color: colors.palette.red06,
   } as TextStyle,
+
   SmallCardView: {
     marginBottom: 10,
     height: 66,
@@ -211,6 +240,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 20,
     marginHorizontal: 15,
   } as ViewStyle,
+
   OtherGreyStaticText: {
     color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
@@ -224,11 +254,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 15,
     fontFamily: fonts.regular,
   } as TextStyle,
+
   ArrowContainer: {
     width: 18,
     height: 24,
     justifyContent: 'center',
   } as ViewStyle,
+
   Arrow: {
     borderColor: colors.palette.greyA2,
     borderTopWidth: 0,
@@ -239,6 +271,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftWidth: 0,
     transform: [{ rotate: '-45deg' }],
   } as ViewStyle,
+
   CurrencyText: {
     color: colors.palette.blue04,
     fontSize: 22,
@@ -256,6 +289,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 0,
     flex: 1,
   } as TextStyle,
+
   Input: {
     flexDirection: 'row',
     marginLeft: 13,
@@ -287,21 +321,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelKYCText: {
     color: colors.palette.blue67,
   } as TextStyle,
+
   WithdrawalCard: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
   },
+
   Wrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
   },
+
   WithdrawLimitHeadingText: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: isDark ? colors.palette.whiteEA : colors.palette.black54,
   },
+
   WithdrawLimitText: {
     fontFamily: fonts.regular,
     fontSize: 14,
@@ -312,26 +350,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 15,
     paddingBottom: 2,
     width: '100%',
-    // flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingTop: 10,
   } as ViewStyle,
 
   PendingStatusContainer: {
-    // flexDirection: 'row',
-    // justifyContent: 'flex-start',
     alignSelf: 'flex-start',
     width: 80,
   } as ViewStyle,
 
   PendingTextStatusContainer: {
     backgroundColor: colors.palette.orange,
-    // marginTop: 8,
     borderRadius: 4,
     paddingHorizontal: 6,
     paddingVertical: 4,
-    // flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -399,7 +432,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     padding: 5,
   },
   PopUpHeaderText: {
-    color: colors.palette.white, fontSize: 10, fontFamily: fonts.medium, alignSelf: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    alignSelf: 'center',
   },
   TableView: {
     paddingTop: 15,
@@ -475,7 +511,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.black,
     fontSize: 14,
     lineHeight: 20,
-
   },
   ProcessingTimeText: {
     color: colors.palette.greyFC,
@@ -484,18 +519,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   FeePopUpRightContainer: { width: '95%', paddingTop: 2, paddingBottom: 30 },
   FeeAlertContainer: {
-    marginHorizontal: 8
+    marginHorizontal: 8,
   },
 
   AlertContainer: {
     marginTop: 3,
-    flexDirection: 'row'
+    flexDirection: 'row',
   },
   AlertImage: {
     height: 16,
     width: 16,
     borderRadius: 8,
-    transform: [{ 'rotate': '180deg' }]
+    transform: [{ rotate: '180deg' }],
   },
 
   AlertText: {
@@ -509,20 +544,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   RemoveFeeText: {
     color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontSize: 12,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
   },
   RemoveFeeSubText: {
     color: colors.palette.grey909,
     fontSize: 12,
-    marginTop: 4
+    marginTop: 4,
   },
   RightArrowIcon: {
     height: 24,
     width: 24,
-  }
+  },
 })

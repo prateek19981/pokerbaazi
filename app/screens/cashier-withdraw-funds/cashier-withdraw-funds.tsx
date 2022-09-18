@@ -444,7 +444,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <CustomText style={styles.TotalCashText}>{title}</CustomText>
             {onInfo && <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14} />}
           </CustomTouchableOpacity>
-          {onDetail && <CustomButton onPress={onDetail} title={'Details'} />}
+          {onDetail && <CustomButton onPress={onDetail} title={'Details'} containerStyle={styles.DetailButton}/>}
         </View>
         <CustomText style={styles.TotalCashBalanceText}>₹{convertNumberToCommasKLC(value, false, true)}</CustomText>
       </View>
