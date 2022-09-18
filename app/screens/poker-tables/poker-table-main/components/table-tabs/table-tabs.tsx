@@ -12,7 +12,7 @@ import { TabsRef } from '../tabs/tabs.props'
 import { styles } from './table-tabs.styles'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwardRef((props: TableTabsProps, ref) => {
-  const { position, handleOpenTable, handleJoinSimilarTable, maximumTabs = MAX_OPEN_TABLES, absolutePosition } = props
+  const { position, handleOpenTable, handleJoinSimilarTable, maximumTabs = MAX_OPEN_TABLES } = props
   const store = useStores()
 
   const openTables = store.PokerTables.openTables
@@ -35,9 +35,6 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
       tabsRef.current.removeButton(screensCount.current)
     }
 
-    // TODO : NEED TO VERIFY
-    // const nextActiveTableIndex = store.PokerTables.getNextActiveTableIndex()
-    // tabsRef.current.setTabHighlight(nextActiveTableIndex) // This will be executed for iOS only
     screensCount.prev = screensCount.current
   }, [openTables.length])
 
@@ -79,7 +76,6 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
         onJoinSimilarPress={handleJoinSimilarTable}
         openTables={openTables}
         position={position}
-        absolutePosition={absolutePosition}
       />
     </View>
   )
