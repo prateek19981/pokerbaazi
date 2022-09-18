@@ -14,9 +14,12 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
     title,
     isLoading,
     containerStyle,
+    disabledContainerStyle,
+    disabledTitleStyle,
     titleStyle,
     loaderColor,
     type = 'outline',
+    disabled,
     ...restProps
   } = props
 
@@ -26,11 +29,20 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
   const isSolid = type === 'solid'
 
   return (
-    <CustomTouchableOpacity style={[isSolid ? styles.SolidButtonContainer : styles.CustomButtonContainer, containerStyle]} {...restProps}>
+    <CustomTouchableOpacity
+      style={
+      [
+        isSolid ? styles.SolidButtonContainer : styles.CustomButtonContainer,
+        containerStyle,
+        disabled ? disabledContainerStyle : null
+      ]}
+      disabled={disabled}
+      {...restProps}
+    >
       {
         isLoading
           ? <ActivityIndicator size={'small'} color={loaderColor || colors.loaderColor}/>
-          : <CustomText style={[styles.CustomButtonLabel, titleStyle]}>{title}</CustomText>
+          : <CustomText style={[styles.CustomButtonLabel, titleStyle, disabled ? disabledTitleStyle : null]}>{title}</CustomText>
       }
     </CustomTouchableOpacity>
   )

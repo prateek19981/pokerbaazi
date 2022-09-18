@@ -71,12 +71,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   DisabledApplyButtonContainer: {
-    height: 40,
-    minWidth: 192,
     backgroundColor: isDark ? colors.palette.grey2B : colors.palette.greyDB,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 5,
   } as ViewStyle,
 
   ApplyButtonText: {
@@ -84,6 +79,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.medium,
     lineHeight: 42,
+  } as TextStyle,
+
+  DisabledApplyButtonText: {
+    color: colors.palette.grey70,
   } as TextStyle,
 
   FilterTabContainer: {

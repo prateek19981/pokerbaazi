@@ -296,8 +296,10 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 title={buttonText}
                 isLoading={isLoading}
                 disabled={buttonDisabled}
-                containerStyle={buttonDisabled ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
-                titleStyle={buttonDisabled ? styles.SubmitTextDisabled : styles.SubmitText}
+                containerStyle={styles.NextButtonContainer}
+                disabledContainerStyle={styles.NextButtonDisabledContainer}
+                titleStyle={styles.SubmitText}
+                disabledTitleStyle={styles.SubmitTextDisabled}
                 onPress={isEditable ? onEditSubmit : onSubmit}
               />
             </View>

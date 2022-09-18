@@ -9,11 +9,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
-  IconContentContainer: {
-    marginTop: 22
-  } as ViewStyle,
-
   IconContainer: {
+    paddingVertical: 10,
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center'
@@ -29,31 +26,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden'
   } as ViewStyle,
 
-  Footer: {
-    height: 86,
-    alignItems: 'center'
-  } as ViewStyle,
-
-  ButtonContainer: {
-    width: 192,
-    height: 45,
-    borderRadius: 8,
-    marginTop: 19,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.blue04,
-  } as ViewStyle,
-
-  ButtonText: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontFamily: fonts.medium,
-    color: colors.palette.white
-  } as TextStyle,
-
-  ButtonRadius: {
-    borderRadius: 5
-  } as ViewStyle,
+  AvatarImage: {
+    width: AVATAR_BASE_RADIUS,
+    height: AVATAR_BASE_RADIUS
+  } as ImageStyle,
 
   Overlay: {
     ...StyleSheet.absoluteFillObject,
@@ -71,13 +47,34 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
   } as ImageStyle,
 
-  AvatarImage: {
-    width: AVATAR_BASE_RADIUS,
-    height: AVATAR_BASE_RADIUS
-  } as ImageStyle,
-
-  Loader: {
-    zIndex: 1,
-    ...StyleSheet.absoluteFillObject,
+  Footer: {
+    height: 86,
+    alignItems: 'center'
   } as ViewStyle,
+
+  ButtonContainer: {
+    width: 192,
+    height: 45,
+    borderRadius: 5,
+    marginTop: 19,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blue04,
+  } as ViewStyle,
+
+  DisabledButtonContainer: {
+    backgroundColor: colors.palette.greyDB,
+  } as ViewStyle,
+
+  ButtonText: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: fonts.medium,
+    color: colors.palette.white
+  } as TextStyle,
+
+  DisabledButtonText: {
+    color: colors.palette.gray5e
+  } as TextStyle,
+
 })

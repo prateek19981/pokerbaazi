@@ -301,7 +301,6 @@ export const AppStaticConfigModel = types
           if (data.emojiConfig) self.emojiConfig = data.emojiConfig
 
           if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
-          self.userAvatarConfig = AppStaticConfigData.userAvatarConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {
