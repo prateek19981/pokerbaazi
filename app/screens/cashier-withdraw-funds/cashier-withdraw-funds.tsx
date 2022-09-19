@@ -36,7 +36,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     isPostWithdrawAmountLoading,
     isWithdrawAmountLoading,
     isTDSDialogOpen,
-    tdsStore,
+    tdsDetails,
     isFraud,
     perTransactionAmountLimit,
     dailyTransactionAmountLimit,
@@ -45,11 +45,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     withdrawProcessedBy,
     feePercentage,
     winBalance,
-    tdsPercentage
+    tdsPercentage,
   } = store.WithDrawStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
-  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0, amount = 0 } = tdsStore
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0, amount = 0, feeApplicableAmount = 0 } = tdsDetails
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)
@@ -469,6 +469,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     </View>
   )
 
+  console.log({ feeApplicableAmount })
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Withdraw'} />
@@ -606,6 +607,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 {
                   info: 'Taxable Amount',
                   value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, true, true)),
+                },
+                {
+                  info: 'Deposit Balance',
+                  value: addCommasToNumber(fixedToDecimal(feeApplicableAmount, 2, true, true)),
+                  description: 'Balance on which fee is being levied',
                 },
                 {
                   info: `Fee Deductions @${feePercentage}%`,

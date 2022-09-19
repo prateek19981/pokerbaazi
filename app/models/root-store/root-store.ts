@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger } from '@utils'
-import { GameVariants, SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -32,7 +32,7 @@ import { UserModel } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
-import { WithdrawModel, WithdrawData } from '../withdraw'
+import { WithdrawModel } from '../withdraw'
 import { ToasterModel, SnackbarOptions } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
 import { UserNotificationsModel } from '../user-notifications'
@@ -117,7 +117,7 @@ const rootStoreProps = {
   WalletTransactionStore: types.optional(WalletTransactionModel, {}),
   LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
-  WithDrawStore: types.optional(WithdrawModel, WithdrawData),
+  WithDrawStore: types.optional(WithdrawModel, {}),
   WinnersStore: types.optional(WinnersModel, {}),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, {}),

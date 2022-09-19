@@ -44,7 +44,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     isPostWithdrawAmountLoading,
     isWithdrawAmountLoading,
     isTDSDialogOpen,
-    tdsStore,
+    tdsDetails,
     isAmountTransferred,
     isTransferConfirmDialogOpen,
     perTransactionAmountLimitCommission,
@@ -55,7 +55,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
-  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsStore
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsDetails
 
   useEffect(() => {
     store.WithDrawStore.getWithdrawLimits()

@@ -25,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.greyDB,
     height: 1,
     borderRadius: 2,
-    marginVertical: 4,
+    marginVertical: 15,
   } as ViewStyle,
 
   NetPayAmount: {
@@ -92,7 +92,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BreakupRowContainer: {
-    marginTop: 21,
+    marginTop: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -102,7 +102,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.white : colors.palette.black,
     fontSize: 12,
-    lineHeight: 16
   } as TextStyle,
 
   BreakupValue: {
@@ -111,18 +110,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.white : colors.palette.black
   } as TextStyle,
 
-  BreakupNoteContainer: {
-    // backgroundColor: isDark ? colors.palette.grey57 : colors.palette.black,
+  BreakupDescription: {
     width: '80%',
-    borderRadius: 3,
-    paddingVertical: 2,
-    flexDirection: 'row',
-    alignItems: 'center'
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    color: isDark ? colors.palette.grey79 : colors.palette.grey79,
   } as TextStyle,
 
   BreakupNote: {
+    width: '80%',
     fontFamily: fonts.regular,
-    fontStyle: 'italic',
     fontSize: 11,
     color: isDark ? colors.palette.red : colors.palette.red,
   } as TextStyle,
@@ -132,7 +129,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 21,
-    marginTop: 10
   } as ViewStyle,
 
   CancelIcon: {

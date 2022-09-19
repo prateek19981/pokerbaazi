@@ -6,13 +6,11 @@ import { Logger } from '@services'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { TdsStore } from './tds-store'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export const WithdrawModel = types
-  .model('WithDrawStore', {
-    tdsStore: TdsStore,
-  }).extend(withRootStore)
+  .model('WithDrawStore')
+  .extend(withRootStore)
   .volatile(() => ({
     amount: '',
     withdrawLimits: [],
@@ -37,7 +35,17 @@ export const WithdrawModel = types
     depositBalance: 0,
     feePercentage: 0,
     winBalance: 0,
-    tdsPercentage: 0
+    tdsPercentage: 0,
+    tdsDetails: {
+      tdsRequired: false,
+      amount: 0,
+      taxableAmount: 0,
+      nonTaxableAmount: 0,
+      tds: 0,
+      fee: 0,
+      feeApplicableAmount: 0,
+      intAmount: 0,
+    }
   }))
   .actions(self => ({
 
@@ -58,6 +66,9 @@ export const WithdrawModel = types
       }
     },
 
+    updateTdsDetails: (data) => {
+      self.tdsDetails = { ...self.tdsDetails, ...data }
+    },
     updateWithdrawLimits: (data) => {
       self.perTransactionAmountLimit = data.per_transaction_amount_limit
       self.dailyTransactionAmountLimit = data.daily_transaction_amount_limit
@@ -182,7 +193,7 @@ export const WithdrawModel = types
             self.toggleTDSDialog(true)
           }
 
-          self.tdsStore.updateTdsDetails(msg)
+          self.updateTdsDetails(msg)
           self.amount = ''
           self.isPostWithdrawAmountLoading = false
         } catch (error) {

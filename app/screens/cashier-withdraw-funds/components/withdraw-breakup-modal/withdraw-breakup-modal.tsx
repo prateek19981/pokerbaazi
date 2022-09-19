@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { Fragment, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
@@ -57,32 +57,21 @@ export const WithdrawBreakupModal = (props: WithdrawBreakupModalProps) => {
             </CustomText>
           </View>
           <View style={styles.WithdrawBreakupContainer}>
-            {data.map(({ info, value, note }, index) => (
-              <>
-                <View key={index} style={styles.BreakupRowContainer}>
+            {data.map(({ info, value, note, description }, index) => (
+              <Fragment key={`info-${index}`}>
+                <View style={styles.BreakupRowContainer}>
                   {!!info && <CustomText style={styles.BreakupTitle}>{info}</CustomText>}
-                  {!!value && (
-                    <CustomText style={styles.BreakupValue}>
-                      {value ? '\u20B9' : ''}
-                      {value}
-                    </CustomText>
-                  )}
+                  {!!value && (<CustomText style={styles.BreakupValue}>{value ? '\u20B9' : ''}{value}</CustomText>)}
                 </View>
-                {note ? (
-                  <View style={styles.BreakupNoteContainer}>
-                    <CustomText style={styles.BreakupNote}>{note}</CustomText>
-                  </View>
-                ) : null}
-              </>
+                {description ? <CustomText style={styles.BreakupDescription}>{description}</CustomText> : null}
+                {note ? <CustomText style={styles.BreakupNote}>{note}</CustomText> : null}
+              </Fragment>
             ))}
           </View>
           <View style={styles.SeparatorView} />
           <View style={styles.NetAmountContainer}>
             <CustomText style={styles.NetPayAmount}>Net amount to be paid</CustomText>
-            <CustomText style={styles.NetPayAmount}>
-              {'\u20B9'}
-              {netPayAmount || 0}
-            </CustomText>
+            <CustomText style={styles.NetPayAmount}>{'\u20B9'}{netPayAmount || 0}</CustomText>
           </View>
           <CustomTouchableOpacity onPress={onConfirm} style={styles.ButtonContainer}>
             <CustomText style={styles.ButtonText}>{'PROCEED'}</CustomText>
