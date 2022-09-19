@@ -77,6 +77,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const onFoldPress = async () => {
+      if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+        play('buttonPressAof').then(() => {})
+      }
       if (actionData?.check) {
         commonModalRef.current?.show({
           message: translate('pokerTable.cardFoldingInfoMessage'),
@@ -98,18 +101,11 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const onAllIn = async () => {
+      if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+        play('buttonPressAof').then(() => {})
+      }
       hide()
       await table.c.gameAllInAction()
-    }
-
-    const onAofAllIn = async () => {
-      play('buttonPressAof').then(() => {})
-      onAllIn()
-    }
-
-    const onAofFold = async () => {
-      play('buttonPressAof').then(() => {})
-      onFoldPress()
     }
 
     const onPressInOut = useRef((type: "ALL-IN" | "FOLD", isPressed) => {
@@ -126,7 +122,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     const AoFActionButtons = () => (
       <Animated.View ref={actionsContainerRef} style={[styles.AofContainer, { opacity }]}>
-        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofFold} onPressIn={onPressInFold} onPressOut={onPressOutFold}>
+        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={onPressInFold} onPressOut={onPressOutFold}>
           <CustomImage
             ref={aofFoldButtonRef}
             resizeMode={'contain'}
@@ -134,7 +130,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
             style={[styles.ButtonCommonAof, styles.ButtonAofFold]}
           />
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofAllIn} onPressIn={onPressInAllin} onPressOut={onPressOutAllin}>
+        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={onPressInAllin} onPressOut={onPressOutAllin}>
           <CustomImage
             ref={aofAllinButtonRef}
             resizeMode={'contain'}
