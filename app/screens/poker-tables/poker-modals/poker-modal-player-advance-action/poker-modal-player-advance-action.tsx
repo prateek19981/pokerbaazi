@@ -8,7 +8,9 @@ import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance
 import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 import { GAME_TYPES } from '@constants'
-import { images } from '@utils'
+import { AudioPlayer, images, SoundType } from '@utils'
+import { config } from '@config'
+import { Sentry } from '@services'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -43,6 +45,16 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const [buttonsData, setButtonsData] = useState([])
   const [selectedKey, setSelectedKey] = useState(-1)
   const [zoomGameActions, setZoomGameActions] = useState([])
+
+  const play = useCallback(async (sound: SoundType, force = false) => {
+    try {
+      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+        await AudioPlayer.playSound(sound, force)
+      }
+    } catch (err) {
+      Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
+    }
+  }, [table])
 
   const hideAdvanceButton = useCallback(
     (show: boolean) => {
@@ -100,10 +112,12 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   }, [selectedKey])
 
   const onAofAllinPress = useCallback(() => {
+    play('buttonPressAof').then(() => {})
     advanceActionRequest(advanceOptions.ALL_IN)
   }, [selectedKey])
 
   const onAofFoldPress = useCallback(() => {
+    play('buttonPressAof').then(() => {})
     advanceActionRequest(advanceOptions.FOLD)
   }, [selectedKey])
 
