@@ -13,13 +13,13 @@ import { TourneyListItem } from '../tourney-list-item'
 import { CustomFlashList } from '../custom-flash-list'
 import { SngListCompact } from '../sng'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { TinyCarousel } from '../tiny-carousel'
 import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 
 import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
+import { TinySnapCarousel } from '../tiny-snap-carousel'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -183,7 +183,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const ListHeader = () => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return (
-        <TinyCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
+        <TinySnapCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
       )
     } else {
       return null
