@@ -113,5 +113,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ClaimDetailView: {
     margin: 20,
     zIndex: -1
-  } as ViewStyle
+  } as ViewStyle,
 })

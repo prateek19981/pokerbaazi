@@ -863,5 +863,10 @@ export const images = {
   'target_claim_bg': getSource(require('../../screens/personalised-targets/target-details/assets/claim-bg.png')),
   'app_theme_auto': getSource(require('../../screens/app-settings/app-settings-theme/assets/app-theme-auto.webp')),
   'app_theme_light': getSource(require('../../screens/app-settings/app-settings-theme/assets/app-theme-light.webp')),
-  'app_theme_dark': getSource(require('../../screens/app-settings/app-settings-theme/assets/app-theme-dark.webp'))
+  'app_theme_dark': getSource(require('../../screens/app-settings/app-settings-theme/assets/app-theme-dark.webp')),
+  'milestone_1': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-1.png')),
+  'milestone_2': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-2.png')),
+  'milestone_3': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-3.png')),
+  'milestone_4': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-4.png')),
+  'milestone_5': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-5.png')),
 }

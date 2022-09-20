@@ -3,8 +3,9 @@ import { View, Text } from 'react-native'
 
 import { CustomImage, CustomImageBackground } from '@components'
 import { addCommasToNumber, images } from '@utils'
-import {styles } from './expired-target-milestone-list.styles'
+import { styles } from './expired-target-milestone-list.styles'
 import { translate } from '@translate'
+import { getMilestoneSvg } from '../../../../target-details/components/milestone/get-milestone'
 
 export const ExpiredTargetMilestoneList = (props) => {
   const {
@@ -16,9 +17,7 @@ export const ExpiredTargetMilestoneList = (props) => {
   return (
         <CustomImageBackground resizeMode={'contain'} source={images['expired_target_milestone_bg']} style={styles.Container}>
             <View style={styles.MilestoneTagContainer}>
-                <Text style={styles.MilestoneText}>
-                    {milestoneId} MILESTONE
-                </Text>
+                {getMilestoneSvg(milestoneId, styles.Milestone)}
                 <Text style={styles.ExpiredText}>
                     EXPIRED
                 </Text>
