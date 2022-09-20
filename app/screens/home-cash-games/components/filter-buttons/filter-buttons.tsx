@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
-import { Animated, InteractionManager, ScrollView, View } from 'react-native'
+import { Animated, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedButton } from './animated-button'
@@ -118,15 +118,13 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     }
 
     Animated.parallel(animations).start(() => {
-      InteractionManager.runAfterInteractions(() => {
-        if (key === 'gameTypePlo' && gameTexas.value) {
-          filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })
-        } else if (key === 'gameTypeTexas' && gamePlo.value) {
-          filterDetails.applyFilter({ gameTypePlo: false, [key]: newValue })
-        } else {
-          filterDetails.applyFilter({ [key]: newValue })
-        }
-      })
+      if (key === 'gameTypePlo' && gameTexas.value) {
+        filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })
+      } else if (key === 'gameTypeTexas' && gamePlo.value) {
+        filterDetails.applyFilter({ gameTypePlo: false, [key]: newValue })
+      } else {
+        filterDetails.applyFilter({ [key]: newValue })
+      }
     })
   }
 

@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
 
@@ -74,12 +74,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      if (autoFocus) {
-        setTimeout(() => amountRef.current && amountRef.current.focus(), 600)
-      }
-    })
-    return () => task.cancel()
+    if (autoFocus) {
+      setTimeout(() => amountRef.current && amountRef.current.focus(), 600)
+    }
   }, [autoFocus])
 
   useEffect(() => {

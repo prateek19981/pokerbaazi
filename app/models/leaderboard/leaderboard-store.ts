@@ -231,11 +231,12 @@ export const LeaderboardModel = types
           params = overrideParams
         }
 
-        self.isErrorUserList = false
-        self.lastFilter = filter
-        if (self.selectedCashPromotion?.promotionType === 'lic' || self.selectedCashPromotion?.promotionType === 'cash' || self.selectedCashPromotion?.promotionType === 'cash_royale') {
+        // we also need to add 'cash' into params when there are overrideParams in case of cash game
+        if (gameType === "cash") {
           params.push('cash')
         }
+        self.isErrorUserList = false
+        self.lastFilter = filter
         const { msg } = yield Api.getLeaderboardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
         self.isLoadingUserList = false

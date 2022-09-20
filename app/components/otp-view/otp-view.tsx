@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useEffect, useState, useRef } from 'react'
-import { InteractionManager, Keyboard, View, ViewStyle } from 'react-native'
+import { Keyboard, View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -90,12 +90,9 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   }, [message])
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
-      if (autoFocussed && isFocused && otpInputRef.current) {
-        handleFocusInput()
-      }
-    })
-
+    if (autoFocussed && isFocused && otpInputRef.current) {
+      handleFocusInput()
+    }
   }, [isFocused])
 
   useEffect(() => {

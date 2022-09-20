@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { InteractionManager, View } from 'react-native'
+import { View } from 'react-native'
 
 import { LoadProgress } from '@components'
 import { useStores } from '@models'
@@ -36,15 +36,12 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   }, [tournaments])
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        await fetchTickets()
-        setIsLoading(false)
-      })()
-    })
+    (async () => {
+      setIsLoading(true)
+      await fetchTickets()
+      setIsLoading(false)
+    })()
     return () => {
-      task.cancel()
       store.UserTicketsStore.resetData()
       store.UserTicketsStore.clearRequests()
     }
