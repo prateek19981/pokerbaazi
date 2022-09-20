@@ -130,7 +130,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         <View style={styles.LottieContainer} >
           <LottieView style={styles.FileImage} source={require('../../assets/wallet-lottie.json')} autoPlay loop />
         </View>
-        <View>
+        <View style={styles.TotalWinningTextContainer}>
           <CustomText style={styles.TotalWinningText}>₹ {addCommasToNumber(totalEarnings)}</CustomText>
           <CustomText style={styles.TotalWinningFromText}>{totalEarnings ? `Winnings from ${transformDateTime(earningSince, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.MMM_YYYY)}` : ''}</CustomText>
         </View>

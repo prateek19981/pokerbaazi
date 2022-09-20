@@ -9,20 +9,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 30
+    marginTop: 10
   } as ViewStyle,
 
   LottieContainer: {
-    height: 83,
-    width: 83,
     alignItems: 'center',
     justifyContent: 'flex-end',
-    padding: 10
+    padding: 10,
   } as ViewStyle,
 
   FileImage: {
     height: 50,
     width: 50
+  } as ViewStyle,
+
+  TotalWinningTextContainer: {
+    marginLeft: 10,
   } as ViewStyle,
 
   TotalWinningText: {
