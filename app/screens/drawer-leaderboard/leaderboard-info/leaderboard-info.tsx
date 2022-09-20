@@ -380,7 +380,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       <ScreenHeader
         title={title || `${leaderboardTypeDetails?.name}`}
         rightComponent={getRightComponent()}
-        onBackButtonPress={onBackButtonPress}
+        onBackButtonPress={goBackRoute && onBackButtonPress}
       />
       {leaderboardTypeDetails && isLoading ? (
         <LoadProgress />
