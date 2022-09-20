@@ -192,13 +192,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const filterTypeDate = () => {
     const filterType = leaderboardTypeDetails?.filterType
+    setDatePickerType(filterType)
     switch (filterType) {
       case 'custom':
         setShow(true)
         break
       case 'date_time':
         showDatePicker()
-        setDatePickerType('date_time')
         break
       case 'date':
         showDatePicker()
@@ -300,7 +300,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     hideDatePicker()
     const dateSliced = date.toISOString()?.slice(0, 10) || ''
     setDate(dateSliced)
-    if (datePickerType === 'date_time') {
+    if (leaderboardTypeDetails?.filterType === 'date_time') {
       leaderboardTypeDetails?.intervals.length > 1 ? setShow(true) : selectionDone(0, dateSliced)
     } else {
       selectionDoneDateOnly(dateSliced)

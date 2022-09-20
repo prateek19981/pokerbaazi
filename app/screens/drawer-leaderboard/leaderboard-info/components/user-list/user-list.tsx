@@ -139,7 +139,6 @@ const UserListComponent = forwardRef(
     ]
 
     const listEmptyComponent = () => (
-      <View style={gameType === 'cash' ? styles.CashEmptyComponent : styles.TournamentEmptyComponent}>
         <GenericErrorLottie
           detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
           lottieSource={isActive ? images['image_is_live_in'] : images['image_leaderboard_not_started']}
@@ -158,7 +157,6 @@ const UserListComponent = forwardRef(
             navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
           }}
         />
-      </View>
     )
 
     const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 })
@@ -565,7 +563,7 @@ const UserListComponent = forwardRef(
         {data.length === 2 && gameType === 'cash' && <>{listEmptyComponent()}</>}
         {((gameType === 'cash' && data.length > 2) || gameType === 'tournament') && (
           <FlatList
-            viewabilityConfig={viewConfigRef.current}
+            // viewabilityConfig={viewConfigRef.current}
             onViewableItemsChanged={onViewRef.current}
             ref={ref}
             data={data}

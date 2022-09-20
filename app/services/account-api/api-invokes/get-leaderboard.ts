@@ -41,7 +41,7 @@ export class GetLeaderboard implements BaseApiHandler {
         startTime: item.start_time,
         endTime: item.end_time,
         isPodium: item.is_podium,
-        promotionLink: item.promotion_link,
+        promotionLink: item.promotion_link + "?type=app",
         updatedLbDate: item.update_leaderboard_start_date,
         userData: item?.user,
         stakesGroup: item?.stakes_group,

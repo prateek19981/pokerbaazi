@@ -220,11 +220,11 @@ export const LeaderboardModel = types
         let params: any[]
 
         if (gameType === "cash") {
-          const cashGame = self.cashListData.filter(game => game.id === self.selectedIndex)
-          params = self.getFilterUserParams(cashGame[0] || {}, filter)
+          const cashGame = self.cashListData.find(game => game.id === self.selectedIndex)
+          params = self.getFilterUserParams(cashGame || {}, filter)
         } else {
-          const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
-          params = self.getFilterUserParams(tournamentGame[0] || {}, filter)
+          const tournamentGame = self.tournamentData.find(game => game.id === self.selectedIndex)
+          params = self.getFilterUserParams(tournamentGame || {}, filter)
         }
 
         if (overrideParams) {

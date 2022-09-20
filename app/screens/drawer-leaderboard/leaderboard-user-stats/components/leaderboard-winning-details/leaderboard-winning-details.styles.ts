@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   WinningDetailsContainer: {
-    marginBottom: 35
+    marginBottom: 20
   },
   TotalWinningContainer: {
     flexDirection: 'row',
@@ -92,9 +92,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginHorizontal: 20,
-    marginVertical: 10,
+    marginVertical: 6,
     paddingHorizontal: 15,
-    paddingVertical: 20,
+    paddingVertical: 16,
   } as ViewStyle,
 
   ActiveBadgeContainer: {
@@ -103,7 +103,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 76,
     height: 16,
     left: -5,
-    top: 5
+    top: 2
   } as ViewStyle,
 
   ActiveBadge: {
@@ -123,18 +123,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeaderboardGroupItemTitleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    width: '75%',
   } as ViewStyle,
 
   LeaderboardGroupItemImage: {
-    width: 30,
-    height: 30,
-    marginEnd: 10,
+    width: 36,
+    height: 36,
+    marginEnd: 22,
   } as ImageStyle,
 
   LeaderboardGroupItemTitle: {
-    fontSize: 18,
+    fontSize: 17,
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.black,
+    flex: 1,
   } as TextStyle,
 
   LeaderboardGroupItemAmountContainer: {

@@ -3,11 +3,10 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FlatListContentContainer: {
-    flexGrow: 1,
     marginBottom: 10,
   } as ViewStyle,
 
-  CashEmptyComponent: { justifyContent: 'flex-start', flexGrow: 0.4 },
+  CashEmptyComponent: { justifyContent: 'flex-start' },
 
   TournamentEmptyComponent: { paddingVertical: 40 },
 

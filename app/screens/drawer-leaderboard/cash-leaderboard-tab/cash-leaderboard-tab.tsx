@@ -47,7 +47,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
       }}
     >
       <View style={styles.Row}>
-        <CustomImage source={{ uri: item.promotionIcon }} style={styles.PromotionIcon} />
+        <CustomImage source={{ uri: item.promotionIcon }} resizeMode={'contain'} style={styles.PromotionIcon} />
         <View style={styles.InfoBlock}>
           <CustomText style={styles.Heading} numberOfLines={1}>{item.promotionName}</CustomText>
           <CustomText style={styles.SubText} numberOfLines={2}>{item.promotionDesc}</CustomText>

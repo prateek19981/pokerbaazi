@@ -62,7 +62,7 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
     <CardView style={styles.LeaderboardGroupItemContainer} isTouchable={isActive} onPress={onPress}>
       <View style={styles.LeaderboardGroupItemTitleContainer}>
         <CustomImage style={styles.LeaderboardGroupItemImage} source={{ uri: imageSource }} />
-        <CustomText style={styles.LeaderboardGroupItemTitle}>{title}</CustomText>
+        <CustomText numberOfLines={2} style={styles.LeaderboardGroupItemTitle}>{title}</CustomText>
       </View>
       <View style={styles.LeaderboardGroupItemAmountContainer}>
         <View style={styles.LeaderboardGroupItemAmountSubContainer}>
