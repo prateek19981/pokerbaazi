@@ -45,9 +45,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green22,
     alignSelf: 'center',
     borderRadius: 4,
-    paddingVertical: 3,
+    paddingVertical: 10,
     paddingHorizontal: 20,
-    alignItems: 'center'
+    alignItems: 'center',
+    marginTop: 10,
   } as ViewStyle,
 
   WithdrawWinningText: {
@@ -91,12 +92,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LeaderboardGroupItemContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
     marginHorizontal: 20,
-    marginVertical: 6,
+    marginVertical: 4,
     paddingHorizontal: 15,
-    paddingVertical: 16,
+    height: 80,
+    flex: 1,
   } as ViewStyle,
 
   ActiveBadgeContainer: {
@@ -125,13 +126,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeaderboardGroupItemTitleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '75%',
+    justifyContent: 'center',
+    flex: 1,
+    paddingRight: 4,
   } as ViewStyle,
 
   LeaderboardGroupItemImage: {
     width: 36,
     height: 36,
-    marginEnd: 22,
+    marginRight: 6,
   } as ImageStyle,
 
   LeaderboardGroupItemTitle: {
@@ -151,13 +154,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LeaderboardGroupItemMoneyImage: {
-    width: 15,
-    height: 15,
-    marginEnd: 10,
+    width: 14,
+    height: 14,
+    marginRight: 4,
   } as ImageStyle,
 
   LeaderboardGroupItemAmount: {
-    fontSize: 18,
+    fontSize: 17,
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.black,
   } as TextStyle,

@@ -138,7 +138,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
       {
         totalEarnings ? (
           <CustomTouchableOpacity style={styles.WithdrawWinningButton} onPress={onWithdrawPress}>
-            <CustomText style={styles.WithdrawWinningText}>Withdraw winnings now</CustomText>
+            <CustomText style={styles.WithdrawWinningText}>Withdraw Winnings Now</CustomText>
             <Icon name={'more-arrow'} color={colors.palette.white} size={10}/>
           </CustomTouchableOpacity>
         ) : null

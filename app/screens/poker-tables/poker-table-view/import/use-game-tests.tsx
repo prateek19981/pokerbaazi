@@ -115,6 +115,15 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-tourney-message-show', gameState)
   }
 
+  const testLeaderboard = () => {
+    const gameState = {
+      paidPlaces: 20,
+      userRank: 1,
+      promotionName: 'Anniversary Cash Leaderboard',
+    }
+    table.c.fireAnimationEvent('table-details-show-leaderboard-data', gameState)
+  }
+
   const testPlayerShifting = () => {
     const params = {
       "seats": [
@@ -189,13 +198,14 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
 
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
-    table.c.fireAnimationEvent('table-shift-players', { roomId: 125221 })
+    // table.c.fireAnimationEvent('table-shift-players', { roomId: 125221 })
     // testTourneyWinner('refund')
     // testTableThemes()
     // testTabCards()
     // throwObjects()
     // testPlayerShifting()
     // testMaintenance()
+    testLeaderboard()
   }, [])
 
   const renderButtons = useCallback(() => {

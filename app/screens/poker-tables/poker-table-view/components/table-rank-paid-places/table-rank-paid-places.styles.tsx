@@ -8,11 +8,13 @@ export const styles = StyleSheet.create({
   },
 
   CashRoyaleBackground: {
-    marginTop: 6 * Device.tableScale,
-    height: 16 * Device.tableScale,
-    width: Device.screenWidth / 3.2,
+    marginTop: 4,
+    height: 16,
+    paddingHorizontal: 12,
+    borderRadius: 100,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.palette.black10,
   },
 
   promotionName: {

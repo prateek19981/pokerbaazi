@@ -267,6 +267,9 @@ export const LeaderboardModel = types
         yield self.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard, table?.gameId, gameBigBlind)
 
         const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
+        if (!cashPromotion) {
+          return
+        }
         self.updateCashPromotion(cashPromotion)
         self.setHeaderOnClick(groupId)
         self.updateCashListData(cashPromotion.leaderboardGroup)

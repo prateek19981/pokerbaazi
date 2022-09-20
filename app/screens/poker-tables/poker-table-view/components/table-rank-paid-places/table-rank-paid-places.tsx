@@ -41,9 +41,9 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
 
   return (
     <View style={styles.Center} ref={rankRef}>
-      <CustomImageBackground style={styles.CashRoyaleBackground} source={images['image_promotion_type_background']}>
+      <View style={styles.CashRoyaleBackground}>
         <CustomTextInput ref={promotionNameRef} style={styles.promotionName} editable={false} underlineColorAndroid={null} />
-      </CustomImageBackground>
+      </View>
       <View style={styles.RankAndTotalPaid}>
         <CustomTextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
         <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
