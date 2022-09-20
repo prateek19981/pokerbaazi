@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-09-20T11:56:24.349Z",
+    "version": "2.2.369+staging-prod.soft",
+    "changes": [
+      "Disabled animation on table opening/closing"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.369.apk"
+  },
+  {
     "time": "2022-09-20T10:57:25.304Z",
     "version": "2.2.368+staging-test.soft",
     "changes": [
