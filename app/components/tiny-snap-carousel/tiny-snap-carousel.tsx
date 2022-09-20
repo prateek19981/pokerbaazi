@@ -1,11 +1,10 @@
-import React, { memo, useState } from 'react'
+import React, { memo, useCallback, useRef, useState } from 'react'
 import { View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { CustomGradient } from '../custom-gradient'
 import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
 import { LeaderboardDailyWinningsCashList } from '../leaderboard-daily-winnings'
 
@@ -29,6 +28,24 @@ const LEADERBOARD_TYPE = [
   'LEADERBOARD_VIEW_ALL',
   'LEADERBOARD_WHAT',
 ]
+
+const LeaderboardView = (props: any) => {
+  const { styles, itemType } = props
+  return (
+    <View style={styles.LeaderboardView}>
+      <LeaderboardDailyWinningsCashList leaderboardType={itemType}/>
+    </View>
+  )
+}
+
+const Banner = (props: any) => {
+  const { styles, onItemPress, imageUri, height, width } = props
+  return (
+    <CustomTouchableOpacity onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
+      <CustomImage resizeMode={'cover'} source={{ uri: imageUri, isLocal: true }} style={[styles.BannerImage, { height, width }]} />
+    </CustomTouchableOpacity>
+  )
+}
 
 const TinySnapCarouselComponent: React.FunctionComponent<TinySnapCarouselProps> = (props) => {
   const navigation = useNavigation()
@@ -61,49 +78,25 @@ const TinySnapCarouselComponent: React.FunctionComponent<TinySnapCarouselProps> 
     ].concat(tournamentBanners)
   }
 
-  const renderTinyItem = ({ item }) => {
-    if (LEADERBOARD_TYPE.includes(item?.itemType)) {
-      return (
-        <View style={styles.LeaderboardView}>
-          <LeaderboardDailyWinningsCashList leaderboardType={item?.itemType}/>
-        </View>
+  const renderTinyItem = useRef(({ item }) => {
+
+    const onItemPress = () => {
+      deeplinkNavigate(navigation, item, store, 'BANNERS')
+      trackCustomEventFirebase(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
+        {
+          name: item.name || "",
+          buttonText: item.buttonText || "",
+          bannerType: from || ""
+        }
       )
     }
 
-    return (
-      <View style={styles.CardViewContainer}>
-        <View style={[styles.CardView, { height, width }]}>
-          <CustomGradient
-            colors={[colors.palette.greyBB, colors.palette.grey9E]}
-            style={[styles.CardViewGradient, { height, width }]}
-          />
-          {
-            item?.imageUri
-              ? <CustomTouchableOpacity
-                onPress={() => {
-                  deeplinkNavigate(navigation, item, store, 'BANNERS')
-                  trackCustomEventFirebase(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
-                    {
-                      name: item.name || "",
-                      buttonText: item.buttonText || "",
-                      bannerType: from || ""
-                    }
-                  )
-                }}
-                style={[styles.CardViewImage, { height, width }]}
-              >
-                <CustomImage
-                  resizeMode={'cover'}
-                  source={{ uri: item.imageUri }}
-                  style={[styles.CardViewImage, { height, width }]}
-                />
-              </CustomTouchableOpacity>
-              : null
-          }
-        </View>
-      </View>
-    )
-  }
+    if (LEADERBOARD_TYPE.includes(item?.itemType)) {
+      return <LeaderboardView styles={styles} itemType={item?.itemType}/>
+    }
+
+    return <Banner styles={styles} onItemPress={onItemPress} imageUri={item?.imageUri} height={height} width={width} />
+  }).current
 
   if (banners?.length) {
     return (
@@ -121,7 +114,6 @@ const TinySnapCarouselComponent: React.FunctionComponent<TinySnapCarouselProps> 
           inactiveSlideOpacity={1}
           inactiveSlideScale={0.85}
           loop={true}
-          activeSlideAlignment='start'
           vertical={false}
           onSnapToItem={(index) => setActiveSlide(index) }
         />

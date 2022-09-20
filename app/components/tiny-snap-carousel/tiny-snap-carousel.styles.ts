@@ -1,42 +1,10 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-
-  CardViewContainer: {
-    width: Device.windowWidth,
-    alignItems: 'center',
-    borderRadius: 8,
-  } as ViewStyle,
-
-  CardView: {
-    marginTop: 10,
-    marginBottom: 20,
-    borderRadius: 8,
-    alignItems: 'center',
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
 
   LeaderboardView: {
     marginTop: 10,
     marginBottom: 20,
-  } as ViewStyle,
-
-  CardViewImage: {
-    borderRadius: 8,
-    resizeMode: "center",
-    overflow: 'hidden',
-    position: 'absolute',
-    flex: 1,
-    zIndex: 200,
-  } as ImageStyle,
-
-  CardViewGradient: {
-    borderRadius: 8,
-    resizeMode: "center",
-    position: 'absolute',
-    flex: 1,
-    zIndex: 100,
   } as ViewStyle,
 
   Dot: {
@@ -48,8 +16,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PaginationContainerStyle: {
-    marginTop: -8,
+    marginTop: 8,
     paddingVertical: 0,
-  } as ViewStyle
+  } as ViewStyle,
+
+  BannerContainer: {
+    marginHorizontal: 20,
+    borderRadius: 8,
+    overflow: 'hidden',
+    marginTop: 10,
+  } as ViewStyle,
+
+  BannerImage: {
+    backgroundColor: colors.palette.greyBB,
+    borderRadius: 8,
+    resizeMode: "center",
+    overflow: 'hidden',
+    flex: 1,
+  } as ImageStyle,
 
 })

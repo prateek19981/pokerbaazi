@@ -13,7 +13,7 @@ import {
   CustomTouchableOpacity,
   CustomText,
 } from '@components'
-import { AppHaptics, images } from '@utils'
+import { images } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -85,20 +85,12 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const [isLoading, setIsLoading] = useState(true)
   const [showAllFilters, setShowAllFilters] = useState(false)
 
-  const unsubscribeVibration = useRef(null)
-
-  const fetchTourneyList = useRef(async() => {
-    if (!isRefreshing) setIsLoading(true)
-    await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
-    if (isLoading) setIsLoading(false)
-  }).current
-
-  const getTourneyList = useRef(async () => {
-    try {
-      setRefreshing(true)
-      await fetchTourneyList()
-    } finally {
-      setRefreshing(false)
+  const fetchTourneyList = useRef(async (isRefreshing = false) => {
+    const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
+    loaderSetter(true)
+    const isSuccess = await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
+    if (isSuccess) {
+      loaderSetter(false)
     }
   }).current
 
@@ -124,6 +116,10 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     navigation.navigate('LobbyNavigator')
   }).current
 
+  const onTourneyRefresh = useRef(() => {
+    fetchTourneyList(true)
+  }).current
+
   useEffect(() => {
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
@@ -142,24 +138,19 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
 
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
-      InteractionManager.runAfterInteractions(async () => {
-        await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
-        setIsLoading(false)
-        unsubscribeVibration.current = props.navigation.addListener('tabPress', () => {
-          store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-        })
-      })
+      fetchTourneyList(false)
     }
   }, [store.isLobbyConnected]))
 
   useEffect(() => {
-    (async () => { if (store.isLobbyConnected) { await getTourneyList() } })()
+    if (store.isLobbyConnected) {
+      fetchTourneyList(false)
+    }
   }, [store.isLobbyConnected])
 
   useEffect(() => {
     return () => {
       store.HomeTourneysListStore.clearList()
-      unsubscribeVibration.current && unsubscribeVibration.current()
     }
   }, [])
 
@@ -238,7 +229,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                   <TourneyList
                     tabFocused={props.navigation.isFocused()}
                     tourneyList={tab.list}
-                    onRefresh={getTourneyList}
+                    onRefresh={onTourneyRefresh}
                     isRefreshing={isRefreshing}
                     isPlaceholderVisible={isLoading}
                     banners={store?.AppConfigStore?.tournamentList}

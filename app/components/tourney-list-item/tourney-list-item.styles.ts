@@ -6,7 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     marginHorizontal: 16,
     marginVertical: 8,
-    height: 86.7,
+    height: 87,
     backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
