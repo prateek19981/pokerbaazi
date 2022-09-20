@@ -647,7 +647,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const show = useRef(() => {
     store.CashierStore.getCashierData(false, false)
     const activeTable = store.PokerTables.activeTable
-    if (activeTable.c.gameState) {
+    if (activeTable?.c.gameState) {
       setGameState(activeTable.c.gameState)
     }
     setVisible(true)

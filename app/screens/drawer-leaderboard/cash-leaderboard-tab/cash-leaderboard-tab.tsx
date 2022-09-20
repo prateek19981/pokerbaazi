@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { FlatList, InteractionManager, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -26,17 +26,13 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
   const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-        setIsLoading(false)
-      })()
-    })
-    return () => {
-      task.cancel()
-    }
+    (async () => {
+      setIsLoading(true)
+      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+      setIsLoading(false)
+    })()
   }, [])
+
   const renderItem = ({ item }) => (
     <CardView
       style={styles.CardContainer}

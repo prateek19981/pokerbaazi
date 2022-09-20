@@ -58,11 +58,11 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
   const isTableFocused = currentRouteName?.startsWith('table-')
-  const { isZoomBuyInOpen } = store.PokerTables
+  const { isZoomBuyInOpen, isAofBuyInOpen } = store.PokerTables
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
   const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)
-  const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen
+  const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen && !isAofBuyInOpen
 
   const openGameTables = useCallback(() => {
     navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })

@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
-import { FlatList, InteractionManager, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { get } from 'lodash'
@@ -92,11 +92,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     if (goBackRoute) {
       navigation.navigate(goBackRoute, { disableAnimation: true })
     }
-    InteractionManager.runAfterInteractions(() => {
-      (() => {
-        navigation.goBack()
-      })()
-    })
+    (() => {
+      navigation.goBack()
+    })()
   }
 
   const initialFilter = () => {
@@ -164,17 +162,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     })
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        const filter: any = initialFilter()
-        await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
-        setIsLoading(false)
-      })()
-    })
+    (async () => {
+      setIsLoading(true)
+      const filter: any = initialFilter()
+      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
+      setIsLoading(false)
+    })()
 
     return () => {
-      task.cancel()
       store.LeaderboardStore.resetLeaderboardUser()
     }
   }, [])

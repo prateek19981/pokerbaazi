@@ -67,6 +67,10 @@ export const HomeTourneyListModel = types
       self.list = []
     },
 
+    clearSelectedTourneyFilter: () => {
+      self.filterDetails.resetFilter()
+    },
+
     clearRegisteredTourneyList: () => {
       self.registeredTourneyList = []
     },

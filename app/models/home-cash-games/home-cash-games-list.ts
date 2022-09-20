@@ -58,6 +58,10 @@ export const HomeCashGamesGroupsListModel = types
       self.list = []
       self.zoomList = []
     },
+    clearSelectedCashGameFilters: () => {
+      self.filterDetails.resetFilter()
+      self.zoomFilterDetails.resetFilter()
+    },
     setOpenSelectedTable: function(data) {
       self.openSelectedTable = data
     },

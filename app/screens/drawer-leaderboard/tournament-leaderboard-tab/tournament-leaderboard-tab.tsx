@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { InteractionManager, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { LoadProgress, TinyCarousel } from '@components'
@@ -32,16 +32,11 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
   const banners = leaderboardTournamentListBanners
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.TournamentLeaderboard)
-        setIsLoading(false)
-      })()
-    })
-    return () => {
-      task.cancel()
-    }
+    (async () => {
+      setIsLoading(true)
+      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.TournamentLeaderboard)
+      setIsLoading(false)
+    })()
   }, [])
 
   return (

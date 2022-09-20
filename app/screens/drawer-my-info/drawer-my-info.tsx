@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, TouchableWithoutFeedback, View } from 'react-native'
+import { ScrollView, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import {
@@ -383,17 +383,14 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }, [isUsernameChangeAllowed])
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoadingProfileDetails(true)
-        await store.ChangePasswordStore.getPasswordStatus()
-        await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-        await store.UserStore.getKycRemainingSteps()
-        setIsLoadingProfileDetails(false)
-      })()
-    })
+    (async () => {
+      setIsLoadingProfileDetails(true)
+      await store.ChangePasswordStore.getPasswordStatus()
+      await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+      await store.UserStore.getKycRemainingSteps()
+      setIsLoadingProfileDetails(false)
+    })()
     return () => {
-      task.cancel()
       store.ChangePasswordStore.resetData()
     }
   }, [])
