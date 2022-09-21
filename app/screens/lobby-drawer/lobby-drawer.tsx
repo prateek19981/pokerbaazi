@@ -60,7 +60,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               {userNickname}
             </CustomText>
             {
-              !isUsernameChangeAllowed
+              isUsernameChangeAllowed
                 ? <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
                   <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
                     Edit Username
