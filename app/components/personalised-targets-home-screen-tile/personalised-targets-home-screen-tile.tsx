@@ -15,8 +15,6 @@ export const PersonalisedTargetsHomeScreenTile = observer(() => {
   const store = useStores()
   const { personalisedTargets = {} } = store.UserStore
   const { activeTargets = [] } = personalisedTargets
-  console.log("activeTargets", activeTargets)
-
   const listKeyExtractor = useRef((item, index) => `RenderKey-${index}`).current
 
   const renderItem = useRef(({ item }) => (

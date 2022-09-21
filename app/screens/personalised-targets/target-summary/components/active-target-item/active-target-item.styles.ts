@@ -126,11 +126,11 @@ export const styles = StyleSheet.create({
         paddingRight: 8
     },
     PrizeIcon: {
-        width: 36,
-        height: 26
+        width: 30,
+        height: 20
     },
     PrizeText: {
-        fontSize: 20,
+        fontSize: 16,
         lineHeight: 24,
         color: colors.palette.white,
         fontFamily: fonts.semibold,

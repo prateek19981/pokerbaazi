@@ -41,11 +41,11 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   }
 
   const getHomeTileData = () => {
-    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
-    const getNextMilestoneData: any = totalEligibleCoins >= 0 ? activeMilestone || milestones[milestones.length - 1] : null
+    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []    
+    const getNextMilestoneData: any = totalEligibleCoins ? milestones.find(item => item.coins > totalEligibleCoins) || milestones[milestones.length - 1] : milestones?.[0] || null
     if (getNextMilestoneData?.coins >= 0) {
       const { coins = 0, prizes = {} } = getNextMilestoneData
-      tempMilestoneProgress = coins ? (100 * totalEligibleCoins) / coins : 0
+      tempMilestoneProgress =coins ? (100 * totalEligibleCoins)/coins : 0
       tempCoinsLeftToEarn = coins - totalEligibleCoins
       tempPrizes = prizes['type'] ? [prizes] : Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
     }
@@ -86,7 +86,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'contain'} />
             <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value)} `}
-              <Text style={styles.TargetText} >{translate("personalisedTarget.commission")}</Text>
+              <Text style={styles.TargetText} >{translate("personalisedTarget.comission")}</Text>
             </Text>
           </View>
         )

@@ -73,7 +73,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                             <View style={styles.TargetCoinContainer}>
                                 <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
                                 <Text style={styles.TargetText}>
-                                    {fixedToDecimal(addCommasToNumber(eligibleCoins), 2, true)}
+                                    {addCommasToNumber(fixedToDecimal(eligibleCoins, 2 , true))}
                                 </Text>
                             </View>
                             <View style={styles.ClaimContainer}>
