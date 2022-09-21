@@ -610,7 +610,6 @@ export const styles = StyleSheet.create({
 
   TournamentNameText: {
     color: colors.palette.white,
-    width: '100%',
     fontSize: 14,
   } as TextStyle,
 

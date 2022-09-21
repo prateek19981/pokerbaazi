@@ -406,9 +406,12 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             item.ref.current.setNativeProps({ display: 'none' })
           })
           topScores.forEach((topScore, topScoreIndex) => {
+            const tournamentName = String(topScore?.tournamentName)?.length > 28
+              ? String(topScore?.tournamentName || '')?.split('').splice(0, 25).join('') + '...'
+              : String(topScore?.tournamentName || '')
             const tournamentTopScore = [
-              topScore?.tournamentName.toString() || '',
-              topScore?.rank.toString() || '',
+              tournamentName,
+              String(topScore?.rank || ''),
               topScore?.date ? formatDate(topScore?.date, DATE_FORMAT.Do_MMM_YYYY) : '',
               topScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(topScore?.prize || 0, true, false, true).toString(),
               topScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
@@ -432,9 +435,12 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             item.ref.current.setNativeProps({ display: 'none' })
           })
           recentActivities.forEach((recentScore, recentScoreIndex) => {
+            const tournamentName = String(recentScore?.tournamentName)?.length > 28
+              ? String(recentScore?.tournamentName || '')?.split('').splice(0, 25).join('') + '...'
+              : String(recentScore?.tournamentName || '')
             const tournamentRecentScore = [
-              recentScore?.tournamentName.toString() || '',
-              recentScore?.rank.toString() || '',
+              tournamentName,
+              String(recentScore?.rank || ''),
               recentScore?.date ? formatDate(recentScore?.date, DATE_FORMAT.Do_MMM_YYYY) : '',
               recentScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(recentScore?.prize || 0, true, false, true).toString(),
               recentScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
