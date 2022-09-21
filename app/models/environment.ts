@@ -76,8 +76,8 @@ export class Environment {
   }
 
   async setup(rootStore: RootStore) {
-    if (__DEV__)
-      await this.reactotron.setup(rootStore)
+    // if (__DEV__)
+    //   await this.reactotron.setup(rootStore)
   }
 
 }
