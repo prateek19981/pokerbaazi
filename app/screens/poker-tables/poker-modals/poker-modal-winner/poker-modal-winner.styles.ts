@@ -14,6 +14,7 @@ export const styles = StyleSheet.create({
 
   ModalContentContainer: {
     height: Device.screenHeight,
+    paddingBottom: 100,
     width: '100%',
     justifyContent: 'center',
     marginTop: MARGIN_TOP
