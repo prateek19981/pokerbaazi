@@ -10,7 +10,7 @@ import { View } from 'react-native'
 
 interface CustomShimmerPlaceholderProps {
   style?: any
-  shimmerColors?: number[]
+  shimmerColors?: string[]
   count?: number
   containerStyle?: any
   isInteraction?: boolean

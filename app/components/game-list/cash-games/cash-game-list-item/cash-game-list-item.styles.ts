@@ -137,7 +137,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 16,
     width: 30,
     marginVertical: 8,
-    borderRadius: 4,
+    borderRadius: 100,
   } as ViewStyle,
 
   ContentValueTag: {

@@ -14,6 +14,9 @@ import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
+const darkShimmerColors = [colors.palette.black45, colors.palette.black11, colors.palette.black45]
+const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
+
 const getBlindsText = (item) => {
   if (item) {
     const smallBlindText = convertNumberToCommasKLC(item.smallBlind || 1, true, false, false, false)
@@ -25,9 +28,10 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false } = props
+  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false } = props
   const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
   const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
+  const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
   if (type === 'big-label') {
     return (
       <View style={containerStyle}>
@@ -45,7 +49,7 @@ const DataItem = (props:any) => {
           {
             !isDataLoading
               ? <CustomText style={styles.ContentValue}>{value}</CustomText>
-              : <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} count={1} />
+              : <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
           }
           {
             showActiveTableBadge
@@ -210,7 +214,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
 
           <View style={styles.ContentContainer}>
-            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} />) }
+            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
           </View>
 
         </View>
