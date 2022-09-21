@@ -6,7 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white, // Should match the color of StausBar icons
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white, // Should match the color of StatusBar icons
   } as ViewStyle,
 
   Divider: {
@@ -14,11 +14,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   UserInfoContainer: {
+    paddingTop: Device.statusBarHeight + 10,
+    paddingBottom: 10,
+    backgroundColor: colors.palette.black00,
+  } as ViewStyle,
+
+  UserInfoContainerTouchable: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 22 + Device.insetTop,
-    paddingBottom: 18,
-    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   AvatarImage: {
