@@ -52,13 +52,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NextButtonDisabledContainer: {
-    borderRadius: 5,
-    height: 50,
     backgroundColor: colors.palette.grayE3,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 0,
-    width: '100%'
   } as ViewStyle,
 
   SubmitText: {
@@ -68,14 +62,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   SubmitTextDisabled: {
-    fontSize: 16,
     color: colors.palette.greyA8,
-    fontFamily: fonts.regular,
   } as TextStyle,
 
   NoteTextView: {
     flexDirection: 'row',
-    // marginHorizontal: 47,
     marginTop: 24,
     justifyContent: 'center',
     alignSelf: 'center',

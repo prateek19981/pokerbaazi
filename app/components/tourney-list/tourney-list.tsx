@@ -13,13 +13,13 @@ import { TourneyListItem } from '../tourney-list-item'
 import { CustomFlashList } from '../custom-flash-list'
 import { SngListCompact } from '../sng'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { TinyCarousel } from '../tiny-carousel'
 import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 
 import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
+import { TinySnapCarousel } from '../tiny-snap-carousel'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -126,13 +126,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
-    const { sitAndGoConfig } = store.AppStaticConfigStore
-    if (
-      (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
-      (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
-    ) {
-      const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
-      mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+    if (tourneyList?.length) {
+      const { sitAndGoConfig } = store.AppStaticConfigStore
+      if (
+        (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
+        (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
+      ) {
+        const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
+        mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+      }
     }
 
     return mergedData
@@ -180,15 +182,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
   }).current
 
-  const ListHeader = () => {
+  const ListHeader = useMemo(() => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return (
-        <TinyCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
+        <TinySnapCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
       )
     } else {
       return null
     }
-  }
+  }, [])
 
   const renderItem = ({ item }) => {
     if (item.itemType === -1) {
@@ -216,13 +218,14 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
+        estimatedItemSize={87}
         renderItem={renderItem}
         isRefreshing={isRefreshing}
         onRefresh={onRefresh}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-        ListHeaderComponent={() => (<ListHeader/>)}
+        ListHeaderComponent={ListHeader as any}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />

@@ -162,7 +162,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
 
   return (
     <CustomImageBackground style={styles.Container} source={images.image_leaderboard_stats_background}>
-      <ScreenHeader title={'My leaderboard winnings'}/>
+      <ScreenHeader title={'My Leaderboard Winnings'}/>
       <FlatList
         keyExtractor={(_, index) => `ledger-item-${index}`}
         stickyHeaderIndices={[1]}

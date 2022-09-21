@@ -81,21 +81,20 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
       smallBlind: cashGamesItem.smallBlind
     }
     const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
-    if (list.length) {
-      const realCashGamesItem = list.find(item => {
-        return (
-          (item.gameId === cashGamesItem.gameType) &&
-          (item.smallBlind === cashGamesItem.smallBlind) &&
-          (item.bigBlind === cashGamesItem.bigBlind)
-        )
-      })
-      if (realCashGamesItem) {
-        recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
-        recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
-      } else {
-        recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
-        recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
-      }
+
+    const realCashGamesItem = list?.find(item => {
+      return (
+        (item.gameId === cashGamesItem.gameType) &&
+        (item.smallBlind === cashGamesItem.smallBlind) &&
+        (item.bigBlind === cashGamesItem.bigBlind)
+      )
+    })
+    if (realCashGamesItem) {
+      recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
+      recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
+    } else {
+      recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
+      recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
     }
 
     recentlyPlayedCache[cacheKey] = recentlyPlayedItem

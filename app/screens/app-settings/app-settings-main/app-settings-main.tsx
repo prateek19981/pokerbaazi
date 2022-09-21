@@ -216,16 +216,14 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       </ScrollView>
       {
         userNickname && Device.isFull ? (
-          <CardView style={styles.NeedHelpContainer}>
-            <CustomTouchableOpacity
-              hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
-              style={styles.NeedHelp}
-              onPress={openChatBot}
-            >
-              <Icon name={'more-help'} size={18} color={colors.palette.white} />
-              <CustomText style={styles.LabelNeedHelp}>Chat with us</CustomText>
-            </CustomTouchableOpacity>
-          </CardView>
+          <CustomTouchableOpacity
+            hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+            style={[styles.NeedHelp, styles.NeedHelpContainer]}
+            onPress={openChatBot}
+          >
+            <Icon name={'more-help'} size={14} color={colors.palette.white} />
+            <CustomText style={styles.LabelNeedHelp}>Chat with us</CustomText>
+          </CustomTouchableOpacity>
         ) : null
       }
     </View>

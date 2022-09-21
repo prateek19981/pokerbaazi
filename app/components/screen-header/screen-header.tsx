@@ -116,7 +116,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   )
 
   const getCenterComponent = () => (
-    <CustomTouchableOpacity disabled={Device.isFree}
+    <CustomTouchableOpacity disabled={!Device.isFull}
       style={styles.CenterContainer}
       onPress={() => {
         AudioPlayer.playClickSound()

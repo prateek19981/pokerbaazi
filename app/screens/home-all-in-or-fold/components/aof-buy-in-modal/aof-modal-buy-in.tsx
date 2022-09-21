@@ -289,7 +289,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
   }).current
 
   const show = useRef(async (data) => {
-    store.PokerTables.setZoomBuyInOpen(true)
+    store.PokerTables.setAofBuyInOpen(true)
     buyInEnabledRef.current = true
     aofGameSelected.current = data
     showModalLoader()
@@ -312,7 +312,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
   const hide = useRef((handleModal = true) => {
     Keyboard.dismiss()
     aofGameBuyIn.current?.hide()
-    store.PokerTables.setZoomBuyInOpen(false)
+    store.PokerTables.setAofBuyInOpen(false)
     const openedLobbyTables = store.PokerTables.openTables.find(table => table?.lobbyRoomName === aofGameSelected.current?.roomName) ?? false
     handleModal && !openedLobbyTables && store.PokerTables.leaveZoomLobby()
     hideLoader()

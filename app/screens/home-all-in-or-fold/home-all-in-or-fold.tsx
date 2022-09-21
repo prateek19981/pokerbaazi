@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { InteractionManager, View } from 'react-native'
-import { CommonActions, useNavigation } from '@react-navigation/native'
+import { View } from 'react-native'
+import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { GenericErrorLottie, ScreenHeader, AofGameList } from '@components'
@@ -12,7 +12,6 @@ import { images, parseBool } from '@utils'
 import { makeStyles } from './home-all-in-or-fold.styles'
 import { GAME_LIST_TYPE } from '@constants'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
-import { HomeAofGamesItemModal } from '../home-all-in-or-fold-item-modal/home-aof-games-item-modal'
 import { AOFModalBuyIn } from './components/aof-buy-in-modal/aof-modal-buy-in'
 
 export interface HomeAllInOrFoldProps {
@@ -33,6 +32,7 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
   const [isFetchingData, setFetchingData] = useState(true)
   const applyFilters = parseBool(route?.params?.applyFilters || false)
   const aofModal = useRef(null)
+  const isFocused = useIsFocused()
 
   const applyInitialFilters = () => {
     if (applyFilters) {
@@ -75,13 +75,11 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
 
   useEffect(() => {
     if (store.PokerTables.isFocused && route?.params?.from !== 'PokerTable') {
-      InteractionManager.runAfterInteractions(() => {
-        // For preventing crash when opening table using active badge in android
-        // setTimeout(() => {
-        //   const popAction = StackActions.pop(1)
-        //   navigation.dispatch(popAction)
-        // }, 200)
-      })
+      // For preventing crash when opening table using active badge in android
+      // setTimeout(() => {
+      //   const popAction = StackActions.pop(1)
+      //   navigation.dispatch(popAction)
+      // }, 200)
     } else {
       navigation.setParams({ from: null } as never)
     }
@@ -97,6 +95,12 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
       store.HomeAllInOrFoldListStore.clearList()
     }
   }, [])
+
+  useEffect(() => {
+    if (!isFocused) {
+      aofModal.current.hide(false)
+    }
+  }, [isFocused])
 
   return (
     <View style={styles.Container}>

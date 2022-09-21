@@ -106,7 +106,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ShimmerPlaceholderContainer: {
-    marginHorizontal: 20
+    position: 'absolute',
+    backgroundColor: colors.screenBackgroundColorHigh,
+    paddingHorizontal: 20
   } as ViewStyle,
 
   ShimmerPlaceholder: {

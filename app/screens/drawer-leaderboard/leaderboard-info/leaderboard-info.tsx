@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
-import { FlatList, InteractionManager, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { get } from 'lodash'
@@ -92,11 +92,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     if (goBackRoute) {
       navigation.navigate(goBackRoute, { disableAnimation: true })
     }
-    InteractionManager.runAfterInteractions(() => {
-      (() => {
-        navigation.goBack()
-      })()
-    })
+    (() => {
+      navigation.goBack()
+    })()
   }
 
   const initialFilter = () => {
@@ -164,17 +162,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     })
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        const filter: any = initialFilter()
-        await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
-        setIsLoading(false)
-      })()
-    })
+    (async () => {
+      setIsLoading(true)
+      const filter: any = initialFilter()
+      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
+      setIsLoading(false)
+    })()
 
     return () => {
-      task.cancel()
       store.LeaderboardStore.resetLeaderboardUser()
     }
   }, [])
@@ -197,13 +192,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const filterTypeDate = () => {
     const filterType = leaderboardTypeDetails?.filterType
+    setDatePickerType(filterType)
     switch (filterType) {
       case 'custom':
         setShow(true)
         break
       case 'date_time':
         showDatePicker()
-        setDatePickerType('date_time')
         break
       case 'date':
         showDatePicker()
@@ -305,7 +300,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     hideDatePicker()
     const dateSliced = date.toISOString()?.slice(0, 10) || ''
     setDate(dateSliced)
-    if (datePickerType === 'date_time') {
+    if (leaderboardTypeDetails?.filterType === 'date_time') {
       leaderboardTypeDetails?.intervals.length > 1 ? setShow(true) : selectionDone(0, dateSliced)
     } else {
       selectionDoneDateOnly(dateSliced)

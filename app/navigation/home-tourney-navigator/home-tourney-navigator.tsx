@@ -20,7 +20,7 @@ export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorP
 
   return (
     <Tab.Navigator
-      screenOptions={{ lazy: true }}
+      screenOptions={{ lazy: false }}
       initialLayout={{ width, height: 100 }}
       tabBar={props => <Tabs {...props} onViewAllFiltersPress={onViewAllFiltersPress}/>}
       initialRouteName={tab}

@@ -74,7 +74,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
       <Divider style={styles.Divider} />
 
-      <ScrollView {...props}>
+      <ScrollView showsVerticalScrollIndicator={false} {...props}>
 
             <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={() => onPressNavigateToScreen('TargetSummary', { goBackRoute: null })}>
               <CustomImageBackground source={images['image_personalised_target']} resizeMode={'contain'} style={styles.PersonalisedTileBackground} >

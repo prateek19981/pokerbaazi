@@ -1,12 +1,21 @@
 import React, { useEffect, useState } from 'react'
-import { FlatList, InteractionManager, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, LoadProgress, TinyCarousel, LeaderboardDailyWinnings, CustomText } from '@components'
+import {
+  CardView,
+  CustomImage,
+  LoadProgress,
+  TinyCarousel,
+  LeaderboardDailyWinnings,
+  CustomText,
+  IconHeader,
+  CustomTouchableOpacity,
+} from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
-import { LeaderboardGameType } from '@constants'
+import { GAME_LIST_TYPE, LeaderboardGameType } from '@constants'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './cash-leaderboard-tab.styles'
@@ -26,17 +35,13 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
   const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-        setIsLoading(false)
-      })()
-    })
-    return () => {
-      task.cancel()
-    }
+    (async () => {
+      setIsLoading(true)
+      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+      setIsLoading(false)
+    })()
   }, [])
+
   const renderItem = ({ item }) => (
     <CardView
       style={styles.CardContainer}
@@ -51,9 +56,9 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
       }}
     >
       <View style={styles.Row}>
-        <CustomImage source={{ uri: item.promotionIcon }} style={styles.PromotionIcon} />
+        <CustomImage source={{ uri: item.promotionIcon }} resizeMode={'contain'} style={styles.PromotionIcon} />
         <View style={styles.InfoBlock}>
-          <CustomText style={styles.Heading} numberOfLines={1}>{item.promotionName}</CustomText>
+          <CustomText style={styles.Heading} numberOfLines={2}>{item.promotionName}</CustomText>
           <CustomText style={styles.SubText} numberOfLines={2}>{item.promotionDesc}</CustomText>
           <View style={styles.CashItemContainer}>
             <CustomImage source={images['image_small_cup_icon']} style={styles.SmallCup} resizeMode={'contain'} />
@@ -90,6 +95,10 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
               <LeaderboardDailyWinnings type={'leaderboard'}/>
             </View>
             <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
+            <CustomTouchableOpacity style={styles.StickyFooterContainer} onPress={() => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: null, })}>
+              <CustomText style={styles.StickyFooterText}>Cash Games</CustomText>
+              <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
+            </CustomTouchableOpacity>
           </>
         )}
       </View>

@@ -21,7 +21,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
   const navigation = useNavigation()
   const {
     containerStyle,
-    width = Device.screenWidth - 54,
+    width = Device.screenWidth,
     source = 'HOME_TILE',
     lastButtonTitle = 'HEAD OVER TO THE PRACTICE TABLES',
   } = props

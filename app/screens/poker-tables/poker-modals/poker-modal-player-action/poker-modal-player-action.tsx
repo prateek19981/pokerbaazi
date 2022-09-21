@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 
 import { Button, CustomImage, CustomTouchableOpacity } from '@components'
@@ -8,8 +8,10 @@ import { useStores } from '@models'
 import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { images } from '@utils'
+import { AudioPlayer, images, SoundType } from '@utils'
 import { LOBBY_ID } from '@constants'
+import { config } from '@config'
+import { Sentry } from '@services'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -54,6 +56,16 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
+    const play = useCallback(async (sound: SoundType, force = false) => {
+      try {
+        if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+          await AudioPlayer.playSound(sound, force)
+        }
+      } catch (err) {
+        Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
+      }
+    }, [table])
+
     const fold = async () => {
       commonModalRef.current?.hide()
       hide()
@@ -65,6 +77,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const onFoldPress = async () => {
+      if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+        play('buttonPressAof').then(() => {})
+      }
       if (actionData?.check) {
         commonModalRef.current?.show({
           message: translate('pokerTable.cardFoldingInfoMessage'),
@@ -86,6 +101,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const onAllIn = async () => {
+      if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+        play('buttonPressAof').then(() => {})
+      }
       hide()
       await table.c.gameAllInAction()
     }

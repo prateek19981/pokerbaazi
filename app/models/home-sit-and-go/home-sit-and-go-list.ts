@@ -28,6 +28,10 @@ export const HomeSitAndGoListModel = types
       self.list = []
     },
 
+    clearSelectedSngFilters: () => {
+      self.filterDetails.resetFilter()
+    },
+
     setHomeList: list => {
       self.homeList = list
     },

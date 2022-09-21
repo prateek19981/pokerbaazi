@@ -67,32 +67,32 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
   }
 
   const LoaderComponent = () => (
-    loaderComponent || <LoadProgress visible />
+    loaderComponent || <LoadProgress absoluteCenter={true} visible />
   )
 
   return (
-      <>
-         {isLoading
-           ? <LoaderComponent />
-           : <View style={{ height: listHeight, width: listWidth }}>
-               <FlashList
-                  refreshing={isRefreshing}
-                  data={data}
-                  renderItem={renderItem}
-                  onRefresh={onRefresh}
-                  estimatedItemSize={estimatedItemSize}
-                  ListEmptyComponent={renderEmptyComponent}
-                  keyExtractor={keyExtractor}
-                  ListFooterComponent={renderFooterComponent}
-                  ListHeaderComponent={ListHeaderComponent}
-                  ItemSeparatorComponent={ItemSeparatorComponent}
-                  contentContainerStyle={contentContainerStyle}
-                  onEndReached={onEndReached}
-                  onEndReachedThreshold={onEndReachedThreshold}
-               />
-            </View>
-         }
-      </>
+    <>
+      <View style={{ height: listHeight, width: listWidth }}>
+        <FlashList
+          refreshing={isRefreshing}
+          data={data}
+          renderItem={renderItem}
+          onRefresh={onRefresh}
+          estimatedItemSize={estimatedItemSize}
+          ListEmptyComponent={isLoading ? null : renderEmptyComponent}
+          keyExtractor={keyExtractor}
+          ListFooterComponent={renderFooterComponent}
+          ListHeaderComponent={ListHeaderComponent}
+          ItemSeparatorComponent={ItemSeparatorComponent}
+          contentContainerStyle={contentContainerStyle}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={onEndReachedThreshold}
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
+      {isLoading ? <LoaderComponent /> : null}
+    </>
   )
 
 })

@@ -28,7 +28,14 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       currentWeekEarnings: 0,
       currentMonthEarnings: 0,
       earningSince: '',
-      promotionEarnings: { cashSmash: null, lic: null, cashRoyale: null },
+      promotionEarnings: { cashAnniversary: null, cashSmash: null, lic: null, cashRoyale: null },
+    }
+
+    const promotionWiseEarningPresets = {
+      'cash_anniversary': 'cashAnniversary',
+      'cash_royale': 'cashRoyale',
+      'cash': 'cashSmash',
+      'lic': 'lic'
     }
 
     const data = response?.data
@@ -39,31 +46,15 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       result.currentWeekEarnings = data?.current_week_earnings || 0
       result.currentMonthEarnings = data?.current_month_earnings || 0
       result.earningSince = data?.earning_since || ''
-      const promotionWiseEarnings = data?.promotion_wise_earnings
-      if (promotionWiseEarnings?.cashroyale) {
-        result.promotionEarnings.cashRoyale = {
-          label: promotionWiseEarnings.cashroyale.label || '',
-          earnings: promotionWiseEarnings.cashroyale.earnings || 0,
-          isActive: !!promotionWiseEarnings.cashroyale.is_active,
-          imageUrl: promotionWiseEarnings.cashroyale.icon_url?.['3x'] || ''
+      data?.promotion_wise_earnings.forEach(promotionWiseEarning => {
+        result.promotionEarnings[promotionWiseEarningPresets[promotionWiseEarning.id]] = {
+          label: promotionWiseEarning.label || '',
+          earnings: promotionWiseEarning.earnings || 0,
+          isActive: !!promotionWiseEarning.is_active,
+          imageUrl: promotionWiseEarning.icon_url?.['3x'] || '',
+          id: promotionWiseEarning.id
         }
-      }
-      if (promotionWiseEarnings?.cashsmash) {
-        result.promotionEarnings.cashSmash = {
-          label: promotionWiseEarnings.cashsmash.label || '',
-          earnings: promotionWiseEarnings.cashsmash.earnings || 0,
-          isActive: !!promotionWiseEarnings.cashsmash.is_active,
-          imageUrl: promotionWiseEarnings.cashsmash.icon_url?.['3x'] || ''
-        }
-      }
-      if (promotionWiseEarnings?.lic) {
-        result.promotionEarnings.lic = {
-          label: promotionWiseEarnings.lic.label || '',
-          earnings: promotionWiseEarnings.lic.earnings || 0,
-          isActive: !!promotionWiseEarnings.lic.is_active,
-          imageUrl: promotionWiseEarnings.lic.icon_url?.['3x'] || ''
-        }
-      }
+      })
     }
     return result
   }

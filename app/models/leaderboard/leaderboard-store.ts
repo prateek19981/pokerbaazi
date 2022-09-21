@@ -10,7 +10,7 @@ import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
 // Leaderboard cache interval of 10 mins
-const CACHE_AGE = 10 * 60 * 1000
+const CACHE_AGE = 0
 
 export const LeaderboardModel = types
   .model('Leaderboard', {
@@ -220,22 +220,23 @@ export const LeaderboardModel = types
         let params: any[]
 
         if (gameType === "cash") {
-          const cashGame = self.cashListData.filter(game => game.id === self.selectedIndex)
-          params = self.getFilterUserParams(cashGame[0] || {}, filter)
+          const cashGame = self.cashListData.find(game => game.id === self.selectedIndex)
+          params = self.getFilterUserParams(cashGame || {}, filter)
         } else {
-          const tournamentGame = self.tournamentData.filter(game => game.id === self.selectedIndex)
-          params = self.getFilterUserParams(tournamentGame[0] || {}, filter)
+          const tournamentGame = self.tournamentData.find(game => game.id === self.selectedIndex)
+          params = self.getFilterUserParams(tournamentGame || {}, filter)
         }
 
         if (overrideParams) {
           params = overrideParams
         }
 
-        self.isErrorUserList = false
-        self.lastFilter = filter
-        if (self.selectedCashPromotion?.promotionType === 'lic' || self.selectedCashPromotion?.promotionType === 'cash' || self.selectedCashPromotion?.promotionType === 'cash_royale') {
+        // we also need to add 'cash' into params when there are overrideParams in case of cash game
+        if (gameType === "cash") {
           params.push('cash')
         }
+        self.isErrorUserList = false
+        self.lastFilter = filter
         const { msg } = yield Api.getLeaderboardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
         self.isLoadingUserList = false
@@ -266,6 +267,9 @@ export const LeaderboardModel = types
         yield self.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard, table?.gameId, gameBigBlind)
 
         const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
+        if (!cashPromotion) {
+          return
+        }
         self.updateCashPromotion(cashPromotion)
         self.setHeaderOnClick(groupId)
         self.updateCashListData(cashPromotion.leaderboardGroup)

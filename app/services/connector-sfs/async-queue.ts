@@ -63,7 +63,7 @@ export default class AsyncRoomQueue extends Queue {
     if (this.pendingPromise) return false
 
     const item = this._dequeue()
-    this.pendingRequestRoomName = item.roomId
+    this.pendingRequestRoomName = item?.roomId
     Logger.log(`Dequeued item -${item?.roomId}`)
 
     if (!item) return false

@@ -17,6 +17,7 @@ import { PokerTableChatHistoryItemModel } from '../../poker-table-main/poker-tab
 
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
 import { styles } from './poker-modal-chat.style'
+import { MODAL_WIDTH } from '../constants'
 
 const CHAT_OPTION_ITEM_HEIGHT = 50
 
@@ -344,7 +345,7 @@ const PokerModalChatComponent = memo(
     const msgOptionRef = useRef(null)
     const inputContainerRef = useRef(null)
     const iconTranslateX = useRef(new Animated.Value(0)).current
-    const width = useRef(new Animated.Value(Device.horizontalScale(200))).current
+    const width = useRef(new Animated.Value(MODAL_WIDTH - 100)).current
     const iconOpacity = useRef(new Animated.Value(1)).current
     const audioTimerRef = useRef(null)
     const audioContainerRef = useRef(null)
@@ -375,7 +376,7 @@ const PokerModalChatComponent = memo(
     useEffect(() => {
       if (inputText.current) {
         iconTranslateX.setValue(500)
-        width.setValue(Device.horizontalScale(280))
+        width.setValue(MODAL_WIDTH - 20)
         iconOpacity.setValue(0)
       }
     }, [renderContent])
@@ -562,7 +563,7 @@ const PokerModalChatComponent = memo(
         useNativeDriver: true,
       }),
       Animated.timing(width, {
-        toValue: Device.horizontalScale(280),
+        toValue: MODAL_WIDTH - 20,
         duration: 200,
         useNativeDriver: false,
       }),
@@ -580,7 +581,7 @@ const PokerModalChatComponent = memo(
         useNativeDriver: true,
       }),
       Animated.timing(width, {
-        toValue: Device.horizontalScale(200),
+        toValue: MODAL_WIDTH - 100,
         duration: 200,
         useNativeDriver: false,
       }),
@@ -867,7 +868,7 @@ const PokerModalChatComponent = memo(
       await AudioRecorderPlayer.stopPlayer()
       replyInfo.current = null
       iconTranslateX.setValue(0)
-      width.setValue(Device.horizontalScale(200))
+      width.setValue(MODAL_WIDTH - 100)
       iconOpacity.setValue(1)
       hide()
       closeActionSheet()
@@ -1000,14 +1001,14 @@ const PokerModalChatComponent = memo(
                 style={styles.ChatActionIcon}
                 name={'table-chat'}
                 key={'table-chat'}
-                size={Device.horizontalScale(24)}
+                size={26}
                 color={colors.palette.grey}
               />
               <Icon
                 name={'table-chat-more'}
                 onPress={toggleOptionSheet}
                 style={styles.ChatActionIcon}
-                size={Device.horizontalScale(24)}
+                size={26}
                 color={colors.palette.grey}
               />
             </Animated.View>
@@ -1017,7 +1018,7 @@ const PokerModalChatComponent = memo(
           <CustomImage source={images['image_block_sign']} style={styles.BlockSignImage}/>
           <View style={styles.ChatBlockContainer}>
             <CustomText style={styles.BlockTitle}>You have been blocked due to misconduct</CustomText>
-            <CustomText style={styles.BlockDescription}>Please contact support</CustomText>
+            <CustomText style={styles.BlockDescription}>Please contact player relations</CustomText>
           </View>
         </View>
         <SwipeModal

@@ -218,8 +218,10 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
                 title={buttonText}
                 isLoading={isLoading}
                 disabled={buttonDisabled}
-                containerStyle={buttonDisabled ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
-                titleStyle={buttonDisabled ? styles.VerificationDisabledButtonTitle : styles.VerificationButtonTitle}
+                containerStyle={styles.NextButtonContainer}
+                disabledContainerStyle={styles.NextButtonDisabledContainer}
+                titleStyle={styles.VerificationButtonTitle}
+                disabledTitleStyle={styles.VerificationDisabledButtonTitle}
                 onPress={onSubmit}
               />
             </View>

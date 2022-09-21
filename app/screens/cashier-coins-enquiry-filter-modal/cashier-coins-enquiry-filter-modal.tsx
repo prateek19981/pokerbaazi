@@ -180,8 +180,10 @@ const CashierCoinsEnquiryFilterModalComponent = observer((props:CashierCoinsEnqu
               disabled={!filtersUpdated}
               isLoading={isLoadingCoinsEnquiry}
               onPress={onApplyFiltersPress}
-              style={filtersUpdated ? styles.ApplyButtonContainer : styles.DisabledApplyButtonContainer}
+              containerStyle={styles.ApplyButtonContainer}
+              disabledContainerStyle={styles.DisabledApplyButtonContainer}
               titleStyle={styles.ApplyButtonText}
+              disabledTitleStyle={styles.DisabledApplyButtonText}
               loaderColor={colors.palette.white}
             />
           </View>

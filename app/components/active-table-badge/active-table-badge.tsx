@@ -16,7 +16,8 @@ interface ActiveTableBadgeProps {}
 
 const BottomTabScreens = [
   'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', 'Referral', // Lobby Screens
-  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds' // School Lobby Screens
+  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
+  'LeaderboardInfo', 'LeaderboardUserStats',
 ]
 
 if (Device.isSchool) {
@@ -37,7 +38,8 @@ const NormalScreens = [
   'CURRENT TICKETS', 'PAST TICKETS', // My Tickets
   LEADERBOARD_TABS.cashGames.name, LEADERBOARD_TABS.tournaments.name, // Leaderboard
   HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, // Hand History
-  'DrawerMyInfo'
+  'DrawerMyInfo',
+  'CashLeaderboardListing',
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
@@ -53,16 +55,17 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
-  const openTables = store.PokerTables.openTables
+  const openTables = store.PokerTables.openTables.filter(table => !table.isTableExiting)
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
   const isTableFocused = currentRouteName?.startsWith('table-')
-  const { isZoomBuyInOpen } = store.PokerTables
+  const { isZoomBuyInOpen, isAofBuyInOpen } = store.PokerTables
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
   const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)
-  const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen
+  const isFiltersVisible = store.HomeCashGamesGroupsStore.isFilterModalVisible || store.HomeTourneysListStore.isFilterModalVisible
+  const isVisible = !isFiltersVisible && isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen && !isAofBuyInOpen
 
   const openGameTables = useCallback(() => {
     navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })

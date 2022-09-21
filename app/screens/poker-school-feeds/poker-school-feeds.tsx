@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { LoadProgress, ScreenHeader, StatusBar, CustomYoutubeIframe, FilterButtonsMultiple, GenericErrorLottie, HeaderAddCashButton, CustomTouchableOpacity, CustomText } from '@components'
-import { images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS } from '@utils'
+import { images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS, trackCustomBranchEvent } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -59,6 +59,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
     if (event === 'playing') {
       setPlaying(index)
       trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_CLICKED, store, { video_source: screenId, videoId: item.feedId })
+      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_CLICKED, store, { video_source: screenId, videoId: item.feedId })
     } else if (event === 'ended') {
       setPlaying(null)
     }
@@ -144,6 +145,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   return (
     <View style={styles.MainContainer}>
+
       <ScreenHeader
         rightComponent={getRightComponent()}
         centerComponent={<></>}

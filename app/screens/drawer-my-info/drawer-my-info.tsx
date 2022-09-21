@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, TouchableWithoutFeedback, View } from 'react-native'
+import { ScrollView, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import {
@@ -383,24 +383,21 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }, [isUsernameChangeAllowed])
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoadingProfileDetails(true)
-        await store.ChangePasswordStore.getPasswordStatus()
-        await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-        await store.UserStore.getKycRemainingSteps()
-        setIsLoadingProfileDetails(false)
-      })()
-    })
+    (async () => {
+      setIsLoadingProfileDetails(true)
+      await store.ChangePasswordStore.getPasswordStatus()
+      await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+      await store.UserStore.getKycRemainingSteps()
+      setIsLoadingProfileDetails(false)
+    })()
     return () => {
-      task.cancel()
       store.ChangePasswordStore.resetData()
     }
   }, [])
 
   const updateGender = async (value) => {
     setIsUpdatingProfileDetails(true)
-    await store.UserStore.updateProfileDetails(screenId, { gender: value })
+    await store.UserStore.updateProfileDetails({ gender: value })
     setIsUpdatingProfileDetails(false)
   }
 
@@ -424,7 +421,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           actionText: 'CONFIRM',
           action: async () => {
             setIsLoadingProfileDetails(true)
-            await store.UserStore.updateProfileDetails(screenId, { username: newUsername })
+            await store.UserStore.updateProfileDetails({ username: newUsername })
             store.AuthStore.saveUsername(newUsername)
             store.UserStore.changeUserNameStatusDetails()
             setIsLoadingProfileDetails(false)
@@ -626,11 +623,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     resetTimer={resetTimer}
                     isIncorrectOtp={otpError}
                     onOTPSubmit={async (otp, emailOtp) => {
-                      const resp = await store.UserStore.updateProfileDetails(screenId, {
-                        'mobile': newMobile,
-                        otp,
-                        'email_otp': emailOtp,
-                      })
+                      const resp = await store.UserStore.updateProfileDetails({ mobile: newMobile, otp, email_otp: emailOtp })
                       if (resp !== null) {
                         store.OtpStore.toggleOTPDialog(screenId, false)
                         setIsUpdatingPhoneNumber(false)

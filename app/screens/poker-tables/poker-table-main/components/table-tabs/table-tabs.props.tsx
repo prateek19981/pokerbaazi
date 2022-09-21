@@ -1,6 +1,5 @@
 import { MaterialTopTabNavigationProp } from '@react-navigation/material-top-tabs'
 import { ForwardedRef } from 'react'
-import { Animated } from 'react-native'
 
 interface TableTabsRef {
   showTabCards: (tableIndex: number, tableTabCards: string[], duration?: number) => void
@@ -17,7 +16,6 @@ export interface TableTabsProps {
   descriptors?: any
   maximumTabs?: number
   tabAnimationDuration?: number
-  absolutePosition: Animated.Value
   updateIndex: (index: number) => void
   handleJoinSimilarTable?: () => void
   handleOpenTable?: (route: any) => void

@@ -21,6 +21,9 @@ export const FilterDetail = types.model('FilterDetail')
     turbo: false,
     satellites: false
   }).actions(self => ({
+    resetFilter: () => {
+      Object.assign(self, defaultFilterValues)
+    },
     applyFilter: (filter) => {
       Object.assign(self, filter)
     },
