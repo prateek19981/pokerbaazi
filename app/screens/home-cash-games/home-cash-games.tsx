@@ -55,7 +55,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, activeLeaderboards } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, activeLeaderboards, isFilterModalVisible } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
@@ -75,7 +75,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
-  const [showAllFilters, setShowAllFilters] = useState(false)
 
   const tooltipRef = useRef(null)
 
@@ -141,11 +140,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const onViewAllFiltersPress = useRef(() => {
-    setShowAllFilters(true)
+    store.HomeCashGamesGroupsStore.setIsFilterModalVisible(true)
   }).current
 
   const onHideAllFilters = useRef(() => {
-    setShowAllFilters(false)
+    store.HomeCashGamesGroupsStore.setIsFilterModalVisible(false)
   }).current
 
   const onBackButtonPress = async () => {
@@ -236,7 +235,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       </Tooltip>
     </View>
   )
-
+  console.log('RE-RENDER', filteredList?.length)
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -285,7 +284,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             )
           }
         </View>
-        <HomeCashGamesFilterModal isVisible={showAllFilters} onModalClose={onHideAllFilters}/>
+        <HomeCashGamesFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
 
       {!isFetchingData && store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && <ZoomModalBuyIn ref={zoomGameBuyInRef} />}

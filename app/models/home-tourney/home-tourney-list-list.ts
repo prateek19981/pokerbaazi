@@ -19,6 +19,7 @@ export const HomeTourneyListModel = types
     isRegisteredTourneyLoading: false,
     isRegisteredTourneyTimeout: false,
     isFetching: false,
+    isFilterModalVisible: false,
   }))
   .views(self => ({
     get rtList() {
@@ -73,6 +74,12 @@ export const HomeTourneyListModel = types
 
     clearRegisteredTourneyList: () => {
       self.registeredTourneyList = []
+    },
+
+    setIsFilterModalVisible: (value: boolean) => {
+      if (self.isFilterModalVisible !== value) {
+        self.isFilterModalVisible = value
+      }
     },
 
   }))

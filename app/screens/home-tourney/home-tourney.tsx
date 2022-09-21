@@ -79,11 +79,10 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const tooltipRef = useRef(null)
-  const { isFailed, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysListStore
+  const { isFailed, filteredList, plsList, nlpList, satelliteList, isFilterModalVisible } = store.HomeTourneysListStore
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const [showAllFilters, setShowAllFilters] = useState(false)
 
   const fetchTourneyList = useRef(async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
@@ -95,11 +94,11 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   }).current
 
   const onViewAllFiltersPress = useRef(() => {
-    setShowAllFilters(true)
+    store.HomeTourneysListStore.setIsFilterModalVisible(true)
   }).current
 
   const onHideAllFilters = useRef(() => {
-    setShowAllFilters(false)
+    store.HomeTourneysListStore.setIsFilterModalVisible(false)
   }).current
 
   const onToolTipItemPress = useRef((navigateTo, title, navigationParams) => {
@@ -240,7 +239,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
           </>
         )}
       />
-      <HomeTourneyFilterModal isVisible={showAllFilters} onModalClose={onHideAllFilters}/>
+      <HomeTourneyFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
     </View>
   )
 })

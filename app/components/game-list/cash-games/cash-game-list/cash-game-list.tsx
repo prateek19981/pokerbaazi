@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react'
+import React, { memo, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
 
 import { AnimatedList } from '../../../animated-list/animated-list'
@@ -59,14 +59,14 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     [onItemPress, openTablesConfigIds, activeLeaderboards],
   )
 
-  const HeaderComponent = () => {
+  const HeaderComponent = useMemo(() => {
     return (
       <>
         {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
       </>
     )
-  }
+  }, [])
 
   const LoadingView = () => {
     return config.ENABLE_SHIMMER_PLACEHOLDER

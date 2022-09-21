@@ -27,7 +27,8 @@ export const HomeCashGamesGroupsListModel = types
     zoomLobbyServerAddress: '',
     openSelectedTable: {},
     zoomOnlinePlayers: 0,
-    activeLeaderboards: {}
+    activeLeaderboards: {},
+    isFilterModalVisible: false,
   }))
   .views((self) => ({
     get filteredList() {
@@ -89,6 +90,11 @@ export const HomeCashGamesGroupsListModel = types
         }
       })
       return practiceItem
+    },
+    setIsFilterModalVisible: (value: boolean) => {
+      if (self.isFilterModalVisible !== value) {
+        self.isFilterModalVisible = value
+      }
     },
     getActiveLeaderboards: flow(function* () {
       const payload = [
