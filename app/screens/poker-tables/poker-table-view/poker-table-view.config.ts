@@ -102,7 +102,7 @@ export const Z_INDEX_BLOCKS = {
 
   CHIPS_BOUNTY: 3,
 
-  MOVE_CHIPS: 3,
+  MOVE_CHIPS: 3.1,
 
   DEALER: 3,
 

@@ -221,8 +221,8 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     // throwObjects()
     // testPlayerShifting()
     // testMaintenance()
-    // testLeaderboard()
-    testTourneyBreakTimer()
+    testLeaderboard()
+    // testTourneyBreakTimer()
   }, [])
 
   const renderButtons = useCallback(() => {

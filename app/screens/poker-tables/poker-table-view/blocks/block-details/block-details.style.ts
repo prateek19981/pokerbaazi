@@ -6,7 +6,7 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    bottom: 160 * Device.tableScale,
+    bottom: 140 * Device.tableScale,
     left: '50%',
     width: 240 * Device.tableScale,
     marginLeft: -120 * Device.tableScale,
