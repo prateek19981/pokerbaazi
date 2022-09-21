@@ -19,6 +19,7 @@ import { makeStyles } from './leaderboard-user-stats.styles'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LeaderboardGameType } from '@constants'
+import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
 interface LeaderboardUserStatsProps {}
 
@@ -176,6 +177,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
         ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/> : null}
+      <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'}/>
     </CustomImageBackground>
   )
 })

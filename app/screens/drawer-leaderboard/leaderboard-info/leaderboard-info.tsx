@@ -14,6 +14,7 @@ import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
 import { UserRank } from './components/user-rank/user-rank'
 import { makeStyles } from './leaderboard-info.styles'
+import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -393,7 +394,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 { backgroundColor: isPodium ? (isDark ? colors.headerColor : colors.palette.white) : (isDark ? colors.headerColor : colors.palette.greyF2) },
               ]}
             >
-              <CustomText style={styles.LeaderboardInfoText}>Leaderboard for {dateFormat()}</CustomText>
+              <CustomText style={styles.LeaderboardInfoText}>Leaderboard for {<CustomText style={styles.LeaderboardInfoTextDate}>{dateFormat()}</CustomText>}</CustomText>
               <CustomTouchableOpacity style={styles.LeaderboardUpdateView} onPress={openInfoModal}>
                 <CustomText style={styles.LeaderboardUpdateText}>
                   {updateNote ||
@@ -545,6 +546,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           </SwipeModal>
         </>
       )}
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} isBottomTab={true} />
     </View>
   )
 },)
