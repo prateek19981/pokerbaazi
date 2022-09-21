@@ -220,7 +220,11 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </CustomTouchableOpacity>
         )}
 
-        <DebugItems navigateToScreen={onPressNavigateToScreen} closeDrawer={closeDrawer}/>
+        {
+          Device.isRelease
+            ? null
+            : <DebugItems navigateToScreen={onPressNavigateToScreen} closeDrawer={closeDrawer} />
+        }
 
         <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
