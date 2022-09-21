@@ -235,7 +235,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       </Tooltip>
     </View>
   )
-  console.log('RE-RENDER', filteredList?.length)
+
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>

@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -40,6 +40,8 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   const navigation = useNavigation()
   const store = useStores()
   const isFocused = useIsFocused()
+  const [isFetching, setIsFetching] = useState(true)
+  const isInitialDataFetched = useRef(false)
 
   const { list } = store.HomeCashGamesGroupsStore
   const { recentlyPlayedCashGames } = store.PokerTables
@@ -51,7 +53,14 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   useEffect(() => {
     (async () => {
       if (isFocused && store.isLobbyConnected) {
+        if (!isInitialDataFetched.current) {
+          setIsFetching(true)
+        }
         await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+        if (!isInitialDataFetched.current) {
+          setIsFetching(false)
+          isInitialDataFetched.current = true
+        }
       }
     })()
   }, [store.isLobbyConnected, isFocused])
@@ -105,9 +114,10 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         item={recentlyPlayedItem}
         isPlaceholder={false}
         onPress={onPress}
+        isLoading={isFetching && recentlyPlayedItem.minBuyIn === 0}
       />
     )
-  }, [list])
+  }, [list, isFetching])
 
   const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
   if (!slicedRecentlyPlayedCashGames.length)

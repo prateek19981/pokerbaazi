@@ -12,6 +12,7 @@ import { PulsatingDot } from '../../../pulsating-dot'
 
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
+import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -24,8 +25,9 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
+  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false } = props
   const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
+  const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
   if (type === 'big-label') {
     return (
       <View style={containerStyle}>
@@ -40,7 +42,11 @@ const DataItem = (props:any) => {
       <View style={containerStyle}>
         <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
         <View style={styles.PlayingCountContainer}>
-          <CustomText style={styles.ContentValue}>{value}</CustomText>
+          {
+            !isDataLoading
+              ? <CustomText style={styles.ContentValue}>{value}</CustomText>
+              : <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} count={1} />
+          }
           {
             showActiveTableBadge
               ? (
@@ -134,7 +140,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0 } = props
+  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
 
@@ -204,7 +210,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
 
           <View style={styles.ContentContainer}>
-            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles}/>) }
+            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} />) }
           </View>
 
         </View>
