@@ -251,13 +251,14 @@ PODS:
   - hermes-engine (0.70.1)
   - HPWebKit (1.0.0):
     - SSZipArchive (~> 2.2)
-  - hyper-sdk-react (2.1.8):
-    - HyperSDK (= 2.1.15)
+  - hyper-sdk-react (2.0.19):
+    - HyperSDK (= 2.1.0)
     - React
-  - HyperSDK (2.1.15):
-    - JuspaySafeBrowser (= 0.1.73)
+  - HyperSDK (2.1.0):
+    - JuspaySafeBrowser (= 0.1.72)
     - Salvator (= 1.0.1)
-  - JuspaySafeBrowser (0.1.73)
+    - SimplFingerPrint (= 1.0.6)
+  - JuspaySafeBrowser (0.1.72)
   - JWT (3.0.0-beta.14):
     - Base64 (~> 1.1.2)
   - libevent (2.1.12)
@@ -723,6 +724,7 @@ PODS:
     - Sentry/Core (= 7.24.1)
   - Sentry/Core (7.24.1)
   - ShieldFraud (1.5.15)
+  - SimplFingerPrint (1.0.6)
   - SocketRocket (0.6.0)
   - SSZipArchive (2.2.3)
   - TrueSDK (0.1.8)
@@ -911,6 +913,7 @@ SPEC REPOS:
     - SDWebImageWebPCoder
     - Sentry
     - ShieldFraud
+    - SimplFingerPrint
     - SocketRocket
     - SSZipArchive
     - TrueSDK
@@ -1160,9 +1163,9 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: ffbb25ec00ebcb5201adab0a56d808f6f1902d9f
   hermes-engine: 9cd393f741bfa14d1d0cd90cc373e3619c0bc7ea
   HPWebKit: 9f8877ae30b92f57a23570a7f52be2422b96ab07
-  hyper-sdk-react: fe5d1f911caf602e9dc2e919a177db6f7eac0885
-  HyperSDK: d078d8ada3cb1654e1a5f7c15cb60323d238fb6b
-  JuspaySafeBrowser: 0193990c52e8865bd57f2875b03a20a598d8643d
+  hyper-sdk-react: c38d969706f86e767d81ee5195618cb9bb6d33d8
+  HyperSDK: 7ef111bab04ff1bd284c79aac56101ef2cb74e56
+  JuspaySafeBrowser: 6fd559999983c05f4b99c10e391a251a2091dda6
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
   libwebp: 60305b2e989864154bd9be3d772730f08fc6a59c
@@ -1252,6 +1255,7 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   Sentry: 1ed2d3f2973658bf6ab7ed43857c8e321a1625dd
   ShieldFraud: 7325376548508c07e3615ffe755d139595d19253
+  SimplFingerPrint: 0ccbfb8dfa4f931863c6c8bf31f74d1aad4ad2ab
   SocketRocket: fccef3f9c5cedea1353a9ef6ada904fde10d6608
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   TrueSDK: 6845b0387144212913ec8fd851f4a57998c1ea21
