@@ -196,6 +196,22 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-zoom-players-show', params)
   }
 
+  const testTourneyBreakTimer = () => {
+    const gameState:any = {
+      showTableMessages: false,
+      showTourneyBreak: true,
+      tourneyBreakTimer: 5,
+      gameTableMessagesDetails: {
+        hideMessage: false,
+        isAddOn: false
+      }
+    }
+
+    table.c.fireAnimationEvent('table-tourney-break-show', gameState)
+    table.c.fireAnimationEvent('table-tourney-break-timer-set', gameState)
+
+  }
+
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: 125221 })
@@ -205,7 +221,8 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     // throwObjects()
     // testPlayerShifting()
     // testMaintenance()
-    testLeaderboard()
+    // testLeaderboard()
+    testTourneyBreakTimer()
   }, [])
 
   const renderButtons = useCallback(() => {
