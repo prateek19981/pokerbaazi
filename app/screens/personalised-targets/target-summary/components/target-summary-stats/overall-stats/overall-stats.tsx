@@ -49,7 +49,7 @@ export const OverallStats = observer((props: any) => {
         <View style={styles.Container}>
             {
                 Object.keys(statsMapping).map((stat, index) => {
-                    if(statsMapping[stat].displayAmount) {
+                    if(statsMapping[stat].amount) {
                         const showInfoIcon = stat === "tickets"
                         return(
                             <View key={`overall-target-stat-${stat}-${index}`}>
