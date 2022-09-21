@@ -16,7 +16,8 @@ interface ActiveTableBadgeProps {}
 
 const BottomTabScreens = [
   'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', 'Referral', // Lobby Screens
-  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds' // School Lobby Screens
+  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
+  'LeaderboardInfo', 'LeaderboardUserStats',
 ]
 
 if (Device.isSchool) {
@@ -37,7 +38,8 @@ const NormalScreens = [
   'CURRENT TICKETS', 'PAST TICKETS', // My Tickets
   LEADERBOARD_TABS.cashGames.name, LEADERBOARD_TABS.tournaments.name, // Leaderboard
   HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, // Hand History
-  'DrawerMyInfo'
+  'DrawerMyInfo',
+  'CashLeaderboardListing',
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
