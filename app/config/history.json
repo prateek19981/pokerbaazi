@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-09-21T06:33:19.134Z",
+    "version": "2.2.372+staging-prod.soft.force",
+    "changes": [
+      "Floating Bar for easier navigation towards Cash Games"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.372.apk"
+  },
+  {
     "time": "2022-09-21T05:20:37.934Z",
     "version": "2.2.371+staging-test.soft",
     "changes": [
