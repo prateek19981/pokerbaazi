@@ -6,7 +6,7 @@ import { config } from '@config'
 
 import { Storage } from '../storage'
 import { Sentry } from '../../services/sentry'
-import { parseString } from '../helper'
+import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
 import { getCommonParams } from '../oauth-params'
@@ -23,8 +23,8 @@ export const trackCustomEventFirebase = async (eventName = "customEvent", authDe
   const deviceParams = await getCommonParams()
   try {
     const data = {
-      ...eventData,
-      ...deviceParams,
+      ...convertValuesToString(eventData),
+      ...convertValuesToString(deviceParams),
       app_instance_id: await getAppInstanceId(),
       user_ID: parseString((authDetails?.userId)),
       user_login_status: parseString(!!authDetails.isLoggedIn),

@@ -44,3 +44,13 @@ export const parseJwt = (token) => {
 export const parseString = (value:any) => {
   return String(value ?? '')
 }
+
+export const convertValuesToString = (inputObj) => {
+  const outputObj = {}
+  if (inputObj) {
+    Object.keys(inputObj).forEach(key => {
+      outputObj[key] = String(inputObj[key])
+    })
+  }
+  return outputObj
+}
