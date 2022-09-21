@@ -114,7 +114,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         item={recentlyPlayedItem}
         isPlaceholder={false}
         onPress={onPress}
-        isLoading={isFetching && recentlyPlayedItem.minBuyIn === 0}
+        isLoading={isFetching && !!recentlyPlayedItem.minBuyIn}
       />
     )
   }, [list, isFetching])
