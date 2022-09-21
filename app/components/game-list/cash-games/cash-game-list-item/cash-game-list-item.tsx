@@ -14,7 +14,7 @@ import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
-const darkShimmerColors = [colors.palette.black45, colors.palette.black11, colors.palette.black45]
+const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
 
 const getBlindsText = (item) => {
