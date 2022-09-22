@@ -1,17 +1,68 @@
 import React, { ForwardedRef, forwardRef, useRef } from 'react'
 import { Animated, GestureResponderEvent, Pressable, PressableProps } from 'react-native'
-import Reanimated from 'react-native-reanimated'
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 export interface CustomPressableProps extends PressableProps {
   debounceDelay?: number
   style?:any
+  animated?: boolean
+  pressInDuration?: number
+  pressOutDuration?: number
+  pressInScale?: number
+  pressOutScale?: number
 }
+
+const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable)
+
+const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
+
+  const {
+    style,
+    onPress,
+    pressInDuration = 200,
+    pressOutDuration = 200,
+    pressInScale = 0.92,
+    pressOutScale = 1,
+    onPressIn,
+    onPressOut,
+    ...rest
+  } = props
+
+  const TimingInConfig = { duration: pressInDuration }
+  const TimingOutConfig = { duration: pressOutDuration }
+
+  const animatedButtonScale = useSharedValue(1)
+
+  const onCustomPressIn = useRef(() => { animatedButtonScale.value = withTiming(pressInScale, TimingInConfig) }).current
+  const onCustomPressOut = useRef(() => { animatedButtonScale.value = withTiming(pressOutScale, TimingOutConfig) }).current
+
+  const animatedScaleStyle = useAnimatedStyle(() => {
+    const scale = animatedButtonScale.value
+    return { transform: [{ scale }] }
+  })
+
+  return (
+    <ReanimatedPressable
+      ref={ref as any}
+      style={[animatedScaleStyle, style]}
+      onPressIn={onPressIn || onCustomPressIn}
+      onPressOut={onPressOut || onCustomPressOut}
+      onPress={onPress}
+      {...rest}
+    />
+  )
+})
 
 export const CustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
 
   const {
     onPress,
     debounceDelay = 500,
+    animated = false,
+    pressInDuration = 200,
+    pressOutDuration = 200,
+    pressInScale = 0.92,
+    pressOutScale = 1,
     ...rest
   } = props
 
@@ -25,8 +76,11 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     previousPressedTimestamp.current = buttonPressedTimestamp
   }
 
-  return (<Pressable ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
+  if (animated) {
+    return (<ReanimatedCustomPressable ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
+  } else {
+    return (<Pressable ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
+  }
 })
 
 export const AnimatedCustomPressable = Animated.createAnimatedComponent(CustomPressable)
-export const ReanimatedCustomPressable = Reanimated.createAnimatedComponent(CustomPressable)

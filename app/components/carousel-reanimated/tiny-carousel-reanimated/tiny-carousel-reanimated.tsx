@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { CustomImage, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomImage, CustomPressable } from '../../custom-native-components'
 import { LeaderboardDailyWinningsCashList } from '../../leaderboard-daily-winnings'
 
 import { makeStyles } from './tiny-carousel-reanimated.styles'
@@ -44,9 +44,9 @@ const LeaderboardView = (props: any) => {
 const Banner = (props: any) => {
   const { styles, onItemPress, imageUri, height, width } = props
   return (
-    <CustomTouchableOpacity onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
+    <CustomPressable animated={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
       <CustomImage resizeMode={'cover'} source={{ uri: imageUri, isLocal: true }} style={[styles.BannerImage, { height, width }]} />
-    </CustomTouchableOpacity>
+    </CustomPressable>
   )
 }
 
