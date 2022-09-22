@@ -6,16 +6,16 @@ export const styles = StyleSheet.create({
 
   ButtonHand: {
     position: 'absolute',
-    bottom: Device.tableScale,
-    left: 20 * Device.tableScale,
-    height: 40 * Device.tableScale,
-    width: 40 * Device.tableScale,
-    borderRadius: 40 * Device.tableScale,
-    borderWidth: 2 * Device.tableScale,
+    bottom: 0,
+    left: 10 - Device.tableShiftHorizontal,
+    height: 44,
+    width: 44,
+    borderRadius: 44,
+    borderWidth: 2,
     borderColor: colors.palette.blue48,
     backgroundColor: colors.palette.black0E,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 1000,
+    zIndex: 11,
   } as ViewStyle,
 })

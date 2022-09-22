@@ -1,12 +1,10 @@
 import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { Pressable } from 'react-native'
 
 import { useStores } from '@models'
-import { CustomFastImage } from '../../../../../components/custom-fast-image'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { LeaderboardGameType } from '@constants'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -16,14 +14,27 @@ import { styles } from './table-leaderboard-button.styles'
 interface TableTopUpProps {
   table: PokerTableView
   sharedComponents : SharedComponentsRef
+  gameState: any
 }
 
 export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { table } = props
-  const gameState = table.c.gameState
+  const { gameState, table } = props
+
+  const fetchLeaderBoardData = async () => {
+    const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, gameState?.gameBigBlind)
+    const { paidPlaces, userRank, promotionName } = data || {}
+    if (userRank) {
+      table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
+        paidPlaces,
+        userRank,
+        promotionName,
+      })
+    }
+    return data
+  }
 
   const handleOpenLeaderboard = useCallback(async() => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
@@ -39,20 +50,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       },
     )
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-
-    const data = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.gameBigBlind)
-
-    if (data?.leaderboardId) {
-      const { leaderboardId, groupId } = data
-      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-
-      const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
-      store.LeaderboardStore.updateCashPromotion(cashPromotion)
-      store.LeaderboardStore.setHeaderOnClick(groupId)
-      store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
-
-      store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
-
+    const leaderboardData = await fetchLeaderBoardData()
+    if (leaderboardData?.leaderboardId) {
+      const { leaderboardId } = leaderboardData
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',
@@ -72,13 +72,13 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   }, [table])
 
-  if (!Device.isFull || gameState?.isTourney || table.isTableClosed) {
+  if (!Device.isFull || table.isTourney || table.isTableClosed) {
     return null
   } else {
     return (
-      <Pressable style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
-        <CustomFastImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
-      </Pressable>
+      <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
+        <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
+      </CustomTouchableOpacity>
     )
   }
 

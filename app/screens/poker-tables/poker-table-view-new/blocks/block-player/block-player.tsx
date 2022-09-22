@@ -220,6 +220,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   }))
 
   const onPressHandler = useCallback(() => {
+    console.log('here', seatIndex)
     onPress && onPress(seatIndex)
   }, [onPress, seatIndex])
 

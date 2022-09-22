@@ -41,7 +41,7 @@ const APP_VERSION_KEY = 'APP_VERSION'
 interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
-
+Logger.logsEnabled = false
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html

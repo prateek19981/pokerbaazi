@@ -1,8 +1,8 @@
 import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
-import { Pressable } from 'react-native'
-import { CustomFastImage } from '../../../../../components/custom-fast-image'
+
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
 
@@ -13,11 +13,11 @@ import { Device } from '@baazi-games/rn-utils-device'
 
 interface TableFTDBonusButtonProps {
   table: PokerTableView
+  gameState: any
 }
 
 export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) => {
-  const { table } = props
-  const gameState = table.c.gameState
+  const { table, gameState } = props
   const navigation = useNavigation()
   const store = useStores()
   const { ftdBonusAmount } = store.CashierStore
@@ -35,9 +35,9 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
     return null
   } else {
     return (
-      <Pressable style={styles.TableBonusButton} onPress={handlePress}>
-        <CustomFastImage source={images['released_bonus']} style={styles.BonusIcon} />
-      </Pressable>
+      <CustomTouchableOpacity style={styles.TableBonusButton} onPress={handlePress}>
+        <CustomImage source={images['released_bonus']} style={styles.BonusIcon} />
+      </CustomTouchableOpacity>
     )
   }
 

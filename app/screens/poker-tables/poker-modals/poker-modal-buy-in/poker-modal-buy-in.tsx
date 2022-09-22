@@ -571,7 +571,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     gameState,
     seatId: number,
     autoOpen = false,
-    tableIndex: { current: number },
+    tableIndex: number,
     messageCode?: BUY_IN_MESSAGE_CODE,
   ) => {
     try {
@@ -584,8 +584,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         }
       }
       gameState.setState({ isBuyInOpen: true })
-      sharedComponents.tabs.current?.toggleTabTimer(tableIndex.current, true, 75)
-      sharedComponents.tabs.current?.setTabTimer(tableIndex.current, '!')
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, true, 75)
+      sharedComponents.tabs.current?.setTabTimer(tableIndex, '!')
       StatusBar.setHidden(false)
       currGameState.current = gameState
 

@@ -10,6 +10,7 @@ import { Icon } from '@theme'
 
 import { AppDebugProps } from './app-debug.props'
 import { styles } from './app-debug.styles'
+import { Options } from './options'
 
 const testID = 'StartScreen'
 
@@ -74,7 +75,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
           </CardView>
         ))}
 
-        {/* <Options /> */}
+         <Options />
 
       </ScrollView>
 

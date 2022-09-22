@@ -144,7 +144,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     Logger.info('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.userSeats)
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.isTourney) {
-        modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
+        modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex.current)
       }
     } else {
       sharedComponents?.playerDetails?.current.show(seatId, gameStateRef.current)
@@ -171,7 +171,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       blockerVisible.current = true
       Animated.timing(blocksCommonValues.animatedValues.opacity, {
         toValue: 1,
-        duration: duration,
+        duration,
         useNativeDriver: true,
       }).start(resolve)
     })
@@ -183,7 +183,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       blockerVisible.current = false
       Animated.timing(blocksCommonValues.animatedValues.opacity, {
         toValue: 0,
-        duration: duration,
+        duration,
         useNativeDriver: true,
       }).start(resolve)
     })

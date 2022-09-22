@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
 })
 
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
-
   const blocksRef = useRef(null)
   const blocksVisibility = useSharedValue(0)
 
@@ -73,8 +72,11 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     // Logger.error('onPlayerImagePress seatId: ', seatId, gameState.userSeats)
     const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId)
     // Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.userSeats)
+    console.log({ seatInfo })
     if (!seatInfo) {
       if (!table.userSeated && !gameState.isTourney) {
+        console.log('show', modals?.buyIn?.current)
+        // modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
         modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
       }
     } else {

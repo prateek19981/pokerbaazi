@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Pressable } from 'react-native'
 
+import { CustomTouchableOpacity } from '@components'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -13,29 +13,29 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef
+  gameState: any
   table: PokerTableView
 }
 
 export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
 
-  const { sharedComponents, table } = props
-  const gameState = table.c.gameState
+  const { sharedComponents, gameState, table } = props
 
-  // const store = useStores()
+  const store = useStores()
 
   const handleHandHistory = useCallback(() => {
-    // trackCustomEventFirebase(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
-    //   {
-    //     miniGameTypeId: table?.gameId,
-    //     bigBlind: gameState.state?.gameBigBlind,
-    //     gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-    //     isFreeRollTourney: gameState.state?.isFreeRollTourney,
-    //     isPracticeGame: gameState.state?.isPracticeGame,
-    //     isPrivateTable: gameState.state?.isPrivateTable,
-    //     isSng: gameState.state?.isSng,
-    //     isTournament: gameState.state?.isTourney
-    //   },
-    // )
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney
+      },
+    )
     sharedComponents.handHistory.current && sharedComponents.handHistory.current.show(gameState)
   }, [])
 
@@ -43,9 +43,9 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
     return null
   } else {
     return (
-      <Pressable style={styles.ButtonHand} onPress={handleHandHistory}>
+      <CustomTouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
         <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
-      </Pressable>
+      </CustomTouchableOpacity>
     )
   }
 
