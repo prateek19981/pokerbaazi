@@ -1,5 +1,6 @@
 import React, { ForwardedRef, forwardRef, useRef } from 'react'
 import { Animated, GestureResponderEvent, Pressable, PressableProps } from 'react-native'
+import Reanimated from 'react-native-reanimated'
 
 export interface CustomPressableProps extends PressableProps {
   debounceDelay?: number
@@ -28,3 +29,4 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
 })
 
 export const AnimatedCustomPressable = Animated.createAnimatedComponent(CustomPressable)
+export const ReanimatedCustomPressable = Reanimated.createAnimatedComponent(CustomPressable)

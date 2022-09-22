@@ -1,11 +1,10 @@
 import React, { memo, useRef } from 'react'
-// import { Animated } from 'react-native'
-import Animated, { Easing } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import Video from 'react-native-video'
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
+import { CustomImage, CustomPressable, CustomText, ReanimatedCustomPressable } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
 
@@ -18,28 +17,8 @@ export interface HomeScreenSectionItemProps {
   navigateTo: FunctionType
 }
 
-const TimingInConfig = {
-  // Chose below for Reanimated 1
-  duration: 200,
-  toValue: 0.92,
-  easing: Easing.out(Easing.ease),
-  // Chose below for Animated
-  // duration: 150,
-  // toValue: 0.95,
-  // useNativeDriver: true,
-}
-const TimingOutConfig = {
-  // Chose below for Reanimated 1
-  duration: 150,
-  toValue: 1,
-  easing: Easing.out(Easing.ease),
-  // Chose below for Animated
-  // duration: 100,
-  // toValue: 1,
-  // useNativeDriver: true,
-}
-
-const AnimatedPressable = Animated.createAnimatedComponent(CustomPressable)
+const TimingInConfig = { duration: 200 }
+const TimingOutConfig = { duration: 200 }
 
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
   const {
@@ -54,19 +33,16 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedButtonScale = useRef(new Animated.Value(1)).current
+  const animatedButtonScale = useSharedValue(1)
 
-  const onPressIn = useRef(() => {
-    Animated.timing(animatedButtonScale, TimingInConfig).start()
-  }).current
-
-  const onPressOut = useRef(() => {
-    Animated.timing(animatedButtonScale, TimingOutConfig).start()
-  }).current
-
+  const onPressIn = useRef(() => { animatedButtonScale.value = withTiming(0.92, TimingInConfig) }).current
+  const onPressOut = useRef(() => { animatedButtonScale.value = withTiming(1, TimingOutConfig) }).current
   const onItemPress = useRef(() => { navigateTo(item, section.key) }).current
 
-  const animatedScaleStyle = useRef({ transform: [{ scale: animatedButtonScale }] }).current
+  const animatedScaleStyle = useAnimatedStyle(() => {
+    const scale = animatedButtonScale.value
+    return { transform: [{ scale }] }
+  })
 
   let width = section.itemWidth
   let height = section.itemHeight
@@ -99,7 +75,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const uri = item.imageUri
 
   return (
-    <AnimatedPressable
+    <ReanimatedCustomPressable
       onPress={onItemPress}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
@@ -129,7 +105,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
           {item.buttonText}
         </CustomText>
       )}
-    </AnimatedPressable>
+    </ReanimatedCustomPressable>
   )
 }
 
