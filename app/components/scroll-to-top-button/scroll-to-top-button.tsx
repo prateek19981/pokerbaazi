@@ -1,38 +1,72 @@
-import React from 'react'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { Animated, View } from 'react-native'
-import { IconHeader } from '../icon-header'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { useTheme } from '@theme'
-import { makeStyles } from './scroll-to-top-button.styles'
-import { Device } from '@utils'
 import { BlurView } from '@react-native-community/blur'
 
-interface ScrollToTopButtonProps {
-  scrollRef: any
-  scrollScale: any
-  containerStyle?: any
-  useBlurViewForIOS?: boolean
+import { useTheme } from '@theme'
+import { Device } from '@utils'
+
+import { IconHeader } from '../icon-header'
+import { CustomTouchableOpacity } from '../custom-native-components'
+
+import { makeStyles } from './scroll-to-top-button.styles'
+
+export interface ScrollToTopButtonRef {
+  hide: () => void
+  show: () => void
 }
 
-export const ScrollToTopButton: React.FunctionComponent<ScrollToTopButtonProps> = (props) => {
+interface ScrollToTopButtonProps {
+  containerStyle?: any
+  useBlurViewForIOS?: boolean
+  onPress: FunctionType
+  ref: Ref<ScrollToTopButtonRef>
+}
+
+const TimingConfig = { duration: 400 }
+
+export const ScrollToTopButton = forwardRef((props:ScrollToTopButtonProps, ref: Ref<ScrollToTopButtonRef>) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { scrollRef, scrollScale, containerStyle, useBlurViewForIOS = true } = props
+  const { containerStyle, useBlurViewForIOS = true, onPress } = props
 
-  const AnimatedScrollButton = Animated.createAnimatedComponent(Device.isIOS && useBlurViewForIOS ? BlurView : View)
+  const scrollRef = useRef(null)
+  const animatedScrollScale = useRef(new Animated.Value(0)).current
+
+  const ScrollButton = Device.isIOS && useBlurViewForIOS ? BlurView : View
 
   const scrollStyle = [
     styles.ScrollToTopContainer,
     !(Device.isIOS && useBlurViewForIOS) ? styles.ScrollToTopContainerNonBlur : {},
     containerStyle,
-    { transform: [{ scale: scrollScale }] }
   ]
 
+  const animatedScrollStyle = useRef({ transform: [{ scale: animatedScrollScale }] }).current
+
+  const show = useRef(() => {
+    Animated.timing(animatedScrollScale, {
+      toValue: 1,
+      duration: TimingConfig.duration,
+      useNativeDriver: true
+    }).start()
+  }).current
+
+  const hide = useRef(() => {
+    Animated.timing(animatedScrollScale, {
+      toValue: 0,
+      duration: TimingConfig.duration,
+      useNativeDriver: true
+    }).start()
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
+
   return (
-    <AnimatedScrollButton style={scrollStyle} blurRadius={10} blurAmount={80} blurType={!isDark ? 'extraDark' : 'xlight'}>
-      <CustomTouchableOpacity onPress={() => scrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })}>
-        <IconHeader icon={'header-back'} size={34} color={colors.inverseWhiteBlackColor} style={styles.IconBack} />
-      </CustomTouchableOpacity>
-    </AnimatedScrollButton>
+    <Animated.View style={animatedScrollStyle}>
+      <ScrollButton ref={scrollRef} style={scrollStyle} blurAmount={80} blurType={!isDark ? 'extraDark' : 'xlight'}>
+        <CustomTouchableOpacity onPress={onPress}>
+          <IconHeader icon={'header-back'} size={34} color={colors.inverseWhiteBlackColor} style={styles.IconBack} />
+        </CustomTouchableOpacity>
+      </ScrollButton>
+    </Animated.View>
   )
-}
+})

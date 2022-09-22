@@ -1,13 +1,14 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
 
   TableTabs: {
     flexDirection: 'row',
     justifyContent: 'center',
-    top: -4,
+    height: 42,
+    top: 0,
+    alignItems: 'center'
   },
   Button: {
     flex: 1,
@@ -17,16 +18,16 @@ export const styles = StyleSheet.create({
     height: '100%',
   },
   PokerTableTabsButton: {
-    width: 80 * Device.tableScale,
-    height: 34 * Device.tableScale,
+    width: 80,
+    height: 34,
     justifyContent: 'center',
-    marginStart: 3 * Device.tableScale,
+    marginHorizontal: 2,
   },
 
   JoinSimilarTableTabButton: {
     position: 'absolute',
-    width: 80 * Device.tableScale,
-    height: 34 * Device.tableScale,
+    width: 80,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
     right: 0,
@@ -46,34 +47,36 @@ export const styles = StyleSheet.create({
 
   PokerTableTabsButtonTitle: {
     color: colors.palette.whiteFF,
-    fontSize: 12 * Device.tableScale,
+    fontSize: 14,
     includeFontPadding: false,
     position: 'absolute',
     width: '100%',
     textAlign: 'center',
+    fontFamily: fonts.regular,
   },
 
   TabsButtonTitleWithCards: {
     position: 'absolute',
-    height: 26 * Device.tableScale,
-    lineHeight: 30 * Device.tableScale,
+    height: 26,
+    lineHeight: 30,
     color: colors.palette.whiteFF,
-    fontSize: 12 * Device.tableScale,
+    fontSize: 12,
   },
 
   PokerTableTabsButtonJoinTitle: {
     color: colors.palette.whiteFF,
-    fontSize: 10 * Device.tableScale,
+    fontSize: 10,
+    fontFamily: fonts.regular,
   },
 
   PokerTableTabsButtonJoinIcon: {
-    marginTop: -4 * Device.tableScale,
-    fontSize: 12 * Device.tableScale,
+    marginTop: -4,
+    fontSize: 12,
   },
 
   Exclamation: {
     color: colors.palette.whiteFF,
-    fontSize: 13 * Device.tableScale,
+    fontSize: 13,
     fontFamily: fonts.regular,
     textAlign: 'center',
     includeFontPadding: false
@@ -81,10 +84,10 @@ export const styles = StyleSheet.create({
 
   UserTurnNotification: {
     position: 'absolute',
-    width: 19 * Device.tableScale,
-    height: 19 * Device.tableScale,
-    top: -5 * Device.tableScale,
-    right: -5 * Device.tableScale,
+    width: 20,
+    height: 20,
+    top: -6,
+    right: -6,
     backgroundColor: colors.palette.redCC0,
     borderRadius: 500,
     justifyContent: 'center',
@@ -94,7 +97,7 @@ export const styles = StyleSheet.create({
   TabCardsContainer: {
     position: 'absolute',
     flexDirection: 'row',
-    paddingEnd: 2 * Device.tableScale,
+    paddingEnd: 2,
     width: '100%',
     height: '100%',
     justifyContent: 'center',
@@ -102,19 +105,19 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabCard: {
-    width: 15 * Device.tableScale,
+    width: 17,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 
   TabCardPLO: {
-    width: 14 * Device.tableScale,
-    marginRight: -1.5 * Device.tableScale,
+    width: 14,
+    marginRight: -1.5,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 
   TabCardPLO6: {
-    width: 14 * Device.tableScale,
-    marginRight: -4 * Device.tableScale,
+    width: 14,
+    marginRight: -2.5,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 

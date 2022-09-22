@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
@@ -62,20 +62,20 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
           <View style={styles.GameTypeBadge}>
             <View style={styles.RibbonLower} />
             <CustomImage source={images[isExclusive ? 'image_exclusive_ribbon_icon' : 'image_ribbon_upper']} style={styles.RibbonUpper}/>
-            <Text style={[styles.Ribbon, styles.FeaturedText]}>{ isExclusive ? 'EXCLUSIVE' : 'FEATURED'}</Text>
+            <CustomText style={[styles.Ribbon, styles.FeaturedText]}>{ isExclusive ? 'EXCLUSIVE' : 'FEATURED'}</CustomText>
           </View>
           )
         : null}
       <View style={styles.ApplyButtonWrapper}>
         <View style={styles.PromoCodeWrapper}>
-          <Text style={styles.CodeText}>{code}</Text>
+          <CustomText style={styles.CodeText}>{code}</CustomText>
         </View>
         <CustomTouchableOpacity style={[styles.ApplyButton, appliedDepositCode === code && styles.AppliedButton]} onPress={() => {
           appliedDepositCode === code
             ? removeCoupon()
             : applyForCoupon({ code, minDeposit })
         }}>
-          <Text style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</Text>
+          <CustomText style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</CustomText>
           {appliedDepositCode === code
             ? <Icon name={'header-cross-filled'} size={14} color={colors.palette.white} />
             : null
@@ -83,29 +83,29 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
         </CustomTouchableOpacity>
       </View>
       <View style={styles.MinDepositContainer}>
-        <Text style={styles.PromoInfoTitleText}>Min Deposit: </Text>
-        <Text style={styles.PromoInfoTitleText}>{'\u20B9'}{convertNumberToCommasKLC(minDeposit, false, true)}</Text>
+        <CustomText style={styles.PromoInfoTitleText}>Min Deposit: </CustomText>
+        <CustomText style={styles.PromoInfoTitleText}>{'\u20B9'}{convertNumberToCommasKLC(minDeposit, false, true)}</CustomText>
       </View>
       <View style={styles.PromoDescriptionContainer}>
         {tournamentName ? <Ticket/> : <Coin/> }
-        <Text numberOfLines={2} style={styles.PromoDescriptionText}>{description}</Text>
+        <CustomText numberOfLines={2} style={styles.PromoDescriptionText}>{description}</CustomText>
       </View>
       <View style={styles.PromoCardBottomContainer}>
         <View style={styles.PromoCardBottomValueContainer}>
           {
             coinCriteria ? (
               <>
-                <Text style={styles.PromoInfoTitleText}>Coin Criteria: </Text>
-                <Text style={styles.PromoInfoInfoText}>{'\u20B9'}{convertNumberToCommasKLC(coinCriteria, false, true)}</Text>
+                <CustomText style={styles.PromoInfoTitleText}>Coin Criteria: </CustomText>
+                <CustomText style={styles.PromoInfoInfoText}>{'\u20B9'}{convertNumberToCommasKLC(coinCriteria, false, true)}</CustomText>
               </>
             ) : null
           }
         </View>
         <View style={styles.PromoCardBottomValueContainer}>
-          <Text style={styles.PromoInfoTitleText}>Expiry: </Text>
-          <Text style={styles.PromoExpiryText}>
+          <CustomText style={styles.PromoInfoTitleText}>Expiry: </CustomText>
+          <CustomText style={styles.PromoExpiryText}>
             {formatDate(expireOn, DATE_FORMAT.MMM_D_yyyy_hh_mm_A)}
-          </Text>
+          </CustomText>
         </View>
       </View>
     </CardView>

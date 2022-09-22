@@ -153,6 +153,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NextText: {
     color: colors.palette.white,
+    fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
 

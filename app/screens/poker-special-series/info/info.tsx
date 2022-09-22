@@ -1,9 +1,9 @@
 import React from 'react'
-import { Text, View, ScrollView } from 'react-native'
+import { View, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomSafeAreaView, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
 
@@ -51,7 +51,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
           )}
           {info.countdownSection?.countdownAvailable && (
             <View style={styles.CountDownContainer}>
-              <Text style={styles.CountDownHeader}>{info.countdownSection.countdownTitle}</Text>
+              <CustomText style={styles.CountDownHeader}>{info.countdownSection.countdownTitle}</CustomText>
               <CountDown
                 timeLeft={(convertToLocalTimestamp(info.countdownSection.countdownEndTime).getTime() - Date.now()) / 1000}
                 onFinish={() => {}}
@@ -63,14 +63,14 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
               style={styles.PrimaryCTAButton}
               onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, store)}
             >
-              <Text style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</Text>
+              <CustomText style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</CustomText>
             </CustomTouchableOpacity>
           )}
           <View style={styles.BannerContainer}>
             {info.bannersGroup.map(bannerGroup => (
               <View key={bannerGroup.key} style={styles.BannerScrollableContainer}>
-                {!(bannerGroup.mainTitle === "") && <Text style={styles.BannerMainTitle}>{bannerGroup.mainTitle}</Text>}
-                {!(bannerGroup.subTitle === "") && <Text style={styles.BannerSubTitle}>{bannerGroup.subTitle}</Text>}
+                {!(bannerGroup.mainTitle === "") && <CustomText style={styles.BannerMainTitle}>{bannerGroup.mainTitle}</CustomText>}
+                {!(bannerGroup.subTitle === "") && <CustomText style={styles.BannerSubTitle}>{bannerGroup.subTitle}</CustomText>}
                 <ScrollView style={styles.BannerScrollableView} horizontal={bannerGroup.scrollType === 'horizontal'}>
                   {bannerGroup.banners.map(banner => (
                     <CustomTouchableOpacity key={banner.imageUri} onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, store)}>

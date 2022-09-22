@@ -1,8 +1,8 @@
 import React, { FunctionComponent, memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { FlatList } from 'react-native-gesture-handler'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 import { styles } from './ranking-list.styles'
@@ -20,11 +20,11 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
-        <Text style={styles.RankHeader}>Rank</Text>
-        <Text style={styles.NameHeader}>Name</Text>
-        <Text style={styles.ChipHeader}>Chip-stack</Text>
+        <CustomText style={styles.RankHeader}>Rank</CustomText>
+        <CustomText style={styles.NameHeader}>Name</CustomText>
+        <CustomText style={styles.ChipHeader}>Chip-stack</CustomText>
         {isBounty && (
-          <Text style={styles.BountyHeader}>Bounty</Text>
+          <CustomText style={styles.BountyHeader}>Bounty</CustomText>
         )}
       </View>
     )
@@ -38,10 +38,10 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     )
     return (
       <CustomTouchableOpacity style={styles.SubContainer} activeOpacity={1}>
-        <Text style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</Text>
-        <Text style={[styles.UsernameLabel, isHighlight && styles.HighlightText]}>{item.userName || '-'}</Text>
-        <Text style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState?.gameBigBlind, gameState?.isTourney) || '-'}</Text>
-        {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
+        <CustomText style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</CustomText>
+        <CustomText style={[styles.UsernameLabel, isHighlight && styles.HighlightText]}>{item.userName || '-'}</CustomText>
+        <CustomText style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState?.gameBigBlind, gameState?.isTourney) || '-'}</CustomText>
+        {isBounty && <CustomText style={styles.BountyLabel}>{item.bountyAmount}</CustomText>}
       </CustomTouchableOpacity>
     )
   }
@@ -57,7 +57,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         data={playerEntriesList}
         keyExtractor={(item, index) => item.userName + index}
         renderItem={renderItems}
-        ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+        ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
         initialNumToRender={8}
         style={styles.ListContainer}
         getItemLayout={getItemLayout}
@@ -83,7 +83,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   //       layoutProvider={layoutProvider}
   //       ListEmptyComponent={() =>
   //         <View style={styles.ListContainer}>
-  //           <Text style={styles.EmptyList}>No records available !</Text>
+  //           <CustomText style={styles.EmptyList}>No records available !</CustomText>
   //         </View>
   //       }
   //       containerStyle={styles.ListContainer}

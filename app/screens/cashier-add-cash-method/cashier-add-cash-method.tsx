@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
@@ -11,7 +11,7 @@ import { config } from '@config'
 import { Juspay } from '@services'
 import { useTheme } from '@theme'
 
-import { AddedCardList, AddNewButton, PayOption } from './compoennts'
+import { AddedCardList, AddNewButton, Loader, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
 
@@ -289,9 +289,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       <View style={styles.Container}>
         <ScreenHeader title={'Add Cash'} />
         <View style={styles.SdkInitiateFailedContainer}>
-          <Text>Failed to initiate payment. Please retry</Text>
+          <CustomText>Failed to initiate payment. Please retry</CustomText>
           <CustomTouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} >
-            <Text style={styles.ButtonText}>RETRY</Text>
+            <CustomText style={styles.ButtonText}>RETRY</CustomText>
           </CustomTouchableOpacity>
         </View>
       </View>
@@ -301,7 +301,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const CardPaymentMethod = ({ title = '' }) => {
     return (
       <>
-        <Text style={styles.SectionTitleText}>{title}</Text>
+        <CustomText style={styles.SectionTitleText}>{title}</CustomText>
         <View style={styles.SaveCardSectionContainer}>
           <AddedCardList
             onPayPress={onSavedCardPay}
@@ -326,14 +326,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const RecommendedSection = () => {
     return (
       <>
-        <Text style={styles.SectionTitleText}>RECOMMENDED</Text>
+        <CustomText style={styles.SectionTitleText}>RECOMMENDED</CustomText>
         <View style={styles.RecommendedContainer}>
           <View style={styles.MoreOptionWrapper}>
             <View style={styles.RecommendedImageContainer}>
               <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
             </View>
             <CustomTouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
-              <Text style={styles.QuickPayButtonText}>Pay</Text>
+              <CustomText style={styles.QuickPayButtonText}>Pay</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>
@@ -345,14 +345,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     <View style={styles.Container}>
       <ScreenHeader title={'Payment Method'} />
       {isLoading ? (
-        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
+        <Loader />
       ) : (
         <>
           { depositInProcess ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/> : null }
 
           <View style={styles.AddAmountContainer}>
-            <Text style={styles.AddAmountText}>Amount to be added</Text>
-            <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
+            <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
+            <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
           </View>
           <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
 
@@ -363,7 +363,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             {
               availableApps?.length ? (
                 <>
-                  <Text style={styles.SectionTitleText}>UPI</Text>
+                  <CustomText style={styles.SectionTitleText}>UPI</CustomText>
                   <PayOption
                     onMorePress={() => { navigation.navigate('CashierAddUpi') }}
                     optionList={availableApps && (availableApps.map((app) => ({ ...app, name: app.appName }))).slice(0, 4)}
@@ -376,7 +376,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             {
               walletsList?.length ? (
               <>
-                <Text style={styles.SectionTitleText}>WALLETS</Text>
+                <CustomText style={styles.SectionTitleText}>WALLETS</CustomText>
                 <PayOption
                   onMorePress={() => { navigation.navigate('CashierWalletList') }}
                   optionList={(walletsList || []).slice(0, 4)}
@@ -393,7 +393,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             {
               InternetBanking?.length ? (
               <>
-                <Text style={styles.SectionTitleText}>NET BANKING</Text>
+                <CustomText style={styles.SectionTitleText}>NET BANKING</CustomText>
                 <PayOption
                   onMorePress={() => { navigation.navigate('CashierNetBanking') }}
                   optionList={InternetBanking}

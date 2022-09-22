@@ -1,9 +1,11 @@
 import React, { FunctionComponent, memo, useEffect, useState, useRef } from 'react'
-import { InteractionManager, Keyboard, Text, TextInput, View, ViewStyle } from 'react-native'
+import { Keyboard, View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { useTheme } from '@theme'
+
+import { CustomText, CustomTextInput } from '../custom-native-components'
 
 import { makeStyles } from './otp-view.styles'
 
@@ -88,12 +90,9 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   }, [message])
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
-      if (autoFocussed && isFocused && otpInputRef.current) {
-        handleFocusInput()
-      }
-    })
-
+    if (autoFocussed && isFocused && otpInputRef.current) {
+      handleFocusInput()
+    }
   }, [isFocused])
 
   useEffect(() => {
@@ -109,7 +108,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   return (
     <View style={styles.NumberView}>
       <View style={styles.HiddenTextInputContainer}>
-        <TextInput
+        <CustomTextInput
           onLayout={onLayout}
           style={styles.TextInput}
           maxLength={6}
@@ -136,13 +135,13 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
           {OtpPlaceholder.map((elem, index) => {
             return (
               <View key={index} style={[viewType === 'underline' ? styles.OutputView : styles.BoxView, isFocus(index)]}>
-                <Text style={styles.OutputText}>{otp[index]}</Text>
+                <CustomText style={styles.OutputText}>{otp[index]}</CustomText>
               </View>
             )
           })}
         </View>
       </View>
-      {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
+      {errorMsg !== '' && <CustomText style={styles.ErrorText}>{errorMsg}</CustomText>}
     </View>
   )
 })

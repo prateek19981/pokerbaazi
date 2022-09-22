@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  cardIcon: {
+  CardIcon: {
     width: 24,
     height: 37,
     borderRadius: 3,
@@ -19,7 +19,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 37
   } as ViewStyle,
 
-  noCardText: {
+  OverlapCardHolderContainer: {
+    flexDirection: 'row',
+    height: 37,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  NoCardText: {
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 15,

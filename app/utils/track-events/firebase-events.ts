@@ -6,22 +6,25 @@ import { config } from '@config'
 
 import { Storage } from '../storage'
 import { Sentry } from '../../services/sentry'
-import { parseString } from '../helper'
+import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
 import { getCommonParams } from '../oauth-params'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 export const getAppInstanceId = async () => {
   return await analytics().getAppInstanceId()
+}
+
+export const setFireBaseUserProperty = (key, value) => {
+  return analytics().setUserProperty(key, String(value))
 }
 
 export const trackCustomEventFirebase = async (eventName = "customEvent", authDetails: any, eventData: any = {}) => {
   const deviceParams = await getCommonParams()
   try {
     const data = {
-      ...eventData,
-      ...deviceParams,
+      ...convertValuesToString(eventData),
+      ...convertValuesToString(deviceParams),
       app_instance_id: await getAppInstanceId(),
       user_ID: parseString((authDetails?.userId)),
       user_login_status: parseString(!!authDetails.isLoggedIn),
@@ -32,12 +35,22 @@ export const trackCustomEventFirebase = async (eventName = "customEvent", authDe
     if (authDetails?.userId) {
       analytics().setUserId(parseString((authDetails.userId)))
     }
-    // Logger.log(`trackCustomEventFirebase - ${eventName} - params - ${JSON.stringify(data)} `)
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
     Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
   }
+}
+
+export const trackEventFirebasePurchase = async (authDetails:any, transactionId:string, amount:number, depositCode:string) => {
+  try {
+    await analytics().logPurchase({
+      currency: 'INR',
+      coupon: depositCode || '',
+      transaction_id: transactionId || '',
+      value: amount || 0
+    })
+  } catch (e) {}
 }
 
 export const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams, screenId) => {

@@ -1,16 +1,20 @@
-import { images, NUMBER_OF_AVATARS } from '@utils'
-import * as React from 'react'
-import { forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
 import { Animated, View } from 'react-native'
-import { CustomImage } from '../custom-image'
+
+import { images } from '@utils'
+
+import { CustomImage } from '../custom-native-components'
+
 import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
 
 const getUserAvatars = () => {
   const avatars = {}
-  for (let i = 1; i <= NUMBER_OF_AVATARS; i++) {
-    avatars[`avatar-${i}`] = images[`image_avatar_${i}`]
-  }
+  Object.keys(images).forEach(key => {
+    if (key.startsWith('image_avatar_')) {
+      avatars[key] = images[key]
+    }
+  })
   return avatars
 }
 

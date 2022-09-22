@@ -1,9 +1,10 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import DropDownPicker from 'react-native-dropdown-picker'
+import { FlatList } from 'react-native-gesture-handler'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC } from "@utils"
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -49,59 +50,58 @@ const BlindsFilterComponent = observer(() => {
 
   }, [coinEnquiryBBList, blindsFrom])
 
-  const RenderPicker = ({ open, items, value, setOpen, setValue }) => (
-    <DropDownPicker
-      open={open}
-      value={value}
-      items={items}
-      setOpen={setOpen}
-      setValue={setValue}
-      showTickIcon={true}
-      closeOnBackPressed={true}
-      onClose={closeFilter}
-      closeAfterSelecting={true}
-      placeholderStyle={styles.LabelText}
-      dropDownContainerStyle={styles.DropDownContentContainer}
-      style={styles.DropDownContainer}
-      listItemContainerStyle={styles.ListItemContainer}
-      labelStyle={styles.LabelText}
-      listItemLabelStyle={styles.LabelText}
-      ArrowUpIconComponent={() => <Icon name={'table-arrow-up'} color={colors.inverseBlackWhiteColor}/>}
-      ArrowDownIconComponent={() => <Icon name={'table-arrow-down'} color={colors.inverseBlackWhiteColor}/>}
-    />
+  const RenderPicker = ({ label, open, items, value, setOpen, setValue }) => (
+    <>
+      <CustomText style={styles.BlindsLabel}>{label}</CustomText>
+      <DropDownPicker
+        open={open}
+        value={value}
+        items={items}
+        setOpen={setOpen}
+        setValue={setValue}
+        showTickIcon={true}
+        closeOnBackPressed={true}
+        onClose={closeFilter}
+        closeAfterSelecting={true}
+        placeholderStyle={styles.LabelText}
+        dropDownContainerStyle={styles.DropDownContentContainer}
+        style={styles.DropDownContainer}
+        listItemContainerStyle={styles.ListItemContainer}
+        labelStyle={styles.LabelText}
+        listItemLabelStyle={styles.LabelText}
+        ArrowUpIconComponent={() => <Icon name={'table-arrow-up'} color={colors.inverseBlackWhiteColor}/>}
+        ArrowDownIconComponent={() => <Icon name={'table-arrow-down'} color={colors.inverseBlackWhiteColor}/>}
+        ScrollComponent={FlatList}
+      />
+    </>
   )
 
   return (
     <CustomTouchableOpacity activeOpacity={1} onPress={closeFilter} style={styles.BlindContainer}>
       {
         fromBlindsItems?.length
-          ? <View>
-            <Text style={styles.BlindFromText}>From</Text>
-            <View style={styles.FromPickerContainer}>
-              <RenderPicker
-                open={isFromActive}
-                value={blindsFrom}
-                items={fromBlindsItems}
-                setOpen={() => setActiveFilter('blindsFrom')}
-                setValue={(value) => onBlindSelected('blindsFrom', value())}
-              />
-            </View>
-          </View>
-          : null
+          ? (
+            <RenderPicker
+              label={'From'}
+              open={isFromActive}
+              value={blindsFrom}
+              items={fromBlindsItems}
+              setOpen={() => setActiveFilter('blindsFrom')}
+              setValue={(value) => onBlindSelected('blindsFrom', value())}
+            />
+            ) : null
       }
       {
         toBlindsItems.length ? (
           <View style={[styles.BlindToContainer, isFromActive ? styles.BlindToInactive : {}]}>
-            <Text style={styles.BlindFromText}>To</Text>
-            <View style={styles.FromPickerContainer}>
-              <RenderPicker
-                open={isToActive}
-                value={blindsTo}
-                items={toBlindsItems}
-                setOpen={() => setActiveFilter('blindsTo')}
-                setValue={(value) => onBlindSelected('blindsTo', value())}
-              />
-            </View>
+            <RenderPicker
+              label={'To'}
+              open={isToActive}
+              value={blindsTo}
+              items={toBlindsItems}
+              setOpen={() => setActiveFilter('blindsTo')}
+              setValue={(value) => onBlindSelected('blindsTo', value())}
+            />
           </View>
         ) : null
       }

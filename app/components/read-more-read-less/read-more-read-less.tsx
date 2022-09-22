@@ -1,8 +1,9 @@
 import React, { FunctionComponent, useState } from 'react'
-import { Text } from 'react-native'
+
+import { translate } from '@translate'
 
 import { styles } from './read-more-read-less.styles'
-import { translate } from '@translate'
+import { CustomText } from '../custom-native-components'
 
 export interface ReadMoreReadLessProps {
   text: string,
@@ -11,10 +12,7 @@ export interface ReadMoreReadLessProps {
 
 export const MoreLess: FunctionComponent<ReadMoreReadLessProps> = (props) => {
 
-  const {
-    text,
-    numberOfLines,
-  } = props
+  const { text, numberOfLines } = props
 
   const [isTextLoading, setIsTextLoading] = useState(true)
   const [showMoreButton, setShowMoreButton] = useState(false)
@@ -42,16 +40,16 @@ export const MoreLess: FunctionComponent<ReadMoreReadLessProps> = (props) => {
 
   return (
     <>
-      <Text onTextLayout={onTextLayout}
+      <CustomText onTextLayout={onTextLayout}
         numberOfLines={numLines}
         style={[styles.DescriptionText, { opacity: isTextLoading ? 0 : 1, maxHeight: isTextLoading ? 0 : null }]}
         ellipsizeMode='tail'>
         {text}
-      </Text>
+      </CustomText>
       {showMoreButton ? (
-        <Text onPress={toggleTextShown} style={styles.ToggleText}>
+        <CustomText onPress={toggleTextShown} style={styles.ToggleText}>
           {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
-        </Text>
+        </CustomText>
       ) : null}
     </>
   )

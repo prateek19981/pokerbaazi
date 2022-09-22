@@ -1,11 +1,10 @@
-import * as React from 'react'
-import { Text, View } from 'react-native'
+import React from 'react'
+import { View } from 'react-native'
 
 import { useTheme } from '@theme'
 
-import { CustomImage } from '../custom-image'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { CustomLottieView } from '../custom-lottie-view/custom-lottie-view'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
 import { makeStyles } from './generic-error-lottie.styles'
@@ -34,7 +33,7 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
   return (
     <View style={[styles.Container, containerStyle]}>
       {
-        title && <Text style={styles.ErrorTitle}>{title}</Text>
+        title && <CustomText style={styles.ErrorTitle}>{title}</CustomText>
       }
       {
         isLottie && <CustomLottieView ref={lottieRef} style={styles.CustomLottieView} source={lottieSource} autoPlay loop />
@@ -43,16 +42,16 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
         isImage && <CustomImage ref={imageRef} resizeMode={'contain'} style={{ ...styles.CustomLottieView, ...style }} source={lottieSource as any} {...props} />
       }
       {
-        detail && <Text style={styles.ErrorDetail}>{`${detail}`}</Text>
+        detail && <CustomText style={styles.ErrorDetail}>{`${detail}`}</CustomText>
       }
       {
-        info && <Text style={styles.ErrorInfo}>{info}</Text>
+        info && <CustomText style={styles.ErrorInfo}>{info}</CustomText>
       }
       {
         actionText &&
         (
           <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onPress} >
-            <Text style={styles.ButtonText}>{actionText}</Text>
+            <CustomText style={styles.ButtonText}>{actionText}</CustomText>
           </CustomTouchableOpacity>
         )
       }

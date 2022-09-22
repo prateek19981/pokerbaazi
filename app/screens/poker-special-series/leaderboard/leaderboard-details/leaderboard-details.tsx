@@ -1,8 +1,10 @@
 import React from 'react'
-import { Device } from '@utils'
-import { ScrollView, Text } from 'react-native'
+import { ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CardView, CustomSafeAreaView, ScreenHeader } from '@components'
+
+import { CardView, CustomSafeAreaView, CustomText, ScreenHeader } from '@components'
+import { Device } from '@utils'
+
 import { styles } from './leaderboard-details.style'
 
 export interface SpecialSeriesLeaderboardDetailsProps {
@@ -23,8 +25,8 @@ export const SpecialSeriesLeaderboardDetails: React.FunctionComponent<SpecialSer
       <ScreenHeader containerStyle={styles.ScreenHeader} title={title} />
       <ScrollView>
         <CardView style={styles.CardView} >
-          <Text style={styles.Title}>{name}</Text>
-          <Text style={styles.Description}>{description}</Text>
+          <CustomText style={styles.Title}>{name}</CustomText>
+          <CustomText style={styles.Description}>{description}</CustomText>
         </CardView>
       </ScrollView>
     </CustomSafeAreaView>

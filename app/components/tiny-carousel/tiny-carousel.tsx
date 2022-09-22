@@ -8,11 +8,10 @@ import { useStores } from '@models'
 
 import { Carousel, Pagination } from '../carousel'
 import { CustomGradient } from '../custom-gradient'
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
+import { LeaderboardDailyWinningsCashList } from '../leaderboard-daily-winnings'
 
 import { styles } from './tiny-carousel.styles'
-import { LeaderboardDailyWinningsCashList } from '../leaderboard-daily-winnings'
 
 export interface TinyCarouselProps {
   tournamentBanners?: any

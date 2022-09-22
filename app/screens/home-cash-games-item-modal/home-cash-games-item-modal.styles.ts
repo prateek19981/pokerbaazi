@@ -189,6 +189,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RightComponent: {
     fontSize: 14,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   },
 
   ItemCenterHeaderContainer: {

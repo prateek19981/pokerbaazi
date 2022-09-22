@@ -1,13 +1,13 @@
 import React, { FunctionComponent, useCallback } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView } from '@components'
+import { CardView, CustomText } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './account-ledger.styles'
-import { useTheme } from '@theme'
 
 const ITEM_HEIGHT = 149
 
@@ -22,8 +22,8 @@ const Field = (props: FieldProps) => {
   const { name = '', value = 0 } = props
   return (
     <View style={styles.FieldContainer}>
-      <Text style={styles.FieldName}>{name} </Text>
-      <Text numberOfLines={1} style={styles.FieldValue}>₹{convertNumberToCommasKLC(value, false, true)}</Text>
+      <CustomText style={styles.FieldName}>{name} </CustomText>
+      <CustomText numberOfLines={1} style={styles.FieldValue}>₹{convertNumberToCommasKLC(value, false, true)}</CustomText>
     </View>
   )
 }
@@ -34,8 +34,8 @@ const AccountLedgerItem = (props) => {
   return (
     <CardView style={styles.Container}>
       <View style={styles.ItemHeader}>
-        <Text style={styles.HeaderLeftText}>{`${props.transactionType}: ₹${convertNumberToCommasKLC(props.transactionAmount, false, true)}`}</Text>
-        <Text style={styles.HeaderRightText}>{props.date}</Text>
+        <CustomText style={styles.HeaderLeftText}>{`${props.transactionType}: ₹${convertNumberToCommasKLC(props.transactionAmount, false, true)}`}</CustomText>
+        <CustomText style={styles.HeaderRightText}>{props.date}</CustomText>
       </View>
       <View style={styles.ItemBody}>
         <View style={styles.ItemBodyFieldsContainer}>
@@ -71,7 +71,7 @@ export const AccountLedger: FunctionComponent = observer(() => {
     <View style={styles.ScreenContainer}>
       {withdrawableDeposit.length === 0 ? (
         <View style={[styles.FullFlex, styles.Center]}>
-          <Text style={styles.NoDataText}>No Data Available</Text>
+          <CustomText style={styles.NoDataText}>No Data Available</CustomText>
         </View>
       ) : (
         <FlatList

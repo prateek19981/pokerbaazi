@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomTouchableOpacity, LoadProgress, CustomLottieView, ScreenHeader } from '@components'
+import { CustomText, CustomTouchableOpacity, LoadProgress, CustomLottieView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
 import bonusLottie from './assets/bonus-chest.json'
@@ -42,17 +42,17 @@ export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonu
       ) : (
         <View style={styles.FullFlex}>
           <View style={styles.CenterFlex}>
-            <CustomLottieView style={styles.CustomLottieView} source={bonusLottie} loop={true} autoPlay={true}/>
+            <CustomLottieView style={styles.LottieView} source={bonusLottie} loop={true} autoPlay={true}/>
           </View>
 
           <View style={[styles.SuccessInfoContainer, styles.DataFieldWrapper]}>
-            <Text style={styles.TotalText}>Good job! This is the total bonus you've claimed so far.</Text>
-            <Text style={styles.AmountText}>₹ {totalBonusAmount}</Text>
+            <CustomText style={styles.TotalText}>Good job! This is the total bonus you've claimed so far.</CustomText>
+            <CustomText style={styles.AmountText}>₹ {totalBonusAmount}</CustomText>
           </View>
 
           <View style={styles.ButtonWrapper}>
             <CustomTouchableOpacity onPress={onPlayNowPress} style={styles.LobbyButton}>
-              <Text style={styles.LobbyButtonText}>PLAY NOW</Text>
+              <CustomText style={styles.LobbyButtonText}>PLAY NOW</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>

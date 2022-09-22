@@ -23,8 +23,8 @@ const pokerTableProps = {
   id: types.identifier,
   lobbyId: types.integer,
   uniquePlayerId: types.integer,
-  zoomConfigId: types.integer,
-  startingPlayerChips: types.frozen(0),
+  zoomConfigId: types.optional(types.integer, 0),
+  startingPlayerChips: types.optional(types.integer, 0),
   isSitOutDummyTable: types.optional(types.boolean, false),
   isDummy: types.optional(types.boolean, false)
 }
@@ -59,6 +59,7 @@ const pokerTableInitState = () => ({
   numberOfSeats: 0,
   shiftSeatsProgress: 0,
 
+  isTableExiting: false,
 })
 
 const pokerTableGameState = (self) => ({
@@ -240,6 +241,7 @@ const pokerTableModelHooks = (self) => ({
   roomJoinFailureListener: (data) => {
     if (isAlive(self) && data.roomName === self.roomId) {
       Logger.log(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
+      joinRoomQueue.roomJoinAcknowledgement(self.roomId)
       if (data.errorCode === ROOM_JOIN_ERROR.ALREADY_JOINED) {
         if (!self.initialized) {
           self.room.initRequest()
@@ -324,7 +326,8 @@ const pokerTableModelHooks = (self) => ({
       const currentUser = data.respList.find(user => user.playerName === currentUserName)
       if (currentUser) {
         self.sitOutRefId = currentUser.id
-        const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
+        const currentUserFromList = self.room.userList.find(user => user.username === currentUserName)
+        const seatId = currentUserFromList?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
           self.room.setSeatAnimShown(false)
@@ -355,6 +358,18 @@ const pokerTableModelHooks = (self) => ({
             timestamp: null,
           }
           self.room.fireAnimationEvent('table-player-status', result)
+
+          // In Case of topUp
+          if (currentUserFromList && currentUser.playerChips !== currentUserFromList.stake) {
+            const userBalanceDetails = { betChipsInfo: [], timestamp: null }
+            userBalanceDetails.betChipsInfo = [{
+              balance: currentUser.playerChips,
+              seatId,
+            }]
+            self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
+            self.room.fireAnimationEvent('table-top-up-show-status', { topUpMessage: 'Topup Successful' })
+            self.room.setUserList([{ ...currentUserFromList, stake: currentUser.playerChips }])
+          }
 
           self.sitOutAmount = currentUser.playerChips
           if (currentUser.playerChips === 0) {
@@ -436,9 +451,6 @@ const pokerTableModelHooks = (self) => ({
       self.roomId = roomId
       tableGameState.setState({ userInGame: false, userSeated: false })
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
-      if (self.rootStore.PokerTables.openTables.length === 1) {
-        self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
-      }
       self.autoExitTable()
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
       const playerHide = { timestamp: null, seatId: 0 }
@@ -570,6 +582,10 @@ const pokerTableModelHooks = (self) => ({
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
 
+      if (self.replacingTableData) {
+        self.replacingTableData = null
+      }
+
     } catch (e) {
       Logger.log(`Error in change to new table - ${e}`)
     }
@@ -651,11 +667,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   autoExitTable: flow(function* () {
-    const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-    if (exitTableIndex >= 0) {
-      const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
-      yield self.rootStore.PokerTables.exitTable(exitTable, false)
-    }
+    yield self.rootStore.PokerTables.exitTable(self, false)
   }),
 
   reconnectTable: flow(function* () {
@@ -715,6 +727,7 @@ const pokerTableSetActions = (self) => ({
   },
 
   setBlocksReady: (value: boolean) => {
+    Logger.log(`${self.roomId} - setBlocksReady`)
     if (self.blocksReady !== value) self.blocksReady = value
     if (self.blocksReady && self.replacingTableData) {
       self.changeToNewTable(self.replacingTableData)
@@ -784,6 +797,10 @@ const pokerTableSetActions = (self) => ({
   setNumberOfSeats(value:number) {
     if (value !== self.numberOfSeats) self.numberOfSeats = value
   },
+
+  setTableExiting(value:boolean) {
+    if (value !== self.isTableExiting) self.isTableExiting = value
+  },
 })
 
 const pokerTableEventActions = (self) => ({
@@ -806,7 +823,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async reJoinTable() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
 
       if (self.sitOutAmount === 0 || self.userKickedOut) {
@@ -837,22 +854,26 @@ const pokerTableEventActions = (self) => ({
   },
 
   async joinSimilarTable () {
-    if (self.userKickedOut) {
-      return { navigateToLobby: true }
+    if (self.isZoom) {
+      if (self.userKickedOut) {
+        return { navigateToLobby: true }
+      } else {
+        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+        return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+          buyInAmount: zoomLobbyProperties.minBuyIn,
+          roomName: zoomLobbyProperties.lobbyName,
+          reJoin: false,
+          uniquePlayerId: null,
+          isJoinSimilar: true,
+        })
+      }
     } else {
-      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
-        buyInAmount: zoomLobbyProperties.minBuyIn,
-        roomName: zoomLobbyProperties.lobbyName,
-        reJoin: false,
-        uniquePlayerId: null,
-        isJoinSimilar: true,
-      })
+      return await self.c.joinSimilar()
     }
   },
 
   async getProfitLossDetails() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -861,7 +882,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getUserStatistics() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -870,7 +891,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getGameHandHistory() {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
     } else {
@@ -879,7 +900,7 @@ const pokerTableEventActions = (self) => ({
   },
 
   async userSitOut(doSitOut, sitOutType) {
-    if (self.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
     } else {

@@ -1,12 +1,14 @@
 import React from 'react'
-import { View, Text } from 'react-native'
-import { makeStyles } from './ticket.styles'
-import { useTheme } from '@theme'
-import TicketIcon from '../assets/tab-satellite.svg'
-import { DATE_FORMAT, getFormattedDateInUTC } from '@baazi-games/js-common-utils'
-import { CustomImage } from '@components'
-import { images } from '@utils'
+import { View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
+
+import { CustomImage, CustomText } from '@components'
+import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
+import { useTheme } from '@theme'
+
+import TicketIcon from '../assets/tab-satellite.svg'
+
+import { makeStyles } from './ticket.styles'
 
 interface TicketProps {
   name: string
@@ -33,18 +35,18 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
         </LinearGradient>
         <TicketIcon />
       <View style={styles.RightContainer}>
-        <Text style={styles.TournamentName}>{name}</Text>
+        <CustomText style={styles.TournamentName}>{name}</CustomText>
         <View style={styles.Date}>
-        <Text style={styles.TournamentDate}>{getFormattedDateInUTC(date, DATE_FORMAT.DD_MMM_YYYY, true)}</Text>
+        <CustomText style={styles.TournamentDate}>{getFormattedDateInUTC(date, DATE_FORMAT.DD_MMM_YYYY, true)}</CustomText>
         <LinearGradient
           colors={gradient}
           style={styles.Gradient}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}
         >
-          <Text style={styles.TournamentTime}>
+          <CustomText style={styles.TournamentTime}>
           {getFormattedDateInUTC(date, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
-          </Text>
+          </CustomText>
         </LinearGradient>
         </View>
       </View>
@@ -59,7 +61,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
       </View>
       <View style={styles.BottomPanel}>
         <CustomImage source={images.tick_circle} style={styles.TickIcon}/>
-        <Text style={styles.BottomText}>Registered for Tournament</Text>
+        <CustomText style={styles.BottomText}>Registered for Tournament</CustomText>
       </View>
     </View>
   )

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TextInput, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CheckboxButtonGlow } from '@components'
+import { CheckboxButtonGlow, CustomTextInput } from '@components'
 import { toPosition } from '@utils'
 
 import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.props'
@@ -70,7 +70,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
           title={'Join Wait List'}
           onPress={onJoinWaitListPress}
         />
-        <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
+        <CustomTextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
       </View>
     )
   }),

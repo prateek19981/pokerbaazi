@@ -1,20 +1,20 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { View, Text } from 'react-native'
-import { useTheme } from '@theme'
-import { useStores } from '@models'
+import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import { useTheme } from '@theme'
+import { useStores } from '@models'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { LOBBY_TYPE } from '@constants'
+import { config } from '@config'
 
 import { SngListCompactItem } from '../sng-list-compact-item'
-import { CustomScrollBar } from '../../custom-scroll-bar'
-import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
-
-import { CustomHorizontalList } from '../../custom-horizontal-list'
-import { makeStyles } from './sng-list-compact.styles'
+import { CustomTouchableOpacity, CustomText } from '../../custom-native-components'
 import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
+import { CustomHorizontalList } from '../../custom-horizontal-list'
+
+import { makeStyles } from './sng-list-compact.styles'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
@@ -26,10 +26,10 @@ const FooterComponent = (props: any) => {
 
   return (
     <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
-      <Text style={styles.FooterText}>More Sit & Go's</Text>
-      <Text style={styles.FooterText}>For You</Text>
+      <CustomText style={styles.FooterText}>More Sit & Go's</CustomText>
+      <CustomText style={styles.FooterText}>For You</CustomText>
       <View style={styles.FooterContainerButton}>
-        <Text style={styles.FooterTextButton}>View All</Text>
+        <CustomText style={styles.FooterTextButton}>View All</CustomText>
       </View>
     </CustomTouchableOpacity>
   )
@@ -91,6 +91,17 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
     )
   }, [sngList])
 
+  const EmptyListComponent = () => {
+    return config.ENABLE_SHIMMER_PLACEHOLDER
+      ? <CustomShimmerPlaceholder style={styles.ShimmerStyle} count={2} containerStyle={styles.ShimmerContainer} />
+      : (
+        <View style={styles.ShimmerContainer}>
+          <View style={styles.ShimmerStyle} />
+          <View style={styles.ShimmerStyle} />
+        </View>
+        )
+  }
+
   return (
       <CustomHorizontalList
         keyExtractor={(item, index) => (`SIT_AND_GO-${String(index)}`)}
@@ -99,12 +110,7 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
         scrollEnabled={sngList?.length > 1}
         data={sngList}
         renderItem={renderSitAndGoItem}
-        ListEmptyComponent={
-          <View style={{ flexDirection: 'row' }}>
-            <View style={styles.ShimmerContainer} />
-            <View style={styles.ShimmerContainer} />
-          </View>
-        }
+        ListEmptyComponent={EmptyListComponent}
         ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
         showIndicator={showCustomScrollbar}
     />

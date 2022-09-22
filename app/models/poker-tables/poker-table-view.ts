@@ -44,6 +44,7 @@ const pokerTableInitState = () => ({
   userKickedOut: false,
   isTableClosed: false,
   shiftSeatsProgress: 0,
+  isTableExiting: false
 
 })
 
@@ -288,6 +289,10 @@ const pokerTableSetActions = (self) => ({
   setNumberOfSeats(value:number) {
     if (value !== self.numberOfSeats) self.numberOfSeats = value
   },
+
+  setTableExiting(value:boolean) {
+    if (value !== self.isTableExiting) self.isTableExiting = value
+  },
 })
 
 const pokerTableEventActions = (self) => ({
@@ -399,8 +404,11 @@ const pokerTableViews = (self) => ({
 
   get isZoom() {
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
-  }
+  },
 
+  get isTableAllInFold() {
+    return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+  },
 })
 
 export const PokerTableViewModel = types

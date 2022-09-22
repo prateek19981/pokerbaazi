@@ -1,6 +1,7 @@
 import React, { useCallback, useRef } from 'react'
-import { StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
-import { Button } from '@components'
+import { StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
+
+import { Button, CustomText } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { translate } from '@translate'
@@ -114,6 +115,15 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-tourney-message-show', gameState)
   }
 
+  const testLeaderboard = () => {
+    const gameState = {
+      paidPlaces: 20,
+      userRank: 1,
+      promotionName: 'Anniversary Cash Leaderboard',
+    }
+    table.c.fireAnimationEvent('table-details-show-leaderboard-data', gameState)
+  }
+
   const testPlayerShifting = () => {
     const params = {
       "seats": [
@@ -186,22 +196,40 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-zoom-players-show', params)
   }
 
+  const testTourneyBreakTimer = () => {
+    const gameState:any = {
+      showTableMessages: false,
+      showTourneyBreak: true,
+      tourneyBreakTimer: 5,
+      gameTableMessagesDetails: {
+        hideMessage: false,
+        isAddOn: false
+      }
+    }
+
+    table.c.fireAnimationEvent('table-tourney-break-show', gameState)
+    table.c.fireAnimationEvent('table-tourney-break-timer-set', gameState)
+
+  }
+
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
-    // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
-    // testTourneyWinner('refund')
+    // table.c.fireAnimationEvent('table-shift-players', { roomId: 125221 })
+    testTourneyWinner('refund')
     // testTableThemes()
     // testTabCards()
     // throwObjects()
     // testPlayerShifting()
-    testMaintenance()
+    // testMaintenance()
+    // testLeaderboard()
+    // testTourneyBreakTimer()
   }, [])
 
   const renderButtons = useCallback(() => {
     return !Device.isRelease ? (
       <View style={styles.TestButtonsContainer}>
         {Device.isDebug ? (<Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>) : (<></>)}
-        <Text style={styles.TestRoomId}>{table.roomId}</Text>
+        <CustomText style={styles.TestRoomId}>{table?.zoomConfigId ? table?.zoomConfigId : ''} {table.roomId}</CustomText>
       </View>
     ) : null
   }, [])

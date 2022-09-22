@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react'
-import { Keyboard, ScrollView, Text, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomTouchableOpacity, ScreenHeader, LoadProgress } from '@components'
+import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -14,6 +14,7 @@ import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
 
 import { makeStyles } from './cashier-add-cash.styles'
+import { Loader } from './components/loader/loader'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -32,10 +33,7 @@ const UserNameInput = () => {
     const fullName = name.trim().split(' ')
     const firstName = fullName.splice(0, 1)[0]
     const lastName = fullName.join(' ')
-    store.UserStore.updateProfileDetails(ScreenId, {
-      first_name: firstName,
-      last_name: lastName,
-    })
+    store.UserStore.updateProfileDetails({ first_name: firstName, last_name: lastName })
   }
 
   const onNameChange = useRef((text) => {
@@ -56,7 +54,7 @@ const UserNameInput = () => {
         onChangeText={onNameChange}
       />
       <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
-        <Text style={styles.ButtonText}>PROCEED</Text>
+        <CustomText style={styles.ButtonText}>PROCEED</CustomText>
       </CustomTouchableOpacity>
     </CardView>
   )
@@ -76,8 +74,8 @@ const OffersAndPromotionsCard = () => {
             <CustomImage source={images['image_offers']} style={styles.CardIconOffset} />
           </View>
           <View style={styles.ButtonTextContainer}>
-            <Text style={styles.OtherGreyStaticText}>Offers</Text>
-            <Text style={styles.OtherGreySubText}>Deposit codes & offers</Text>
+            <CustomText style={styles.OtherGreyStaticText}>Offers</CustomText>
+            <CustomText style={styles.OtherGreySubText}>Deposit codes & offers</CustomText>
           </View>
         </View>
         <View style={styles.ArrowContainer}>
@@ -142,7 +140,7 @@ const AddCashCardView = observer(({ amount }: any) => {
           value={value.replace(/\s/g, '')}
           returnKeyType={'done'}
           isUnderline={false}
-          leftIcon={<Text style={styles.MobilePrefixStaticText}>{'\u20B9'}</Text>}
+          leftIcon={<CustomText style={styles.MobilePrefixStaticText}>{'\u20B9'}</CustomText>}
           onChangeText={text => {
             if (/^\d*$/.test(text)) {
               onChangeText(text)
@@ -154,14 +152,14 @@ const AddCashCardView = observer(({ amount }: any) => {
           rightIcon={
             appliedDepositCode ? (
               <View style={styles.CouponView}>
-                <Text style={styles.CouponCodeText}>{appliedDepositCode}</Text>
+                <CustomText style={styles.CouponCodeText}>{appliedDepositCode}</CustomText>
                 <CustomTouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={styles.CrossButtonView}>
                   <Icon name={'header-cross-filled'} size={14} color={colors.inverseBlackWhiteColor} />
                 </CustomTouchableOpacity>
               </View>
             ) : (
               <CustomTouchableOpacity onPress={() => navigation.navigate('CashierOffers')}>
-                <Text style={styles.CouponCodeApplyText}>Apply Offer</Text>
+                <CustomText style={styles.CouponCodeApplyText}>Apply Offer</CustomText>
               </CustomTouchableOpacity>
             )
           }
@@ -179,30 +177,28 @@ const AddCashCardView = observer(({ amount }: any) => {
               onPress={() => pushDefaultValue(String(item.amount || item))}
               style={styles.AddDefaultMoneyView}
             >
-              <Text style={styles.AddDefaultMoneyText}>
+              <CustomText style={styles.AddDefaultMoneyText}>
                 {'\u20B9'}{convertNumberToCommasKLC(item.amount || item, false, true)}
-              </Text>
+              </CustomText>
             </CustomTouchableOpacity>
           )
         })}
       </View>
 
       <CustomTouchableOpacity style={styles.AddCashButton} onPress={onAddCash}>
-        <Text style={styles.AddCashText}>ADD CASH</Text>
+        <CustomText style={styles.AddCashText}>ADD CASH</CustomText>
       </CustomTouchableOpacity>
 
-      <Text style={styles.DescriptiveText}>
+      <CustomText style={styles.DescriptiveText}>
         By clicking on Add Cash you agree that you are 18+ years of age, will play responsibly and abide by PokerBaazi’s
-        <Text
+        <CustomText
           style={styles.DescriptiveRedText}
-          onPress={() => {
-            navigation.navigate('BrowserView', { uri: config.TERMS_OF_USE, title: 'Terms of Use' })
-          }}
+          onPress={() => navigation.navigate('BrowserView', { uri: config.TERMS_OF_USE, title: 'Terms of Use' })}
         >
           {' '}
           terms and conditions
-        </Text>
-      </Text>
+        </CustomText>
+      </CustomText>
     </CardView>
   )
 })
@@ -227,8 +223,8 @@ const ResponsibleGamingCard = () => {
           </View>
           {/* <LockIcon style={styles.CardIconOffset} /> */}
           <View style={styles.ButtonTextContainer}>
-            <Text style={styles.OtherGreyStaticText}>Deposit Limits</Text>
-            <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
+            <CustomText style={styles.OtherGreyStaticText}>Deposit Limits</CustomText>
+            <CustomText style={styles.OtherGreySubText}>Set your deposit limits</CustomText>
           </View>
         </View>
         <View style={styles.ArrowContainer}>
@@ -273,13 +269,13 @@ const AddCashView = observer(({ amount }: any) => {
     <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false}>
       <View style={styles.CashBalanceHeader}>
         <View style={styles.CashBalanceTitle}>
-          <Text style={styles.StaticText}>Cash Balance</Text>
+          <CustomText style={styles.StaticText}>Cash Balance</CustomText>
         </View>
         <View style={styles.CashBalanceValue}>
-          <Text style={styles.BalanceText}>
+          <CustomText style={styles.BalanceText}>
             {'\u20B9'}
             {convertNumberToCommasKLC(totalBalance, false, true)}
-          </Text>
+          </CustomText>
         </View>
       </View>
       <AddCashCardView amount={amount}/>
@@ -288,11 +284,11 @@ const AddCashView = observer(({ amount }: any) => {
           <>
             <View style={styles.SectionHeader}>
               <View style={styles.SectionHeaderTextContainer}>
-                <Text style={styles.SectionMainTitle}>Featured Offers</Text>
+                <CustomText style={styles.SectionMainTitle}>Featured Offers</CustomText>
               </View>
               <CustomTouchableOpacity onPress={() => navigation.navigate('CashierOffers')}>
                 <View style={styles.SectionHeaderRedirectionContainer}>
-                  <Text style={styles.SectionRedirectionText}>View All</Text>
+                  <CustomText style={styles.SectionRedirectionText}>View All</CustomText>
                   <SectionRedirection fill={isDark ? '#FFF' : '#000'} width={20} />
                 </View>
               </CustomTouchableOpacity>
@@ -310,31 +306,31 @@ const AddCashView = observer(({ amount }: any) => {
         )}
       <CardView style={styles.LimitsCardView}>
         <View style={styles.FirstDetailView}>
-          <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
-          <Text style={styles.AmountText}>
+          <CustomText style={styles.OtherGreyStaticText}>Minimum Deposit</CustomText>
+          <CustomText style={styles.AmountText}>
             {'\u20B9'}
             {minimumDeposit}
-          </Text>
+          </CustomText>
         </View>
 
         <View style={styles.SecondDetailView}>
-          <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
-          <Text style={styles.AmountText}>
+          <CustomText style={styles.OtherGreyStaticText}>Available Limit</CustomText>
+          <CustomText style={styles.AmountText}>
             {'\u20B9'}
             {convertNumberToCommasKLC(availableLimit, false, true)}
-          </Text>
+          </CustomText>
         </View>
         <View style={styles.ThirdDetailView}>
-          <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
+          <CustomText style={styles.OtherGreyStaticText}>KYC Status</CustomText>
           <View style={styles.Row}>
             {kycRemainingSteps.kycRemainingStep ? (
               <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerKycWrapper')} style={styles.completeKYCButton}>
-                <Text style={styles.completeKYCText}>COMPLETE KYC</Text>
+                <CustomText style={styles.completeKYCText}>COMPLETE KYC</CustomText>
               </CustomTouchableOpacity>
             ) : null}
-            <Text style={[styles.GreenText, !!kycRemainingSteps.kycRemainingStep && { color: colors.palette.yellow00 }]}>
+            <CustomText style={[styles.GreenText, !!kycRemainingSteps.kycRemainingStep && { color: colors.palette.yellow00 }]}>
               {!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}
-            </Text>
+            </CustomText>
           </View>
         </View>
       </CardView>
@@ -357,7 +353,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
 
-  const showLoader = isLoading || isValidateDepositAmountLoading || isUpdatingProfileDetails
   const userFirstNameAvailable = personalInformation.firstName && personalInformation.firstName !== 'none'
   const headerTitle = userFirstNameAvailable ? 'Add Cash' : 'Enter Name'
 
@@ -418,12 +413,13 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     <View style={styles.Container}>
       <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
       {
-        showLoader
-          ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
+        isLoading
+          ? <Loader />
           : userFirstNameAvailable
             ? <AddCashView amount={amount}/>
             : <UserNameInput/>
       }
+      {isValidateDepositAmountLoading || isUpdatingProfileDetails ? <LoadProgress absoluteCenter={true}/> : null}
     </View>
   )
 })

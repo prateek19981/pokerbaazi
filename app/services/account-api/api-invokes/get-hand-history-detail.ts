@@ -18,20 +18,33 @@ export class GetTableHistoryDetail implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const { type, hand_detail: handDetail = {} } = response?.data || {}
     const { summary, details } = handDetail || {}
-    const summaryList = summary.map((item) => {
-      const { position, username, user_id: userId, player_cards: playerCards, win_type: winType, win_loss: winLoss, is_muck_enabled: isMuckEnabled, round } = item
-      return { position, username, userId, winType, winLoss, playerCards: modifyCardsValue(playerCards || []), isMuckEnabled, round }
-    })
+    const summaryList = summary?.map((item) => {
+      return {
+        userId: item.user_id,
+        username: item.username,
+        position: item.position,
+        winType: item.win_type,
+        winLoss: item.win_loss,
+        isMuckEnabled: item.is_muck_enabled,
+        round: item.round,
+        playerCards: modifyCardsValue(item.player_cards || [])
+      }
+    }) || []
+
     const { pre_flop: preFlop, flop, turn, river } = details
     const detailList = {}
-    Object.entries({ preFlop, flop, turn, river }).map((item) => {
+    Object.entries({ preFlop, flop, turn, river }).forEach((item) => {
       const [key, value] = item
-      const { table_cards: tableCards, users_action } = value
-      const usersAction = users_action.map((item) => {
-        const { action, bet, position, username, user_id: userId } = item
-        return { action, bet, position, username, userId }
-      })
-      detailList[key] = { tableCards: modifyCardsValue(tableCards || []), usersAction }
+      const usersAction = value?.users_action?.map((item) => {
+        return {
+          action: item.action,
+          bet: item.bet,
+          position: item.position,
+          username: item.username,
+          userId: item.user_id
+        }
+      }) || []
+      detailList[key] = { tableCards: modifyCardsValue(value.tableCards || []), usersAction }
     })
     return { type, summaryList, detailList }
   }

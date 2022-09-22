@@ -1,10 +1,13 @@
-import { Text, View } from 'react-native'
-import { makeStyles } from './add-new-button.styles'
-import AddCardIcon from '../../assets/add-card.svg'
-import { CustomImage, CustomTouchableOpacity } from '@components'
-import { images } from '@utils'
 import React from 'react'
+import { View } from 'react-native'
+
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { images } from '@utils'
 import { Icon, useTheme } from '@theme'
+
+import AddCardIcon from '../../assets/add-card.svg'
+
+import { makeStyles } from './add-new-button.styles'
 
 interface AddNewButtonProps {
   onPress: () => void
@@ -25,8 +28,8 @@ export const AddNewButton: React.FunctionComponent<AddNewButtonProps> = (props) 
           <AddCardIcon fill={isDark ? colors.palette.white : colors.palette.blue04} height={12} width={12} />
         </View>
         <View style={styles.Flex}>
-          <Text style={styles.AddNewCardTittleText}>{title}</Text>
-          <Text style={styles.AddNewCardDescriptionText}>{subTitle}</Text>
+          <CustomText style={styles.AddNewCardTittleText}>{title}</CustomText>
+          <CustomText style={styles.AddNewCardDescriptionText}>{subTitle}</CustomText>
           <View style={styles.AddCardMethodContainer}>
             {iconList.map((icon, index) => {
               return (

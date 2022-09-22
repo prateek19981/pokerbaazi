@@ -5,17 +5,16 @@ import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@u
 import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { RoomHandler, Sentry } from '@services'
+import { Sentry } from '@services'
 import { translate } from '@translate'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { PlayerPoints } from './use-game-points'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
 
-export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const store = useStores()
   const currentTableIndex = useRef(tableIndex)
@@ -217,7 +216,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
           }
-          (table.c as RoomHandler).setSeatAnimShown(true)
+          table.c?.setSeatAnimShown(true)
         } else {
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
@@ -307,8 +306,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         table.getPlayerStats(table.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
-        if (params.status === 'allin' && gameState?.isAllInFold) {
+        if (params.status === 'allin' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
           play('allinVoice')
+        } else if (params.status === 'fold' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
+          play('foldVoice')
         }
 
         if (params.status === 'waitingForBlinds') {
@@ -416,7 +417,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         blocks.moveChips.current?.betChips(time, userChips)
       } else if (event === 'table-move-chips-win-chips') {
-        play('chipDistribution').then(() => {})
+        const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
+        if (isSelfWinner && gameState?.isAllInFold) {
+          play('winnerAof').then(() => {})
+        } else {
+          play('chipDistribution').then(() => {})
+        }
         blocks.moveChips.current?.winChips(0, params.winnerInfo)
       } else if (event === 'table-move-chips-collect-chips') {
         blocks.moveChips.current.currentChipsArr.current = []
@@ -689,7 +695,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-details-set-data') {
         blocks.details.current?.setData(params)
       } else if (event === 'table-buy-in-open') {
-        modals.buyIn.current.show(gameState, null, true, currentTableIndex.current, params.messageCode)
+        modals.buyIn.current?.show(gameState, null, true, currentTableIndex, params.messageCode)
       } else if (event === 'table-buy-in-hide') {
         modals.buyIn.current?.hide()
       } else if (event === 'table-zoom-buy-in-open') {
@@ -699,7 +705,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-making-get-data') {
         const isDealMaking = gameState?.isDealMaking
         if (isDealMaking) {
-          (table as PokerTableView).c.getDealMakingData(false)
+          table.c.getDealMakingData(false)
         }
       } else if (event === 'table-deal-making-action-show') {
         modals.dealAction.current?.show()
@@ -768,8 +774,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           status: SNACKBAR_STATUS.ERROR,
           error: `${params.message}`,
         }, { translate: false })
-      } else if (event === 'table-zoom-exit') {
-        sharedComponents.menu.current?.exitZoomTable()
       } else if (event === 'table-show-finding-opponents') {
         modals.findingOpponents.current?.show()
       } else if (event === 'table-hide-finding-opponents') {

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
+import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, TruecallerAuth } from '@components'
 import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -205,9 +205,9 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                   <View>
                     <View style={styles.InputContainer}>
                       <View style={styles.CountryCodeContainer}>
-                        <Text style={styles.CountryCode}>{countryCode}</Text>
+                        <CustomText style={styles.CountryCode}>{countryCode}</CustomText>
                       </View>
-                      <TextInput
+                      <CustomTextInput
                         placeholder={'Enter Mobile number'}
                         placeholderTextColor={colors.palette.greyCC}
                         keyboardType={'number-pad'}
@@ -219,11 +219,11 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                       />
                     </View>
                     <View style={styles.ReceiveOTPContainer}>
-                      <Text style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</Text>
-                      {errorMsgForMobile ? <Text style={styles.ErrorText}>{errorMsgForMobile}</Text> : null}
+                      <CustomText style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</CustomText>
+                      {errorMsgForMobile ? <CustomText style={styles.ErrorText}>{errorMsgForMobile}</CustomText> : null}
                       { inviteCode
                         ? <CustomTouchableOpacity style={styles.InviteCodeContainer} onPress={cancelInviteCode} hitSlop={styles.InviteCodeHitSlop}>
-                            <Text style={styles.InviteCodeText}>{inviteCode}</Text>
+                            <CustomText style={styles.InviteCodeText}>{inviteCode}</CustomText>
                             <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
                           </CustomTouchableOpacity>
                         : null
@@ -235,7 +235,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                           ? <ActivityIndicator color={colors.palette.white} />
                           : <>
                               <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
-                              <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
+                              <CustomText style={styles.NextText}>{translate("auth.startPlayingSecurely")}</CustomText>
                             </>
                       }
                     </CustomTouchableOpacity>
@@ -243,19 +243,19 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                     <TruecallerAuth onSubmit={handleTrueCallerLogin}/>
 
                     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</Text>
-                      <Text style={styles.RegisterText}> T&Cs</Text>
+                      <CustomText style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</CustomText>
+                      <CustomText style={styles.RegisterText}> T&Cs</CustomText>
                     </CustomTouchableOpacity>
 
                 </View>
                 <View style={styles.BottomActionContainer}>
                   <CustomTouchableOpacity style={styles.LeftActionContainer} onPress={goToContactUs}>
-                    <Text style={[styles.ContactTextOne, styles.LeftAlign]}>{translate('auth.needHelp')}</Text>
-                    <Text style={[styles.ContactTextTwo, styles.LeftAlign]}>{translate("auth.contactUs")}</Text>
+                    <CustomText style={[styles.ContactTextOne, styles.LeftAlign]}>{translate('auth.needHelp')}</CustomText>
+                    <CustomText style={[styles.ContactTextTwo, styles.LeftAlign]}>{translate("auth.contactUs")}</CustomText>
                   </CustomTouchableOpacity>
                   <CustomTouchableOpacity style={styles.RightActionContainer} onPress={() => navigation.navigate('GuestLoginCredentials')}>
-                    <Text style={[styles.ContactTextOne, styles.RightAlign]}>{translate("auth.loginUsing")}</Text>
-                    <Text style={[styles.ContactTextTwo, styles.RightAlign]}>{translate("auth.password")}</Text>
+                    <CustomText style={[styles.ContactTextOne, styles.RightAlign]}>{translate("auth.loginUsing")}</CustomText>
+                    <CustomText style={[styles.ContactTextTwo, styles.RightAlign]}>{translate("auth.password")}</CustomText>
                   </CustomTouchableOpacity>
                 </View>
               </View>

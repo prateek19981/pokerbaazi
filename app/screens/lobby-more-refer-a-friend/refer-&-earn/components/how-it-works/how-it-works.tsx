@@ -1,15 +1,15 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
-
-import { makeStyles } from './how-it-works.styles'
-import { HowItWorksProps } from './how-it-works.props'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
+
+import { HowItWorksProps } from './how-it-works.props'
+import { makeStyles } from './how-it-works.styles'
 
 const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) => {
   const { colors, isDark } = useTheme()
@@ -22,10 +22,10 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
   if (showHowItWorksSection) {
     return (
       <View style={styles.HowItWorksContainer}>
-        <Text style={styles.HowItWorksHeading}>{translate('inviteAndEarn.hiw.title')}</Text>
-        <Text style={styles.HowItWorksSubHeading}>
-          Invite friends and <Text style={styles.EarnMoreText}>earn upto 1 LAC</Text> with their every move
-        </Text>
+        <CustomText style={styles.HowItWorksHeading}>{translate('inviteAndEarn.hiw.title')}</CustomText>
+        <CustomText style={styles.HowItWorksSubHeading}>
+          Invite friends and <CustomText style={styles.EarnMoreText}>earn upto 1 LAC</CustomText> with their every move
+        </CustomText>
         <View style={styles.HowItWorksBonusBlock}>
           <CustomImage
             source={images['image_refer_hiw_performance']}
@@ -33,15 +33,15 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
             resizeMode={'cover'}
           />
           <View>
-            <Text style={styles.HowItWorksText}>{translate('inviteAndEarn.hiw.sectionTwoHeading')}</Text>
-            <Text style={styles.HowItWorksEarningText} numberOfLines={2}>
-              Continue earning upto <Text style={styles.EarnMoreText}>1 LAC per friend</Text> while they play
-            </Text>
+            <CustomText style={styles.HowItWorksText}>{translate('inviteAndEarn.hiw.sectionTwoHeading')}</CustomText>
+            <CustomText style={styles.HowItWorksEarningText} numberOfLines={2}>
+              Continue earning upto <CustomText style={styles.EarnMoreText}>1 LAC per friend</CustomText> while they play
+            </CustomText>
           </View>
         </View>
         <View style={styles.HowItWorksFooter}>
           <CustomTouchableOpacity style={styles.HowItWorksButton} onPress={hideHowItWorksSection}>
-            <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.gotIt')}</Text>
+            <CustomText style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.gotIt')}</CustomText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={styles.HowItWorksButton}
@@ -50,7 +50,7 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
               hideHowItWorksSection()
             }}
           >
-            <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.tellMeMore')}</Text>
+            <CustomText style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.tellMeMore')}</CustomText>
           </CustomTouchableOpacity>
         </View>
       </View>

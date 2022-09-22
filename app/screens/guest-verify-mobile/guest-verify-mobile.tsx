@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 
-import { BetterInput, CardView, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { countryCode } from '@utils'
 
 import { styles } from './guest-verify-mobile.styles'
@@ -59,7 +59,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
                 />
               </View>
               <CustomTouchableOpacity style={styles.NextButtonContainer} onPress={onSubmit}>
-                <Text style={styles.NextText}>GET OTP</Text>
+                <CustomText style={styles.NextText}>GET OTP</CustomText>
               </CustomTouchableOpacity>
             </View>
           </CardView>

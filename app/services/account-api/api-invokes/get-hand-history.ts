@@ -16,38 +16,59 @@ export class GetHandHistory implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { hands_list: handList, tournament_detail: tournamentDetail, total_records: totalRecords } = response?.data || {}
-    const hands = handList.map((hand) => {
-      const {
-        hand_id: handId,
-        player_cards: playerCards,
-        start_datetime: startDateTime,
-        table_cards: tableCards,
-        table_rit: tableRit,
-        table_rit_cards: tableRitCards,
-        win_loss: winLoss,
-      } = hand
-      return {
-        handId,
-        startDateTime,
-        tableRit,
-        winLoss,
-        playerCards: modifyCardsValue(playerCards),
-        tableCards: modifyCardsValue(tableCards),
-        tableRitCards: modifyCardsValue(tableRitCards),
+    const result = {
+      hands: [],
+      totalRecords: 0,
+      blinds: null,
+      buyIn: null,
+      gameType: null,
+      miniGamesTypeId: null,
+      startDateTime: null,
+      tournamentName: null,
+      winLoss: null,
+      rank: null,
+      tourTypeId: null,
+      bigBlind: null,
+      smallBlind: null,
+      tableRit: false
+    }
+    if (response?.data) {
+
+      const tournamentDetail = response.data.tournament_detail
+      if (tournamentDetail) {
+        result.blinds = tournamentDetail.blinds
+        result.buyIn = tournamentDetail.buy_in
+        result.gameType = tournamentDetail.game_type
+        result.miniGamesTypeId = tournamentDetail.minigames_type_id
+        result.startDateTime = tournamentDetail.start_datetime
+        result.tournamentName = tournamentDetail.tournament_name
+        result.winLoss = tournamentDetail.win_loss
+        result.tourTypeId = tournamentDetail.tour_type_id
+        result.rank = tournamentDetail.rank
       }
-    })
-    const {
-      blinds,
-      buy_in: buyIn,
-      game_type: gameType,
-      minigames_type_id: miniGamesTypeId,
-      start_datetime: startDateTime,
-      tournament_name: tournamentName,
-      win_loss: winLoss,
-      tour_type_id: tourTypeId,
-      rank
-    } = tournamentDetail
-    return { totalRecords, blinds, buyIn, gameType, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, tourTypeId }
+
+      const [smallBlind, bigBlind] = (result.blinds || '').toString().split('/')
+
+      result.totalRecords = response.data.total_records || 0
+      result.smallBlind = smallBlind
+      result.bigBlind = bigBlind
+      result.hands = response.data.hands_list.map((hand) => {
+        result.tableRit = hand.table_rit
+        return {
+          blinds: response.data.tournament_detail?.blinds,
+          bigBlind: hand.big_blind || !result.tournamentName ? bigBlind : null,
+          smallBlind: hand.small_blind || !result.tournamentName ? smallBlind : null,
+          handId: hand.hand_id,
+          startDateTime: hand.start_datetime,
+          tableRit: hand.table_rit,
+          winLoss: hand.win_loss,
+          playerCards: modifyCardsValue(hand.player_cards),
+          tableCards: modifyCardsValue(hand.table_cards),
+          tableRitCards: modifyCardsValue(hand.table_rit_cards),
+        }
+      })
+
+    }
+    return result
   }
 }

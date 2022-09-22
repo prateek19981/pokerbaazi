@@ -1,17 +1,14 @@
-import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, Insets, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     borderBottomWidth: 0,
     paddingHorizontal: 21,
     backgroundColor: colors.headerColor,
-    minHeight: 100,
-  } as ViewStyle,
-
-  AndroidContainer: {
-    paddingTop: StatusBar.currentHeight,
-    height: 50 + StatusBar.currentHeight,
+    paddingTop: Device.statusBarHeight,
+    height: (Device.isIOS ? 44 : 50) + Device.statusBarHeight,
   } as ViewStyle,
 
   IosModalContainer: {
@@ -43,6 +40,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 32,
   } as ViewStyle,
 
+  IconBackHitSlop: {
+    top: 44,
+    bottom: 44,
+    left: 44,
+    right: 44
+  } as Insets,
+
   IconAvatar: {
     height: 36,
     width: 36,
@@ -60,7 +64,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UserNicknameText: {
     fontSize: 14,
     lineHeight: 14.4,
-    color: colors.inverseBlackWhiteColor
+    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   HeaderTitleWidth: {
@@ -85,8 +90,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OnlinePlayerCount: {
     fontSize: 12,
     lineHeight: 14,
-    color: isDark ? colors.palette.greyCC : colors.palette.grey646
-  } as ViewStyle,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey646,
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
   OnlineIcon: {
     height: 6,

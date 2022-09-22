@@ -1,22 +1,25 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { Icon, useTheme } from '@theme'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
+import { GAME_LIST_TYPE } from '@constants'
+import { config } from '@config'
 
 import { TourneyListItem } from '../tourney-list-item'
 import { CustomFlashList } from '../custom-flash-list'
 import { SngListCompact } from '../sng'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { TinyCarousel } from '../tiny-carousel'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
+
 import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
-import { GAME_LIST_TYPE } from '@constants'
+import { TinySnapCarousel } from '../tiny-snap-carousel'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -40,12 +43,12 @@ const SngListComponent = (props: any) => {
     <View style={styles.SectionContainer}>
       <View style={styles.SectionHeader}>
         <View style={styles.SectionHeaderTextContainer}>
-          <Text style={styles.SectionMainTitle}>Sit & Go</Text>
-          <Text style={styles.SectionSubTitle}>⚡ Try this quick tournament format</Text>
+          <CustomText style={styles.SectionMainTitle}>Sit & Go</CustomText>
+          <CustomText style={styles.SectionSubTitle}>⚡ Try this quick tournament format</CustomText>
         </View>
         <CustomTouchableOpacity onPress={onHeaderPress}>
           <View style={styles.SectionHeaderRedirectionContainer}>
-            <Text style={styles.SectionRedirectionText}>View All</Text>
+            <CustomText style={styles.SectionRedirectionText}>View All</CustomText>
             <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20}/>
           </View>
         </CustomTouchableOpacity>
@@ -123,13 +126,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
-    const { sitAndGoConfig } = store.AppStaticConfigStore
-    if (
-      (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
-      (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
-    ) {
-      const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
-      mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+    if (tourneyList?.length) {
+      const { sitAndGoConfig } = store.AppStaticConfigStore
+      if (
+        (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
+        (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
+      ) {
+        const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
+        mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+      }
     }
 
     return mergedData
@@ -140,7 +145,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     titleDetails[title]
       ? <View style={styles.Content}>
         <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.tournamentSectionHeaderIconColor}/>
-        <Text style={styles.ContentValue}>{titleDetails[title].title}</Text>
+        <CustomText style={styles.ContentValue}>{titleDetails[title].title}</CustomText>
       </View>
       : null
   )
@@ -177,15 +182,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
   }).current
 
-  const ListHeader = () => {
+  const ListHeader = useMemo(() => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return (
-        <TinyCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
+        <TinySnapCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
       )
     } else {
       return null
     }
-  }
+  }, [])
 
   const renderItem = ({ item }) => {
     if (item.itemType === -1) {
@@ -213,13 +218,19 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
+        estimatedItemSize={87}
         renderItem={renderItem}
         isRefreshing={isRefreshing}
         onRefresh={onRefresh}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-        ListHeaderComponent={() => (<ListHeader/>)}
+        ListHeaderComponent={ListHeader as any}
+        loaderComponent={
+          config.ENABLE_SHIMMER_PLACEHOLDER
+            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+            : null
+        }
       />
     </View>
   )

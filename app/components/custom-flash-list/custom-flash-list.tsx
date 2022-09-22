@@ -104,6 +104,10 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardR
     },
   }))
 
+  const LoaderComponent = () => (
+    loaderComponent || <LoadProgress absoluteCenter={true} visible />
+  )
+
   return (
       <>
         <Reanimated.View style={[containerStyle, { height: listHeight, width: listWidth }]} >
@@ -120,7 +124,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardR
             renderItem={renderItem}
             onRefresh={onRefresh}
             estimatedItemSize={estimatedItemSize}
-            ListEmptyComponent={renderEmptyComponent}
+            ListEmptyComponent={isLoading ? null : renderEmptyComponent}
             keyExtractor={keyExtractor}
             ListFooterComponent={renderFooterComponent}
             ListHeaderComponent={ListHeaderComponent}
@@ -129,10 +133,12 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardR
             onEndReached={onEndReached}
             onEndReachedThreshold={onEndReachedThreshold}
             ListHeaderComponentStyle={ListHeaderComponentStyle}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
           />
         </Reanimated.View>
         <Reanimated.View style={[loaderStyle, styles.FlashListLoaderView]} pointerEvents={'none'}>
-          {loaderComponent || <LoadProgress visible />}
+          <LoaderComponent />
         </Reanimated.View>
     </>
   )

@@ -10,9 +10,10 @@ import { View } from 'react-native'
 
 interface CustomShimmerPlaceholderProps {
   style?: any
-  shimmerColors?: number[]
+  shimmerColors?: string[]
   count?: number
   containerStyle?: any
+  isInteraction?: boolean
 }
 
 export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps> = observer((props) => {
@@ -25,7 +26,8 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
       ? [colors.palette.black00, colors.palette.black, colors.palette.black00]
       : [colors.palette.greyEC, colors.palette.greyE2, colors.palette.greyEC],
     count = 1,
-    containerStyle
+    containerStyle,
+    isInteraction = false
   } = props
 
   if (count === 1) {
@@ -34,6 +36,7 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
         LinearGradient={LinearGradient}
         style={[styles.ShimmerContainer, style]}
         shimmerColors={shimmerColors}
+        isInteraction={isInteraction}
       />
     )
   }
@@ -47,6 +50,7 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
             LinearGradient={LinearGradient}
             style={[styles.ShimmerContainer, style]}
             shimmerColors={shimmerColors}
+            isInteraction={isInteraction}
           />
         )
       })}

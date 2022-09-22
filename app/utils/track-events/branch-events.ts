@@ -4,6 +4,7 @@ import { Sentry } from '../../services/sentry'
 import { RNBranch } from '../../services/branch'
 import { deeplinkNavigate } from '../deeplink-navigate'
 import { parseString } from '../helper'
+import { getAppInstanceId } from './firebase-events'
 
 export const handleBranchDeeplink = (navigation, params, store) => {
   if (params.redirection_type) {
@@ -20,21 +21,29 @@ export const handleBranchDeeplink = (navigation, params, store) => {
         gameType: '',
         subGameType: '',
         signUpCode: '',
-        inviteCode: ''
+        inviteCode: '',
+        showHeader: true,
+        extraParams: {}
       }
     }
     branchDeepLinkItem.redirectionType = params.redirection_type
-    branchDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url ? params.redirection_url : ''
-    branchDeepLinkItem.redirectionParams.browserHeaderName = params.browser_header_name ? params.browser_header_name : 'PokerBaazi'
-    branchDeepLinkItem.redirectionParams.browserRedirection = params.external_url ? (params.external_url === '0' ? 'internal' : 'external') : 'external'
-    branchDeepLinkItem.redirectionParams.tournamentName = params.tournament_name ? params.tournament_name : 'Tournament'
-    branchDeepLinkItem.redirectionParams.tournamentId = params.tournament_id ? params.tournament_id : ''
-    branchDeepLinkItem.redirectionParams.tournamentServerId = params.server_id ? params.server_id : ''
-    branchDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url ? params.server_url : ''
-    branchDeepLinkItem.redirectionParams.gameType = params.game_type ? params.game_type : 'CASH'
-    branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type ? params.sub_game_type : '1'
-    branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code ? params.sign_up_code : ''
-    branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code ? params.invite_code : ''
+    branchDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url || ''
+    branchDeepLinkItem.redirectionParams.browserHeaderName = params.browser_header_name || 'PokerBaazi'
+    branchDeepLinkItem.redirectionParams.browserRedirection = params.external_url === '0' ? 'internal' : 'external'
+    branchDeepLinkItem.redirectionParams.tournamentName = params.tournament_name || 'Tournament'
+    branchDeepLinkItem.redirectionParams.tournamentId = params.tournament_id || ''
+    branchDeepLinkItem.redirectionParams.tournamentServerId = params.server_id || ''
+    branchDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url || ''
+    branchDeepLinkItem.redirectionParams.gameType = params.game_type || 'CASH'
+    branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type || '1'
+    branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code || ''
+    branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code || ''
+    branchDeepLinkItem.redirectionParams.showHeader = params.show_header !== '0'
+    try {
+      branchDeepLinkItem.redirectionParams.extraParams = params.extra_params ? JSON.parse(params.extra_params) : {}
+    } catch (error) {
+      Logger.warn(error, params.extra_params)
+    }
     if (
       (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) ||
       params.redirection_type === "WEBLINK" ||
@@ -84,6 +93,23 @@ export const trackEventBranchPurchase = async (userId, username, signUpCode, met
     event.logEvent().then(() => {})
   } catch (e) {
     Sentry.log(`trackEventBranchPurchase: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+  }
+}
+
+export const trackCustomBranchEvent = async (eventName = "customEvent", authDetails: any, extraParams:any = {}) => {
+  try {
+    const event = new RNBranch.BranchEvent(eventName)
+    event.customData = {
+      'userId': parseString(authDetails?.userId),
+      'username': parseString(authDetails?.username),
+      'app_instance_id': await getAppInstanceId(),
+      'user_login_status': parseString(!!authDetails.isLoggedIn),
+      'user_registration_status': parseString(!!authDetails.isLoggedIn),
+      ...extraParams
+    }
+    event.logEvent().then(() => {})
+  } catch (e) {
+    Sentry.log(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, extraParams })}`)
   }
 }
 

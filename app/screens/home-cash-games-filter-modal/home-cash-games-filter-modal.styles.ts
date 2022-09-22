@@ -69,23 +69,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
-    margin: 0,
   } as ViewStyle,
 
   ContentContainer: {
-    height: '100%',
-    backgroundColor: colors.screenBackgroundColorLow,
+    height: 400,
+    backgroundColor: colors.screenBackgroundColorHigh,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
+    paddingBottom: 20
+  } as ViewStyle,
+
+  IconBack: {
+    height: 32,
+    width: 32,
   } as ViewStyle,
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderWidth: 0,
-    borderColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingTop: 0,
+    maxHeight: 60
   } as ViewStyle,
 
   BackDropContainer: {
@@ -135,7 +140,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     borderLeftColor: isDark ? colors.palette.white : colors.palette.blue04,
     borderLeftWidth: 4,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
     height: MENU_ITEM_HEIGHT,
     left: 0,
     top: 0,
@@ -154,7 +159,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FilterOptions: {
     flex: 3,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   FilterTitle: {
@@ -197,7 +202,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, TextInput, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, ScrollableItem } from '@components'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, ScrollableItem } from '@components'
 import { getCardType, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -61,10 +61,21 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
       {shouldShow && (
         <>
           <View style={styles.CVVTextContainer}>
-            <TextInput autoFocus underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
+            <CustomTextInput
+              autoFocus={true}
+              underlineColorAndroid={colors.palette.transparent}
+              secureTextEntry={true}
+              maxLength={4}
+              keyboardType={'number-pad'}
+              value={cvv}
+              placeholder={'CVV'}
+              style={styles.CVVText}
+              onChangeText={setCvv}
+              placeholderTextColor={colors.palette.greyBF}
+            />
           </View>
           <CustomTouchableOpacity style={styles.PayButton} onPressIn={onPay}>
-            <Text style={styles.PayButtonText}>PAY</Text>
+            <CustomText style={styles.PayButtonText}>PAY</CustomText>
           </CustomTouchableOpacity>
         </>
       )}
@@ -118,7 +129,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
               <View style={styles.AddedCardInfoContainer}>
                 <View style={styles.CardNumberContainer}>
                   <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
-                  <Text style={styles.CardNumberText}>{card.cardNo}</Text>
+                  <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
                 </View>
                 <View
                   style={[

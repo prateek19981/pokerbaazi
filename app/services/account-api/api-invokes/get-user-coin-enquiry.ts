@@ -16,8 +16,6 @@ export class GetUserCoinEnquiry implements BaseApiHandler {
 
   /** func to transform api response */
   transformResponse = ({ response }) => {
-    const { data } = response
-    const totalCoins = data.total_coins
-    return { totalCoins }
+    return { totalCoins: response.data.total_coins || 0 }
   }
 }

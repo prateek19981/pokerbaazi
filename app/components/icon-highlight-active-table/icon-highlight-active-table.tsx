@@ -1,9 +1,11 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
-import { HighlightActiveTableProps } from './icon-highlist-active-table.props'
-import { CustomImage } from '../custom-image'
 import { images } from '@utils'
+
+import { CustomImage } from '../custom-native-components'
+
+import { HighlightActiveTableProps } from './icon-highlist-active-table.props'
 import { styles } from './icon-highlist-active-table.style'
 
 export const IconHighlightActiveTable: React.FunctionComponent<HighlightActiveTableProps> = (props) => {

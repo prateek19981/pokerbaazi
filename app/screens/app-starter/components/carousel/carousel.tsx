@@ -1,16 +1,13 @@
 import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
+
+import { CustomAnimatedText } from '@components'
 import { Device } from '@utils'
 
-import { styles } from './carousel.styles'
 import CarouselProps from './carousel.props'
+import { styles } from './carousel.styles'
 
-const {
-  loop,
-  sequence,
-  timing,
-  Value
-} = Animated
+const { loop, sequence, timing, Value } = Animated
 
 export const Carousel: FunctionComponent<CarouselProps> = (props) => {
   const { style, data = [], autoplay = true } = props
@@ -70,12 +67,7 @@ export const Carousel: FunctionComponent<CarouselProps> = (props) => {
         }
 
         return (
-          <Animated.Text
-            key={index}
-            style={[styles.Text, animatedStyles]}
-          >
-            {el}
-          </Animated.Text>
+          <CustomAnimatedText key={index} style={[styles.Text, animatedStyles]}>{el}</CustomAnimatedText>
         )
       })}
     </Animated.View>

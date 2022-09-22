@@ -2,9 +2,10 @@ import React, { useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
+import { Icon, useTheme } from '@theme'
+import { CustomAnimatedText, CustomTouchableOpacity } from '@components'
+
 import { makeStyles } from './filter-buttons.styles'
-import { colors, Icon, useTheme } from '@theme'
-import { CustomTouchableOpacity } from '@components'
 
 const ANIMATION_DURATION = 150
 
@@ -97,7 +98,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
           >
             <Animated.View style={styles.ButtonBackground}>
               <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
+                <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
                 <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
                   <Icon name={'header-cross-filled'} size={13} style={styles.TableRoundButton} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
                 </Animated.View>

@@ -1,14 +1,13 @@
-import * as React from 'react'
-import { memo, useEffect, useState } from 'react'
-import { InteractionManager, ScrollView, Text, View } from 'react-native'
+import React, { memo, useEffect, useState } from 'react'
+import { InteractionManager, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, Header, CustomTouchableOpacity } from '@components'
-import { styles } from './drawer-kyc-details-modal.styles'
-
+import { LoadProgress, Header, CustomTouchableOpacity, CustomText } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+
+import { styles } from './drawer-kyc-details-modal.styles'
 
 const screenId = 'KYCDetailsModal'
 
@@ -24,8 +23,8 @@ const Field = memo((props: FieldProps) => {
   } = props
   return (
     <View style={styles.PersonalInfoContainers}>
-      <Text style={styles.Label}>{label}</Text>
-      <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
+      <CustomText style={styles.Label}>{label}</CustomText>
+      <CustomText numberOfLines={1} style={styles.InfoText}>{value}</CustomText>
     </View>
   )
 })
@@ -72,7 +71,7 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
 
   const getCenterComponent = (title) => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{title}</Text>
+      <CustomText style={styles.TitleText}>{title}</CustomText>
     </View>
   )
 

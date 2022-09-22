@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react'
-import { Image, Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomSvg, images } from '@utils'
-import { CardView } from '@components'
+import { CustomSvg } from '@utils'
+import { CardView, CustomText } from '@components'
 import { RewardsCarousel } from './components/rewards-carousel/rewards-carousel'
 
 import { styles } from './earn-diamond-win-reward-card.styles'
@@ -55,7 +55,7 @@ export const EarnDiamondWinRewardCard: React.FunctionComponent<FeatureProductPro
   return (
     <View style={styles.EarnDiamondWinRewardsContainer}>
       <View style={styles.RowVCenter}>
-        <Text style={styles.EarnDiamondWinRewardsText1}>EARN DIAMONDS &</Text>
+        <CustomText style={styles.EarnDiamondWinRewardsText1}>EARN DIAMONDS &</CustomText>
         <View style={styles.EarnDiamondWinRewardsGradientContainer}>
           <CustomSvg.Svg height='26' width='123' style={styles.EarnDiamondWinRewardsGradient}>
             <CustomSvg.Defs>
@@ -81,7 +81,7 @@ export const EarnDiamondWinRewardCard: React.FunctionComponent<FeatureProductPro
               fill='url(#grad)'
             />
           </CustomSvg.Svg>
-          <Text style={styles.EarnDiamondWinRewardsText2}>WIN REWARDS</Text>
+          <CustomText style={styles.EarnDiamondWinRewardsText2}>WIN REWARDS</CustomText>
         </View>
       </View>
       {

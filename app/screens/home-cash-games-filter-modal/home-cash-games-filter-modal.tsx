@@ -1,15 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 
+import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader, CustomText, CustomAnimatedText } from '@components'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.styles'
-import { Device } from '@utils'
-import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
 
 const gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
@@ -34,12 +32,18 @@ const filterOptions = [
   'Game Type',
 ]
 
-export const HomeCashGamesFilterModal = observer(() => {
+interface HomeCashGamesFilterModalProps {
+  isVisible: boolean
+  onModalClose: () => void
+}
+
+export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModalProps) => {
   const store = useStores()
-  const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const { isVisible, onModalClose } = props
 
   const filter = store.HomeCashGamesGroupsStore.filterDetails
 
@@ -55,22 +59,19 @@ export const HomeCashGamesFilterModal = observer(() => {
     }
   })
 
-  const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter
-  const resetFilter = store.HomeCashGamesGroupsStore.filterDetails.resetFilter
-
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState(cloneDeep(filter))
   const [currentSection, setCurrentSection] = useState(0)
 
   const onSubmit = () => {
-    applyFilter(form)
-    navigation.goBack()
+    onModalClose?.()
+    store.HomeCashGamesGroupsStore.filterDetails.applyFilter(form)
   }
 
-  const onClear = () => {
-    resetFilter()
-    navigation.goBack()
-  }
+  const onClear = useRef(() => {
+    store.HomeCashGamesGroupsStore.filterDetails.resetFilter()
+    setForm(cloneDeep(filter))
+  }).current
 
   const getNumSelectedFilters = (options = []) => {
     if (options.length) {
@@ -117,15 +118,21 @@ export const HomeCashGamesFilterModal = observer(() => {
 
   useEffect(() => {
     if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
-      applyFilter({ flash: false })
+      store.HomeCashGamesGroupsStore.filterDetails.applyFilter({ flash: false })
     }
   }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
 
   useEffect(() => {
     if (!store.AppStaticConfigStore.cashGameConfig.tagsEnabled) {
-      applyFilter({ vip: false })
+      store.HomeCashGamesGroupsStore.filterDetails.applyFilter({ vip: false })
     }
   }, [store.AppStaticConfigStore.cashGameConfig.tagsEnabled])
+
+  useEffect(() => {
+    if (isVisible) {
+      setForm(cloneDeep(filter))
+    }
+  }, [isVisible])
 
   const renderFirstFilterSection = () => {
     return (
@@ -243,8 +250,18 @@ export const HomeCashGamesFilterModal = observer(() => {
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={onClear}>
-      <Text style={styles.ClearAllButton}>Clear All</Text>
+      <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
+  )
+
+  const getLeftComponent = () => (
+    <IconHeader
+      onPress={onModalClose}
+      icon={'header-cross'}
+      size={34}
+      color={colors.palette.white}
+      style={styles.IconBack}
+    />
   )
 
   const getSelectedGameType = () => {
@@ -252,19 +269,19 @@ export const HomeCashGamesFilterModal = observer(() => {
   }
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={styles.Flex} />
-      </TouchableWithoutFeedback>
-      <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer} />
-      </View>
+    <SwipeModal
+      isVisible={isVisible}
+      onBackdropPress={onModalClose}
+      onModalHide={onModalClose}
+      showHeader={false}
+      containerStyle={styles.Container}
+    >
       <View style={styles.ContentContainer}>
         <ScreenHeader
           title={'Filters'}
           rightComponent={getRightComponent()}
+          leftComponent={getLeftComponent()}
           containerStyle={styles.HeaderContainer}
-          isModal={true}
         />
 
         <View style={styles.FilterCategory}>
@@ -305,7 +322,7 @@ export const HomeCashGamesFilterModal = observer(() => {
                   activeOpacity={1}
                   style={styles.Filter}
                 >
-                  <Animated.Text
+                  <CustomAnimatedText
                     style={[
                       styles.FilterTitle,
                       {
@@ -314,12 +331,12 @@ export const HomeCashGamesFilterModal = observer(() => {
                     ]}
                   >
                     {title}
-                  </Animated.Text>
-                  <Animated.Text style={styles.SelectedFilterValue}>
+                  </CustomAnimatedText>
+                  <CustomText style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
                     {index === 1 && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                     {index === 2 && getSelectedGameType()}
-                  </Animated.Text>
+                  </CustomText>
                 </CustomTouchableOpacity>
               )
             })}
@@ -329,11 +346,11 @@ export const HomeCashGamesFilterModal = observer(() => {
         <View style={styles.ModalButtonContainer}>
           <View style={styles.ApplyButton}>
             <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
-              <Text style={styles.ApplyFilter}>Apply</Text>
+              <CustomText style={styles.ApplyFilter}>Apply</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>
       </View>
-    </CustomSafeAreaView>
+    </SwipeModal>
   )
 })

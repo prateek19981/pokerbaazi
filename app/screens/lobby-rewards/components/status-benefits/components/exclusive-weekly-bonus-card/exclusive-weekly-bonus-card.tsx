@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { Button } from 'react-native-elements'
 
-import { CardView, CustomImage, ProgressBar } from '@components'
+import { CardView, CustomImage, CustomText, ProgressBar } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
@@ -15,7 +15,7 @@ import { colors, Icon } from '@theme'
 import Dollar from '../../assets/dollar.svg'
 
 interface WeeklyBonusProps {
-  weeklyBonus: object
+  weeklyBonus: any
 }
 
 export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps> = (props) => {
@@ -43,26 +43,26 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
       <View style={LevelUpgradeStyle.LevelUpgradeDetailsContainer}>
         <View style={LevelUpgradeStyle.LevelBoxContainer}>
           <CardView style={LevelUpgradeStyle.LevelInitialBox}>
-            <Text style={LevelUpgradeStyle.LevelHeading1}>Monthly Coins</Text>
-            <View style={LevelUpgradeStyle.RowCenter}><Text style={LevelUpgradeStyle.LevelCoinsValue1}>
+            <CustomText style={LevelUpgradeStyle.LevelHeading1}>Monthly Coins</CustomText>
+            <View style={LevelUpgradeStyle.RowCenter}><CustomText style={LevelUpgradeStyle.LevelCoinsValue1}>
               {`${weeklyBonus && weeklyBonus.weeklyAccumulatedCoins ? convertNumberToCommasKLC(weeklyBonus.weeklyAccumulatedCoins) : 0}`}
-            </Text><MonthlyCoins />
+            </CustomText><MonthlyCoins />
             </View>
           </CardView>
           <View style={LevelUpgradeStyle.Dashed}>
-            <Text ellipsizeMode='clip' numberOfLines={1} style={LevelUpgradeStyle.DashedText}>- - - - - - - - - - - - - - - - - - -
-              - - - - - - - - -</Text>
+            <CustomText ellipsizeMode='clip' numberOfLines={1} style={LevelUpgradeStyle.DashedText}>- - - - - - - - - - - - - - - - - - -
+              - - - - - - - - -</CustomText>
           </View>
           <CardView style={LevelUpgradeStyle.LevelFinalBox}>
             <Icon name={'tick-icon'}
               size={16}
               color={colors.palette.grey3E3}
               style={LevelUpgradeStyle.TickIcon} />
-            <Text style={LevelUpgradeStyle.LevelHeading2}>Target Coins</Text>
+            <CustomText style={LevelUpgradeStyle.LevelHeading2}>Target Coins</CustomText>
             <View style={styles.RowCenter}>
-              <Text style={LevelUpgradeStyle.LevelCoinsValue2}>
+              <CustomText style={LevelUpgradeStyle.LevelCoinsValue2}>
                 {`${weeklyBonus && weeklyBonus.weeklyTargetCoins ? convertNumberToCommasKLC(weeklyBonus.weeklyTargetCoins) : 0}`}
-              </Text>
+              </CustomText>
               <Dollar />
             </View>
           </CardView>
@@ -75,17 +75,17 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
           />
         </View>
         <View style={LevelUpgradeStyle.UnlockMilestoneContainer}>
-          <Text style={LevelUpgradeStyle.UnlockMilestoneText1}>Milestone: </Text>
-          <Text style={LevelUpgradeStyle.UnlockMilestoneText2}>
+          <CustomText style={LevelUpgradeStyle.UnlockMilestoneText1}>Milestone: </CustomText>
+          <CustomText style={LevelUpgradeStyle.UnlockMilestoneText2}>
             {`${progress.toFixed(0)}% `}
-          </Text>
-          <Text style={LevelUpgradeStyle.UnlockMilestoneText3}>
+          </CustomText>
+          <CustomText style={LevelUpgradeStyle.UnlockMilestoneText3}>
             {
               weeklyBonus && weeklyBonus.weeklyTargetCoins
                 ? `away from target`
                 : null
             }
-          </Text>
+          </CustomText>
         </View>
       </View>
     )
@@ -95,15 +95,15 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
     return (
       <View style={styles.WeeklyBonusCardContainer}>
         <View style={styles.WeeklyBonusHeadingContainer}>
-          <Text style={styles.WeeklyBonusText1}>EXCLUSIVE WEEKLY BONUS</Text>
+          <CustomText style={styles.WeeklyBonusText1}>EXCLUSIVE WEEKLY BONUS</CustomText>
           <View style={styles.WeeklyBonusClaimedInfo}>
-            <Text style={styles.WeeklyBonusText2}>
+            <CustomText style={styles.WeeklyBonusText2}>
               {`Claimed Benefit - ${weeklyBonus && weeklyBonus.timesCredited ? weeklyBonus.timesCredited : 0} times`}
-            </Text>
+            </CustomText>
             <View style={styles.WeeklyBonusClaimedInfoOverlay} />
           </View>
         </View>
-        <Text style={styles.WeeklyBonusStatusInfo}>Earn weekly coins & win instant commission balance.</Text>
+        <CustomText style={styles.WeeklyBonusStatusInfo}>Earn weekly coins & win instant commission balance.</CustomText>
         <CardView style={styles.WeeklyBonusContainer}>
           <View style={styles.WeeklyBonusInfoContainer}>
             <View style={styles.WeeklyBonusAlertTextContainer}>
@@ -114,19 +114,19 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
                     <View style={styles.ClaimBenefitsTopIconContainer}>
                       <CustomImage source={images['image_commission_balance_reward_icon']} style={styles.ClaimBenefitsIcon}/>
                       <View style={styles.WeeklyCommissionEarnedTextContainer}>
-                        <Text style={styles.WeeklyCommissionEarnedText}>
+                        <CustomText style={styles.WeeklyCommissionEarnedText}>
                           {weeklyBonus.weeklyCommissionBalanceEarned ? convertNumberToCommasKLC(weeklyBonus.weeklyCommissionBalanceEarned) : 0}
-                        </Text>
+                        </CustomText>
                       </View>
                     </View>
                     <View style={styles.WeeklyBonusAlertText}>
-                      <Text style={styles.WeeklyBonusAlertText1}>Make coins to earn </Text>
-                      <Text style={styles.WeeklyBonusAlertText2}>Commission Balance.</Text>
+                      <CustomText style={styles.WeeklyBonusAlertText1}>Make coins to earn </CustomText>
+                      <CustomText style={styles.WeeklyBonusAlertText2}>Commission Balance.</CustomText>
                     </View>
                   </View>
                   : <View style={styles.WeeklyBonusAlertText}>
-                    <Text style={styles.WeeklyBonusAlertText1}>Make coins to earn </Text>
-                    <Text style={styles.WeeklyBonusAlertText2}>Commission Balance.</Text>
+                    <CustomText style={styles.WeeklyBonusAlertText1}>Make coins to earn </CustomText>
+                    <CustomText style={styles.WeeklyBonusAlertText2}>Commission Balance.</CustomText>
                   </View>
               }
             </View>
@@ -146,12 +146,12 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
                   <CustomImage source={images['image_commission_balance_reward_icon']} style={styles.ClaimBenefitsIcon}/>
                 </View>
                 <View style={styles.RowCenter}>
-                  <Text style={styles.ClaimBenefitsText1}>Claim unlimited </Text>
-                  <Text style={styles.ClaimBenefitsText2}>Benefits &</Text>
+                  <CustomText style={styles.ClaimBenefitsText1}>Claim unlimited </CustomText>
+                  <CustomText style={styles.ClaimBenefitsText2}>Benefits &</CustomText>
                 </View>
                 <View style={styles.RowCenter}>
-                  <Text style={styles.WithDrawText1}>Withdraw instant </Text>
-                  <Text style={styles.WithDrawText2}>Commission Balance</Text>
+                  <CustomText style={styles.WithDrawText1}>Withdraw instant </CustomText>
+                  <CustomText style={styles.WithDrawText2}>Commission Balance</CustomText>
                 </View>
                 <Button
                   title={'Withdraw Now'}

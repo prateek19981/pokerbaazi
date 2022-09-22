@@ -1,7 +1,9 @@
 import React from 'react'
 import { ThemeProvider, Text, Divider, Input, CheckBox as RealCheckBox, Header, Button, HeaderProps } from 'react-native-elements'
+
 import { images } from '@utils'
-import { CustomImage } from '../custom-image'
+
+import { CustomImage } from '../custom-native-components'
 
 import { styles } from './rn-elements.styles'
 

@@ -1,10 +1,9 @@
 import React, { memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { images } from '@utils'
 
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { PokerSchoolQuizCardProps } from './poker-school-quiz-card.props'
 import { styles } from './poker-school-quiz-card.style'
@@ -18,9 +17,9 @@ export const PokerSchoolQuizCard: React.FunctionComponent<PokerSchoolQuizCardPro
         <View style={styles.InnerContainer}>
           <View style={styles.ImageContainer}><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'cover'}/></View>
           <View style={styles.DetailContainer}>
-            <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</Text>
-            <Text style={styles.QuestionCount}>{question} Questions</Text>
-            <Text style={styles.Status}>{quizStatus} → </Text>
+            <CustomText numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</CustomText>
+            <CustomText style={styles.QuestionCount}>{question} Questions</CustomText>
+            <CustomText style={styles.Status}>{quizStatus} → </CustomText>
           </View>
         </View>
       </View>

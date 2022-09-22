@@ -1,9 +1,9 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { Keyboard, Platform, Text, View } from 'react-native'
+import { Keyboard, Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomButton, CustomImage } from '@components'
+import { BetterInput, CardView, CustomButton, CustomImage, CustomText } from '@components'
 import { images, trackCustomEventFirebase, TRACK_EVENTS, validate, getAppInstanceId, Device } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
@@ -46,7 +46,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     if (isEditable) {
       for (const key in bankAccountDefaultForm.inputValues) {
         const value = account[key === 'ifscNumber' ? 'ifscCode' : key]
-        dispatch({ value: value, errorMsg: '', input: key })
+        dispatch({ value, errorMsg: '', input: key })
       }
     }
   }, [isEditable])
@@ -232,7 +232,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
             <View style={styles.CardTextContainer}>
               <CustomImage source={images['image_kyc_form_bank_icon']} style={styles.BankLogo} />
 
-              <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
+              <CustomText style={styles.AccountDetails}>Enter your Bank Account Details</CustomText>
             </View>
             <View style={styles.InputContainer}>
               <BetterInput
@@ -279,25 +279,27 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
             </View>
 
             <View style={styles.NoteTextView}>
-              <Text style={styles.NoteText}>
+              <CustomText style={styles.NoteText}>
                 Note:{' '}
-                <Text style={styles.NoteText}>
+                <CustomText style={styles.NoteText}>
                   Account holder name of the bank and the name mentioned in your profile should be the same
-                </Text>{' '}
-              </Text>
+                </CustomText>{' '}
+              </CustomText>
             </View>
 
             <View style={styles.SubmitButtonContainer}>
               {!documentComment
-                ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
-                : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
+                ? !errorText ? null : <CustomText style={styles.ErrorCommentText}>{errorText}</CustomText>
+                : <CustomText style={styles.ErrorCommentText}>{documentComment}</CustomText>
               }
               <CustomButton
                 title={buttonText}
                 isLoading={isLoading}
                 disabled={buttonDisabled}
-                containerStyle={buttonDisabled ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
-                titleStyle={buttonDisabled ? styles.SubmitTextDisabled : styles.SubmitText}
+                containerStyle={styles.NextButtonContainer}
+                disabledContainerStyle={styles.NextButtonDisabledContainer}
+                titleStyle={styles.SubmitText}
+                disabledTitleStyle={styles.SubmitTextDisabled}
                 onPress={isEditable ? onEditSubmit : onSubmit}
               />
             </View>
@@ -305,7 +307,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
           </CardView>
         )}
       </View>
-      {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteManuallyVerifyText}>Our team will manually verify within 24 hours</Text>}
+      {documentStatus === KycDocStatus.PENDING && <CustomText style={styles.NoteManuallyVerifyText}>Our team will manually verify within 24 hours</CustomText>}
       <KycFooter/>
     </View>
   )

@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, KeyboardAvoidingView, ScrollView, Text, TextInput, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import React, { useEffect, useState } from 'react'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, ScrollView, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
 import { FlowType, images, MfaType, Device } from '@utils'
 import { useStores } from '@models'
@@ -52,8 +52,8 @@ export const Otp = (props) => {
   }
 
   const handleFocusInput = () => {
-    shouldAutoFocus && autoFocus.current.blur()
-    shouldAutoFocus && autoFocus.current.focus()
+    shouldAutoFocus && autoFocus.current?.blur()
+    shouldAutoFocus && autoFocus.current?.focus()
   }
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export const Otp = (props) => {
   return (
     <View style={styles.NumberView}>
       <View style={styles.HiddenTextInputContainer}>
-        <TextInput
+        <CustomTextInput
           onLayout={onLayout}
           selection={{ start: value.length, end: value.length }}
           style={styles.TextInput}
@@ -132,7 +132,7 @@ export const Otp = (props) => {
       </View>
       {flag && (
         <CustomTouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
-          <Text style={styles.PasteText}>Paste</Text>
+          <CustomText style={styles.PasteText}>Paste</CustomText>
           <View style={styles.ContextText} />
         </CustomTouchableOpacity>
       )}
@@ -141,13 +141,13 @@ export const Otp = (props) => {
           {[1, 2, 3, 4, 5, 6].map((elem, index) => {
             return (
               <View key={index} style={[styles.OutputView, isFocus(index)]}>
-                <Text style={styles.OutputText}>{value[index]}</Text>
+                <CustomText style={styles.OutputText}>{value[index]}</CustomText>
               </View>
             )
           })}
         </View>
       </View>
-      {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
+      {errorMsg !== '' && <CustomText style={styles.ErrorText}>{errorMsg}</CustomText>}
     </View>
   )
 }
@@ -199,11 +199,11 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         ) : (
           <ScrollView contentContainerStyle={styles.ContentContainer}>
             <View style={styles.OtpNumberView}>
-              <Text style={styles.OTPTitle}>One Time Password (OTP) has been sent to</Text>
+              <CustomText style={styles.OTPTitle}>One Time Password (OTP) has been sent to</CustomText>
               <View style={styles.NumberViewContainer}>
-                <Text style={styles.OtpNumberViewText}>{phoneNo}</Text>
+                <CustomText style={styles.OtpNumberViewText}>{phoneNo}</CustomText>
                 <CustomTouchableOpacity onPress={handleOnEditPress}>
-                  <Text style={styles.EditText}>EDIT</Text>
+                  <CustomText style={styles.EditText}>EDIT</CustomText>
                 </CustomTouchableOpacity>
               </View>
             </View>
@@ -213,14 +213,14 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
             <View style={styles.MiddleContainer}>
               {timerValue > 0 ? (
                 <>
-                  <Text style={styles.NoOtpText}>Request a new OTP in</Text>
+                  <CustomText style={styles.NoOtpText}>Request a new OTP in</CustomText>
                   <View style={styles.TimerView}>
-                    <Text style={styles.TimerText}>{timerValue}s</Text>
+                    <CustomText style={styles.TimerText}>{timerValue}s</CustomText>
                   </View>
                 </>
               ) : (
                 <CustomTouchableOpacity onPress={onResendOtpPress}>
-                  <Text style={styles.ResendOtpText}>Resend OTP</Text>
+                  <CustomText style={styles.ResendOtpText}>Resend OTP</CustomText>
                 </CustomTouchableOpacity>
               )}
             </View>

@@ -1,5 +1,4 @@
 const QA_SERVER : 'qa' | 'qa2' = 'qa'
-const ENABLE_UAT = true
 
 export const coreEnv = {
 
@@ -111,12 +110,24 @@ export const coreEnv = {
   // Aadhaar Digi-locker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
-  POKER_GAME_LOBBY_BASE_URL: ENABLE_UAT ? 'https://nxtgenapiqa.alphabetabox.com/zm-uat' : 'https://nxtgenapiqa.alphabetabox.com/zm',
+  POKER_GAME_LOBBY_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/zm-uat',
+  POKER_GAME_LOBBY_BASE_URL_QA: 'https://nxtgenapiqa.alphabetabox.com/zm',
+  POKER_GAME_LOBBY_BASE_URL_VALUE: 'https://nxtgenapiqa.alphabetabox.com/zm',
+  get POKER_GAME_LOBBY_BASE_URL() { return this.POKER_GAME_LOBBY_BASE_URL_VALUE },
+  set POKER_GAME_LOBBY_BASE_URL(val) { this.POKER_GAME_LOBBY_BASE_URL_VALUE = val },
 
-  POKER_NEW_GAME_BASE_URL: "https://nxtgenapiqa.alphabetabox.com/ngv1",
+  POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv1-uat',
+  POKER_NEW_GAME_BASE_URL_QA: 'https://nxtgenapiqa.alphabetabox.com/ngv1',
+  POKER_NEW_GAME_BASE_URL_VALUE: 'https://nxtgenapiqa.alphabetabox.com/ngv1',
+  get POKER_NEW_GAME_BASE_URL() { return this.POKER_NEW_GAME_BASE_URL_VALUE },
+  set POKER_NEW_GAME_BASE_URL(val) { this.POKER_NEW_GAME_BASE_URL_VALUE = val },
 
   SFS_SERVER: {
-    address: ENABLE_UAT ? 'zoomain.alphabetabox.com:8080' : '3.6.194.29:8080',
+    SFS_ADDRESS_QA: '3.6.194.29:8080',
+    SFS_ADDRESS_UAT: 'zoomain.alphabetabox.com:8080',
+    SFS_ADDRESS_VALUE: '3.6.194.29:8080',
+    get address () { return this.SFS_ADDRESS_VALUE },
+    set address (val) { this.SFS_ADDRESS_VALUE = val },
     useSSL: false,
     zone: 'PokerGame'
   },

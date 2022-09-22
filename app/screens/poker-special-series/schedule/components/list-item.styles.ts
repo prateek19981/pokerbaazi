@@ -82,6 +82,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
 
+  MainContentFeatured: {
+    height: 58,
+    width: '68%',
+    justifyContent: 'space-between'
+  },
+
   ContentHeader: {
     fontSize: 12,
     fontFamily: fonts.medium,

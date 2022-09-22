@@ -21,11 +21,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DateContainer: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: colors.inverseWhiteBlackColor,
-    borderRadius: 8,
+    borderRadius: 4,
     alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingLeft: 16,
+    justifyContent: 'space-between',
+    paddingHorizontal: 6,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.grey9E : colors.palette.blue04,
   } as ViewStyle,
 
   DescriptionText: {
@@ -34,6 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 15,
     color: colors.palette.grey70,
     marginBottom: 20,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CoinAccumulatedText: {
@@ -55,23 +57,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DateText: {
-    fontSize: 16,
-    textAlign: 'left',
+    fontSize: 12,
     color: colors.palette.grey8B,
-    lineHeight: 23
+    flex: 1,
+    textAlign: 'center',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   IconContainer: {
     alignItems: 'center',
-    height: 48,
-    width: 48,
     justifyContent: 'center'
   } as ViewStyle,
 
   DateSeparator: {
-    textAlign: 'center',
-    marginHorizontal: 8,
-    alignSelf: 'center'
+    marginHorizontal: 4,
   } as TextStyle,
 
   JC: {
@@ -103,7 +102,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     textAlign: 'center',
     color: isDark ? colors.palette.greyB3 : colors.palette.grey8B,
-    lineHeight: 15
+    lineHeight: 15,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CoinsIcon: {
@@ -117,7 +117,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: isDark ? colors.palette.grey9E : colors.palette.blue04,
     borderRadius: 4,
-    marginBottom: 63,
     justifyContent: 'center',
     alignItems: 'center'
   },
@@ -130,5 +129,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     color: isDark ? colors.palette.grey9E : colors.palette.blue04,
+    fontFamily: fonts.regular,
   }
 })

@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomPicker, CustomTouchableOpacity, LoadProgress, PickerText } from '@components'
+import { CardView, CustomPicker, CustomText, CustomTouchableOpacity, LoadProgress, PickerText } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { Device } from '@utils'
@@ -54,13 +54,13 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
         }} onPress={() => setShow(true)}/>
         <View style={styles.CView}>
           <CustomTouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
-            <Text style={styles.ButtonText}>SET LIMIT</Text>
+            <CustomText style={styles.ButtonText}>SET LIMIT</CustomText>
           </CustomTouchableOpacity>
-          <Text style={styles.FooterText}>
+          <CustomText style={styles.FooterText}>
             By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
-            <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+            <CustomText style={styles.TermsText}> PokerBaazi’s Terms & Conditions </CustomText>
             of Responsible Gaming
-          </Text>
+          </CustomText>
         </View>
 
       </CardView>

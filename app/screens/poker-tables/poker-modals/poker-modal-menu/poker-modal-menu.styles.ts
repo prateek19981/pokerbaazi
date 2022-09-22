@@ -1,9 +1,8 @@
-import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-
-export const MODAL_WIDTH = Device.screenWidth * 0.8
+import { MODAL_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
 
@@ -19,7 +18,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    paddingTop: Device.insetTop ? Device.insetTop : StatusBar.currentHeight,
+    paddingTop: Device.insetTop || 12,
     height: '100%',
     backgroundColor: colors.palette.green29,
     // paddingBottom: Device.insetBottom,
@@ -51,6 +50,7 @@ export const styles = StyleSheet.create({
   UserNickname: {
     marginLeft: 8,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   } as ViewStyle,
 
   UserLevel: {

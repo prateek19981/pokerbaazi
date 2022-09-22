@@ -153,7 +153,6 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
         addAuthEventTracker()
         const { biometricsConfig } = rootStore.AppStaticConfigStore
         biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(onEnableBiometrics)
-        navigation.navigate('HomeNavigator')
       } else {
         navigation.goBack()
       }

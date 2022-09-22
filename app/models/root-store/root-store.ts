@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger } from '@utils'
-import { GameVariants, SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -32,7 +32,7 @@ import { UserModel } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
-import { WithdrawModel, WithdrawData } from '../withdraw'
+import { WithdrawModel } from '../withdraw'
 import { ToasterModel, SnackbarOptions } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
 import { UserNotificationsModel } from '../user-notifications'
@@ -117,7 +117,7 @@ const rootStoreProps = {
   WalletTransactionStore: types.optional(WalletTransactionModel, {}),
   LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
-  WithDrawStore: types.optional(WithdrawModel, WithdrawData),
+  WithDrawStore: types.optional(WithdrawModel, {}),
   WinnersStore: types.optional(WinnersModel, {}),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, {}),
@@ -182,14 +182,14 @@ const rootAppStateActions = (self) => {
           self.sfsMainLobbyConnector?.on('disconnected', async (reason) => {
             self.setSfsLobbyConnected(false)
             Logger.log(`Main Lobby Disconnected - ${reason}`)
-            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11 && !table?.roomId?.includes('Zoom-buy-in'))
+            const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
             if (reason === 'reconnect') {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
               setAuthToken(firebaseIdToken)
               if (firebaseIdToken) {
                 self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
-            } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isZoomTableOpened) {
+            } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsMainLobbyConnector?.onReconnect()
             } else {
@@ -246,9 +246,9 @@ const rootAppStateActions = (self) => {
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false
-            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11 && !table?.roomId?.includes('Zoom-buy-in'))
+            const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
             Logger.log(`Disconnected ${address} - ${reason}`)
-            if (!([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isZoomTableOpened)) {
+            if (!([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened)) {
               self.setZoomLobbyConnector(null, address)
               delete self.zoomLobbyConnector[address]
               delete self.isZoomLobbyConnected[address]
@@ -276,9 +276,11 @@ const rootNavStateActions = (self) => {
       const previousRouteName = routeName.current
       const currentRouteName = getActiveRouteName(navState)
       if (currentRouteName && (previousRouteName !== currentRouteName)) {
-        if (currentRouteName.includes('table-')) {
-          const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
-          const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
+        if (currentRouteName.includes('PokerTableMain')) {
+          // const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
+          // const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
+          const gameType = ''
+          self.AppStateStore.setShowVideoPlayer(false, "")
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
         } else {
           trackScreenView(currentRouteName)

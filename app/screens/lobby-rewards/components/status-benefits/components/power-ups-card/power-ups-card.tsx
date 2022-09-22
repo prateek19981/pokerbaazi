@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { getDateInUTC, images } from '@utils'
 import { useStores } from '@models'
@@ -31,9 +31,9 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
   return (
     <View style={styles.PowerUPSContainer}>
       <View style={styles.WeeklyBonusHeadingContainer}>
-        <Text style={styles.PowerUPSText1}>POWER UPS</Text>
+        <CustomText style={styles.PowerUPSText1}>POWER UPS</CustomText>
         <View style={styles.PowerUPSInfo}>
-          <Text style={styles.PowerUPSText2}>Week : Mon - Sun</Text>
+          <CustomText style={styles.PowerUPSText2}>Week : Mon - Sun</CustomText>
           <View style={styles.WeeklyBonusClaimedInfoOverlay} />
         </View>
       </View>
@@ -43,11 +43,11 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
           {
             powerUpEligible
               ? <View style={styles.PowerUPSAlertText}>
-                <Text style={styles.PowerUPSAlertText2}>Use this week Power Up to earn diamonds.</Text>
+                <CustomText style={styles.PowerUPSAlertText2}>Use this week Power Up to earn diamonds.</CustomText>
               </View>
               : <View style={styles.PowerUPSAlertText}>
-                <Text style={styles.PowerUPSAlertText1}>Upgrade </Text>
-                <Text style={styles.PowerUPSAlertText2}>to start getting Power Ups.</Text>
+                <CustomText style={styles.PowerUPSAlertText1}>Upgrade </CustomText>
+                <CustomText style={styles.PowerUPSAlertText2}>to start getting Power Ups.</CustomText>
               </View>
           }
         </View>
@@ -66,10 +66,10 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
             powerUpEligible || powerUpUsed
               ? <View style={styles.PowerUPSCardProgressButtonContainer}>
                 <View style={styles.PowerUPSCardHeadings}>
-                  <Text style={styles.PowerUPSTotalDetailText1}>Total Powerups</Text>
+                  <CustomText style={styles.PowerUPSTotalDetailText1}>Total Powerups</CustomText>
                   <View style={styles.PowerUpTextContainer}>
                     <View style={styles.SubContainer}>
-                      <Text style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible || 0}`}</Text>
+                      <CustomText style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible || 0}`}</CustomText>
                     </View>
                     {
                       lastPowerUpEndTime || (getDateInUTC(expiry) > getDateInUTC())
@@ -91,12 +91,12 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
                   disabled={claimedForCurrentWeek || (getDateInUTC(expiry) > getDateInUTC())}
                   onPress={handleActivatePowerUps}
                 >
-                  <Text style={styles.PowerUPSButtonText}>
+                  <CustomText style={styles.PowerUPSButtonText}>
                     {getDateInUTC(expiry) > getDateInUTC() ? 'Powerup Activated' : 'Activate Power Ups'}
-                  </Text>
+                  </CustomText>
                   {/* <PowerUpButton /> */}
                 </CustomTouchableOpacity>
-                <Text style={styles.PowerUPSConditionsText}>* You can use only one powerup per week *</Text>
+                <CustomText style={styles.PowerUPSConditionsText}>* You can use only one powerup per week *</CustomText>
               </View>
               : null
           }

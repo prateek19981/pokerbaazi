@@ -105,7 +105,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   PromotionIcon: {
-    width: 104,
+    width: 80,
     height: 96,
     marginLeft: 5,
   },

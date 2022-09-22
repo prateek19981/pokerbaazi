@@ -6,7 +6,7 @@ import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@
 import { colors } from '@theme'
 import { Logger } from '@services'
 
-import { CustomImage } from '../custom-image'
+import { CustomImage } from '../custom-native-components'
 
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
@@ -433,24 +433,18 @@ export const RangeSlider = React.memo(
 
     const minRangeInterpolationConfig = {
       inputRange: _disabled ? [0, maxAnimationValue.current] : [0, minSliderMaxOffset < 0.1 ? 0.1 : minSliderMaxOffset],
-      outputRange: _disabled
-        ? [0, maxAnimationValue.current]
-        : [0, minSliderMaxOffset < 0.1 ? 0.1 : minSliderMaxOffset],
+      outputRange: _disabled ? [0, maxAnimationValue.current] : [0, minSliderMaxOffset < 0.1 ? 0.1 : minSliderMaxOffset],
       extrapolate: 'clamp',
     }
     const maxRangeInterpolationConfig = {
-      inputRange: _disabled
-        ? [-maxAnimationValue.current, 0]
-        : [maxSliderMinOffset > -0.1 ? -0.1 : maxSliderMinOffset, 0],
-      outputRange: _disabled
-        ? [-maxAnimationValue.current, 0]
-        : [maxSliderMinOffset > -0.1 ? -0.1 : maxSliderMinOffset, 0],
+      inputRange: _disabled ? [-maxAnimationValue.current, 0] : [maxSliderMinOffset > -0.1 ? -0.1 : maxSliderMinOffset, 0],
+      outputRange: _disabled ? [-maxAnimationValue.current, 0] : [maxSliderMinOffset > -0.1 ? -0.1 : maxSliderMinOffset, 0],
       extrapolate: 'clamp',
     }
-    // if (_disabled) {
-    //   animatedRangeMinX.setOffset(maxAnimationValue.current)
-    //   animatedRangeMinY.setOffset(-maxAnimationValue.current)
-    // }
+    if (_disabled) {
+      animatedRangeMinX.setOffset(maxAnimationValue.current)
+      animatedRangeMinY.setOffset(-maxAnimationValue.current)
+    }
 
     return (
       <View

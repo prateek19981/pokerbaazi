@@ -78,13 +78,15 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 }
 
 function processUserJoinGame(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
   const source = response.classObj
   const shiftSeats = { userSeatId: null, timestamp: 0 }
   const gameState: any = { }
   const userSeatedState: any = { }
   const handStrengthMeterState: any = { }
 
-  if (source.tableIndex !== undefined && source.tableIndex !== null && source.tempBetBalance && source.userName && source.userId) {
+  if (source.tableIndex !== undefined && source.tableIndex !== null && source.tempBetBalance && source.userName && source.userId && this.parseInt(source.userId) === session.USER_ID) {
 
     const joinSeat = getJoinSeatInfo.call(this, response)
     const postBlinds = getPostBlindInfo.call(this, response)

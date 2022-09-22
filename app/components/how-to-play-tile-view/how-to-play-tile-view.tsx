@@ -2,15 +2,13 @@ import React from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { images } from '@utils'
+import { Device, images } from '@utils'
 
+import { CustomImage, CustomImageBackground } from '../custom-native-components'
 import { CardView } from '../card-view'
-import { CustomImage } from '../custom-image'
-import { CustomImageBackground } from '../custom-image-background'
 import { CustomLottieView } from '../custom-lottie-view'
 
 import { styles } from './how-to-play-tile-view.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 
 interface HowToPlayTileProps {
   containerStyle?: any
@@ -23,7 +21,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
   const navigation = useNavigation()
   const {
     containerStyle,
-    width = Device.screenWidth - 54,
+    width = Device.screenWidth,
     source = 'HOME_TILE',
     lastButtonTitle = 'HEAD OVER TO THE PRACTICE TABLES',
   } = props

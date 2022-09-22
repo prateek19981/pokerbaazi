@@ -1,13 +1,12 @@
 import React, { memo, } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
-
-import { CustomImage } from '../custom-image'
 import { StatusType } from '@constants'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { CircularProgress } from '../animated-circular-progress'
+
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CircularProgress } from '../circular-progress'
 
 import { PokerSchoolCourseQuizCardProps } from './poker-school-course-quiz-card.props'
 import { styles } from './poker-school-course-quiz-card.style'
@@ -23,10 +22,9 @@ export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCours
         <View style={styles.InnerContainer}>
           <View style={styles.ProgressContainer}>
             <CircularProgress
-              size={24}
+              size={12}
               width={2}
-              fill={quizProgress}
-              rotation={0}
+              value={quizProgress}
               style={styles.AnimatedProgress}
               tintColor={colors.palette.blue06}
               backgroundColor={colors.palette.greyD3}
@@ -35,8 +33,8 @@ export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCours
           </View>
           <View style={styles.CourseDetailContainer}>
             <View style={styles.CourseDetailInnerContainer}>
-              <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.CourseTitle}>{title}</Text>
-              <Text style={styles.CourseQuestionCountLabel}>{question} Questions</Text>
+              <CustomText numberOfLines={2} lineBreakMode={'tail'} style={styles.CourseTitle}>{title}</CustomText>
+              <CustomText style={styles.CourseQuestionCountLabel}>{question} Questions</CustomText>
             </View>
             <View style={styles.CourseImageContainer}>
               <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'cover'} />

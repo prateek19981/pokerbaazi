@@ -1,16 +1,17 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { StatusBar, Text, View } from 'react-native'
+import { StatusBar, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
-import { CustomTouchableOpacity, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip } from '@components'
+import { CustomText, CustomTouchableOpacity, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
+import { useStores } from '@models'
+import { LOBBY_TYPE } from '@constants'
 
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
-import { LOBBY_TYPE } from '@constants'
+
 import { makeStyles } from './home-practice-games.styles'
-import { useStores } from '@models'
 
 export interface HomePracticeGamesProps {
   route: {
@@ -90,7 +91,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
           onPress={() => { navigateTo && navigation.navigate(navigateTo, navigationParams); tooltipRef.current.toggleTooltip() } }
         >
           <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
-          <Text style={styles.DropDownText}>{title}</Text>
+          <CustomText style={styles.DropDownText}>{title}</CustomText>
         </CustomTouchableOpacity>
       ))}
     </View>

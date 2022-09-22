@@ -1,11 +1,12 @@
 import React, { FunctionComponent } from 'react'
-import { Animated, Text } from 'react-native'
+import { Animated } from 'react-native'
 
+import { CustomAnimatedText, CustomText, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
+
 import { styles } from './filter-buttons.styles'
-import { CustomTouchableOpacity } from '@components'
 
 export interface AnimatedButtonProps {
   animatedValue: any
@@ -76,9 +77,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   },
                 ]}
               >
-                <Text style={styles.NumberOfFiltersText}>
-                  {numberOfFilters}
-                </Text>
+                <CustomText style={styles.NumberOfFiltersText}>{numberOfFilters}</CustomText>
               </Animated.View>
               <Animated.View
                 style={[
@@ -99,33 +98,20 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   },
                 ]}
               >
-                <LobbyFilterIcon
-                  height={10}
-                  width={10}
-                  style={styles.FilterOverlayIcon}
-                />
+                <LobbyFilterIcon height={10} width={10} style={styles.FilterOverlayIcon} />
               </Animated.View>
             </>
           )}
-          <Animated.Text
-            style={[styles.TableButtonTitle, { color: titleColor }]}
-          >
+          <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>
             {title}
-          </Animated.Text>
+          </CustomAnimatedText>
           {iconPosition === 'right' && !isSelected ? <Icon name={'table-arrow-down'}
             style={styles.TableRoundButton}
             color={colors.palette.grey41}
             size={12} /> : null}
           {iconPosition === 'right' && (
-            <Animated.View
-              style={[styles.IconContainer, iconContainerStyle]}
-            >
-              <Icon name={iconName}
-                style={styles.TableRoundButton}
-                color={colors.palette.blue28}
-                size={14}
-                onPress={onRemoveFilter}
-              />
+            <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
+              <Icon name={iconName} style={styles.TableRoundButton} color={colors.palette.blue28} size={14} onPress={onRemoveFilter} />
             </Animated.View>
           )}
         </Animated.View>

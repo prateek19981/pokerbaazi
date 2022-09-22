@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -17,13 +17,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ArrowIcon: {
-    width: 15,
-    height: 15
-  } as ImageStyle,
+    paddingHorizontal: 2
+  } as ViewStyle,
 
   ItemContainer: {
     paddingTop: 14,
-    paddingHorizontal: 15,
+    paddingHorizontal: 8,
     backgroundColor: colors.cardViewBackgroundColor,
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyEDE

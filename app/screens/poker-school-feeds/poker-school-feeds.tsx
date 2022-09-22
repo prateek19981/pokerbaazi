@@ -1,21 +1,14 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, Text, FlatList, RefreshControl } from 'react-native'
+import { View, FlatList, RefreshControl } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  LoadProgress,
-  ScreenHeader,
-  StatusBar,
-  CustomYoutubeIframe,
-  FilterButtonsMultiple,
-  GenericErrorLottie, HeaderAddCashButton, CustomTouchableOpacity,
-} from '@components'
-import { images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS } from '@utils'
+import { LoadProgress, ScreenHeader, StatusBar, CustomYoutubeIframe, FilterButtonsMultiple, GenericErrorLottie, HeaderAddCashButton, CustomTouchableOpacity, CustomText } from '@components'
+import { images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS, trackCustomBranchEvent } from '@utils'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 import { styles } from './poker-school-feeds.style'
-import { translate } from '@translate'
 
 export interface PokerSchoolFeedsProps {}
 
@@ -66,12 +59,13 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
     if (event === 'playing') {
       setPlaying(index)
       trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_CLICKED, store, { video_source: screenId, videoId: item.feedId })
+      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_CLICKED, store, { video_source: screenId, videoId: item.feedId })
     } else if (event === 'ended') {
       setPlaying(null)
     }
   }
 
-  const onErrorCustom = (event) => {
+  const onErrorCustom = () => {
     setOnVideoError(true)
   }
 
@@ -92,7 +86,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   )
 
   const renderFeeds = ({ item, index }) => {
-    const onVideoCustomFeedsEvent = ({ currentVideoProgress = 0, eventElapsedSec, videoDurationPercentage }) => {
+    const onVideoCustomFeedsEvent = ({ eventElapsedSec, videoDurationPercentage }) => {
       if (Math.round(videoDurationPercentage * 100) === eventElapsedSec) {
         trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_100, store.AuthStore, {
           video_source: screenId,
@@ -128,7 +122,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         </View>
 
         <View style={styles.DescriptionContainer}>
-          <Text numberOfLines={2} lineBreakMode={'tail'}>{item.title}</Text>
+          <CustomText numberOfLines={2} lineBreakMode={'tail'}>{item.title}</CustomText>
         </View>
       </View>
     )
@@ -151,6 +145,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   return (
     <View style={styles.MainContainer}>
+
       <ScreenHeader
         rightComponent={getRightComponent()}
         centerComponent={<></>}

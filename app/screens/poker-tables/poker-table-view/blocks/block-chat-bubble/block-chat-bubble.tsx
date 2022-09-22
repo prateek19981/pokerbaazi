@@ -1,9 +1,13 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Text, TextInput, View } from 'react-native'
+import { Animated, View } from 'react-native'
+
+import { CustomText, CustomTextInput } from '@components'
 import { Device } from '@utils'
-import { styles } from './block-chat-bubble.styles'
-import { BlockChatBubbleProps } from './block-chat-bubble.props'
+
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
+
+import { BlockChatBubbleProps } from './block-chat-bubble.props'
+import { styles } from './block-chat-bubble.styles'
 
 export const ChatBubble: React.FunctionComponent<any> = memo(
   forwardRef((props, ref: Ref<any>) => {
@@ -82,9 +86,9 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
 
     return (
       <>
-        <Animated.View ref={bubbleContainerRef} style={[styles.Container, { transform: anim.bubbleTransform, opacity: opacity }]}>
+        <Animated.View ref={bubbleContainerRef} style={[styles.Container, { transform: anim.bubbleTransform, opacity }]}>
           <View style={styles.MessageInputTextContainer}>
-            <TextInput
+            <CustomTextInput
               ref={ref => { messageRef[index] = ref }}
               style={styles.MessageTextInput}
               pointerEvents={'none'}
@@ -97,10 +101,10 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
             />
           </View>
           <View style={styles.MessageTextContainer}>
-            <Text style={styles.MessageText} onTextLayout={onTextLayout}>{text}</Text>
+            <CustomText style={styles.MessageText} onTextLayout={onTextLayout}>{text}</CustomText>
           </View>
         </Animated.View>
-        <Animated.View ref={arrowContainerRef} style={[styles.DownArrow, { transform: anim.arrowTransform, opacity: opacity }]} />
+        <Animated.View ref={arrowContainerRef} style={[styles.DownArrow, { transform: anim.arrowTransform, opacity }]} />
       </>
     )
   }),
@@ -110,7 +114,7 @@ export const BlockChatBubble: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockChatBubbleProps, ref: Ref<any>) => {
     const { playerChatBubbles } = props.points
     const chatBubbleRef = useRef<any>([]).current
-    const messageRef = useRef<Array<TextInput>>([]).current
+    const messageRef = useRef<Arrayany>([]).current
 
     const show = useRef((seatId: number, message: string) => {
       if (seatId < 0) {

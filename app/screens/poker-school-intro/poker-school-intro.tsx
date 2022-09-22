@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, Linking } from 'react-native'
+import { View, ScrollView, TouchableOpacity, Linking } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, LoadProgress, ScreenHeader, HowToPlayTile } from '@components'
+import { CustomImage, CustomImageBackground, LoadProgress, ScreenHeader, HowToPlayTile, CustomText } from '@components'
 import { colors } from '@theme'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
@@ -48,7 +48,7 @@ export const PokerSchoolIntro = observer(() => {
         ) : (
         <ScrollView style={styles.Container}>
           <View style={styles.DescriptionContainer}>
-            <Text style={styles.MainDescriptionText}>{pokerSchoolIntroConfigData?.description}</Text>
+            <CustomText style={styles.MainDescriptionText}>{pokerSchoolIntroConfigData?.description}</CustomText>
           </View>
           <View style={styles.VideoListContainer}>
             {videoList.map((item, index) => (
@@ -62,9 +62,9 @@ export const PokerSchoolIntro = observer(() => {
           </View>
           <View style={styles.DownloadContainer}>
             <TouchableOpacity onPress={handleDownloadPress} activeOpacity={0.9} style={styles.DownloadButton}>
-              <Text style={styles.DownloadText}>DOWNLOAD POKER SCHOOL</Text>
+              <CustomText style={styles.DownloadText}>DOWNLOAD POKER SCHOOL</CustomText>
             </TouchableOpacity>
-            <Text style={styles.DownloadSubText}>Available on Android Play Store</Text>
+            <CustomText style={styles.DownloadSubText}>Available on Android Play Store</CustomText>
           </View>
           <View style={styles.LearnPokerBanner}>
             <HowToPlayTile />

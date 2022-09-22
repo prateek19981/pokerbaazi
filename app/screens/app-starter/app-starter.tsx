@@ -1,35 +1,22 @@
-import React, {
-  forwardRef,
-  FunctionComponent,
-  memo,
-  Ref,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import { ActivityIndicator, Animated, StatusBar, Text, TextInput, View } from 'react-native'
+import React, { forwardRef, FunctionComponent, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, Animated, StatusBar, View } from 'react-native'
 
 import RNBootSplash from 'react-native-bootsplash'
 import isFunction from 'lodash/isFunction'
 
+import { CustomImage, CustomTouchableOpacity, CustomLottieView, SwipeModal, AppUpdater, CustomText, CustomTextInput } from '@components'
 import { checkAppMaintenance, Sentry } from '@services'
 import { Device, images } from '@utils'
-import { CustomImage, CustomTouchableOpacity, CustomLottieView, SwipeModal, AppUpdater } from '@components'
+import { useStores } from '@models'
+
+import LottieMaintenance from './assets/lottie-maintenance.json'
 
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
 import { STARTER_COLOR, styles } from './app-starter.styles'
 
-import LottieMaintenance from './assets/lottie-maintenance.json'
-import { useStores } from '@models'
-
 const ANIMATION_TIMING = 150
 
 export const STEPS = {
-  START: 0,
-
   STATUS_START: 0,
   STATUS_VISIBLE: 1,
   STATUS_END: 2,
@@ -49,6 +36,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const [showMaintenanceModal, setShowMaintenanceModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [maintenanceData, setMaintenanceData] = useState<any>(null)
+  const [enabled, setEnabled] = useState(true)
+
   const hasMaintenance = !!maintenanceData
   const visible = useRef(new Animated.Value(1)).current
   const timeline = useRef(new Animated.Value(0)).current
@@ -95,7 +84,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [timeline])
 
-  const hide = useCallback(async () => {
+  const hide = useRef(async () => {
     timeline.setValue(STEPS.STATUS_END)
     Animated.timing(visible, {
       toValue: 0,
@@ -106,7 +95,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       store.AppStateStore.setSplashVisible(false)
       setRemove(true)
     })
-  }, [visible])
+  }).current
 
   const disconnect = useCallback(async () => {
     Animated.timing(timeline, {
@@ -117,9 +106,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   }, [timeline])
 
   const checkForUpdate = useRef(async () => {
-    const updateResponse = await appUpdaterRef.current.checkForUpdate()
-    timeline.setValue(STEPS.STATUS_END)
-    return updateResponse
+    return await appUpdaterRef.current.checkForUpdate()
   }).current
 
   const checkForMaintenance = useCallback(async () => {
@@ -134,7 +121,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
 
     if (appMaintenance?.enabled) {
-      timeline.setValue(1)
+      timeline.setValue(STEPS.STATUS_VISIBLE)
       setShowMaintenanceModal(true)
       setMaintenanceData(appMaintenance)
     }
@@ -152,9 +139,14 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   }, [])
 
   const onRetryPress = () => {
-    timeline.setValue(0)
+    timeline.setValue(STEPS.STATUS_START)
     props.onRetryPress && props.onRetryPress()
   }
+
+  const onLaterPress = useRef(() => {
+    setEnabled(false)
+    props?.onUpdateLaterPress?.()
+  }).current
 
   const onShowLogsPress = useRef(() => {
     store.DebuggeStore.setShowNetworkLogs(true)
@@ -177,31 +169,22 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       </Animated.View>
       <Animated.View style={[styles.StatusContainer, animation.Status]}>
         <View style={styles.StatusContainerView}>
-          <ActivityIndicator
-            style={styles.StatusIndicator}
-            size="small"
-            color={STARTER_COLOR}
-          />
-          <TextInput
-            style={styles.StatusLabel}
-            ref={initStatusLabel}
-            value={''}
-            editable={false}
-          />
+          <ActivityIndicator style={styles.StatusIndicator} size="small" color={STARTER_COLOR} />
+          <CustomTextInput style={styles.StatusLabel} ref={initStatusLabel} value={''} editable={false} />
         </View>
       </Animated.View>
       <Animated.View style={[styles.FailedDialogContainer, animation.Failed]}>
         {
           !Device.isRelease ? (
             <CustomTouchableOpacity onPress={onShowLogsPress} style={styles.ErrorLogsButton}>
-              <Text style={styles.FailedDialogButtonText}>Show Network Logs</Text>
+              <CustomText style={styles.FailedDialogButtonText}>Show Network Logs</CustomText>
             </CustomTouchableOpacity>
           ) : null
         }
         <CustomTouchableOpacity onPress={onRetryPress}>
-          <Text style={styles.FailedDialogButtonText}>Retry</Text>
+          <CustomText style={styles.FailedDialogButtonText}>Retry</CustomText>
         </CustomTouchableOpacity>
-        <Text style={styles.FailedTitle}>Your Internet is disconnected.</Text>
+        <CustomText style={styles.FailedTitle}>Your Internet is disconnected.</CustomText>
       </Animated.View>
     </>)
   }, [])
@@ -219,11 +202,11 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         <View style={styles.MaintenanceDialogContainer}>
           {hasMaintenance && maintenanceData && (
             <View>
-              <Text style={styles.MaintenanceDialogTitle}>{maintenanceData.messageTitle}</Text>
+              <CustomText style={styles.MaintenanceDialogTitle}>{maintenanceData.messageTitle}</CustomText>
               <View style={styles.MaintenanceImageContainer}>
                 <CustomLottieView style={styles.MaintenanceImage} source={LottieMaintenance} autoPlay loop />
               </View>
-              <Text style={styles.MaintenanceDialogDescription}>{maintenanceData.messageDescription}</Text>
+              <CustomText style={styles.MaintenanceDialogDescription}>{maintenanceData.messageDescription}</CustomText>
             </View>
           )}
         </View>
@@ -235,7 +218,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     <>
       {headers}
       {maintenanceModal}
-      <AppUpdater type={'modal'} onUpdateLaterPress={props.onUpdateLaterPress} ref={appUpdaterRef}/>
+      <AppUpdater type={'modal'} onUpdateLaterPress={onLaterPress} ref={appUpdaterRef} enabled={enabled}/>
     </>
   )
 }))

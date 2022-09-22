@@ -1,33 +1,10 @@
-import React, { FunctionComponent, useEffect, useRef, useState, memo } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native'
-import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
-// import { observer } from 'mobx-react-lite'
-import { autorun } from 'mobx'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
-import {
-  AudioPlayerComponent,
-  ClevertapNativeDisplay,
-  CustomImageBackground,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  HomeScreen,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
-} from '@components'
-import {
-  AppHaptics,
-  AudioPlayer,
-  CustomSvg,
-  deeplinkNavigate,
-  Device,
-  images,
-  initBranch,
-  Storage,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackScreenView,
-} from '@utils'
+import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
+import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -40,27 +17,121 @@ export interface LobbyHomeProps {
   toolTip?: boolean
 }
 
-export const LobbyHome: FunctionComponent<LobbyHomeProps> = memo(() => {
+const HeaderRightComponent = observer(() => {
   const navigation = useNavigation()
-  const isFocused = useIsFocused()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const store = useStores()
+
+  const { isNewNotificationsAvailable } = store.UserNotificationsStore
+
+  const navigateToNotifications = useRef(() => {
+    navigation.navigate('UserNotifications')
+  }).current
+
+  return (
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton
+        showBalance
+        addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton}
+        amountTextStyle={Device.isFree ? null : styles.AmountText}
+      />
+      {Device.isFull && (
+        <CustomTouchableOpacity onPress={navigateToNotifications}>
+          <IconHeader
+            icon="header-notification"
+            color={isDark ? colors.palette.white : colors.palette.black}
+            size={24}
+            style={styles.TableRoundButton}
+          />
+          {isNewNotificationsAvailable && (
+            <CustomSvg.Svg height="8" width="8" style={styles.NotificationDot}>
+              <CustomSvg.Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
+            </CustomSvg.Svg>
+          )}
+        </CustomTouchableOpacity>
+      )}
+    </View>
+  )
+})
+
+const HeaderCenterComponent = React.memo(
+  ({ specialThemeAnthemEnabled }: any) => {
+    if (specialThemeAnthemEnabled) {
+      return <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
+    } else {
+      return <></>
+    }
+  },
+  () => true,
+)
+
+const UpdatePrompt = React.memo(
+  ({ showUpdatePrompt, toggleUpdatePrompt }: any) => {
+    const navigation = useNavigation()
+
+    const { colors, isDark } = useTheme()
+    const styles = makeStyles(colors, isDark)
+
+    const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
+
+    return showUpdatePrompt ? (
+      <Nudge
+        title={'A new update is available'}
+        description={`Check out what's new for you this week`}
+        actionText={'VIEW DETAILS'}
+        onAction={onUpdatePromptPress}
+        onClose={toggleUpdatePrompt}
+        containerStyle={styles.UpdateNudgeContainer}
+        showDismissIcon={false}
+      />
+    ) : null
+  },
+  () => true,
+)
+
+const PaymentFailedNudge = observer(() => {
+  const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const store = useStores()
+
+  const { lastTransaction } = store.PaymentStore
+
+  const onRetryFailedPayment = useRef(() => navigation.navigate('CashierAddCash')).current
+
+  if (lastTransaction.paymentStatus?.toLowerCase() === 'failed') {
+    return (
+      <Nudge
+        title={'Add cash and head to the felts'}
+        description={'Top-up your cash balance now!'}
+        actionText={'RETRY NOW'}
+        onAction={onRetryFailedPayment}
+        onClose={store.PaymentStore.clearLastTransaction}
+        containerStyle={styles.NudgeContainer}
+      />
+    )
+  }
+  return null
+})
+
+export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
+  const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
+  const isFocused = useRef(false)
 
   const { homeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
-  const { recentlyPlayedCashGames } = store.PokerTables
 
-  const { avatarImage, userNickname = '' } = store.AuthStore
-  const { isNewNotificationsAvailable } = store.UserNotificationsStore
-  const { lastTransaction } = store.PaymentStore
-  const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
+  const { avatarImage } = store.AuthStore
 
-  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
   const branchUnsubscribe = useRef(null)
 
   const getRequiredDetails = async (isInitialDataFetched) => {
@@ -77,15 +148,28 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = memo(() => {
     await store.UserStore.getProfileDetails('Home', params)
   }
 
+  const getAppConfig = useRef(async () => {
+    setRefreshing(true)
+    await store.AppConfigStore.fetchAppConfig()
+    await store.AppStaticConfigStore.fetchAppStaticConfig()
+    setRefreshing(false)
+    getRequiredDetails(false)
+  }).current
+
+  const toggleUpdatePrompt = () => {
+    setShowUpdatePrompt(!showUpdatePrompt)
+  }
+
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
+      getRequiredDetails(isInitialDataFetched.current)
+      StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
+      isInitialDataFetched.current = true
+      isFocused.current = true
+
       const onBackPress = () => {
         Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
-          {
-            text: 'Cancel',
-            onPress: () => null,
-            style: 'cancel',
-          },
+          { text: 'Cancel', onPress: () => null, style: 'cancel' },
           { text: 'YES', onPress: () => BackHandler.exitApp() },
         ])
         return true
@@ -93,28 +177,22 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = memo(() => {
 
       BackHandler.addEventListener('hardwareBackPress', onBackPress)
 
-      return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
-    }, []),
+      return () => {
+        isFocused.current = false
+        StatusBar.setBarStyle('light-content', false)
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+      }
+    }, [isDark]),
   )
 
   useEffect(() => {
+    if (isFocused.current) {
+      StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
+    }
+  }, [isDark])
 
-    const disposer1 = autorun(() => {
-      (async (_) => {
-        if (isFocused) {
-          getRequiredDetails(isInitialDataFetched.current)
-          isInitialDataFetched.current = true
-        }
-      })(`${isFocused}`)
-    })
-
-    const disposer2 = autorun(() => {
-      (async (_) => {
-        StatusBar.setBarStyle(isFocused ? (isDark ? 'light-content' : 'dark-content') : 'light-content', false)
-      })(`${isFocused},${isDark}`)
-    })
-
-    ;(async () => {
+  useEffect(() => {
+    (async () => {
       store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -151,122 +229,48 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = memo(() => {
     })()
 
     return () => {
-      disposer1()
-      disposer2()
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
   }, [])
 
-  const getAppConfig = async () => {
-    setRefreshing(true)
-    await store.AppConfigStore.fetchAppConfig()
-    await store.AppStaticConfigStore.fetchAppStaticConfig()
-    setRefreshing(false)
-    getRequiredDetails(false)
-  }
-
-  const navigateTo = (data, sectionName = '') => {
-    store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    if (sectionName === 'SIT_AND_GO') {
-      trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
-        screenName: store.NavigationState.currentRouteName,
-      })
-    }
-    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
-      bannerName: data.name || '',
-      bannerText: data.buttonText || '',
-      bannerType: sectionName,
-    })
-    deeplinkNavigate(navigation, data, store, sectionName)
-  }
-
-  const navigateToNotifications = () => {
-    AudioPlayer.playClickSound()
-    navigation.navigate('UserNotifications')
-  }
-
-  const onRetryFailedPayment = () => {
-    navigation.navigate('CashierAddCash')
-  }
-
-  const getRightComponent = () => (
-    <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton
-        showBalance
-        addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton}
-        amountTextStyle={Device.isFree ? null : styles.AmountText}
+  const HeaderComponent = useMemo(() => {
+    return (
+      <ScreenHeader
+        rightComponent={<HeaderRightComponent />}
+        centerComponent={<HeaderCenterComponent specialThemeAnthemEnabled={specialThemeAnthemConfig?.enabled} />}
+        avatarImage={avatarImage}
+        containerStyle={styles.HeaderContainer}
+        showUsername={!specialThemeAnthemConfig?.enabled}
+        leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
+        barStyle={isDark ? 'light-content' : 'dark-content'}
       />
-      {Device.isFull && (
-        <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
-          <IconHeader
-            icon="header-notification"
-            color={isDark ? colors.palette.white : colors.palette.black}
-            size={24}
-            style={styles.TableRoundButton}
-          />
-          {isNewNotificationsAvailable && (
-            <CustomSvg.Svg height="8" width="8" style={styles.NotificationDot}>
-              <CustomSvg.Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
-            </CustomSvg.Svg>
-          )}
-        </CustomTouchableOpacity>
-      )}
-    </View>
-  )
+    )
+  }, [avatarImage, specialThemeAnthemConfig?.enabled, isDark])
 
-  const getCenterComponent = () => {
-    if (specialThemeAnthemConfig?.enabled) {
-      return <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
-    } else {
-      return <></>
-    }
-  }
-
+  const HomeScreenComponent = useMemo(() => {
+    return (
+      <HomeScreen
+        isRefreshing={isRefreshing}
+        onRefresh={getAppConfig}
+        isHomeScreenLoaded={isLoaded}
+        isNudgeVisible={showUpdatePrompt}
+      />
+    )
+  }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         {
           <>
-            <ScreenHeader
-              rightComponent={getRightComponent()}
-              centerComponent={getCenterComponent()}
-              avatarImage={avatarImage}
-              containerStyle={styles.HeaderContainer}
-              showUsername={!specialThemeAnthemConfig?.enabled}
-              leftContainerStyle={
-                specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge
-              }
-              barStyle={isDark ? 'light-content' : 'dark-content'}
-            />
-            {!Device.isRelease && Device.isAndroid && (
-              <View>
-                <ClevertapNativeDisplay />
-              </View>
-            )}
-            <HomeScreen
-              isRefreshing={isRefreshing}
-              onRefresh={getAppConfig}
-              homeConfig={homeConfig}
-              recentlyPlayedCashGames={recentlyPlayedCashGames}
-              navigateTo={navigateTo}
-              isM0M3User={store?.AppStateStore?.isM0M3User}
-              isUsernameChangeAllowed={isUsernameChangeAllowed}
-              userNickname={userNickname}
-              bannerStore={store.AppConfigStore}
-              isHomeScreenLoaded={isLoaded}
-              showFtdTile={showFtdTile}
-              appLanguage={store.AppStateStore.appLanguage}
-            />
-            {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' ? (
-              <Nudge
-                title={'Add cash and head to the felts'}
-                description={'Top-up your cash balance now!'}
-                actionText={'RETRY NOW'}
-                onAction={onRetryFailedPayment}
-                onClose={store.PaymentStore.clearLastTransaction}
-                containerStyle={styles.NudgeContainer}
-              />
-            ) : null}
+
+            {HeaderComponent}
+
+            {HomeScreenComponent}
+
+            {Device.isFull ? <PaymentFailedNudge /> : null}
+
+            <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
+
           </>
         }
       </CustomImageBackground>

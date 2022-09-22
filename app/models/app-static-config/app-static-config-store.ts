@@ -41,6 +41,9 @@ import { privateTableConfig } from './private-table-config'
 import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
+import { emojiConfig } from './static-emoji-config'
+import { uatConfig } from './static-uat-env-config'
+import { userAvatarConfig } from './static-user-avatar-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -76,7 +79,10 @@ export const AppStaticConfigData = {
   privateTableConfig,
   tutorialConfig,
   tutorialUsersData,
-  myCareerConfig
+  myCareerConfig,
+  emojiConfig,
+  userAvatarConfig,
+  uatConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -132,7 +138,10 @@ export const AppStaticConfigModel = types
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
-    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig)
+    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
+    emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
+    userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
+    uatConfig: types.frozen(AppStaticConfigData.uatConfig),
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -170,6 +179,9 @@ export const AppStaticConfigModel = types
     get playStoreHideDetails() {
       const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
       return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
+    },
+    get newGameServerEnabled () {
+      return self.zoomGameConfig.zoomGameEnabled || self.allinOrFoldGameConfig.allinOrFoldGameEnabled
     }
   }))
   .actions((self) => ({
@@ -196,6 +208,9 @@ export const AppStaticConfigModel = types
         enabled: !self.biometricsConfig.force ? true : self.biometricsConfig.enabled,
         force: !self.biometricsConfig.force
       }
+    },
+    toggleUAT: () => {
+      self.uatConfig = { ...self.uatConfig, uatEnabled: !self.uatConfig.uatEnabled }
     },
   }))
   .actions((self) => ({
@@ -282,6 +297,10 @@ export const AppStaticConfigModel = types
           if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
 
           if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
+
+          if (data.emojiConfig) self.emojiConfig = data.emojiConfig
+
+          if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {

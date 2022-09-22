@@ -1,22 +1,24 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
+
+import { images, isEmpty } from '@utils'
+import { colors, Icon } from '@theme'
+import { StatusType } from '@constants'
+import { translate } from '@translate'
 
 import { Button } from '../rn-elements'
 import { CardView } from '../card-view'
 import { CustomLottieView } from '../custom-lottie-view'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
-import { CustomImage } from '../custom-image'
-import { images, isEmpty } from '@utils'
-import { colors, Icon } from '@theme'
-import { StatusType } from '@constants'
+import { CustomImage, CustomText } from '../custom-native-components'
 
-import { styles } from './poker-school-question.styles'
 import CorrectAnswer from './assets/correct-answer.json'
 import InCorrectAnswer from './assets/incorrect-answer.json'
-import { PokerSchoolQuestionProps } from './poker-school-question.props'
 import { GenericErrorLottie } from '../generic-error-lottie'
-import { translate } from '@translate'
+
+import { PokerSchoolQuestionProps } from './poker-school-question.props'
+import { styles } from './poker-school-question.styles'
 
 enum borderValues {
   dashed = 'dashed',
@@ -169,7 +171,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
   const getTagsComponent = (optionId) => {
     return !isEmpty(correctOptions) && (userAnswers[optionId] || validateOptions(optionId))
       ? <View style={[styles.TagContainer, { backgroundColor: validateOptions(optionId) ? colors.palette.green6F : validateAnswers(optionId) ? colors.palette.redEB5 : colors.palette.blue4506 }]}>
-        <Text style={styles.TagText}>{userAnswers[optionId] ? 'Your Answer' : validateOptions(optionId) ? 'Right Answer' : ''}</Text>
+        <CustomText style={styles.TagText}>{userAnswers[optionId] ? 'Your Answer' : validateOptions(optionId) ? 'Right Answer' : ''}</CustomText>
       </View> : null
   }
 
@@ -184,7 +186,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         source={validateOptions(option.optionId) ? CorrectAnswer : InCorrectAnswer}
         autoPlay={true}
         loop={false} />
-      : <Text style={[styles.OptionNumberText, getOptionsNumberTheme(option.optionId)[0]]}>{option.optionLabel}</Text>
+      : <CustomText style={[styles.OptionNumberText, getOptionsNumberTheme(option.optionId)[0]]}>{option.optionLabel}</CustomText>
   }
 
   const renderOptions = (options: Array<{
@@ -204,14 +206,14 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         {getOptionLabel(option)}
       </View>
       <View style={styles.OptionsTextContainer}>
-        <Text style={styles.OptionsText}>
+        <CustomText style={styles.OptionsText}>
           {option.optionValue}
-      </Text>
+      </CustomText>
       </View>
     </CardView>)
   }
 
-  const onErrorCustom = (event) => {
+  const onErrorCustom = () => {
     setOnVideoError(true)
   }
 
@@ -234,8 +236,8 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
     <View style={styles.Container}>
       <View style={styles.QuestionHeader}>
         <View style={styles.QuestionNumberContainer}>
-          <Text style={styles.QuestionNumberText}>Question {questionNumber}/</Text>
-          <Text style={styles.TotalQuestionsText}>{totalQuestions}</Text>
+          <CustomText style={styles.QuestionNumberText}>Question {questionNumber}/</CustomText>
+          <CustomText style={styles.TotalQuestionsText}>{totalQuestions}</CustomText>
         </View>
         {!userRecordedAnswers[currentQuestion.questionId] || isShowSolution ? <Icon name={'header-cross'}
           size={18}
@@ -243,7 +245,7 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
           onPress={() => navigation.navigate(goBackRoute)} /> : null}
       </View>
       <View style={styles.QuestionTextContainer}>
-        <Text style={styles.QuestionText}>{currentQuestion.question}</Text>
+        <CustomText style={styles.QuestionText}>{currentQuestion.question}</CustomText>
       </View>
       <View style={currentQuestion.image ? styles.ImageContainer : styles.VideoContainer}>
         {currentQuestion.image
@@ -257,8 +259,8 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
         {renderOptions(currentQuestion.options)}
       </View>
       {(isShowSolution && currentQuestion.solution) ? (<View style={styles.SolutionContainer}>
-        <Text style={styles.SolutionHeading}>Solution</Text>
-        <Text style={styles.SolutionText}>{currentQuestion.solution}</Text>
+        <CustomText style={styles.SolutionHeading}>Solution</CustomText>
+        <CustomText style={styles.SolutionText}>{currentQuestion.solution}</CustomText>
       </View>) : null}
       <View style={styles.BottomButtons}>
         <Button

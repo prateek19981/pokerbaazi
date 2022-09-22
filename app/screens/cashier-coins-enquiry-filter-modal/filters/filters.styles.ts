@@ -4,23 +4,18 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BlindContainer: {
     paddingHorizontal: 16,
-    paddingTop: 24,
+    paddingTop: 15,
     height: "100%"
   } as ViewStyle,
 
-  BlindFromText: {
+  BlindsLabel: {
     fontSize: 14,
-    lineHeight: 17,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black00
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
-  FromPickerContainer: {
-    maxHeight: 40,
-    marginTop: 8
-  } as ViewStyle,
-
   BlindToContainer: {
-    marginTop: 30,
+    marginTop: 20,
   } as ViewStyle,
 
   BlindToInactive: {
@@ -29,63 +24,72 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DropDownContentContainer: {
     borderWidth: 1,
-    maxHeight: 294,
-    borderColor: isDark ? colors.palette.whiteEA : colors.palette.greyE9E,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E
+    maxHeight: 200,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyE9E,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E,
+    marginTop: 5
   } as ViewStyle,
 
   DropDownContainer: {
     borderWidth: 1,
     borderRadius: 2,
-    borderColor: isDark ? colors.palette.whiteEA : colors.palette.greyE9E,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyE9E,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyE9E,
+    paddingVertical: 5,
+    minHeight: 0,
+    marginTop: 5
   } as ViewStyle,
 
   ListItemContainer: {
     borderTopWidth: 1,
-    borderColor: colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyE9E,
   } as ViewStyle,
 
   LabelText: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor
+    color: colors.inverseBlackWhiteColor,
+    marginTop: 0,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   GameFormatContainer: {
-    paddingHorizontal: 18,
-    paddingTop: 24
+    paddingHorizontal: 10,
+    paddingTop: 15
   } as ViewStyle,
 
   DateFilterContainer: {
     flexDirection: 'row',
     backgroundColor: colors.inverseWhiteBlackColor,
-    borderRadius: 8,
+    borderRadius: 4,
     alignItems: 'center',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.white : colors.palette.greyD3D,
+    borderColor: isDark ? colors.palette.grey36 : colors.palette.greyD3D,
     marginTop: 9,
-    paddingVertical: 15
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+
   } as ViewStyle,
 
   DateFilterScreenContainer: {
     flex: 1,
     paddingHorizontal: 16,
     paddingTop: 24,
-    backgroundColor: colors.inverseWhiteBlackColor
   } as ViewStyle,
 
   DateFromText: {
     fontSize: 14,
     lineHeight: 17,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   DateText: {
-    fontSize: 16,
-    textAlign: 'left',
+    fontSize: 14,
+    textAlign: 'center',
+    flex: 1,
     color: colors.palette.grey8B,
-    lineHeight: 23
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   DateToText: {

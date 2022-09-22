@@ -1,5 +1,5 @@
 import React from 'react'
-import { Image, ImageBackground, Text, View } from 'react-native'
+import { Image, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -9,9 +9,11 @@ import { colors } from '@theme'
 import { config } from '@config'
 
 import { CardView } from '../card-view'
+import { CustomText } from '../custom-native-components'
+
+import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { styles } from './leaderboard-daily-winnings-cash-list.styles'
-import SectionRedirection from '../common-assets/section-redirection.svg'
 
 type DailyWinningsProps = {
   leaderboardType: 'LEADERBOARD_WINNINGS' | 'LEADERBOARD_VIEW_ALL' | 'LEADERBOARD_WHAT'
@@ -50,24 +52,27 @@ const TitleContainer = (props:any) => {
   if (leaderboardType === 'LEADERBOARD_WINNINGS') {
     return (
       <View style={styles.WinningTitleContainer}>
-        <Text style={styles.TitleText}>{dailyLbWinnings ? `Today's Leaderboard Winnings` : `Lifetime Leaderboard Winnings`}</Text>
+        <CustomText style={styles.TitleText}>
+          Leaderboard Winnings
+          <CustomText style={styles.TitleTextSub}>{dailyLbWinnings ? ` (Today)` : ` (Lifetime)`}</CustomText>
+        </CustomText>
         <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
-          <SectionRedirection fill={colors.palette.white} width={20}/>
+          <CustomText style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
+          <SectionRedirection fill={colors.palette.white} width={12}/>
         </View>
       </View>
     )
   } else if (leaderboardType === 'LEADERBOARD_VIEW_ALL') {
     return (
       <View style={styles.WinningSingleTitleContainer}>
-        <Text style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
+        <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
         <SectionRedirection style={{ marginLeft: 8 }} fill={colors.palette.white} width={20}/>
       </View>
     )
   } else if (leaderboardType === 'LEADERBOARD_WHAT') {
     return (
       <View style={styles.WinningSingleTitleContainer}>
-        <Text style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
+        <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
         <SectionRedirection style={{ marginLeft: 8 }} fill={colors.palette.white} width={20}/>
       </View>
     )
@@ -99,7 +104,7 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
       <TitleContainer leaderboardType={leaderboardType} dailyLbWinnings={dailyLbWinnings} />
       <View style={styles.DailyEarningsContainer}>
         <Image source={images.image_money} style={styles.DailyEarningsIcon} />
-        <Text style={styles.DailyEarningsText}>{`₹${convertNumberToCommasKLC(dailyLbWinnings || lifetimeLbWinnings)}`}</Text>
+        <CustomText style={styles.DailyEarningsText}>{`₹${convertNumberToCommasKLC(dailyLbWinnings || lifetimeLbWinnings)}`}</CustomText>
       </View>
     </View>
   )

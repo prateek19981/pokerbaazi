@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { CustomFastImage } from '@components'
 import { LOBBY_ID } from '@constants'
+import { fastImagePreload } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 
@@ -107,39 +107,6 @@ export const AppConfigModel = types
             }
           })
 
-          // TO BE REMOVED LATER
-          const homeTinyCarousel = [
-            {
-              buttonText: 'Tutorial',
-              imageUri:
-                'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/banner/images/01132022124909356u.png',
-              name: 'Tutorial',
-              redirectionParams: {
-                extraParams: {
-                  openTableIds: [
-                    {
-                      id: 'Tutorial',
-                      roomId: 'Tutorial',
-                      serverAddress: '',
-                      lobbyId: LOBBY_ID.TUTORIAL,
-                      gameId: 1,
-                      uniquePlayerId: 100,
-                      zoomConfigId: 1,
-                      numberOfSeats: 4,
-                      isSitOutDummyTable: false,
-                      isDummy: true,
-                      showTutorial: true,
-                    },
-                  ],
-                  disableAnimation: true,
-                },
-                redirectionUrl: 'PokerTableMain',
-              },
-              redirectionType: 'SCREEN',
-            },
-            ...data.homeTinyCarousel,
-          ]
-
           self.tournamentList = data.tournamentList
           self.sitAndGoList = data.sitAndGoList
           self.freeRollList = data.freerollList
@@ -164,7 +131,7 @@ export const AppConfigModel = types
           self.homeFooterImage = data.homeFooterImage
           self.homeSocialIcons = data.homeSocialIcons
           self.homeBaaziStore = data.homeBaaziStore
-          self.homeTinyCarousel = homeTinyCarousel
+          self.homeTinyCarousel = data.homeTinyCarousel
           self.homeVideos = data.homeVideos
           self.homeLearnVideos = data.homeLearnVideos
           self.homeHowToPlay = data.homeHowToPlay
@@ -176,7 +143,7 @@ export const AppConfigModel = types
           self.rafTestimonial = data.rafTestimonial
           self.cashierBanners = data.cashierBanners
           // Preloading all banner images
-          CustomFastImage.preload(imageUriData)
+          fastImagePreload(imageUriData)
         }
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)

@@ -3,14 +3,12 @@ import { Animated, Easing } from 'react-native'
 
 import { CustomTouchableOpacity, CustomLottieView } from '@components'
 
-import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal-player-details.presets'
+import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from './block-throw-objects.props'
 import { styles } from './block-throw-objects.styles'
 import { isNumber } from '@utils'
-
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 const ThrowObject = memo(
   forwardRef((props: ThrowObjectProps, ref: any) => {
@@ -79,11 +77,11 @@ const ThrowObject = memo(
     const throwObject = useRef((toSeatId: number, objectId: number, selfObject: boolean) => {
       hideThrowingObject()
 
-      const throwingObject = Preset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
+      const throwingObject = EmojiPreset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
 
       setThrowObjectSource({
-        lottieSource: throwingObject?.source || Preset.throwingObjects[0].source,
-        stubImage: throwingObject?.image || Preset.throwingObjects[0].image,
+        lottieSource: throwingObject?.source || EmojiPreset.throwingObjects[0].source,
+        stubImage: throwingObject?.image || EmojiPreset.throwingObjects[0].image,
         selfObject,
         toSeatId
       })
@@ -113,7 +111,7 @@ const ThrowObject = memo(
 
     if (throwObjectSource) {
       return (
-        <AnimatedTouchableOpacity
+        <CustomTouchableOpacity
           ref={throwObjectAnimatedContainerRef}
           onPress={onPress}
           style={[
@@ -130,7 +128,7 @@ const ThrowObject = memo(
             stubImage={throwObjectSource.stubImage}
             style={[styles.CustomLottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
           />
-        </AnimatedTouchableOpacity>
+        </CustomTouchableOpacity>
       )
     } else {
       return null

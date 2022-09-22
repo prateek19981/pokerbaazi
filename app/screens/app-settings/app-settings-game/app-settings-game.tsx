@@ -1,8 +1,8 @@
 import React, { FunctionComponent } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, ScreenHeader, Switch } from '@components'
+import { CustomText, CustomTouchableOpacity, ScreenHeader, Switch } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -32,7 +32,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
       >
         <View style={styles.SettingsItemContainer}>
           <View style={styles.SettingsIconTitleContainer}>
-            <Text style={styles.SettingsTitleText}>{item.title}</Text>
+            <CustomText style={styles.SettingsTitleText}>{item.title}</CustomText>
           </View>
           <Switch
             value={item.isSelected}

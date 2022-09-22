@@ -1,26 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Switch, Text, View } from 'react-native'
+import { Switch, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, IconHeader, LoadProgress, OtpModal, ScreenHeader, Tooltip } from '@components'
 import { Icon, useTheme } from '@theme'
-import {
-  CardView,
-  CustomImage,
-  CustomTouchableOpacity,
-  IconHeader,
-  LoadProgress,
-  OtpModal,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
-import { makeStyles } from './drawer-account-security.styles'
+import { Device, images } from '@utils'
+import { useStores } from '@models'
+
 import TwoFAIcon from './assets/two-fa.svg'
 
-import { images } from '@utils'
-
-import { useStores } from '@models'
-import { Device } from '@baazi-games/rn-utils-device'
+import { makeStyles } from './drawer-account-security.styles'
 
 const screenId = 'DrawerAccountSecurity'
 
@@ -95,7 +85,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
         }}
       >
         <Icon style={styles.IconStyle} name={'more-about'} size={16} />
-        <Text style={styles.DropDownText}>{'Delete Account'}</Text>
+        <CustomText style={styles.DropDownText}>{'Delete Account'}</CustomText>
       </CustomTouchableOpacity>
     </View>
   )
@@ -133,7 +123,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
                   >
                     <View style={styles.ContentsPassword}>
                       <CustomImage source={images['image_password']} height={24} width={24}/>
-                      <Text style={styles.TextPassword}>Change Password</Text>
+                      <CustomText style={styles.TextPassword}>Change Password</CustomText>
                     </View>
                     <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
                   </CardView>
@@ -142,7 +132,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
               <CardView style={styles.Card} isTouchable={true}>
                 <View style={styles.ContentsPassword}>
                   <TwoFAIcon />
-                  <Text style={styles.TextPassword}>Two Factor Authentication</Text>
+                  <CustomText style={styles.TextPassword}>Two Factor Authentication</CustomText>
                 </View>
                 <Switch onValueChange={onToggleSwitchHandler} value={twoStepStatus === 2} />
               </CardView>

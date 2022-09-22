@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 
 import Alert from '../../assets/alert.svg'
@@ -26,9 +26,9 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
   return (
     <View style={styles.TournamentCardContainer}>
       <View style={styles.TournamentHeadingContainer}>
-        <Text style={styles.TournamentFeeText1}>TOURNAMENT FEE WAVER</Text>
+        <CustomText style={styles.TournamentFeeText1}>TOURNAMENT FEE WAVER</CustomText>
       </View>
-      <Text style={styles.TournamentFeeStatusInfo}>Get 50% entry fee as commission balance.</Text>
+      <CustomText style={styles.TournamentFeeStatusInfo}>Get 50% entry fee as commission balance.</CustomText>
       <CardView style={styles.TournamentFeeInfoContainer}>
         {
           tournamentBenefitsEligibility
@@ -38,30 +38,30 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
                 <View style={weeklyStyles.ClaimBenefitsTopIconContainer}>
                   <CustomImage source={images['image_commission_balance_reward_icon']} style={weeklyStyles.ClaimBenefitsIcon}/>
                   <View style={weeklyStyles.WeeklyCommissionEarnedTextContainer}>
-                    <Text style={weeklyStyles.WeeklyCommissionEarnedText}>
+                    <CustomText style={weeklyStyles.WeeklyCommissionEarnedText}>
                       {tournamentFeesCashbackEarned || 0}
-                    </Text>
+                    </CustomText>
                   </View>
                 </View>
                 <View style={weeklyStyles.WeeklyBonusAlertText}>
-                  <Text style={styles.TournamentFeeAlertText1}>Total earning this month</Text>
+                  <CustomText style={styles.TournamentFeeAlertText1}>Total earning this month</CustomText>
                 </View>
               </View>
             </View>
             : <View style={styles.TournamentFeeAlertTextContainer}>
               <View style={styles.TournamentFeeAlert}><Alert /></View>
               <View style={styles.TournamentFeeAlertText}>
-                <Text style={styles.TournamentFeeAlertText2}>Upgrade </Text>
-                <Text style={styles.TournamentFeeAlertText1}>to get benefit of </Text>
-                <Text style={styles.TournamentFeeAlertText2}>Black & Platinum.</Text>
+                <CustomText style={styles.TournamentFeeAlertText2}>Upgrade </CustomText>
+                <CustomText style={styles.TournamentFeeAlertText1}>to get benefit of </CustomText>
+                <CustomText style={styles.TournamentFeeAlertText2}>Black & Platinum.</CustomText>
               </View>
             </View>
         }
         <View style={styles.TournamentFeeDetailsContainer}>
           <View style={styles.TournamentFeeHeading}>
             <FiftyIcon />
-            <Text style={styles.TournamentFeeHeadingText1}>off </Text>
-            <Text style={styles.TournamentFeeHeadingText2}>for Platinum and Black</Text>
+            <CustomText style={styles.TournamentFeeHeadingText1}>off </CustomText>
+            <CustomText style={styles.TournamentFeeHeadingText2}>for Platinum and Black</CustomText>
           </View>
           <View style={styles.TournamentFeeDetails}>
             {
@@ -96,7 +96,7 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
           <CustomTouchableOpacity
             onPress={() => navigation.navigate('HomeTourney')}
             style={styles.TournamentViewAllContainer}>
-            <Text style={styles.TournamentViewAllText}>View All</Text>
+            <CustomText style={styles.TournamentViewAllText}>View All</CustomText>
           </CustomTouchableOpacity>
         </View>
         {

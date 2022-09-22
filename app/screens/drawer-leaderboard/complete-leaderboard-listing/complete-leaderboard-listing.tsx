@@ -1,9 +1,17 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, FilterButtons, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomText,
+  FilterButtons,
+  GenericErrorLottie,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
@@ -75,22 +83,22 @@ export const CompleteLeaderboardListItem: FunctionComponent<CompleteLeaderboardL
       onPress={onItemPress}
     >
       <View>
-        <Text style={styles.TitleText}>{name}</Text>
-        <Text style={styles.DescriptionText}>{desc}</Text>
+        <CustomText style={styles.TitleText}>{name}</CustomText>
+        <CustomText style={styles.DescriptionText}>{desc}</CustomText>
       </View>
       <View style={[styles.StatContainer, gameTypeInfoBg[gameType]]}>
         {stats.map((info, index) => (
           <View key={`state-${index}`}>
-            <Text style={styles.StatDescriptionText}>{info.title}</Text>
+            <CustomText style={styles.StatDescriptionText}>{info.title}</CustomText>
             <View style={styles.StatDataWrapper}>
               <CustomImage style={styles.StatIcon} source={images[info.icon]}/>
-              <Text style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</Text>
+              <CustomText style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</CustomText>
             </View>
           </View>
         ))}
       </View>
       <View style={[styles.GameTypeBadge, gameTypeBadge[gameType]]}>
-        <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[gameType]}</Text>
+        <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT[gameType]}</CustomText>
       </View>
     </CardView>
   )

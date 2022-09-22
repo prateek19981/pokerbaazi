@@ -1,6 +1,8 @@
 import { colors, fonts } from '@theme'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { Device } from '@baazi-games/rn-utils-device'
+import { POPUP_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
   Modal: {
@@ -103,7 +105,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   SliderContainerBottom: {
-    marginBottom: 50,
+    marginBottom: (Device.insetBottom || 4) + 20,
   },
   ItemContainer: {
     flexDirection: 'row',
@@ -122,4 +124,21 @@ export const styles = StyleSheet.create({
   BorderInActiveColor: {
     borderColor: colors.palette.grey,
   },
+
+  BettingOptionsDisabledContainer: {
+    display: 'none',
+    backgroundColor: colors.palette.black75,
+    height: 222,
+    width: POPUP_WIDTH,
+    position: 'absolute',
+    bottom: 0,
+    zIndex: 10,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  BettingOptionsDisabledText: {
+    color: colors.palette.white,
+    fontSize: 16,
+  } as TextStyle,
 })

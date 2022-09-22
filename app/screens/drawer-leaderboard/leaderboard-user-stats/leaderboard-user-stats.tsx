@@ -1,9 +1,16 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { FlatList, RefreshControl, Text, View } from 'react-native'
+import { FlatList, RefreshControl, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomText,
+  GenericErrorLottie,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import { LeaderboardDetails } from './components/leaderboard-winning-details/leaderboard-winning-details'
@@ -12,6 +19,7 @@ import { makeStyles } from './leaderboard-user-stats.styles'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LeaderboardGameType } from '@constants'
+import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
 interface LeaderboardUserStatsProps {}
 
@@ -23,20 +31,20 @@ const LeaderHeader = () => {
     <View style={styles.LedgerHeaderContainer}>
       <View style={styles.LedgerHeaderTitleContainer}>
         <CustomImage source={images.image_leaderboard_stats_ledger} style={styles.ColumnHeaderImage}/>
-        <Text style={styles.HeaderTitle}>Winning Ledger</Text>
+        <CustomText style={styles.HeaderTitle}>Winning Ledger</CustomText>
       </View>
       <View style={styles.ColumnContainer}>
         <View style={styles.ColumnLeaderboardContainer}>
           <CustomImage source={images.image_leaderboard_stats_trophy} style={styles.ColumnHeaderImage}/>
-          <Text style={styles.ColumnHeaderText}>Winning Ledger</Text>
+          <CustomText style={styles.ColumnHeaderText}>Winning Ledger</CustomText>
         </View>
         <View style={styles.ColumnPrizeContainer}>
           <CustomImage source={images.image_leaderboard_stats_money} style={styles.ColumnHeaderImage}/>
-          <Text style={styles.ColumnHeaderText}>Prize</Text>
+          <CustomText style={styles.ColumnHeaderText}>Prize</CustomText>
         </View>
         <View style={styles.ColumnRankContainer}>
           <CustomImage source={images.image_leaderboard_stats_rank} style={styles.ColumnHeaderImage}/>
-          <Text style={styles.ColumnHeaderText}>Rank</Text>
+          <CustomText style={styles.ColumnHeaderText}>Rank</CustomText>
         </View>
       </View>
       <View style={styles.Divider}/>
@@ -59,24 +67,24 @@ const LedgerItem = ({ data }) => {
             style={styles.LedgerItemImage}
           />
           <View style={styles.LeaderboardNameContainer}>
-            <Text style={styles.LeaderboardName}>{name}</Text>
-            <Text style={styles.LeaderboardDateTime}>{dateTime}</Text>
+            <CustomText style={styles.LeaderboardName}>{name}</CustomText>
+            <CustomText style={styles.LeaderboardDateTime}>{dateTime}</CustomText>
             <View style={styles.TagContainer}>
             {
               isCash ? (
-                <Text style={styles.CashLeaderboardTag}>{gameType}</Text>
+                <CustomText style={styles.CashLeaderboardTag}>{gameType}</CustomText>
               ) : (
-                <Text style={styles.LicLeaderboardTag}>{gameType}</Text>
+                <CustomText style={styles.LicLeaderboardTag}>{gameType}</CustomText>
               )
             }
             </View>
           </View>
         </View>
         <View style={styles.ColumnPrizeContainer}>
-          <Text style={styles.PrizeText}>₹ {convertNumberToCommasKLC(prize)}</Text>
+          <CustomText style={styles.PrizeText}>₹ {convertNumberToCommasKLC(prize)}</CustomText>
         </View>
         <View style={styles.ColumnRankContainer}>
-          <Text style={styles.RankText}>{rank}</Text>
+          <CustomText style={styles.RankText}>{rank}</CustomText>
         </View>
       </View>
       <View style={styles.Divider}/>
@@ -155,7 +163,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
 
   return (
     <CustomImageBackground style={styles.Container} source={images.image_leaderboard_stats_background}>
-      <ScreenHeader title={'My leaderboard winnings'}/>
+      <ScreenHeader title={'My Leaderboard Winnings'}/>
       <FlatList
         keyExtractor={(_, index) => `ledger-item-${index}`}
         stickyHeaderIndices={[1]}
@@ -169,6 +177,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
         ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/> : null}
+      <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'}/>
     </CustomImageBackground>
   )
 })

@@ -25,17 +25,17 @@ export class GetZoomLobbyList implements BaseApiHandler {
 
   transformResponse = ({ data }) => {
     const result = {
-      zoomList: [],
+      list: [],
       onlinePlayers: 0
     }
 
     if (data) {
       const zoomData = data?.mainLobbyZoomSharedData['11'] || {}
       for (const id in zoomData) {
-        result.zoomList.push(...zoomData[id])
+        result.list.push(...zoomData[id])
       }
 
-      result.onlinePlayers = result.zoomList.reduce((count, zoomGame) => count + zoomGame.joinedUserCount, 0)
+      result.onlinePlayers = result.list.reduce((count, zoomGame) => count + zoomGame.joinedUserCount, 0)
     }
     return result
   }

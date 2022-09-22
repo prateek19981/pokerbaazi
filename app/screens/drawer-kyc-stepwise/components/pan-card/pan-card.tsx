@@ -1,9 +1,9 @@
 import React, { useReducer, useState } from 'react'
-import { Platform, ScrollView, Text, View } from 'react-native'
+import { Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, CustomButton, CustomImage } from '@components'
+import { BetterInput, CardView, CustomButton, CustomImage, CustomText } from '@components'
 import { useStores } from '@models'
 import { images, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
 import {
@@ -181,7 +181,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
           <CardView style={styles.CardViewContainer}>
             <View style={styles.PanTextContainer}>
               <CustomImage source={images['image_kyc_form_pan_address_icon']} style={styles.PanLogo}/>
-              <Text style={styles.PanDetails}>Enter your PAN Details</Text>
+              <CustomText style={styles.PanDetails}>Enter your PAN Details</CustomText>
             </View>
             <BetterInput
               placeholder={'PAN Number'}
@@ -211,22 +211,24 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
             </View>
             <View style={styles.VerificationButtonContainer}>
               {!documentComment
-                ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
-                : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
+                ? !errorText ? null : <CustomText style={styles.ErrorCommentText}>{errorText}</CustomText>
+                : <CustomText style={styles.ErrorCommentText}>{documentComment}</CustomText>
               }
               <CustomButton
                 title={buttonText}
                 isLoading={isLoading}
                 disabled={buttonDisabled}
-                containerStyle={buttonDisabled ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
-                titleStyle={buttonDisabled ? styles.VerificationDisabledButtonTitle : styles.VerificationButtonTitle}
+                containerStyle={styles.NextButtonContainer}
+                disabledContainerStyle={styles.NextButtonDisabledContainer}
+                titleStyle={styles.VerificationButtonTitle}
+                disabledTitleStyle={styles.VerificationDisabledButtonTitle}
                 onPress={onSubmit}
               />
             </View>
           </CardView>
         )}
       </View>
-      {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteText}>Our team will manually verify within 24 hours</Text>}
+      {documentStatus === KycDocStatus.PENDING && <CustomText style={styles.NoteText}>Our team will manually verify within 24 hours</CustomText>}
       <KycFooter/>
     </ScrollView>
   )

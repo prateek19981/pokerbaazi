@@ -8,6 +8,24 @@ import { Shield } from '../services/shield-io'
 import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api/network/api-types'
 import { AndroidUtils } from './device-native-utils.android'
 
+interface CommonDeviceParamsInterface {
+  device_fingerprint: string
+  app_type: number
+  for_app: number
+  screen_size: string
+  operating_system: string
+  device_type: string
+  device_model: string
+  device_unique_id: string
+  device_ad_identifier: string
+  pack_version: string
+  build_version: string
+  device_token: string
+  user_id_game: string
+}
+
+let commonDeviceParams: CommonDeviceParamsInterface = null
+
 const getScreenSize = (): string => {
   try {
     const screenHeight = Math.floor(Device.screenHeight)
@@ -66,16 +84,9 @@ const getDeviceModel = (): string => {
   }
 }
 
-let commonParams = null
-
-const getCommonParams = async () => {
-  if (!commonParams) {
-    const [deviceIdentifier, deviceToken, userIdGame] = await Promise.all([
-      getDeviceAdId(),
-      getFirebaseNotificationToken(),
-      Shield.getSessionId()
-    ])
-    commonParams = {
+const getCommonParams = async (forceRefresh = false) => {
+  if (!commonDeviceParams || forceRefresh) {
+    commonDeviceParams = {
       'device_fingerprint': getDeviceFingerprintId(),
       'app_type': Device.appType,
       'for_app': Device.appGroupType,
@@ -84,15 +95,14 @@ const getCommonParams = async () => {
       'device_type': '2', // Default for mobile,
       'device_model': getDeviceModel(),
       'device_unique_id': getDeviceId(),
+      'device_ad_identifier': await getDeviceAdId(),
       'pack_version': getPackVersion(),
       'build_version': getBuildVersion(),
-      'device_ad_identifier': deviceIdentifier,
-      'device_token': deviceToken,
-      'user_id_game': userIdGame
+      'device_token': await getFirebaseNotificationToken(),
+      'user_id_game': await Shield.getSessionId(),
     }
   }
-
-  return commonParams
+  return commonDeviceParams
 }
 
 const getSignInParams = async () => {
@@ -149,21 +159,23 @@ const getSignUpParams = async (signUpCode?: string) => {
 }
 
 const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
+  const commonParams = await getCommonParams()
   return {
-    app_type_info: { app_type: Device.appType, device_type: 2 },
-    app_version_info: { build_version: getBuildVersion(), pack_version: getPackVersion() },
+    app_type_info: { app_type: commonParams.app_type, device_type: Number(commonParams.device_type) },
+    app_version_info: { build_version: commonParams.build_version, pack_version: commonParams.pack_version },
     device_identifiers: {
-      device_ad_identifier: await getDeviceAdId(),
-      device_fingerprint: getDeviceFingerprintId(),
-      device_unique_id: getDeviceId()
+      device_ad_identifier: commonParams.device_ad_identifier,
+      device_fingerprint: commonParams.device_fingerprint,
+      device_unique_id: commonParams.device_unique_id
     },
-    device_info: { device_model: getDeviceModel(), operating_system: getOS(), screen_size: getScreenSize() }
+    device_info: { device_model: commonParams.device_model, operating_system: commonParams.operating_system, screen_size: commonParams.screen_size }
   }
 }
 
 const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocationCheck> => {
+  const commonParams = await getCommonParams()
   return {
-    app_type: Device.appType,
+    app_type: commonParams.app_type,
     login_ref_no: loginRefNo,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),

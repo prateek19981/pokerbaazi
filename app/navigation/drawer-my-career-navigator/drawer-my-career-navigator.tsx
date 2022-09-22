@@ -16,9 +16,7 @@ const tabs: any[] = [
 export const DrawerMyCareerTopNavigator = () => {
   const topTabBarScreenOptions = makeMyCareerTopTabBarScreenOptions(true, 3)
   return (
-    <Tab.Navigator
-      screenOptions={topTabBarScreenOptions}
-    >
+    <Tab.Navigator screenOptions={topTabBarScreenOptions}>
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />
       ))}

@@ -6,7 +6,7 @@ const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 16
 const AOF_SVG_ASPECT_RATIO = 344 / 88
 const AOF_TILE_ASPECT_RATIO = 193 / 320
-export const AOF_SVG_WIDTH = Device.screenWidth - (CARD_MARGIN_HORIZONTAL * 2)
+export const AOF_SVG_WIDTH = Math.min(Device.screenWidth, 500) - (CARD_MARGIN_HORIZONTAL * 2)
 export const AOF_SVG_HEIGHT = AOF_SVG_WIDTH / AOF_SVG_ASPECT_RATIO
 const AOF_TILE_OFFSET = 9
 const AOF_TILE_HEIGHT = AOF_SVG_HEIGHT - AOF_TILE_OFFSET
@@ -17,6 +17,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     Container: {
       flex: 1,
       borderRadius: CARD_BORDER_RADIUS,
+      maxWidth: 500,
     } as ViewStyle,
 
     Row: {
@@ -85,12 +86,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     TopContent: {
       width: 100,
-      left: 80,
+      left: 70,
       bottom: AOF_TILE_OFFSET,
     } as ViewStyle,
 
     MiddleContent: {
-      width: 60,
+      width: 100,
       top: AOF_TILE_OFFSET,
       left: 30,
     } as ViewStyle,

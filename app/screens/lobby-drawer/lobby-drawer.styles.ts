@@ -6,7 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white, // Should match the color of StausBar icons
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white, // Should match the color of StatusBar icons
   } as ViewStyle,
 
   Divider: {
@@ -14,11 +14,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   UserInfoContainer: {
+    paddingTop: Device.statusBarHeight + 10,
+    paddingBottom: 10,
+    backgroundColor: colors.palette.black00,
+  } as ViewStyle,
+
+  UserInfoContainerTouchable: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 22 + Device.insetTop,
-    paddingBottom: 18,
-    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   AvatarImage: {
@@ -72,7 +75,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  MenuItem: {
+  Button: {
     flexDirection: 'row',
     marginLeft: 24,
     justifyContent: 'flex-start',
@@ -93,10 +96,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   HelpContainer: {
-    justifyContent: 'center',
-    // marginBottom: 24,
+    justifyContent: 'flex-end',
+    marginBottom: 24,
     alignItems: 'center',
-    height: 50,
+    height: 75,
     // backgroundColor: colors.palette.white
   } as ViewStyle,
 
@@ -135,7 +138,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
     justifyContent: 'center',
     marginTop: 12,
-    marginBottom: 24,
   } as ViewStyle,
 
   AppVersionLogoContainer: {
@@ -191,5 +193,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     marginTop: 8,
     alignItems: 'center'
-  }
+  },
 })

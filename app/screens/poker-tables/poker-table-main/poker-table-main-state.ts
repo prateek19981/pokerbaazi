@@ -136,7 +136,7 @@ export class GameState {
 
   isAllInFold = false
 
-  removeChips= true
+  removeChips = true
 
   setGameState = this.setState
 

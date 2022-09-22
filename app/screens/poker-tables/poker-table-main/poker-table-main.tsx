@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
-import { Alert, BackHandler, InteractionManager, View } from 'react-native'
+import { Alert, BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -40,11 +40,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenMenu = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const table = store.PokerTables.activeTable
-    const gameState = table?.roomId ? table?.c?.gameState : { state: {} }
+    const gameState = table?.c?.gameState
     if (gameState?.isBuyInOpen) {
       table.closeTableBuyIn()
     }
-    sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
+    sharedComponents.componentsRef.menu.current?.show()
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
       bigBlind: gameState?.gameBigBlind,
@@ -97,15 +97,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         {
           text: "Lobby",
           style: "default",
-          onPress: () => {
-            navigation.navigate('HomeNavigator', {
-              screen: 'HomeCashGames',
-              params: {
-                gameListType: GAME_LIST_TYPE.CASH_GAME,
-                from: 'PokerTable',
-              }
-            })
-          }
+          onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
         }
       ]
     )
@@ -123,7 +115,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate('HomeTourney', { from: 'PokerTable' })
       } else if (gameState?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
-      } else if (gameState?.isZoomGame) {
+      } else if (table?.newGameEngine) {
         store.PokerTables.setJoinSimilarInProgress(true)
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
         store.PokerTables.setJoinSimilarInProgress(false)
@@ -171,7 +163,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
     blockerRef.current && blockerRef.current.hideButton()
-    navigation.navigate('LobbyNavigator')
+    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
   const onActiveIndexChange = (index) => {
@@ -208,7 +200,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   useEffect(() => {
-    store.AppStateStore.setShowVideoPlayer(false)
+    if (store.PokerTables.openTables.length) {
+      const tableIndex = store.PokerTables.openTables.findIndex((table) => table === store.PokerTables.activeTable)
+      tableTabViewRef.current?.setActiveTabIndex(tableIndex > 0 ? tableIndex : 0, false)
+    } else {
+      navigation.navigate('HomeNavigator')
+    }
+  }, [store.PokerTables.openTables.length])
+
+  useEffect(() => {
     Logger.log(`PokerTableMain - MOUNT`)
     return () => {
       Logger.log(`PokerTableMain - UNMOUNT`)

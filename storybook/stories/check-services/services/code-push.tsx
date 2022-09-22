@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { ActivityIndicator, Text } from 'react-native'
+import { ActivityIndicator } from 'react-native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { codePush } from '@utils'
 import { Sentry } from '@services'
 
@@ -39,7 +39,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
       title={'CodePush'}
       subTitle={
         !hasLoading
-          ? (<Text style={styles.version} >{ metadata && `(${metadata.version})`}</Text>)
+          ? (<CustomText style={styles.version} >{ metadata && `(${metadata.version})`}</CustomText>)
           : (<ActivityIndicator animating size="small" style={styles.Loader}/>)
       }
       headerRight={(
@@ -49,7 +49,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
           activeOpacity={0.3}
           accessibilityRole="button"
         >
-          <Text style={styles.UpdateText}>Update</Text>
+          <CustomText style={styles.UpdateText}>Update</CustomText>
         </CustomTouchableOpacity>
       )}
     />

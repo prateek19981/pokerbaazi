@@ -7,4 +7,6 @@ export interface CustomButtonProps extends TouchableOpacityProps{
   loaderColor?: ColorValue
   titleStyle?: TextStyle
   containerStyle?: ViewStyle
+  disabledContainerStyle?: ViewStyle
+  disabledTitleStyle?: TextStyle
 }

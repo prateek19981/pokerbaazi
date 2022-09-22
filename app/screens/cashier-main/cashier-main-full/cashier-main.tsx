@@ -1,16 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, RefreshControl, ScrollView, Text, View } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { Animated, RefreshControl, ScrollView, View } from 'react-native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, FTDBonusTileView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
 import { useTheme } from '@theme'
 
-import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from '../components'
+import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader, Loader } from '../components'
 
 import { makeStyles } from './cashier-main.styles'
 
@@ -86,13 +86,24 @@ const getTitle = (bonusType) => {
   }
 }
 
+const getBonusText = (bonusType) => {
+  switch (bonusType) {
+    case 'ftd':
+      return { header: 'accountApi.ftdHeader', message: 'accountApi.ftdMessage' }
+    case 'signup':
+      return { header: 'accountApi.signupHeader', message: 'accountApi.signupMessage' }
+    case 'voucher':
+      return { header: 'accountApi.voucherHeader', message: 'accountApi.voucherMessage' }
+    default: return { header: '', message: '' }
+  }
+}
+
 export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const isFocused = useIsFocused()
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
@@ -115,7 +126,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     pendingBonuses,
     ftdBonusAmount,
     showBonusEnquiry,
-    /* rewardPoints */
   } = store.CashierStore
 
   const { kycRemainingStep = 4 } = kyc
@@ -123,95 +133,57 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const { ftdBonus } = store.UserStore
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
 
-  const initCashierInfo = async () => {
+  const timer = bonusExpiry && isBonusApplicable ? getDateDifferenceWithInputFormat(bonusExpiry, null, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) : 0
+
+  const animatedHeight = useRef(new Animated.Value(0)).current
+
+  const initCashierInfo = useRef(async () => {
     await store.UserStore.getCashierRelatedData()
     await store.CashierStore.getCashierData(true)
     if (store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier) {
       store.UserStore.getProfileDetails("Cashier", ['ftd_details'])
     }
     store.CashierStore.getPendingBonus(false)
-  }
+  }).current
 
-  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
+  const openDialog = useRef((header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
     const dynamicValues = {
       header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
       message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
     }
     store.ToasterStore.showDialog({ status, header, message, note, buttons, dynamicValues })
-  }
+  }).current
 
-  const openWithdrawableModal = () => {
-    openDialog(
-      'accountApi.withdrawableBalanceInfoHeader',
-      'accountApi.withdrawableBalanceInfoMessage',
-      // 'accountApi.withdrawableBalanceInfoNote',
-    )
-  }
+  const openWithdrawableModal = useRef(() => {
+    openDialog('accountApi.withdrawableBalanceInfoHeader', 'accountApi.withdrawableBalanceInfoMessage',)
+  }).current
 
-  const openRealCashBonusModal = () => {
-    openDialog(
-      'accountApi.realCashInfoHeader',
-      'accountApi.realCashInfoMessage',
-      // 'accountApi.realCashInfoNote',
-    )
-  }
+  const openRealCashBonusModal = useRef(() => {
+    openDialog('accountApi.realCashInfoHeader', 'accountApi.realCashInfoMessage',)
+  }).current
 
-  const openPracticeChipsModal = () => {
+  const openPracticeChipsModal = useRef(() => {
     openDialog('accountApi.practiceChipInfoHeader', 'accountApi.practiceChipInfoMessage')
-  }
+  }).current
 
-  // const openRewardPointsModal = () => {
-  //   openDialog('accountApi.rewardsPointsInfoHeader', 'accountApi.rewardsPointsInfoMessage',)
-  // }
+  const openLockedAmountModal = useRef(() => {
+    openDialog('accountApi.lockedAmountInfoHeader', 'accountApi.lockedAmountInfoMessage')
+  }).current
 
-  const openLockedAmountModal = () => {
-    openDialog(
-      'accountApi.lockedAmountInfoHeader',
-      'accountApi.lockedAmountInfoMessage',
-      // 'accountApi.lockedAmountInfoNote'
-    )
-  }
+  const openLockedBonusModal = useRef(() => {
+    openDialog('cashier.lockedFtdBonusInfoHeader', 'cashier.lockedFtdBonusInfoMessage')
+  }).current
 
-  const openLockedBonusModal = () => {
-    openDialog(
-      'cashier.lockedFtdBonusInfoHeader',
-      'cashier.lockedFtdBonusInfoMessage',
-    )
-  }
-
-  const openCommissionAmountModal = () => {
+  const openCommissionAmountModal = useRef(() => {
     openDialog('accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
-  }
+  }).current
 
-  useEffect(() => {
-    (async () => {
-      if (isFocused) {
-        !isInitialDataFetched.current && setLoading(true)
-        await initCashierInfo()
-        setLoading(false)
-        isInitialDataFetched.current = true
-      }
-    })()
-  }, [isFocused])
-
-  const animatedHeight = useRef(new Animated.Value(0)).current
   const ftdAnimatedStyle = useRef({
     height: Animated.multiply(animatedHeight, 104),
     marginBottom: Animated.multiply(animatedHeight, 0),
     marginTop: Animated.multiply(animatedHeight, 12),
     opacity: animatedHeight,
   }).current
-
-  useEffect(() => {
-    if (isFocused) {
-      Animated.timing(animatedHeight, {
-        delay: 1000,
-        duration: 500,
-        toValue: showFtdTile ? 1 : 0,
-        useNativeDriver: false,
-      }).start()
-    }
-  }, [isFocused, showFtdTile])
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
@@ -220,11 +192,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }).current
 
   const onNavigation = useRef(() => {
-    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
-      {
-        clicked_item_text: 'PROCEED'
-      }
-    )
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'PROCEED' })
     navigation.navigate('DrawerKycWrapper')
   }).current
 
@@ -252,13 +220,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           },
           {
             actionText: 'CANCEL',
-            action: () => {
-              trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
-                {
-                  clicked_item_text: 'CANCEL'
-                }
-              )
-            },
+            action: () => trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'CANCEL' }),
             style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
           },
         ],
@@ -266,7 +228,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     }
   }
 
-  const onAddCashPress = (text, section) => {
+  const onAddCashPress = useRef((text, section) => {
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: text,
@@ -274,28 +236,14 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       }
     )
     navigation.navigate('CashierAddCash')
-  }
+  }).current
 
-  const getBonusText = (bonusType) => {
-    switch (bonusType) {
-      case 'ftd':
-        return { header: 'accountApi.ftdHeader', message: 'accountApi.ftdMessage' }
-      case 'signup':
-        return { header: 'accountApi.signupHeader', message: 'accountApi.signupMessage' }
-      case 'voucher':
-        return { header: 'accountApi.voucherHeader', message: 'accountApi.voucherMessage' }
-      default: return { header: '', message: '' }
-    }
-  }
-
-  const onPendingBonusInfoIconPress = (bonusType) => {
+  const onPendingBonusInfoIconPress = useRef((bonusType) => {
     const { header, message } = getBonusText(bonusType)
-    if (header && message) {
-      openDialog(header, message)
-    }
-  }
+    if (header && message) openDialog(header, message)
+  }).current
 
-  const onBonusItemClaimPress = (bonusItem) => {
+  const onBonusItemClaimPress = useRef((bonusItem) => {
     const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType, digiLockerUrlError } = bonusItem
     if (digiLockerUrlError) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
@@ -315,13 +263,34 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     } else {
       navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
     }
-  }
+  }).current
 
-  const RightHeaderComponent = () => (
-    <CustomTouchableOpacity disabled={isLoading || isRefreshing} onPress={() => onAddCashPress(translate('cashier.addCash'), "header")} style={styles.RightComponent}>
-      <Text style={styles.RightComponentText}>{translate('cashier.addCash')}</Text>
-    </CustomTouchableOpacity>
+  useFocusEffect(
+    useRef(() => {
+      (async () => {
+        !isInitialDataFetched.current && setLoading(true)
+        await initCashierInfo()
+        setLoading(false)
+        isInitialDataFetched.current = true
+      })()
+
+    }).current
   )
+
+  useEffect(() => {
+    Animated.timing(animatedHeight, {
+      delay: 1000,
+      duration: 500,
+      toValue: showFtdTile ? 1 : 0,
+      useNativeDriver: false,
+    }).start()
+  }, [showFtdTile])
+
+  const RightHeaderComponent = useRef(({ isLoading, isRefreshing }) => (
+    <CustomTouchableOpacity disabled={isLoading || isRefreshing} onPress={() => onAddCashPress(translate('cashier.addCash'), "header")} style={styles.RightComponent}>
+      <CustomText style={styles.RightComponentText}>{translate('cashier.addCash')}</CustomText>
+    </CustomTouchableOpacity>
+  )).current
 
   const CashBalanceSection = () => {
     return (
@@ -334,20 +303,20 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               <View style={styles.FieldTextContainer}>
                 <CustomTouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.withdrawable')}</Text>
+                  <CustomText numberOfLines={1} style={styles.ContentText}>{translate('cashier.withdrawable')}</CustomText>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </CustomTouchableOpacity>
                 {
                   !!kycRemainingStep &&
                     <CustomTouchableOpacity onPress={onNavigation} style={styles.VerifyButton}>
-                      <Text style={styles.VerifyNowText}>{translate('cashier.verify')}</Text>
+                      <CustomText style={styles.VerifyNowText}>{translate('cashier.verify')}</CustomText>
                     </CustomTouchableOpacity>
                 }
               </View>
 
-              <Text style={styles.AmountText}>
+              <CustomText style={styles.AmountText}>
                 {`\u20B9${convertNumberToCommasKLC(withdrawableAmount, false, true)}`}
-              </Text>
+              </CustomText>
 
             </View>
           </View>
@@ -357,24 +326,24 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
               <CustomTouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
                 <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.realCashBonus')}</Text>
+                <CustomText numberOfLines={1} style={styles.ContentText}>{translate('cashier.realCashBonus')}</CustomText>
                 <CustomImage style={styles.InfoIcon} source={images['image_info']} />
               </CustomTouchableOpacity>
 
-              <Text style={styles.AmountText}>
+              <CustomText style={styles.AmountText}>
                 {`\u20B9${convertNumberToCommasKLC(bonus, false, true)}`}
-              </Text>
+              </CustomText>
 
             </View>
           </View>
           <View style={styles.TableTopButtons}>
 
             <CustomTouchableOpacity onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
-              <Text style={styles.ButtonText}>{translate('cashier.addCash')}</Text>
+              <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
             </CustomTouchableOpacity>
 
             <CustomTouchableOpacity onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
-              <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
+              <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
             </CustomTouchableOpacity>
 
           </View>
@@ -382,7 +351,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           {
             !!kycRemainingStep &&
             <View style={styles.VerifyTextContainer}>
-              <Text style={styles.VerifyText}>{translate('cashier.verifyAccountMessage')}</Text>
+              <CustomText style={styles.VerifyText}>{translate('cashier.verifyAccountMessage')}</CustomText>
             </View>
           }
 
@@ -401,19 +370,19 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               <View style={styles.FieldTextContainer}>
                 <CustomTouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <Text numberOfLines={1} style={styles.FieldLabel}>
+                  <CustomText numberOfLines={1} style={styles.FieldLabel}>
                     {translate('cashier.commissionBalance')}
-                  </Text>
+                  </CustomText>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity onPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")} style={styles.VerifyButton}>
-                  <Text style={styles.VerifyNowText}>{translate('cashier.withdraw')}</Text>
+                  <CustomText style={styles.VerifyNowText}>{translate('cashier.withdraw')}</CustomText>
                 </CustomTouchableOpacity>
               </View>
               <View>
-                <Text style={styles.AmountText}>
+                <CustomText style={styles.AmountText}>
                   {`\u20B9${convertNumberToCommasKLC(commission, false, true)}`}
-                </Text>
+                </CustomText>
               </View>
             </View>
           </View>
@@ -510,8 +479,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     )
   }
 
-  const timer = bonusExpiry && isBonusApplicable ? getDateDifferenceWithInputFormat(bonusExpiry, null, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) : 0
-
   const OthersSection = () => (
     <>
       <CashierSectionHeader title={translate('cashier.others')}/>
@@ -542,25 +509,28 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     <View style={styles.Container}>
       <ScreenHeader
         avatarImage={avatarImage}
-        rightComponent={<RightHeaderComponent/>}
+        rightComponent={<RightHeaderComponent isLoading={isLoading} isRefreshing={isRefreshing}/>}
         containerStyle={styles.HeaderContainer}
         title={translate('cashier.title')}
         titleColor={colors.headerTitleColor}
       />
-
-      <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
-        <CashBalanceSection/>
-        <Animated.View style={ftdAnimatedStyle}>
-          <FTDBonusTileView />
-        </Animated.View>
-        <PendingBonusSection/>
-        <CommissionBalanceSection/>
-        <OtherBalanceSection/>
-        <OthersSection/>
-        <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
-        <View style={styles.PaddingBottom} />
-      </ScrollView>
-       {isLoading && !isRefreshing ? <LoadProgress visible={true} absoluteCenter={true}/> : null}
+       {isLoading && !isRefreshing
+         ? <Loader />
+         : (
+           <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
+             <CashBalanceSection/>
+             <Animated.View style={ftdAnimatedStyle}>
+               <FTDBonusTileView />
+             </Animated.View>
+             <PendingBonusSection/>
+             <CommissionBalanceSection/>
+             <OtherBalanceSection/>
+             <OthersSection/>
+             <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
+             <View style={styles.PaddingBottom} />
+           </ScrollView>
+           )
+       }
     </View>
   )
 })

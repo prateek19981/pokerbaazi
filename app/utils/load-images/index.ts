@@ -57,28 +57,16 @@ export const initRemoteImages = () => {
   })
 }
 
-export const NUMBER_OF_AVATARS = 25
+export const getAvatarIcon = (avatarId = 1, store: any = null) => {
+  avatarId = Number(avatarId)
 
-export const getAvatarId = (avatarId = 1) => {
-  if (typeof avatarId === 'string') {
-    avatarId = parseInt(avatarId)
+  const userAvatarConfig = store?.AppStaticConfigStore?.userAvatarConfig
+  if (userAvatarConfig?.disabledAvatars) {
+    const id = userAvatarConfig.disabledAvatars.find((id) => avatarId === Number(id))
+    if (id) {
+      return 'image_avatar_1'
+    }
   }
 
-  if (avatarId && avatarId > 0 && avatarId <= NUMBER_OF_AVATARS) {
-    return avatarId
-  } else {
-    return 1
-  }
-}
-
-export const getAvatarIcon = (avatarId = 1) => {
-  if (typeof avatarId === 'string') {
-    avatarId = parseInt(avatarId)
-  }
-
-  if (avatarId && avatarId > 0 && avatarId <= NUMBER_OF_AVATARS) {
-    return 'avatar-' + avatarId
-  } else {
-    return 'avatar-1'
-  }
+  return images[`image_avatar_${avatarId}`] ? `image_avatar_${avatarId}` : 'image_avatar_1'
 }

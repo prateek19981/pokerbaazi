@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Pressable, StatusBar, Text, TextInput, View } from 'react-native'
+import { Pressable, StatusBar, View } from 'react-native'
 
-import { CustomImage, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTextInput, SwipeModal } from '@components'
 import { AppHaptics, Device, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -31,9 +31,9 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const activeTabIndex = useRef(0)
   const currentHandIndex = useRef(0)
 
-  const headerHandIdTextRef = useRef<TextInput>(null)
-  const footerRecordIndexRef = useRef<TextInput>(null)
-  const footerRecordHelperIndexRef = useRef<TextInput>(null)
+  const headerHandIdTextRef = useRef(null)
+  const footerRecordIndexRef = useRef(null)
+  const footerRecordHelperIndexRef = useRef(null)
   const mainContainerRef = useRef(null)
   const swipeModalRef = useRef(null)
 
@@ -152,18 +152,18 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderTextContainer}>
             <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
-            <Text style={styles.HeaderText}>Hand History</Text>
+            <CustomText style={styles.HeaderText}>Hand History</CustomText>
           </View>
           <View style={styles.HeaderInfoContainer}>
             <View style={styles.StakeContainer}>
-              <Text style={styles.StakeText}>Stakes</Text>
-              <Text style={styles.IdText}>
+              <CustomText style={styles.StakeText}>Stakes</CustomText>
+              <CustomText style={styles.IdText}>
                 ({smallBlind}/{bigBlind} {gameId ? GameVariants[gameId].toUpperCase() : ''})
-              </Text>
+              </CustomText>
             </View>
             <View style={styles.IdContainer}>
-              <Text style={styles.StakeText}>Hand ID</Text>
-              <TextInput ref={headerHandIdTextRef} editable={false} style={styles.IdText} underlineColorAndroid={null}/>
+              <CustomText style={styles.StakeText}>Hand ID</CustomText>
+              <CustomTextInput ref={headerHandIdTextRef} editable={false} style={styles.IdText} underlineColorAndroid={null}/>
             </View>
           </View>
         </View>
@@ -173,7 +173,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             onTabPress={onTabPress}
             state={{ routes: [{ name: 'Summary' }, { name: 'Details' }] }}
             tabs={[
-              { Tab: HandSummary, props: { ref: (ref) => { tabsRef[0] = ref }, handHistoryRef, bigBlind} },
+              { Tab: HandSummary, props: { ref: (ref) => { tabsRef[0] = ref }, handHistoryRef, bigBlind } },
               { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handHistoryRef, bigBlind } },
             ]}
           />
@@ -184,9 +184,9 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             <CustomImage style={styles.Icon} source={images['image_left_arrow']}/>
           </Pressable>
           <View style={styles.totalHistoryWrapper} >
-            <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null}/>
+            <CustomTextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null}/>
             <View style={styles.RecordHelper}>
-              <TextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} editable={false} underlineColorAndroid={null}/>
+              <CustomTextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} editable={false} underlineColorAndroid={null}/>
             </View>
           </View>
           <Pressable ref={rightArrowRef} onPress={goToNextHand}>

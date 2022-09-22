@@ -1,14 +1,15 @@
 import React, { memo } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
-import { CustomImage } from '../custom-image'
 
-import { styles } from './poker-school-bottom-tile.styles'
-import { PokerSchoolBottomTileProps } from './poker-school-bottom-tile.props'
 import { translate } from '@translate'
 import { SchoolItemType } from '@constants'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+
+import { PokerSchoolBottomTileProps } from './poker-school-bottom-tile.props'
+import { styles } from './poker-school-bottom-tile.styles'
 
 export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTileProps> = memo(props => {
 
@@ -23,16 +24,16 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
       </View>}
     </View>
     <View style={styles.LabelsContainer}>
-      <View style={styles.UpcomingContainer}><Text style={styles.UpcomingLabel}>{translate(`pokerSchoolStatic.upcoming`)}</Text></View>
+      <View style={styles.UpcomingContainer}><CustomText style={styles.UpcomingLabel}>{translate(`pokerSchoolStatic.upcoming`)}</CustomText></View>
       <View style={styles.CenterContentContainer}>
-        <Text style={styles.ItemTitle} numberOfLines={1} ellipsizeMode={'tail'}>{item.quizTitle || item.title}</Text>
+        <CustomText style={styles.ItemTitle} numberOfLines={1} ellipsizeMode={'tail'}>{item.quizTitle || item.title}</CustomText>
         <View style={styles.ItemTypeArrowContainer}>
           <View style={styles.ItemTypeContainer}>
-          <Text style={styles.ItemTypeLabel}>{item.type}</Text>
+          <CustomText style={styles.ItemTypeLabel}>{item.type}</CustomText>
         </View>
         <Icon name={'table-arrow-down'} style={styles.ArrowIcon} color={colors.palette.grey41} size={12}/></View>
       </View>
-      {item.chapterTitle ? <Text style={styles.ChapterTitle}>{item.chapterTitle}</Text> : null}
+      {item.chapterTitle ? <CustomText style={styles.ChapterTitle}>{item.chapterTitle}</CustomText> : null}
     </View>
   </CustomTouchableOpacity>
 })

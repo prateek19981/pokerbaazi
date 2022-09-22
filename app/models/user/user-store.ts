@@ -297,11 +297,11 @@ const userActions = self => ({
   /**
    *  Update user personal info along with other profile screen data
    */
-  updateProfileDetails: flow(function* (screenId: string, payload: ObjectType, setAvatar?: FunctionType, fetchData?: any) {
+  updateProfileDetails: flow(function* (payload: ObjectType, fetchData?: any) {
     try {
       self.isUpdatingProfileDetails = true
       yield Api.postProfileDetails(payload)
-      const profileDetails = yield self.getProfileDetails(screenId, fetchData || ['personal_info', 'username_status'])
+      const profileDetails = yield self.getProfileDetails('auto', fetchData || ['personal_info', 'username_status'])
       const avatarId = self.personalInformation.avatarImg
       const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
@@ -315,24 +315,22 @@ const userActions = self => ({
       ) // Need to send avatar as well as table setting request to set avatar at backend
       yield self.env.lobbyConnector.setUserAvatar(avatarId)
       self.isUpdatingProfileDetails = false
-      if (screenId === 'MyProfileModal') {
+      if (payload.avatar_img || payload.avatar_img === 0) {
         self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
           status: SNACKBAR_STATUS.SUCCESS,
           error: 'accountApi.updateProfilePicSuccess',
         })
       } else {
         self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
           status: SNACKBAR_STATUS.SUCCESS,
           error: 'accountApi.updateProfileDetailsSuccess',
         })
       }
 
-      if (setAvatar) {
-        setAvatar(profileDetails)
+      if (payload.avatar_img) {
+        self.rootStore.AuthStore.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
         self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
-        self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
+        self.rootStore.AppStaticConfigStore.newGameServerEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
           settings[SETTINGS_OPTIONS.muckHand].isSelected,
           settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
           avatarId,
@@ -538,15 +536,9 @@ const coinEnquiryActions = self => ({
 
   fetchUserCoins: flow(function* () {
 
-    let areFiltersUnchanged = true
-    Object.keys(self.coinEnquiryFiltersEdited).forEach(filterKey => {
-      areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
-    })
-
-    if (!areFiltersUnchanged || !self.coinsFetched) {
+    if (self.filtersUpdated || !self.coinsFetched) {
       try {
         const { startDate, endDate, blindsFrom, blindsTo, gameTypeTexas, gameTypePlo4, gameTypePlo5, gameTypePlo6, gameFormatCashGame, gameFormatZoom } = self.coinEnquiryFiltersEdited
-        self.coinEnquiryFilters = { ...self.coinEnquiryFiltersEdited }
         self.coinsFetched = false
         self.isLoadingCoinsEnquiry = true
         const params: any = {
@@ -573,6 +565,7 @@ const coinEnquiryActions = self => ({
 
         const data = yield Api.getUserCoinsEnquiry(params)
 
+        self.coinEnquiryFilters = { ...self.coinEnquiryFiltersEdited }
         self.totalCoins = data.msg.totalCoins
         self.isLoadingCoinsEnquiry = false
         self.coinsFetched = true
@@ -637,5 +630,15 @@ export const UserModel = types
       counts.total += counts.gameFormat
 
       return counts
+    },
+
+    get filtersUpdated () {
+      let areFiltersUnchanged = true
+      Object.keys(self.coinEnquiryFiltersEdited).forEach(filterKey => {
+        areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
+      })
+
+      return !areFiltersUnchanged
     }
+
   }))
