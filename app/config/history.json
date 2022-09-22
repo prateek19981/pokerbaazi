@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-09-22T09:35:08.765Z",
+    "version": "2.2.379+staging-prod.hard.force",
+    "changes": [
+      "New Poker Animations using Reanimated2"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.379.apk"
+  },
+  {
     "time": "2022-09-22T09:13:30.219Z",
     "version": "2.2.378+staging-prod.soft",
     "changes": [
