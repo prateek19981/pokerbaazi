@@ -42,7 +42,7 @@ export class GetLeaderboard implements BaseApiHandler {
         endTime: item.end_time,
         isPodium: item.is_podium,
         promotionLink: item.promotion_link + "?type=app",
-        updatedLbDate: item.update_leaderboard_start_date,
+        updatedLbDate: item.last_updated_at,
         userData: item?.user,
         stakesGroup: item?.stakes_group,
         imageUrl: item?.icons?.['3x'],
