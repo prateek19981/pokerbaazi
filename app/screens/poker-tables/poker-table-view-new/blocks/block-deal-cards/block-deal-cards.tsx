@@ -338,7 +338,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.isUserCurrent.value = 0
       })
 
-      const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length + points.numberOfCards)
+      const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length * points.numberOfCards)
 
       seatIds.forEach(seatId => {
         const seat = seatValues[seatId]
