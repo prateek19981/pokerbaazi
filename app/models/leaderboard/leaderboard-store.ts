@@ -9,8 +9,8 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
-// Leaderboard cache interval of 10 mins
-const CACHE_AGE = 0
+// Leaderboard cache interval of 15 mins
+const CACHE_AGE = 15 * 60 * 1000
 
 export const LeaderboardModel = types
   .model('Leaderboard', {
@@ -111,15 +111,7 @@ export const LeaderboardModel = types
       const params = { leaderboard_type: gameType }
       try {
         self.isLoading = true
-        const cachedData = self.leaderboardCache[`${gameType}-${gameId}-${gameBigBlind}`]
-        if (cachedData) {
-          if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
-            return { msg: cachedData.msg }
-          }
-        }
         const { msg } = yield Api.getLeaderboard(params)
-        self.leaderboardCache[`${gameType}-${gameId}-${gameBigBlind}`] = { msg, cachedTime: Date.now() }
-
         if (gameType === "cash") {
           self.cashData = msg.leaderboardList
           self.totalPromotionWinnings = msg.totalPromotionWinnings
@@ -261,10 +253,16 @@ export const LeaderboardModel = types
 
     fetchTableLeaderBoardData: flow (function*(table, gameBigBlind) {
       let data = yield self.fetchLeaderboardForTable(table?.gameId, gameBigBlind)
-
       if (data?.groupId) {
         const { groupId } = data
-        yield self.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard, table?.gameId, gameBigBlind)
+        const gameType = LeaderboardGameType.CashLeaderboard
+        const cachedData = self.leaderboardCache[`${gameType}-${table?.gameId}-${gameBigBlind}`]
+        if (cachedData) {
+          if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
+            return cachedData.response
+          }
+        }
+        yield self.fetchLeaderboardData(gameType, table?.gameId, gameBigBlind)
 
         const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
         if (!cashPromotion) {
@@ -275,7 +273,10 @@ export const LeaderboardModel = types
         self.updateCashListData(cashPromotion.leaderboardGroup)
         self.updateLeaderboardTypeDetails('cash')
         const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
-        const { paidPlaces, userData } = leaderboard || {}
+        const { paidPlaces, userData, startDate, startTime, updatedLbDate } = leaderboard || {}
+        const lbStartTime = new Date(`${startDate} ${startTime}`).getTime()
+        const updatedLbTime = updatedLbDate ? new Date(updatedLbDate).getTime() : lbStartTime
+
         const promotionName = self.selectedCashPromotion?.promotionName
 
         data = {
@@ -284,6 +285,7 @@ export const LeaderboardModel = types
           userRank: userData?.rank || 0,
           promotionName: promotionName || '',
         }
+        self.leaderboardCache[`${gameType}-${table?.gameId}-${gameBigBlind}`] = { response: data, cachedTime: updatedLbTime }
       }
       return data
     }),
