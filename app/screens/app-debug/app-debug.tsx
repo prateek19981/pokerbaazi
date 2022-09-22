@@ -6,10 +6,10 @@ import { observer } from 'mobx-react-lite'
 import { CardView, StatusBar, CustomImage, CustomText } from '@components'
 import { Device, getVersion, images } from '@utils'
 import { useStores } from '@models'
-import { Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 import { AppDebugProps } from './app-debug.props'
-import { styles } from './app-debug.styles'
+import { makeStyles } from './app-debug.styles'
 import { Options } from './options'
 
 const testID = 'StartScreen'
@@ -19,6 +19,9 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const version = getVersion()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const setEnvAndProceed = useRef(async () => {
     store.AuthStore.isLoggedIn
@@ -43,7 +46,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
   return (
     <>
 
-      <StatusBar barStyle={'dark-content'} translucent={true}/>
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent={true}/>
 
       <ScrollView
         contentContainerStyle={styles.Container}

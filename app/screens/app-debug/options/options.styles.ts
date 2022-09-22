@@ -1,9 +1,9 @@
 import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
-import { colors, fonts, palette } from '@theme'
+import { fonts, palette } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 import { BORDER_RADIUS } from '../../app-settings/app-settings-main/app-settings-main.styles'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     width: '100%',
@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    borderColor: colors.palette.greyEB,
+    borderColor: isDark ? colors.palette.black2E : colors.palette.greyEB,
     borderBottomWidth: 1,
   },
 
