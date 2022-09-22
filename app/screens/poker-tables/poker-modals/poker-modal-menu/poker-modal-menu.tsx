@@ -15,7 +15,7 @@ import { styles } from './poker-modal-menu.styles'
 
 interface PokerModalMenuComponentProps {
   isVisible: boolean
-  gameState: any
+  activeTable: any
   hide: () => void
   settingsRef: MutableRefObject<{ show: () => void }>
   themeRef: MutableRefObject<{ show: (themeConfig) => void }>
@@ -28,13 +28,12 @@ interface PokerModalMenuComponentProps {
 const isOFC = false
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { gameState, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props
+  const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props
 
+  const gameState = activeTable?.c?.gameState || {}
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthStore
-
-  const activeTable = store.PokerTables.activeTable
   const [itemsList, setActiveItems] = useState([])
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
@@ -48,16 +47,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const setAutoReBuy = (value: boolean, isDoubleReBuy: boolean) => {
     if (isDoubleReBuy) {
-      gameState.setGameState({ gameOptionAutoDoubleReBuyChecked: !!value })
+      activeTable?.c?.gameState.setGameState({ gameOptionAutoDoubleReBuyChecked: !!value })
     } else {
-      gameState.setGameState({ gameOptionAutoReBuyChecked: !!value })
+      activeTable?.c?.gameState.setGameState({ gameOptionAutoReBuyChecked: !!value })
     }
 
     activeTable.c.setAutoRebuy(value ? 1 : 0, isDoubleReBuy)
   }
 
   const setAutoAddOn = (value: boolean) => {
-    gameState.setGameState({ gameOptionAutoAddOnChecked: !gameState?.gameOptionAutoAddOnChecked })
+    activeTable?.c?.gameState.setGameState({ gameOptionAutoAddOnChecked: !gameState?.gameOptionAutoAddOnChecked })
     activeTable.c.setAutoAddOn(value ? 1 : 0)
   }
 
@@ -68,7 +67,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         const isActive = !gameState?.gameOptionAutoReBuyChecked
         store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
         tourneyOptionRef[0].image.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-        setAutoReBuy(!isActive, false)
+        setAutoReBuy(isActive, false)
       },
     },
     {
@@ -183,7 +182,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const leaveSeatHandler = () => {
     hideCommonModal()
-    gameState.setGameState({
+    activeTable?.c?.gameState.setGameState({
       sitOutNextHand: false,
       gameOptionAutoAddOnChecked: false,
       gameOptionAutoDoubleReBuyChecked: false,
@@ -342,7 +341,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const toggleRit = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    gameState.setGameState({ gameOptionRitChecked: !gameState?.gameOptionRitChecked })
+    activeTable?.c?.gameState.setGameState({ gameOptionRitChecked: !gameState?.gameOptionRitChecked })
     ritImageRef.current.setNativeProps({ style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage, })
     activeTable.c.setRit(gameState?.gameOptionRitChecked)
   }
@@ -350,7 +349,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const toggleStraddle = () => {
     if (gameState?.isSitOut || !gameState?.userInGame) return
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    gameState.setGameState({ gameOptionStraddleChecked: !gameState?.gameOptionStraddleChecked })
+    activeTable?.c?.gameState.setGameState({ gameOptionStraddleChecked: !gameState?.gameOptionStraddleChecked })
     straddleImageRef.current.setNativeProps({ style: gameState?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     activeTable.c.setStraddle(gameState?.gameOptionStraddleChecked)
   }
@@ -359,8 +358,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const sitOut = !gameState?.sitOutNextHand
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-    const _table = activeTable.newGameEngine ? activeTable : activeTable.c
-    _table.userSitOut(sitOut, gameState?.isZoomGame ? 2 : 1)
+    const table = activeTable.newGameEngine ? activeTable : activeTable.c
+    table.userSitOut(sitOut, gameState?.isZoomGame ? 2 : 1)
   }
 
   useEffect(() => {
@@ -414,7 +413,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               : styles.CheckBoxImage,
         })
       if (gameState?.gameOptionStraddleChecked && gameState?.isSitOut) {
-        gameState.setGameState({ gameOptionStraddleChecked: false })
+        activeTable?.c?.gameState.setGameState({ gameOptionStraddleChecked: false })
       }
     }
 
@@ -641,15 +640,12 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const { settings, theme, topUp, commonModal, removeChips, tabs } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
 
-  const [gameState, setGameState] = useState<any>({})
+  const [activeTable, setActiveTable] = useState<any>(null)
   const [isVisible, setVisible] = useState<any>(false)
 
   const show = useRef(() => {
     store.CashierStore.getCashierData(false, false)
-    const activeTable = store.PokerTables.activeTable
-    if (activeTable?.c.gameState) {
-      setGameState(activeTable.c.gameState)
-    }
+    setActiveTable(store.PokerTables.activeTable)
     setVisible(true)
     gameMenuModalRef.current?.show()
   }).current
@@ -674,7 +670,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
       animatedContainerStyle={styles.PokerMenuModal}
     >
       <PokerModalMenuComponent
-        gameState={gameState}
+        activeTable={activeTable}
         isVisible={isVisible}
         hide={hide}
         settingsRef={settings}
