@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-09-22T09:56:06.494Z",
+    "version": "2.2.380+staging-prod.hard",
+    "changes": [
+      "Android Build Error Fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.380.apk"
+  },
+  {
     "time": "2022-09-22T09:35:08.765Z",
     "version": "2.2.379+staging-prod.hard.force",
     "changes": [
