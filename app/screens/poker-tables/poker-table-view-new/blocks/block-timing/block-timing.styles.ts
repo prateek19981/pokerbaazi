@@ -7,6 +7,9 @@ export const TIMING_WIDTH = 68 * Device.tableScale
 export const TIMING_HEIGHT = 68 * Device.tableScale
 export const TIMING_CUTOFF = 60 * Device.tableScale
 
+export const SPINNER_WIDTH_HEIGHT = 61 * Device.tableScale
+export const SPINNER_FRAME_WIDTH_HEIGHT = 63 * Device.tableScale
+
 export const styles = StyleSheet.create({
 
   Container: {
@@ -29,6 +32,24 @@ export const styles = StyleSheet.create({
     top: (TIMING_WIDTH - (TIMING_WIDTH * 1.77)) / 2,
     width: TIMING_WIDTH * 1.77,
     height: TIMING_WIDTH * 1.77,
+  },
+
+  SpinnerLottie: {
+    position: 'absolute',
+    top: 3 * Device.tableScale,
+    left: 2 * Device.tableScale,
+    width: SPINNER_WIDTH_HEIGHT,
+    height: SPINNER_WIDTH_HEIGHT,
+    opacity: 0.4,
+  },
+
+  SpinnerFrame: {
+    position: 'absolute',
+    top: 3 * Device.tableScale,
+    left: 2 * Device.tableScale,
+    width: SPINNER_FRAME_WIDTH_HEIGHT,
+    height: SPINNER_FRAME_WIDTH_HEIGHT,
+    opacity: 1,
   },
 
   GlowImage: {

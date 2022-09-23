@@ -827,5 +827,6 @@ export const images = {
   'app_theme_dark': getSource(require('../../screens/app-settings/app-settings-theme/assets/app-theme-dark.webp')),
 
   'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/blackout.png')),
-  'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/player.png'))
+  'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/player.png')),
+  'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-timing/assets/time-frame.png'))
 }
