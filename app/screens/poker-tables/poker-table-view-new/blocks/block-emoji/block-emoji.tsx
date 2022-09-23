@@ -2,11 +2,11 @@ import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { CustomLottieView } from '@components'
 import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
-import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal-player-details.presets'
 import { styles } from './block-emoji.styles'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
 
 export interface BlockEmojiRef {
   hide: () => void
@@ -61,8 +61,8 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
         pointY1: coords.translateY,
       }
 
-      const lottie = Preset.lotties.find(lottie => lottie.id === emojiId)
-      const source = lottie?.source || Preset.lotties[0].source
+      const lottie = EmojiPreset.lotties.find(lottie => lottie.id === emojiId)
+      const source = lottie?.source || EmojiPreset.lotties[0].source
 
       lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(source) })
 
@@ -105,8 +105,8 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
         pointY2: coordsTarget.translateY,
       }
 
-      const throwingObject = Preset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
-      const source = throwingObject?.source || Preset.throwingObjects[0].source
+      const throwingObject = EmojiPreset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
+      const source = throwingObject?.source || EmojiPreset.throwingObjects[0].source
 
       lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(source) })
 
