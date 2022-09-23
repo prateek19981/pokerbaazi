@@ -1,13 +1,12 @@
 import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
+import { Easing, FadeOutRight, Layout, LightSpeedInLeft } from 'react-native-reanimated'
 
-import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
-import { COIN_TYPE, GameVariants, GAME_LIST_TYPE, GameVariantColorPresets } from '@constants'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { COIN_TYPE, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
-
-import { CardView } from '../../../card-view/card-view'
 import { CustomGradient } from '../../../custom-gradient/custom-gradient'
-import { CustomImage, CustomText } from '../../../custom-native-components'
+import { CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
 import { PulsatingDot } from '../../../pulsating-dot'
 
 import { ListItemProps } from './cash-game-list-item.props'
@@ -154,7 +153,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
 
   const onItemPress = useCallback(() => {
-    AudioPlayer.playClickSound()
     onPress(item)
   }, [item])
 
@@ -196,12 +194,14 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   ]
 
   return (
-    <View style={styles.Container}>
-      <CardView
-        isTouchable={true}
-        shadowRatio={0.1}
+      <CustomPressable
+        animated={true}
+        cardView={true}
+        entering={LightSpeedInLeft}
+        exiting={FadeOutRight}
+        layout={Layout.easing(Easing.linear)}
         onPress={onItemPress}
-        style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
+        style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >
         { imageUrl ? <VipBadge isDark={isDark} styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 
@@ -225,11 +225,10 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 
-      </CardView>
+        <GameTypeBadge gameId={gameId} styles={styles}/>
 
-      <GameTypeBadge gameId={gameId} styles={styles}/>
+      </CustomPressable>
 
-    </View>
   )
 }
 

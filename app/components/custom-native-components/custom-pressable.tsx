@@ -1,6 +1,8 @@
 import React, { ForwardedRef, forwardRef, useRef } from 'react'
 import { Animated, GestureResponderEvent, Pressable, PressableProps } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { useTheme } from '@theme'
+import { makeStyles } from './custom-pressable.styles'
 
 export interface CustomPressableProps extends PressableProps {
   debounceDelay?: number
@@ -10,6 +12,10 @@ export interface CustomPressableProps extends PressableProps {
   pressOutDuration?: number
   pressInScale?: number
   pressOutScale?: number
+  cardView?: boolean
+  entering?: any
+  exiting?: any
+  layout?: any
 }
 
 const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable)
@@ -25,8 +31,12 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
     pressOutScale = 1,
     onPressIn,
     onPressOut,
+    cardView = false,
     ...rest
   } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const TimingInConfig = { duration: pressInDuration }
   const TimingOutConfig = { duration: pressOutDuration }
@@ -44,7 +54,7 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
   return (
     <ReanimatedPressable
       ref={ref as any}
-      style={[animatedScaleStyle, style]}
+      style={[animatedScaleStyle, styles.Container, cardView && styles.ContainerWithShadow, style]}
       onPressIn={onPressIn || onCustomPressIn}
       onPressOut={onPressOut || onCustomPressOut}
       onPress={onPress}
@@ -63,8 +73,13 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     pressOutDuration = 200,
     pressInScale = 0.92,
     pressOutScale = 1,
+    cardView = false,
+    style,
     ...rest
   } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const previousPressedTimestamp = useRef(0)
 
@@ -77,9 +92,9 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
   }
 
   if (animated) {
-    return (<ReanimatedCustomPressable ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
+    return (<ReanimatedCustomPressable style={[styles.Container, cardView && styles.ContainerWithShadow, style]} ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
   } else {
-    return (<Pressable ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
+    return (<Pressable style={[styles.Container, cardView && styles.ContainerWithShadow, style]} ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
   }
 })
 
