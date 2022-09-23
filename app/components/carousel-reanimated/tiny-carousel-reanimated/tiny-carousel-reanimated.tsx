@@ -44,7 +44,7 @@ const LeaderboardView = (props: any) => {
 const Banner = (props: any) => {
   const { styles, onItemPress, imageUri, height, width } = props
   return (
-    <CustomPressable animated={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
+    <CustomPressable pressInScale={0.97} animated={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
       <CustomImage resizeMode={'cover'} source={{ uri: imageUri, isLocal: true }} style={[styles.BannerImage, { height, width }]} />
     </CustomPressable>
   )
@@ -109,7 +109,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
         <ReanimatedCarousel
           loop={loop}
           width={Device.screenWidth}
-          height={height + 10}
+          height={height + 20}
           autoPlay={autoplay}
           data={banners}
           scrollAnimationDuration={scrollAnimationDuration}

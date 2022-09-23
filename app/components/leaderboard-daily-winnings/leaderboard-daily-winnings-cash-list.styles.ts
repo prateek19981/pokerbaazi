@@ -152,6 +152,14 @@ export const styles = StyleSheet.create({
     height: '100%',
     borderRightWidth: 1,
     borderColor: colors.palette.blue04,
-  } as ViewStyle
+  } as ViewStyle,
+
+  RedirectionContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  RedirectionStyle: {
+    marginLeft: 8,
+  }
 
 })

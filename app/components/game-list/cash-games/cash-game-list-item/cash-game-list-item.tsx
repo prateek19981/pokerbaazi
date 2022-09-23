@@ -1,6 +1,6 @@
 import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
-import { Easing, FadeOutRight, Layout, LightSpeedInLeft } from 'react-native-reanimated'
+import { FadeOutRight, Layout, ZoomInEasyUp } from 'react-native-reanimated'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
@@ -197,9 +197,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       <CustomPressable
         animated={true}
         cardView={true}
-        entering={LightSpeedInLeft}
+        entering={ZoomInEasyUp}
         exiting={FadeOutRight}
-        layout={Layout.easing(Easing.linear)}
+        layout={Layout.springify()}
         onPress={onItemPress}
         style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >

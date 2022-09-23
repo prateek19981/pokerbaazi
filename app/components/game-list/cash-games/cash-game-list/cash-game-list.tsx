@@ -12,9 +12,9 @@ import { styles } from './cash-game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
-import { TinyCarousel } from '../../../tiny-carousel'
 import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 
 export interface GameListProps {
   isLoading: boolean
@@ -68,7 +68,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const HeaderComponent = useMemo(() => {
     return (
       <>
-        {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
+        {banners ? <TinyCarouselReanimated tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
       </>
     )

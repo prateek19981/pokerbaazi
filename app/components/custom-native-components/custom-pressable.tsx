@@ -92,7 +92,19 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
   }
 
   if (animated) {
-    return (<ReanimatedCustomPressable style={[styles.Container, cardView && styles.ContainerWithShadow, style]} ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
+    return (
+      <ReanimatedCustomPressable
+        pressInScale={pressInScale}
+        pressOutScale={pressOutScale}
+        pressInDuration={pressInDuration}
+        pressOutDuration={pressOutDuration}
+        cardView={cardView}
+        style={[styles.Container, cardView && styles.ContainerWithShadow, style]}
+        ref={ref}
+        onPress={onPress && onPressDebounce}
+        {...rest}
+      />
+    )
   } else {
     return (<Pressable style={[styles.Container, cardView && styles.ContainerWithShadow, style]} ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
   }
