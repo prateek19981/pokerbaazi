@@ -30,7 +30,7 @@ import {
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
 const NUMBER_OF_SEATS = 6
-const NUMBER_OF_CARDS = 2
+const NUMBER_OF_CARDS = 6
 const PERIMETER_POINTS_COUNT = 100
 
 const TABLE_DESK_TYPE = 'classic'
@@ -62,7 +62,7 @@ const USER_INFO = {
   username: 'user871',
 }
 
-const DISABLED_SEAT = [4]
+const DISABLED_SEAT = []
 
 const USERS = SEAT_IDS.map((seatId) => Object.assign({}, USER_INFO, { stake: seatId, seatId })).filter(user => !DISABLED_SEAT.includes(user.seatId))
 
@@ -470,6 +470,22 @@ export const NewTableAnimationStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
+            title={'Reset'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.reset(true)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'NULL'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.reset(false)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
             title={'Deal'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => {
@@ -562,22 +578,6 @@ export const NewTableAnimationStory = () => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <View style={styles.Column}>
-          <Button
-            title={'Reset'}
-            titleStyle={styles.TableButtonTitle}
-            onPress={() => blocks.dealCards.current.reset(true)}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title={'NULL'}
-            titleStyle={styles.TableButtonTitle}
-            onPress={() => blocks.dealCards.current.reset(false)}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-      </View>
 
       </UseCase>
     )
@@ -1352,8 +1352,8 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <OpenCardsUseCase/>
             <DealCardsUseCase/>
+            <OpenCardsUseCase/>
             <ResetUseCase/>
             <BankUseCase/>
             <ChipsUseCase/>

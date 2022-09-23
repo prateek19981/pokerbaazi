@@ -20,6 +20,7 @@ import SectionRedirection from '../common-assets/section-redirection.svg'
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
 import { TinySnapCarousel } from '../tiny-snap-carousel'
+import { TinyCarouselReanimated } from '../carousel-reanimated'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -185,7 +186,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const ListHeader = useMemo(() => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return (
-        <TinySnapCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
+        <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
       )
     } else {
       return null

@@ -8,8 +8,7 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { config } from '@config'
 
-import { CardView } from '../card-view'
-import { CustomText } from '../custom-native-components'
+import { CustomPressable, CustomText } from '../custom-native-components'
 
 import SectionRedirection from '../common-assets/section-redirection.svg'
 
@@ -56,7 +55,7 @@ const TitleContainer = (props:any) => {
           Leaderboard Winnings
           <CustomText style={styles.TitleTextSub}>{dailyLbWinnings ? ` (Today)` : ` (Lifetime)`}</CustomText>
         </CustomText>
-        <View style={{ flexDirection: 'row' }}>
+        <View style={styles.RedirectionContainer}>
           <CustomText style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
           <SectionRedirection fill={colors.palette.white} width={12}/>
         </View>
@@ -66,14 +65,14 @@ const TitleContainer = (props:any) => {
     return (
       <View style={styles.WinningSingleTitleContainer}>
         <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-        <SectionRedirection style={{ marginLeft: 8 }} fill={colors.palette.white} width={20}/>
+        <SectionRedirection style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
       </View>
     )
   } else if (leaderboardType === 'LEADERBOARD_WHAT') {
     return (
       <View style={styles.WinningSingleTitleContainer}>
         <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-        <SectionRedirection style={{ marginLeft: 8 }} fill={colors.palette.white} width={20}/>
+        <SectionRedirection style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
       </View>
     )
   }
@@ -110,7 +109,7 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
   )
 
   return (
-    <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
+    <CustomPressable pressInScale={0.97} style={styles.Container} onPress={onContainerPress} animated={true} cardView={true}>
         <ImageBackground
           source={leaderboardInfo[leaderboardType].imageSource}
           style={styles.ImageBgStyle}
@@ -118,6 +117,6 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
         >
           <WinningView />
         </ImageBackground>
-    </CardView>
+    </CustomPressable>
   )
 })

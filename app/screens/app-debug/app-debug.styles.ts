@@ -1,13 +1,14 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingTop: 128,
     paddingVertical: 64,
+    backgroundColor: colors.screenBackgroundColorHigh
   },
 
   Header: {
@@ -21,7 +22,7 @@ export const styles = StyleSheet.create({
   },
 
   LogoText: {
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
     fontSize: 24,
     lineHeight: 32,
@@ -60,7 +61,6 @@ export const styles = StyleSheet.create({
 
   Card: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
     borderRadius: 8,
     width: '100%',
     height: 70,
@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
   },
 
   CardContentTitle: {
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 18,

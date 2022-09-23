@@ -43,7 +43,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     )
 
     const opacity = interpolate(betProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
-    const scale = interpolate(betProgress.value, [1, 1.5, 2], [1, 1.20, 1], Extrapolate.CLAMP)
+    const scale = interpolate(betProgress.value, [1, 1.5, 2], [1, 1.1, 1], Extrapolate.CLAMP)
     const offset = collectProgress.value * (BET_CHIP_AMOUNT_WIDTH / 2)
     const translateX = coords.translateX
     const translateY = coords.translateY
@@ -157,9 +157,7 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
           chipRef.setAmount(amount)
 
           if (currentAmount && currentAmount !== amount) {
-            const durationBump = duration.USER_CHIPS_BUMP / 2
-            await animateTiming(chipRef.betProgress, 2, animate && { duration: durationBump })
-            await animateTiming(chipRef.betProgress, 1, animate && { duration: durationBump })
+            await animateTiming(chipRef.betProgress, 2, animate && { duration: duration.USER_CHIPS_BUMP })
             return
           }
 

@@ -131,7 +131,7 @@ export const AppStaticConfigModel = types
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    newBlocksEnabled: types.optional(types.boolean, false),
+    newBlocksEnabled: types.optional(types.boolean, true),
     optionsOpen: types.optional(types.boolean, false),
     logsEnabled: types.optional(types.boolean, false),
     drawerStatus: types.optional(types.string, 'closed'),
