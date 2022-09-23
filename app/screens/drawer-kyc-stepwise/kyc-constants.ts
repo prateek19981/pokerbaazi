@@ -122,11 +122,13 @@ export const panCardDefaultForm = {
 export const bankAccountDefaultForm = {
   inputValues: {
     accountNumber: '',
+    cAccountNumber: '',
     ifscNumber: '',
     bankName: '',
   },
   inputValidities: {
     accountNumber: '',
+    cAccountNumber: '',
     ifscNumber: '',
     bankName: '',
   },
@@ -213,6 +215,17 @@ export const bankAccountConstraints = {
     format: {
       pattern: "^\\d+$",
       message: "^Invalid account number"
+    }
+  },
+  cAccountNumber: {
+    length: {
+      minimum: 9,
+      maximum: 20,
+      message: '^Account number does not match',
+    },
+    format: {
+      pattern: "^\\d+$",
+      message: "^Account number does not match"
     }
   },
   ifscNumber: {
