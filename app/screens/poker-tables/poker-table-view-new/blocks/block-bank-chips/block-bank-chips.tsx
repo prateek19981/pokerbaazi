@@ -339,7 +339,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
   const totalPotAmount = useSharedValue<number>(0)
   const totalPotOpacity = useSharedValue<number>(0)
-  const totalPotBump = useSharedValue<number>(0)
   const collectProgress = useSharedValue<number>(0)
 
   const { current: winChips } = useRef<BlockBankWinRef[]>([])
@@ -352,11 +351,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     const noAmount = amount === '0' || amount === '0BB'
     const opacity = (hidePot || noAmount) ? 0 : 1
 
-    if (totalPotAmount.value !== amount && totalPotOpacity.value === 1 && opacity === 1) {
-      totalPotBump.value = 0
-      await animateTiming(totalPotBump, 1, animate && { duration: 150 })
-    }
-
     if (totalPotAmount.value !== amount && opacity === 1) {
       totalPotAmount.value = amount
     }
@@ -368,12 +362,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }
 
   const totalPotStyle = useAnimatedStyle(() => {
-    const scale = interpolate(totalPotBump.value, [0, 0.5, 1], [1, 1.2, 1])
     return {
       opacity: totalPotOpacity.value,
-      transform: [
-        { scale }
-      ]
     }
   }, [])
 
