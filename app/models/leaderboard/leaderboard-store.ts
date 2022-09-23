@@ -9,8 +9,8 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
-// Leaderboard cache interval of 15 mins
-const CACHE_AGE = 15 * 60 * 1000
+// Leaderboard cache interval of 10 mins
+const CACHE_AGE = 10 * 60 * 1000
 
 export const LeaderboardModel = types
   .model('Leaderboard', {
@@ -251,13 +251,13 @@ export const LeaderboardModel = types
       }
     }),
 
-    fetchTableLeaderBoardData: flow (function*(table, gameBigBlind) {
+    fetchTableLeaderBoardData: flow (function*(table, gameBigBlind, ignoreCache = true) {
       let data = yield self.fetchLeaderboardForTable(table?.gameId, gameBigBlind)
       if (data?.groupId) {
         const { groupId } = data
         const gameType = LeaderboardGameType.CashLeaderboard
         const cachedData = self.leaderboardCache[`${gameType}-${table?.gameId}-${gameBigBlind}`]
-        if (cachedData) {
+        if (cachedData && !ignoreCache) {
           if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
             return cachedData.response
           }
