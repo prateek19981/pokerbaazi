@@ -37,9 +37,11 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const { kycInfo, account } = store.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
 
+  const cAccountNumberRef = useRef(null)
   const ifscNumberRef = useRef(null)
   const bankNameRef = useRef(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [confirmAccountError, setConfirmAccountError] = useState('')
   const [formState, dispatch] = useReducer(formReducer, bankAccountDefaultForm)
 
   useEffect(() => {
@@ -56,12 +58,13 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       bankAccountConstraints,
       {
         accountNumber: formState.inputValues.accountNumber,
+        cAccountNumber: formState.inputValues.cAccountNumber,
         ifscNumber: formState.inputValues.ifscNumber,
         bankName: formState.inputValues.bankName
       }
     )
 
-    if (errors && (errors.accountNumber || errors.ifscNumber || errors.bankName)) {
+    if (errors && (errors.accountNumber || errors.cAccountNumber || errors.ifscNumber || errors.bankName)) {
       for (const error in errors) {
         dispatch({ value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
       }
@@ -195,6 +198,16 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
   }
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setConfirmAccountError(formState.inputValues.accountNumber && formState.inputValues.cAccountNumber && formState.inputValues.accountNumber !== formState.inputValues.cAccountNumber ? 'Account number does not match' : '')
+    }, 2000)
+
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [formState.inputValues.accountNumber, formState.inputValues.cAccountNumber])
+
   const SuccessScreen = () => {
     return (
       <SuccessInfo
@@ -211,6 +224,8 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const disableSubmit = () => {
     let flag =
       !formState.inputValues.accountNumber ||
+      !formState.inputValues.cAccountNumber ||
+      (formState.inputValues.accountNumber !== formState.inputValues.cAccountNumber) ||
       !formState.inputValues.ifscNumber ||
       !formState.inputValues.bankName ||
       isLoading
@@ -242,11 +257,24 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 onChangeText={textChangeHandler.bind(null, 'accountNumber')}
                 isError={formState.inputValidities.accountNumber}
                 errorText={formState.inputValidities.accountNumber}
+                onSubmitEditing={() => cAccountNumberRef.current && cAccountNumberRef.current.focus()}
+                editable={!isLoading}
+                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+                maxLength={20}
+              />
+
+              <BetterInput
+                placeholder={'Confirm Account Number'}
+                value={formState.inputValues.cAccountNumber}
+                returnKeyType={'next'}
+                onChangeText={textChangeHandler.bind(null, 'cAccountNumber')}
+                isError={confirmAccountError || formState.inputValidities.cAccountNumber}
+                errorText={confirmAccountError || formState.inputValidities.cAccountNumber}
+                ref={cAccountNumberRef}
                 onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
                 editable={!isLoading}
                 keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
                 maxLength={20}
-                // autoFocus={true}
               />
 
               <BetterInput
