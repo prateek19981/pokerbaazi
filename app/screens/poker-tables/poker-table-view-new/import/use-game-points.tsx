@@ -120,6 +120,13 @@ export enum SeatShiftAnimationType {
   Combined = 'combined',
 }
 
+export enum SeatShiftAnimationTypeDuration {
+  Standard = 400,
+  Orbiting = 450,
+  Centered = 400,
+  Combined = 500,
+}
+
 export class PlayerPoints {
 
   private _initialized = false
@@ -239,7 +246,7 @@ export class PlayerPoints {
 
         await new Promise((resolve, reject) => {
           this.emergenceTimeline.value = withTiming(0, {
-            duration: 750,
+            duration: SeatShiftAnimationTypeDuration.Standard,
             easing: Easing.in(Easing.cubic)
           }, function(finished) {
             runOnJS(finished ? resolve : reject)()
@@ -265,7 +272,7 @@ export class PlayerPoints {
           seatShiftTarget.value = seatShiftTargetValue
           seatShiftTimeline.value = 0
           seatShiftTimeline.value = withTiming(1, {
-            duration: 1500,
+            duration: SeatShiftAnimationTypeDuration.Orbiting,
             easing: Easing.inOut(Easing.cubic)
           }, function(finished) {
             if (finished) {
@@ -280,7 +287,7 @@ export class PlayerPoints {
 
         await new Promise((resolve, reject) => {
           this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(0, {
-            duration: 750,
+            duration: SeatShiftAnimationTypeDuration.Centered,
             easing: Easing.in(Easing.cubic)
           }, function(finished) {
             runOnJS(finished ? resolve : reject)()
@@ -308,7 +315,7 @@ export class PlayerPoints {
         await Promise.all([
           new Promise((resolve, reject) => {
             this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(0, {
-              duration: 750,
+              duration: SeatShiftAnimationTypeDuration.Combined,
               easing: Easing.in(Easing.cubic)
             }, function(finished) {
               runOnJS(finished ? resolve : reject)()
