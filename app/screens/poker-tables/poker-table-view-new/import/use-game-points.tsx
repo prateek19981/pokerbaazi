@@ -122,7 +122,7 @@ export enum SeatShiftAnimationType {
 
 export enum SeatShiftAnimationTypeDuration {
   Standard = 400,
-  Orbiting = 500,
+  Orbiting = 650,
   Centered = 400,
   Combined = 500,
 }
