@@ -66,6 +66,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   [[Branch getInstance] setRequestMetadataKey:@"$clevertap_attribution_id" value:[[CleverTap sharedInstance] profileGetCleverTapAttributionIdentifier]];
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   [CleverTap autoIntegrate];
+  [CleverTap setDebugLevel:CleverTapLogDebug];
   [super application:application didFinishLaunchingWithOptions:launchOptions];
 
   // App splash screen handling.

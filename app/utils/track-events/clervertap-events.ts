@@ -3,6 +3,7 @@ import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { trackCustomEventFirebase } from './firebase-events'
+import { NativeModules } from 'react-native'
 
 export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
   const onBoardData: any = {
@@ -15,6 +16,12 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   }
 
   CleverTap.onUserLogin(onBoardData)
+  console.log('Sign in data: ', onBoardData)
+  console.log(NativeModules.CTNativeDisplayModule)
+  const data = await NativeModules.CTNativeDisplayModule.getCTDisplayUnits()
+  console.log('Native data is: ', data)
+  console.log(data, 'Not hello')
+
 }
 
 export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true) => {
