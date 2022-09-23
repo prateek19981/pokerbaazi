@@ -152,23 +152,23 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
               break
 
             case CardOpenAnimationType.Turn:
+              await cardRef.setShadow(1, false)
               await Promise.all([
-                cardRef.setShadow(1, false),
                 cardRef.setFlip(true, false),
-                cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_MOVE * 0.8 }),
-                cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_MOVE * 0.8 }),
+                cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_MOVE })
               ])
               await Promise.all([
-                cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_OPEN }),
-                cardRef.setScale(1.20, { duration: DURATION.OPEN_CARDS_OPEN })
+                cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_OPEN * 0.5 }),
+                cardRef.setScale(1.20, { duration: DURATION.OPEN_CARDS_OPEN * 0.5 })
               ])
-
-              await cardRef.setVisibility(false, { duration: DURATION.OPEN_CARDS_FLIP }, BlockCardVisibilityAnimationType.Left)
-              await cardRef.setFlip(false, false)
-              await cardRef.setShadow(0.5, false)
-              await cardRef.setScale(1, false)
-              await cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_FLIP }, BlockCardVisibilityAnimationType.Right)
-
+              await cardRef.setFlip(false, { duration: DURATION.OPEN_CARDS_OPEN })
+              await Promise.all([
+                cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_OPEN * 0.5 }),
+                cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_OPEN * 0.5 })
+              ])
               break
           }
 
