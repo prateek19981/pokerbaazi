@@ -114,22 +114,9 @@
     <activity
       android:name="in.juspay.hypersdk.core.CustomtabResult"
       android:exported="true"
-      tools:node="merge" 
+      tools:node="merge"
     />
 
-		<activity-alias
-			android:name="com.baazigames.pokerbaazi.MainActivityAlias"
-			android:enabled="false"
-			android:exported="true"
-      android:icon="@mipmap/newlogo"
-      android:roundIcon="@mipmap/newlogo"
-      android:targetActivity=".MainActivity"
-    >
-			<intent-filter>
-				<action android:name="android.intent.action.MAIN" />
-				<category android:name="android.intent.category.LAUNCHER" />
-			</intent-filter>
-		</activity-alias>
     <activity
       android:name="com.zoontek.rnbootsplash.RNBootSplashActivity"
       android:exported="true"
