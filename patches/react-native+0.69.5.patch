@@ -1,8 +1,8 @@
 diff --git a/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js b/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
-index 9530e09..f55fced 100644
+index c829d3e..779ef0f 100644
 --- a/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
 +++ b/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
-@@ -105,11 +105,21 @@ class AnimatedValue extends AnimatedWithChildren {
+@@ -98,11 +98,21 @@ class AnimatedValue extends AnimatedWithChildren {
    }
  
    __detach() {
@@ -118,10 +118,10 @@ index 0000000..361f5fb
 +export RCT_METRO_PORT=8081
 diff --git a/node_modules/react-native/sdks/hermes/hermes-engine.podspec b/node_modules/react-native/sdks/hermes/hermes-engine.podspec
 new file mode 100644
-index 0000000..8d331e0
+index 0000000..f21488b
 --- /dev/null
 +++ b/node_modules/react-native/sdks/hermes/hermes-engine.podspec
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,81 @@
 +# Copyright (c) Meta Platforms, Inc. and affiliates.
 +#
 +# This source code is licensed under the MIT license found in the
@@ -146,10 +146,7 @@ index 0000000..8d331e0
 +source = {}
 +git = "https://github.com/facebook/hermes.git"
 +
-+if ENV.has_key?('HERMES_ENGINE_TARBALL_PATH')
-+  Pod::UI.puts '[Hermes] Using pre-built Hermes binaries from local path.' if Object.const_defined?("Pod::UI")
-+  source[:http] = "file://#{ENV['HERMES_ENGINE_TARBALL_PATH']}"
-+elsif version == '1000.0.0'
++if version == '1000.0.0'
 +  Pod::UI.puts '[Hermes] Hermes needs to be compiled, installing hermes-engine may take a while...'.yellow if Object.const_defined?("Pod::UI")
 +  source[:git] = git
 +  source[:commit] = `git ls-remote https://github.com/facebook/hermes main | cut -f 1`.strip
@@ -177,7 +174,7 @@ index 0000000..8d331e0
 +  spec.license     = package["license"]
 +  spec.author      = "Facebook"
 +  spec.source      = source
-+  spec.platforms   = { :osx => "10.13", :ios => "12.4" }
++  spec.platforms   = { :osx => "10.13", :ios => "11.0" }
 +
 +  spec.preserve_paths      = ["destroot/bin/*"].concat(HermesHelper::BUILD_TYPE == :debug ? ["**/*.{h,c,cpp}"] : [])
 +  spec.source_files        = "destroot/include/**/*.h"
