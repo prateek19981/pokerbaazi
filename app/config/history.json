@@ -1,5 +1,16 @@
 [
   {
+    "time": "2022-09-26T06:34:56.689Z",
+    "version": "2.2.389+staging-prod.hard",
+    "changes": [
+      "Fixed Throwables & Emoticons",
+      "Fixed Android crash",
+      "Changed turn & river card animation"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.389.apk"
+  },
+  {
     "time": "2022-09-25T08:10:18.230Z",
     "version": "2.2.388+staging-prod.hard",
     "changes": [
