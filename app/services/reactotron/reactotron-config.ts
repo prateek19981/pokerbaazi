@@ -5,6 +5,8 @@ export interface ReactotronConfig {
   host?: string
   /** Should we use async storage */
   useAsyncStorage?: boolean
+  /** Should we use MST store */
+  useMSTStore?: boolean
   /** Should we clear Reactotron when load? */
   clearOnLoad?: boolean
   /** Root state logging. */
@@ -23,6 +25,7 @@ export const DEFAULT_REACTOTRON_CONFIG: ReactotronConfig = {
   clearOnLoad: true,
   host: 'localhost',
   useAsyncStorage: true,
+  useMSTStore: false,
   state: {
     initial: true,
     snapshots: false,

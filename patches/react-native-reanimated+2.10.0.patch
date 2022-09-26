@@ -1,8 +1,8 @@
 diff --git a/node_modules/react-native-reanimated/RNReanimated.podspec b/node_modules/react-native-reanimated/RNReanimated.podspec
-index 33ea1c6..d560304 100644
+index d53cb12..13b024d 100644
 --- a/node_modules/react-native-reanimated/RNReanimated.podspec
 +++ b/node_modules/react-native-reanimated/RNReanimated.podspec
-@@ -79,7 +79,7 @@ Pod::Spec.new do |s|
+@@ -94,7 +94,7 @@ Pod::Spec.new do |s|
    }
    s.compiler_flags = folly_compiler_flags + ' ' + boost_compiler_flags
    s.xcconfig               = {
@@ -11,7 +11,7 @@ index 33ea1c6..d560304 100644
      "HEADER_SEARCH_PATHS" => "\"$(PODS_ROOT)/boost\" \"$(PODS_ROOT)/boost-for-react-native\" \"$(PODS_ROOT)/glog\" \"$(PODS_ROOT)/#{folly_prefix}Folly\" \"${PODS_ROOT}/Headers/Public/React-hermes\" \"${PODS_ROOT}/Headers/Public/hermes-engine\"",
                                 "OTHER_CFLAGS" => "$(inherited)" + " " + folly_flags  }
  
-@@ -122,4 +122,3 @@ Pod::Spec.new do |s|
+@@ -141,4 +141,3 @@ Pod::Spec.new do |s|
    s.dependency "#{folly_prefix}Folly"
  
  end

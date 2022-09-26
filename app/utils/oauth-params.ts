@@ -1,7 +1,7 @@
 import { PixelRatio } from 'react-native'
 import { getBuildVersion, getPackVersion } from './version'
 import { Device } from '@baazi-games/rn-utils-device'
-import RNAdvertisingId from 'react-native-advertising-id'
+import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
 import { Sentry } from '../services/sentry'
 import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
@@ -59,8 +59,8 @@ const getDeviceId = (): string => {
 
 const getDeviceAdId = async () => {
   try {
-    const getAdvertisingId = await RNAdvertisingId.getAdvertisingId()
-    return getAdvertisingId?.advertisingId || "NOT_FOUND"
+    const response = await ReactNativeIdfaAaid.getAdvertisingInfo()
+    return response.id || "NOT_FOUND"
   } catch (e) {
     return "NOT_FOUND"
   }

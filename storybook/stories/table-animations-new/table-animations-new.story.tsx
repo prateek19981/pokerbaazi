@@ -1018,7 +1018,7 @@ export const NewTableAnimationStory = () => {
   const TimingUseCase = () => {
 
     const timing = (userPositionId = Math.round(Math.random() * 7)) => async () => {
-      const seconds = 5000
+      const seconds = 10000
       await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds, () => {})
     }
 
@@ -1353,6 +1353,7 @@ export const NewTableAnimationStory = () => {
         <View style={styles.Buttons}>
           <ScrollView>
             <BankUseCase/>
+            <TimingUseCase/>
             <DealCardsUseCase/>
             <OpenCardsUseCase/>
             <ResetUseCase/>
@@ -1362,7 +1363,6 @@ export const NewTableAnimationStory = () => {
             <CardsHandStrengthUseCase/>
             <PlayerHandStrengthUseCase/>
             <WinnerUseCase/>
-            <TimingUseCase/>
             <RitUseCase/>
             <SeatsSpinUseCase/>
             <EmojiUseCase/>
