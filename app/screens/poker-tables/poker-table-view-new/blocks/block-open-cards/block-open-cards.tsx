@@ -162,15 +162,15 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
                 cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
                 cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_MOVE })
               ])
-              await Promise.all([
-                cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
-                cardRef.setScale(1.20, { duration: DURATION.OPEN_CARDS_TURN_DROP })
-              ])
+              // await Promise.all([
+              //   cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
+              //   cardRef.setScale(1.20, { duration: DURATION.OPEN_CARDS_TURN_DROP })
+              // ])
               await cardRef.setFlip(false, { duration: DURATION.OPEN_CARDS_TURN_FLIP })
-              await Promise.all([
-                cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
-                cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_DROP })
-              ])
+              // await Promise.all([
+              //   cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
+              //   cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_DROP })
+              // ])
               break
           }
 
