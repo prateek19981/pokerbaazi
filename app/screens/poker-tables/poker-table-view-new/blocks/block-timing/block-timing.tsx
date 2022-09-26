@@ -113,6 +113,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       visibility.value = 0
       tickCallback.current = callback
 
+      lottieRef.current?.reset()
       lottieRef.current?.setNativeProps({
         speed: Math.round(TIMER_LOTTIE_SPEED / milliseconds)
       })
