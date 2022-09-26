@@ -165,6 +165,8 @@ export class Reactotron {
       },
     }
 
+    Tron.setAsyncStorageHandler(this.asyncStorage)
+
   }
 
   private setupMSTStore(rootStore) {
@@ -226,13 +228,12 @@ export class Reactotron {
         name: this.config.name || require('../../../package.json').name,
         host: this.config.host,
       }
-      this.setupMSTStore(rootStore)
-      this.setUpAsyncStorage()
+      this.config.useMSTStore && this.setupMSTStore(rootStore)
+      this.config.useAsyncStorage && this.setUpAsyncStorage()
       this.setupCommands()
       // configure reactotron
       Tron
         .configure(config)
-        .setAsyncStorageHandler(this.asyncStorage)
         .useReactNative({})
         .connect()
 
