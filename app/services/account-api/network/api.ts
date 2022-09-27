@@ -149,6 +149,7 @@ import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
 import { GetUserJoinedRoomsOld } from '../api-invokes/get-user-joined-rooms-old'
+import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments'
 
 /**
  * Manages all requests to the API.
@@ -778,8 +779,8 @@ export class Api {
   /**
    * Get App Configs
    */
-  static async getAppConfig() {
-    return new GetAppConfig().invoke()
+  static async getAppConfig(baseUrl) {
+    return new GetAppConfig().invoke(baseUrl)
   }
 
   /**
@@ -1211,5 +1212,12 @@ export class Api {
    */
   static async getCoinsEnquiryFiltersList() {
     return new GetCoinsEnquiryFiltersList().invoke()
+  }
+
+  /**
+   * get user display segments
+   */
+  static async getUserDisplaySegments() {
+    return new GetUserDisplaySegments().invoke()
   }
 }

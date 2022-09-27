@@ -26,7 +26,7 @@ interface UpdateChangeLogProps {
   ref: any
 }
 
-const enableUpdates = !Device.isDebug
+const enableUpdates = false
 
 const update = new Updater({
   version: config.VERSION_ROW,
