@@ -17,6 +17,7 @@ import { DebugItems } from './components/debug-items'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
+import { ProfileDrawerTile } from '../../screens/personalised-targets/components/profile-drawer-tile'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -76,18 +77,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
       <ScrollView showsVerticalScrollIndicator={false} {...props}>
 
-            <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={() => onPressNavigateToScreen('TargetSummary', { goBackRoute: null })}>
-              <CustomImageBackground source={images['image_personalised_target']} resizeMode={'contain'} style={styles.PersonalisedTileBackground} >
-                <View style={styles.TargetIconContainer}>
-                  <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetIcon}/>
-                </View>
-               <View>
-                 <Text style={styles.HeaderText}>CHECK ALL YOUR TARGETS</Text>
-                 <Text style={styles.DescriptionText}>Earn Coins and Win Prize</Text>
-               </View>
-                  <CustomImage source={images['image_right_arrow_icon']} style={styles.RightArrowIcon}/>
-              </CustomImageBackground>
-            </CustomTouchableOpacity>
+            <ProfileDrawerTile />
 
         <CustomTouchableOpacity style={styles.Button} onPress={() => {
           onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })

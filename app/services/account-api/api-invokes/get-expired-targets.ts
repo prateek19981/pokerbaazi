@@ -16,20 +16,21 @@ export class GetExpiredTargets implements BaseApiHandler {
 
   /** func to transform api response */
   transformResponse = ({ response }) => {
-    const { list = [] } = response.data
-
-    const expiredTargets = list.map((target) => {
-      const {
-        target_id: targetId,
-        expire_on: expireOn,
-        total_coins_earned: totalCoinsEarned,
-        total_claimed_prize_amount: totalClaimedPrizeAmount
-      } = target
-      return {
-        targetId, expireOn, totalClaimedPrizeAmount, totalCoinsEarned
+    const { list: expiredTargets } = response.data
+    let resultantObject = {}
+    if (expiredTargets) {
+      resultantObject = {
+        expiredTargetsList: expiredTargets.map((target) => {
+          return {
+            targetId: target.target_id,
+            expireOn: target.expire_on,
+            totalCoinsEarned: target.total_coins_earned,
+            totalClaimedPrizeAmount: target.total_claimed_prize_amount
+          }
+        }),
+        totalRecords: response.data.total_records
       }
-    })
-
-    return { expiredTargets }
+    }
+    return resultantObject
   }
 }

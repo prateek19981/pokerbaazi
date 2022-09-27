@@ -1,19 +1,18 @@
 import React from 'react'
 import { Text, View } from 'react-native'
-
 import { CustomImageBackground, CustomImage } from '@components'
-import { colors, fonts } from '@theme'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import { styles } from './expired-target-items.styles'
+import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 
 type ExpiredTargetProps = {
-    expireOn: string,
+  expireOn: string,
   totalCoinsEarned: number,
   totalPrizeClaimed: number
 }
 
 export const ExpiredTargetItem = (props: ExpiredTargetProps) => {
-  const { expireOn, totalCoinsEarned, totalPrizeClaimed } = props
+  const { expireOn = '', totalCoinsEarned = 0, totalPrizeClaimed = 0 } = props
   return (
         <View style={styles.Container}>
             <View style={styles.TopView}>
@@ -30,7 +29,7 @@ export const ExpiredTargetItem = (props: ExpiredTargetProps) => {
                     <View style={styles.InfoContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                         <Text style={styles.MoneyEarned}>
-                            ₹{`${Math.round(totalPrizeClaimed)}`}
+                            ₹{`${addCommasToNumber(fixedToDecimal(totalPrizeClaimed, 2, true))}`}
                         </Text>
                     </View>
                 </CustomImageBackground>
@@ -39,7 +38,7 @@ export const ExpiredTargetItem = (props: ExpiredTargetProps) => {
                 <CustomImageBackground source={images['expired_bg_overlay']} style={styles.ExpiredBackgroundOverlay} >
                     <View style={styles.BottomInfoContainer}>
                         <Text style={styles.CoinText}>
-                            Coins Earned: <Text style={styles.InnerCoinText}>{`${Math.round(totalCoinsEarned)}`}</Text>
+                            Coins Earned: <Text style={styles.InnerCoinText}>{`${addCommasToNumber(fixedToDecimal(totalCoinsEarned, 2, true))}`}</Text>
                         </Text>
                         <Text style={styles.ExpiryDateText}>
                             Expired: <Text style={styles.InnerDateText}>{`${expireOn}`}</Text>

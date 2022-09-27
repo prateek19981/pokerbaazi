@@ -1,5 +1,13 @@
 import { DATE_FORMAT, formatDate } from "@baazi-games/js-common-utils"
-import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT, DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT, SNACKBAR_STATUS } from "@constants"
+import {
+  CLAIMS_INITIAL_PAGE_NUM,
+  CLAIMS_LIMIT,
+  DETAILS_INITIAL_PAGE_NUM,
+  DETAILS_LIMIT,
+  INITIAL_PAGE_NUM,
+  RECORD_LIMIT,
+  SNACKBAR_STATUS,
+} from '@constants'
 import { Api } from "@services"
 import { flow, types } from "mobx-state-tree"
 import { withRootStore } from "../extensions/with-root-store"
@@ -185,14 +193,22 @@ export const PersonalisedTargetModel = types
         })
       }
     })
-    const fetchExpiredTargets = flow(function* (limit: number, offset: number) {
+    const fetchExpiredTargets = flow(function* (pageNum?: number) {
       try {
-        const params: any = {
-          limit,
-          offset
-        }
+        const params: any = [
+          { key: 'limit', value: RECORD_LIMIT },
+          { key: 'offset', value: pageNum }
+        ]
         const data = yield Api.getExpiredTargets(params)
-        self.expiredTargets = data.msg.expiredTargets
+        const { expiredTargetsList, totalRecords } = data.msg
+        let updatedList = []
+        if (pageNum === INITIAL_PAGE_NUM) {
+          updatedList = expiredTargetsList
+        } else {
+          updatedList = [...self.expiredTargets, ...expiredTargetsList]
+        }
+        self.expiredTargets = updatedList
+        self.totalRecords = totalRecords
         return data.msg
       }
       catch (error) {

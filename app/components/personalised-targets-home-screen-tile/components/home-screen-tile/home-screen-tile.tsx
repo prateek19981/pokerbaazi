@@ -1,7 +1,6 @@
-import React, { useRef, useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-
 import { useTheme } from '@theme'
 import { makeStyles } from './home-screen-tile.styles'
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity } from '@components'
@@ -37,29 +36,8 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   const [prizeList, setPrizeList] = useState([])
 
   const navigateToRoute = () => {
-    navigation.navigate('TargetDetails', {targetId} )
+    navigation.navigate('TargetDetails', { targetId })
   }
-
-  const getHomeTileData = () => {
-    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
-    const getNextMilestoneData: any = totalEligibleCoins ? milestones.find(item => item.coins > totalEligibleCoins) || milestones[milestones.length - 1] : milestones?.[0] || null
-    if (getNextMilestoneData?.coins >= 0) {
-      const { coins = 0, prizes = {} } = getNextMilestoneData
-      tempMilestoneProgress =coins ? (100 * totalEligibleCoins)/coins : 0
-      tempCoinsLeftToEarn = coins - totalEligibleCoins
-      tempPrizes = prizes['type'] ? [prizes] : Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
-    }
-    setPercentageCompleted(Math.round(tempMilestoneProgress < 100 ? tempMilestoneProgress : 100))
-    setCoinsToEarn(tempCoinsLeftToEarn)
-    setPrizeList(tempPrizes)
-  }
-
-  useEffect(() => {
-    if (totalCoinsConsumed >= 0 && totalCoinsEarned >= 0) {
-      getHomeTileData()
-    }
-  }, [targetData])
-
   const getHomeTileData = () => {
     let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
     const getNextMilestoneData = totalEligibleCoins >= 0 ? activeMilestone || milestones[milestones.length - 1] : null

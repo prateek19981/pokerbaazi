@@ -5,6 +5,7 @@ import { makeStyles } from './all-tickets.styles'
 import { ScreenHeader, LoadProgress, GenericErrorLottie } from '@components'
 import { TicketStub } from './components/ticket-stub'
 import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
+import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -21,7 +22,6 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
   const [isLoadingFromBottom, setisLoadingFromBottom] = useState(false)
 
   const screenId = 'AllTickets'
-  const { tickets = {} } = personalisedTargetTickets
 
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -29,14 +29,14 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await store.UserTicketsStore.getPersonalisedTargetTickets(screenId, 'past', 'personalized_target')
+      await getPersonalisedTargetTickets(screenId, 'past', 'personalized_target', INITIAL_PAGE_NUM)
       setIsLoading(false)
     })()
   }, [])
 
   const onRefresh = async () => {
     setIsRefreshing(true)
-    await store.UserTicketsStore.getPersonalisedTargetTickets(screenId, 'past', 'personalized_target', 0)
+    await store.UserTicketsStore.getPersonalisedTargetTickets(screenId, 'past', 'personalized_target', INITIAL_PAGE_NUM)
     setIsRefreshing(false)
   }
 
@@ -63,24 +63,24 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
   )
 
   const renderItem = ({ item }) => (
-      <Item name={item.name}
-        ticketDate={formatDate(item.startDate, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}/>
+    <Item name={item.name}
+      ticketDate={formatDate(item.startDate, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}/>
   )
   return (
-          <View style={styles.Container}>
-            <ScreenHeader title={'All Tickets'}
-              containerStyle={styles.HeaderStyle}
-              titleColor={colors.headerTitleColor}
-              isModal={false}
-            />
-            {isLoading
-              ? <LoadProgress visible={true}/>
-              : (
-            <View style={styles.FlatListContainer}>
-              {
-                tickets?.length ?
-                  <FlatList
-                  data={tickets}
+    <View style={styles.Container}>
+      <ScreenHeader title={'All Tickets'}
+        containerStyle={styles.HeaderStyle}
+        titleColor={colors.headerTitleColor}
+        isModal={false}
+      />
+      {isLoading
+        ? <LoadProgress visible={true}/>
+        : (
+          <View style={styles.FlatListContainer}>
+            {
+              personalisedTargetTickets?.length
+                ? <FlatList
+                  data={personalisedTargetTickets}
                   renderItem={renderItem}
                   keyExtractor={(item, index) => `RenderItem${index}`}
                   showsVerticalScrollIndicator={false}
@@ -93,15 +93,14 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
                   onEndReachedThreshold={0.5}
                   ListFooterComponent={listFooterComponent}
                 />
-                :
-                <GenericErrorLottie
+                : <GenericErrorLottie
                   detail={translate(`emptyStateMessages.noTicketsFound`)}
                   lottieSource={images['image_no_results']}
                   isLottie={false}
                   isImage={true}
                 />
-              }
-            </View>)}
-          </View>
+            }
+          </View>)}
+    </View>
   )
 }

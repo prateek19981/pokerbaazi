@@ -42,4 +42,5 @@ export const targetInitialData = {
   isLoadingUserTargetSumary: true,
   expiredTargets: [],
   totalDetails: 0,
+  totalRecords: 0
 }

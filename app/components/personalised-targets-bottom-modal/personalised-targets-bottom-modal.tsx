@@ -1,10 +1,9 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { View, Text } from 'react-native'
 import { makeStyles } from './personalised-targets-bottom-modal.styles'
 import { useTheme } from '@theme'
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
 import {
-  cooldownDaysCalculator,
   FlatList,
   images,
 } from '@utils'
@@ -36,7 +35,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
 
   const renderItem = ({ item }) => {
     switch (item.type) {
-      case 'tournament':
+      case PRIZE_TYPES.TOURNAMENT:
         return (
           <View style={styles.TargetViewTicket}>
             <CustomImage
@@ -47,25 +46,31 @@ export const PersonalisedTargetsBottomModal = observer(() => {
             <Text numberOfLines={1} style={styles.TargetText}>{`ticket: ${item.value}`}</Text>
           </View>
         )
-      case 'rcc':
+      case PRIZE_TYPES.RCC:
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value)} real cash commission`}</Text>
+            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value)} `}
+              <Text numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcc")}</Text>
+            </Text>
           </View>
         )
-      case 'rcb':
+      case PRIZE_TYPES.RCB:
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value)} real cash bonus`}</Text>
+            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value)} `}
+              <Text numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcb")}</Text>
+            </Text>
           </View>
         )
-      case 'commission':
+      case PRIZE_TYPES.COMMISSION:
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value)} commission`}</Text>
+            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value)} `}
+              <Text numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.commission")}</Text>
+            </Text>
           </View>
         )
       default:

@@ -6,7 +6,7 @@ import { getQueryString } from '@utils'
 
 export class GetPersonalisedTargetTickets implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch user notifications
+   * Function to invoke GET API to fetch user personalised targets tickets
    */
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
@@ -33,7 +33,8 @@ export class GetPersonalisedTargetTickets implements BaseApiHandler {
             name: ticket.name,
             startDate: ticket.start_date,
           }
-        })
+        }),
+        totalRecords: response.data.total_records
       }
     }
     return resultantObject

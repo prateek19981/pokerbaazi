@@ -2,7 +2,7 @@ import React from 'react'
 import { View, Text } from 'react-native'
 import { useTheme } from '@theme'
 import { makeStyles } from './ticket-stub.styles'
-import { CustomImage, CustomImageBackground, Divider } from '@components'
+import { CustomImage, CustomImageBackground } from '@components'
 import { images } from '@utils'
 
 type TicketStubProps = {

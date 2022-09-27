@@ -159,7 +159,7 @@ export class GetProfileDetails implements BaseApiHandler {
             isSeen: target.is_seen,
             totalCoinsEarned: target.total_coins_earned,
             totalCoinsConsumed: target.total_coins_consumed,
-            totalEligibleCoins: Math.round(target.total_coins_earned - target.total_coins_consumed),
+            totalEligibleCoins: (target.total_coins_earned - target.total_coins_consumed),
             prizes: target?.milestones.reduce((prizes, current) => {
               const { rcb = 0, rcc = 0, tournament = '', commission = 0, tournament_start_date: tournamentStartDate = '' } = current.prizes
               rcb && prizes.push({ type: 'rcb', value: rcb })
