@@ -117,7 +117,8 @@ export enum ROOM_JOIN_ERROR {
 
 export enum TOURNEY_TYPE {
   CASH = 6,
-  ZOOM = 13
+  ZOOM = 13,
+  ALL_IN = 14,
 }
 
 export const GAME_TYPES = {
@@ -131,5 +132,6 @@ export const API_GAME_TYPES = {
   CASH: 'cash',
   TOURNAMENT: 'tournament',
   OFC: 'ofc',
-  ZOOM: 'zoompoker'
+  ZOOM: 'zoompoker',
+  ALL_IN: 'zoompoker',
 }
