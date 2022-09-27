@@ -751,7 +751,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         const meta = metadata[user.seatId]
         if (meta) {
           meta.setBalance(user.stake)
-          if (meta.status.statusName !== user.state) {
+          if (['muck', 'sitOut'].includes(user.state)) {
             status(time, user.seatId, user.state)
           }
         }

@@ -306,6 +306,7 @@ const PokerModalStatsComponent = memo(
                   <ChartSection
                     headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}%`)}
                     chartData={flopSeenData}
+                    numberOfPlayedHands={numberOfPlayedHands}
                   />
                 }
                 <ChartSection

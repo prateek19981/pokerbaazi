@@ -139,7 +139,7 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
     <View style={styles.ImageBgContentContainer}>
       <Image resizeMode={'contain'} source={images.image_leaderboard_daily_winnings_banner} style={styles.WinningHeaderIcon} />
       <View style={styles.WinningTitleContainer}>
-        <CustomText style={styles.TitleText}>LB Winnings Today</CustomText>
+        <CustomText style={styles.TitleText}>Winnings Today</CustomText>
         <CustomText style={styles.WinningSubTitleText}>Click here and view all winnings</CustomText>
       </View>
       <View style={styles.DailyEarningsContainer}>

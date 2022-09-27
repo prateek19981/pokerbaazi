@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity, IconHeader, LoadProgress, TinyCarousel } from '@components'
+import { LoadProgress, TinyCarousel } from '@components'
 import { useStores } from '@models'
 import { LeaderboardGameType } from '@constants'
 import { useTheme } from '@theme'
@@ -10,7 +10,7 @@ import { useTheme } from '@theme'
 import { LeaderboardTournamentList } from '../components/leaderboard-tournament-list'
 
 import { makeStyles } from './tournament-leaderboard-tab.styles'
-import { useNavigation } from '@react-navigation/native'
+import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
 export interface TournamentLeaderboardProps {
   route: {
@@ -24,7 +24,6 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const navigation = useNavigation()
 
   const screenName = props.route.name
 
@@ -52,10 +51,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
             listType={LeaderboardGameType[screenName]} />
         )}
       </View>
-      <CustomTouchableOpacity style={styles.StickyFooterContainer} onPress={() => navigation.navigate('HomeTourney', { goBackRoute: null })}>
-        <CustomText style={styles.StickyFooterText}>Tournaments</CustomText>
-        <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
-      </CustomTouchableOpacity>
+      <FloatingRedirection type={'tournament'}/>
     </View>
   )
 })

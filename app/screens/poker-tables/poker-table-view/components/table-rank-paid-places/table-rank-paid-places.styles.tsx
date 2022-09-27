@@ -21,6 +21,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow3D,
     fontSize: 10,
     fontFamily: fonts.regular,
+    opacity: 0.5,
   },
 
   RankAndTotalPaid: {

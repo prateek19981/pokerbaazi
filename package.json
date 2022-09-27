@@ -1,8 +1,9 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.371+staging-test.soft",
+  "version": "2.2.383+release.hard.force",
   "main": "node_modules/expo/AppEntry.js",
+  "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
     "start": "npm-run-all watchman:clean && npx react-native start --reset-cache",
     "android": "./bin/run.sh android",
@@ -70,7 +71,7 @@
     "expo-keep-awake": "10.2.0",
     "expo-modules-autolinking": "0.10.3",
     "expo-modules-core": "0.11.5",
-    "hyper-sdk-react": "2.1.8",
+    "hyper-sdk-react": "2.0.19",
     "i18n-js": "4.1.1",
     "lodash": "4.17.21",
     "lottie-react-native": "5.1.4",

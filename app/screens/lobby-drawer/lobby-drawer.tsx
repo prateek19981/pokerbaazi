@@ -46,35 +46,37 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
     screen && navigation.navigate(screen, params)
   }).current
 
+  const onAvatarPress = useRef(() => {
+    onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
+    Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.PROFILE_CLICKED, store.AuthStore)
+  }).current
+
   return (
     <View style={styles.Container}>
-      <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={() => {
-        onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
-        Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.PROFILE_CLICKED, store.AuthStore)
-      }}>
-        <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
-        <View style={styles.UserDetails}>
-          <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
-            {userNickname}
-          </CustomText>
-          {
-            isUsernameChangeAllowed
-              ? <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
-                <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
-                  Edit Username
-                </CustomText>
-                <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
-              </CustomTouchableOpacity>
-              : null
-          }
-        </View>
-        <View style={styles.ProfileArrow}>
-          <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
-        </View>
-      </CustomTouchableOpacity>
-
-      <Divider style={styles.Divider} />
-
+      <View style={styles.UserInfoContainer}>
+        <CustomTouchableOpacity style={styles.UserInfoContainerTouchable} onPress={onAvatarPress}>
+          <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+          <View style={styles.UserDetails}>
+            <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
+              {userNickname}
+            </CustomText>
+            {
+              isUsernameChangeAllowed
+                ? <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
+                  <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
+                    Edit Username
+                  </CustomText>
+                  <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
+                </CustomTouchableOpacity>
+                : null
+            }
+          </View>
+          <View style={styles.ProfileArrow}>
+            <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
+          </View>
+        </CustomTouchableOpacity>
+      </View>
+      <Divider />
       <ScrollView showsVerticalScrollIndicator={false} {...props}>
 
             <ProfileDrawerTile />
@@ -222,7 +224,11 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </CustomTouchableOpacity>
         )}
 
-        <DebugItems navigateToScreen={onPressNavigateToScreen} closeDrawer={closeDrawer}/>
+        {
+          Device.isRelease
+            ? null
+            : <DebugItems navigateToScreen={onPressNavigateToScreen} closeDrawer={closeDrawer} />
+        }
 
         <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />

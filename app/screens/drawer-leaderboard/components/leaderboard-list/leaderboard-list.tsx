@@ -50,9 +50,9 @@ const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 const getLeaderboardDetails = (item, isDark) => {
   const currentTime = getDateFromTime(null, DATE_FORMAT.HH_mm_ss)
   const currentDate = getDateInUTC(new Date(), true)
-  const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`))
+  const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`), true)
   const isAfterStartTime = checkIsAfter(currentDate, startDate)
-  const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`))
+  const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`), true)
   const isAfterEndTime = checkIsAfter(currentDate, endDate)
   // Calculating active interval or next interval to be started on the basis of current time
   // for handling multiple interval scenario

@@ -3,22 +3,14 @@ import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CardView,
-  CustomImage,
-  LoadProgress,
-  TinyCarousel,
-  LeaderboardDailyWinnings,
-  CustomText,
-  IconHeader,
-  CustomTouchableOpacity,
-} from '@components'
+import { CardView, CustomImage, CustomText, LeaderboardDailyWinnings, LoadProgress, TinyCarousel } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
-import { GAME_LIST_TYPE, LeaderboardGameType } from '@constants'
+import { LeaderboardGameType } from '@constants'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './cash-leaderboard-tab.styles'
+import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
 interface CashLeaderboardProps {}
 
@@ -95,10 +87,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
               <LeaderboardDailyWinnings type={'leaderboard'}/>
             </View>
             <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
-            <CustomTouchableOpacity style={styles.StickyFooterContainer} onPress={() => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: null, })}>
-              <CustomText style={styles.StickyFooterText}>Cash Games</CustomText>
-              <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
-            </CustomTouchableOpacity>
+            <FloatingRedirection type={'cash'}/>
           </>
         )}
       </View>

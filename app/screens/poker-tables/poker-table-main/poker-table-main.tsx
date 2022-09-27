@@ -96,7 +96,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         {
           text: "Lobby",
           style: "default",
-          onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
+          onPress: () => {
+            const table = store.PokerTables.activeTable
+            const gameState = table?.c?.gameState
+            if (gameState?.isPracticeGame) {
+              navigation.navigate('HomePracticeGames', { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: 'PokerTable' })
+            } else {
+              navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+            }
+          }
         }
       ]
     )
