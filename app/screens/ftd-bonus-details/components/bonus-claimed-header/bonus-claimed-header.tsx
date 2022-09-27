@@ -1,8 +1,10 @@
 import React from 'react'
-import { View, Text, ImageBackground } from 'react-native'
+import { View, ImageBackground } from 'react-native'
+
+import { CustomImage, CustomText } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
+
 import { styles } from './bonus-claimed-header-styles'
-import { CustomImage } from '@components'
 
 type Props = {
   claimedBonus: number
@@ -14,7 +16,7 @@ export const BonusClaimedHeader = (props: Props) => {
     <View style={styles.Container}>
       <ImageBackground source={images['claimed_bg_confetti']} style={styles.BgImage}>
         <CustomImage resizeMode={'contain'} source={images['bonus_claimed_icon']} style={styles.ClaimedImage} />
-        <Text style={styles.ClaimedBonusText}>{convertNumberToCommasKLC(claimedBonus)}</Text>
+        <CustomText style={styles.ClaimedBonusText}>{convertNumberToCommasKLC(claimedBonus)}</CustomText>
         <CustomImage resizeMode={'contain'} source={images['bonus_claimed_text']} style={styles.ClaimedTextImage} />
       </ImageBackground>
     </View>

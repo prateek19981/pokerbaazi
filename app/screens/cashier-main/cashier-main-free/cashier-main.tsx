@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { RefreshControl, ScrollView, Text, View } from 'react-native'
+import { RefreshControl, ScrollView, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+
 import {
   CardView,
   CustomImage,
+  CustomText,
   CustomTouchableOpacity,
   HeaderAddCashButton,
   HowToPlayTile,
@@ -43,7 +45,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
   const initCashierInfo = async () => {
-    await store.CashierStore.getCashierData(screenId, true)
+    await store.CashierStore.getCashierData(true)
   }
 
   useEffect(() => {
@@ -77,21 +79,21 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   }
 
   const onClaimPracticeChipsPress = () => {
-    store.CashierStore.claimPracticeChips(screenId)
+    store.CashierStore.claimPracticeChips()
   }
 
   const CashBalanceSection = () => {
     return (
       <CardView style={styles.CardView}>
         <View>
-          <Text style={styles.TotalBalanceLabel}>Winnings</Text>
+          <CustomText style={styles.TotalBalanceLabel}>Winnings</CustomText>
           <View style={styles.TotalBalanceContainer}>
             <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-            <Text style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</Text>
+            <CustomText style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
           </View>
         </View>
         <CustomTouchableOpacity onPress={onWithdrawPress} style={styles.FreeWithdrawButton}>
-          <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
+          <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
         </CustomTouchableOpacity>
       </CardView>
     )
@@ -101,14 +103,14 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     return (
       <CardView style={styles.OtherBalanceCardView}>
         <View>
-          <Text style={styles.TotalBalanceLabel}>Practice Chips</Text>
+          <CustomText style={styles.TotalBalanceLabel}>Practice Chips</CustomText>
           <View style={styles.TotalBalanceContainer}>
             <CustomImage style={styles.BuyInIcon} source={images['image_chip']} />
-            <Text style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(practiceChips, false, true)}`}</Text>
+            <CustomText style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(practiceChips, false, true)}`}</CustomText>
           </View>
         </View>
         <CustomTouchableOpacity onPress={onClaimPracticeChipsPress} style={styles.FreeWithdrawButton}>
-          <Text style={styles.ButtonText}>{'CLAIM CHIPS'}</Text>
+          <CustomText style={styles.ButtonText}>{'CLAIM CHIPS'}</CustomText>
         </CustomTouchableOpacity>
       </CardView>
     )

@@ -20,7 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 34,
     width: 34,
     position: 'absolute',
-    top: Device.insetTop,
+    top: Device.insetTop || 20,
     left: 22,
     zIndex: 12
   } as ViewStyle,
@@ -28,7 +28,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   WhatAreStats: {
     height: 32,
     position: 'absolute',
-    top: Device.insetTop,
+    top: Device.insetTop || 20,
     right: 16,
     zIndex: 12,
     justifyContent: 'center',

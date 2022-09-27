@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react'
-import { Text, TouchableOpacity } from 'react-native'
+
 import { CleverTapNativeDisplayService } from '@services'
-import { makeStyles } from './clevertap-native-display.styles'
 import { useTheme } from '@theme'
+
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+
+import { makeStyles } from './clevertap-native-display.styles'
 
 export const ClevertapNativeDisplay = () => {
   const { colors, isDark } = useTheme()
@@ -20,7 +23,7 @@ export const ClevertapNativeDisplay = () => {
     getNativeDisplayData()
   }, [])
 
-  return <TouchableOpacity onPress={getNativeDisplayData}>
-    <Text style={styles.HeaderText}>{`Native text: ${nativeKV} `}</Text>
-  </TouchableOpacity>
+  return <CustomTouchableOpacity onPress={getNativeDisplayData}>
+    <CustomText style={styles.HeaderText}>{`Native text: ${nativeKV} `}</CustomText>
+  </CustomTouchableOpacity>
 }

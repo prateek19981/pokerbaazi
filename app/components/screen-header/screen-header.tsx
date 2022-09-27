@@ -1,5 +1,5 @@
-import React, { memo, ReactNode } from 'react'
-import { Text, View } from 'react-native'
+import React, { memo, useRef, ReactNode } from 'react'
+import { View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -10,11 +10,10 @@ import { useStores } from '@models'
 import { Header } from '../rn-elements/rn-elements'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity, CustomText, CustomImage } from '../custom-native-components'
 
 import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
-import { CustomImage } from '../custom-image'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
   const {
@@ -45,8 +44,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const totalOnlinePlayers = totalPlayers + zoomOnlinePlayers
 
-  const openDrawer = DrawerActions.toggleDrawer()
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -57,18 +54,19 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       size={34}
       color={backButtonColor}
       style={styles.IconBack}
+      hitSlop={styles.IconBackHitSlop}
     />
   )
 
-  const onAvatarPress = async () => {
+  const onAvatarPress = useRef(async () => {
     AudioPlayer.playClickSound()
     trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {
-      navigation.dispatch(openDrawer)
+      navigation.dispatch(DrawerActions.openDrawer())
     }
-  }
+  }).current
 
   const getUserAvatarComponent = () => (
     <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
@@ -76,11 +74,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&
         <View style={styles.UserNameContainer}>
-          <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
+          <CustomText style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</CustomText>
           {!Device.isSchool && totalOnlinePlayers && totalOnlinePlayers > 100
             ? <View style={styles.OnlinePlayerCountContainer}>
             <View style={styles.OnlineIcon}/>
-            <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} Online</Text>
+            <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} Online</CustomText>
           </View> : <></>
           }
         </View>
@@ -118,13 +116,13 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   )
 
   const getCenterComponent = () => (
-    <CustomTouchableOpacity disabled={Device.isFree}
+    <CustomTouchableOpacity disabled={!Device.isFull}
       style={styles.CenterContainer}
       onPress={() => {
         AudioPlayer.playClickSound()
         navigation.navigate('HomeNavigationModal', { activeRoute: title })
       }}>
-      <Text style={commonStyles.HeaderTitle}>{title}</Text>
+      <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
       {Device.isFull && <View style={styles.Triangle} />}
     </CustomTouchableOpacity>
   )
@@ -134,7 +132,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       barStyle={barStyle}
       containerStyle={[
         styles.Container,
-        Device.isAndroid ? styles.AndroidContainer : isModal ? styles.IosModalContainer : null,
+        isModal && Device.isIOS ? styles.IosModalContainer : null,
         containerStyle
       ]}
       leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}

@@ -1,16 +1,21 @@
 import React, { memo, useCallback } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CardView } from '../../../card-view/card-view'
-import { CustomGradient } from '../../../custom-gradient/custom-gradient'
-import { CustomImage } from '../../../custom-image/custom-image'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GameVariants, GAME_LIST_TYPE, GameVariantColorPresets } from '@constants'
 import { colors, useTheme } from '@theme'
 
+import { CardView } from '../../../card-view/card-view'
+import { CustomGradient } from '../../../custom-gradient/custom-gradient'
+import { CustomImage, CustomText } from '../../../custom-native-components'
+import { PulsatingDot } from '../../../pulsating-dot'
+
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
-import { PulsatingDot } from '../../../pulsating-dot'
+import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+
+const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
+const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
 
 const getBlindsText = (item) => {
   if (item) {
@@ -23,34 +28,41 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
-  const showActiveTableBadge: boolean = (label === 'Playing' && activeTableCount)
+  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false } = props
+  const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
+  const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
+  const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
   if (type === 'big-label') {
     return (
       <View style={containerStyle}>
         <View style={styles.BigLabelContainer}>
-          <Text style={styles.BigLabelContentValue}>{value}</Text>
+          <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
         </View>
-        <Text style={styles.BigLabelContentText}>{label}</Text>
+        <CustomText style={styles.BigLabelContentText}>{label}</CustomText>
       </View>
     )
   } else {
     return (
       <View style={containerStyle}>
         <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.ContentValue}>{value}</Text>
-          { showActiveTableBadge
-            ? (
+        <View style={styles.PlayingCountContainer}>
+          {
+            !isDataLoading
+              ? <CustomText style={styles.ContentValue}>{value}</CustomText>
+              : <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
+          }
+          {
+            showActiveTableBadge
+              ? (
                 <View style={styles.PlayingIconWrapper} >
                   <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-                  <Text style={styles.PlayingIconValue}>{activeTableCount}</Text>
+                  <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
                 </View>
-              )
-            : null
+                )
+              : null
           }
         </View>
-        <Text style={styles.ContentText}>{label}</Text>
+        <CustomText style={styles.ContentText}>{label}</CustomText>
       </View>
     )
   }
@@ -62,14 +74,14 @@ const GameTypeBadge = (props:any) => {
 
   return (
     <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-      <Text style={styles.GameTypeBadgeText}>{label}</Text>
+      <CustomText style={styles.GameTypeBadgeText}>{label}</CustomText>
     </View>
   )
 }
 
 const LeaderBoardActiveBadge = (props:any) => {
   const { styles } = props
-  const gradient = [colors.palette.green2FC, colors.palette.green44A]
+  const gradient = [colors.palette.green44A, colors.palette.green2FC]
   return (
     <CustomGradient
       colors={gradient}
@@ -79,7 +91,7 @@ const LeaderBoardActiveBadge = (props:any) => {
       locations={[0.1, 1]}
     >
       <PulsatingDot />
-      <Text style={styles.ActiveBadgeText}>Leaderboards Active</Text>
+      <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
     </CustomGradient>
   )
 }
@@ -89,9 +101,9 @@ const PracticeGameBadge = (props:any) => {
   return (
     <View style={styles.PracticeGameContainer}>
       <View style={styles.PracticeGameBadge}>
-        <Text style={styles.PracticeGameBadgeText}>PRACTICE GAME</Text>
+        <CustomText style={styles.PracticeGameBadgeText}>PRACTICE GAME</CustomText>
       </View>
-      <Text style={styles.PracticeGameBadgeHelperText}>Play for free & practice your skills</Text>
+      <CustomText style={styles.PracticeGameBadgeHelperText}>Play for free & practice your skills</CustomText>
     </View>
   )
 }
@@ -132,7 +144,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0 } = props
+  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
 
@@ -195,14 +207,14 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
-        { isZoomGame && !Device.isRelease ? <Text style={styles.TestLabel}>{roomName}</Text> : null }
+        { isZoomGame && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName}</CustomText> : null }
 
         <View style={styles.DetailsContainer}>
 
           { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
 
           <View style={styles.ContentContainer}>
-            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles}/>) }
+            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
           </View>
 
         </View>

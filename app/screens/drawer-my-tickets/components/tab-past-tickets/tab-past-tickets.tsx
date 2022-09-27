@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, InteractionManager } from 'react-native'
+import { View } from 'react-native'
 
 import { LoadProgress } from '@components'
 import { useStores } from '@models'
@@ -28,15 +28,12 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   }, [])
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        await fetchTickets('past', 0, 'pastTickets')
-        setIsLoading(false)
-      })()
-    })
+    (async () => {
+      setIsLoading(true)
+      await fetchTickets('past', 0, 'pastTickets')
+      setIsLoading(false)
+    })()
     return () => {
-      task.cancel()
       store.UserTicketsStore.resetData()
     }
   }, [])

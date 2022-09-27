@@ -27,13 +27,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
     paddingTop: 14,
     backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   ItemContainer: {
-    marginHorizontal: 15,
+    marginHorizontal: 8,
     marginTop: 14,
   } as ViewStyle,
 
@@ -101,7 +101,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemBody: {
     paddingVertical: 13,
-    paddingHorizontal: 15,
+    paddingHorizontal: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center'
@@ -113,28 +113,30 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  TextInfoWrapper: {
-    // flex: 1
-  } as TextStyle,
-
   CardInfoText: {
     fontFamily: fonts.medium,
-    fontSize: 16,
-    lineHeight: 23,
+    fontSize: 15,
+    color: colors.inverseBlackWhiteColor,
+    marginHorizontal: 4
+  } as TextStyle,
+
+  BbInfoText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CardInfoDescText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
     textAlign: 'center'
   } as TextStyle,
 
   RowCenter: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   Cash: {
@@ -149,10 +151,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RightAlign: { alignSelf: 'flex-end' } as ViewStyle,
 
-  IconTextLeftMargin: {
-    marginLeft: 4
-  } as ViewStyle,
-
   IconTextRightMargin: {
     marginRight: 4
   } as ViewStyle,
@@ -160,6 +158,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OverlappedCard: {
     marginBottom: 12,
     marginTop: 12
-  } as ViewStyle
+  } as ViewStyle,
 
+  Icon: {
+    paddingHorizontal: 2
+  } as ViewStyle
 })

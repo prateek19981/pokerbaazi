@@ -98,6 +98,12 @@
       </intent-filter>
     </activity>
 
+    <activity
+      android:name="in.juspay.hypersdk.core.CustomtabResult"
+      android:exported="true"
+      tools:node="merge" 
+    />
+
 		<activity-alias
 			android:name="com.baazigames.pokerbaazi.MainActivityAlias"
 			android:enabled="false"

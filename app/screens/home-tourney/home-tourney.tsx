@@ -1,10 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Text, View } from 'react-native'
+import { InteractionManager, View } from 'react-native'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, IconHeader, ScreenHeader, TourneyList, Tooltip, HeaderAddCashButton, CustomTouchableOpacity } from '@components'
-import { AppHaptics, images } from '@utils'
+import {
+  GenericErrorLottie,
+  IconHeader,
+  ScreenHeader,
+  TourneyList,
+  Tooltip,
+  HeaderAddCashButton,
+  CustomTouchableOpacity,
+  CustomText,
+} from '@components'
+import { images } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -15,6 +24,7 @@ import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator
 
 import { HomeTourneyProps } from './home-tourney.props'
 import { makeStyles } from './home-tourney.styles'
+import { HomeTourneyFilterModal } from '../home-tourney-filter-modal/home-tourney-filter-modal'
 
 const customProps = {
   title: 'Tournaments',
@@ -69,26 +79,44 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const tooltipRef = useRef(null)
-  const { isFailed, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysListStore
+  const { isFailed, filteredList, plsList, nlpList, satelliteList, isFilterModalVisible } = store.HomeTourneysListStore
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const unsubscribeVibration = useRef(null)
-
-  const fetchTourneyList = useRef(async() => {
-    if (!isRefreshing) setIsLoading(true)
-    await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
-    if (isLoading) setIsLoading(false)
+  const fetchTourneyList = useRef(async (isRefreshing = false) => {
+    const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
+    loaderSetter(true)
+    const isSuccess = await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
+    if (isSuccess) {
+      loaderSetter(false)
+    }
   }).current
 
-  const getTourneyList = useRef(async () => {
-    try {
-      setRefreshing(true)
-      await fetchTourneyList()
-    } finally {
-      setRefreshing(false)
-    }
+  const onViewAllFiltersPress = useRef(() => {
+    store.HomeTourneysListStore.setIsFilterModalVisible(true)
+  }).current
+
+  const onHideAllFilters = useRef(() => {
+    store.HomeTourneysListStore.setIsFilterModalVisible(false)
+  }).current
+
+  const onToolTipItemPress = useRef((navigateTo, title, navigationParams) => {
+    navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
+    tooltipRef.current.toggleTooltip()
+  }).current
+
+  const onBackButtonPress = useRef(() => {
+    navigation.dispatch((state) => (
+      CommonActions.reset({
+        ...state,
+        history: []
+      })))
+    navigation.navigate('LobbyNavigator')
+  }).current
+
+  const onTourneyRefresh = useRef(() => {
+    fetchTourneyList(true)
   }).current
 
   useEffect(() => {
@@ -109,24 +137,19 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
 
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
-      InteractionManager.runAfterInteractions(async () => {
-        await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
-        setIsLoading(false)
-        unsubscribeVibration.current = props.navigation.addListener('tabPress', () => {
-          store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-        })
-      })
+      fetchTourneyList(false)
     }
   }, [store.isLobbyConnected]))
 
   useEffect(() => {
-    (async () => { if (store.isLobbyConnected) { await getTourneyList() } })()
+    if (store.isLobbyConnected) {
+      fetchTourneyList(false)
+    }
   }, [store.isLobbyConnected])
 
   useEffect(() => {
     return () => {
       store.HomeTourneysListStore.clearList()
-      unsubscribeVibration.current && unsubscribeVibration.current()
     }
   }, [])
 
@@ -144,26 +167,12 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     list: plsList
   }]
 
-  const onToolTipItemPress = useRef((navigateTo, title, navigationParams) => {
-    navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
-    tooltipRef.current.toggleTooltip()
-  }).current
-
-  const onBackButtonPress = useRef(() => {
-    navigation.dispatch((state) => (
-      CommonActions.reset({
-        ...state,
-        history: []
-      })))
-    navigation.navigate('LobbyNavigator')
-  }).current
-
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onToolTipItemPress(navigateTo, title, navigationParams)}>
           <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
-          <Text style={styles.DropDownText}>{title}</Text>
+          <CustomText style={styles.DropDownText}>{title}</CustomText>
         </CustomTouchableOpacity>
       ))}
     </View>
@@ -201,31 +210,36 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
       <HomeTourneyTopNavigator
         tabs={tabs}
         {...props}
+        onViewAllFiltersPress={onViewAllFiltersPress}
         renderScreen={(props, tab) => (
           <>
             {
               isFailed
-                ? <GenericErrorLottie
-                  detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                  actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                  lottieSource={images['image_no_internet']}
-                  isLottie={false}
-                  isImage={true}
-                  onPress={fetchTourneyList}
-                />
-                : <TourneyList
-                  tabFocused={props.navigation.isFocused()}
-                  tourneyList={tab.list}
-                  onRefresh={getTourneyList}
-                  isRefreshing={isRefreshing}
-                  isPlaceholderVisible={isLoading}
-                  banners={store?.AppConfigStore?.tournamentList}
-                  listType={GAME_LIST_TYPE.TOURNAMENT}
-                />
+                ? (
+                  <GenericErrorLottie
+                    detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                    actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                    lottieSource={images['image_no_internet']}
+                    isLottie={false}
+                    isImage={true}
+                    onPress={fetchTourneyList}
+                  />
+                  ) : (
+                  <TourneyList
+                    tabFocused={props.navigation.isFocused()}
+                    tourneyList={tab.list}
+                    onRefresh={onTourneyRefresh}
+                    isRefreshing={isRefreshing}
+                    isPlaceholderVisible={isLoading}
+                    banners={store?.AppConfigStore?.tournamentList}
+                    listType={GAME_LIST_TYPE.TOURNAMENT}
+                  />
+                  )
             }
           </>
         )}
       />
+      <HomeTourneyFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
     </View>
   )
 })

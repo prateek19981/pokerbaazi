@@ -1,7 +1,7 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { images, payOptionImageName } from '@utils'
 import { Icon, useTheme } from '@theme'
 
@@ -34,24 +34,24 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
   const options = optionList?.map((option, index) => {
     return (
-      <CustomTouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageConatiner}>
+      <CustomTouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageContainer}>
         <CustomImage source={images[payOptionImageName(option.name, type)]} style={styles.BankLogo} />
-        <Text numberOfLines={1} style={styles.BankNameText}>{option.name}</Text>
+        <CustomText numberOfLines={1} style={styles.BankNameText}>{option.name}</CustomText>
       </CustomTouchableOpacity>
     )
   })
 
   return (
     <View style={styles.NetBankingContainer}>
-      <View style={styles.BanksWraper}>{options}</View>
+      <View style={styles.BanksWrapper}>{options}</View>
       {Boolean(blockedOptionText) && (
         <View style={styles.NoteContainer}>
-          <Text style={styles.NoteBold}>NOTE:</Text>
-          <Text numberOfLines={2} style={styles.Note}>{`${blockedOptionText} ${singularCheck} experiencing low success rate`}</Text>
+          <CustomText style={styles.NoteBold}>NOTE:</CustomText>
+          <CustomText numberOfLines={2} style={styles.Note}>{`${blockedOptionText} ${singularCheck} experiencing low success rate`}</CustomText>
         </View>
       )}
       <CustomTouchableOpacity onPress={onMorePress} style={styles.MoreBankWrapper}>
-        <Text style={styles.MoreBankText}>MORE</Text>
+        <CustomText style={styles.MoreBankText}>MORE</CustomText>
         <Icon size={24} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
       </CustomTouchableOpacity>
     </View>

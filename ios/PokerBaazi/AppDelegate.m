@@ -74,7 +74,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
 
   if([appType isEqualToString : @"school"]){
-    [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
+    [RNBootSplash initWithStoryboard:@"NewPokerSchoolSplash" rootView:rootView];
   } else {
     [RNBootSplash initWithStoryboard:@"PokerBaaziShahidSplash" rootView:rootView];
   }
@@ -126,7 +126,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
 #if DEBUG
   return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index"];
 #else
-  return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
+  return [CodePush bundleURL];
 #endif
 }
 

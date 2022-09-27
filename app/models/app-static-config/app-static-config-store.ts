@@ -38,8 +38,12 @@ import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
 import { privateTableConfig } from './private-table-config'
+import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
+import { emojiConfig } from './static-emoji-config'
+import { uatConfig } from './static-uat-env-config'
+import { userAvatarConfig } from './static-user-avatar-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -73,7 +77,12 @@ export const AppStaticConfigData = {
   freeAppConfig,
   responsibleGamingConfig,
   privateTableConfig,
-  myCareerConfig
+  tutorialConfig,
+  tutorialUsersData,
+  myCareerConfig,
+  emojiConfig,
+  userAvatarConfig,
+  uatConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -122,8 +131,17 @@ export const AppStaticConfigModel = types
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
+    newBlocksEnabled: types.optional(types.boolean, false),
+    optionsOpen: types.optional(types.boolean, false),
+    logsEnabled: types.optional(types.boolean, false),
+    drawerStatus: types.optional(types.string, 'closed'),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
-    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig)
+    tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
+    tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
+    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
+    emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
+    userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
+    uatConfig: types.frozen(AppStaticConfigData.uatConfig),
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -161,6 +179,9 @@ export const AppStaticConfigModel = types
     get playStoreHideDetails() {
       const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
       return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
+    },
+    get newGameServerEnabled () {
+      return self.zoomGameConfig.zoomGameEnabled || self.allinOrFoldGameConfig.allinOrFoldGameEnabled
     }
   }))
   .actions((self) => ({
@@ -188,6 +209,9 @@ export const AppStaticConfigModel = types
         force: !self.biometricsConfig.force
       }
     },
+    toggleUAT: () => {
+      self.uatConfig = { ...self.uatConfig, uatEnabled: !self.uatConfig.uatEnabled }
+    },
   }))
   .actions((self) => ({
     toggleDarkTheme: () => {
@@ -195,6 +219,19 @@ export const AppStaticConfigModel = types
     },
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
+    },
+    toggleNewBlocksEnabled: () => {
+      self.newBlocksEnabled = !self.newBlocksEnabled
+    },
+    toggleOptionsOpen: () => {
+      self.optionsOpen = !self.optionsOpen
+    },
+    toggleLogsEnabled: () => {
+      self.logsEnabled = !self.logsEnabled
+    },
+
+    setDrawerStatus: (status: string) => {
+      self.drawerStatus = status
     },
   }))
   .actions((self) => ({
@@ -255,7 +292,15 @@ export const AppStaticConfigModel = types
 
           if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
+          if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
+
+          if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
+
           if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
+
+          if (data.emojiConfig) self.emojiConfig = data.emojiConfig
+
+          if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {

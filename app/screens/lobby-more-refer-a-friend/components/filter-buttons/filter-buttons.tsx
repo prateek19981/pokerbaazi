@@ -1,7 +1,7 @@
 import React, { useRef, useState, memo } from 'react'
 import { Animated, ScrollView } from 'react-native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomAnimatedText, CustomTouchableOpacity } from '@components'
 import { TRANSACTION_ANIMATION_DURATION } from '@constants'
 import { colors, Icon } from '@theme'
 
@@ -78,14 +78,9 @@ const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) 
           >
             <Animated.View style={styles.ButtonBackground}>
               <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
+                <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
                 <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                  <Icon
-                    name={'header-cross-filled'}
-                    size={13}
-                    style={styles.TableRoundButton}
-                    color={colors.palette.blue04}
-                  />
+                  <Icon name={'header-cross-filled'} size={13} style={styles.TableRoundButton} color={colors.palette.blue04} />
                 </Animated.View>
               </Animated.View>
             </Animated.View>

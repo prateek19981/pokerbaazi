@@ -1,9 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 import { LoginErrorModalProps } from './error-login.props'
@@ -33,13 +33,13 @@ export const LoginErrorModal = memo(forwardRef((props: LoginErrorModalProps, ref
       animationOffset={-500}
     >
       <View style={styles.Container}>
-        <Text style={styles.ErrorTitle}>Logged Out</Text>
-        <Text style={styles.ErrorDetail}>
+        <CustomText style={styles.ErrorTitle}>Logged Out</CustomText>
+        <CustomText style={styles.ErrorDetail}>
           You have been logged out from this device since there is an error while creating connection
-        </Text>
+        </CustomText>
         <View style={styles.TableTopButtons}>
           <CustomTouchableOpacity onPress={() => { rootStore.AuthStore.onLoginError() }} style={styles.Button}>
-            <Text style={styles.ButtonText}>OK</Text>
+            <CustomText style={styles.ButtonText}>OK</CustomText>
           </CustomTouchableOpacity>
         </View>
       </View>

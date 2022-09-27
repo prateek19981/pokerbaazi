@@ -1,9 +1,10 @@
 import React, { memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { CircularProgress } from '../animated-circular-progress'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { CircularProgress } from '../circular-progress'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { PokerSchoolCourseVideoCardProps } from './poker-school-course-video-card.props'
 import { styles } from './poker-school-course-video-card.style'
@@ -19,10 +20,9 @@ export const PokerSchoolCourseVideoCard: React.FunctionComponent<PokerSchoolCour
         <View style={styles.InnerContainer}>
           <View style={styles.ProgressContainer}>
             <CircularProgress
-              size={24}
+              size={12}
               width={2}
-              fill={videoProgress}
-              rotation={0}
+              value={videoProgress}
               style={styles.AnimatedProgress}
               tintColor={colors.palette.blue06}
               backgroundColor={colors.palette.greyD3}
@@ -30,12 +30,12 @@ export const PokerSchoolCourseVideoCard: React.FunctionComponent<PokerSchoolCour
             />
           </View>
           <View style={styles.CourseDetailContainer}>
-            <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.CourseTitle}>{lessonTitle}</Text>
+            <CustomText numberOfLines={2} lineBreakMode={'tail'} style={styles.CourseTitle}>{lessonTitle}</CustomText>
             <View style={styles.CourseDetailInnerContainer}>
               <Icon name={'play-circle'} size={14} color={colors.palette.grey999}/>
-              <Text style={styles.LessonNumberLabel}>Lesson {lessonNumber}</Text>
-              <Text style={styles.LessonTimeSeparationDot}>.</Text>
-              <Text style={styles.VideoDurationLabel}>{duration}</Text>
+              <CustomText style={styles.LessonNumberLabel}>Lesson {lessonNumber}</CustomText>
+              <CustomText style={styles.LessonTimeSeparationDot}>.</CustomText>
+              <CustomText style={styles.VideoDurationLabel}>{duration}</CustomText>
             </View>
           </View>
         </View>

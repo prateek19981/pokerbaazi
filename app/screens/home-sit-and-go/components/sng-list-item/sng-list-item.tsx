@@ -1,10 +1,10 @@
 import React, { FunctionComponent, memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
+import { CardView, CustomImage, CustomText, LinearGradientProgress, Tooltip } from '@components'
 import { Device, convertNumberToCommasKLC, images, getSplitDateTime } from '@utils'
 import { useTheme } from '@theme'
-import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
+import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets, GAME_ID, GameVariantColorPresets } from '@constants'
 
 import { SngListItemProps } from './sng-list-item.props'
 import { makeStyles } from './sng-list-item.styles'
@@ -67,7 +67,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
         containerStyle={{}}
         backgroundColor={colors.palette.black}
         overlayColor={colors.palette.transparent}
-        popover={<Text style={styles.ToolTipText}>{text}</Text>}
+        popover={<CustomText style={styles.ToolTipText}>{text}</CustomText>}
         height={height}
         width={width}
         toggleOnPress={true}
@@ -79,32 +79,32 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
 
   return (
     <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
-      {[2, 17, 20].includes(gameId) && (
-        <View style={styles.GameTypeBadge}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</Text>
+      {[GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId) && (
+        <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
         </View>
       )}
       <View style={styles.UserInfoContainer}>
         <View style={styles.CenterSpacedRow}>
-          <Text numberOfLines={1} style={styles.EntryTitle}>{tourneyName}</Text>
-          <Text style={styles.EntryTitle}>Entry</Text>
+          <CustomText numberOfLines={1} style={styles.EntryTitle}>{tourneyName}</CustomText>
+          <CustomText style={styles.EntryTitle}>Entry</CustomText>
         </View>
         <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
           <View style={styles.IconRowWrapper}>
             <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
             {isPrizeTicket ? (
               <View style={styles.CenterRow}>
-                <Text style={styles.ContentValue}>{prizeTicketsCount || ''}</Text>
+                <CustomText style={styles.ContentValue}>{prizeTicketsCount || ''}</CustomText>
                 <CustomImage source={images['image_prize_ticket_icon']} style={[styles.ContentIcon, styles.TicketAlignment]}/>
               </View>
             ) : (
-              <Text style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</Text>
+              <CustomText style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</CustomText>
             )}
           </View>
           {isEntryTicket ? (
             <View style={styles.IconRowWrapper}>
               <CustomImage style={styles.CashIcon} source={images['image_ticket_icon']} />
-              <Text style={styles.BuyInTicketValue}>(Ticket)</Text>
+              <CustomText style={styles.BuyInTicketValue}>(Ticket)</CustomText>
             </View>
           ) : (
             <View style={styles.IconRowWrapper}>
@@ -112,9 +112,9 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
                 style={styles.CashIcon}
                 source={images['image_cash_games_buyIn_icon']}
               />
-              <Text style={styles.BuyInValue}>
+              <CustomText style={styles.BuyInValue}>
                 ₹{convertNumberToCommasKLC(buyIn, true, false, true)}
-              </Text>
+              </CustomText>
             </View>
           )}
         </View>
@@ -126,8 +126,8 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
             endColor={colors.palette.red103}
           />
           <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-            <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
-            <Text style={styles.EntryTitle}>{`${playerCount}/${tourneyMaxPlayers}`}</Text>
+            <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
+            <CustomText style={styles.EntryTitle}>{`${playerCount}/${tourneyMaxPlayers}`}</CustomText>
           </View>
         </View>
       </View>
@@ -140,7 +140,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
                   style={styles.PlayerIcon}
                   source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']}
                 />
-                <Text style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</Text>
+                <CustomText style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
               </View>
             ), {
               text: timerTournament ? `Tournament ends after ${timerTournamentEndLevel}th level` : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
@@ -155,7 +155,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
           {/*        style={styles.PlayerIcon} */}
           {/*        source={images['image_player']} */}
           {/*      /> */}
-          {/*      <Text style={styles.FooterValueText}>{`${maxPlayers}-Max`}</Text> */}
+          {/*      <CustomText style={styles.FooterValueText}>{`${maxPlayers}-Max`}</CustomText> */}
           {/*    </View> */}
           {/*  ), { */}
           {/*    text: `${maxPlayers} Maximum player per table`, */}
@@ -192,7 +192,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
             { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
           ]}
         >
-          <Text style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</Text>
+          <CustomText style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
           <View style={styles.ArrowWrapper}>
             <View style={styles.Arrow} hitSlop={styles.ArrowPosition} onStartShouldSetResponder={onViewTapped} />
           </View>

@@ -1,5 +1,19 @@
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { KYC_BUTTON } from '../../screens/drawer-kyc/kyc-status'
+import { subtractFromDate, TIME_HANDS } from '@utils'
+
+export const defaultFilterValues = {
+  blindsFrom: 0,
+  blindsTo: 0,
+  startDate: subtractFromDate(null, 30, TIME_HANDS.DAYS),
+  endDate: new Date(),
+  gameTypeTexas: false,
+  gameTypePlo4: false,
+  gameTypePlo5: false,
+  gameTypePlo6: false,
+  gameFormatCashGame: false,
+  gameFormatZoom: false
+}
 
 export const userInitialData = {
   personalInformation: {
@@ -137,83 +151,15 @@ export const userInitialData = {
   isUpdateUsernameLoading: false,
   isUpdateUsernameModalVisible: true,
   newUsername: '',
-  usernameErrorMessage: ''
-}
-
-export const UserStoreData = {
-  authToken: '',
-  isAuthenticated: false,
-  personalInformation: {
-    email: '',
-    emailVerified: 0,
-    mobile: 0,
-    firstName: '',
-    lastName: '',
-    dateOfBirth: '',
-    gender: '',
-    docUpdatedDate: '',
-    facebookId: '',
-    googleId: '',
+  usernameErrorMessage: '',
+  coinEnquiryBBList: [],
+  coinEnquiryFilters: {
+    ...defaultFilterValues
   },
-  addressProof: {
-    documents: {
-      documentType: '',
-      documentNumber: 0,
-      verificationStatus: 0,
-      docUpdatedDate: '',
-    },
-    address: {
-      addressFirst: '',
-      addressSecond: '',
-      city: '',
-      state: '',
-      country: '',
-      pinCode: '',
-      verificationStatus: 0,
-      docUpdatedDate: '',
-    },
+  coinEnquiryFiltersEdited: {
+    ...defaultFilterValues
   },
-  panCard: {
-    panNumber: '',
-    verificationStatus: 0,
-    docUpdatedDate: '',
-  },
-  account: {
-    accountHolderName: '',
-    accountType: '',
-    accountNumber: '',
-    verificationStatus: '',
-    bankName: '',
-    branchName: '',
-    ifscCode: '',
-    docUpdatedDate: '',
-  },
-  supportedDocuments: [],
-  dailyLbWinnings: 0,
-  lifetimeLbWinnings: 0,
-  kycRemainingSteps: {
-    kycRemainingStep: 0,
-    status: '',
-    message: ''
-  },
-  ftdBonus: {
-    ftdStatus: false,
-    ftdPromotionMsg: "",
-    ftdFeaturedCode: "",
-  },
-  userNameDetails: {
-    isChanged: false,
-    sessionCount: null
-  },
-  postSignupBonusCode: {
-    isBonusApplicable: false,
-    bonusExpiry: ""
-  },
-  isUsernameUpdateConfirmationVisible: false,
-  isUpdateUsernameLoading: false,
-  isUpdateUsernameModalVisible: true,
-  newUsername: '',
-  usernameErrorMessage: ''
+  coinsFetched: false
 }
 
 export const KycStep = {

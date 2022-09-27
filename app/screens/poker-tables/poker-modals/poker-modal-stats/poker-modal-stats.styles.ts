@@ -4,12 +4,13 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { MODAL_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    width: Device.screenWidth * 0.8,
-    paddingTop: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) / 2,
+    width: MODAL_WIDTH,
+    paddingTop: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 4) / 2,
     paddingBottom: Device.insetBottom / 3,
     alignSelf: 'flex-end',
     borderColor: colors.palette.black13,

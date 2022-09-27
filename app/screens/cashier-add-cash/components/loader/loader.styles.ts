@@ -14,4 +14,15 @@ export const styles = StyleSheet.create({
     marginVertical: 12,
   } as ViewStyle,
 
+  AbsoluteCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2,
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0
+  } as ViewStyle,
+
 })

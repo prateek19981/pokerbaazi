@@ -1,13 +1,14 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
 
-import { styles } from './poker-modal-addon.styles'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+
+import { styles } from './poker-modal-addon.styles'
 
 interface PokerModalAddonProps {
   table: PokerTableView
@@ -19,8 +20,8 @@ export const PokerModalAddon = memo(
 
     const store = useStores()
     const addOnModalRef = useRef(null)
-    const balanceInputRef = useRef<TextInput>(null)
-    const addOnInputRef = useRef<TextInput>(null)
+    const balanceInputRef = useRef(null)
+    const addOnInputRef = useRef(null)
 
     const setAddOnData = useRef((data) => {
       balanceInputRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
@@ -62,14 +63,14 @@ export const PokerModalAddon = memo(
 
         <View style={styles.Header}>
           <View style={styles.Bar} />
-          <Text style={styles.Title}>Add-on</Text>
+          <CustomText style={styles.Title}>Add-on</CustomText>
         </View>
 
         <View style={styles.Container}>
 
           <View style={styles.BalanceContainer}>
-            <Text style={styles.Balance}>Balance : </Text>
-            <TextInput
+            <CustomText style={styles.Balance}>Balance : </CustomText>
+            <CustomTextInput
               ref={balanceInputRef}
               style={[styles.Balance, styles.BalanceValue]}
               editable={false}
@@ -78,8 +79,8 @@ export const PokerModalAddon = memo(
           </View>
 
           <View style={styles.AddOnContainer}>
-            <Text style={styles.AddOnText}>Add-on Cost: </Text>
-            <TextInput
+            <CustomText style={styles.AddOnText}>Add-on Cost: </CustomText>
+            <CustomTextInput
               ref={addOnInputRef}
               style={[styles.AddOnText, styles.BalanceChips]}
               editable={false}
@@ -88,7 +89,7 @@ export const PokerModalAddon = memo(
           </View>
 
           <CustomTouchableOpacity style={styles.AddOnButton} onPress={addOn}>
-            <Text style={styles.AddOnButtonText}>Add on</Text>
+            <CustomText style={styles.AddOnButtonText}>Add on</CustomText>
           </CustomTouchableOpacity>
 
         </View>

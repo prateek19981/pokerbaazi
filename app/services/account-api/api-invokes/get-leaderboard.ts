@@ -1,7 +1,7 @@
-import { BaseApiHandler, APIResult } from '../network/api-types'
-import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
+import { BaseApiHandler, APIResult } from '../network/api-types'
+import ApiService from '../network/api-service'
 import { API_PATH, API_OK } from '../network/api-constants'
 
 export class GetLeaderboard implements BaseApiHandler {
@@ -16,6 +16,7 @@ export class GetLeaderboard implements BaseApiHandler {
       transformResponse: this.transformResponse,
     })
     const { data = {}, kind = '' } = result
+
     if (kind === API_OK) {
       return { kind, msg: data }
     } else {
@@ -24,7 +25,7 @@ export class GetLeaderboard implements BaseApiHandler {
   }
 
   formatLeaderGroupData = (leaderGroup) => {
-    return leaderGroup.map(item => {
+    return leaderGroup.map((item) => {
       const filterTypeCondition = {
         id: item.id,
         name: item.name,
@@ -40,15 +41,15 @@ export class GetLeaderboard implements BaseApiHandler {
         startTime: item.start_time,
         endTime: item.end_time,
         isPodium: item.is_podium,
-        promotionLink: item.promotion_link,
-        updatedLbDate: item.update_leaderboard_start_date,
+        promotionLink: item.promotion_link + "?type=app",
+        updatedLbDate: item.last_updated_at,
         userData: item?.user,
         stakesGroup: item?.stakes_group,
-        imageUrl: item?.icons?.['3x']
+        imageUrl: item?.icons?.['3x'],
       }
       let leaderboards = []
       if (item.leaderboards) {
-        leaderboards = item.leaderboards.map(leaderboardsItem => {
+        leaderboards = item.leaderboards.map((leaderboardsItem) => {
           return {
             id: leaderboardsItem.id,
             name: leaderboardsItem.name,
@@ -59,7 +60,7 @@ export class GetLeaderboard implements BaseApiHandler {
       }
       let intervals = []
       if (item.intervals) {
-        intervals = item.intervals.map(intervalsItem => {
+        intervals = item.intervals.map((intervalsItem) => {
           return {
             startTime: intervalsItem.start_time,
             endTime: intervalsItem.end_time,
@@ -79,7 +80,7 @@ export class GetLeaderboard implements BaseApiHandler {
       return { leaderboardList }
     } else {
       let totalPromotionWinnings = 0
-      const leaderboardList = data.promotions.map(item => {
+      const leaderboardList = data.promotions.map((item) => {
         totalPromotionWinnings += item?.total_promotion_winnings || 0
         return {
           promotionName: item.promotion_name,
@@ -92,7 +93,7 @@ export class GetLeaderboard implements BaseApiHandler {
           promotionIcon: item.promotion_icons['3x'],
           promotionUrls: item.promotion_urls.app,
           leaderboardGroup: this.formatLeaderGroupData(item.leaderboard_group),
-          recentWinnings: item.recent_winnings?.start_date ? item.recent_winnings : null
+          recentWinnings: item.recent_winnings?.start_date ? item.recent_winnings : null,
         }
       })
       return { leaderboardList, totalPromotionWinnings }

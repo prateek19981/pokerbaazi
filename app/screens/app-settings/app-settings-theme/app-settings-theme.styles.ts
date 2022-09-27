@@ -1,5 +1,18 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
+
+const CARD_MARGIN_HORIZONTAL = 16
+const CARD_PADDING_HORIZONTAL = 10
+const IMAGE_MARGIN_HORIZONTAL = 16
+const DEVICE_IMAGE_WIDTH = (
+  Device.screenWidth -
+  (CARD_MARGIN_HORIZONTAL * 2) -
+  (CARD_PADDING_HORIZONTAL * 2) -
+  (IMAGE_MARGIN_HORIZONTAL * 6)
+) / 3
+const IMAGE_WIDTH = DEVICE_IMAGE_WIDTH > 90 ? 90 : DEVICE_IMAGE_WIDTH
+const IMAGE_HEIGHT = IMAGE_WIDTH * 812 / 375
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -15,41 +28,92 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 20,
   } as ViewStyle,
 
-  CardView: {
-    paddingHorizontal: 10,
-    paddingVertical: 0,
+  CardViewNew: {
+    paddingHorizontal: CARD_PADDING_HORIZONTAL,
+    paddingVertical: 10,
     justifyContent: 'center',
     backgroundColor: colors.cardViewBackgroundColor,
-    marginHorizontal: 15,
+    marginHorizontal: CARD_MARGIN_HORIZONTAL,
+    flexDirection: 'row',
+    borderRadius: 20,
+  } as ViewStyle,
+
+  FlatListContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center'
+  } as ViewStyle,
+
+  AppThemeItemContainerNew: {
+    flexDirection: 'column',
+    paddingVertical: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
+
+  AppThemeImage: {
+    width: IMAGE_WIDTH,
+    height: IMAGE_HEIGHT,
+  } as ImageStyle,
+
+  AppThemeImageContainer: {
+    borderRadius: 12,
+    overflow: 'hidden',
+    marginVertical: 16,
+    marginHorizontal: IMAGE_MARGIN_HORIZONTAL,
+  } as ViewStyle,
+
+  AppThemeImageActive: {
+    borderWidth: 2,
+    borderColor: colors.palette.blueE7
+  },
+
+  AppThemeImageInActive: {
+
+  },
+
+  CheckBoxContainer: {
+    width: 26,
+    height: 26,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1.5
+  } as ViewStyle,
+
+  CheckBoxContainerActive: {
+    borderColor: colors.palette.blueE7,
+    backgroundColor: colors.palette.blueE7,
+  } as ViewStyle,
+
+  CheckBoxContainerInActive: {
+    borderColor: isDark ? colors.palette.grey838383 : colors.palette.greyCC,
   } as ViewStyle,
 
   CheckBoxImage: {
-    tintColor: colors.palette.greyCC,
-    height: 20,
-    width: 20,
-    opacity: 0
+    height: 18,
+    width: 18,
+    opacity: 0,
   } as ImageStyle,
 
   CheckBoxActiveImage: {
-    tintColor: colors.palette.blue01,
-    height: 20,
-    width: 20,
+    height: 18,
+    width: 18,
+    opacity: 1,
   } as ImageStyle,
 
-  AppThemeItemContainer: {
-    flexDirection: 'row',
-    paddingRight: 12,
-    paddingLeft: 10,
-    justifyContent: 'space-between',
-    paddingVertical: 14,
+  ThemeTitleTextContainer: {
+    height: 46,
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
-  AppThemeItemContainerText: {
-    fontSize: 14,
+  ThemeTitleText: {
     color: colors.inverseBlackWhiteColor,
-    lineHeight: 20,
-    fontFamily: fonts.regular,
     textAlign: 'center',
-    includeFontPadding: false,
-  } as TextStyle,
+    fontSize: 15,
+    fontFamily: fonts.regular,
+  } as TextStyle
 })

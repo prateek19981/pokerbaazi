@@ -1,6 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
 
@@ -13,6 +12,17 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth - 40,
     borderRadius: 16,
     marginVertical: 12,
+  } as ViewStyle,
+
+  AbsoluteCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2,
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: Device.tableTabsTop + 40,
+    bottom: 0
   } as ViewStyle,
 
 })

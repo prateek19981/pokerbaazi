@@ -1,6 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
+import { LOBBY_ID } from '@constants'
 import { fastImagePreload } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
@@ -89,20 +90,20 @@ export const AppConfigModel = types
           const imageUriData = []
           const formattedTinyCarousel = []
 
-          Object.keys(data).forEach(item => {
+          Object.keys(data).forEach((item) => {
             if (item === 'tinyCarousel') {
               const tinyCarouselData = Object.keys(response.msg[item])
-              tinyCarouselData.forEach(carousel => {
+              tinyCarouselData.forEach((carousel) => {
                 formattedTinyCarousel.push(...response.msg[item][carousel])
-                imageUriData.push(...response.msg[item][carousel].map(i => ({ uri: i?.imageUri })))
+                imageUriData.push(...response.msg[item][carousel].map((i) => ({ uri: i?.imageUri })))
               })
             } else if (item === 'tournamentTabs') {
               const tabsData = Object.keys(response.msg[item])
-              tabsData.forEach(tab => {
+              tabsData.forEach((tab) => {
                 imageUriData.push({ uri: response.msg[item][tab]?.imageUri })
               })
             } else {
-              imageUriData.push(...response.msg[item].map(i => ({ uri: i?.imageUri })))
+              imageUriData.push(...response.msg[item].map((i) => ({ uri: i?.imageUri })))
             }
           })
 
@@ -137,7 +138,8 @@ export const AppConfigModel = types
           self.homeSpecialHighlight2 = data.homeSpecialHighlight2
           self.homeSpecialHighlight3 = data.homeSpecialHighlight3
           self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
-          self.referFriendBannerHowItWorks = (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
+          self.referFriendBannerHowItWorks =
+            (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
           self.rafTestimonial = data.rafTestimonial
           self.cashierBanners = data.cashierBanners
           // Preloading all banner images

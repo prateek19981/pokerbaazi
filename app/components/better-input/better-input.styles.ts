@@ -1,4 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
 const inputHeight = 25
 
@@ -24,6 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: inputHeight,
     paddingHorizontal: 0,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey36,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   InputContainer: {
@@ -35,6 +37,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     paddingHorizontal: 0,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey36,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   PlaceholderContainer: {
@@ -46,6 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey36,
     fontSize: 14,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ActiveTitleStyle: {
@@ -53,6 +57,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     left: 0,
     fontSize: 14,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   StaticText: {
@@ -71,6 +76,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     margin: 0,
     fontSize: 10,
     color: colors.palette.grey90,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   EyeIcon: {
@@ -85,6 +91,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 0,
     fontSize: 10,
     color: colors.palette.redFF,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   AnimatedView: {

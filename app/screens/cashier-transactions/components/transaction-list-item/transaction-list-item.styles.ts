@@ -4,7 +4,6 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardContainer: {
-    paddingVertical: 12,
     marginHorizontal: 15,
     marginTop: 7,
     marginBottom: 10,
@@ -40,7 +39,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 2,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
   } as ViewStyle,
 
   LeftTextType: {
@@ -57,7 +55,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 4,
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    minHeight: 24,
+    width: 110
   } as ViewStyle,
 
   LeftTextStatus: {
@@ -66,13 +66,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
-  DataSection: {
-    flex: 2.2,
-  } as ViewStyle,
-
   DepositCodeContainer: {
     flex: 1.4,
-    marginHorizontal: 15
+    marginHorizontal: 15,
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   ScissorIcon: {
@@ -99,8 +96,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AmountContainer: {
     flex: 1,
     justifyContent: 'flex-end',
-    alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   BalanceText: {
@@ -121,6 +117,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ViewStatusButton: {
     flexDirection: 'row',
     marginTop: 10,
+    padding: 6
   } as ViewStyle,
 
   ViewStatusText: {
@@ -135,4 +132,43 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  FooterContainer: {
+    height: 64,
+    flexDirection: 'row',
+    borderTopWidth: 1,
+    borderColor: colors.palette.greyEB,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  ColumnContainer: {
+    flex: 0.33
+  } as ViewStyle,
+
+  DeductionTitle: {
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.palette.grey909,
+  } as TextStyle,
+
+  DeductionValue: {
+    fontSize: 14,
+    lineHeight: 16.8,
+    color: colors.palette.black80,
+    fontFamily: fonts.medium,
+    marginTop: 4
+  } as TextStyle,
+
+  AmountCreditContainer: {
+    borderLeftWidth: 1,
+    borderColor: colors.palette.greyD3D,
+    flex: 0.34,
+    paddingLeft: 16,
+    alignItems: 'center'
+  } as TextStyle,
+
+  ContentContainer: {
+    paddingVertical: 12,
+  } as ViewStyle
 })

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, SwipeModal, Timer } from '@components'
+import { CustomImage, CustomTextInput, CustomTouchableOpacity, SwipeModal, Timer } from '@components'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
@@ -35,8 +35,8 @@ export const PokerModalTourneyMessage = memo(
     const modalContainerRef = useRef<View>(null)
     const messageBlockRef = useRef(null)
     const headerRef = useRef<View>(null)
-    const headerLabelRef = useRef<TextInput>(null)
-    const messageRef = useRef<TextInput>(null)
+    const headerLabelRef = useRef(null)
+    const messageRef = useRef(null)
     const hideTimerRef = useRef(null)
     const messageId = useRef<number>(null)
     const blindsIconRef = useRef(null)
@@ -199,7 +199,7 @@ export const PokerModalTourneyMessage = memo(
                     style={styles.MessageIcon}
                     fadeDuration={0}
                     resizeMode={'contain'}/>
-                  <TextInput
+                  <CustomTextInput
                     ref={messageRef}
                     style={styles.Message}
                     multiline={true}
@@ -222,7 +222,7 @@ export const PokerModalTourneyMessage = memo(
                       fadeDuration={0}
                       resizeMode={'contain'}
                     />
-                    <TextInput
+                    <CustomTextInput
                       ref={headerLabelRef}
                       style={styles.HeaderLabel}
                       editable={false}

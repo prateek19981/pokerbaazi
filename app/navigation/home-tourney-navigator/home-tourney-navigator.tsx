@@ -6,22 +6,23 @@ import { Device } from '@utils'
 const Tab = createMaterialTopTabNavigator()
 
 interface HomeTourneyTopNavigatorProps {
-    tabs: any[],
-    route;
-    renderScreen: (a: any, b: any) => React.ReactNode
+  tabs: any[]
+  route
+  renderScreen: (a: any, b: any) => React.ReactNode
+  onViewAllFiltersPress: () => void
 }
 
 const width = Device.screenWidth
 
 export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorProps> = (props) => {
-  const { tabs, route, renderScreen } = props
+  const { tabs, route, renderScreen, onViewAllFiltersPress } = props
   const { tab } = route?.params || { tab: 'AllTourneysList' }
 
   return (
     <Tab.Navigator
-      screenOptions={{ lazy: true }}
-      initialLayout={{ width: width, height: 100 }}
-      tabBar={props => <Tabs {...props} />}
+      screenOptions={{ lazy: false }}
+      initialLayout={{ width, height: 100 }}
+      tabBar={props => <Tabs {...props} onViewAllFiltersPress={onViewAllFiltersPress}/>}
       initialRouteName={tab}
     >
       {

@@ -54,10 +54,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   // Changelog styles
   UpdateDialogContainer: {
-    borderBottomLeftRadius: 0,
-    borderBottomRightRadius: 0,
-    borderTopLeftRadius: 36,
-    borderTopRightRadius: 36,
+    borderRadius: 0,
     width: '100%',
     alignSelf: 'center',
     overflow: 'hidden',
@@ -65,24 +62,41 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorHigh,
     height: '100%',
     paddingBottom: 40,
-    paddingHorizontal: 20,
   },
+
+  UpdateDialogContainerModal: {
+    borderTopLeftRadius: 36,
+    borderTopRightRadius: 36,
+  },
+
   UpdateDialogTitle: {
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 18,
     padding: 16,
+    paddingVertical: 20,
     color: colors.inverseBlackWhiteColor,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
     textAlign: 'center',
   },
 
   VersionChangelogTitle: {
     fontFamily: fonts.medium,
-    fontSize: 16,
-    padding: 16,
-    paddingLeft: 0,
+    fontSize: 20,
+    marginTop: 16,
+    paddingHorizontal: 16,
     color: colors.inverseBlackWhiteColor,
     textAlign: 'left',
   },
+
+  VersionChangelogSubTitle: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    marginTop: 6,
+    marginBottom: 12,
+    paddingHorizontal: 16,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey41,
+    textAlign: 'left',
+  } as TextStyle,
 
   UpdateDialogButtonContainer: {
     flexDirection: 'row',
@@ -125,6 +139,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     textAlign: 'center',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TextUpdate: {
@@ -133,16 +148,34 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ChangelogContainer: {
-    padding: 10,
     flex: 1,
-    width: Device.screenWidth - 32,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  } as ViewStyle,
+
+  ChangeLogContainer: {
+    marginHorizontal: 16,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: isDark ? colors.palette.grey2B : colors.palette.greyCC,
+  } as ViewStyle,
+
+  TextVersionContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   TextVersion: {
     fontFamily: fonts.medium,
-    fontSize: 14,
+    fontSize: 15,
     paddingVertical: 14,
     color: colors.inverseBlackWhiteColor,
+  },
+
+  TextVersionDate: {
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    paddingVertical: 14,
+    color: isDark ? colors.palette.grey838383 : colors.palette.grey838383,
   },
 
   ChangeLogItem: {
@@ -170,9 +203,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Center: {
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    paddingVertical: 40,
   },
   ImageAvailable: {
-    width: 180,
-    height: 180,
+    width: 200,
+    height: 200,
   },
 })

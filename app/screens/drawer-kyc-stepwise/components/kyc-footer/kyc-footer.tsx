@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { config } from '@config'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -31,10 +31,10 @@ export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
   return (
     <View style={styles.FaqButtonContainer}>
       <CustomTouchableOpacity onPress={goToFaq} style={styles.Button}>
-        <Text style={styles.ButtonText}>View FAQs</Text>
+        <CustomText style={styles.ButtonText}>View FAQs</CustomText>
       </CustomTouchableOpacity>
       <CustomTouchableOpacity onPress={goToSupport} style={[styles.Button, styles.LeftSpace]}>
-        <Text style={styles.ButtonText}>Chat with us</Text>
+        <CustomText style={styles.ButtonText}>Chat with us</CustomText>
       </CustomTouchableOpacity>
     </View>
   )

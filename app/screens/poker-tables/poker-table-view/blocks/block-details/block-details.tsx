@@ -1,18 +1,22 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { TextInput, View } from 'react-native'
+import { View } from 'react-native'
+
+import { CustomTextInput } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors } from '@theme'
+import { GameVariants } from '@constants'
+import { useStores } from '@models'
+
+import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
+
 import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
 import { styles } from './block-details.style'
-import { GameVariants } from '@constants'
-import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
-import { useStores } from '@models'
 
 export const BlockDetails: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
-    const gameNameRef = useRef<TextInput>(null)
-    const gameInfoRef = useRef<TextInput>(null)
-    const timerInfo = useRef<TextInput>(null)
+    const gameNameRef = useRef(null)
+    const gameInfoRef = useRef(null)
+    const timerInfo = useRef(null)
     const rankAndPaidPlacesRef = useRef(null)
     const store = useStores()
 
@@ -69,7 +73,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
     const handleLeaderboardData = useRef(async (params) => {
       const { fetchLeaderboard, table, bigBlind } = params
       if (fetchLeaderboard) {
-        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, bigBlind)
+        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, bigBlind, false)
         const { paidPlaces, userRank, promotionName } = data || {}
         if (userRank) {
           params = {
@@ -87,20 +91,20 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
 
     return (
       <View style={styles.Container}>
-        <TextInput
+        <CustomTextInput
           ref={gameNameRef}
           editable={false}
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}
         />
-        <TextInput
+        <CustomTextInput
           ref={gameInfoRef}
           editable={false}
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}
         />
         <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef}/>
-        <TextInput
+        <CustomTextInput
           ref={timerInfo}
           editable={false}
           underlineColorAndroid={colors.palette.transparent}

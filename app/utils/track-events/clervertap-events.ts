@@ -1,9 +1,9 @@
+import { NativeModules } from 'react-native'
 import { CleverTap } from '../../services/clevertap'
 import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
-import { trackCustomEventFirebase } from './firebase-events'
-import { NativeModules } from 'react-native'
+import { setFireBaseUserProperty, trackCustomEventFirebase } from './firebase-events'
 
 export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
   const onBoardData: any = {
@@ -16,6 +16,11 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   }
 
   CleverTap.onUserLogin(onBoardData)
+
+  CleverTap.getCleverTapID((error, cleverTapId) => {
+    !error && setFireBaseUserProperty('ct_objectId', String(cleverTapId))
+  })
+
   console.log('Sign in data: ', onBoardData)
   console.log(NativeModules.CTNativeDisplayModule)
   const data = await NativeModules.CTNativeDisplayModule.getCTDisplayUnits()
@@ -65,6 +70,6 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
     SOURCE: onBoardData.source,
     LANDING_PAGE_URL: '',
   }
-  trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId: userId }, eventProps, false)
+  trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId }, eventProps, false)
 
 }

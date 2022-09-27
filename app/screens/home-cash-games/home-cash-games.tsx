@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, Text, View } from 'react-native'
+import { Alert, View } from 'react-native'
 import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, CashGameList } from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, CashGameList, CustomText } from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -15,6 +15,7 @@ import { FilterButtons } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
+import { HomeCashGamesFilterModal } from '../home-cash-games-filter-modal/home-cash-games-filter-modal'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
@@ -54,7 +55,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, activeLeaderboards } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, activeLeaderboards, isFilterModalVisible } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
@@ -93,12 +94,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       {
         text: translate(`commonMessages.gotoMyTables`),
         onPress: () => {
-          navigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: null,
-              disableAnimation: true,
-            },
+          navigation.navigate('PokerTableMain', {
+            openTableIds: null,
+            disableAnimation: true,
           })
         },
       },
@@ -141,6 +139,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     setRefreshing(false)
   }).current
 
+  const onViewAllFiltersPress = useRef(() => {
+    store.HomeCashGamesGroupsStore.setIsFilterModalVisible(true)
+  }).current
+
+  const onHideAllFilters = useRef(() => {
+    store.HomeCashGamesGroupsStore.setIsFilterModalVisible(false)
+  }).current
+
   const onBackButtonPress = async () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
@@ -175,12 +181,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     (async () => {
-      if (store.isLobbyConnected && isFocused) {
+      if (store.isLobbyConnected) {
         await fetchData()
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected, isFocused])
+  }, [store.isLobbyConnected])
 
   useEffect(() => {
     if (applyFilters) {
@@ -203,7 +209,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }>
           <Icon style={styles.IconStyle} name={IconName} size={16} />
-          <Text style={styles.DropDownText}>{title}</Text>
+          <CustomText style={styles.DropDownText}>{title}</CustomText>
         </CustomTouchableOpacity>
       ))}
     </View>
@@ -233,31 +239,35 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
-        {isCashGames ? (
-          <>
-            <ScreenHeader
-              rightComponent={getRightComponent()}
-              title={customProps.title}
-              showTitleDropDown
-              onBackButtonPress={onBackButtonPress}
-            />
-            <FilterButtons
-              filterDetails={filterDetails}
-              onPress={store.isNewServerFull ? showServerFullDialog : null}
-            />
-          </>
-        ) : null}
+        {
+          isCashGames ? (
+            <>
+              <ScreenHeader
+                rightComponent={getRightComponent()}
+                title={customProps.title}
+                showTitleDropDown
+                onBackButtonPress={onBackButtonPress}
+              />
+              <FilterButtons
+                filterDetails={filterDetails}
+                onPress={store.isNewServerFull ? showServerFullDialog : null}
+                onViewAllFiltersPress={onViewAllFiltersPress}
+              />
+            </>
+          ) : null
+        }
         <View style={styles.ListContainer}>
-          {isFailed ? (
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={images['image_no_internet']}
-              isLottie={false}
-              isImage={true}
-              onPress={fetchData}
-            />
-          ) : (
+          {
+            isFailed ? (
+              <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                lottieSource={images['image_no_internet']}
+                isLottie={false}
+                isImage={true}
+                onPress={fetchData}
+              />
+            ) : (
               <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
@@ -271,12 +281,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 banners={(listBanners && showBanners) ? listBanners : null}
                 activeLeaderboards={activeLeaderboards}
               />
-          )}
+            )
+          }
         </View>
+        <HomeCashGamesFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
-      {!isFetchingData &&
-        store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled &&
-        <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
+
+      {!isFetchingData && store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
 
     </View>
   )

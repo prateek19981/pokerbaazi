@@ -1,8 +1,8 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomGradient, CustomImage, GenericErrorLottie } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, GenericErrorLottie } from '@components'
 import {
   checkDateInBetween,
   checkIsAfter,
@@ -50,9 +50,9 @@ const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 const getLeaderboardDetails = (item, isDark) => {
   const currentTime = getDateFromTime(null, DATE_FORMAT.HH_mm_ss)
   const currentDate = getDateInUTC(new Date(), true)
-  const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`))
+  const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`), true)
   const isAfterStartTime = checkIsAfter(currentDate, startDate)
-  const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`))
+  const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`), true)
   const isAfterEndTime = checkIsAfter(currentDate, endDate)
   // Calculating active interval or next interval to be started on the basis of current time
   // for handling multiple interval scenario
@@ -205,20 +205,20 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
       item.userData?.motivation_text
         ? (
           <View style={styles.MotivationTextContainer}>
-            <Text style={styles.MotivationText} numberOfLines={1}>{item.userData?.motivation_text}</Text>
+            <CustomText style={styles.MotivationText} numberOfLines={1}>{item.userData?.motivation_text}</CustomText>
           </View>
           ) : null
       }
-      <Text style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
+      <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</CustomText>
 
       <View style={styles.DescriptionContainer}>
-      <Text style={styles.Description} numberOfLines={2}>{item.description}</Text>
+      <CustomText style={styles.Description} numberOfLines={2}>{item.description}</CustomText>
 
       {
         text === BUTTON_TEXT.ACTIVE && (
         <View style={styles.StopWatchContainer}>
           <Icon name={'stopwatch'} color={colors.palette.redA80} size={15}/>
-          <Text style={styles.CountDown}>Ends in {countDownTime}</Text>
+          <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
         </View>
         )
       }
@@ -229,10 +229,10 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
           {
             stats.map((info, index) => (
               <View key={`state-${index}`}>
-                <Text style={styles.StatDescriptionText}>{info.title}</Text>
+                <CustomText style={styles.StatDescriptionText}>{info.title}</CustomText>
                 <View style={styles.StatDataWrapper}>
                   <CustomImage style={styles.StatIcon} source={images[info.icon]} />
-                  <Text style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</Text>
+                  <CustomText style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</CustomText>
                 </View>
               </View>
             ))
@@ -244,16 +244,16 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
       <View style={[styles.CashValueContainer, gameTypeStrip[item.gameType]]}>
         <View style={styles.CashItemContainer}>
           <SmallCupIcon />
-          <Text style={[styles.ValueText, styles.PrizeText]}>
+          <CustomText style={[styles.ValueText, styles.PrizeText]}>
             {`\u20B9 ${convertNumberToCommasKLC(item.prizePool, true, false)}`}
-          </Text>
+          </CustomText>
         </View>
         <View style={styles.CashItemContainer}>
           <Icon name={'player-icon'} color={colors.palette.greyA2} />
-          <Text style={styles.ValueText}> {item.paidPlaces}</Text>
+          <CustomText style={styles.ValueText}> {item.paidPlaces}</CustomText>
         </View>
         <View style={[styles.ActiveTextContainer, buttonStyle]}>
-          <Text style={[styles.ActiveText, textStyle]}>{text}</Text>
+          <CustomText style={[styles.ActiveText, textStyle]}>{text}</CustomText>
           <View style={styles.ArrowWrapper}>
             <View style={[styles.Arrow, arrowStyle]} />
           </View>
@@ -266,10 +266,10 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
           angle={90}
           style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}
         >
-          <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</Text>
+          <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</CustomText>
         </CustomGradient>
           : <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
-          <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</Text>
+          <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</CustomText>
         </View>
       )}
     </CardView>

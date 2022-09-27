@@ -1,16 +1,16 @@
 import React from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
-import { makeStyles } from './header-add-cash-button.style'
+import { ActivityIndicator, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { Device, convertNumberToCommasKLC, images, AudioPlayer } from '@utils'
 import { Icon, useTheme } from '@theme'
-import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { IconHeader } from '../icon-header'
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-const screenId = 'HeaderAddCashButton'
+import { IconHeader } from '../icon-header'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+
+import { makeStyles } from './header-add-cash-button.style'
 
 interface HeaderAddCashButtonProps {
   showBalance?: boolean
@@ -38,11 +38,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
       navigation.navigate('CashierAddCash')
     },
     addPracticeChips = () => {
-      if (Device.isSchool) {
-        navigation.navigate('Cashier')
-      } else {
-        store.CashierStore.claimPracticeChips(screenId)
-      }
+      store.CashierStore.claimPracticeChips()
     }
   } = props || {}
   const { colors, isDark } = useTheme()
@@ -69,8 +65,8 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
       <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={onPressAddCash}>
         {isBalanceInitiallyFetched ? (
           totalBalance > 10
-            ? <Text style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
-            : <Text style={[styles.AddCashText, addCashTextStyle]}>ADD CASH</Text>
+            ? <CustomText style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</CustomText>
+            : <CustomText style={[styles.AddCashText, addCashTextStyle]}>ADD CASH</CustomText>
         ) : (
           <View style={styles.LoaderContainer}>
             <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />
@@ -86,7 +82,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
       <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddChipsButton, addChipsButtonStyle]} onPress={addPracticeChips}>
         <CustomImage style={styles.ChipIcon} source={images['image_chip']}/>
         {isBalanceInitiallyFetched ? (
-          <Text style={[styles.AmountText, amountTextStyle]}>{convertNumberToCommasKLC(practiceChips, true, false)}</Text>
+          <CustomText style={[styles.AmountText, amountTextStyle]}>{convertNumberToCommasKLC(practiceChips, true, false)}</CustomText>
         ) : (
           <View style={styles.LoaderContainer}>
             <ActivityIndicator size={'small'}/>

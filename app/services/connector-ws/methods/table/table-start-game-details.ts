@@ -337,6 +337,7 @@ function processStartGame(this: TableConnector, response: any) {
   const tourneyMessageHideState: any = { }
   const userSeatedState: any = { }
   const details: any = { }
+  const handId = { timestamp: null, message: '' }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -422,6 +423,8 @@ function processStartGame(this: TableConnector, response: any) {
   shiftSeats.userSeatId = userSeatId
   shiftSeats.timestamp = response.classObj.timestamp
 
+  handId.message = userSeats.gameHandId ? `New Hand: ${userSeats.gameHandId}` : ''
+
   // Data events
   this.gameState.updateGameState('table-bet-chips', betChips)
   this.gameState.setState(gameState)
@@ -496,6 +499,8 @@ function processStartGame(this: TableConnector, response: any) {
   }
 
   this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
+
+  this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
 }
 

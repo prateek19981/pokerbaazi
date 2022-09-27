@@ -1,11 +1,11 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button, CustomTouchableOpacity } from '@components'
+import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button, CustomTouchableOpacity, CustomText } from '@components'
 import { colors, Icon } from '@theme'
-import { trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
+import { trackCustomEventFirebase, TRACK_EVENTS, validate, Device } from '@utils'
 import { useStores } from '@models'
 
 import MobileLogo from './assets/mobile-logo.svg'
@@ -52,10 +52,10 @@ export const ConfirmationModal: FunctionComponent<ConfirmationModalProps> = (pro
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
-            <Text style={styles.Title}>Verify email!</Text>
-            <Text style={styles.Desc}>Are you sure you want to update your email address to {email}</Text>
+            <CustomText style={styles.Title}>Verify email!</CustomText>
+            <CustomText style={styles.Desc}>Are you sure you want to update your email address to {email}</CustomText>
             <CustomTouchableOpacity onPress={onEditEmail}>
-              <Text style={styles.EditEmail}>EDIT EMAIL</Text>
+              <CustomText style={styles.EditEmail}>EDIT EMAIL</CustomText>
             </CustomTouchableOpacity>
           </View>
           <View style={styles.ContainerSubmitButton}>
@@ -183,8 +183,8 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
             <View style={styles.MobileVerificationWrapper}>
               <MobileLogo />
               <View style={styles.MobileVerificationContainer}>
-                <Text style={styles.MobileVerificationText}>Your mobile number is verified</Text>
-                <Text style={styles.MobileVerificationMobileNumber}>+91 {personalInformation.mobile}</Text>
+                <CustomText style={styles.MobileVerificationText}>Your mobile number is verified</CustomText>
+                <CustomText style={styles.MobileVerificationMobileNumber}>+91 {personalInformation.mobile}</CustomText>
               </View>
               <View style={styles.MobileVerificationVerificationMark}>
                 <Icon
@@ -201,7 +201,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                   <View style={styles.VerifyEmailEnvelopeLogoContainer}>
                     <Envelope />
                   </View>
-                  <Text style={styles.VerifyEmailVerificationText}>Verify your email address</Text>
+                  <CustomText style={styles.VerifyEmailVerificationText}>Verify your email address</CustomText>
                 </View>
                 <View style={styles.EmailInputWrapper}>
                   <View style={styles.EmailInputInputWrapper}>
@@ -222,7 +222,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                     />
                   </View>
                   <CustomTouchableOpacity style={styles.EmailInputOtpButton} onPress={onVerifyHandler}>
-                    <Text style={styles.EmailInputOtpButtonText}>VERIFY</Text>
+                    <CustomText style={styles.EmailInputOtpButtonText}>VERIFY</CustomText>
                   </CustomTouchableOpacity>
                 </View>
               </CardView>
@@ -231,8 +231,8 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                 <View style={styles.MobileVerificationWrapper}>
                   <Envelope />
                   <View style={styles.MobileVerificationContainer}>
-                    <Text style={styles.MobileVerificationText}>Your email address is verified</Text>
-                    <Text style={styles.MobileVerificationMobileNumber}>{personalInformation?.email}</Text>
+                    <CustomText style={styles.MobileVerificationText}>Your email address is verified</CustomText>
+                    <CustomText style={styles.MobileVerificationMobileNumber}>{personalInformation?.email}</CustomText>
                   </View>
                   <View style={styles.MobileVerificationVerificationMark}>
                     <Icon
@@ -243,7 +243,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                     />
                   </View>
                 </View>
-                <View style={styles.ChangeButtonContainer}>
+                {Device.isFull && <View style={styles.ChangeButtonContainer}>
                   <Button
                     title="CONTINUE WITH KYC"
                     type="solid"
@@ -253,7 +253,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                     onPress={onNavigationHandler}
                     containerStyle={styles.ButtonRadius}
                   />
-                </View>
+                </View>}
               </>
             )}
           </ScrollView>

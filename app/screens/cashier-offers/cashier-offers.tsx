@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -107,7 +107,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             style={styles.Input }
           />
           <CustomTouchableOpacity style={styles.ForgotPasswordView} onPress={() => applyForCoupon({ code: couponCode })}>
-            <Text style={styles.ApplyText}>APPLY</Text>
+            <CustomText style={styles.ApplyText}>APPLY</CustomText>
           </CustomTouchableOpacity>
         </CardView>
       </View>

@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
   TableBackgroundContainer: {
     position: 'absolute',
     top: Device.tableShift,
+    marginHorizontal: Device.tableShiftHorizontal,
   } as ImageStyle,
 
   TableBackground: {

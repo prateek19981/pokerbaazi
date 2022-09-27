@@ -132,6 +132,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.white : colors.palette.black27,
   } as TextStyle,
 
+  ShimmerValuePlaceholder: {
+    marginLeft: 20,
+    height: 16,
+    width: 30,
+    marginVertical: 8,
+    borderRadius: 100,
+  } as ViewStyle,
+
   ContentValueTag: {
     paddingLeft: 20,
     fontSize: 16,
@@ -302,6 +310,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
     borderTopRightRadius: CARD_BORDER_RADIUS,
   } as ImageStyle,
+
+  PlayingCountContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
 
   PlayingIconWrapper: {
     backgroundColor: colors.palette.green35,

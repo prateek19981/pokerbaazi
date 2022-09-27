@@ -71,7 +71,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 4,
   } as TextStyle,
 
-  PostionText: {
+  BbInfoText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  PositionText: {
     fontSize: 14,
     lineHeight: 20,
     color: colors.palette.green022,
@@ -97,5 +104,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ArrowIcon: {
     color: isDark ? colors.palette.white : colors.palette.grey9E
-  }
+  },
+  Icon: {
+    paddingHorizontal: 2
+  } as ViewStyle
 })

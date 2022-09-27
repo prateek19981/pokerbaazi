@@ -1,8 +1,8 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, GenericErrorLottie } from '@components'
+import { CardView, CustomImage, CustomText, GenericErrorLottie } from '@components'
 import {
   checkDateInBetween,
   checkIsAfter,
@@ -42,7 +42,7 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
   // Calculating active interval or next interval to be started on the basis of current time
   // for handling multiple interval scenario
   const intervalInfo =
-    item?.intervals.map(i => {
+    item?.intervals?.map(i => {
       const _startTime = getDateInUTC(i.startTime, null, DATE_FORMAT.HH_mm_ss)
       const _endTime = getDateInUTC(i.endTime, null, DATE_FORMAT.HH_mm_ss)
       const inBetweenInterval = checkDateInBetween(_startTime, _endTime, currentTime)
@@ -153,25 +153,25 @@ export const LeaderboardTournamentListItem = ({ item, listType }) => {
       <View style={styles.ItemSubContainer}>
         <CustomImage source={{ uri: item.imageUrl }} style={styles.CardImage} resizeMode={'contain'}/>
         <View style={styles.ContentContainer}>
-          <Text style={styles.TournamentName} numberOfLines={1}>{item.name}</Text>
-          <Text style={styles.CardSubText} numberOfLines={2}>Play and win</Text>
+          <CustomText style={styles.TournamentName} numberOfLines={1}>{item.name}</CustomText>
+          <CustomText style={styles.CardSubText} numberOfLines={2}>Play and win</CustomText>
           <View style={styles.PriceContainer}>
             <CustomImage source={images['image_small_cup_icon']}
               style={styles.SmallCupIcon}
               resizeMode={'contain'} />
-            <Text style={styles.PrizePoolText}>
+            <CustomText style={styles.PrizePoolText}>
               {'\u20B9'} {convertNumberToCommasKLC(item.prizePool, true, false)}
-            </Text>
+            </CustomText>
           </View>
         </View>
       </View>
       <View style={styles.FooterContainer}>
         <CustomImage source={images['image_calendar']} style={styles.CalendarIcon} />
-        <Text style={styles.Date}>
+        <CustomText style={styles.Date}>
           {formatDate(item.startDate, DATE_FORMAT.L_L)} - {formatDate(item.endDate, DATE_FORMAT.L_L)}
-        </Text>
+        </CustomText>
         <View style={[styles.ActiveTextContainer, buttonStyle]}>
-          <Text style={[styles.ActiveText, textStyle]}>{text}</Text>
+          <CustomText style={[styles.ActiveText, textStyle]}>{text}</CustomText>
           <View style={styles.ArrowWrapper}>
             <View style={[styles.Arrow, arrowStyle]} />
           </View>

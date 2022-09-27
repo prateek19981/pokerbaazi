@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -110,13 +110,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NextButtonDisabledContainer: {
-    borderRadius: 5,
-    height: 50,
     backgroundColor: colors.palette.grayE3,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 0,
-    width: '100%'
   } as ViewStyle,
 
   VerificationButtonTitle: {
@@ -126,9 +120,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   VerificationDisabledButtonTitle: {
-    fontSize: 16,
     color: colors.palette.greyA8,
-    fontFamily: fonts.regular,
   } as TextStyle,
 
   Placeholder: {

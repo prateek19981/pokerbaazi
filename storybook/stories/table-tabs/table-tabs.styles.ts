@@ -8,14 +8,25 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabsContainer: {
-    height: 120,
+    height: 80,
     backgroundColor: colors.palette.black1A,
+  } as ViewStyle,
+
+  TabsSubContainer: {
+    position: 'absolute',
+    top: 20,
+    left: 55,
+    right: 55,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   UseContainer: {
     paddingVertical: 5,
     flexDirection: 'row',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   JoinSimilarContainer: {
@@ -26,8 +37,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ButtonContainer: {
-    width: 120,
-    marginHorizontal: 2,
+    flex: 1,
+    marginHorizontal: 1,
+    borderRadius: 5,
+    paddingVertical: 10,
+    backgroundColor: colors.palette.blue2F,
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   ButtonTitle: {

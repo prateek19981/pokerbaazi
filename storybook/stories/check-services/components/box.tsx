@@ -1,5 +1,8 @@
 import React, { ReactNode } from 'react'
-import { View, Text, ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
+
+import { CustomText } from '@components'
+
 import styles from './box.styles'
 
 export interface BoxProps {
@@ -25,8 +28,8 @@ export const BoxHeader = ({
       {
         headerLeft || (
           <View style={styles.HeaderLeft}>
-            { isElement(title) ? title : (<Text style={styles.Title}>{title}</Text>)}
-            { isElement(subTitle) ? subTitle : (<Text style={styles.SubTitle}>{subTitle}</Text>)}
+            { isElement(title) ? title : (<CustomText style={styles.Title}>{title}</CustomText>)}
+            { isElement(subTitle) ? subTitle : (<CustomText style={styles.SubTitle}>{subTitle}</CustomText>)}
           </View>
         )}
       {
@@ -51,7 +54,7 @@ export const BoxBody = ({ header, children }: BoxProps) => {
 export const Box = (props: BoxProps) => {
   return (
     <View style={styles.Container}>
-      { props.header && isElement(props.header) || props.header !== null && (<BoxHeader {...props} />) }
+      { props.header && (isElement(props.header) || (props.header !== null && (<BoxHeader {...props} />))) }
       { props.children && (<BoxBody {...props}/>) }
     </View>
   )

@@ -19,13 +19,15 @@ class Queue {
   }
 }
 
-export default class AsyncQueue extends Queue {
+export default class AsyncRoomQueue extends Queue {
   private pendingPromise: boolean
   private timer: NodeJS.Timeout
+  private pendingRequestRoomName: null | string
   constructor() {
     super()
     this.pendingPromise = false
     this.timer = null
+    this.pendingRequestRoomName = null
   }
 
   enqueue(action, roomId) {
@@ -36,6 +38,23 @@ export default class AsyncQueue extends Queue {
     })
   }
 
+  roomJoinAcknowledgement(roomName:string) {
+    Logger.log(this.pendingRequestRoomName, `RoomJoinAcknowledgement`, roomName)
+    this.pendingPromise = false
+    this.pendingRequestRoomName = null
+    clearTimeout(this.timer)
+    Logger.log(`roomJoinAcknowledgement done pendingPromise value - ${this.pendingPromise}, Room Joined - ${roomName}`)
+    this.dequeue()
+  }
+
+  roomJoinAckFailed() {
+    Logger.log(`RoomJoinAckFailed called`)
+    this.pendingPromise = false
+    this.pendingRequestRoomName = null
+    clearTimeout(this.timer)
+    this.dequeue()
+  }
+
   async dequeue() {
     Logger.log(`Value of pending promise dequeue start - ${this.pendingPromise}`)
     Logger.log(`RoomId - ${this.items
@@ -44,31 +63,25 @@ export default class AsyncQueue extends Queue {
     if (this.pendingPromise) return false
 
     const item = this._dequeue()
+    this.pendingRequestRoomName = item?.roomId
     Logger.log(`Dequeued item -${item?.roomId}`)
 
     if (!item) return false
 
     try {
-      // TODO: REMOVE THIS ONCE JOIN ROOM RESOLVED PROMISE NOT REACHING HERE
       this.timer = setTimeout(() => {
-        throw new Error('Timeout')
+        this.roomJoinAckFailed()
+        item.reject(new Error('Timeout'))
       }, 5000)
       this.pendingPromise = true
-      const payload = await item.action()
-      Logger.log(`Request success for roomId in dequeue - ${item.roomId}`)
-      this.pendingPromise = false
-      clearTimeout(this.timer)
-      item.resolve(payload)
-      Logger.log(`Item resolved for roomId - ${item.roomId} - ${this.pendingPromise}`)
+      item.action()
     } catch (e) {
-      this.pendingPromise = false
+      this.roomJoinAckFailed()
       item.reject(e)
-    } finally {
-      this.dequeue()
     }
 
     return true
   }
 }
 
-export const joinRoomQueue = new AsyncQueue()
+export const joinRoomQueue = new AsyncRoomQueue()

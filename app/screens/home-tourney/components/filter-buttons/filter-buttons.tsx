@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
-import { Animated, InteractionManager, ScrollView, View } from 'react-native'
+import { Animated, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -23,11 +23,13 @@ const filters = [
 
 export interface FilterButtonsProps {
   filterOfTourney: any
+  onViewAllFiltersPress:()=>void
+
 }
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterOfTourney } = props
+  const { filterOfTourney, onViewAllFiltersPress } = props
 
   const totalFilterCount = filterOfTourney.numberOfFilters
 
@@ -93,9 +95,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     }
 
     Animated.parallel(animations).start(() => {
-      InteractionManager.runAfterInteractions(() => {
-        filterOfTourney.applyFilter({ [key]: newValue })
-      })
+      filterOfTourney.applyFilter({ [key]: newValue })
     })
   }
 
@@ -112,7 +112,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             iconPosition="left"
             index={-1}
             numberOfFilters={totalFilterCount}
-            onPress={() => navigation.navigate('HomeTourneyFilterModal')}
+            onPress={onViewAllFiltersPress}
           />
           <ScrollView
             horizontal={true}

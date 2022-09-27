@@ -1,15 +1,15 @@
 import React from 'react'
-import { View, Text, ImageBackground, Image } from 'react-native'
+import { View, ImageBackground, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { addCommasToNumber, formatDateRange, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { GAME_LIST_TYPE } from '@constants'
 
 import { styles } from './recents-winnings.styles'
-import { GAME_LIST_TYPE } from '@constants'
 
 interface RecentWinningsProps{
   title:string,
@@ -36,8 +36,8 @@ export const RecentWinnings = observer((props:RecentWinningsProps) => {
         <View style={styles.ImageBgContentContainer}>
           <Image source={images.image_no_winning} style={styles.NoWinningHeaderIcon} />
           <View style={styles.NoWinningTitleContainer}>
-            <Text style={styles.NoWinningSubTitleText}>No winnings yet,</Text>
-            <Text style={styles.NoWinningSubTitleText}>Keep playing, keep winning!</Text>
+            <CustomText style={styles.NoWinningSubTitleText}>No winnings yet,</CustomText>
+            <CustomText style={styles.NoWinningSubTitleText}>Keep playing, keep winning!</CustomText>
           </View>
         </View>
       </ImageBackground>
@@ -51,23 +51,23 @@ export const RecentWinnings = observer((props:RecentWinningsProps) => {
           <Image resizeMode={'contain'} source={images.image_winnings} style={styles.WinningHeaderIcon} />
           <View style={styles.WinningTitleContainer}>
             <View style={styles.WinningDateContainer}>
-              <Text style={styles.WinningHeaderText}>
-                Winnings for <Text style={styles.WinningHeaderDate}>{formatDateRange(recentWinnings.start_date, recentWinnings.end_date)}</Text>
-              </Text>
+              <CustomText style={styles.WinningHeaderText}>
+                Winnings for <CustomText style={styles.WinningHeaderDate}>{formatDateRange(recentWinnings.start_date, recentWinnings.end_date)}</CustomText>
+              </CustomText>
             </View>
             <View style={styles.MyWinningContainer}>
               <View style={styles.WinningItemContainer}>
-                <Text style={styles.MyWinningsText}>My winnings</Text>
+                <CustomText style={styles.MyWinningsText}>My winnings</CustomText>
                 <View style={styles.MyWinningDetailContainer}>
                   <Image source={images.image_leaderboard_money} style={styles.MoneyImage} />
-                  <Text style={styles.MyWinnings}>{addCommasToNumber(recentWinnings.prize)}</Text>
+                  <CustomText style={styles.MyWinnings}>{addCommasToNumber(recentWinnings.prize)}</CustomText>
                 </View>
               </View>
               <View style={styles.WinningItemContainer}>
-                <Text style={styles.MyWinningsText}>My Rank</Text>
+                <CustomText style={styles.MyWinningsText}>My Rank</CustomText>
                 <View style={styles.MyWinningDetailContainer}>
                   <Image source={images.image_leaderboard_rank} style={styles.MoneyImage} />
-                  <Text style={styles.MyWinnings}>{recentWinnings.rank}</Text>
+                  <CustomText style={styles.MyWinnings}>{recentWinnings.rank}</CustomText>
                 </View>
               </View>
             </View>
@@ -75,7 +75,7 @@ export const RecentWinnings = observer((props:RecentWinningsProps) => {
         </View>
       </ImageBackground>
       <CustomTouchableOpacity onPress={handleButtonClick} style={styles.WinningTileFooter}>
-        <Text style={styles.ActionButtonText}>Click to view all Leaderboard Winnings</Text>
+        <CustomText style={styles.ActionButtonText}>Click to view all Leaderboard Winnings</CustomText>
         <Icon name={'more-arrow'} size={10} color={colors.palette.white} />
       </CustomTouchableOpacity>
     </>

@@ -6,7 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     marginHorizontal: 16,
     marginVertical: 8,
-    height: 86.7,
+    height: 87,
     backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
@@ -170,6 +170,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RegistrationText: {
     fontSize: 14,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   Arrow: {
@@ -180,7 +181,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftWidth: 0,
     transform: [{ rotate: '-45deg' }],
     height: 8,
-    width: 8
+    width: 8,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   FeaturedContainer: {

@@ -1,33 +1,32 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Keyboard, StatusBar, Text, TextInput, View } from 'react-native'
+import { Keyboard, StatusBar, View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
-
-import { RemoveChipsModalProps, PokerModalRemoveChipsProps } from './poker-modal-remove-chips.props'
-import { styles } from './poker-modal-remove-chips.styles'
 import { GameVariants } from '@constants'
 import { sfsLoginDetails } from '@services'
 import { translate } from '@translate'
 
+import { RemoveChipsModalProps, PokerModalRemoveChipsProps } from './poker-modal-remove-chips.props'
+import { styles } from './poker-modal-remove-chips.styles'
+
 const RemoveChipsModalComponent = memo(
   forwardRef((props: RemoveChipsModalProps, ref) => {
     const { onModalHide, removeChipsData, onPress } = props
-    const { gameBigBlind, gameSmallBlind, gameId, currentChips, userStake } = removeChipsData
-    const [removeChipsState, setRemoveChipsState] = useState(true)
+    const { gameBigBlind, gameSmallBlind, gameId, currentChips, userStake, removeChips } = removeChipsData
     const sliderData = useRef({
       sliderContent: `0`,
-      gameMinBuyIn: 0
+      gameMinBuyIn: 0,
     }).current
 
     const removeChipsRef = useRef(null)
     const sliderRef = useRef(null)
 
-    const inputRef = useRef<TextInput>(null)
-    const minBuyInText = useRef<TextInput>(null)
-    const userStakeRef = useRef<TextInput>(null)
+    const inputRef = useRef(null)
+    const minBuyInText = useRef(null)
+    const userStakeRef = useRef(null)
 
     const setSliderContent = useRef((value) => {
       sliderData.sliderContent = `${value}`
@@ -36,7 +35,7 @@ const RemoveChipsModalComponent = memo(
     const setSliderValue = (value: number) => {
       if (inputRef.current && sliderData.sliderContent) {
         setSliderContent(value)
-        inputRef.current.setNativeProps({ text: `${value - sliderData.gameMinBuyIn}` })
+        inputRef.current.setNativeProps({ text: `${value}` })
       }
     }
 
@@ -56,23 +55,32 @@ const RemoveChipsModalComponent = memo(
       inputRef.current.setNativeProps({ text: `${value}` })
     }
 
-    const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9]/g, '')
-      value = value ? parseInt(value) : ''
-      if (value !== '') {
-        if (value + sliderData.gameMinBuyIn > userStake) {
-          value = userStake - sliderData.gameMinBuyIn
-        }
-        if (value >= 0) {
-          setSliderContent(value + sliderData.gameMinBuyIn)
-          sliderRef.current.setValue(parseInt(sliderData.sliderContent))
-        } else {
-          setSliderContent(0)
-          sliderRef.current.setValue(0)
-        }
+    const validateRemoveChips = () => {
+      if (parseInt(sliderData.sliderContent) < sliderData.gameMinBuyIn) {
+        sliderData.sliderContent = String(sliderData.gameMinBuyIn)
+      } else if (parseInt(sliderData.sliderContent) > userStake) {
+        sliderData.sliderContent = String(userStake)
       }
 
-      setRemoveChipsInputRef(value)
+      setRemoveChipsInputRef(sliderData.sliderContent)
+      sliderRef.current?.setValue(sliderData.sliderContent)
+    }
+
+    const changeText = (value: string | any | ((prevState: string) => string)) => {
+      value = value.replace(/[^0-9.-]/g, '')
+      let updatedValue = value && !isNaN(value) ? +value : 0
+      if (updatedValue >= 0) {
+        if (updatedValue > userStake) {
+          updatedValue = userStake
+        }
+      }
+      else {
+        updatedValue = sliderData.gameMinBuyIn
+      }
+
+      setRemoveChipsInputRef(updatedValue)
+      setSliderContent(updatedValue)
+      sliderRef.current?.setValue(updatedValue)
     }
 
     const closeModal = async () => {
@@ -89,16 +97,19 @@ const RemoveChipsModalComponent = memo(
 
     const handleRemoveChips = () => {
       // inverted flags are used due to asynchronous property of useState
-      onPress(!removeChipsState, null)
-      setRemoveChipsState(!removeChipsState)
+      onPress(!removeChips, null)
     }
 
     const handleOkButton = () => {
-      if (!removeChipsState) {
-        const maxChips = userStake - (+sliderData.sliderContent - sliderData.gameMinBuyIn)
-        onPress(removeChipsState, maxChips)
+      if (!removeChips) {
+        const maxChips = +sliderData.sliderContent
+        onPress(removeChips, maxChips)
       }
       hide()
+    }
+
+    const getRemoveChipsStatus = () => {
+      return removeChips || userStake <= sliderData.gameMinBuyIn
     }
 
     useImperativeHandle(ref, () => ({
@@ -108,6 +119,7 @@ const RemoveChipsModalComponent = memo(
       setMinBuyInRef,
       setUserStakeRef,
       setRemoveChipsInputRef,
+      setSliderContent
     }))
 
     return (
@@ -129,22 +141,27 @@ const RemoveChipsModalComponent = memo(
             <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <Text style={styles.Title}>{translate('pokerTable.removeChips')}</Text>
+              <CustomText style={styles.Title}>{translate('pokerTable.removeChips')}</CustomText>
             </View>
           </View>
           <View style={styles.ContentContainer}>
             <View style={styles.PaddingContainer}>
-              <Text style={styles.BlindsValue}>
+              <CustomText style={styles.BlindsValue}>
                 {translate('pokerTable.rupee')}
                 {gameSmallBlind}/{translate('pokerTable.rupee')}
                 {gameBigBlind}
-              </Text>
-              <Text style={styles.GameId}>{translate('pokerTable.allinOrFold')} {gameId ? GameVariants[gameId].toUpperCase() : ''}</Text>
+              </CustomText>
+              <CustomText style={styles.GameId}>
+                {translate('pokerTable.allinOrFold')} {gameId ? GameVariants[gameId].toUpperCase() : ''}
+              </CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.CurrentChipsContainer}>
-              <Text style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</Text>
-              <Text style={styles.CurrentChipsValue}>{translate('pokerTable.rupee')}{currentChips}</Text>
+              <CustomText style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</CustomText>
+              <CustomText style={styles.CurrentChipsValue}>
+                {translate('pokerTable.rupee')}
+                {currentChips}
+              </CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.SliderContainer}>
@@ -152,39 +169,52 @@ const RemoveChipsModalComponent = memo(
                 ref={sliderRef}
                 horizontal={true}
                 type={'value'}
-                step={gameBigBlind || 1}
+                step={0.01 * (gameBigBlind || 1)}
                 handleSize={20}
                 barWidth={10}
                 snapping={true}
                 activeColor={colors.palette.black27}
-                inActiveColor={removeChipsState ? colors.palette.greyBDB : colors.palette.yellow42}
+                inActiveColor={getRemoveChipsStatus() ? colors.palette.greyBDB : colors.palette.yellow42}
                 value={+sliderData.sliderContent}
                 onValueChange={setSliderValue}
                 debounceDelay={0}
                 sliderMin={sliderData.gameMinBuyIn}
                 sliderMax={userStake}
-                disabled={removeChipsState || userStake <= sliderData.gameMinBuyIn}
+                disabled={getRemoveChipsStatus()}
               />
               <View style={styles.BuyInLabelContainer}>
-                <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
-                <TextInput ref={userStakeRef} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
+                <CustomTextInput
+                  ref={minBuyInText}
+                  style={styles.BuyInLabel}
+                  editable={false}
+                  underlineColorAndroid={null}
+                />
+                <CustomTextInput
+                  ref={userStakeRef}
+                  style={styles.BuyInLabel}
+                  editable={false}
+                  underlineColorAndroid={null}
+                />
               </View>
             </View>
             <View style={styles.Divider} />
             <View style={styles.PaddingContainer}>
               <View style={styles.RemoveChipsContainer}>
-                <Text style={styles.RemoveChipsText}>{translate('pokerTable.removeChips')}</Text>
+                <CustomText style={styles.RemoveChipsText}>{translate('pokerTable.removeChips')}</CustomText>
                 <View style={styles.InputBox}>
-                  <Text style={styles.RupeeSymbol}>{translate('pokerTable.rupee')}</Text>
-                  <TextInput
+                  <CustomText style={styles.RupeeSymbol}>{translate('pokerTable.rupee')}</CustomText>
+                  <CustomTextInput
                     ref={inputRef}
                     underlineColorAndroid={null}
                     style={[
                       styles.RemoveChipsInput,
-                      { color: removeChipsState ? colors.palette.greyBDB : colors.palette.orange },
+                      { color: getRemoveChipsStatus() ? colors.palette.greyBDB : colors.palette.orange },
                     ]}
                     onChangeText={changeText}
-                    editable={!removeChipsState}
+                    editable={!getRemoveChipsStatus()}
+                    onBlur={validateRemoveChips}
+                    maxLength={7}
+                    keyboardType={'number-pad'}
                   />
                 </View>
               </View>
@@ -194,24 +224,26 @@ const RemoveChipsModalComponent = memo(
                     style={[
                       styles.UncheckedBox,
                       {
-                        backgroundColor: removeChipsState ? colors.palette.lightblue : colors.palette.transparent,
-                        borderColor: removeChipsState ? colors.palette.lightblue : colors.palette.gre7A7,
+                        backgroundColor: removeChips ? colors.palette.lightblue : colors.palette.transparent,
+                        borderColor: removeChips ? colors.palette.lightblue : colors.palette.gre7A7,
                       },
                     ]}
                   >
-                    {removeChipsState ? (
+                    {removeChips ? (
                       <CustomImage source={images['image_checkbox_icon']} style={styles.CheckBoxIcon} />
                     ) : null}
                   </View>
-                  <Text style={styles.CheckboxLabel}>{translate('pokerTable.removeChipsCheckboxLabel')}</Text>
+                  <CustomText style={styles.CheckboxLabel}>
+                    {translate('pokerTable.removeChipsCheckboxLabel')}
+                  </CustomText>
                 </View>
               </CustomTouchableOpacity>
               <View style={styles.ButtonsContainer}>
                 <CustomTouchableOpacity style={[styles.ActionButton, styles.grey52]} onPress={hide}>
-                  <Text style={styles.ButtonText}>{translate('pokerTable.cancel')}</Text>
+                  <CustomText style={styles.ButtonText}>{translate('pokerTable.cancel')}</CustomText>
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity style={[styles.ActionButton, styles.blueF8]} onPress={handleOkButton}>
-                  <Text style={styles.ButtonText}>{translate('pokerTable.ok')}</Text>
+                  <CustomText style={styles.ButtonText}>{translate('pokerTable.ok')}</CustomText>
                 </CustomTouchableOpacity>
               </View>
             </View>
@@ -226,14 +258,15 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   const store = useStores()
   const removeChipsModalRef = useRef(null)
   const currGameState = useRef(null)
+  const _table = store.PokerTables.activeTable
 
   const [data, setData] = useState({
     gameBigBlind: null,
     gameSmallBlind: null,
     gameId: 1,
     currentChips: null,
-    gameMinBuyIn: 0,
     userStake: 0,
+    removeChips: true
   })
 
   const handleRemoveChipsData = (data) => {
@@ -244,19 +277,23 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   }
 
   const updateModalUI = useRef((data) => {
-    const { gameMinBuyIn, currentUser, gameBigBlind, gameSmallBlind, gameId } = data
-    removeChipsModalRef.current?.setMinBuyInRef(gameMinBuyIn)
-    removeChipsModalRef.current?.setUserStakeRef(currentUser?.stake)
-    removeChipsModalRef.current?.setGameMinBuyIn(gameMinBuyIn)
-    removeChipsModalRef.current?.setRemoveChipsInputRef(currentUser?.stake - gameMinBuyIn)
+    const { gameMinBuyIn, currentUser, gameBigBlind, gameSmallBlind, gameId, removeChips } = data
+    let extraChips = +(currentUser?.stake - gameMinBuyIn).toFixed(2)
+    if (extraChips < 0) {
+      extraChips = 0
+    }
+    removeChipsModalRef.current?.setMinBuyInRef(0)
+    removeChipsModalRef.current?.setUserStakeRef(extraChips)
+    removeChipsModalRef.current?.setRemoveChipsInputRef(extraChips)
+    removeChipsModalRef.current?.setSliderContent(extraChips)
 
     handleRemoveChipsData({
       currentChips: currentUser?.stake,
       gameBigBlind,
       gameSmallBlind,
       gameId,
-      gameMinBuyIn,
-      userStake: currentUser?.stake,
+      userStake: extraChips,
+      removeChips
     })
   }).current
 
@@ -265,12 +302,12 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   }
 
   const show = useRef((gameState) => {
+    if (!gameState.isAllInFold) {
+      return
+    }
     StatusBar.setHidden(false)
     currGameState.current = gameState
     const currentUser = gameState.userSeats.find((user) => user.username === sfsLoginDetails.username)
-    if (currentUser?.stake <= gameState.gameMinBuyIn) {
-      currentUser.stake = gameState.gameMinBuyIn
-    }
     updateBuyInData({ ...gameState, currentUser })
     removeChipsModalRef.current?.show()
   }).current
@@ -282,7 +319,9 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
   }).current
 
   const handleOnPress = (enableAutoBuyout: boolean, maxChips: number) => {
-    const _table = store.PokerTables.activeTable
+    if (enableAutoBuyout !== data.removeChips) {
+      setData({ ...data, removeChips: enableAutoBuyout })
+    }
     _table.c.removeUserChips(enableAutoBuyout, maxChips)
   }
 

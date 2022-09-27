@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, Alert, FlatList, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, IconHighlightActiveTable, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomText, IconHighlightActiveTable, ScreenHeader } from '@components'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -72,25 +72,22 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
       navigation.goBack()
 
       await store.AuthStore.joinMainLobby()
-      navigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: [item && {
-            id: item.roomName,
-            roomId: item.roomName,
-            serverAddress: item.serverAddress,
-            lobbyId: LOBBY_ID.ALL_IN_OR_FOLD,
-            gameId: item.miniGameTypeId,
-            uniquePlayerId: item.tableId,
-            zoomConfigId: item.configId,
-            startingPlayerChips: 0,
-            newGameEngine: true,
-            numberOfSeats: 4,
-            isSitOutDummyTable: false,
-            isDummy: false
-          }],
-          disableAnimation: true,
-        }
+      navigation.navigate('PokerTableMain', {
+        openTableIds: [item && {
+          id: item.roomName,
+          roomId: item.roomName,
+          serverAddress: item.serverAddress,
+          lobbyId: LOBBY_ID.ALL_IN_OR_FOLD,
+          gameId: item.miniGameTypeId,
+          uniquePlayerId: item.tableId,
+          zoomConfigId: item.configId,
+          startingPlayerChips: 0,
+          newGameEngine: true,
+          numberOfSeats: 4,
+          isSitOutDummyTable: false,
+          isDummy: false
+        }],
+        disableAnimation: true,
       })
     }
   }
@@ -110,9 +107,9 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
   }, [])
 
   const getRightComponent = () => (
-    <Text style={styles.RightComponent}>
+    <CustomText style={styles.RightComponent}>
       {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : `No table`}
-    </Text>
+    </CustomText>
   )
 
   const getItemLayout = useCallback((data, index) => {
@@ -122,7 +119,7 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack
     const currentPlayersCount = item.joinedUserCount
-    const maxPlayersCount = item.maxPlayersCount
+    const maxPlayersCount = item.tableSize
     const isRIT = item.runItTwice
     const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous
@@ -154,34 +151,33 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
           <GameTag styles={styles} isDark={isDark} item={item} />
           <View style={styles.TableDetailsContainer}>
-            <Text style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</Text>
-            <Text style={styles.TableDetailsValues}>Avg Stack</Text>
+            <CustomText style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomText>
+            <CustomText style={styles.TableDetailsValues}>Avg Stack</CustomText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
               {isRIT && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
             </View>
-            <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
+            <CustomText style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</CustomText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
               {isAnonymous && (<CustomImage source={images['anonymous_available_icon']} height={17} width={16}/>)}
             </View>
-            <Text style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</Text>
+            <CustomText style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</CustomText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.MinBuyinContainer}>
               <CustomImage style={styles.MinBuyinIcon} source={images['stakes_icon']} height={18} width={18} />
-              <Text style={styles.TableDetails}>{item?.minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</Text>
+              <CustomText style={styles.TableDetails}>{item?.minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomText>
             </View>
-            <Text style={styles.TableDetailsValues}>Min Buy-in</Text>
+            <CustomText style={styles.TableDetailsValues}>Min Buy-in</CustomText>
           </View>
           <View style={styles.TableDetailsContainer}>
-            <Text style={styles.TableDetails}>
-              {item && currentPlayersCount}
-              {/* /{item && maxPlayersCount} */}
-            </Text>
-            <Text style={styles.TableDetailsValues}>Players</Text>
+            <CustomText style={styles.TableDetails}>
+              {item && currentPlayersCount}/{item && maxPlayersCount}
+            </CustomText>
+            <CustomText style={styles.TableDetailsValues}>Players</CustomText>
           </View>
           <View style={styles.BottomTableDetailsContainer}>
             <Icon name={'more-arrow'} size={10} color={isDark ? colors.palette.white : colors.palette.black00}/>
@@ -214,9 +210,9 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
               getItemLayout={getItemLayout}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
-                  <Text style={styles.TextCaption}>
+                  <CustomText style={styles.TextCaption}>
                     All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
-                  </Text>
+                  </CustomText>
                 </View>
               }
             />
@@ -247,28 +243,28 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['blinds_icon']} height={18} width={18}/>
-                <Text style={styles.ContentValue}>
+                <CustomText style={styles.ContentValue}>
                   {item && convertNumberToCommasKLC(item.smallBlind, true, false, false, false)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, false, false)}
-                </Text>
+                </CustomText>
               </View>
-              <Text style={styles.ContentText}>Blinds</Text>
+              <CustomText style={styles.ContentText}>Blinds</CustomText>
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['player_logo_icon']} height={18} width={18} />
-                <Text style={styles.ContentValue}>
+                <CustomText style={styles.ContentValue}>
                   {item && item.playersCount}
                   {item && item.playersCount > 0}
-                </Text>
+                </CustomText>
               </View>
-              <Text style={styles.ContentText}>Playing</Text>
+              <CustomText style={styles.ContentText}>Playing</CustomText>
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['stakes_icon']} height={18} width={18} />
-                <Text style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</Text>
+                <CustomText style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</CustomText>
               </View>
-              <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>
+              <CustomText style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</CustomText>
             </View>
           </View>
           {renderContent()}

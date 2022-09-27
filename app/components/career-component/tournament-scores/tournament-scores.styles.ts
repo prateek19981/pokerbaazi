@@ -13,7 +13,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PrizeLabel: {
     fontSize: 14,
     lineHeight: 17,
-    color: colors.palette.grey92
+    color: colors.palette.grey92,
+    fontFamily: fonts.regular,
   },
   PrizeImage: {
     width: 20,
@@ -75,6 +76,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 14.4,
     color: colors.palette.greyC8,
     marginTop: 4,
+    fontFamily: fonts.regular,
   },
   NameContainer: {
     paddingHorizontal: 10,
@@ -108,8 +110,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Date: {
     fontSize: 12,
     lineHeight: 12,
-    color: colors.palette.white
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
   },
 
-  
 })

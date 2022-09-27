@@ -1,29 +1,14 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Easing, FlatList, RefreshControl, Share, Text, View } from 'react-native'
+import { ActivityIndicator, Animated, Easing, FlatList, RefreshControl, Share, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
-import {
-  convertNumberToCommasKLC,
-  getDateDifference,
-  getDateInUTC,
-  images,
-  TIME_HANDS,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-} from '@utils'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, getDateDifference, getDateInUTC, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-
-import {
-  FRIENDS_INITIAL_PAGE_NUM,
-  FRIENDS_INVITED_FILTERS,
-  FRIENDS_INVITED_ITEM_HEIGHT,
-  FRIENDS_INVITED_LIMIT,
-  FRIENDS_INVITED_NUDGE_MESSAGE,
-} from '@constants'
+import { FRIENDS_INITIAL_PAGE_NUM, FRIENDS_INVITED_FILTERS, FRIENDS_INVITED_ITEM_HEIGHT, FRIENDS_INVITED_LIMIT, FRIENDS_INVITED_NUDGE_MESSAGE } from '@constants'
 
 import StageIndicators from './components/stage-indicators/stage-indicators'
 import StageLevels from './components/stage-levels/stage-levels'
@@ -31,6 +16,7 @@ import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
 import FilterButtons from '../components/filter-buttons/filter-buttons'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
+
 import { FriendsInvitedProps } from './friends-invited.props'
 import { makeStyles } from './friends-invited.styles'
 
@@ -286,18 +272,18 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
             <CustomTouchableOpacity style={styles.ContentContainer} onPress={toggleArrow}>
               <>
                 <View style={styles.TopContent}>
-                  <Text style={styles.ContentValue}>{item.referralName}</Text>
+                  <CustomText style={styles.ContentValue}>{item.referralName}</CustomText>
                   <View style={styles.RowCentered}>
-                    <Text style={styles.ContentText}>{item.mobile} |</Text>
-                    <Text style={styles.NoOfDaysText}> {getNumberOfDays(item.registrationDate)} Days</Text>
+                    <CustomText style={styles.ContentText}>{item.mobile} |</CustomText>
+                    <CustomText style={styles.NoOfDaysText}> {getNumberOfDays(item.registrationDate)} Days</CustomText>
                   </View>
                 </View>
                 <View style={styles.MiddleContent}>
                   <View style={styles.RowCentered}>
                     <CustomImage source={images['image_money_earned']} style={styles.MoneyEarned} />
-                    <Text style={styles.ContentValue}>{convertNumberToCommasKLC(item.totalBonusEarned)}</Text>
+                    <CustomText style={styles.ContentValue}>{convertNumberToCommasKLC(item.totalBonusEarned)}</CustomText>
                   </View>
-                  <Text style={styles.ContentText}>{translate('inviteAndEarn.friendsInvited.totalCoinsEarned')}</Text>
+                  <CustomText style={styles.ContentText}>{translate('inviteAndEarn.friendsInvited.totalCoinsEarned')}</CustomText>
                 </View>
                 {renderNudgeIcon(item.stages, item.referralName)}
                 <AnimatedArrow shouldRotate={isExpended} />

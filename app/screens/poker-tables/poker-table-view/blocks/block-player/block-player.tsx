@@ -1,15 +1,13 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo } from 'react'
-import { Animated, Easing, Text, TextInput, View, ViewStyle } from 'react-native'
+import { Animated, Easing, View, ViewStyle } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, IconAvatar } from '@components'
 import { Device, getAvatarIcon, images, isNumber } from '@utils'
 import { colors } from '@theme'
 
 import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.props'
 import { scaleAvatar, styles } from './block-player.styles'
 import { useStores } from '@models'
-
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
 
@@ -126,7 +124,7 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
           { opacity: Animated.multiply(blockOpacity, animatedValue) }
         ]}
       >
-        <TextInput
+        <CustomTextInput
           ref={userStatus.inputRef}
           style={styles.BadgeBlackText}
           underlineColorAndroid={null}
@@ -178,17 +176,17 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         {badgeLabelsComponent}
 
         <View ref={playerRef.noteIndicatorRef} style={styles.NoteIndicatorBlock}>
-          <Text style={styles.NoteIndicatorText}>N</Text>
+          <CustomText style={styles.NoteIndicatorText}>N</CustomText>
         </View>
-        <TextInput ref={playerRef.nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
+        <CustomTextInput ref={playerRef.nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
         <CustomImage
           source={images['image_divider']}
           style={styles.Divider}
         />
-        <TextInput ref={playerRef.balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
+        <CustomTextInput ref={playerRef.balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
       </Animated.View>
 
-      <AnimatedTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} activeOpacity={1}/>
+      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} activeOpacity={1}/>
     </>
   )
 })
@@ -315,7 +313,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
       }
 
-      const setAvatar = (avatarId?: number) => { playerRef.avatarRef.current && playerRef.avatarRef.current.setIcon(getAvatarIcon(avatarId)) }
+      const setAvatar = (avatarId?: number) => { playerRef.avatarRef.current?.setIcon(getAvatarIcon(avatarId, store)) }
 
       const setUserOnFire = (onFire: boolean) => {
         playerRef.fireRimRef.current && playerRef.fireRimRef.current.setNativeProps({ opacity: onFire ? 1 : 0 })

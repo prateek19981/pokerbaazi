@@ -1,12 +1,12 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
-
+import { Animated, Easing, View } from 'react-native'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
-import { colors, Icon, useTheme } from '@theme'
 
+import { Icon, useTheme } from '@theme'
+
+import { CustomAnimatedText, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { Input } from '../rn-elements/rn-elements'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { BetterInputProps } from './better-input.props'
 import { makeStyles } from './better-input.styles'
@@ -74,12 +74,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      if (autoFocus) {
-        setTimeout(() => amountRef.current && amountRef.current.focus(), 600)
-      }
-    })
-    return () => task.cancel()
+    if (autoFocus) {
+      setTimeout(() => amountRef.current && amountRef.current.focus(), 600)
+    }
   }, [autoFocus])
 
   useEffect(() => {
@@ -146,7 +143,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     return (
       !!leftIcon && (
         <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
-          {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
+          {isString(leftIcon) ? <CustomText style={styles.PhoneCode}>{leftIcon}</CustomText> : leftIcon}
         </Animated.View>
       )
     )
@@ -154,23 +151,19 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   let placeholderJSX
   if (isAnimationRequired) {
     placeholderJSX = <>
-      <Animated.Text style={[styles.InActiveTitleStyle, {
-        opacity: titleOpacity,
-        color,
-      }, placeholderStyle]}>
+      <CustomAnimatedText style={[styles.InActiveTitleStyle, { opacity: titleOpacity, color }, placeholderStyle]}>
         {placeholder}
-      </Animated.Text>
-      <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
+      </CustomAnimatedText>
+      <CustomAnimatedText style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
         {placeholder}
-      </Animated.Text>
+      </CustomAnimatedText>
     </>
   } else {
-    placeholderJSX = <><Animated.Text style={[styles.ActiveTitleStyle, {
-      opacity: placeholderOpacity,
-      color,
-    }, placeholderStyle]}>
-      {placeholder}
-    </Animated.Text></>
+    placeholderJSX = <>
+      <CustomAnimatedText style={[styles.ActiveTitleStyle, { opacity: placeholderOpacity, color }, placeholderStyle]}>
+        {placeholder}
+      </CustomAnimatedText>
+    </>
   }
 
   useImperativeHandle(ref, () => null)
@@ -193,7 +186,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         underlineColorAndroid={colors.palette.transparent}
         onFocus={handleFocus}
         onBlur={handleBlur}
-        value={allowSpacedValue ? value : value.replace(/\s/g, '')}
+        value={allowSpacedValue ? value : value?.replace(/\s/g, '')}
         secureTextEntry={secureEntry}
         errorMessage={isError ? errorText : descriptiveText}
         errorStyle={isError ? errorTextStyle || styles.ErrorText : styles.DescriptiveText}

@@ -1,17 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, FlatList, Text, View } from 'react-native'
+import { Animated, Easing, FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { CardView, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
 import { useNavigation } from '@react-navigation/native'
-
-import UpArrow from '../../assets/up-arrow.svg'
-import DownArrow from '../../assets/down-arrow.svg'
 
 const ITEM_HEIGHT = 115
 
@@ -19,10 +16,10 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
-
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, bigBlind } = props
+  const isWinning = winLoss > 0
   const store = useStores()
+
   const navigation = useNavigation()
 
   const getWinType = () => {
@@ -43,10 +40,7 @@ const HandRecord = props => {
 
   const handlePlayerInfo = () => {
     if (Device.isFull) {
-      navigation.navigate('DrawerMyCareer', {
-        userId,
-        userName: username,
-      })
+      navigation.navigate('DrawerMyCareer', { userId, userName: username })
     } else store.AppBannersStore.showBanner(true)
   }
 
@@ -54,20 +48,25 @@ const HandRecord = props => {
     <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
       <View style={styles.HeaderContainer}>
         <View style={styles.ActionTextContainer}>
-          <Text style={styles.ActionText}>{position}</Text>
+          <CustomText style={styles.ActionText}>{position}</CustomText>
         </View>
         <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
-          <Text style={styles.HeaderText}>{username}</Text>
+          <CustomText style={styles.HeaderText}>{username}</CustomText>
         </CustomTouchableOpacity>
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder cards={[playerCards]} />
         <View>
           <View style={styles.AmountTextContainer}>
-            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-            <SVG />
+            <CustomText style={styles.AmountText}>
+              {convertNumberToCommasKLC(winLoss, true)}
+              <CustomText style={styles.BbInfoText}>
+                {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
+              </CustomText>
+            </CustomText>
+            <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
           </View>
-          <Text style={styles.PostionText}>{getWinType()}</Text>
+          <CustomText style={styles.PositionText}>{getWinType()}</CustomText>
         </View>
       </View>
     </CardView>
@@ -77,7 +76,7 @@ const HandRecord = props => {
 const HandRitRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
+  const store = useStores()
   const {
     playerCards,
     winLoss,
@@ -90,21 +89,16 @@ const HandRitRecord = props => {
     openRoundTwo,
     roundOne,
     roundTwo,
+    bigBlind
   } = props
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
+
   const animatedValue = useRef(new Animated.Value(0)).current
+  const isWinning = winLoss > 0
   const DATA = round === 1 ? roundOne : roundTwo
 
-  const renderItem = useCallback(({ item, index }) => {
-    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} />
-  }, [])
+  const renderItem = useRef(({ item, index }) => <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} bigBlind={bigBlind} />).current
 
-  const getItemLayout = useCallback(
-    (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    },
-    [ITEM_HEIGHT],
-  )
+  const getItemLayout = useRef((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
 
   const show = (openRoundOne && round === 1) || (openRoundTwo && round === 2)
 
@@ -144,18 +138,23 @@ const HandRitRecord = props => {
       <CardView style={[styles.CardContainer, show && styles.RITMainCard]} isTouchable={tableRit} onPress={onPress}>
         <View style={styles.HeaderContainer}>
           <View style={[styles.ActionTextContainer, styles.RITTextContainer]}>
-            <Text style={styles.ActionText}>RIT-ROUND {round}</Text>
+            <CustomText style={styles.ActionText}>RIT-ROUND {round}</CustomText>
           </View>
         </View>
         <View style={styles.BodyContainer}>
           <OverlapCardHolder cards={[playerCards]} />
           <View>
             <View style={styles.AmountTextContainer}>
-              <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-              <SVG />
+              <CustomText style={styles.AmountText}>
+                {convertNumberToCommasKLC(winLoss, true)}
+                <CustomText style={styles.BbInfoText}>
+                  {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
+                </CustomText>
+              </CustomText>
+              <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
               <AnimatedArrow />
             </View>
-            <Text style={styles.PostionText}>{isMuckEnabled ? 'Muck' : winType}</Text>
+            <CustomText style={styles.PositionText}>{isMuckEnabled ? 'Muck' : winType}</CustomText>
           </View>
         </View>
       </CardView>
@@ -171,19 +170,29 @@ const HandRitRecord = props => {
   )
 }
 
-export const Summary = observer(() => {
+interface SummaryProps {
+  sessionData: any
+  handData: any
+}
+
+export const Summary = observer((props: SummaryProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { handHistorySummaryList, isHandHistoryDetailLoading, handsHistory, selectedHandIndex } = rootStore.GamingHistoryStore
-  const { userNickname } = rootStore.AuthStore
-  const tableRit = handsHistory.hands[selectedHandIndex].tableRit
-  const userRitData = handHistorySummaryList.filter(({ username }) => username === userNickname)
-  const roundOne = handHistorySummaryList.filter(({ round }) => round === 1)
-  const roundTwo = handHistorySummaryList.filter(({ round }) => round === 2)
+  const store = useStores()
+  const { userNickname } = store.AuthStore
+
+  const { sessionData, handData } = props
+  const { bigBlind, handId } = handData
+  const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
+  const { tableRit } = sessionData
+
   const [openRoundOne, setRoundOne] = useState(false)
   const [openRoundTwo, setRoundTwo] = useState(false)
+
+  const userRitData = summaryData.filter(({ username }) => username === userNickname)
+  const roundOne = summaryData.filter(({ round }) => round === 1)
+  const roundTwo = summaryData.filter(({ round }) => round === 2)
 
   const onPress = selectedRound => {
     if (selectedRound === 1) {
@@ -192,6 +201,7 @@ export const Summary = observer(() => {
       setRoundTwo(prev => !prev)
     }
   }
+
   const renderItem = useCallback(
     ({ item }) => {
       return tableRit ? (
@@ -203,33 +213,25 @@ export const Summary = observer(() => {
           openRoundTwo={openRoundTwo}
           roundOne={roundOne}
           roundTwo={roundTwo}
+          bigBlind={bigBlind}
         />
       ) : (
-        <HandRecord {...item} />
+        <HandRecord {...item} bigBlind={bigBlind}/>
       )
     },
     [openRoundOne, openRoundTwo],
   )
 
-  const getItemLayout = useCallback(
-    (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    },
-    [ITEM_HEIGHT],
-  )
+  const getItemLayout = useRef((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
 
   return (
     <View style={styles.FullFlex}>
-      {isHandHistoryDetailLoading ? (
-        <LoadProgress visible={true} />
-      ) : (
-        <FlatList
-          data={tableRit ? userRitData : handHistorySummaryList}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${index}`}
-          getItemLayout={getItemLayout}
-        />
-      )}
+      <FlatList
+        data={tableRit ? userRitData : summaryData}
+        renderItem={renderItem}
+        keyExtractor={(item, index) => `${index}`}
+        getItemLayout={getItemLayout}
+      />
     </View>
   )
 })

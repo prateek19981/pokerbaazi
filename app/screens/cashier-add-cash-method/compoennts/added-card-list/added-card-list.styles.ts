@@ -101,7 +101,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.black153,
+    color: isDark ? colors.palette.white : colors.palette.black153,
     height: 35,
     width: Device.horizontalScale(65)
   } as TextStyle,

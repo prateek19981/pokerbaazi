@@ -1,7 +1,7 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 
 import { styles } from './how-it-works-modal.styles'
@@ -37,7 +37,7 @@ export const HowItWorksModal: React.FunctionComponent<HowItWorksModalProps> = (p
           </CustomTouchableOpacity>
         </View>
         <View style={styles.ModalContentContainer}>
-          <Text>To Be Finalized yet.....</Text>
+          <CustomText>To Be Finalized yet.....</CustomText>
         </View>
       </View>
     </SwipeModal>

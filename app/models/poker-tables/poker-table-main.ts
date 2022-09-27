@@ -9,6 +9,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNewModel } from './poker-table-view-new'
+import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 
 interface BetOptionValue {numerator:number, denominator:number}
 
@@ -36,6 +37,7 @@ export enum SETTINGS_OPTIONS {
   showStackInBBCashGame,
   muckHand,
   sounds,
+  dealerVoice,
   vibration
 }
 
@@ -51,6 +53,7 @@ export const initialListSwitchItems = [
   { title: 'Show Stack in BB(Cash games)', isSelected: false },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
+  { title: 'Dealer Voice', isSelected: true },
   { title: 'Vibration', isSelected: true },
 ]
 
@@ -152,7 +155,14 @@ const pokerTableMainActions = (self) => ({
       // Check if new table instance can be created
       if (!self.canJoinTables) return null
       // Create new table instance
-      const table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+
+      let table
+      if (tableInfo.showTutorial) {
+        table = PokerTableViewTutorialModel.create(tableInfo)
+      }
+      else {
+        table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      }
       table.setNumberOfSeats(tableInfo.numberOfSeats)
       self.openTables.push(table)
       return table
@@ -356,6 +366,11 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
   },
 
+  get isDealerVoiceSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.dealerVoice].isSelected
+  },
+
   get isShowHandStrengthSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
@@ -379,7 +394,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
-    if (balance) {
+    if (balance && bigBlind) {
       if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney) || force) {
 
         return convertNumberToCommasKLC(
@@ -392,6 +407,8 @@ const pokerTableMainViews = (self) => ({
       } else {
         return convertNumberToCommasKLC(balance, false, true, false)
       }
+    } else if (force) {
+      return balance || (bigBlind ? '0BB' : '0')
     } else {
       return '0'
     }
@@ -399,8 +416,8 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel))),
-  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel)),
+  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel))),
+  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel)),
 }
 
 const pokerTableMainInstances = () => ({
@@ -408,10 +425,12 @@ const pokerTableMainInstances = () => ({
   isFocused: false,
   isEventQueueEnabled: false,
   loadUserTables: false,
+  selectedEmojiSectionId: '0',
 
   zoomLobbyName: '',
   zoomLobbyAddress: '',
-  isZoomBuyInOpen: false
+  isZoomBuyInOpen: false,
+  isAofBuyInOpen: false
 })
 
 const pokerTableModalProps = {
@@ -439,7 +458,7 @@ const pokerTableSettingsActions = self => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId
     )
-    self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
+    self.rootStore.AppStaticConfigStore.newGameServerEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
@@ -496,19 +515,29 @@ const pokerTableSettingsActions = self => ({
     self.throwableUsed[`emojiId-${id}`] = ++self.throwableUsed[`emojiId-${id}`]
   },
 
-  setCashGamesRecentlyPlayedFrequency: (gameType, smallBlind, bigBlind) => {
-    const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
-      item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
-    ))
-    if (cashGamesItemIndex > -1) {
-      self.recentlyPlayedCashGames.splice(cashGamesItemIndex, 1)
+  setCashGamesRecentlyPlayedFrequency: (
+    gameType, smallBlind, bigBlind,
+    isCashGame = true, isPracticeGame = false, isPrivateTable = false,
+    isZoomGame = false, isAllInFold = false
+  ) => {
+    if (isCashGame && !isPracticeGame) {
+      const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
+        item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
+      ))
+      if (cashGamesItemIndex > -1) {
+        self.recentlyPlayedCashGames.splice(cashGamesItemIndex, 1)
+      }
+      self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
     }
-    self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
+  },
+  setSelectedEmojiSectionId: (selectedId) => {
+    if (self.selectedEmojiSectionId !== selectedId) {
+      self.selectedEmojiSectionId = selectedId
+    }
   }
-
 })
 
-const zoomTableMainActions = (self) => ({
+const newServerTableMainActions = (self) => ({
 
   setZoomLobby: function (name, address) {
     self.zoomLobbyAddress = address
@@ -517,6 +546,10 @@ const zoomTableMainActions = (self) => ({
 
   setZoomBuyInOpen: function(isOpen) {
     self.isZoomBuyInOpen = isOpen
+  },
+
+  setAofBuyInOpen: function(isOpen) {
+    self.isAofBuyInOpen = isOpen
   },
 
   joinZoomLobbyServer: flow(function*(zoomLobbyAddress) {
@@ -532,7 +565,7 @@ const zoomTableMainActions = (self) => ({
   }),
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       Logger.info('going to call joinZoomLobbyServer')
       const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
       Logger.info('joinZoomLobbyServer joined')
@@ -542,6 +575,7 @@ const zoomTableMainActions = (self) => ({
       Logger.info('joinRoomRequest called successfully')
       return { lobbyConnector, joinRoomResponse }
     }
+    return null
   }),
 
   leaveZoomLobby: flow(function* () {
@@ -594,8 +628,13 @@ const zoomTableMainActions = (self) => ({
 
   joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount, gameType) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
     yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+  }),
+
+  getUserBalance: flow(function*() {
+    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+    const { balance } = yield sfsConnector.getLobbyBalance()
+    return balance
   })
 })
 
@@ -609,6 +648,6 @@ export const PokerTableMainModel = types
   .actions(pokerTableMainActions)
   .props(pokerTableModalProps)
   .actions(pokerTableSettingsActions)
-  .actions(zoomTableMainActions)
+  .actions(newServerTableMainActions)
 
 export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}

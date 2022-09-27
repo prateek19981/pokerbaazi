@@ -1,49 +1,45 @@
-import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { CheckBox, CustomAnimatedText, CustomText, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { fonts, Icon, useTheme } from '@theme'
+
+import { categoryFilterValues, filterOptions, formatFilterValues, gameTypeFilterValues, sortByValues } from './home-tourney-filter-modal.presets'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-tourney-filter-modal.styles'
-import { HomeTourneyFilterModalProps } from './home-tourney-filter-modal.props'
-import {
-  categoryFilterValues,
-  filterOptions,
-  formatFilterValues,
-  gameTypeFilterValues,
-  sortByValues,
-} from './home-tourney-filter-modal.presets'
 
-export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalProps> = observer(() => {
+interface HomeTourneyFilterModalProps {
+  isVisible: boolean
+  onModalClose: () => void
+}
+
+export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProps) => {
+
+  const { isVisible, onModalClose } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const navigation = useNavigation()
   const store = useStores()
 
   const filter = store.HomeTourneysListStore.filterDetails
-  const applyFilter = store.HomeTourneysListStore.filterDetails.applyFilter
-  const resetFilter = store.HomeTourneysListStore.filterDetails.resetFilter
 
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState<any>(cloneDeep(filter))
   const [currentSection, setCurrentSection] = useState(0)
 
   const onSubmit = () => {
-    applyFilter(form)
-    navigation.goBack()
+    onModalClose?.()
+    store.HomeTourneysListStore.filterDetails.applyFilter(form)
   }
 
-  const onClear = () => {
-    resetFilter()
-    navigation.goBack()
-  }
+  const onClear = useRef(() => {
+    store.HomeTourneysListStore.filterDetails.resetFilter()
+    setForm(cloneDeep(filter))
+  }).current
 
   const getNumSelectedFilters = (options = []) => {
     if (options.length) {
@@ -51,6 +47,12 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     }
     return 0
   }
+
+  useEffect(() => {
+    if (isVisible) {
+      setForm(cloneDeep(filter))
+    }
+  }, [isVisible])
 
   const updateValue = useCallback((filterName, value, key = null) => {
     setForm(prevForm => {
@@ -82,10 +84,6 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
       return newForm
     })
   }, [])
-  //
-  // const onSelectedRangeChange = useCallback(value => {
-  //   updateValue('buyIn', value)
-  // }, [updateValue])
 
   const renderFirstFilterSection = () => {
     return (
@@ -131,6 +129,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                 onPress={() => updateValue('format', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={item.title}
+                fontFamily={fonts.regular}
                 textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </CustomTouchableOpacity>
@@ -168,51 +167,24 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
       </View>
     )
   }
-  //
-  // const renderForthFilterSection = () => {
-  //   const minBuyIn = form.buyIn ? form.minBuyIn : DEFAULT_MIN_BUY_RANGE
-  //   const maxBuyIn = form.buyIn ? form.maxBuyIn : DEFAULT_MAX_BUY_RANGE
-  //   return (
-  //     <View style={styles.BuyInFilterContainer}>
-  //       <View style={styles.BuyInValuesContainer}>
-  //         <Text style={styles.BuyInTitle}>Buy In</Text>
-  //         <Text style={styles.BuyInRange}>
-  //           {convertNumberToCommasKLC(form.minBuyIn, true, false, true)} - {convertNumberToCommasKLC(form.maxBuyIn, true, false, true)}
-  //         </Text>
-  //       </View>
-  //       <View style={styles.SliderContainer}>
-  //         <View style={styles.SliderContentContainer}>
-  //           <Text style={styles.BuyInLabel}>Max BuyIn</Text>
-  //           <RangeSlider
-  //             horizontal={false}
-  //             type={'range'}
-  //             sliderMin={filter.minBuyIn || DEFAULT_MIN_BUY_RANGE}
-  //             sliderMax={filter.maxBuyIn || DEFAULT_MAX_BUY_RANGE}
-  //             step={1000}
-  //             valueMin={minBuyIn}
-  //             valueMax={maxBuyIn}
-  //             handleSize={20}
-  //             barWidth={10}
-  //             snapping={true}
-  //             containerStyle={styles.Slider}
-  //             onSelectedRangeChange={onSelectedRangeChange}
-  //             debounceDelay={0}
-  //           />
-  //           <Text style={styles.BuyInLabel}> Min BuyIn</Text>
-  //         </View>
-  //       </View>
-  //       <View style={styles.EmptyContainer} />
-  //     </View>
-  //   )
-  // }
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={onClear}>
-      <Text style={styles.ClearAllButton}>Clear All</Text>
+      <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
   )
 
-  const renderFifthFilterSection = () => {
+  const getLeftComponent = () => (
+    <IconHeader
+      onPress={onModalClose}
+      icon={'header-cross'}
+      size={34}
+      color={colors.palette.white}
+      style={styles.IconBack}
+    />
+  )
+
+  const renderFourthFilterSection = () => {
     return (
       <View style={styles.CheckboxFilterContainer}>
         {categoryFilterValues.map((item, index) => {
@@ -257,13 +229,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
       modelKey: 'gameType',
       options: gameTypeFilterValues,
     },
-    // {
-    //   render: renderForthFilterSection,
-    //   modelKey: 'buyIn',
-    //   options: [],
-    // },
     {
-      render: renderFifthFilterSection,
+      render: renderFourthFilterSection,
       modelKey: 'category',
       options: categoryFilterValues,
     },
@@ -277,17 +244,18 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     return <View />
   }
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={styles.Flex} />
-      </TouchableWithoutFeedback>
-      <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer} />
-      </View>
+    <SwipeModal
+      isVisible={isVisible}
+      onBackdropPress={onModalClose}
+      onModalHide={onModalClose}
+      showHeader={false}
+      containerStyle={styles.Container}
+    >
       <View style={styles.ModalContainer}>
         <ScreenHeader
           title={'Filters'}
           rightComponent={getRightComponent()}
+          leftComponent={getLeftComponent()}
           containerStyle={styles.HeaderContainer}
           isModal={true}
         />
@@ -329,7 +297,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                   activeOpacity={1}
                   style={styles.Filter}
                 >
-                  <Animated.Text
+                  <CustomAnimatedText
                     style={[
                       styles.FilterTitle,
                       {
@@ -338,15 +306,12 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                     ]}
                   >
                     {title}
-                  </Animated.Text>
+                  </CustomAnimatedText>
 
-                  <Animated.Text style={styles.SelectedFilterValue}>
+                  <CustomAnimatedText style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
-                    {numSelectedFilters
-                      ? `${numSelectedFilters} Selected`
-                      : ''}
-                    {/* {index === 3 && minBuyIn + ' - ' + maxBuyIn} */}
-                  </Animated.Text>
+                    {numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
+                  </CustomAnimatedText>
                 </CustomTouchableOpacity>
               )
             })}
@@ -356,11 +321,11 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         <View style={styles.ModalButtonContainer}>
           <View style={styles.ApplyButton}>
             <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
-              <Text style={styles.ApplyFilter}>Apply</Text>
+              <CustomText style={styles.ApplyFilter}>Apply</CustomText>
             </CustomTouchableOpacity>
           </View>
         </View>
       </View>
-    </CustomSafeAreaView>
+    </SwipeModal>
   )
 })

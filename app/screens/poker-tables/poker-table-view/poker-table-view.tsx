@@ -1,11 +1,10 @@
-import React, { useEffect, useCallback, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
-import { useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomImage, CustomImageBackground } from '@components'
-import { Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { Device, Logger, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -13,16 +12,15 @@ import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
-import { tableBackgrounds, tableDesks } from './assets'
-
-import { PokerTableViewProps } from './poker-table-view.props'
-import { styles } from './poker-table-view.styles'
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
-import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
+
+import { tableBackgrounds, tableDesks } from './assets'
+import { PokerTableViewProps } from './poker-table-view.props'
+import { styles } from './poker-table-view.styles'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -42,10 +40,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
-
-  useFocusEffect(useCallback(() => {
-    store.PokerTables.setActiveTable(table)
-  }, []))
 
   useEffect(() => {
     prevRoomId.current = table?.roomId
@@ -227,7 +221,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         Logger.log(`PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
         // Initialize points and blocks.
-        points.initialize(gameState?.gameNumberOfSeats, gameState?.gameNumberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(gameState?.gameNumberOfSeats, gameState?.gameNumberOfCards, PERIMETER_POINTS_COUNT, table?.isTableAllInFold)
 
         // Set player seat rotation.
         // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
@@ -257,13 +251,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         table.setHideBlocker(true)
         let eventName
-        if (Device.isFree) {
+        if (Device.isFree || Device.isSchool) {
           eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
         } else {
           eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
         trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-        !Device.isFree && !gameState?.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
+        trackEventCleverTap(eventName, store.AuthStore)
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
 
@@ -299,10 +293,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     if (!store.PokerTables.isShowHandStrengthSelected) {
       blocks.handStrength?.current?.hide()
-      blocks.handStrengthMeter?.current?.hide()
+      modals.handStrengthMeter?.current?.hide()
     } else {
       if (gameState?.userSeated) {
-        blocks.handStrengthMeter?.current?.show()
+        modals.handStrengthMeter?.current?.show()
       }
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
@@ -315,7 +309,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     >
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableRemoveChipsButton removeChipsRef={modals.removeChips} gameState={gameState} table={table} />
+      <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
 

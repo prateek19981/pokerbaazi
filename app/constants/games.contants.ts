@@ -63,6 +63,7 @@ export enum GAME_LIST_TYPE {
 
 export enum GAME_TYPE {
   ZOOM_GAME = 'Zoom',
+  TUTORIAL = 'Tutorial',
   All_IN_OR_FOLD = 'Allinfold'
 }
 
@@ -112,4 +113,25 @@ export enum LOBBY_QUIT_REASON {
 
 export enum ROOM_JOIN_ERROR {
   ALREADY_JOINED = 19
+}
+
+export enum TOURNEY_TYPE {
+  CASH = 6,
+  ZOOM = 13,
+  ALL_IN = 14,
+}
+
+export const GAME_TYPES = {
+  CASH: 'cash',
+  TOURNAMENT: 'tournament',
+  ZOOM: 'Zoom',
+  ALL_IN: 'Allinfold',
+}
+
+export const API_GAME_TYPES = {
+  CASH: 'cash',
+  TOURNAMENT: 'tournament',
+  OFC: 'ofc',
+  ZOOM: 'zoompoker',
+  ALL_IN: 'zoompoker',
 }

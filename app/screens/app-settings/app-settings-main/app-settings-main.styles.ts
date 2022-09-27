@@ -84,7 +84,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 11,
     color: colors.cardViewSecondaryLabelColor,
     paddingRight: 20,
-
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProfileArrowContainer: {
@@ -165,15 +165,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NeedHelpContainer: {
     position: 'absolute',
-    right: 32,
-    bottom: 100,
+    right: 12,
     height: 36,
-    width: 92,
-    borderRadius: 4,
-    backgroundColor: colors.palette.blue06,
+    bottom: 70 + Device.insetBottom / 2,
+    borderRadius: 100,
+    backgroundColor: colors.palette.blue00,
+    paddingHorizontal: 10,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.blue2F,
+
+    shadowColor: colors.palette.blue2F,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 20,
+    elevation: 4.5,
   } as ViewStyle,
 
   NeedHelp: {
@@ -183,10 +191,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LabelNeedHelp: {
-    fontSize: 10,
-    fontFamily: fonts.medium,
+    fontSize: 11,
+    fontFamily: fonts.regular,
     color: colors.palette.white,
-    paddingLeft: 8,
+    marginLeft: 6,
   } as ViewStyle,
 
   ListFooter: {
@@ -195,5 +203,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaddingBottom: {
     height: 200,
+  } as ViewStyle,
+
+  TabBarNudgeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TabBarNudge: {
+    marginRight: 10,
   } as ViewStyle,
 })

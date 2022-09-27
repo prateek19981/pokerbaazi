@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 import { styles } from './custom-touchable-button.styles'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity } from '../custom-native-components'
 
 interface CustomTouchableButtonProps {
   children: React.ReactNode

@@ -2,8 +2,9 @@ import cloneDeep from 'lodash/cloneDeep'
 
 import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
-import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
+import { Sentry } from '@services'
+import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 
 function getUserStateInfo(this: RoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
@@ -56,6 +57,93 @@ function getGameStateInfo(this: RoomHandler) {
 function getDealerSeatIdInfo(this: RoomHandler, params: any) {
   return params.dealerSeatId - 1
 }
+function getCardRank(rank: string) {
+  if (rank === 'one') return '1'
+  else if (rank === 'two') return '2'
+  else if (rank === 'three') return '3'
+  else if (rank === 'four') return '4'
+  else if (rank === 'five') return '5'
+  else if (rank === 'six') return '6'
+  else if (rank === 'seven') return '7'
+  else if (rank === 'eight') return '8'
+  else if (rank === 'nine') return '9'
+  else if (rank === 'ten') return '10'
+  else if (rank === 'jack') return 'J'
+  else if (rank === 'queen') return 'Q'
+  else if (rank === 'king') return 'K'
+  else if (rank === 'ace') return 'A'
+  else {
+    Sentry.log(`Not found rank in Player Info: ${JSON.stringify({ rank })}`)
+    return null
+  }
+}
+
+function getCardSuit(suit: string) {
+  if (suit === 'hearts') return 'H'
+  else if (suit === 'spades') return 'S'
+  else if (suit === 'clubs') return 'C'
+  else if (suit === 'diamonds') return 'D'
+  else {
+    Sentry.log(`Not found suit in StartGameResponse: ${JSON.stringify({ suit })}`)
+    return null
+  }
+}
+
+function getFormattedCards(this:RoomHandler, holeCards: any) {
+  const result = []
+
+  holeCards.forEach((item) => {
+    const suit = item.suit.toLowerCase()
+    const rank = item.value.toLowerCase()
+    const cardSuit = getCardSuit(suit)
+    const cardRank = getCardRank(rank)
+    result.push(cardRank + cardSuit)
+  })
+  return result
+}
+
+function getGameNumberOfCards(this:RoomHandler) {
+  const gameId = this.parseInt(this.roomProperties.gameId)
+
+  let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
+  if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
+  if (gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
+  if (gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
+
+  return gameNumberOfCards
+
+}
+
+function getCurrentUser(this:RoomHandler) {
+  return this.userList.find(_user => _user.username === sfsLoginDetails.username)
+
+}
+
+function getDealCardsInfo(this: RoomHandler, response: any) {
+  const result = { userSeats: [], userCards: [], userSeatId: -1, timestamp: 0, dealCards: false }
+
+  const userCards = response.playerCards ?? []
+  const currentUser = getCurrentUser.call(this, response)
+  const userSeatId = currentUser?.seatId ?? -1
+  if (userSeatId === -1 || ['sitOut', 'waitingForBlinds'].includes(currentUser?.state)) {
+    const gameNumberOfCards = getGameNumberOfCards.call(this)
+    this.userList.forEach(user => {
+      if (user.username === sfsLoginDetails.username) {
+        user.cards = getFormattedCards.call(this, userCards)
+      } else {
+        user.cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(user.state) ? [] : new Array(gameNumberOfCards).fill('CB')
+      }
+    })
+
+    result.userCards = userCards?.length ? getFormattedCards.call(this, userCards) : []
+
+    result.userSeatId = userSeatId // to be derived from userList in sfs
+    result.dealCards = userSeatId === -1 || ['sitOut', 'waitingForBlinds'].includes(currentUser?.state)
+    result.userSeats = cloneDeep(this.userList) // to be derived from userList in sfs
+    result.timestamp = response.timestamp
+  }
+  return result
+}
 
 async function processGameStartDetails(this: RoomHandler, params) {
   try {
@@ -64,6 +152,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     const userSeatedState: any = {}
     const extraTime: any = {}
     const hideState: any = { }
+    const dealCardsInfo = getDealCardsInfo.call(this, params)
 
     const {
       userSeated,
@@ -116,14 +205,13 @@ async function processGameStartDetails(this: RoomHandler, params) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     }
 
-    if (isSitOut) {
-      this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-      this.fireAnimationEvent('table-rejoin-show', reJoinState)
-    } else {
-      this.fireAnimationEvent('table-rejoin-hide', hideState)
+    // If current user is seating on table
+    // firing deal cards when we get table player info event
+    if (dealCardsInfo.dealCards) {
+      this.fireAnimationEvent('table-deal-cards-deal-cards', dealCardsInfo)
     }
   } catch (err) {
-    Logger.error('Error in start details', err)
+    console.error('Error in start details', err)
   }
 }
 

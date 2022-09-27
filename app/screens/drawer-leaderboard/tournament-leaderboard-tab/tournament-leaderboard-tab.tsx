@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { InteractionManager, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { LoadProgress, TinyCarousel } from '@components'
@@ -10,6 +10,7 @@ import { useTheme } from '@theme'
 import { LeaderboardTournamentList } from '../components/leaderboard-tournament-list'
 
 import { makeStyles } from './tournament-leaderboard-tab.styles'
+import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
 export interface TournamentLeaderboardProps {
   route: {
@@ -32,16 +33,11 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
   const banners = leaderboardTournamentListBanners
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.TournamentLeaderboard)
-        setIsLoading(false)
-      })()
-    })
-    return () => {
-      task.cancel()
-    }
+    (async () => {
+      setIsLoading(true)
+      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.TournamentLeaderboard)
+      setIsLoading(false)
+    })()
   }, [])
 
   return (
@@ -55,6 +51,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
             listType={LeaderboardGameType[screenName]} />
         )}
       </View>
+      <FloatingRedirection type={'tournament'}/>
     </View>
   )
 })

@@ -4,6 +4,17 @@ import { ACTION_ID } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
+function updateUserSeatInfo(this:RoomHandler, params:any) {
+  const findUserIndex = this.userList.findIndex((user) => user.username === params.userName)
+  if (findUserIndex > -1) {
+    this.userList[findUserIndex] = {
+      ...this.userList[findUserIndex],
+      state: params.caption === 'Sitout' ? 'sitOut' : this.parseString(params.caption).toLowerCase(),
+      stake: params.userChips,
+    }
+  }
+}
+
 function callUserAction(this: RoomHandler, id, potValue?) {
   const params = {
     userAction: id,
@@ -30,6 +41,8 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
   result.gameHandId = this.parseInt(params.gameHandId)
   result.timestamp = params.timestamp
 
+  updateUserSeatInfo.call(this, params)
+
   return result
 }
 
@@ -44,6 +57,21 @@ function getBetChipsInfo(this: RoomHandler, params: any) {
   result.timestamp = params.timestamp
 
   return result
+}
+
+function getUserStateInfo(this:RoomHandler, params:any) {
+  const user = this.userList.find(user => user.seatId === (params.seatId - 1))
+  if (user?.state === 'sitOut') {
+    const currentUser = !!user && user.username === sfsLoginDetails.username
+    return {
+      seatId: this.parseInt(params.seatId) - 1,
+      status: 'waitingForBlinds',
+      gameHandId: this.parseInt(this.gameHandId),
+      timestamp: params.timestamp,
+      currentUser,
+    }
+  }
+  return null
 }
 
 // function getTotalPotInfo(this: RoomHandler, params: any) {
@@ -184,7 +212,16 @@ function processUserRaiseAction(this: RoomHandler, params: any) {
 function processUserInuseCaption(this:RoomHandler, params:any) {
   // To update user return chips
   const betChips = getBetChipsInfo.call(this, params)
+  const userState = getUserStateInfo.call(this, params)
+  const reJoinHideState = { timestamp: null }
   this.fireAnimationEvent('table-player-balance', betChips)
+  if (userState) {
+    this.fireAnimationEvent('table-player-status', userState)
+    if (userState.currentUser) {
+      this.fireAnimationEvent('table-rejoin-hide', reJoinHideState)
+    }
+
+  }
 }
 
 const ACTION_TO_PERFORM = {

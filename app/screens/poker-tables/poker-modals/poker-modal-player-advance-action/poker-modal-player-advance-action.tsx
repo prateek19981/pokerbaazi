@@ -1,13 +1,16 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
-import { Button, CheckboxButtonGlow } from '@components'
+import { Button, CheckboxButtonGlow, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 import { GAME_TYPES } from '@constants'
+import { AudioPlayer, images, SoundType } from '@utils'
+import { config } from '@config'
+import { Sentry } from '@services'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -42,6 +45,16 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const [buttonsData, setButtonsData] = useState([])
   const [selectedKey, setSelectedKey] = useState(-1)
   const [zoomGameActions, setZoomGameActions] = useState([])
+
+  const play = useCallback(async (sound: SoundType, force = false) => {
+    try {
+      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+        await AudioPlayer.playSound(sound, force)
+      }
+    } catch (err) {
+      Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
+    }
+  }, [table])
 
   const hideAdvanceButton = useCallback(
     (show: boolean) => {
@@ -98,10 +111,20 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     table.c.setUserAdvanceAction(requestedKey, action.amount)
   }, [selectedKey])
 
+  const onAofAllinPress = useCallback(() => {
+    play('buttonPressAof').then(() => {})
+    advanceActionRequest(advanceOptions.ALL_IN)
+  }, [selectedKey])
+
+  const onAofFoldPress = useCallback(() => {
+    play('buttonPressAof').then(() => {})
+    advanceActionRequest(advanceOptions.FOLD)
+  }, [selectedKey])
+
   const setData = useRef(actionData => {
     const { advanceBet, userTurnOptions = {} } = actionData
     const buttons = []
-    if (table.c.roomProperties?.gameType === GAME_TYPES.ALL_IN) {
+    if (table?.isTableAllInFold) {
       const userAdvanceOptions = Object.keys(userTurnOptions)
       if (userAdvanceOptions.includes(ACTION_ID.Fold.toString())) {
         buttons.push(advanceOptions.FOLD)
@@ -111,7 +134,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       }
     }
     else {
-      if (table.c.roomProperties?.gameType !== GAME_TYPES.ZOOM) {
+      if (!table?.isZoom) {
         buttons.push(advanceOptions.FOLD_ANY)
       }
       if (advanceBet) {
@@ -154,7 +177,29 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameActions, hideZoomAction }))
 
+  const AoFAdvanceActionButtons = () => (
+    <Animated.View ref={containerRef} style={[styles.AofContainer, { opacity }]}>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofFoldPress}>
+        <CustomImage
+          resizeMode={'contain'}
+          source={selectedKey === advanceOptions.FOLD.key ? images['image_aof_fold_button_pressed'] : images['image_aof_fold_button']}
+          style={[styles.ButtonCommonAof, styles.ButtonAofFold]}
+        />
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofAllinPress}>
+        <CustomImage
+          resizeMode={'contain'}
+          source={selectedKey === advanceOptions.ALL_IN.key ? images['image_aof_allin_button_pressed'] : images['image_aof_allin_button']}
+          style={[styles.ButtonCommonAof, styles.ButtonAofAllin]}
+        />
+      </CustomTouchableOpacity>
+    </Animated.View>
+  )
+
   if (!buttonsData.length && !zoomGameActions?.includes(1)) return null
+  if (table?.isTableAllInFold) {
+    return <AoFAdvanceActionButtons />
+  }
   return (
     <View ref={containerRef} style={styles.Container}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>

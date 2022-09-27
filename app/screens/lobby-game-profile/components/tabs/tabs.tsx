@@ -1,7 +1,7 @@
 import React from 'react'
 import { Animated, View } from 'react-native'
 
-import { CardView, CustomTouchableOpacity } from '@components'
+import { CardView, CustomAnimatedText, CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { colors } from '@theme'
 
@@ -72,10 +72,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
               onPress={onPress}
               style={styles.ButtonContainer}
             >
-              <Animated.Text style={[styles.TextStyle, { opacity, color: isFocused ? colors.palette.blue67 : colors.palette.grey9E }]}>{label}</Animated.Text>
-              <Animated.View
-                style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
-              />
+              <CustomAnimatedText style={[styles.TextStyle, { opacity, color: isFocused ? colors.palette.blue67 : colors.palette.grey9E }]}>{label}</CustomAnimatedText>
+              <Animated.View style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]} />
             </CustomTouchableOpacity>
           )
         })}

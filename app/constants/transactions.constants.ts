@@ -12,7 +12,7 @@ const DefaultConfig = {
   INITIATED: {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Initiated',
     dropDownList: []
   },
@@ -20,7 +20,7 @@ const DefaultConfig = {
   PENDING: {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Pending',
     dropDownList: []
   },
@@ -28,7 +28,7 @@ const DefaultConfig = {
   SUCCESS: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Success',
     dropDownList: []
   },
@@ -36,7 +36,7 @@ const DefaultConfig = {
   APPROVED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Approved',
     dropDownList: []
   },
@@ -44,7 +44,7 @@ const DefaultConfig = {
   CREDITED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Credited',
     dropDownList: []
   },
@@ -52,7 +52,7 @@ const DefaultConfig = {
   DEBITED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Debited',
     dropDownList: []
   },
@@ -60,6 +60,7 @@ const DefaultConfig = {
   FAILED: {
     backgroundColor: colors.palette.redC5,
     showDropDown: false,
+    dropDownLabel: 'View Details',
     statusLabel: 'Failed',
     dropDownList: []
   },
@@ -67,7 +68,7 @@ const DefaultConfig = {
   REJECTED: {
     backgroundColor: colors.palette.redC5,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Rejected',
     dropDownList: []
   },
@@ -75,7 +76,7 @@ const DefaultConfig = {
   REVERTED: {
     backgroundColor: colors.palette.redC5,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Reverted',
     dropDownList: []
   },
@@ -83,7 +84,7 @@ const DefaultConfig = {
   IN_PROCESS: {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'In-Process',
     dropDownList: []
   },
@@ -91,7 +92,7 @@ const DefaultConfig = {
   SEMI_APPROVED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: true,
-    dropDownLabel: 'View Status',
+    dropDownLabel: 'View Details',
     statusLabel: 'Partially Approved',
     showAmount: true,
     dropDownList: []
@@ -101,9 +102,11 @@ const DefaultConfig = {
 const WithdrawalConfig = {
 
   ...DefaultConfig,
+
   INITIATED: {
     ...DefaultConfig.INITIATED,
     showDropDown: true,
+    showBreakup: true,
     dropDownList: [
       {
         label: 'Gateway Response Awaited',
@@ -120,6 +123,7 @@ const WithdrawalConfig = {
   IN_PROCESS: {
     ...DefaultConfig.IN_PROCESS,
     showDropDown: true,
+    showBreakup: true,
     dropDownList: [
       {
         label: 'Gateway Response Awaited',
@@ -136,6 +140,7 @@ const WithdrawalConfig = {
   PENDING: {
     ...DefaultConfig.PENDING,
     showDropDown: true,
+    showBreakup: true,
     isStatusTouchable: true,
     showRevert: true,
     dropDownList: [
@@ -150,6 +155,16 @@ const WithdrawalConfig = {
       }
     ]
 
+  },
+
+  SUCCESS: {
+    ...DefaultConfig.SUCCESS,
+    showBreakup: true,
+  },
+
+  APPROVED: {
+    ...DefaultConfig.APPROVED,
+    showBreakup: true,
   },
 
   REJECTED: {

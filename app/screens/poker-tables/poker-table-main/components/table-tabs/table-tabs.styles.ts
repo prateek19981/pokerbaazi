@@ -6,14 +6,14 @@ export const styles = StyleSheet.create({
 
   TableTabs: {
     position: 'absolute',
-    top: 7 * Device.tableScale + (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight * Device.tableScale) : Device.insetTop),
-    left: 0,
-    right: 0,
+    top: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 6,
+    left: 55,
+    right: 55,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.transparent,
-    zIndex: 100,
+    zIndex: 1,
   },
   Button: {
     flex: 1,

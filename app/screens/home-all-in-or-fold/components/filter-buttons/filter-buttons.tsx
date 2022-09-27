@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
-import { Animated, InteractionManager, ScrollView, View } from 'react-native'
+import { Animated, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -13,7 +13,6 @@ import { makeStyles } from './filter-buttons.styles'
 const filters = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
-  { title: '⭐ VIP Games', key: 'vip', enabled: false },
   { title: 'Low', key: 'blindsLow', enabled: true },
   { title: 'Mid', key: 'blindsMid', enabled: true },
   { title: 'High', key: 'blindsHigh', enabled: true },
@@ -103,15 +102,13 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     }
 
     Animated.parallel(animations).start(() => {
-      InteractionManager.runAfterInteractions(() => {
-        if (key === 'gameTypePlo' && gameTexas.value) {
-          filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })
-        } else if (key === 'gameTypeTexas' && gamePlo.value) {
-          filterDetails.applyFilter({ gameTypePlo: false, [key]: newValue })
-        } else {
-          filterDetails.applyFilter({ [key]: newValue })
-        }
-      })
+      if (key === 'gameTypePlo' && gameTexas.value) {
+        filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })
+      } else if (key === 'gameTypeTexas' && gamePlo.value) {
+        filterDetails.applyFilter({ gameTypePlo: false, [key]: newValue })
+      } else {
+        filterDetails.applyFilter({ [key]: newValue })
+      }
     })
   }
 

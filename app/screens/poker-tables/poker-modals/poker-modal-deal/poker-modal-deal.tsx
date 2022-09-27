@@ -1,14 +1,13 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
-import { View, Text, TextInput, Easing, Animated } from 'react-native'
+import { View, Easing, Animated } from 'react-native'
 import { Button } from 'react-native-elements'
 
-import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 
 import { PokerModalDealProps } from './poker-modal-deal.props'
-
 import { styles } from './poker-modal-deal.style'
 
 const tableHeader = ['Rank', 'Player', 'Stack', 'Payout', 'ICM', 'Deal']
@@ -163,7 +162,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
         {tableHeader.map((item, index) => {
           return (
             <View key={`${index}`} style={[styles.FieldCell, index === 1 && styles.DoubleWidth]}>
-              <Text style={styles.TitleText}>{item}</Text>
+              <CustomText style={styles.TitleText}>{item}</CustomText>
             </View>
           )
         })}
@@ -192,7 +191,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
                     cell.label === 'icm' ? (
                       <View style={styles.MovementIconContainer}>
                         <CustomImage ref={cell.iconRef} source={images['image_up_green_icon']} style={styles.MovementIcon} />
-                        <TextInput
+                        <CustomTextInput
                           ref={cell.ref}
                           style={styles.RowInfoText}
                           editable={false}
@@ -201,7 +200,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
                         />
                       </View>
                     ) : (
-                      <TextInput
+                      <CustomTextInput
                         ref={cell.ref}
                         style={styles.RowInfoText}
                         editable={false}
@@ -262,15 +261,13 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
             <View ref={countDownContainerRef} style={styles.H30}>
               <CircularProgress
                 ref={circularProgressRef}
-                rotation={0}
-                size={30}
+                size={15}
                 width={2}
-                fill={100}
-                prefill={100}
+                value={100}
                 tintColor={colors.palette.blue06}
                 backgroundColor={colors.palette.black}
               />
-              <TextInput
+              <CustomTextInput
                 ref={countDownRef}
                 style={styles.ProgressNumber}
                 textAlignVertical={'center'}
@@ -280,7 +277,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
               />
             </View>
           </View>
-          <Text style={styles.HeaderText}>Deal Making</Text>
+          <CustomText style={styles.HeaderText}>Deal Making</CustomText>
           <View style={styles.HeaderSpace}>
             <CustomTouchableOpacity onPress={onInfoPress}>
               <Icon name={'healp'} style={styles.QuestionMark} size={20}/>
@@ -299,7 +296,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
               isChecked={true}
               titleStyle={styles.ButtonText}
             />
-            <Text style={styles.DealInfoText}>Current ICM payouts as per stack at the starting of the hand</Text>
+            <CustomText style={styles.DealInfoText}>Current ICM payouts as per stack at the starting of the hand</CustomText>
           </View>
           <View ref={rejectDealButton} style={styles.RejectButtonContainer}>
             <Button
@@ -308,7 +305,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
               titleStyle={styles.RejectButtonText}
               onPress={onRejectDeal}
             />
-            <Text style={styles.DealInfoText}>Deal will be auto accepted unless you reject it</Text>
+            <CustomText style={styles.DealInfoText}>Deal will be auto accepted unless you reject it</CustomText>
           </View>
         </View>
       </View>

@@ -1,8 +1,10 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { Animated, Easing, Text, KeyboardAvoidingView, TouchableWithoutFeedback, View, ActivityIndicator } from 'react-native'
+import { Animated, Easing, KeyboardAvoidingView, TouchableWithoutFeedback, View, ActivityIndicator } from 'react-native'
 
 import { Device, PanGestureHandler, State } from '@utils'
 import { colors } from '@theme'
+
+import { CustomText } from '../custom-native-components'
 
 import { SwipeModalProps } from './swipe-modal.props'
 import { styles } from './swipe-modal.styles'
@@ -196,8 +198,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
             duration = animationOutDuration || animationDurationRef.current
           }
           Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
-            toValue: toValue,
-            duration: duration,
+            toValue,
+            duration,
             easing: Easing.inOut(Easing.ease),
             useNativeDriver: true,
           }).start(() => {
@@ -302,7 +304,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
               {showHeader ? (
                 <TouchableWithoutFeedback onPress={hide}>
                   <View style={styles.ModalHeaderContainer}>
-                    <Text style={styles.ModalHeaderTitle}> {title} </Text>
+                    <CustomText style={styles.ModalHeaderTitle}> {title} </CustomText>
                   </View>
                 </TouchableWithoutFeedback>
               ) : null}

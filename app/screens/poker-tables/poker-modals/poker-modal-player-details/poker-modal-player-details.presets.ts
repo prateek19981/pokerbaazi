@@ -1,7 +1,7 @@
 import { images } from '@utils'
 import { Emoji, ThrowingEmoji } from './assets/emoji-lotties'
 
-export default {
+export const EmojiPreset = {
   lotties: [
     { source: Emoji.lottie0, image: images['emoji_image_0'], id: 0 },
     { source: Emoji.lottie1, image: images['emoji_image_1'], id: 1 },
@@ -20,10 +20,15 @@ export default {
     { source: Emoji.lottie14, image: images['emoji_image_14'], id: 14 },
     { source: Emoji.lottie16, image: images['emoji_image_16'], id: 16 },
     { source: Emoji.lottie17, image: images['emoji_image_17'], id: 17 },
+    { source: Emoji.lottie18, image: images['emoji_image_18'], id: 18 },
     { source: Emoji.lottie19, image: images['emoji_image_19'], id: 19 },
     { source: Emoji.lottie20, image: images['emoji_image_20'], id: 20 },
     { source: Emoji.lottie21, image: images['emoji_image_21'], id: 21 },
     { source: Emoji.lottie22, image: images['emoji_image_22'], id: 22 },
+    { source: Emoji.lottie23, image: images['emoji_image_23'], id: 23 },
+    { source: Emoji.lottie24, image: images['emoji_image_24'], id: 24 },
+    { source: Emoji.lottie25, image: images['emoji_image_25'], id: 25 },
+    { source: Emoji.lottie26, image: images['emoji_image_26'], id: 26 },
   ],
 
   throwingObjects: [

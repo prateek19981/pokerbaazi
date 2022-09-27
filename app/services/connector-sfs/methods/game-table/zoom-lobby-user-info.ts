@@ -13,7 +13,8 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
       zoomTable: null,
       error: null,
     }
-    this.closeExtraTables(zoomConfigId, params.userTablesInfo)
+
+    if (zoomConfigId) this.closeExtraTables(zoomConfigId, params.userTablesInfo)
 
     params.userTablesInfo.forEach((info) => {
       result.zoomTable = {

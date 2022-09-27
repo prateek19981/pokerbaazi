@@ -53,8 +53,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 10
   } as TextStyle,
 
-  BetProgressContainer: {
+  BetProgressContainerVertical: {
     flex: 1,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginVertical: 17,
+  } as ViewStyle,
+
+  BetProgressContainerHorizontal: {
+    flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginVertical: 17,

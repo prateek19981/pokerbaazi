@@ -1,14 +1,14 @@
 import React, { memo } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, GameVariantColorPresets } from '@constants'
+import { useTheme } from '@theme'
 
 import { ListItemProps } from './list-item.props'
 import { makeStyles } from './list-item.style'
-import { useTheme } from '@theme'
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { colors, isDark } = useTheme()
@@ -46,46 +46,34 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                 <View style={styles.Content} >
                   <View style={styles.TopContent}>
                     <View style={styles.ContentIconContainer}>
-                      <CustomImage
-                        style={styles.ContentIcon}
-                        source={images['image_cash_games_blinds_icon']}
-                      />
+                      <CustomImage style={styles.ContentIcon} source={images['image_cash_games_blinds_icon']} />
                     </View>
-                    <Text style={styles.ContentValue}>
-                      {getContentValue(item)}
-                    </Text>
-                    <Text style={styles.ContentText}>Blinds</Text>
+                    <CustomText style={styles.ContentValue}>{getContentValue(item)}</CustomText>
+                    <CustomText style={styles.ContentText}>Blinds</CustomText>
                   </View>
                   {isShareableContent &&
                     <View style={styles.MiddleContent}>
                       <View style={styles.ContentIconContainer}>
-                        <CustomImage
-                          style={styles.ContentIcon}
-                          source={images['image_cash_games_players_icon']}
-                        />
+                        <CustomImage style={styles.ContentIcon} source={images['image_cash_games_players_icon']} />
                       </View>
-                      <Text style={styles.ContentValue}>
-                        {item && playersCount}
-                      </Text>
-                      <Text style={styles.ContentText}>Playing</Text>
+                      <CustomText style={styles.ContentValue}>{item && playersCount}</CustomText>
+                      <CustomText style={styles.ContentText}>Playing</CustomText>
                     </View>}
                   <View style={styles.BottomContent}>
                     <View style={styles.ContentIconContainer}>
-                      <CustomImage
-                        style={styles.ContentIcon}
-                        source={images['image_cash_games_buy_in_icon']}
-                      />
+                      <CustomImage style={styles.ContentIcon} source={images['image_cash_games_buy_in_icon']} />
                     </View>
-                    <Text
-                      style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
-                    <Text style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</Text>
+                    <CustomText style={styles.ContentValue}>
+                      {item && convertNumberToCommasKLC(minBuyIn, true, false, false)}
+                    </CustomText>
+                    <CustomText style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</CustomText>
                   </View>
                 </View>
               </View>
               {
                 isShareableContent &&
                 <CustomTouchableOpacity onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
-                  <Text style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</Text>
+                  <CustomText style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</CustomText>
                   <CustomImage source={images['image_share']} style={styles.shareIcon} />
                 </CustomTouchableOpacity>
               }
@@ -95,7 +83,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</Text>
+          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</CustomText>
         </View>
       )}
     </View>

@@ -8,9 +8,9 @@ export class GetUserJoinedRooms implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch user joined rooms
    */
-  async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(API_PATH.POKER_GAME_JOINED_ROOMS, {
-      baseURL: config.POKER_GAME_LOBBY_BASE_URL,
+  async invoke(payload): Promise<APIResult> {
+    const result = await ApiService.getInstance().post(API_PATH.POKER_GAME_JOINED_ROOMS, payload, {
+      baseURL: config.POKER_NEW_GAME_BASE_URL,
       extras: {
         timeout: config.APP_REMOTE_CONFIG.timeout
       }

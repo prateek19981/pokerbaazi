@@ -66,6 +66,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'left',
     fontSize: 16,
     lineHeight: 23,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   RowCentered: { flexDirection: 'row', alignItems: 'center' },
@@ -76,7 +77,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'right',
     color: colors.palette.white,
     fontSize: 12,
-  },
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
   ButtonBlock: {
     flexDirection: 'row',
@@ -99,7 +101,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 8
   },
 
-  ButtonText: { fontSize: 14, color: colors.palette.white, marginLeft: 4 },
+  ButtonText: {
+    fontSize: 14,
+    color: colors.palette.white,
+    marginLeft: 4,
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
   WhatsappIcon: { width: 24, height: 24 },
 

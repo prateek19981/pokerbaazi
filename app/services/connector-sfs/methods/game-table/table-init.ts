@@ -5,6 +5,7 @@ import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
+import { joinRoomQueue } from '@services'
 
 async function tableInitRequest(this:RoomHandler) {
   this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
@@ -136,11 +137,31 @@ function getUserData(this: RoomHandler, username) {
   return result
 }
 
+function getOtherUserCards(this:RoomHandler, params, seatId) {
+  const gameNumberOfCards = getGameNumberOfCards.call(this)
+
+  if (params.showHoleCardResponseData?.userCardListMap?.[seatId]) {
+    return getFormattedCards.call(this, params.showHoleCardResponseData?.userCardListMap?.[seatId])
+  }
+  return new Array(gameNumberOfCards).fill('CB')
+}
+
+function getUserCaption(this: RoomHandler, user) {
+  if (user.caption === 'Sitout') {
+    return 'sitOut'
+  } else if (user.lastAction === 'Fold') {
+    return 'fold'
+  } else if (user.caption === 'Inuse') {
+    return this.roomProperties?.gameType === GAME_TYPE.ZOOM_GAME ? 'none' : user.isPlaying ? 'none' : 'waitingForBlinds'
+  } else {
+    return user.caption.toLowerCase()
+  }
+}
+
 function getUserSeatInfo(this: RoomHandler, params: any) {
   const result = { seats: [], timestamp: 0 }
 
   const currentUserCards = params.playerInfoResponseData?.playerCards || []
-  const gameNumberOfCards = getGameNumberOfCards.call(this)
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
@@ -149,14 +170,14 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     }
 
     userList.forEach((user) => {
-      const state = user.lastAction?.toLowerCase() ?? 'none'
+      const state = getUserCaption.call(this, user)
       let cards
       if (user.userName === sfsLoginDetails.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
       } else {
-        cards = state === 'fold' || !params.gameInitResponseData ? [] : new Array(gameNumberOfCards).fill('CB')
+        cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(user.state) || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
       }
       const userData = getUserData.call(this, user.userName)
 
@@ -228,6 +249,7 @@ function getTurnInfo(this: RoomHandler, params: any) {
     result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
     result.fold = actionList[ACTION_ID["Fold"]] === null
     result.check = actionList[ACTION_ID["Check"]] === null
+    result.allIn = actionList[ACTION_ID['AllIn']] === null
 
     if (actionList[ACTION_ID["Raise"]]) {
       const raiseAmount = actionList[ACTION_ID['Raise']]
@@ -411,7 +433,9 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     sitOutNextHand: false,
     gameOptionRitChecked,
     gameOptionStraddleChecked,
-    isAllInFold
+    isAllInFold,
+    gameMinBuyIn: this.parseFloat(this.roomProperties.minBuyIn),
+    gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn)
   }
 }
 
@@ -514,8 +538,20 @@ function getJoinSimilarData(this:RoomHandler) {
   return result
 }
 
+function getRemoveChipsData(this:RoomHandler, params) {
+  const result = {
+    removeChips: false
+  }
+  if (params.handEndBuyoutResponseData) {
+    result.removeChips = params.handEndBuyoutResponseData.autoBuyoutEnabled
+  }
+  return result
+}
+
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   Logger.log('Table Init')
+  Logger.log(joinRoomQueue, 'JoinRoomQueue', this.room.name)
+  joinRoomQueue.roomJoinAcknowledgement(this.room.name)
   try {
     const gameState: any = { }
     const dealerState: any = { }
@@ -548,6 +584,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
     const showExtraTimer = getExtraTimeAvailability.call(this, params)
     const betChips = getBetChipsInfo.call(this, params)
+    const removeChipsData = getRemoveChipsData.call(this, params)
 
     const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
@@ -582,6 +619,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameName,
       anteAmount,
       gameHandId,
+      gameMaxBuyIn,
+      gameMinBuyIn
     } = getGameStateInfo.call(this, params)
 
     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -636,6 +675,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
     gameState.tableThemeId = isZoomGame && 'Zoom'
+    gameState.gameMaxBuyIn = gameMaxBuyIn
+    gameState.gameMinBuyIn = gameMinBuyIn
 
     gameState.handStrength = handStrength
     gameState.isInit = isInit
@@ -647,6 +688,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.tableShifting = isShiftingTable
     gameState.timestamp = params.timestamp
     gameState.isChatBlocked = false
+    gameState.removeChips = removeChipsData.removeChips
 
     gameState.isJoinSimilarTableAllowed = isJoinSimilarTableAllowed
     gameState.maxTablesPerUser = maxTablesPerUser

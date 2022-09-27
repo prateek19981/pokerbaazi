@@ -42,6 +42,7 @@ export const ZOOM_JOIN_SIMILAR_TABLE = 'zoomlobby.join_similar_table'
 export const QUIT_TABLE_RESPONSE_ACK = 'lobby.response_ack'
 export const LOBBY_JOIN_GAME = 'lobby.join_game'
 export const LOBBY_JOIN_GAME_TABLE = 'lobby.join_game_table'
+export const LOBBY_BALANCE_REFRESH = 'lobby.balance_refresh'
 
 /** Auto responses from server **/
 
@@ -72,6 +73,6 @@ export const ZOOM_GO_TO_MY_TABLE = 'zoomlobby.go_to_my_table'
 export const RESTORE_ZOOM_LOBBY = 'lobby.join_zoom_lobby'
 export const ZOOM_LOBBY_PLAYER_STATUS = 'zoomlobby.player_status'
 export const ZOOM_LOBBY_USER_INFO = 'zoomlobby.user_info'
-export const ZOOM_LOBBY_QUIT = "zoomlobby.quit_game"
-export const ZOOM_LOBBY_MENU = "'lobby.lobby_menu'"
+export const ZOOM_LOBBY_QUIT = 'zoomlobby.quit_game'
+export const ZOOM_LOBBY_MENU = 'lobby.lobby_menu'
 export const REMOVE_CHIPS_REQUEST = 'afgame.hand_end_buyout'

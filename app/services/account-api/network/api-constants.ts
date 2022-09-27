@@ -63,7 +63,7 @@ export const API_PATH = {
   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
   RETRIEVE_LEADERBOARD_FOR_TABLE_V2: '/v2/leaderboard/active-game-table-lb',
-  GET_USER_LEADERBOARD_EARNINGS: '/v2/leaderboard/user/earnings',
+  GET_USER_LEADERBOARD_EARNINGS: '/v3/leaderboard/user/earnings',
   GET_LEADERBOARD_WINNING_LEDGER: '/v2/leaderboard/user/winning-ledger',
   RETRIEVE_REFERRALCODE: '/user/referral/refer',
   RETRIEVE_REFERRALCODE_V2: '/v2/user/referral/refer',
@@ -92,6 +92,7 @@ export const API_PATH = {
   OFFLINE_IS_REBUY_ALLOWED: '/user/is-rebuy-allowed',
   RETRIEVE_WINNERS_DETAIL: '/v2/tournament/winner-detail',
   RETRIEVE_COINS_SUMMARY: '/user/coin',
+  GET_COIN_SUMMARY_BB_LIST: 'user/coin/filters',
   RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
   RETRIEVE_AMOUNT_SUGGESTION: '/user/payment/deposit-amount-suggestion',
   REDEEM_GIFT_CARD: '/user/voucher/redeem',
@@ -132,7 +133,7 @@ export const API_PATH = {
   CHANGE_WITHDRAW_CHECK: '/user/payment/withdraw-check',
   RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
   INITIATE_KYC: '/user/kyc/invoid-init',
-  RETRIEVE_CASHIER_DATA: 'v2/user/profile',
+  USER_PROFILE: '/v2/user/profile',
 
   /* Poker school api endpoint */
   RETRIEVE_QUIZ: '/freequizzes',

@@ -51,6 +51,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     color: isDark ? colors.palette.greyCC : colors.palette.grey6C,
     width: Device.screenWidth - 128,
+    fontFamily: fonts.regular,
   },
 
   HowItWorksText: {

@@ -48,7 +48,12 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
           if (sectionKey === 'LiveStream' && sectionObj[sectionKey].data.length) {
             responseObj.homeScreenLiveStreamHeader = sectionObj[sectionKey].header || ''
             responseObj.homeScreenLiveStream = sectionObj[sectionKey].data.map(liveStream => {
-              const videoId = liveStream.youtubeURL.split('v=')[1]
+              /*
+                *use
+                * "const videoId = liveStream.youtubeURL.split('v=')[1]"
+                * as videoID, when using YouTube url from BO
+               */
+              const videoId = liveStream.youtubeURL
               const tags = Array.isArray(liveStream.tags) ? liveStream.tags : Object.values(liveStream.tags)
               return { ...liveStream, videoId, tags }
             })

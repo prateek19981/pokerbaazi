@@ -1,9 +1,9 @@
 import React, { useCallback } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Button, Tooltip, TinyCarousel, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Button, Tooltip, TinyCarousel, CustomTouchableOpacity, CustomText } from '@components'
 import { Device, images, deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -38,14 +38,14 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
     const renderPopover = () => (
       <View style={styles.DropDownContentContainer}>
         <View style={styles.DropDownItem1}>
-          <Text style={styles.DropDownText1}>Min Deposit</Text>
-          <Text style={styles.DropDownText1}>Coins Criteria</Text>
-          <Text style={styles.DropDownText1}>Expiry</Text>
+          <CustomText style={styles.DropDownText1}>Min Deposit</CustomText>
+          <CustomText style={styles.DropDownText1}>Coins Criteria</CustomText>
+          <CustomText style={styles.DropDownText1}>Expiry</CustomText>
         </View>
         <View style={styles.DropDownItem3}>
-          <Text style={styles.DropDownText2}>{'\u20B9'}{item.minimumDeposit}</Text>
-          <Text style={styles.DropDownText2}>{item.coinsCriteria}</Text>
-          <Text style={styles.DropDownText2}>{item.offerExpiry}</Text>
+          <CustomText style={styles.DropDownText2}>{'\u20B9'}{item.minimumDeposit}</CustomText>
+          <CustomText style={styles.DropDownText2}>{item.coinsCriteria}</CustomText>
+          <CustomText style={styles.DropDownText2}>{item.offerExpiry}</CustomText>
         </View>
       </View>
     )
@@ -56,7 +56,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
           <View style={styles.SecondCardContainer}>
             {item.featured ? (
               <View style={styles.RegistrationTextContainer}>
-                <Text style={styles.FeaturedText}>Featured</Text>
+                <CustomText style={styles.FeaturedText}>Featured</CustomText>
               </View>
             ) : null}
             <View style={styles.CouponCodeContainer}>
@@ -73,7 +73,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
               >
                 <View style={styles.CouponCode}>
                   <CustomImage resizeMode={'contain'} style={styles.CouponIcon} source={images['image_offer']} />
-                  <Text style={styles.TextMinion}>{item.offerName}</Text>
+                  <CustomText style={styles.TextMinion}>{item.offerName}</CustomText>
 
                   <Icon name={'info-icon-big'} size={14} style={styles.InfoIcon} color={colors.palette.greyA2} />
                 </View>
@@ -82,7 +82,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
 
             <View style={styles.BonusDetail}>
               <View style={styles.DescriptionBox}>
-                <Text style={styles.BonusDetailText}>{item.offerDescription}</Text>
+                <CustomText style={styles.BonusDetailText}>{item.offerDescription}</CustomText>
               </View>
               <View style={styles.ButtonView}>
                 <Button

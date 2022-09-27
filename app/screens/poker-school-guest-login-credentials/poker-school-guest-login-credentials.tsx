@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CustomImage, CustomImageBackground, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { BetterInput, Button, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import { useLoginCredentials } from '../guest-login-credentials/guest-login-credentials-hook'
 
 import { makeStyles } from './poker-school-guest-login-credentials.styles'
-import { useTheme } from '@theme'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -132,8 +132,8 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<LoginCred
               />
             </View>
             <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('PokerSchoolGuestForgotPassword')}>
-              <Text style={styles.ContactTextOne}>Forgot Password?</Text>
-              <Text style={styles.ContactTextTwo}>RESET</Text>
+              <CustomText style={styles.ContactTextOne}>Forgot Password?</CustomText>
+              <CustomText style={styles.ContactTextTwo}>RESET</CustomText>
             </CustomTouchableOpacity>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button
@@ -152,11 +152,11 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<LoginCred
             </View>
           </View>
           <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('PokerSchoolGuestLoginMobileNumber')}>
-            <Text style={styles.LoginText}>Log in using Phone Number</Text>
+            <CustomText style={styles.LoginText}>Log in using Phone Number</CustomText>
           </CustomTouchableOpacity>
           <View style={styles.RegisterContainer}>
             <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('PokerSchoolGuestLoginMobileNumber')}>
-              <Text style={styles.NotMemberText}>Not a member? <Text style={styles.RegisterText}>Register</Text></Text>
+              <CustomText style={styles.NotMemberText}>Not a member? <CustomText style={styles.RegisterText}>Register</CustomText></CustomText>
             </CustomTouchableOpacity>
           </View>
         </ScrollView>

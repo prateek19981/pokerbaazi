@@ -11,6 +11,7 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 import { RecentWinnings } from '../components/recent-winnings/recents-winnings'
 
 import { makeStyles } from './cash-leaderboard-listing.styles'
+import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
 export const CashLeaderboardListing = observer((props:any) => {
   const { colors, isDark } = useTheme()
@@ -62,6 +63,7 @@ export const CashLeaderboardListing = observer((props:any) => {
             : <LeaderboardList listData={filteredCashLeaderBoard} listType={'cash'} promotionType={promotionType} />
         }
       </View>
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'}/>
     </View>
   )
 })

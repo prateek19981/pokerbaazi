@@ -4,7 +4,8 @@ import { View } from 'react-native'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { CustomTouchableOpacity } from '../custom-native-components'
 
 import { SwitchProps } from '../switch/switch.props'
 import { styles } from './switch.styles'

@@ -3,7 +3,7 @@ import { Animated } from 'react-native'
 
 import { Icon, useTheme } from '@theme'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomAnimatedText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { AnimatedFilterButtonProps } from './animated-filter-button.props'
 import { makeStyles } from './animated-filter-button.styles'
@@ -40,9 +40,9 @@ const AnimatedFilterButtonComponent: FunctionComponent<AnimatedFilterButtonProps
 
   return (
     <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onPress}>
-      <Animated.View style={[styles.ButtonBackground, { backgroundColor: backgroundColor }]}>
+      <Animated.View style={[styles.ButtonBackground, { backgroundColor }]}>
         <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-          <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
+          <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
           <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
             <Icon name={'header-cross-filled'} size={14} color={colors.filterCrossColor}/>
           </Animated.View>

@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InitialLayout: {
-    width: width,
+    width,
     height: 43,
   },
 
@@ -217,6 +217,7 @@ export const styles = StyleSheet.create({
   ButtonText: {
     fontSize: 14,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
   },
 
   ModalIcon: {

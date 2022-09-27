@@ -9,7 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlatListContentContainer: {
-    paddingBottom: 20,
+    paddingBottom: 100,
   } as ViewStyle,
 
   ItemContainer: {
@@ -23,6 +23,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 20,
     paddingHorizontal: 14,
     justifyContent: 'center',
+    marginVertical: 6,
+    marginHorizontal: 16,
   } as ViewStyle,
 
   GamesChipIconStyle: {

@@ -1,11 +1,21 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, Text, View, KeyboardAvoidingView } from 'react-native'
+import { Keyboard, View, KeyboardAvoidingView } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './store-reward-address-detail-screen.styles'
 import { colors, Icon } from '@theme'
-import { BetterInput, Button, CardView, CheckBox, CustomPicker, CustomTouchableOpacity, PickerText, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  Button,
+  CardView,
+  CheckBox,
+  CustomPicker,
+  CustomText,
+  CustomTouchableOpacity,
+  PickerText,
+  ScreenHeader,
+} from '@components'
 import { ScrollView, validate, Device } from '@utils'
 import { useStores } from '@models'
 
@@ -243,7 +253,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
     setAddressLoading(true)
 
     const callBack = async () => {
-      await fetchRewardsAddressList(screenId)
+      await fetchRewardsAddressList()
       navigation.goBack()
     }
 
@@ -284,7 +294,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
           title={headerText}
         />
         <ScrollView keyboardShouldPersistTaps={'handled'}>
-          <View style={styles.AddressDetailHeader}><Text style={styles.AddressDetailHeaderText}>ADDRESS DETAIL</Text></View>
+          <View style={styles.AddressDetailHeader}><CustomText style={styles.AddressDetailHeaderText}>ADDRESS DETAIL</CustomText></View>
           <CardView style={styles.InputTopContainer}>
             <BetterInput
               placeholder={'Full Name'}
@@ -363,7 +373,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
               style={{ pickerText: pickerText === DEFAULT_OPTION.label ? styles.PickerPlaceholderDefaultText : styles.PickerPlaceholderText, pickerView: styles.PickerPlaceholderView }}
               onPress={() => setShow(true)}/>
             {formState.inputValidations.state ? (
-              <Text style={styles.StateErrorText}>{formState.inputValidations.state}</Text>
+              <CustomText style={styles.StateErrorText}>{formState.inputValidations.state}</CustomText>
             ) : null}
             <View style={styles.CheckBoxContainer}>
               <CheckBox
@@ -379,7 +389,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
               />
             </View>
           </CardView>
-          <View style={styles.SavedAddressDetailHeader}><Text style={styles.AddressDetailHeaderText}>SAVE ADDRESS AS</Text></View>
+          <View style={styles.SavedAddressDetailHeader}><CustomText style={styles.AddressDetailHeaderText}>SAVE ADDRESS AS</CustomText></View>
           <CardView style={styles.TagsContainer}>
             <View style={styles.AddressTagView}>{addressTags.map((el) => (
               <CustomTouchableOpacity
@@ -388,11 +398,11 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
                 disabled={addressLoading}
                 onPress={() => textChangeHandler('addressType', el.name)}
               >
-                <Text style={[styles.AddressTag, { color: formState.inputValues.addressType.toLowerCase() === el.name ? colors.palette.green11 : colors.palette.grey9E }]}>{el.title}</Text>
+                <CustomText style={[styles.AddressTag, { color: formState.inputValues.addressType.toLowerCase() === el.name ? colors.palette.green11 : colors.palette.grey9E }]}>{el.title}</CustomText>
               </CustomTouchableOpacity>
             ))}</View>
             {formState.inputValidations.addressType ? (
-              <Text style={styles.AddressTypeErrorText}>{formState.inputValidations.addressType}</Text>
+              <CustomText style={styles.AddressTypeErrorText}>{formState.inputValidations.addressType}</CustomText>
             ) : null}
           </CardView>
         </ScrollView>

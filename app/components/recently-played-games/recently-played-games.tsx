@@ -1,14 +1,14 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Text, View } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomTouchableOpacity, CustomText } from '../custom-native-components'
 import { CustomHorizontalList } from '../custom-horizontal-list'
 import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item'
 
@@ -24,9 +24,9 @@ const FooterComponent = (props: any) => {
 
   return (
     <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
-      <Text style={styles.FooterText}>More Cash Games</Text>
+      <CustomText style={styles.FooterText}>More Cash Games</CustomText>
       <View style={styles.FooterContainerButton}>
-        <Text style={styles.FooterTextButton}>View All</Text>
+        <CustomText style={styles.FooterTextButton}>View All</CustomText>
       </View>
     </CustomTouchableOpacity>
   )
@@ -40,6 +40,8 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   const navigation = useNavigation()
   const store = useStores()
   const isFocused = useIsFocused()
+  const [isFetching, setIsFetching] = useState(true)
+  const isInitialDataFetched = useRef(false)
 
   const { list } = store.HomeCashGamesGroupsStore
   const { recentlyPlayedCashGames } = store.PokerTables
@@ -51,13 +53,19 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   useEffect(() => {
     (async () => {
       if (isFocused && store.isLobbyConnected) {
+        if (!isInitialDataFetched.current) {
+          setIsFetching(true)
+        }
         await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+        if (!isInitialDataFetched.current) {
+          setIsFetching(false)
+          isInitialDataFetched.current = true
+        }
       }
     })()
   }, [store.isLobbyConnected, isFocused])
 
   const onViewAll = () => {
-    AudioPlayer.playClickSound()
     navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
   }
 
@@ -82,21 +90,20 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
       smallBlind: cashGamesItem.smallBlind
     }
     const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
-    if (list.length) {
-      const realCashGamesItem = list.find(item => {
-        return (
-          (item.gameId === cashGamesItem.gameType) &&
-          (item.smallBlind === cashGamesItem.smallBlind) &&
-          (item.bigBlind === cashGamesItem.bigBlind)
-        )
-      })
-      if (realCashGamesItem) {
-        recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
-        recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
-      } else {
-        recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
-        recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
-      }
+
+    const realCashGamesItem = list?.find(item => {
+      return (
+        (item.gameId === cashGamesItem.gameType) &&
+        (item.smallBlind === cashGamesItem.smallBlind) &&
+        (item.bigBlind === cashGamesItem.bigBlind)
+      )
+    })
+    if (realCashGamesItem) {
+      recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
+      recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
+    } else {
+      recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
+      recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
     }
 
     recentlyPlayedCache[cacheKey] = recentlyPlayedItem
@@ -107,9 +114,10 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         item={recentlyPlayedItem}
         isPlaceholder={false}
         onPress={onPress}
+        isLoading={isFetching && !recentlyPlayedItem.minBuyIn}
       />
     )
-  }, [list])
+  }, [list, isFetching])
 
   const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
   if (!slicedRecentlyPlayedCashGames.length)

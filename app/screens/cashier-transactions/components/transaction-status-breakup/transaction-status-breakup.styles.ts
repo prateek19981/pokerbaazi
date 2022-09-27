@@ -66,7 +66,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LabelText: {
     fontSize: 14,
-    color: colors.palette.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor,
     top: -5
   } as ViewStyle,
 

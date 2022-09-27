@@ -23,6 +23,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.whiteEA : colors.palette.grey70
   } as TextStyle,
 
+  LeaderboardInfoTextDate: {
+    fontFamily: fonts.medium,
+    textAlign: 'center',
+    fontSize: 13,
+    lineHeight: 18,
+    color: isDark ? colors.palette.green22 : colors.palette.green04
+  } as TextStyle,
+
   LeaderboardUpdateView: {
     flexDirection: 'row',
     justifyContent: 'center',

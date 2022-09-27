@@ -4,10 +4,10 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
 
   Container: {
-    flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
+    paddingTop: 128,
+    paddingVertical: 64,
   },
 
   Header: {
@@ -66,15 +66,6 @@ export const styles = StyleSheet.create({
     height: 70,
     margin: 10,
     padding: 20,
-
-    // shadowColor: colors.palette.black,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 1,
-    // },
-    // shadowOpacity: 0.22,
-    // shadowRadius: 2.22,
-    // elevation: 2,
   },
 
   CardImage: {
@@ -106,44 +97,6 @@ export const styles = StyleSheet.create({
   CardContentArrow: {
     marginTop: 4,
     marginLeft: 24,
-  },
-
-  ClearStore: {
-    width: '100%',
-    alignItems: 'center',
-    paddingTop: 16,
-  },
-
-  Button: {
-    marginTop: 16,
-    flexDirection: 'row',
-  },
-
-  ClearStoreIcon: {
-    marginRight: 6,
-  },
-
-  ButtonText: {
-    color: colors.palette.blue,
-  },
-
-  ClearStoreAlert: {
-    position: 'absolute',
-    padding: 16,
-    top: 48,
-    flexDirection: 'row',
-  },
-
-  ClearStoreAlertIcon: {
-    width: 32,
-    height: 32,
-    marginRight: 8,
-  },
-
-  ClearStoreAlertText: {
-    fontSize: 20,
-    lineHeight: 32,
-    color: colors.palette.green22
   },
 
 })

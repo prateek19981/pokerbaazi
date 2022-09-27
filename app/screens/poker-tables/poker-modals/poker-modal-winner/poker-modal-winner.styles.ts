@@ -1,9 +1,10 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
 export const IconWidth = 24
+const MARGIN_TOP = (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 6) + 42
 
 export const styles = StyleSheet.create({
   ModalStyle: {
@@ -12,10 +13,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalContentContainer: {
-    height: '100%',
+    height: Device.screenHeight,
+    paddingBottom: 100,
     width: '100%',
     justifyContent: 'center',
-    marginTop: Device.tableTabsTop,
+    marginTop: MARGIN_TOP
   } as ViewStyle,
 
   Container: {

@@ -12,6 +12,7 @@ import {
   PokerModalStats,
   PokerModalTheme,
   PokerModalTopup,
+  PokerModalRemoveChips
 } from '../../poker-modals'
 
 import { TableTabs } from '../components/table-tabs/table-tabs'
@@ -23,10 +24,10 @@ interface Modal {
 }
 
 interface MenuModal{
-  exitZoomTable?: () => void
 }
 
 interface Tabs {
+  onTabPress: (index: number) => void
   toggleTabTimer: (tableIndex: number, showTabTimer, duration?: number) => void
   showTabCards: (tableIndex: number, showCards: boolean, duration?: number) => void
   hideTabCards: (tableIndex: number, duration?: number) => void
@@ -84,6 +85,7 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
+      {config.ENABLED_MODALS.removeChips && <PokerModalRemoveChips ref={componentsRef.removeChips}/>}
     </>
   ), [])
 

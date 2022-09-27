@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, BackHandler, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View, Alert } from 'react-native'
+import { Animated, BackHandler, NativeModules, RefreshControl, ScrollView, StatusBar, View, Alert } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -18,6 +18,7 @@ import {
   UpdateUsernameTileView,
   HowToPlayTile,
   CustomHorizontalList,
+  CustomText,
 } from '@components'
 import {
   AppHaptics,
@@ -100,7 +101,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.resetCourseFilters()
       store.PokerSchoolStore.Courses.resetCurrentCourseId()
-      store.CashierStore.getCashierData('balance-home', false, false)
+      store.CashierStore.getCashierData(false, false)
     }
   }, [isFocused])
 
@@ -251,7 +252,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />
         </Animated.View>
-        {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
+        {section.showTitle && <CustomText style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</CustomText>}
       </CustomTouchableOpacity>
     )
   }, [isDark])
@@ -492,15 +493,15 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           <View style={styles.SectionHeaderTextContainer}>
             {
               !(section.mainTitle === "") &&
-              <Text style={headerMainTitleStyle}>
+              <CustomText style={headerMainTitleStyle}>
                 {section.mainTitle}
-              </Text>
+              </CustomText>
             }
             {
               !(section.subTitle === "") &&
-              <Text style={headerSubTitleStyle}>
+              <CustomText style={headerSubTitleStyle}>
                 {section.subTitle}
-              </Text>
+              </CustomText>
             }
           </View>
           {section.sectionRedirection?.redirectionAvailable &&
@@ -520,7 +521,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               >
                 {
                   !(section.sectionRedirection?.redirectionText === "") &&
-                  <Text
+                  <CustomText
                     style={[
                       styles.SectionRedirectionText,
                       section.sectionRedirection.redirectionTextStyle
@@ -529,7 +530,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                     ]}
                   >
                     {section.sectionRedirection?.redirectionText}
-                  </Text>
+                  </CustomText>
                 }
                 <SectionRedirection
                   fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'}
@@ -668,12 +669,12 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           </View>
           <View style={styles.AlertInfoContainer}>
             <View style={styles.InfoContainer}>
-              <Text style={styles.TitleText}>{getReminderPopUpText(modalStatus).header}</Text>
-              <Text style={styles.InfoText}>{getReminderPopUpText(modalStatus).message}</Text>
+              <CustomText style={styles.TitleText}>{getReminderPopUpText(modalStatus).header}</CustomText>
+              <CustomText style={styles.InfoText}>{getReminderPopUpText(modalStatus).message}</CustomText>
               <View style={styles.ButtonWrapper}>
                 <CustomTouchableOpacity onPress={() => setModalStatus(null)}
                   style={styles.ButtonContainer}>
-                  <Text style={styles.ButtonText}>{translate(`pokerSchoolStatic.okay`)}</Text>
+                  <CustomText style={styles.ButtonText}>{translate(`pokerSchoolStatic.okay`)}</CustomText>
                 </CustomTouchableOpacity>
               </View>
             </View>

@@ -35,7 +35,8 @@ export class PostWithdrawAmount implements BaseApiHandler {
       taxableAmount: data.taxable_amount || 0,
       nonTaxableAmount: data.non_taxable_amount || 0,
       tds: data.tds,
-      fee: data.fee || 0
+      fee: data.fee || 0,
+      feeApplicableAmount: data.fee_applicable_amount || 0
     }
   }
 }

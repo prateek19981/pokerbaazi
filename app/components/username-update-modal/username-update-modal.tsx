@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
@@ -8,8 +8,7 @@ import { useStores } from '@models'
 
 import { BetterInput } from '../better-input'
 import { Button } from '../rn-elements'
-import { CustomImage } from '../custom-image'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
 
 import { makeStyles } from './username-update-modal.styles'
@@ -84,14 +83,10 @@ export const UsernameUpdateModal = observer(() => {
         >
           <View style={styles.ContainerContent}>
             <View style={styles.ViewContainer}>
-              <Text style={styles.ChangeUsernameText}>
-                Change Your Username
-              </Text>
+              <CustomText style={styles.ChangeUsernameText}>Change Your Username</CustomText>
               <View style={styles.AlertContainer}>
                 <CustomImage source={images['username_alert']} style={styles.AlertImage} />
-                <Text style={styles.AlertText}>
-                  Last chance to update your username
-                </Text>
+                <CustomText style={styles.AlertText}>Last chance to update your username</CustomText>
               </View>
               <View style={styles.InputContainer}>
                 <BetterInput
@@ -108,13 +103,13 @@ export const UsernameUpdateModal = observer(() => {
                   isError={usernameErrorMessage}
                   maxLength={15}
                 />
-                <Text style={styles.ErrorText} numberOfLines={2}>{usernameErrorMessage}</Text>
+                <CustomText style={styles.ErrorText} numberOfLines={2}>{usernameErrorMessage}</CustomText>
               </View>
               <View style={styles.NoteContainer}>
                 <CustomImage source={images['image_info']} style={styles.NoteImage} />
-                <Text style={styles.NoteText}>
+                <CustomText style={styles.NoteText}>
                   Please note that you can change your username only once. New username will be updated in your next table session.
-                </Text>
+                </CustomText>
               </View>
               <View style={styles.InputContainer}>
                 <Button
@@ -130,9 +125,9 @@ export const UsernameUpdateModal = observer(() => {
                   disabledTitleStyle={styles.DisabledTitleStyle}
                 />
                 <CustomTouchableOpacity onPress={() => updateUsername()} style={styles.ContinueButtonContainer}>
-                  <Text style={styles.ContinueButtonText}>
+                  <CustomText style={styles.ContinueButtonText}>
                     Continue With System Username
-                  </Text>
+                  </CustomText>
                 </CustomTouchableOpacity>
               </View>
             </View>

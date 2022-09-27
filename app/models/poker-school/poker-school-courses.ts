@@ -284,8 +284,15 @@ export const PokerSchoolCoursesModel = types
     },
 
     getVideoToBePlayed: (courseId) => {
-      return self.userLastSeenCoursesVideo[courseId]?.videoId ? self.userLastSeenCoursesVideo[courseId].videoId
-        : self.learningCoursesChapterDetails[courseId].find((chapterObj) => chapterObj.type === SchoolItemType.VIDEO).id
+      const chapterDetail = self.learningCoursesChapterDetails[courseId]
+      const lastSeenVideo = self.userLastSeenCoursesVideo[courseId]
+      const videoIndex = chapterDetail.findIndex((chapterObj) => {
+        return chapterObj.id === lastSeenVideo?.videoId
+      })
+      if (videoIndex !== -1) {
+        return lastSeenVideo.videoId
+      }
+      return chapterDetail.find((chapterObj) => chapterObj.type === SchoolItemType.VIDEO).id
     },
 
     updateLearningCourseDetails: () => {

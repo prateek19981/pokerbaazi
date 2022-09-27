@@ -1,10 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
+    paddingBottom: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 15
   } as ViewStyle,
 
   HeaderContainer: {
@@ -39,6 +41,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 16,
   } as ViewStyle,
 
   Margin: {
@@ -49,16 +52,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     // backgroundColor: 'red',
     // flexDirection: 'row',
     marginVertical: 6,
+    paddingHorizontal: 6,
   } as ViewStyle,
 
   InnerCard: {
     width: 90,
     margin: 6,
-    backgroundColor: colors.cardViewBackgroundColor,
-    shadowColor: colors.shadowColor,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
     paddingTop: 4,
-    borderColor: isDark ? colors.palette.grey1D : colors.palette.transparent,
-    borderWidth: isDark ? 1 : 0,
+    borderColor: isDark ? colors.palette.grey1D : colors.palette.greyF2,
+    borderWidth: 1,
+    borderRadius: 10,
   } as ViewStyle,
 
   TourneyAmount: {
@@ -95,6 +99,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TourneyDetailContainer: {

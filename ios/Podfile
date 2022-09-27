@@ -47,12 +47,25 @@ target 'PokerBaazi' do
   end
 
   post_install do |installer|
-    react_native_post_install(installer)
+    react_native_post_install(
+      installer,
+      # Set `mac_catalyst_enabled` to `true` in order to apply patches
+      # necessary for Mac Catalyst builds
+      :mac_catalyst_enabled => true
+    )
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
 
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'No'
+      end
+    end
+
+    installer.generated_projects.each do |project|
+      project.targets.each do |target|
+        target.build_configurations.each do |config|
+          config.build_settings["DEVELOPMENT_TEAM"] = "RWGLSYDNDS"
+        end
       end
     end
   end
@@ -67,6 +80,10 @@ target 'PokerBaazi' do
 
   pod 'TrueSDK'
   pod 'HPWebKit'
+  pod 'Firebase', :modular_headers => true
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
 
   dynamic_frameworks = ['TrueSDK','SSZipArchive'] # <- swift libraries names
 

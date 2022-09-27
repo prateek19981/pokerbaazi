@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { Animated } from 'react-native'
 
 import { Device } from '@utils'
@@ -54,10 +54,6 @@ export const CustomTabViewComponent = forwardRef((props:CustomTabViewProps, ref)
     tabPositionData.currentTabsLength = tabsData.length
   }, [tabsData.length])
 
-  useMemo(() => {
-
-  }, [tabsData.length])
-
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
   return (
@@ -69,6 +65,7 @@ export const CustomTabViewComponent = forwardRef((props:CustomTabViewProps, ref)
         style={styles.ScenesContainer}
         scrollEnabled={tabsData.length > 1}
         horizontal={true}
+        showsHorizontalScrollIndicator={false}
         snapToInterval={width}
         disableIntervalMomentum={true}
         keyboardDismissMode="on-drag"

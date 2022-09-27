@@ -1,7 +1,8 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
+import { CustomText } from '@components'
 import { DEPOSIT_LIMIT_KEYS, DEPOSIT_LIMIT_TYPES } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -18,29 +19,29 @@ export const PopUpForDepositLimitChanges = observer(() => {
 
   return (
     <View style={styles.PopUpContent}>
-      <Text style={styles.PopUpMessage}>You have made the following changes in deposit limit, please click on agree button to confirm the same.</Text>
+      <CustomText style={styles.PopUpMessage}>You have made the following changes in deposit limit, please click on agree button to confirm the same.</CustomText>
       {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] && <View style={styles.PopUpRowView}>
         <View style={styles.PopUpFirstColumnHeader}>
-          <Text style={styles.PopUpHeaderText}>Limit/Transaction</Text>
+          <CustomText style={styles.PopUpHeaderText}>Limit/Transaction</CustomText>
         </View>
         <View style={styles.PopUpTwoColumnHeader}>
-          <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+          <CustomText style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</CustomText>
         </View>
       </View>}
       {(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
           editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
         <View style={styles.PopUpRowView}>
           <View style={styles.PopUpFirstColumnHeader}>
-            <Text style={styles.PopUpHeaderText}>Limit/Day</Text>
+            <CustomText style={styles.PopUpHeaderText}>Limit/Day</CustomText>
           </View>
           {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
             <View style={styles.PopUpSecondColumnHeader}>
-              <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              <CustomText style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</CustomText>
             </View>
           }
           {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
             <View style={styles.PopUpThirdColumnHeader}>
-              <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              <CustomText style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</CustomText>
             </View>
           }
         </View>}
@@ -48,16 +49,16 @@ export const PopUpForDepositLimitChanges = observer(() => {
           editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
         <View style={styles.PopUpRowView}>
           <View style={styles.PopUpFirstColumnHeader}>
-            <Text style={styles.PopUpHeaderText}>Limit/Week</Text>
+            <CustomText style={styles.PopUpHeaderText}>Limit/Week</CustomText>
           </View>
           {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
             <View style={styles.PopUpSecondColumnHeader}>
-              <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              <CustomText style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</CustomText>
             </View>
           }
           {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
             <View style={styles.PopUpThirdColumnHeader}>
-              <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              <CustomText style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</CustomText>
             </View>
           }
         </View>}
@@ -65,16 +66,16 @@ export const PopUpForDepositLimitChanges = observer(() => {
           editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
         <View style={styles.PopUpRowView}>
           <View style={styles.PopUpFirstColumnHeader}>
-            <Text style={styles.PopUpHeaderText}>Limit/Month</Text>
+            <CustomText style={styles.PopUpHeaderText}>Limit/Month</CustomText>
           </View>
           {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
             <View style={styles.PopUpSecondColumnHeader}>
-              <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              <CustomText style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</CustomText>
             </View>
           }
           {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
             <View style={styles.PopUpThirdColumnHeader}>
-              <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              <CustomText style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</CustomText>
             </View>
           }
         </View>}

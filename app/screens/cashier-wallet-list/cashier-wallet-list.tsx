@@ -1,15 +1,15 @@
 import React, { useCallback, useState } from 'react'
-import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
+import { FlatList, Keyboard, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { useStores } from '@models'
-import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Juspay } from '@services'
+import { TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-wallet-list.styles'
-import { TransactionSuccessRate } from '@constants'
 
 const ScreenId = 'Cashier.WalletsList'
 const ITEM_HEIGHT = 56
@@ -19,10 +19,9 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
+  const store = useStores()
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = rootStore.PaymentStore
-  const { walletStore } = paymentMethods
+  const { amount, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
@@ -31,7 +30,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
@@ -46,7 +45,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod('wallet')
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: 'Search for Wallet',
         selected_amount: amount,
@@ -66,13 +65,13 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onWalletPress(item)}>
         <View style={styles.BankLabelContainer}>
-          <Text style={styles.NameContainer}>{name}</Text>
+          <CustomText style={styles.NameContainer}>{name}</CustomText>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
         </View>
         {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (
           <View style={styles.NoteContainer}>
-            <Text style={styles.NoteBold}>NOTE:</Text>
-            <Text numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</Text>
+            <CustomText style={styles.NoteBold}>NOTE:</CustomText>
+            <CustomText numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</CustomText>
           </View>
         )}
       </CustomTouchableOpacity>
@@ -80,7 +79,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   }, [])
 
   const onChangeText = (text) => {
-    walletStore.searchWallet(text)
+    store.PaymentStore.searchWallet(text)
   }
 
   const getItemLayout = useCallback((data, index) => {
@@ -94,17 +93,17 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <View style={styles.AddAmountContainer}>
-        <Text style={styles.AddAmountText}>Amount to be added</Text>
-        <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
+        <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
+        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={walletStore.searchedText} style={styles.SearchInput} placeholder={'Search for Wallet'} placeholderTextColor={colors.palette.grey70} onChangeText={onChangeText} />
-        <CustomTouchableOpacity onPress={walletStore.clearWalletSearch}>
+        <CustomTextInput value={store.PaymentStore.searchedWalletText} style={styles.SearchInput} placeholder={'Search for Wallet'} placeholderTextColor={colors.palette.grey70} onChangeText={onChangeText} />
+        <CustomTouchableOpacity onPress={store.PaymentStore.clearWalletSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>
       </View>
       <FlatList
-        data={walletStore.searchedWalletList()}
+        data={store.PaymentStore.searchedWalletList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}

@@ -1,10 +1,10 @@
 import { LOBBY_TOPUP_REQUEST, TOPUP_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 import { GAME_TYPE } from '@constants'
 
-function processTopUp(this: RoomHandler, response) {
+function processTopUp(this: RoomHandler | SfsConnector, response) {
   const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
 
   const gameState: any = {}
@@ -12,11 +12,11 @@ function processTopUp(this: RoomHandler, response) {
   gameState.isTopUpSuccess = this.parseBool(response.addedChip)
   gameState.balance = this.parseFloat(response.currentTableAmount)
   gameState.isTopUpPending = false
-  gameState.gameHandId = this.parseInt(this.gameHandId)
+  gameState.gameHandId = this.parseInt((this as RoomHandler).gameHandId)
   gameState.timestamp = null
   // Animation Events
-  if (this.parseBool(response.addedChip)) {
-    const currentSeatId = this.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
+  if (this.parseBool(response.addedChip) && (this as RoomHandler).userList) {
+    const currentSeatId = (this as RoomHandler).userList.find(user => user.username === sfsLoginDetails.username)?.seatId
     userBalanceDetails.betChipsInfo = [{
       balance: this.parseFloat(response.currentTableAmount),
       seatId: this.parseInt(currentSeatId),
@@ -25,7 +25,7 @@ function processTopUp(this: RoomHandler, response) {
     this.fireAnimationEvent('table-player-balance', userBalanceDetails)
   }
 
-  if (this.roomProperties.gameType !== GAME_TYPE.All_IN_OR_FOLD) {
+  if ((this as RoomHandler).roomProperties?.gameType !== GAME_TYPE.All_IN_OR_FOLD || response.id) {
     this.fireAnimationEvent('table-top-up-show-status', gameState)
   }
 

@@ -1,9 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, Text, View } from 'react-native'
+import { InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, LinearGradientProgress, Nudge, Tooltip } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  LinearGradientProgress,
+  Nudge,
+  Tooltip,
+} from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMilliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -138,8 +146,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
             return (
               <View style={styles.RowContainerSpaced} key={type}>
-                <Text style={styles.ToolTipTextType}>{type}</Text>
-                <Text style={styles.ToolTipTextValue}>{valueKLC}</Text>
+                <CustomText style={styles.ToolTipTextType}>{type}</CustomText>
+                <CustomText style={styles.ToolTipTextValue}>{valueKLC}</CustomText>
               </View>
             ) })}
         </View>
@@ -159,9 +167,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   }
 
   const renderPopover = () => (
-    <Text style={styles.DealBadgeTooltipText}>
+    <CustomText style={styles.DealBadgeTooltipText}>
       {translate(dealMakingContinue ? `${isSng ? 'sitAndGo' : 'tourney'}.dealHigherRank` : `${isSng ? 'sitAndGo' : 'tourney'}.dealAwardedRank`)}
-    </Text>
+    </CustomText>
   )
 
   const singularCheck = (check) => (check ? 's' : '')
@@ -198,9 +206,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           width={customProps.dropDownWidth}>
           <View style={styles.DealBadgeIconContainer}>
             <CustomImage source={images['image_deal_icon']} height={16} width={16} />
-            <Text style={styles.DealBadgeText}>
+            <CustomText style={styles.DealBadgeText}>
               {translate(dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
-            </Text>
+            </CustomText>
           </View>
         </Tooltip>
       </View>}
@@ -213,47 +221,47 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             endColor={colors.palette.red103}
           />
           <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-            <Text style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</Text>
-            <Text style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</Text>
+            <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
+            <CustomText style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</CustomText>
           </View>
         </View>
       ) : (
         <View style={styles.TimeContentContainer}>
-          <Text style={styles.TimeTitle}>{getTimeHeading(status)}</Text>
+          <CustomText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomText>
           <View style={styles.RowContainer}>
             <View style={styles.TimeItem}>
-              <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>
-              <Text style={styles.TimeName}>DAYS</Text>
+              <CustomText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomText>
+              <CustomText style={styles.TimeName}>DAYS</CustomText>
             </View>
             <View style={styles.TimeItem}>
-              <Text style={styles.TimeHourText}>{getInFormat(remainsHours)}</Text>
-              <Text style={styles.TimeName}>HOURS</Text>
+              <CustomText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomText>
+              <CustomText style={styles.TimeName}>HOURS</CustomText>
             </View>
             <View style={styles.TimeItem}>
-              <Text style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</Text>
-              <Text style={styles.TimeName}>MINUTES</Text>
+              <CustomText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomText>
+              <CustomText style={styles.TimeName}>MINUTES</CustomText>
             </View>
           </View>
           <View style={styles.TimeBottomContainer}>
             <View style={styles.TimeCircleRed} />
-            <Text style={styles.TimeTitle}>
+            <CustomText style={styles.TimeTitle}>
               {timeTitle}
-            </Text>
+            </CustomText>
           </View>
         </View>
       )}
       <View style={styles.RowContainer}>
         <View style={styles.TimeSecondItem}>
-          <Text style={styles.TextMinion}>{currentLevelLabel}</Text>
-          <Text style={styles.TextParagraph}>{currentLevelValue}</Text>
+          <CustomText style={styles.TextMinion}>{currentLevelLabel}</CustomText>
+          <CustomText style={styles.TextParagraph}>{currentLevelValue}</CustomText>
         </View>
         <View style={styles.TimeSecondItem}>
-          <Text style={styles.TextMinion}>Blinds Up</Text>
-          <Text style={styles.TextParagraph}>{blindsUp} min</Text>
+          <CustomText style={styles.TextMinion}>Blinds Up</CustomText>
+          <CustomText style={styles.TextParagraph}>{blindsUp} min</CustomText>
         </View>
         <View style={styles.TimeSecondItem}>
-          <Text style={styles.TextMinion}>Late Registration</Text>
-          <Text style={styles.TextParagraph}>{lateRegValue}</Text>
+          <CustomText style={styles.TextMinion}>Late Registration</CustomText>
+          <CustomText style={styles.TextParagraph}>{lateRegValue}</CustomText>
         </View>
       </View>
     </CardView>
@@ -276,16 +284,16 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   disabled={isEntryTicket}>
                   <View style={styles.RowContainerCentered}>
                     <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
-                    <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
+                    <CustomText style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
                       {
                         isEntryTicket
                           ? `(${translate('tourney.ticket')})`
                           : convertNumberToCommasKLC(Number(buyIn), true, false, true)
                       }
-                    </Text>
+                    </CustomText>
                   </View>
                   <View style={styles.RowContainerCentered}>
-                    <Text style={styles.TextMinion}>{translate('tourney.buyIn')}</Text>
+                    <CustomText style={styles.TextMinion}>{translate('tourney.buyIn')}</CustomText>
                     {
                       !isEntryTicket &&
                       <View>
@@ -299,69 +307,69 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                 <View style={styles.ContainerItemsCenter}>
                   <View style={styles.RowContainerCentered}>
                     <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
-                    <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
+                    <CustomText style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</CustomText>
                   </View>
-                  <Text style={styles.TextMinion}>{translate('tourney.prize')}</Text>
+                  <CustomText style={styles.TextMinion}>{translate('tourney.prize')}</CustomText>
                 </View>
                 <View style={styles.ContainerItemsFlexEnd}>
                   <View style={styles.RowContainerCentered}>
                     <CustomImage source={images['image_user']} style={styles.IconStyle} />
-                    <Text style={styles.TextHeadline}>{entrants}</Text>
+                    <CustomText style={styles.TextHeadline}>{entrants}</CustomText>
                   </View>
-                  <Text style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</Text>
+                  <CustomText style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</CustomText>
                 </View>
               </CardView>
               <CardView style={styles.SecondCardContainer}>
                 <View style={styles.RowContainer}>
                   <View style={styles.ContainerItemsFlexEnd}>
-                    <Text style={styles.TextMinion}>Starting Stack</Text>
+                    <CustomText style={styles.TextMinion}>Starting Stack</CustomText>
                   </View>
                   <View style={styles.CircleContainer}>
                     <View style={styles.Circle} />
                   </View>
                   <View style={styles.ContainerItemsFlexStart}>
-                    <Text style={styles.TextMinion}>Average Stack</Text>
+                    <CustomText style={styles.TextMinion}>Average Stack</CustomText>
                   </View>
                 </View>
                 <View style={styles.RowContainer}>
                   <View style={styles.ContainerItemsFlexEnd}>
-                    <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</Text>
+                    <CustomText style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</CustomText>
                   </View>
                   <View style={styles.InsertView} />
                   <View style={styles.ContainerItemsFlexStart}>
-                    <Text style={styles.TextParagraph}>
+                    <CustomText style={styles.TextParagraph}>
                       {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
-                    </Text>
+                    </CustomText>
                   </View>
                 </View>
                 <View style={styles.BreakInContainer}>
-                  <Text style={styles.TextMinion}>Break in</Text>
+                  <CustomText style={styles.TextMinion}>Break in</CustomText>
                   <View style={styles.RowContainerCentered}>
                     <CustomImage source={images['image_alarm_clock']} style={styles.IconStyle} />
-                    <Text style={styles.TextParagraph}>{breakIn || ' - '} min</Text>
+                    <CustomText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomText>
                   </View>
                 </View>
                 <View style={styles.RowContainer}>
                   <View style={styles.ContainerItemsFlexEnd}>
-                    <Text style={styles.TextMinion}>Re-entries/Rebuys</Text>
+                    <CustomText style={styles.TextMinion}>Re-entries/Rebuys</CustomText>
                   </View>
                   <View style={styles.CircleContainer}>
                     <View style={styles.Circle} />
                   </View>
                   <View style={styles.ContainerItemsFlexStart}>
-                    <Text style={styles.TextMinion}>Addons</Text>
+                    <CustomText style={styles.TextMinion}>Addons</CustomText>
                   </View>
                 </View>
 
                 <View style={styles.RowContainer}>
                   <View style={styles.ContainerItemsFlexEnd}>
-                    <Text style={styles.TextParagraph}>
+                    <CustomText style={styles.TextParagraph}>
                       {reBuyInCount} until level {rebuyEndLevel}
-                    </Text>
+                    </CustomText>
                   </View>
                   <View style={styles.InsertView} />
                   <View style={styles.ContainerItemsFlexStart}>
-                    <Text style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</Text>
+                    <CustomText style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</CustomText>
                   </View>
                 </View>
               </CardView>
@@ -372,19 +380,19 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   style={styles.FirstBottomButton}
                 >
                   <View style={styles.FirstBottomButtonContentContainer}>
-                    <Text
+                    <CustomText
                       numberOfLines={1}
                       style={[styles.LinkText, tourney.tourneyName?.length > 30 && styles.LinkTextSmall]}
                     >
                       Satellite to {tourney.tourneyName}
-                    </Text>
+                    </CustomText>
                     <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
                   </View>
                 </CustomTouchableOpacity>
               ))}
               <CustomTouchableOpacity onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
                 <View style={styles.SecondBottomButtonContentContainer}>
-                  <Text style={styles.LinkText}> Blind Structure </Text>
+                  <CustomText style={styles.LinkText}> Blind Structure </CustomText>
                   <Icon name={'healp'} size={19} color={colors.palette.lightblue} />
                 </View>
               </CustomTouchableOpacity>

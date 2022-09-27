@@ -1,21 +1,18 @@
-import React, { useCallback, useMemo, useRef } from 'react'
-import { Text, View } from 'react-native'
+import React, { useCallback, useRef } from 'react'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView, RecyclerView, LayoutProvider, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, CustomSvg, Device } from '@utils'
+import { CustomImage, CardView, CustomTouchableOpacity, CustomFlashList, CustomText } from '@components'
+import { convertNumberToCommasKLC, images, CustomSvg } from '@utils'
 import { useStores } from '@models'
 import { TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
 import { ITEM_WIDTH } from '../prize/prize.styles'
 import { makeStyles } from './entries.styles'
-import { CustomFlashList } from '../../../../components/custom-flash-list'
 
 const ITEM_HEIGHT = 59
-const LIST_ITEM_HEIGHT = 70
-
 export interface EntriesScreenProps {
   tourney: TourneyType
 }
@@ -39,22 +36,20 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
 
   const renderItem = useRef(({ item }) => {
     return (
-      <View style={styles.ItemContainer}>
-        <CardView isTouchable={!!item.userId} style={styles.CardContainer} onPress={() => onItemPress(item)}>
-          <View style={styles.FistItemRowContent}>
-            <Text style={styles.TextParagraph}>{item.rank || '-'}</Text>
-          </View>
-          <View style={styles.SecondItemRowContent}>
-            <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
-          </View>
-          <View style={styles.ThirdItemRowContent}>
-            <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
-            <Text style={styles.TextPrimaryBlack}>
-              {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
-            </Text>
-          </View>
-        </CardView>
-      </View>
+      <CardView isTouchable={!!item.userId} style={styles.CardContainer} onPress={() => onItemPress(item)}>
+        <View style={styles.FistItemRowContent}>
+          <CustomText style={styles.TextParagraph}>{item.rank || '-'}</CustomText>
+        </View>
+        <View style={styles.SecondItemRowContent}>
+          <CustomText style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </CustomText>
+        </View>
+        <View style={styles.ThirdItemRowContent}>
+          <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
+          <CustomText style={styles.TextPrimaryBlack}>
+            {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
+          </CustomText>
+        </View>
+      </CardView>
     )
   }).current
 
@@ -63,10 +58,10 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderContentContainer}>
           <View style={styles.RankContainer}>
-            <Text style={styles.TextCaption}>Rank</Text>
+            <CustomText style={styles.TextCaption}>Rank</CustomText>
           </View>
           <View style={styles.ChipsContainer}>
-            <Text style={styles.TextCaption}>Chips</Text>
+            <CustomText style={styles.TextCaption}>Chips</CustomText>
           </View>
         </View>
       </View>
@@ -86,48 +81,30 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
       </CustomSvg.Svg>
       <View style={styles.LinearGradientContainer}>
         <View style={styles.FistItemRowContent}>
-          <Text style={styles.LinearGradientText}>{currentUser.rank}</Text>
+          <CustomText style={styles.LinearGradientText}>{currentUser.rank}</CustomText>
         </View>
         <View style={styles.SecondItemRowContent}>
-          <Text style={styles.LinearGradientText}>{currentUser.userName}</Text>
+          <CustomText style={styles.LinearGradientText}>{currentUser.userName}</CustomText>
         </View>
         <View style={styles.ThirdItemRowContent}>
           <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
-          <Text style={styles.LinearGradientText}>
+          <CustomText style={styles.LinearGradientText}>
             {convertNumberToCommasKLC(currentUser.walletAmount, false, false, true) || ' - '}
-          </Text>
+          </CustomText>
         </View>
       </View>
     </CustomTouchableOpacity>
   ), [currentUser])
 
-  const layoutProvider = useMemo(() => new LayoutProvider(
-    (index) => index,
-    (type, dim) => {
-      dim.width = Device.screenWidth
-      dim.height = LIST_ITEM_HEIGHT
-    }), [playerEntriesList])
-
   return (
     <View style={styles.Container}>
       <RenderHeader />
-      {/* <RecyclerView
-        data={playerEntriesList}
-        renderItem={renderItem}
-        layoutProvider={layoutProvider}
-        ListEmptyComponent={() =>
-          <View style={styles.EmptyList}>
-            <Text style={styles.TextPrimaryBlack}>No participants yet</Text>
-          </View>
-        }
-        containerStyle={styles.FlatListContentContainer}
-      /> */}
       <CustomFlashList
         data={playerEntriesList}
         renderItem={renderItem}
         ListEmptyComponent={() => (
           <View style={styles.EmptyList}>
-            <Text style={styles.TextPrimaryBlack}>No participants yet</Text>
+            <CustomText style={styles.TextPrimaryBlack}>No participants yet</CustomText>
           </View>
         )}
         contentContainerStyle={styles.FlatListContentContainer}

@@ -68,7 +68,7 @@ import { PostAccountDetails } from '../api-invokes/post-account-details'
 import { PostDocDetails } from '../api-invokes/post-doc-details'
 import { PostUploadDetails } from '../api-invokes/post-upload-details'
 import { PutUploadDocs } from '../api-invokes/put-upload-docs'
-import { PostUserCoinEnquiry } from '../api-invokes/post-user-coin-enquiry'
+import { GetUserCoinEnquiry } from '../api-invokes/get-user-coin-enquiry'
 import { GetAppBanner } from '../api-invokes/get-app-banner'
 import { GetAppConfig } from '../api-invokes/get-app-config'
 import { GetAppStaticConfig } from '../api-invokes/get-app-static-config'
@@ -147,6 +147,8 @@ import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
 import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
+import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
+import { GetUserJoinedRoomsOld } from '../api-invokes/get-user-joined-rooms-old'
 
 /**
  * Manages all requests to the API.
@@ -769,8 +771,8 @@ export class Api {
   /**
    * Coins Enquiry
    */
-  static async postUserCoinsEnquiry(params) {
-    return new PostUserCoinEnquiry().invoke(params)
+  static async getUserCoinsEnquiry(params) {
+    return new GetUserCoinEnquiry().invoke(params)
   }
 
   /**
@@ -1132,9 +1134,16 @@ export class Api {
 
   /**
    * get user joined rooms
+   */
+  static async getUserJoinedRoomsOld(): Promise<Types.APIResult> {
+    return new GetUserJoinedRoomsOld().invoke()
+  }
+
+  /**
+   * get user joined rooms
   */
-  static async getUserJoinedRooms(): Promise<Types.APIResult> {
-    return new GetUserJoinedRooms().invoke()
+  static async getUserJoinedRooms(payload): Promise<Types.APIResult> {
+    return new GetUserJoinedRooms().invoke(payload)
   }
 
   /**
@@ -1195,4 +1204,12 @@ export class Api {
    */
   static async getTableList(payload): Promise<Types.APIResult> {
     return new GetTableList().invoke(payload)
-  }}
+  }
+
+  /**
+   * get coin summary BB list
+   */
+  static async getCoinsEnquiryFiltersList() {
+    return new GetCoinsEnquiryFiltersList().invoke()
+  }
+}

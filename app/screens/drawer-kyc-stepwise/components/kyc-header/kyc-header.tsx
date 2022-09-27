@@ -1,8 +1,8 @@
 import React, { Fragment } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomText } from '@components'
 import { images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -70,7 +70,7 @@ export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((prop
           const { backgroundColor, text } = getStatusInfo(headerCard.documentStatus)
           return (
           <Fragment key={`header-key-${index}`}>
-            {index ? (<Text numberOfLines={1} style={styles.Divider}>--</Text>) : null}
+            {index ? (<CustomText numberOfLines={1} style={styles.Divider}>--</CustomText>) : null}
             <View style={styles.CardContainer}>
               <CardView
                 style={[
@@ -86,12 +86,12 @@ export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((prop
                 <View style={styles.IconContainer}>
                   <CustomImage style={styles.Icon} source={images[headerCard.icon]}/>
                   <View>
-                    <Text style={styles.TabTextMedium}>{headerCard.text[0]}</Text>
-                    <Text style={styles.TabTextLight}>{headerCard.text[1]}</Text>
+                    <CustomText style={styles.TabTextMedium}>{headerCard.text[0]}</CustomText>
+                    <CustomText style={styles.TabTextLight}>{headerCard.text[1]}</CustomText>
                   </View>
                 </View>
                 <View style={[styles.StatusTextContainer, { backgroundColor }]}>
-                  <Text style={styles.StatusText}>{text}</Text>
+                  <CustomText style={styles.StatusText}>{text}</CustomText>
                 </View>
                </CardView>
             </View>

@@ -16,15 +16,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 6,
     backgroundColor: colors.cardViewBackgroundColor,
 
-    shadowColor: colors.palette.shadowColor,
+    shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
       height: 0,
     },
     shadowOpacity: 0.1,
-    shadowRadius: 6,
-
-    elevation: 4,
+    shadowRadius: 16,
+    elevation: 14,
   },
 })
 

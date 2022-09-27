@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
 
@@ -26,12 +26,8 @@ export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessa
 
   return (
     <View ref={containerRef} style={styles.Container}>
-      <CustomImage
-        source={images['image_deal_icon']}
-        style={styles.MessageIcon}
-        resizeMode={'contain'}
-      />
-      <TextInput
+      <CustomImage source={images['image_deal_icon']} style={styles.MessageIcon} resizeMode={'contain'} />
+      <CustomTextInput
         ref={messageRef}
         style={styles.Message}
         multiline={true}
