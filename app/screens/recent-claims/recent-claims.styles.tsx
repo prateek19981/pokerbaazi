@@ -4,7 +4,7 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: isDark ? colors.palette.black : colors.screenBackgroundColorHigh,
   } as ViewStyle,
   Header: {
     flex: 1,
@@ -28,7 +28,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Heading: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    marginLeft: 4
+    marginLeft: 4,
+    color: isDark ? colors.palette.white : colors.palette.black
   } as TextStyle,
 
   InnerContainer: {

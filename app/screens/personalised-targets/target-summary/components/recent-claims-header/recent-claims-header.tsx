@@ -4,11 +4,14 @@ import Trophy from '../../assets/trophy.svg'
 
 import { CustomImage } from '@components'
 import { images } from '@utils'
-import { styles } from './recent-claims-header.styles'
+import { makeStyles } from './recent-claims-header.styles'
 import { translate } from '@translate'
+import { useTheme } from '@theme'
 
 export const RecentClaimHeader = () => {
-    return (
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  return (
         <View style={styles.Container}>
             <View style={styles.TitleContentContainer}>
                 <View style={styles.TitleContainer}>
@@ -27,5 +30,5 @@ export const RecentClaimHeader = () => {
                 </View>
             </View>
         </View>
-    )
+  )
 }

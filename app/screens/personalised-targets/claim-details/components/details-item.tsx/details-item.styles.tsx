@@ -75,7 +75,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardView: {
     marginTop: 12,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.palette.white : colors.cardViewBackgroundColor,
     flexDirection: 'row',
     flexBasis: 0,
     borderRadius: 6,
@@ -131,7 +131,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
   CoinsContainer: {
     flexBasis: '45%',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
 })

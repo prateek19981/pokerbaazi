@@ -4,10 +4,10 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import {  images } from '@utils'
-import { colors } from '@theme'
+import { images } from '@utils'
+import { colors, useTheme } from '@theme'
 
-import { styles } from './target-summary.styles'
+import { makeStyles } from './target-summary.styles'
 import { TargetSummaryStats } from './components/target-summary-stats/target-summary-stats'
 import { ActiveTargetItem } from './components/active-target-item/active-target-item'
 import { RecentClaimHeader } from './components/recent-claims-header/recent-claims-header'
@@ -26,53 +26,54 @@ enum RENDER_ITEM_TYPE {
   VIEW_ALL_CLAIMS = 'viewAllClaims'
 }
 
-
 export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = observer(() => {
-    const navigation = useNavigation()
-    const store = useStores()
-    const {
-        activeTargets = [],
-        hasExpiredTargets = false,
-        totalWinningAmount = 0,
-        isLoadingUserTargetSumary = false,
-        recentClaims: list = [],
-        fetchRecentClaims,
-        recentClaimsFiltersEdited
-    } = store.PersonalisedTargetStore
+  const navigation = useNavigation()
+  const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const {
+    activeTargets = [],
+    hasExpiredTargets = false,
+    totalWinningAmount = 0,
+    isLoadingUserTargetSumary = false,
+    recentClaims: list = [],
+    fetchRecentClaims,
+    recentClaimsFiltersEdited
+  } = store.PersonalisedTargetStore
 
-    const [isRefreshing, setRefreshing] = useState(false)
+  const [isRefreshing, setRefreshing] = useState(false)
 
-    const getSummaryData = () => {
-        fetchRecentClaims(recentClaimsFiltersEdited)
-        store.PersonalisedTargetStore.fetchUserTargetSummary()
-    }
+  const getSummaryData = () => {
+    fetchRecentClaims(recentClaimsFiltersEdited)
+    store.PersonalisedTargetStore.fetchUserTargetSummary()
+  }
 
-    useEffect(() => {
-        fetchRecentClaims(recentClaimsFiltersEdited)
-    }, [recentClaimsFiltersEdited])
+  useEffect(() => {
+    fetchRecentClaims(recentClaimsFiltersEdited)
+  }, [recentClaimsFiltersEdited])
 
-    useEffect(() => {
-        getSummaryData()
-    }, [])
+  useEffect(() => {
+    getSummaryData()
+  }, [])
 
-    const hasActiveTargets = !!activeTargets?.length
+  const hasActiveTargets = !!activeTargets?.length
 
-    const tempData = [{ type: RENDER_ITEM_TYPE.TARGET_SUMMARY_STATS}, { type: RENDER_ITEM_TYPE.NO_ACTIVE_TARGETS}]
-    if (hasActiveTargets) {
-        tempData[1] = { type: RENDER_ITEM_TYPE.ACTIVE_TARGETS }
-    }
-    if (!list?.length) {
-        tempData.push({ type: RENDER_ITEM_TYPE.RECENT_CLAIMS_EMPTY_LIST})
-    } else {
-        tempData.push({ type:  RENDER_ITEM_TYPE.RECENT_CLAIMS_HEADER}, ...list, { type: RENDER_ITEM_TYPE.VIEW_ALL_CLAIMS})
-    }
+  const tempData = [{ type: RENDER_ITEM_TYPE.TARGET_SUMMARY_STATS }, { type: RENDER_ITEM_TYPE.NO_ACTIVE_TARGETS }]
+  if (hasActiveTargets) {
+    tempData[1] = { type: RENDER_ITEM_TYPE.ACTIVE_TARGETS }
+  }
+  if (!list?.length) {
+    tempData.push({ type: RENDER_ITEM_TYPE.RECENT_CLAIMS_EMPTY_LIST })
+  } else {
+    tempData.push({ type: RENDER_ITEM_TYPE.RECENT_CLAIMS_HEADER }, ...list, { type: RENDER_ITEM_TYPE.VIEW_ALL_CLAIMS })
+  }
 
-    const handleViewExpiredTargets = () => {
-        navigation.navigate('ExpiredTargetsList')
-    }
+  const handleViewExpiredTargets = () => {
+    navigation.navigate('ExpiredTargetsList')
+  }
 
-    const EmptyListItem = () => {
-        return (
+  const EmptyListItem = () => {
+    return (
             <GenericErrorLottie
                 containerStyle={styles.LottieContainerStyle}
                 isLottie={false}
@@ -102,7 +103,7 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
                 <Text style={styles.ViewClaimText}>
                     {translate('personalisedTarget.viewAllClaims')}
                 </Text>
-                <CustomImage tintColor={colors.palette.black} resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDown} />
+                <CustomImage tintColor={isDark ? colors.palette.white : colors.palette.black} resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDown} />
             </CustomTouchableOpacity>
         </View>
   )

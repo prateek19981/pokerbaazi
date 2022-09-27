@@ -76,7 +76,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
             <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value)} `}
-              <Text style={styles.TargetText} >{translate("personalisedTarget.rcc")}</Text>
+              <Text style={styles.TargetText} >{translate("personalisedTarget.prizeTypes.rcc")}</Text>
             </Text>
           </View>
         )
@@ -85,7 +85,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'contain'} />
             <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value)} `}
-              <Text style={styles.TargetText} >{translate("personalisedTarget.comission")}</Text>
+              <Text style={styles.TargetText} >{translate("personalisedTarget.prizeTypes.commission")}</Text>
             </Text>
           </View>
         )
@@ -94,7 +94,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
             <Text numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value)} `}
-              <Text style={styles.TargetText} >{translate("personalisedTarget.rcb")}</Text>
+              <Text style={styles.TargetText} >{translate("personalisedTarget.prizeTypes.rcb")}</Text>
             </Text>
           </View>
         )

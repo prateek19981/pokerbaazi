@@ -4,7 +4,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.headerColor,
+    backgroundColor: isDark ? colors.palette.black : colors.headerColor,
   } as ViewStyle,
   InnerContainer: {
     margin: 40,

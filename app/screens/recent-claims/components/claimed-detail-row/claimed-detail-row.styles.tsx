@@ -29,12 +29,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Heading: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    marginBottom: 3
+    marginBottom: 3,
+    color: isDark ? colors.palette.white : colors.palette.black
   } as TextStyle,
   Subheading: {
     fontSize: 10,
     fontFamily: fonts.medium,
-    marginBottom: 3
+    marginBottom: 3,
+    color: isDark ? colors.palette.white : colors.palette.black
   } as TextStyle,
   Date: {
     color: colors.palette.greyBDB,
@@ -59,7 +61,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Commission: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.white : colors.palette.black00,
     marginVertical: 3
   } as TextStyle,
   PopUpContainer: {

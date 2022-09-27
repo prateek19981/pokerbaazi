@@ -23,43 +23,41 @@ type TargetDetailsProps = {
 }
 
 export const TargetDetails = observer((props: TargetDetailsProps) => {
-    const { targetId = 0 } = props.route.params
+  const { targetId = 0 } = props.route.params
 
-    const [milestoneHeight, setMilestoneHeight] = useState(0)
-    const [lastMilestoneHeight, setLastMilestoneHeight] = useState(0)
+  const [milestoneHeight, setMilestoneHeight] = useState(0)
+  const [lastMilestoneHeight, setLastMilestoneHeight] = useState(0)
 
-    const navigation = useNavigation()
-    const store = useStores()
+  const navigation = useNavigation()
+  const store = useStores()
 
-    const { fetchTargetDetails, targetDetails = {}, isLoadingTargetDetails = false, milestoneDetails = [], isTargetClaimModalVisible, claimTargetMilestone } = store.PersonalisedTargetStore
-    const { avatarImage } = store.AuthStore
-    const { toDate = '', totalCoinsConsumed = 0, totalCoinsEarned = 0, isExpired = '', totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
+  const { fetchTargetDetails, targetDetails = {}, isLoadingTargetDetails = false, milestoneDetails = [], isTargetClaimModalVisible, claimTargetMilestone } = store.PersonalisedTargetStore
+  const { avatarImage } = store.AuthStore
+  const { toDate = '', totalCoinsConsumed = 0, totalCoinsEarned = 0, isExpired = '', totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
 
-    const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
+  const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
 
-    useEffect(() => {
-        if (targetId) {
-            fetchTargetDetails(targetId)
-        }
-    }, [targetId])
-
-    const handleOnPress = () => {
-        navigation.navigate('ClaimedDetails', { targetId })
+  useEffect(() => {
+    if (targetId) {
+      fetchTargetDetails(targetId)
     }
+  }, [targetId])
 
-    const claimMilestone = (milestoneId: number) => {
-        store.PersonalisedTargetStore.claimTargetMilestone(milestoneId, targetId)
-    }
+  const handleOnPress = () => {
+    navigation.navigate('ClaimedDetails', { targetId })
+  }
 
+  const claimMilestone = (milestoneId: number) => {
+    store.PersonalisedTargetStore.claimTargetMilestone(milestoneId, targetId)
+  }
 
-    return (
+  return (
         <CustomImageBackground source={images['target_details_bg']} style={styles.ImageBackground}>
             <ScreenHeader containerStyle={styles.Header} title={'Target Details'} />
             {
-                isLoadingTargetDetails ?
-                    <LoadProgress visible={true} />
-                    :
-                    <>
+                isLoadingTargetDetails
+                  ? <LoadProgress visible={true} />
+                  : <>
                         <View style={styles.ExpiringContainer}>
                             <CustomImage source={images['close_circle_icon']} style={styles.CloseIcon} />
                             <Text style={styles.ExpiringText}>
@@ -73,7 +71,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                             <View style={styles.TargetCoinContainer}>
                                 <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
                                 <Text style={styles.TargetText}>
-                                    {addCommasToNumber(fixedToDecimal(eligibleCoins, 2 , true))}
+                                    {addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))}
                                 </Text>
                             </View>
                             <View style={styles.ClaimContainer}>
@@ -136,5 +134,5 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
             }
             {isTargetClaimModalVisible && <TargetClaimModal onConfirm={claimMilestone} />}
         </CustomImageBackground>
-    )
+  )
 })
