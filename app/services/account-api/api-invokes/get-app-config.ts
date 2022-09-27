@@ -8,9 +8,9 @@ export class GetAppConfig implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch app config
    */
-  async invoke(): Promise<DefaultResult> {
+  async invoke(baseUrl): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(`${config.APP_REMOTE_CONFIG.configFileName}`, {
-      baseURL: config.APP_REMOTE_CONFIG.baseUrl,
+      baseURL: baseUrl,
       transformRequest: this.transformRequest,
       extras: {
         timeout: config.APP_REMOTE_CONFIG.timeout

@@ -264,7 +264,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
 
             {HeaderComponent}
-            <ClevertapNativeDisplay/>
+            {!Device.isRelease && <ClevertapNativeDisplay />}
             {HomeScreenComponent}
 
             {Device.isFull ? <PaymentFailedNudge /> : null}
