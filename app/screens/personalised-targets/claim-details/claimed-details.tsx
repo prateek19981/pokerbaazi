@@ -79,7 +79,7 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
     <View style={styles.Container}>
       <ScreenHeader
         containerStyle={styles.HeaderContainer}
-        title={'Claimed Details'}
+        title={translate('personalisedTarget.coinsLedger')}
         titleColor={colors.headerTitleColor}
       />
       <View style={styles.InnerContainer}>

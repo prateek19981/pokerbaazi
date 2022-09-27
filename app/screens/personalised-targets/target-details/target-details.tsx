@@ -41,7 +41,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
         if (targetId) {
             fetchTargetDetails(targetId)
         }
-    }, [targetId])    
+    }, [targetId])
 
     const handleOnPress = () => {
         navigation.navigate('ClaimedDetails', { targetId })
@@ -120,7 +120,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                             <View>
                                 <CustomTouchableOpacity onPress={handleOnPress} style={styles.ViewDetailsButton}>
                                     <Text style={styles.ViewDetailsText}>
-                                        {translate('personalisedTarget.viewDetails')}
+                                        {translate('personalisedTarget.coinsLedger')}
                                     </Text>
                                     <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ViewDetailsIcon} />
                                 </CustomTouchableOpacity>
