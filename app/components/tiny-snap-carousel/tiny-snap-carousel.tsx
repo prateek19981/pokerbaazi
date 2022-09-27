@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useRef, useState } from 'react'
+import React, { memo, useRef, useState } from 'react'
 import { View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -30,9 +30,9 @@ const LEADERBOARD_TYPE = [
 ]
 
 const LeaderboardView = (props: any) => {
-  const { styles, itemType } = props
+  const { styles, itemType, height } = props
   return (
-    <View style={styles.LeaderboardView}>
+    <View style={[styles.LeaderboardView, { height }]}>
       <LeaderboardDailyWinningsCashList leaderboardType={itemType}/>
     </View>
   )
@@ -56,7 +56,7 @@ const TinySnapCarouselComponent: React.FunctionComponent<TinySnapCarouselProps> 
 
   const {
     tournamentBanners,
-    height = 70,
+    height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
     from = "",
@@ -64,6 +64,8 @@ const TinySnapCarouselComponent: React.FunctionComponent<TinySnapCarouselProps> 
     showHowToPlay = false,
     autoplay = false
   } = props
+
+  const itemHeight = height || (width / 5)
 
   let banners = tournamentBanners
   const { leaderboardConfig } = store.AppStaticConfigStore
@@ -92,10 +94,10 @@ const TinySnapCarouselComponent: React.FunctionComponent<TinySnapCarouselProps> 
     }
 
     if (LEADERBOARD_TYPE.includes(item?.itemType)) {
-      return <LeaderboardView styles={styles} itemType={item?.itemType}/>
+      return <LeaderboardView styles={styles} itemType={item?.itemType} height={itemHeight}/>
     }
 
-    return <Banner styles={styles} onItemPress={onItemPress} imageUri={item?.imageUri} height={height} width={width} />
+    return <Banner styles={styles} onItemPress={onItemPress} imageUri={item?.imageUri} height={itemHeight} width={width} />
   }).current
 
   if (banners?.length) {
