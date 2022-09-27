@@ -11,11 +11,9 @@ export const ClevertapNativeDisplay = () => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const [nativeKV, setNativeKV] = useState('{}')
-  console.log('Component called')
 
   const getNativeDisplayData = async () => {
     const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
-    console.log('On mount', response)
     setNativeKV(JSON.stringify(response?.custom_kv))
   }
 
@@ -23,7 +21,9 @@ export const ClevertapNativeDisplay = () => {
     getNativeDisplayData()
   }, [])
 
-  return <CustomTouchableOpacity onPress={getNativeDisplayData}>
-    <CustomText style={styles.HeaderText}>{`Native text: ${nativeKV} `}</CustomText>
-  </CustomTouchableOpacity>
+  return (
+    <CustomTouchableOpacity onPress={getNativeDisplayData}>
+      <CustomText style={styles.HeaderText}>{`Native text: ${nativeKV || 'NOT FOUND'} `}</CustomText>
+    </CustomTouchableOpacity>
+  )
 }

@@ -7,10 +7,11 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
 
+import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
 import com.baazigames.pokerbaazi.nativemodules.config.BuildConfigPackage;
+import com.baazigames.pokerbaazi.nativemodules.ctnativedisplay.CTNativeDisplayPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification;
-import com.baazigames.pokerbaazi.nativemodules.detector.DetectorPackage;
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage;
 import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
@@ -30,8 +31,6 @@ import com.facebook.react.config.ReactFeatureFlags;
 import com.facebook.react.modules.i18nmanager.I18nUtil;
 import com.facebook.soloader.SoLoader;
 import com.microsoft.codepush.react.CodePush;
-import com.baazigames.pokerbaazi.nativemodules.ctnativedisplay.CTNativeDisplayPackage;
-import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
 
 import org.json.JSONObject;
 
@@ -65,7 +64,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
 
         packages.add(new BuildConfigPackage());
         packages.add(new UtilsPackage());
-        packages.add(new DetectorPackage());
         packages.add(new CTNotificationPackage());
         packages.add(new ShieldPackage());
         packages.add(new TruecallerAuthPackage());

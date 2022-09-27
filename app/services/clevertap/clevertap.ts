@@ -28,7 +28,8 @@ export const CleverTap: any = {
 export const CleverTapNativeDisplayService = {
   getClevertapDisplayUnits: async() => {
     const response = await NativeModules.CTNativeDisplay?.getCTDisplayUnits()
-    if (response.payload) {
+    console.log('Response CleverTapNativeDisplay', response)
+    if (response?.payload) {
       return JSON.parse(response.payload)
     } else {
       return { error: response?.error, data: '' }

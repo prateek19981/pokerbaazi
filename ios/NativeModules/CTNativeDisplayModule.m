@@ -1,17 +1,11 @@
-//
-//  CTNativeDisplayModule.m
-//  PokerBaazi
-//
-//  Created by Pradeep Dan Charan on 25/08/22.
-//
-
 #import "CTNativeDisplayModule.h"
 #import <CleverTap.h>
 #import <CleverTap+DisplayUnit.h>
 
 
-@implementation CTNativeDisplayModule
-RCT_EXPORT_MODULE();
+@implementation CTNativeDisplay
+
+RCT_EXPORT_MODULE(CTNativeDisplay);
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -40,6 +34,10 @@ RCT_EXPORT_METHOD(getCTDisplayUnits:(RCTPromiseResolveBlock) resolve reject: (RC
   resolve(data);
 }
 
-
+//
+// + (BOOL)requiresMainQueueSetup
+// {
+//   return NO;
+// }
 
 @end

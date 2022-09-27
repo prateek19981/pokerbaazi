@@ -1,4 +1,3 @@
-import { NativeModules } from 'react-native'
 import { CleverTap } from '../../services/clevertap'
 import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
@@ -20,13 +19,6 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   CleverTap.getCleverTapID((error, cleverTapId) => {
     !error && setFireBaseUserProperty('ct_objectId', String(cleverTapId))
   })
-
-  console.log('Sign in data: ', onBoardData)
-  console.log(NativeModules.CTNativeDisplayModule)
-  const data = await NativeModules.CTNativeDisplayModule.getCTDisplayUnits()
-  console.log('Native data is: ', data)
-  console.log(data, 'Not hello')
-
 }
 
 export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true) => {
