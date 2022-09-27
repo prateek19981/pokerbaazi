@@ -445,7 +445,6 @@ export const NewTableAnimationStory = () => {
         ...user,
         cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
       }))
-
       await blocks.dealCards.current.dealCards(animation, user, 0)
       await blocks.dealCards.current.openCards(animation, user, 0)
     }

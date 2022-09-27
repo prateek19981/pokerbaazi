@@ -381,35 +381,17 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, onFinished) => {
-
-      // console.log('  openCards/userSeats: ', userSeats, userCurrentSeatId)
-
-      const openSeats = userSeats.reduce((total, info) => {
-        const length = info.cards.filter(card => card !== 'CB').length
-        return !length ? total : total.concat({ cards: info.cards, seatId: info.seatId })
-      }, [])
-
-      // console.log('  openCards/openSeats: ', openSeats, !openSeats.length ? '===== RETURN' : 'opening...')
-
-      if (!openSeats.length) return
-
       const duration = DURATION.DEAL_CARDS_OPEN + DURATION.DEAL_CARDS_OPEN
 
-      openSeats.forEach(info => {
-
+      await Promise.all(userSeats.map(async info => {
         const seat = seatValues[info.seatId]
+        const cards = info.cards.filter((card) => (card !== 'CB'))
 
-        if (seat.open.value) return
+        if (cards.length <= 0 || seat.open.value) return
 
-        if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) {
-          seat.isUserCurrent.value = 1
-        }
+        if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) seat.isUserCurrent.value = 1
 
-        // seat.open.value = 0
-        seat.visible.value = 1
-
-        info.cards.forEach((card, index) => {
-
+        const update = () => info.cards.forEach((card, index) => {
           const cardId = info.seatId + index * points.numberOfSeats
           const cardRef = cardRefs.current[cardId]
           const point = points.seats[info.seatId]
@@ -421,41 +403,24 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             points.seatShiftTimeline,
             points.spreadingTimeline,
           )
-
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
+          cardRef.setCard(card)
         })
-      })
 
-      const end = () => onFinished && onFinished()
+        seat.visible.value = 1
 
-      const update = () => {
-        openSeats.forEach(info => {
-          info.cards.forEach((card, index) => {
-            const cardId = info.seatId + index * points.numberOfSeats
-            const cardRef = cardRefs.current[cardId]
-            cardRef.setCard(card)
-          })
-        })
-      }
-
-      if (animate) {
-
-        await Promise.all(openSeats.map(async (info) => {
-          const seat = seatValues[info.seatId]
-          if (seat.open.value) return null
+        if (animate) {
           await animateTiming(seat.open, 0.5, { duration }, update)
-          await animateTiming(seat.open, 1, { duration }, end)
-        }))
+          await animateTiming(seat.open, 1, { duration })
+          return null
+        }
 
-      } else {
         update()
-        openSeats.forEach((info) => {
-          const seat = seatValues[info.seatId]
-          if (seat.open.value) return null
-          seat.open.value = 1
-        })
-        end()
-      }
+
+        seat.open.value = 1
+      }))
+
+      onFinished && onFinished()
 
     },
 
