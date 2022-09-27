@@ -82,9 +82,7 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const setReserveTimer = useRef((value) => {
-      if (value || value === 0) {
-        buyInData.reserveTimer = value
-      }
+      buyInData.reserveTimer = value
     }).current
 
     const setReserveSeatMessage = useRef((msg) => {
@@ -527,7 +525,6 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
 
     buyInModalRef.current?.setReserveSeatMessage(reserveSeatMessage || '')
-    buyInModalRef.current?.setReserveTimer(reserveSeatTimer)
 
     if (reserveSeatTimer) {
       buyInModalRef.current?.setMinBuyInRef(roundedMinBuyIn)
@@ -553,6 +550,11 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
   const updateBuyInData = (data) => {
     const { reserveSeatTimer, reserveSeatMessage, reservedSeatId } = data
+
+    /* We need to set reserve timer in both cases to handle the case
+    ** where both users click 'take seat' button simultaneously
+    */
+    buyInModalRef.current?.setReserveTimer(reserveSeatTimer || 0)
     if ((reserveSeatTimer || reserveSeatMessage) && reservedSeatId >= 0) {
       vibrate()
       joinGameInPressed.current = false
