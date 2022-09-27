@@ -179,7 +179,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
 
   const amountProps = useAnimatedProps(() => {
     return {
-      text: `${Number(amountValue.value).toFixed(2).replace(/\.00$/, "")} `
+      text: `${amountValue.value} `
     } as any
   }, [])
 
@@ -300,7 +300,11 @@ interface Seat {
 export interface BlockBankChipsRef {
   winChips: (animate: boolean, seats: Seat[], isRITWinner?: boolean) => Promise<void>
   collectChips: (animate: boolean, seats: { seatId: number}[]) => Promise<void>
-  updatePotsAmounts: (animate: boolean, amounts: { potsRit: Array<number | string>; pots: Array<number | string> }) => Promise<void>
+  updatePotsAmounts: (
+    animate: boolean,
+    amounts: { potsRit: Array<number | string>; pots: Array<number | string> },
+    normalize: (value: string | number) => string
+  ) => Promise<void>
   updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => void
   reset: (animate: boolean) => Promise<void>
   isWait: () => Promise<void>
@@ -466,7 +470,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       }))
     },
 
-    updatePotsAmounts: async (animate = true, potsInfo) => {
+    updatePotsAmounts: async (animate = true, potsInfo, normalize) => {
       const { pots = [], potsRit = [] } = potsInfo || {}
 
       const amounts = []
@@ -478,7 +482,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
       potChips.forEach(async (chip, chipId) => {
         const isRowFirst = chip.row === 0
-        const amount = isRowFirst ? total[chip.section][chip.column] : amounts[chipId]
+        let amount = isRowFirst ? total[chip.section][chip.column] : amounts[chipId]
 
         if (!amount) {
           if (!chip.getVisibility()) return null
@@ -504,6 +508,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
         const chipLength = chip.section ? potsRit.length : pots.length
         const type = getChipType(chipLength < 2 ? 1 : chipId)
+
+        amount = normalize(amount)
 
         const chipOffsetX = COLUMN_GRID[chipLength < 3 ? (chipLength - 1) : 2][chip.column]
         const chipRitOffsetY = (BET_CHIP_HEIGHT + MARGIN_VERTICAL) - (chip.section * (BET_CHIP_HEIGHT + MARGIN_VERTICAL))

@@ -957,10 +957,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-move-chips-update-pot-amounts') {
         potsRef.current = params.gamePots ? [...params.gamePots] : []
         potsRitRef.current = params.gamePotsRit ? [...params.gamePotsRit] : []
-        const pots = params.gamePots ? [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)) : []
-        const potsRit = params.gamePotsRit ? [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)) : []
+        const pots = params.gamePots ? [...params.gamePots] : []
+        const potsRit = params.gamePotsRit ? [...params.gamePotsRit] : []
 
-        blocks.bankChips?.current?.updatePotsAmounts(shouldAnimate, { pots, potsRit })
+        blocks.bankChips?.current?.updatePotsAmounts(shouldAnimate, { pots, potsRit }, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney))
+
       } else if (event === 'table-move-chips-update-total-pot-amount') {
         const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
         const hideTotalPot = params.gameTotalPotAmount === 0
