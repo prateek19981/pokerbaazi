@@ -5,10 +5,16 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.clevertap.android.sdk.*;
 import com.clevertap.android.sdk.CleverTapAPI;
+import com.clevertap.android.sdk.pushnotification.PushConstants;
+import com.clevertap.android.sdk.pushnotification.PushNotificationHandler;
+import com.clevertap.android.sdk.interfaces.NotificationHandler;
+import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
@@ -66,7 +72,11 @@ public class MainActivity extends ReactActivity {
 
     }
 
-    CleverTapAPI.getDefaultInstance(getApplicationContext());
+    CleverTapAPI cleverTapAPI = CleverTapAPI.getDefaultInstance(getApplicationContext());
+    cleverTapAPI.setNotificationHandler(new PushTemplateNotificationHandler());
+    CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.DEBUG);
+    CleverTapAPI.enableXiaomiPushOn(PushConstants.ALL_DEVICES);
+
     hideNavigationBar();
     enableNotch();
   }

@@ -151,9 +151,8 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader showBackButton={false}
-        containerStyle={styles.ScreenHeader}
         backButtonColor={colors.palette.black}
-        barStyle={'dark-content'} />
+      />
       {
         isQuizSubmitted
           ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>

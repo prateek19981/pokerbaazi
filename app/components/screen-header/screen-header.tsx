@@ -4,7 +4,7 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
@@ -31,7 +31,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     onUserAvatarPress,
     backButtonColor = palette.white,
     titleColor = palette.white,
-    barStyle = 'light-content',
+    barStyle = Device.isSchool ? 'dark-content' : 'light-content',
     isModal = false
   } = props
 
@@ -39,6 +39,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const store = useStores()
   const { userNickname, totalPlayers } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
+  const { homeScreenBanner } = store.AppBannersStore
 
   const { zoomOnlinePlayers } = store.HomeCashGamesGroupsStore
 
@@ -88,7 +89,8 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const onPressJoinVip = async () => {
     const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` }, true)
+    trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
     store.AppBannersStore.showBanner(true)
   }
 
@@ -98,9 +100,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
         <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
         {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
-      <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}>
-        <CustomImage resizeMode={'contain'} style={styles.VipImage} source={images['image_free_join_vip']}/>
-      </CustomTouchableOpacity>
+      {Device.isAndroid && <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}>
+        <CustomImage resizeMode={'contain'} style={styles.VipImage} source={images['image_free_join_vip']} />
+      </CustomTouchableOpacity>}
     </View>
   )
 

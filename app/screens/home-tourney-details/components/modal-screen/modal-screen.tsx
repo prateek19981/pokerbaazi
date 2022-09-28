@@ -2,7 +2,14 @@ import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from '
 import { ActivityIndicator, View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  images,
+  TRACK_EVENTS,
+  trackCustomBranchEvent,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -88,7 +95,8 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
     )
     const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
     if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
-      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore, {}, true)
+      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
     }
     hide()
     setLoading(false)

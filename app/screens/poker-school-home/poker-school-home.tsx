@@ -645,9 +645,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         rightComponent={getRightComponent()}
         centerComponent={<></>}
         avatarImage={avatarImage}
-        containerStyle={styles.HeaderContainer}
         leftContainerStyle={styles.LeftContainerLarge}
-        barStyle={'dark-content'}
       />
       {
         isLoading
