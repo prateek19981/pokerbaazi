@@ -120,8 +120,8 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
   }).current
 
   const onConfirmDate = useRef((date) => {
+    updateValue('date', date, activeDatePicker.current)
     hideDatePicker()
-    updateValue('date', [activeDatePicker.current], date)
   }).current
 
   const renderSecondFilterSection = () => {
@@ -130,18 +130,18 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
 
       <Text style={styles.DateFromText}>From</Text>
       <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.START_DATE)}>
-        <Text style={styles.DateText}>{formatDate(filter.startDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+        <Text style={styles.DateText}>{formatDate(form.startDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
         <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
       </CustomTouchableOpacity>
 
       <Text style={styles.DateToText}>To</Text>
       <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.END_DATE)}>
-        <Text style={styles.DateText}>{formatDate(filter.endDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+        <Text style={styles.DateText}>{formatDate(form.endDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
         <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
       </CustomTouchableOpacity>
 
       <RNDateTimePickerModal
-        date={new Date(filter[datePickerVisible])}
+        date={new Date(form[datePickerVisible])}
         customCancelButtonIOS={() => null}
         pickerContainerStyleIOS={styles.PickerContainer}
         modalStyleIOS={styles.PickerModal}

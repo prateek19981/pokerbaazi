@@ -90,7 +90,7 @@ export const PersonalisedTargetModel = types
       if (!areFiltersUnchanged || self.totalClaims > CLAIMS_LIMIT * (pageNum + 1) || pageNum === CLAIMS_INITIAL_PAGE_NUM) {
         try {
           const { startDate, endDate, prizeTypeRCC, prizeTypeRCB, prizeTypeCommission, prizeTypeTicket } = filters
-          self.recentClaimsFilters = { ...filters }
+          self.recentClaimsFilters = { ...self.recentClaimsFilters, ...filters }
           self.isLoadingRecentClaims = true
           const params = [
             { key: 'offset', value: pageNum || 0 },
