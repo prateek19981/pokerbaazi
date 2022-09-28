@@ -7,6 +7,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
 
+import com.clevertap.android.sdk.pushnotification.PushConstants;
 import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
 import com.baazigames.pokerbaazi.nativemodules.config.BuildConfigPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnativedisplay.CTNativeDisplayPackage;
@@ -137,6 +138,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     ReactFeatureFlags.useTurboModules = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
+    CleverTapAPI.enableXiaomiPushOn(PushConstants.ALL_DEVICES);
     CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
     RNBranchModule.setRequestMetadata("$clevertap_attribution_id", CleverTapAPI.getDefaultInstance(this).getCleverTapID());
     RNBranchModule.getAutoInstance(this);
