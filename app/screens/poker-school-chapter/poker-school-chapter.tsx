@@ -67,12 +67,10 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
 
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
+      <ScreenHeader
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
         title={chapterDetails?.chapterId?.length > 0 && chapterDetails.name}
-        barStyle={'dark-content'}
-        backgroundColor={colors.palette.white}
       />
       {
         isLoading

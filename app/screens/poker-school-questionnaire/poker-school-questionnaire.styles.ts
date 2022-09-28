@@ -7,12 +7,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
-  ScreenHeader: {
-    backgroundColor: colors.palette.white,
-    borderBottomColor: colors.palette.grey4E4,
-    borderBottomWidth: 1,
-  } as ViewStyle,
-
   AbsoluteLoader: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 9,

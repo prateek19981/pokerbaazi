@@ -145,12 +145,10 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
+      <ScreenHeader
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
         title={translate(`pokerSchoolStatic.allPracticeQuizzes`)}
-        backgroundColor={colors.palette.white}
-        barStyle={'dark-content'}
       />
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <>{freeQuizzes?.length > 0 &&

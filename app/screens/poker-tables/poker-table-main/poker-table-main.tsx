@@ -61,7 +61,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     const gameState = table?.c?.gameState
     if (gameState?.isTourney) {
       sharedComponents?.componentsRef?.miniTourney?.current &&
-        sharedComponents.componentsRef.miniTourney.current.show(gameState)
+      sharedComponents.componentsRef.miniTourney.current.show(gameState)
     } else {
       sharedComponents?.componentsRef?.stats?.current && sharedComponents.componentsRef.stats.current.show(gameState)
     }

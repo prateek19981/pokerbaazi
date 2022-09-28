@@ -96,7 +96,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   return (
     <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
+      <ScreenHeader
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
         title={translate(`pokerSchoolStatic.course`)}
