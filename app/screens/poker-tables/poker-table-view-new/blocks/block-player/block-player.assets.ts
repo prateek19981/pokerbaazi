@@ -11,7 +11,7 @@ export const blackout = images['image_player_blackout']
 export const background = images['image_player_background']
 
 export const avatars: AvatarMap = {
-  '00': images['image_avatar_0'],
+  // '00': images['image_avatar_0'],
   '01': images['image_avatar_1'],
   '02': images['image_avatar_2'],
   '03': images['image_avatar_3'],
@@ -37,4 +37,10 @@ export const avatars: AvatarMap = {
   '23': images['image_avatar_23'],
   '24': images['image_avatar_24'],
   '25': images['image_avatar_25'],
+  '26': images['image_avatar_26'],
+  '27': images['image_avatar_27'],
+  '28': images['image_avatar_28'],
+  '29': images['image_avatar_29'],
+  '30': images['image_avatar_30'],
+  '31': images['image_avatar_31'],
 }

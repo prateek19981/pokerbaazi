@@ -8,22 +8,23 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated'
 import { CustomFastImage } from '../../../../../components/custom-fast-image'
-import { avatars, AvatarType, background } from './block-player.assets'
+import { avatars, background } from './block-player.assets'
 import { styles } from './block-player.styles'
-import { TOGGLE, RANDOM, animateTiming } from '../common/common'
+import { TOGGLE, animateTiming } from '../common/common'
 import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { SeatButton, SeatButtonRef } from './seat-buttons/seat-buttons'
 import { StatusLabels, StatusLabelsRef, BlockPlayerTurnsBadge } from './status-labels/status-labels'
-import { Device } from '@utils'
+import { Device, images, getAvatarIcon } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { colors } from '@theme'
+import { useStores } from '@models'
 
 export interface BlockPlayerProps {
   username?: string
   balance?: string
-  avatar?: AvatarType
+  avatar?: number
   point: AnimatedPoint
   visibility?: boolean
   style?: StyleProp<ViewStyle>
@@ -37,8 +38,8 @@ export interface BlockPlayerRef {
   setUsername?: (value: string) => void
   getBalance?: () => string
   setBalance?: (value: string) => void
-  getAvatar?: () => AvatarType
-  setAvatar?: (card: AvatarType | typeof RANDOM) => void
+  getAvatar?: () => number
+  setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
   setVisibility?: (animate: boolean, value: boolean) => Promise<void>
   bump: (animate?: boolean) => Promise<void>
@@ -74,9 +75,10 @@ export { BlockPlayerTurnsBadge }
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
   const { style } = props
-  const { username = 'User', balance = '100.00', avatar = '00', point, visibility = false, onPress, seatIndex = -1, duration: DURATION } = props
+  const { username = 'User', balance = '100.00', avatar = 1, point, visibility = false, onPress, seatIndex = -1, duration: DURATION } = props
+  const store = useStores()
 
-  const imageSource = avatars[avatar]
+  const imageSource = images[getAvatarIcon()]
   const imageRef = useRef(null)
 
   const seatRef = useRef<SeatButtonRef>(null)
@@ -91,7 +93,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const badgeValue = useSharedValue(0)
   const badgeColor = useSharedValue(colors.palette.lighterGrey)
 
-  const avatarValueRef = useRef<AvatarType>(avatar as AvatarType)
+  const avatarValueRef = useRef<number>(avatar)
 
   const visibilityValueRef = useRef<boolean>(visibility)
 
@@ -175,15 +177,18 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       return avatarValueRef.current
     },
 
-    setAvatar: (avatar: AvatarType | typeof RANDOM) => {
+    setAvatar: (avatarId: number) => {
       // if (avatar === RANDOM) {
       //   const allAvatars = ALL_AVATARS.filter(item => item !== avatarValueRef.current)
       //   avatar = allAvatars[Math.round(Math.random() * (allAvatars.length - 1))] as AvatarType
       // }
-      const avatarId = `0${avatar}`.slice(-2)
+      // const avatarId = `0${avatar}`.slice(-2)
+
       if (imageRef.current && (avatarId !== avatarValueRef.current)) {
-        avatarValueRef.current = avatarId as AvatarType
-        imageRef.current?.setNativeProps({ source: avatars[avatarId] })
+
+        const source = images[getAvatarIcon(avatarId, store)]
+        avatarValueRef.current = avatarId
+        imageRef.current?.setNativeProps({ source })
       }
     },
 
