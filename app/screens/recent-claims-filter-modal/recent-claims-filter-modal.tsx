@@ -1,19 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CheckBox, CustomAnimatedText, CustomButton, CustomTouchableOpacity, IconHeader, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
+import { CheckBox, CustomAnimatedText, CustomButton, CustomText, CustomTouchableOpacity, IconHeader, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
 import { DATE_FORMAT, Device, formatDate } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 
-import { makeStyles } from './recent-claims-enquiry-filter-modal.styles'
 import { MENU_ITEM_HEIGHT } from '../home-cash-games-filter-modal/home-cash-games-filter-modal.styles'
+import { makeStyles } from './recent-claims-enquiry-filter-modal.styles'
 
-export enum CLAIM_FILTERS {
-  PRIZE_TYPE = 'type',
-  DATE = 'date'
-}
 export enum DATE_FILTERS {
   START_DATE = 'startDate',
   END_DATE = 'endDate'
@@ -128,15 +124,15 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
     return (
       <View style={styles.DateFilterScreenContainer}>
 
-      <Text style={styles.DateFromText}>From</Text>
+      <CustomText style={styles.DateFromText}>From</CustomText>
       <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.START_DATE)}>
-        <Text style={styles.DateText}>{formatDate(form.startDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+        <CustomText style={styles.DateText}>{formatDate(form.startDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
         <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
       </CustomTouchableOpacity>
 
-      <Text style={styles.DateToText}>To</Text>
+      <CustomText style={styles.DateToText}>To</CustomText>
       <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.END_DATE)}>
-        <Text style={styles.DateText}>{formatDate(form.endDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
+        <CustomText style={styles.DateText}>{formatDate(form.endDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
         <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
       </CustomTouchableOpacity>
 
@@ -172,7 +168,7 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
 
   const getRightComponent = () => (
     <CustomTouchableOpacity onPress={onClear}>
-      <Text style={styles.ClearAllButton}>Clear All</Text>
+      <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
   )
 

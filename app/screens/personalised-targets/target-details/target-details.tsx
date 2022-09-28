@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -76,24 +76,24 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
         <>
           <View style={styles.ExpiringContainer}>
             <CustomImage source={images.close_circle_icon} style={styles.CloseIcon} />
-            <Text style={styles.ExpiringText}>
-              Expiring in <Text style={styles.ExpiryText}>{getCountDownTime(toDate)}</Text>
-            </Text>
+            <CustomText style={styles.ExpiringText}>
+              Expiring in <CustomText style={styles.ExpiryText}>{getCountDownTime(toDate)}</CustomText>
+            </CustomText>
           </View>
           <View style={styles.EligibleContainer}>
-            <Text style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</Text>
+            <CustomText style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</CustomText>
             <View style={styles.TargetCoinContainer}>
               <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
-              <Text style={styles.TargetText}>{addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))}</Text>
+              <CustomText style={styles.TargetText}>{addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))}</CustomText>
             </View>
             <View style={styles.ClaimContainer}>
               <View style={styles.PrizeContainer}>
-                <Text style={styles.PrizeText}>{addCommasToNumber(fixedToDecimal(totalClaimedPrizeAmount, 2, true))}</Text>
-                <Text style={styles.PrizeClaimTitle}>{translate('personalisedTarget.prizeClaimed')}</Text>
+                <CustomText style={styles.PrizeText}>{addCommasToNumber(fixedToDecimal(totalClaimedPrizeAmount, 2, true))}</CustomText>
+                <CustomText style={styles.PrizeClaimTitle}>{translate('personalisedTarget.prizeClaimed')}</CustomText>
               </View>
               <View style={styles.TotalClaimContainer}>
-                <Text style={styles.PrizeText}>{totalClaimsCount}</Text>
-                <Text style={styles.PrizeClaimTitle}>{translate('personalisedTarget.totalClaimsDone')}</Text>
+                <CustomText style={styles.PrizeText}>{totalClaimsCount}</CustomText>
+                <CustomText style={styles.PrizeClaimTitle}>{translate('personalisedTarget.totalClaimsDone')}</CustomText>
               </View>
             </View>
           </View>
@@ -121,13 +121,13 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
             </View>
             <View>
               <CustomTouchableOpacity onPress={handleOnPress} style={styles.ViewDetailsButton}>
-                <Text style={styles.ViewDetailsText}>{translate('personalisedTarget.coinsLedger')}</Text>
+                <CustomText style={styles.ViewDetailsText}>{translate('personalisedTarget.coinsLedger')}</CustomText>
                 <CustomImage resizeMode={'contain'} source={images.thin_arrow_down} style={styles.ViewDetailsIcon} />
               </CustomTouchableOpacity>
             </View>
           </ScrollView>
           <CustomTouchableOpacity onPress={null} style={styles.TermsConditionsContainer}>
-            <Text style={styles.TncText}>{translate('auth.termsAndCondition')}</Text>
+            <CustomText style={styles.TncText}>{translate('auth.termsAndCondition')}</CustomText>
             <CustomImage resizeMode={'contain'} source={images.thin_arrow_down} style={styles.TncIcon} />
           </CustomTouchableOpacity>
         </>

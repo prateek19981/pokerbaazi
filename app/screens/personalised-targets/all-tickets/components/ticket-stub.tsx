@@ -1,9 +1,11 @@
 import React from 'react'
-import { View, Text } from 'react-native'
-import { useTheme } from '@theme'
-import { makeStyles } from './ticket-stub.styles'
+import { View } from 'react-native'
+
 import { CustomImage, CustomImageBackground, CustomText } from '@components'
+import { useTheme } from '@theme'
 import { images } from '@utils'
+
+import { makeStyles } from './ticket-stub.styles'
 
 type TicketStubProps = {
   ticketHeader: string,
@@ -24,8 +26,8 @@ export const TicketStub: React.FunctionComponent<TicketStubProps> = (props) => {
         </View>
         <CustomImage source={images['image_dotted_divider']} resizeMode={'contain'} style={styles.DottedDivider} />
         <View style={styles.DateTimeContainer}>
-          <Text style={styles.TicketText}>{ticketTime}</Text>
-          <Text style={styles.DateText}>{ticketDate}</Text>
+          <CustomText style={styles.TicketText}>{ticketTime}</CustomText>
+          <CustomText style={styles.DateText}>{ticketDate}</CustomText>
         </View>
       </CustomImageBackground>
       </View>

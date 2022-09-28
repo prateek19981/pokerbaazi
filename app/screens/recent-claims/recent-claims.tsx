@@ -1,12 +1,11 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, Text, View, RefreshControl } from 'react-native'
+import { FlatList, RefreshControl, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { CleverTap } from '@services'
-import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images } from '@utils'
 import Trophy from './assets/trophy.svg'
 import { makeStyles } from './recent-claims.styles'
 import { translate } from '@translate'
@@ -14,21 +13,23 @@ import { ClaimedDetailItem } from './components/claimed-detail-row/claimed-detai
 import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT } from '@constants'
 import { RecentClaimsFilterModal } from '../recent-claims-filter-modal'
 
-interface RecentClaimsProps
- {}
+interface RecentClaimsProps {}
 
 export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
-  const { recentClaims, isLoadingRecentClaims, fetchRecentClaims, totalClaims, clearClaimsFilters, recentClaimsFiltersEdited } = store.PersonalisedTargetStore
+
+  const { recentClaims, isLoadingRecentClaims, totalClaims, clearClaimsFilters, recentClaimsFiltersEdited } = store.PersonalisedTargetStore
+
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(CLAIMS_INITIAL_PAGE_NUM)
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
   const [showAllFilters, setShowAllFilters] = useState(false)
 
   useEffect(() => {
-    fetchRecentClaims(recentClaimsFiltersEdited, CLAIMS_INITIAL_PAGE_NUM)
+    store.PersonalisedTargetStore.fetchRecentClaims(recentClaimsFiltersEdited, CLAIMS_INITIAL_PAGE_NUM)
     return () => {
       clearClaimsFilters()
     }
@@ -44,9 +45,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
     if (pageRefresh) {
       setPageToInitialNum()
       ;(async () => {
-        await fetchRecentClaims(recentClaimsFiltersEdited,
-          CLAIMS_INITIAL_PAGE_NUM
-        )
+        await store.PersonalisedTargetStore.fetchRecentClaims(recentClaimsFiltersEdited, CLAIMS_INITIAL_PAGE_NUM)
         setPageRefresh(false)
       })()
     }
@@ -67,32 +66,28 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
   const onEndReached = async () => {
     if (isRefreshingFromBottom || totalClaims <= CLAIMS_LIMIT * (pageNum + 1)) return
     setIsRefreshingFromBottom(true)
-    await fetchRecentClaims(recentClaimsFiltersEdited,
-      pageNum + 1
-    )
+    await store.PersonalisedTargetStore.fetchRecentClaims(recentClaimsFiltersEdited, pageNum + 1)
     setIsRefreshingFromBottom(false)
     setPageNum(pageNum + 1)
   }
 
-  const renderItem = useRef(({ item }) => {
-    return (
-      <ClaimedDetailItem {...item} />
-    )
-  }).current
+  const renderItem = useRef(({ item }) => <ClaimedDetailItem {...item} />).current
 
   const ListHeader = () => {
-    return <>
-    <View style={styles.Header}>
-    <View style={styles.LeftContainer}>
-      <Trophy width={12} height={13} />
-      <Text style={styles.Heading}>Completed Target</Text>
-    </View>
-    <View style={styles.RightContainer}>
-      <CustomImage source={images['image_money']} style={styles.ImageIcon} />
-      <Text style={styles.Heading}>Prize</Text>
-    </View>
-    </View>
-    </>
+    return (
+      <>
+        <View style={styles.Header}>
+        <View style={styles.LeftContainer}>
+          <Trophy width={12} height={13} />
+          <CustomText style={styles.Heading}>Completed Target</CustomText>
+        </View>
+        <View style={styles.RightContainer}>
+          <CustomImage source={images['image_money']} style={styles.ImageIcon} />
+          <CustomText style={styles.Heading}>Prize</CustomText>
+        </View>
+        </View>
+      </>
+    )
   }
 
   return (
@@ -106,9 +101,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
       <View style={styles.InnerContainer}>
         <CustomTouchableOpacity onPress={onViewAllFiltersPress} style={styles.FilterIconContainer}>
             <CustomImage source={images['filter_icon']} tintColor={ colors.palette.greyA6A } style={styles.FilterIcon} resizeMode={'contain'} />
-            <Text style={styles.FilterText}>
-              Filter
-            </Text>
+            <CustomText style={styles.FilterText}>Filter</CustomText>
           </CustomTouchableOpacity>
           {
             isLoadingRecentClaims && recentClaims?.length === 0

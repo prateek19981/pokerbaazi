@@ -1,9 +1,9 @@
-import React, { useRef, useState, useEffect } from 'react'
-import { FlatList, View, Text, RefreshControl } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { FlatList, RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { images } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -38,19 +38,20 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     totalWinningAmount = 0,
     isLoadingUserTargetSummary = false,
     recentClaims: list = [],
-    fetchRecentClaims,
     recentClaimsFiltersEdited,
   } = store.PersonalisedTargetStore
 
   const [isRefreshing, setRefreshing] = useState(false)
 
   const getSummaryData = () => {
-    fetchRecentClaims(recentClaimsFiltersEdited)
+    store.PersonalisedTargetStore.fetchRecentClaims(recentClaimsFiltersEdited)
     store.PersonalisedTargetStore.fetchUserTargetSummary()
   }
 
+  const handleViewAllClaimPress = useRef(() => navigation.navigate('RecentClaims')).current
+
   useEffect(() => {
-    fetchRecentClaims(recentClaimsFiltersEdited)
+    store.PersonalisedTargetStore.fetchRecentClaims(recentClaimsFiltersEdited)
   }, [recentClaimsFiltersEdited])
 
   useEffect(() => {
@@ -78,8 +79,8 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
       <View style={styles.EmptyItemContainer}>
         <CustomImage source={images['no_claim_icon']} resizeMode={'contain'} style={styles.EmptyImage} />
         <View style={styles.TextContainer}>
-          <Text style={styles.Heading}>{translate('personalisedTarget.noClaimsText')}</Text>
-          <Text style={styles.SubHeading}>{translate('personalisedTarget.completedTargetShowMsg')}</Text>
+          <CustomText style={styles.Heading}>{translate('personalisedTarget.noClaimsText')}</CustomText>
+          <CustomText style={styles.SubHeading}>{translate('personalisedTarget.completedTargetShowMsg')}</CustomText>
         </View>
       </View>
     )
@@ -87,17 +88,15 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
 
   const ViewExpiredTargets = () => (
     <CustomTouchableOpacity onPress={handleViewExpiredTargets} style={styles.ViewExpiredTargetsButton}>
-      <Text style={styles.ViewExpiredTargetText}>{translate('personalisedTarget.viewExpiredTargets')}</Text>
+      <CustomText style={styles.ViewExpiredTargetText}>{translate('personalisedTarget.viewExpiredTargets')}</CustomText>
       <CustomImage tintColor={colors.palette.white} resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDown} />
     </CustomTouchableOpacity>
   )
 
-  const handleViewAllClaimPress = useRef(() => navigation.navigate('RecentClaims')).current
-
   const ViewAllClaims = () => (
     <View style={styles.ViewClaimContainer}>
       <CustomTouchableOpacity onPress={handleViewAllClaimPress} style={styles.ViewClaimButton}>
-        <Text style={styles.ViewClaimText}>{translate('personalisedTarget.viewAllClaims')}</Text>
+        <CustomText style={styles.ViewClaimText}>{translate('personalisedTarget.viewAllClaims')}</CustomText>
         <CustomImage
           tintColor={isDark ? colors.palette.white : colors.palette.black}
           resizeMode={'contain'}
@@ -163,8 +162,6 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
         return <RecentClaimItem item={item} />
     }
   }
-
-  console.log('temp---->  ', tempData)
 
   const onRefresh = async () => {
     setRefreshing(true)

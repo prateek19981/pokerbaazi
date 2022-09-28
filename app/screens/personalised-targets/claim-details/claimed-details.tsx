@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { FlatList, RefreshControl, Text, View } from 'react-native'
+import { FlatList, RefreshControl, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomText, LoadProgress, ScreenHeader } from '@components'
 import { DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -14,7 +14,7 @@ import { DetailItem } from './components/details-item'
 import { makeStyles } from './claimed-details.styles'
 
 interface ClaimDetailsProps {
-  route: {params: {targetId: number | string}}
+  route: { params: { targetId: number | string } }
 }
 
 export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((props) => {
@@ -61,11 +61,13 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   }, [targetId])
 
   const ErrorView = () => {
-    return <View style={styles.ErrorContainer}>
-      <CustomImage resizeMode={'contain'} style={styles.LottieView} source={images['no_claimed_details']} />
-      <Text style={styles.ErrorDetail}>{translate(`emptyStateMessages.noClaimedTitle`)}</Text>
-      <Text style={styles.ErrorInfo}>{translate(`emptyStateMessages.noClaimedDetails`)}</Text>
-    </View>
+    return (
+      <View style={styles.ErrorContainer}>
+        <CustomImage resizeMode={'contain'} style={styles.LottieView} source={images['no_claimed_details']} />
+        <CustomText style={styles.ErrorDetail}>{translate(`emptyStateMessages.noClaimedTitle`)}</CustomText>
+        <CustomText style={styles.ErrorInfo}>{translate(`emptyStateMessages.noClaimedDetails`)}</CustomText>
+      </View>
+    )
   }
 
   const renderItem = ({ item, index }) => {

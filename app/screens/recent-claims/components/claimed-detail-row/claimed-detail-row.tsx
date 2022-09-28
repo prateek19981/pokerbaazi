@@ -1,15 +1,17 @@
 import React, { memo } from 'react'
-import { Text, View } from 'react-native'
-
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, getFormattedDateInUTC, images, TextInput } from '@utils'
-
-import { makeStyles } from './claimed-detail-row.styles'
-import { useTheme } from '@theme'
-import { CustomImage, CustomTouchableOpacity } from '@components'
-import { DIALOG_STATE } from '@constants'
-import { useStores } from '@models'
+import { View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUTC, images } from '@utils'
+
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { useTheme } from '@theme'
+import { DIALOG_STATE } from '@constants'
+import { useStores } from '@models'
+
+import { makeStyles } from './claimed-detail-row.styles'
+
+// FIXME - WHY TEXT-INPUT IS USED IN THIS COMPONENT
 export interface ClaimedDetailRowProps {
   claimDate: string,
   coins: string,
@@ -32,20 +34,20 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
 
   const renderPopUp = () => {
     return <View style={styles.PopUpContainer}>
-      <Text style={styles.TourneyName}>{tournament}</Text>
+      <CustomText style={styles.TourneyName}>{tournament}</CustomText>
       <View style={styles.DateContainer}>
-      <Text style={styles.TourneyDate}>{formatDate(tournamentStartDate, DATE_FORMAT.DD_MMM_YYYY)}</Text>
+      <CustomText style={styles.TourneyDate}>{formatDate(tournamentStartDate, DATE_FORMAT.DD_MMM_YYYY)}</CustomText>
       <LinearGradient
           colors={gradient}
           style={styles.Gradient}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}
         >
-          <Text style={styles.TourneyTime}>
+          <CustomText style={styles.TourneyTime}>
           {getFormattedDateInUTC(tournamentStartDate, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
-          </Text>
+          </CustomText>
         </LinearGradient>
-        {/* <Text style={styles.TourneyTime}>{formatDate(tournamentStartDate, DATE_FORMAT.HH)}:{formatDate(tournamentStartDate, DATE_FORMAT.MM)}</Text> */}
+        {/* <CustomText style={styles.TourneyTime}>{formatDate(tournamentStartDate, DATE_FORMAT.HH)}:{formatDate(tournamentStartDate, DATE_FORMAT.MM)}</Text> */}
       </View>
     </View>
   }
@@ -68,21 +70,21 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
   return (
     <View style={styles.Container}>
     <View style={styles.LeftContainer}>
-      <Text style={styles.Heading}>{targetName}</Text>
-      <Text style={styles.Subheading}>{convertNumberToCommasKLC(coins)} coins + {hands} Hands</Text>
-      <Text style={styles.Date}>{formatDate(claimDate, DATE_FORMAT.Do_MMM + ' ' + DATE_FORMAT.YYYY)}</Text>
+      <CustomText style={styles.Heading}>{targetName}</CustomText>
+      <CustomText style={styles.Subheading}>{convertNumberToCommasKLC(coins)} coins + {hands} Hands</CustomText>
+      <CustomText style={styles.Date}>{formatDate(claimDate, DATE_FORMAT.Do_MMM + ' ' + DATE_FORMAT.YYYY)}</CustomText>
     </View>
     <View style={{ ...styles.RightContainer, ...styling }}>
       {tournament && <View style={styles.Tournament}>
-        <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={'TOURNAMENT TICKET'} placeholderTextColor={'black'} selectionColor={'black'} />
+        <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={'TOURNAMENT TICKET'} placeholderTextColor={'black'} selectionColor={'black'} />
         <CustomTouchableOpacity onPress={onPress}>
-        <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+          <CustomImage style={styles.InfoIcon} source={images['image_info']} />
         </CustomTouchableOpacity>
       </View>
       }
-      { commission && <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(commission)} COMMISSION`}/>}
-      { rcc && <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcc)} RCC`}/>}
-      { rcb && <TextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcb)} RCB`}/>}
+      { commission && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(commission)} COMMISSION`}/>}
+      { rcc && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcc)} RCC`}/>}
+      { rcb && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcb)} RCB`}/>}
     </View>
     </View>
   )
