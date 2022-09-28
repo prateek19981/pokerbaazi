@@ -116,6 +116,7 @@ export const API_PATH = {
   USER_SIGNIN_TRUECALLER: '/oauth/user/signin/truecaller',
   IS_USERNAME_AVAILABLE: '/user/is-username-available',
   POST_SIGNUP_BONUS_CODE: '/user/post-signup-bonus',
+  USER_DISPLAY_SEGMENTS: '/user/display/segments',
   ACTIVE_LEADERBOARDS: '/v2/leaderboard/user/active-lobby-lb',
 
   /* Uses game api endpoint */

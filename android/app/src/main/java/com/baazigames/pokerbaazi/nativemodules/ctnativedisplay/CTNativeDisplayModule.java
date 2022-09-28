@@ -24,8 +24,6 @@ public class CTNativeDisplayModule extends ReactContextBaseJavaModule implements
     Objects.requireNonNull(CleverTapAPI.getDefaultInstance(reactContext)).setDisplayUnitListener(this);
   }
   @NonNull
-  @Override
-  public String getName() {return "CTNativeDisplay";}
   // Override for Clevertap display units
   @Override
   public void onDisplayUnitsLoaded(ArrayList<CleverTapDisplayUnit> units) {
@@ -55,5 +53,10 @@ public class CTNativeDisplayModule extends ReactContextBaseJavaModule implements
     catch (Exception e){
       promise.reject("Error occurred while fetching display units", e);
     }
+  }
+
+  @Override
+  public String getName() {
+    return "CTNativeDisplay";
   }
 }

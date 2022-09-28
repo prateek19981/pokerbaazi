@@ -99,9 +99,9 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   const closeTutorial = useRef((isSkipping) => {
     if (isSkipping) {
       const eventData = { screenNumber: currentImageIndexRef.current }
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData, true)
     } else {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED, store.AuthStore, true)
     }
     navigation.goBack()
   }).current
@@ -128,11 +128,11 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   useEffect(() => {
     const source = routeParams?.source || 'DEFAULT_NAVIGATION'
 
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source })
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source }, true)
     return () => {
       if (!isLastItem) {
         const eventData = { screenNumber: currentImageIndexRef.current }
-        trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
+        trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData, true)
       }
     }
   }, [])

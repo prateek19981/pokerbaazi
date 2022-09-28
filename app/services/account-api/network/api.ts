@@ -157,7 +157,7 @@ import { GetTargetDetails } from '../api-invokes/get-target-details'
 import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
 import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-milestone'
 import { GetUserJoinedRoomsOld } from '../api-invokes/get-user-joined-rooms-old'
-
+import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments'
 
 /**
  * Manages all requests to the API.
@@ -794,8 +794,8 @@ export class Api {
   /**
    * Get App Configs
    */
-  static async getAppConfig() {
-    return new GetAppConfig().invoke()
+  static async getAppConfig(baseUrl) {
+    return new GetAppConfig().invoke(baseUrl)
   }
 
   /**
@@ -1276,5 +1276,12 @@ export class Api {
    */
   static async postClaimTargetMilestone(params) {
     return new PostClaimTargetMilestone().invoke(params)
+  }
+
+  /**
+   * get user display segments
+   */
+  static async getUserDisplaySegments() {
+    return new GetUserDisplaySegments().invoke()
   }
 }

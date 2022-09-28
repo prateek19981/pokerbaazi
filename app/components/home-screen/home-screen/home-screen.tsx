@@ -5,12 +5,13 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { makeStyles } from './home-screen.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -56,6 +57,10 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
     if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
       trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+        VIDEO_NAME: data?.extraParams?.title,
+        VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+      }, true)
+      !Device.isFull && trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
         VIDEO_NAME: data?.extraParams?.title,
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       })

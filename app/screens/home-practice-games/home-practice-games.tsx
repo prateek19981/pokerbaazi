@@ -73,7 +73,7 @@ const dropDownDataFree = [
 const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
 
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
-  const showAvatar = props?.route?.params?.from === 'Lobby'
+  const showAvatar = Device.isSchool || props?.route?.params?.from === 'Lobby'
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
@@ -99,8 +99,8 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance={!Device.isFull} addChipsButtonStyle={!Device.isFull ? styles.AddCashButtonFree : null} amountTextStyle={Device.isFull ? null : styles.AmountText}/>
-      <Tooltip
+      <HeaderAddCashButton showBalance={!Device.isFull} addChipsButtonStyle={!Device.isFull ? styles.AddCashButtonFree : null} amountTextStyle={Device.isFull || Device.isSchool ? null : styles.AmountText}/>
+      {!Device.isSchool && <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
@@ -113,8 +113,8 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
         <IconHeader icon="header-more"
           color={colors.palette.white}
           size={24}
-          style={[styles.TableRoundButton, styles.IconMore]}/>
-      </Tooltip>
+          style={[styles.TableRoundButton, styles.IconMore]} />
+      </Tooltip>}
     </View>
   )
 

@@ -204,7 +204,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       <CustomSvg.Svg height='180' width='100%' style={styles.BackgroundImage}>
       <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 30} rx='70%' ry='110' fill={colors.palette.blue04} />
       </CustomSvg.Svg>
-    <ScreenHeader showBackButton={false} />
+    <ScreenHeader showBackButton={false} containerStyle={styles.ScreenHeader} barStyle={'light-content'}/>
     <View style={styles.ScoreContainer}>
       <Icon name={'header-cross'}
         style={styles.CrossIcon}

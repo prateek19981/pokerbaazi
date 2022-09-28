@@ -22,6 +22,7 @@ export const styles = StyleSheet.create({
   LeaderboardView: {
     marginTop: 10,
     marginBottom: 20,
+    justifyContent: 'center'
   } as ViewStyle,
 
   CardViewImage: {
