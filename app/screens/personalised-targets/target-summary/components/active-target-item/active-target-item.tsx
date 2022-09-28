@@ -8,6 +8,7 @@ import { styles } from './active-target-item.styles'
 import { ProgressBar } from '../../../components/progress-bar'
 import { ActiveTargetDataType, MilestoneType } from '../../model'
 import { translate } from '@translate'
+import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
 type ActiveTargetProps = {
   targetData: ActiveTargetDataType
@@ -68,16 +69,15 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
       : 132
 
   const PrizeView = ({ appendType, value }) => (
-    <View style={styles.PrizeContainer}>
-      <CustomImage
-        resizeMode={'contain'}
-        source={images[appendType === 'tournament' ? 'image_prize_ticket_icon' : 'milestone_money']}
-        style={styles.PrizeIcon}
-      />
-      <Text numberOfLines={1} style={styles.PrizeText}>
-        {appendType !== 'Tournament' ? `₹${addCommasToNumber(value)} ${appendType}` : value}
-      </Text>
-    </View>
+        <View style={styles.PrizeContainer}>
+            <CustomImage
+            resizeMode={'contain'}
+            source={images[appendType === 'Tournament' ? 'image_prize_ticket_icon' : 'milestone_money']}
+            style={styles.PrizeIcon} />
+            <Text numberOfLines={1} style={styles.PrizeText}>
+                { appendType !== 'Tournament' ? `₹${convertNumberToCommasKLC(value, true, false, false, false)} ${appendType}` : value}
+            </Text>
+        </View>
   )
 
   const getPrizeView = (key: string, value: number | string) => {

@@ -52,12 +52,14 @@ const userActions = self => ({
     if (postSignupBonusCode) {
       self.postSignupBonusCode = postSignupBonusCode
     }
-    if (personalisedTargets) {      
+    if (personalisedTargets) {
+      self.isModalDataLoading = true
       self.personalisedTargets = personalisedTargets
       const activeTarget = personalisedTargets.activeTargets?.find((target) => !target.isSeen)
       if (activeTarget) {
         self.personalisedTargetModalData = activeTarget
         self.isPersonalisedTargetModalSeen = activeTarget.isSeen
+        self.isModalDataLoading = false
       }
     }
   },

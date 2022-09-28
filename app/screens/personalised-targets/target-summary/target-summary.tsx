@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { images } from '@utils'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './target-summary.styles'
 import { TargetSummaryStats } from './components/target-summary-stats/target-summary-stats'
@@ -23,7 +23,7 @@ enum RENDER_ITEM_TYPE {
   ACTIVE_TARGETS = 'activeTargets',
   RECENT_CLAIMS_EMPTY_LIST = 'recentClaimsEmptyList',
   RECENT_CLAIMS_HEADER = 'recentClaimsHeader',
-  VIEW_ALL_CLAIMS = 'viewAllClaims'
+  VIEW_ALL_CLAIMS = 'viewAllClaims',
 }
 
 export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = observer(() => {
@@ -38,7 +38,7 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     isLoadingUserTargetSumary = false,
     recentClaims: list = [],
     fetchRecentClaims,
-    recentClaimsFiltersEdited
+    recentClaimsFiltersEdited,
   } = store.PersonalisedTargetStore
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -74,49 +74,45 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
 
   const EmptyListItem = () => {
     return (
-            <GenericErrorLottie
-                containerStyle={styles.LottieContainerStyle}
-                isLottie={false}
-                isImage={true}
-                lottieSource={images['no_claim_icon']}
-                detail={translate('personalisedTarget.noClaimsText')}
-                info={translate('personalisedTarget.completedTargetShowMsg')}
-                style={styles.EmptyListContainer}
-            />
+      <View style={styles.EmptyItemContainer}>
+        <CustomImage source={images['no_claim_icon']} resizeMode={'contain'} style={styles.EmptyImage} />
+        <View style={styles.TextContainer}>
+          <Text style={styles.Heading}>{translate('personalisedTarget.noClaimsText')}</Text>
+          <Text style={styles.SubHeading}>{translate('personalisedTarget.completedTargetShowMsg')}</Text>
+        </View>
+      </View>
     )
   }
 
   const ViewExpiredTargets = () => (
-        <CustomTouchableOpacity onPress={handleViewExpiredTargets} style={styles.ViewExpiredTargetsButton}>
-            <Text style={styles.ViewExpiredTargetText}>
-                {translate('personalisedTarget.viewExpiredTargets')}
-            </Text>
-            <CustomImage tintColor={colors.palette.white} resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDown} />
-        </CustomTouchableOpacity>
+    <CustomTouchableOpacity onPress={handleViewExpiredTargets} style={styles.ViewExpiredTargetsButton}>
+      <Text style={styles.ViewExpiredTargetText}>{translate('personalisedTarget.viewExpiredTargets')}</Text>
+      <CustomImage tintColor={colors.palette.white} resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDown} />
+    </CustomTouchableOpacity>
   )
 
   const handleViewAllClaimPress = useRef(() => navigation.navigate('RecentClaims')).current
 
   const ViewAllClaims = () => (
-        <View style={styles.ViewClaimContainer}>
-            <CustomTouchableOpacity onPress={handleViewAllClaimPress} style={styles.ViewClaimButton}>
-                <Text style={styles.ViewClaimText}>
-                    {translate('personalisedTarget.viewAllClaims')}
-                </Text>
-                <CustomImage tintColor={isDark ? colors.palette.white : colors.palette.black} resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDown} />
-            </CustomTouchableOpacity>
-        </View>
+    <View style={styles.ViewClaimContainer}>
+      <CustomTouchableOpacity onPress={handleViewAllClaimPress} style={styles.ViewClaimButton}>
+        <Text style={styles.ViewClaimText}>{translate('personalisedTarget.viewAllClaims')}</Text>
+        <CustomImage
+          tintColor={isDark ? colors.palette.white : colors.palette.black}
+          resizeMode={'contain'}
+          source={images['thin_arrow_down']}
+          style={styles.ArrowDown}
+        />
+      </CustomTouchableOpacity>
+    </View>
   )
 
   const NoActiveTargets = () => {
     return (
-            <View style={styles.NoActiveContainer}>
-                <CustomImage source={images['no_active_target']} style={styles.NoActiveIcon} />
-                {
-                    hasExpiredTargets
-                      ? <ViewExpiredTargets /> : null
-                }
-            </View>
+      <View style={styles.NoActiveContainer}>
+        <CustomImage source={images['no_active_target']} style={styles.NoActiveIcon} />
+        {hasExpiredTargets ? <ViewExpiredTargets /> : null}
+      </View>
     )
   }
 
@@ -126,30 +122,26 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
 
   const GetActiveTargets = () => {
     return (
-            <View style={styles.GetActiveTargetContainer}>
-                {
-                    activeTargets.map((target, index) =>
-                        <CustomTouchableOpacity
-                            key={`active-target-in-summary-${target.targetId}-${index}`}
-                            onPress={() => handleActiveTargetPress(target?.targetId)}>
-                            <ActiveTargetItem targetData={target} />
-                        </CustomTouchableOpacity>
-                    )
-                }
-                {
-                    hasExpiredTargets
-                      ? <ViewExpiredTargets /> : null
-                }
-            </View>
+      <View style={styles.GetActiveTargetContainer}>
+        {activeTargets.map((target, index) => (
+          <CustomTouchableOpacity
+            key={`active-target-in-summary-${target.targetId}-${index}`}
+            onPress={() => handleActiveTargetPress(target?.targetId)}
+          >
+            <ActiveTargetItem targetData={target} />
+          </CustomTouchableOpacity>
+        ))}
+        {hasExpiredTargets ? <ViewExpiredTargets /> : null}
+      </View>
     )
   }
 
   const RecentClaimItem = ({ item }) => (
-        <View style={styles.RecentClaimContainer}>
-            <View style={styles.ClaimItemContainer}>
-                <ClaimedDetailItem {...item} />
-            </View>
-        </View>
+    <View style={styles.RecentClaimContainer}>
+      <View style={styles.ClaimItemContainer}>
+        <ClaimedDetailItem {...item} />
+      </View>
+    </View>
   )
 
   const renderItem = ({ item }) => {
@@ -171,6 +163,8 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     }
   }
 
+  console.log('temp---->  ', tempData)
+
   const onRefresh = async () => {
     setRefreshing(true)
     await getSummaryData()
@@ -178,35 +172,36 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
   }
 
   return (
-        <CustomImageBackground style={{
-          flex: 1
-        }} source={images['target_summary_bg']}>
-            <ScreenHeader
-                title={'Your Targets'}
-                containerStyle={{
-                  backgroundColor: 'transparent'
-                }}
-            />
-            {!isRefreshing && isLoadingUserTargetSumary ? (
-                <LoadProgress containerStyle={styles.LoadingContainer} />
-            ) : (
-                <FlatList
-                    keyExtractor={(_, index) => `target-summary-${index}`}
-                    stickyHeaderIndices={[2]}
-                    removeClippedSubviews={false}
-                    data={tempData}
-                    refreshing={isRefreshing}
-                    refreshControl={
-                        <RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />
-                    }
-                    renderItem={renderItem}
-                    ListFooterComponent={
-                        tempData?.length ? (
-                            <View style={[styles.ListFooter, { height: tempData.length <= 3 ? 350 - (tempData.length * 30) : 50 }]} />
-                        ) : null
-                    }
-                />
-            )}
-        </CustomImageBackground>
+    <CustomImageBackground
+      style={{
+        flex: 1,
+      }}
+      source={images['target_summary_bg']}
+    >
+      <ScreenHeader
+        title={'Your Targets'}
+        containerStyle={{
+          backgroundColor: 'transparent',
+        }}
+      />
+      {!isRefreshing && isLoadingUserTargetSumary ? (
+        <LoadProgress containerStyle={styles.LoadingContainer} />
+      ) : (
+        <FlatList
+          keyExtractor={(_, index) => `target-summary-${index}`}
+          stickyHeaderIndices={[2]}
+          removeClippedSubviews={false}
+          data={tempData}
+          refreshing={isRefreshing}
+          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
+          renderItem={renderItem}
+          ListFooterComponent={
+            tempData?.length && hasActiveTargets ? (
+              <View style={[styles.ListFooter, { height: tempData.length <= 3 ? 350 - tempData.length * 30 : 50 }]} />
+            ) : null
+          }
+        />
+      )}
+    </CustomImageBackground>
   )
 })

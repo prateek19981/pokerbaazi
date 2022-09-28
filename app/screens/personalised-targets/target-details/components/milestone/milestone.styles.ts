@@ -68,7 +68,8 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     color: colors.palette.white,
-    marginLeft: 4
+    marginLeft: 4,
+    flex: 1
   },
   NotStartedBottomCutView: {
     position: 'absolute',

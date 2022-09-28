@@ -10,8 +10,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopRightRadius: 32,
     borderTopLeftRadius: 32,
     alignItems: 'center',
-    flexDirection: 'column',
-    justifyContent: 'space-between'
   } as ViewStyle,
 
   HeaderImage: {
@@ -20,59 +18,57 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 18
   },
   TargetImage: {
-    position: 'absolute',
+    flex: 1,
+  },
+  TargetImageContainer: {
     height: 113,
     width: 153,
-    zIndex: 1,
-    top: -60,
-  },
+    position: 'absolute',
+    top: -60
+  } as ViewStyle,
   StarImage: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  StarImageContainer: {
     marginTop: 43,
-    minHeight: Device.screenHeight * 0.34,
-    width: Device.screenWidth - 48,
+    minHeight: Device.screenHeight * 0.30,
+    minWidth: Device.screenWidth - 48,
     alignItems: 'center',
     flexDirection: 'column',
     justifyContent: 'flex-start',
-  },
+  } as ViewStyle,
   TargetView: {
     borderRadius: 5,
     height: 40,
     width: '100%',
-    borderColor: colors.palette.yellowFFD5,
     borderWidth: 1,
     alignContent: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.palette.blue0B3,
     marginBottom: 16,
   },
-  TargetViewTicket: {
-    borderRadius: 5,
-    height: 40,
-    width: '100%',
+  TargetCash: {
+    borderColor: colors.palette.yellowFFD5,
+    backgroundColor: colors.palette.blue0B3,
+  },
+  TargetTicket: {
     borderColor: colors.palette.pinkFFA,
-    borderWidth: 1,
-    alignContent: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
     backgroundColor: colors.palette.purple512,
-    marginBottom: 16,
   },
   PrizeText: {
+    marginTop: 45,
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    marginTop: 58,
-    letterSpacing: 0.25,
-    lineHeight: 17
+    marginBottom: 12
   },
   TargetText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     textTransform: 'uppercase',
     fontSize: 14,
-    letterSpacing: 0.4,
-    lineHeight: 16
+    flex: 1
   },
   ExpiryContainer: {
     borderBottomRightRadius: 8,
@@ -88,26 +84,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 12,
     fontFamily: fonts.regular,
-    letterSpacing: 0.4
   },
   HighlightedText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    letterSpacing: 0.4,
     color: colors.palette.redFF8
   },
   ButtonBackground: {
-    height: 85,
+    height: 80,
     width: Device.screenWidth - 20,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 30,
+    marginBottom: 10
   },
   ButtonText: {
     fontSize: 16,
     color: colors.palette.white,
     fontFamily: fonts.medium,
-    marginBottom: 10
+    paddingBottom: 10
   },
   IconContainer: {
     height: 24,
@@ -118,7 +112,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     marginTop: 12,
     width: Device.screenWidth - 48,
-    paddingHorizontal: 24
+    paddingHorizontal: 24,
   },
   ContainerStyle: {
     justifyContent: 'flex-end'

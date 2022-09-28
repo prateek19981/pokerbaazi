@@ -37,7 +37,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 20,
     position: 'absolute',
     flexDirection: 'row',
-    backgroundColor: '#3B466C',
+    backgroundColor: colors.palette.blue3B4,
     alignItems: 'center',
     borderTopLeftRadius: 4,
     borderBottomLeftRadius: 4,
@@ -101,9 +101,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 12,
-    letterSpacing: 0.4,
-    lineHeight: 16,
-    marginRight: 26
+    flex: 1
   },
   TargetIconContainer: {
     height: 13,

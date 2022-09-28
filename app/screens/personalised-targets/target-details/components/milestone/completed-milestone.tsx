@@ -46,7 +46,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                         rcc
                           ? <View style={styles.CompletedPrizeContainer}>
                             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                            <Text style={styles.PrizeText}>
+                            <Text numberOfLines={1} style={styles.PrizeText}>
                                 {`${rcc.toString().length <= 3 ? rcc : addKLCToNumber(rcc)} Real Cash Commission`}
                             </Text>
                         </View> : null
@@ -55,7 +55,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                         rcb
                           ? <View style={styles.CompletedPrizeContainer}>
                             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                            <Text style={styles.PrizeText}>
+                            <Text numberOfLines={1} style={styles.PrizeText}>
                                 {`${rcb.toString().length <= 3 ? rcb : addKLCToNumber(rcb)} Real Cash Bonus`}
                             </Text>
                         </View> : null
@@ -73,7 +73,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
                         commission
                           ? <View style={styles.CompletedPrizeContainer}>
                             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                            <Text style={styles.PrizeText}>
+                            <Text numberOfLines={1} style={styles.PrizeText}>
                                 {`${commission.toString().length <= 3 ? commission : addKLCToNumber(commission)} Commission`}
                             </Text>
                         </View> : null

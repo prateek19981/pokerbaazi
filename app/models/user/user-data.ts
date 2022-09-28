@@ -98,6 +98,7 @@ export const userInitialData = {
   personalisedTargets: {},
   isPersonalisedTargetModalSeen: true,
   personalisedTargetModalData: {},
+  isModalDataLoading: true,
   totalCoins: '',
   supportedDocuments: [],
   dailyLbWinnings: 0,
