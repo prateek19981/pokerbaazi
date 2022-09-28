@@ -1,10 +1,10 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { Switch, CustomImage, CustomTouchableOpacity } from '@components'
+import { Switch, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
 import { useStores } from '@models'
 import { deeplinkNavigate, images, Storage } from '@utils'
 import { Logger } from '@services'
@@ -72,7 +72,7 @@ export const Options = observer(() => {
         <View style={styles.ToggleArrowWrap}>
           <Animated.View style={[styles.ToggleArrow, toggleStyle]}/>
         </View>
-        <Text style={styles.ToggleText}>Developer & Tester Options</Text>
+        <CustomText style={styles.ToggleText}>Developer & Tester Options</CustomText>
         <View style={styles.ToggleLine}/>
       </CustomTouchableOpacity>
 
@@ -80,73 +80,73 @@ export const Options = observer(() => {
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleLogsEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Enable app logs</Text>
+          <CustomText style={styles.MenuItemText}>Enable app logs</CustomText>
           <Switch style={styles.MenuItemSwitch} value={logsEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleNewBlocksEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Enable new blocks</Text>
+          <CustomText style={styles.MenuItemText}>Enable new blocks</CustomText>
           <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleRewards}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Enable rewards</Text>
+          <CustomText style={styles.MenuItemText}>Enable rewards</CustomText>
           <Switch style={styles.MenuItemSwitch} value={rewardsConfig.rewardsEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleZoomGame}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Enable zoom game</Text>
+          <CustomText style={styles.MenuItemText}>Enable zoom game</CustomText>
           <Switch style={styles.MenuItemSwitch} value={zoomGameConfig.zoomGameEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleAllinOrFoldGame}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Enable all-in or fold game</Text>
+          <CustomText style={styles.MenuItemText}>Enable all-in or fold game</CustomText>
           <Switch style={styles.MenuItemSwitch} value={allinOrFoldGameConfig.allinOrFoldGameEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Enable biometrics on login</Text>
+          <CustomText style={styles.MenuItemText}>Enable biometrics on login</CustomText>
           <Switch style={styles.MenuItemSwitch} value={biometricsConfig.enabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Force biometrics on login</Text>
+          <CustomText style={styles.MenuItemText}>Force biometrics on login</CustomText>
           <Switch style={styles.MenuItemSwitch} value={biometricsConfig.force} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={openFantasyGameView}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Open fantasy cricket</Text>
+          <CustomText style={styles.MenuItemText}>Open fantasy cricket</CustomText>
           <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={openPokerSchoolIntro}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Open poker school intro</Text>
+          <CustomText style={styles.MenuItemText}>Open poker school intro</CustomText>
           <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={openChatBot}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Open chat bot</Text>
+          <CustomText style={styles.MenuItemText}>Open chat bot</CustomText>
           <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={handleOpenNetworkLogs}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Show network logs</Text>
+          <CustomText style={styles.MenuItemText}>Show network logs</CustomText>
           <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={handleResetAsyncStorage} >
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <Text style={styles.MenuItemText}>Clear async storage</Text>
+          <CustomText style={styles.MenuItemText}>Clear async storage</CustomText>
           <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
         </CustomTouchableOpacity>
 

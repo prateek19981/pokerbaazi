@@ -1,7 +1,8 @@
-import { CustomImage } from '@components'
-import { images } from '@utils'
 import React from 'react'
-import { Text } from 'react-native'
+
+import { CustomImage, CustomText } from '@components'
+import { images } from '@utils'
+
 import { styles } from './milestone.styles'
 
 export const getMilestoneSvg:any = (milestoneId: number, style?) => {
@@ -17,6 +18,6 @@ export const getMilestoneSvg:any = (milestoneId: number, style?) => {
     case 5:
       return <CustomImage source={images['milestone_5']} style={{ ...styles.Milestone, ...style }} />
     default:
-      return <Text>{milestoneId} MILESTONE</Text>
+      return <CustomText>{milestoneId} MILESTONE</CustomText>
   }
 }

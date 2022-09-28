@@ -3,7 +3,8 @@ import { View, LayoutChangeEvent } from 'react-native'
 
 import { MILESTONE_STATUS } from '../../target-details'
 import { useMilestoneStatusView } from '../milestone-status-view/milestone-status-view'
-import { CompletedMilestone, InprogressMilestone, NotStartedMilestone } from '../milestone'
+import { CompletedMilestone, InProgressMilestone, NotStartedMilestone } from '../milestone'
+
 import { styles } from './target-milestone.styles'
 
 type TargetMilestoneProps = {
@@ -43,7 +44,7 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
   const [renderMilestoneStatusView] = useMilestoneStatusView()
 
   const getViewHeight = (event: LayoutChangeEvent) => {
-    const { x, y, width, height } = event.nativeEvent.layout
+    const { height } = event.nativeEvent.layout
     setMilestoneHeight(height)
   }
 
@@ -62,7 +63,7 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
       case MILESTONE_STATUS.COMPLETED:
         return <CompletedMilestone milestoneData={milestoneData} />
       case MILESTONE_STATUS.IN_PROGRESS:
-        return <InprogressMilestone milestoneData={milestoneData} eligibleCoins={eligibleCoins} />
+        return <InProgressMilestone milestoneData={milestoneData} eligibleCoins={eligibleCoins} />
       case MILESTONE_STATUS.NOT_STARTED:
         return <NotStartedMilestone milestoneData={milestoneData} />
     }

@@ -26,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TargetIconContainer: {
     height: 56,
     width: 56,
-    marginTop: 5
+    marginTop: 5,
   },
   HeaderText: {
     marginLeft: 5,
@@ -41,5 +41,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.whiteEA,
     fontFamily: fonts.regular,
     fontSize: 11,
-  }
+  },
 })

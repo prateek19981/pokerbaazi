@@ -1,18 +1,16 @@
 import React from 'react'
-import { View, Text } from 'react-native'
-import { makeStyles } from './personalised-targets-bottom-modal.styles'
-import { useTheme } from '@theme'
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
-import {
-  FlatList,
-  images,
-} from '@utils'
-import { useStores } from '@models'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
+import { FlatList, images, convertNumberToCommasKLC, getTimeLeft } from '@utils'
 import { GAME_LIST_TYPE, PRIZE_TYPES } from '@constants'
-import { convertNumberToCommasKLC, getTimeLeft } from '@baazi-games/js-common-utils'
+import { useTheme } from '@theme'
+import { useStores } from '@models'
 import { translate } from '@translate'
+
+import { makeStyles } from './personalised-targets-bottom-modal.styles'
 
 export const PersonalisedTargetsBottomModal = observer(() => {
   const navigation = useNavigation()
@@ -38,39 +36,35 @@ export const PersonalisedTargetsBottomModal = observer(() => {
       case PRIZE_TYPES.TOURNAMENT:
         return (
           <View style={[styles.TargetView, styles.TargetTicket]}>
-            <CustomImage
-              source={images['image_prize_ticket_icon']}
-              style={styles.IconContainer}
-              resizeMode={'contain'}
-            />
-            <Text numberOfLines={1} style={styles.TargetText}>{`ticket: ${item.value}`}</Text>
+            <CustomImage source={images['image_prize_ticket_icon']} style={styles.IconContainer} resizeMode={'contain'} />
+            <CustomText numberOfLines={1} style={styles.TargetText}>{`ticket: ${item.value}`}</CustomText>
           </View>
         )
       case PRIZE_TYPES.RCC:
         return (
           <View style={[styles.TargetView, styles.TargetCash]}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
-              <Text numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcc")}</Text>
-            </Text>
+            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+              <CustomText numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcc")}</CustomText>
+            </CustomText>
           </View>
         )
       case PRIZE_TYPES.RCB:
         return (
           <View style={[styles.TargetView, styles.TargetCash]}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
-              <Text numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcb")}</Text>
-            </Text>
+            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+              <CustomText numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcb")}</CustomText>
+            </CustomText>
           </View>
         )
       case PRIZE_TYPES.COMMISSION:
         return (
           <View style={[styles.TargetView, styles.TargetCash]}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <Text numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
-              <Text numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.commission")}</Text>
-            </Text>
+            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+              <CustomText numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.commission")}</CustomText>
+            </CustomText>
           </View>
         )
       default:
@@ -85,7 +79,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
           <View style={styles.TargetImageContainer}>
           <CustomImage source={images['image_target_icon']} resizeMode={'cover'} style={styles.TargetImage} />
           </View>
-          <Text style={styles.PrizeText}>PRIZE TO BE WON</Text>
+          <CustomText style={styles.PrizeText}>PRIZE TO BE WON</CustomText>
           <View style={styles.ScrollContainer}>
             <FlatList showsVerticalScrollIndicator={false} data={prizes} renderItem={renderItem} keyExtractor={(item, index) => `PickerItem-${index}`} />
           </View>
@@ -93,9 +87,10 @@ export const PersonalisedTargetsBottomModal = observer(() => {
       </View>
     )
   }
-  return (<>
-    {
-    !isModalDataLoading &&
+  if (isModalDataLoading) {
+    return null
+  } else {
+    return (
       <SwipeModal
         enableSwipe={true}
         onBackdropPress={closeBottomModal}
@@ -110,26 +105,18 @@ export const PersonalisedTargetsBottomModal = observer(() => {
           <CustomImage source={images['image_you_are_chosen']} resizeMode={'cover'} style={styles.HeaderImage} />
           <ListOfTargets />
           <View style={styles.ExpiryContainer}>
-            <Text style={styles.DescriptionText}>
+            <CustomText style={styles.DescriptionText}>
               {`Expire in `}
-              <Text style={styles.HighlightedText}>{getTimeLeft(expireOn)}</Text>
-            </Text>
+              <CustomText style={styles.HighlightedText}>{getTimeLeft(expireOn)}</CustomText>
+            </CustomText>
           </View>
-          <CustomTouchableOpacity
-            onPress={ handleButtonPress }
-            style={styles.ButtonBackground}
-          >
-            <CustomImageBackground
-              source={images['button_start_earning']}
-              resizeMode={'cover'}
-              style={styles.ButtonBackground}
-            >
-              <Text style={styles.ButtonText}>START EARNING</Text>
+          <CustomTouchableOpacity onPress={ handleButtonPress } style={styles.ButtonBackground}>
+            <CustomImageBackground source={images['button_start_earning']} resizeMode={'cover'} style={styles.ButtonBackground}>
+              <CustomText style={styles.ButtonText}>START EARNING</CustomText>
             </CustomImageBackground>
           </CustomTouchableOpacity>
         </View>
       </SwipeModal>
-    }
-    </>
-  )
+    )
+  }
 })

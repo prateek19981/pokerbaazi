@@ -39,7 +39,7 @@ export const targetInitialData = {
   isLoadingTargetDetails: false,
   targetDetails: {},
   milestoneDetails: [],
-  isLoadingUserTargetSumary: true,
+  isLoadingUserTargetSummary: true,
   expiredTargets: [],
   totalDetails: 0,
   totalRecords: 0

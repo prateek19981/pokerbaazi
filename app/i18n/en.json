@@ -897,7 +897,7 @@
     "earnAndWin": "EARN & WIN",
     "recentClaims": "Recent Claims",
     "completedTarget": "Completed Target",
-    "totalWinings": "Total Winnings",
+    "totalWinnings": "Total Winnings",
     "checkCoinsEarned": "Check Coins earned",
     "noClaimsText": "No Claims Yet!",
     "completedTargetShowMsg": "Your completed targets and rewards will be shown here.",
@@ -905,7 +905,7 @@
     "viewAllClaims": "VIEW ALL CLAIMS",
     "rcc": "RCC",
     "rcb": "RCB",
-    "comission": "Comission",
+    "commission": "Comission",
     "totalPrizeClaimed": "Total Prize claimed",
     "totalCoinsSpent": "Total coins spent",
     "prizeTypes": {

@@ -1,14 +1,14 @@
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, useEffect } from 'react'
 import { FlatList } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import { DetailItem } from '../../../../claim-details/components/details-item.tsx'
+import { useStores } from '@models'
 
-interface TargetClaimProps
- {
+import { DetailItem } from '../../../../claim-details/components/details-item'
+
+interface TargetClaimProps {
   targetId: string
- }
+}
 
 export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((props) => {
   const store = useStores()
@@ -21,18 +21,19 @@ export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((
 
   const renderItem = ({ item, index }) => {
     const isEnd = index === claimDetails.length - 1
-    return (
-          <DetailItem {...item} index={index} isEnd={isEnd} />
-    )
+    return <DetailItem {...item} index={index} isEnd={isEnd} />
   }
 
-  return (<>
-        {!isLoadingClaimDetails && <FlatList
-        keyExtractor={(item, index) => `${item.targetName}${index}`}
-        data={claimDetails}
-        renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
-        />}
-        </>
+  return (
+    <>
+      {!isLoadingClaimDetails && (
+        <FlatList
+          keyExtractor={(item, index) => `${item.targetName}${index}`}
+          data={claimDetails}
+          renderItem={renderItem}
+          showsVerticalScrollIndicator={false}
+        />
+      )}
+    </>
   )
 })

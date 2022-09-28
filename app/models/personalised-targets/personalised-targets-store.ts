@@ -157,11 +157,11 @@ export const PersonalisedTargetModel = types
         self.totalRccAmount = totalRccAmount
         self.totalRcbAmount = totalRcbAmount
         self.totalCashAmount = totalCashAmount
-        self.isLoadingUserTargetSumary = false
+        self.isLoadingUserTargetSummary = false
         return apiResp?.msg
       }
       catch (error) {
-        self.isLoadingUserTargetSumary = false
+        self.isLoadingUserTargetSummary = false
         self.rootStore.showApiError({
           error,
           defaultError: 'fetchUserTargetSummaryFailed',
@@ -201,7 +201,7 @@ export const PersonalisedTargetModel = types
         ]
         const data = yield Api.getExpiredTargets(params)
         const { expiredTargetsList, totalRecords } = data.msg
-        let updatedList = []
+        let updatedList: any[]
         if (pageNum === INITIAL_PAGE_NUM) {
           updatedList = expiredTargetsList
         } else {

@@ -1,33 +1,31 @@
 import React, { useEffect, useState } from 'react'
 import { ActivityIndicator, RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
 import { CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { styles } from './expired-targets-list.styles'
-import { FlatList, images } from '@utils'
-import { ExpiredTargetItem } from './components/expired-target-item/expired-targets-item'
+import { DATE_FORMAT, FlatList, formatDate, images } from '@utils'
 import { useStores } from '@models'
-import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
-import { colors } from '@theme'
-import { RECORD_LIMIT, INITIAL_PAGE_NUM } from '@constants'
+import { useTheme } from '@theme'
+import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 import { translate } from '@translate'
+
+import { ExpiredTargetItem } from './components/expired-target-item/expired-targets-item'
+
+import { makeStyles } from './expired-targets-list.styles'
 
 export const ExpiredTargetsList = () => {
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
+  const store = useStores()
+  const { expiredTargets = [], totalRecords = 0 } = store.PersonalisedTargetStore
+
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [pageNum, setPageNum] = useState(INITIAL_PAGE_NUM)
-  const [isLoadingFromBottom, setisLoadingFromBottom] = useState(false)
-  const store = useStores()
-  const { expiredTargets = [], fetchExpiredTargets, totalRecords = 0 } = store.PersonalisedTargetStore
-
-  useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await fetchExpiredTargets(INITIAL_PAGE_NUM)
-      setIsLoading(false)
-    })()
-  }, [])
+  const [isLoadingFromBottom, setLoadingFromBottom] = useState(false)
 
   const handleExpireTargetItemPress = (id: number) => {
     navigation.navigate('ExpiredTargetDetails', { targetId: id })
@@ -35,19 +33,27 @@ export const ExpiredTargetsList = () => {
 
   const onRefresh = async() => {
     setIsRefreshing(true)
-    await fetchExpiredTargets(INITIAL_PAGE_NUM)
+    await store.PersonalisedTargetStore.fetchExpiredTargets(INITIAL_PAGE_NUM)
     setIsRefreshing(false)
   }
 
   const onEndReached = async () => {
     if (isLoadingFromBottom || totalRecords < RECORD_LIMIT * (pageNum + 1)) return
-    setisLoadingFromBottom(true)
-    await fetchExpiredTargets(pageNum + 1)
+    setLoadingFromBottom(true)
+    await store.PersonalisedTargetStore.fetchExpiredTargets(pageNum + 1)
     setPageNum(pageNum + 1)
-    setisLoadingFromBottom(false)
+    setLoadingFromBottom(false)
   }
 
-  const listFooterComponent = () =>
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true)
+      await store.PersonalisedTargetStore.fetchExpiredTargets(INITIAL_PAGE_NUM)
+      setIsLoading(false)
+    })()
+  }, [])
+
+  const ListFooterComponent = () =>
     isLoadingFromBottom ? (
       <ActivityIndicator
         style={styles.ActivityIndicator}
@@ -69,24 +75,28 @@ export const ExpiredTargetsList = () => {
       {
         isLoading ? <LoadProgress visible={true} /> : (
           expiredTargets.length
-            ? <FlatList
-              data={expiredTargets}
-              renderItem={renderExpiredTargetItem}
-              keyExtractor={(item, index) => `RenderItem-${index}`}
-              style={styles.ExpiredTargetListContainer}
-              refreshing={isRefreshing}
-              refreshControl={
-                <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />
-              }
-              onEndReached={onEndReached}
-              onEndReachedThreshold={0.5}
-              ListFooterComponent={listFooterComponent}
-            /> : <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noExpiredTargetsFound`)}
-              lottieSource={images['image_no_results']}
-              isLottie={false}
-              isImage={true}
-            />
+            ? (
+              <FlatList
+                data={expiredTargets}
+                renderItem={renderExpiredTargetItem}
+                keyExtractor={(item, index) => `RenderItem-${index}`}
+                style={styles.ExpiredTargetListContainer}
+                refreshing={isRefreshing}
+                refreshControl={
+                  <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />
+                }
+                onEndReached={onEndReached}
+                onEndReachedThreshold={0.5}
+                ListFooterComponent={ListFooterComponent}
+              />
+              ) : (
+                <GenericErrorLottie
+                  detail={translate(`emptyStateMessages.noExpiredTargetsFound`)}
+                  lottieSource={images['image_no_results']}
+                  isLottie={false}
+                  isImage={true}
+                />
+              )
         )
       }
     </View>

@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImageBackground, CustomImage } from '@components'
+import { CustomImage, CustomImageBackground, CustomText } from '@components'
 import { colors } from '@theme'
-import { addCommasToNumber, fixedToDecimal, getCountDownTime, images } from '@utils'
-import { styles } from './active-target-item.styles'
+import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, convertNumberToCommasKLC } from '@utils'
+import { translate } from '@translate'
+
 import { ProgressBar } from '../../../components/progress-bar'
 import { ActiveTargetDataType, MilestoneType } from '../../model'
-import { translate } from '@translate'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+
+import { styles } from './active-target-item.styles'
 
 type ActiveTargetProps = {
   targetData: ActiveTargetDataType
@@ -74,9 +75,9 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             resizeMode={'contain'}
             source={images[appendType === 'Tournament' ? 'image_prize_ticket_icon' : 'milestone_money']}
             style={styles.PrizeIcon} />
-            <Text numberOfLines={1} style={styles.PrizeText}>
+            <CustomText numberOfLines={1} style={styles.PrizeText}>
                 { appendType !== 'Tournament' ? `₹${convertNumberToCommasKLC(value, true, false, false, false)} ${appendType}` : value}
-            </Text>
+            </CustomText>
         </View>
   )
 
@@ -113,37 +114,37 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             <CustomImage resizeMode={'contain'} source={images['active_target_tag']} style={styles.ActiveTargetTag} />
           </View>
           <View style={styles.EarnWinContainer}>
-            <Text style={styles.EarnWinText}>{translate('personalisedTarget.earnAndWin')}</Text>
+            <CustomText style={styles.EarnWinText}>{translate('personalisedTarget.earnAndWin')}</CustomText>
             <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowIcon} />
           </View>
           {nextMilestoneData
             ? Object.keys(nextMilestoneData.prizes).map((prize, index) => (
                 <View key={`prize-view-${prize}-${index}`}>{getPrizeView(prize, nextMilestoneData.prizes[prize])}</View>
-              ))
+            ))
             : null}
         </CustomImageBackground>
       </View>
       <View style={styles.FooterContainer}>
         <CustomImageBackground source={images['active_target_overlay']} style={styles.ActiveTargetOverlay}>
           <View style={styles.CoinsEarnedContainer}>
-            <Text style={styles.CoinsEarnedText}>
-              Coins Earned: <Text style={styles.TotalCoinsEarned}>{addCommasToNumber(fixedToDecimal(totalCoinsEarned, 2, true))}</Text>
-            </Text>
-            <Text style={styles.ExpiryText}>
-              Expiring in <Text style={styles.ExpireOn}>{getCountDownTime(expireOn)}</Text>
-            </Text>
+            <CustomText style={styles.CoinsEarnedText}>
+              Coins Earned: <CustomText style={styles.TotalCoinsEarned}>{addCommasToNumber(fixedToDecimal(totalCoinsEarned, 2, true))}</CustomText>
+            </CustomText>
+            <CustomText style={styles.ExpiryText}>
+              Expiring in <CustomText style={styles.ExpireOn}>{getCountDownTime(expireOn)}</CustomText>
+            </CustomText>
           </View>
           <View style={styles.ProgressContainer}>
             <ProgressBar progressPercentage={milestoneProgress} progressBackgroundColor={colors.palette.blue385} />
             <View style={styles.ProgressContentContainer}>
-              <Text style={styles.EarnText}>{`${fixedToDecimal(milestoneProgress, 0, true)}% completed.`}</Text>
+              <CustomText style={styles.EarnText}>{`${fixedToDecimal(milestoneProgress, 0, true)}% completed.`}</CustomText>
               {milestoneProgress < 100 ? (
                 <View style={styles.MilestoneProgressContainer}>
-                  <Text style={styles.EarnText}>Earn</Text>
+                  <CustomText style={styles.EarnText}>Earn</CustomText>
                   <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
-                  <Text style={styles.InProgressMoreCoinText}>
+                  <CustomText style={styles.InProgressMoreCoinText}>
                     {`${fixedToDecimal(addCommasToNumber(coinsLeftToEarn), 0, true)} more coins to win prize.`}
-                  </Text>
+                  </CustomText>
                 </View>
               ) : null}
             </View>

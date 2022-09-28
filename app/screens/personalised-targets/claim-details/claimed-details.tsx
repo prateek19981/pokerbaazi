@@ -1,20 +1,21 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { makeStyles } from './claimed-details.styles'
+import { images } from '@utils'
 import { translate } from '@translate'
-import { DetailItem } from './components/details-item.tsx'
-import { DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT } from '@constants'
 
-interface ClaimDetailsProps
- {
+import { DetailItem } from './components/details-item'
+
+import { makeStyles } from './claimed-details.styles'
+
+interface ClaimDetailsProps {
   route: {params: {targetId: number | string}}
- }
+}
 
 export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((props) => {
   const store = useStores()
@@ -25,10 +26,6 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(DETAILS_INITIAL_PAGE_NUM)
   const styles = makeStyles(colors, isDark)
-
-  useEffect(() => {
-    targetId && fetchClaimDetails(targetId, pageNum)
-  }, [targetId])
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || totalDetails <= DETAILS_LIMIT * (pageNum + 1)) return
@@ -49,9 +46,7 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
     if (pageRefresh) {
       setPageToInitialNum()
       ;(async () => {
-        await fetchClaimDetails(targetId,
-          DETAILS_INITIAL_PAGE_NUM,
-        )
+        await fetchClaimDetails(targetId, DETAILS_INITIAL_PAGE_NUM)
         setPageRefresh(false)
       })()
     }
@@ -60,19 +55,22 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   const onRefresh = useCallback(() => {
     setPageRefresh(true)
   }, [])
-  const renderItem = ({ item, index }) => {
-    const isEnd = index === claimDetails.length - 1
-    return (
-      <DetailItem {...item} index={index} isEnd={isEnd} />
-    )
-  }
 
-  const error = () => {
+  useEffect(() => {
+    targetId && fetchClaimDetails(targetId, pageNum)
+  }, [targetId])
+
+  const ErrorView = () => {
     return <View style={styles.ErrorContainer}>
       <CustomImage resizeMode={'contain'} style={styles.LottieView} source={images['no_claimed_details']} />
       <Text style={styles.ErrorDetail}>{translate(`emptyStateMessages.noClaimedTitle`)}</Text>
       <Text style={styles.ErrorInfo}>{translate(`emptyStateMessages.noClaimedDetails`)}</Text>
     </View>
+  }
+
+  const renderItem = ({ item, index }) => {
+    const isEnd = index === claimDetails.length - 1
+    return (<DetailItem {...item} index={index} isEnd={isEnd} />)
   }
 
   return (
@@ -95,10 +93,10 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
                 renderItem={renderItem}
                 showsVerticalScrollIndicator={false}
                 refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
-                        onEndReachedThreshold={0.2}
-                        onEndReached={onEndReached}
+                onEndReachedThreshold={0.2}
+                onEndReached={onEndReached}
               />
-            ) : error()
+            ) : <ErrorView/>
           }
           </>
           )

@@ -5,12 +5,14 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, ScrollView } from '@utils'
-import { styles } from './target-details.styles'
+import { useStores } from '@models'
+import { translate } from '@translate'
+
 import { TargetProgressBar } from './components/target-progress-bar/target-progress-bar'
 import { TargetMilestone } from './components/target-milestone/target-milestone'
-import { useStores } from '@models'
 import { TargetClaimModal } from './components/target-claim-modal/target-claim-modal'
-import { translate } from '@translate'
+
+import { styles } from './target-details.styles'
 
 export enum MILESTONE_STATUS {
   COMPLETED = 'completed',
@@ -31,31 +33,25 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
   const navigation = useNavigation()
   const store = useStores()
 
+  const { avatarImage } = store.AuthStore
+
   const {
-    fetchTargetDetails,
     targetDetails = {},
     isLoadingTargetDetails = false,
     milestoneDetails = [],
     isTargetClaimModalVisible,
-    claimTargetMilestone,
+    // claimTargetMilestone,
   } = store.PersonalisedTargetStore
-  const { avatarImage } = store.AuthStore
   const {
     toDate = '',
     totalCoinsConsumed = 0,
     totalCoinsEarned = 0,
-    isExpired = '',
+    // isExpired = '',
     totalClaimsCount = 0,
     totalClaimedPrizeAmount = 0,
   } = targetDetails
 
   const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
-
-  useEffect(() => {
-    if (targetId) {
-      fetchTargetDetails(targetId)
-    }
-  }, [targetId])
 
   const handleOnPress = () => {
     navigation.navigate('ClaimedDetails', { targetId })
@@ -65,15 +61,21 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     store.PersonalisedTargetStore.claimTargetMilestone(milestoneId, targetId)
   }
 
+  useEffect(() => {
+    if (targetId) {
+      store.PersonalisedTargetStore.fetchTargetDetails(targetId)
+    }
+  }, [targetId])
+
   return (
-    <CustomImageBackground source={images['target_details_bg']} style={styles.ImageBackground}>
+    <CustomImageBackground source={images.target_details_bg} style={styles.ImageBackground}>
       <ScreenHeader containerStyle={styles.Header} title={'Target Details'} />
       {isLoadingTargetDetails ? (
         <LoadProgress visible={true} />
       ) : (
         <>
           <View style={styles.ExpiringContainer}>
-            <CustomImage source={images['close_circle_icon']} style={styles.CloseIcon} />
+            <CustomImage source={images.close_circle_icon} style={styles.CloseIcon} />
             <Text style={styles.ExpiringText}>
               Expiring in <Text style={styles.ExpiryText}>{getCountDownTime(toDate)}</Text>
             </Text>
@@ -81,7 +83,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
           <View style={styles.EligibleContainer}>
             <Text style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</Text>
             <View style={styles.TargetCoinContainer}>
-              <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
+              <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
               <Text style={styles.TargetText}>{addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))}</Text>
             </View>
             <View style={styles.ClaimContainer}>
@@ -95,7 +97,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
               </View>
             </View>
           </View>
-          <CustomImageBackground source={images['progress_head']} style={styles.ProgressHead}>
+          <CustomImageBackground source={images.progress_head} style={styles.ProgressHead}>
             <IconAvatar icon={avatarImage} style={styles.UserAvatar} />
           </CustomImageBackground>
           <ScrollView bounces={false} style={styles.ContentContainer}>
@@ -120,13 +122,13 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
             <View>
               <CustomTouchableOpacity onPress={handleOnPress} style={styles.ViewDetailsButton}>
                 <Text style={styles.ViewDetailsText}>{translate('personalisedTarget.coinsLedger')}</Text>
-                <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ViewDetailsIcon} />
+                <CustomImage resizeMode={'contain'} source={images.thin_arrow_down} style={styles.ViewDetailsIcon} />
               </CustomTouchableOpacity>
             </View>
           </ScrollView>
           <CustomTouchableOpacity onPress={null} style={styles.TermsConditionsContainer}>
             <Text style={styles.TncText}>{translate('auth.termsAndCondition')}</Text>
-            <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.TncIcon} />
+            <CustomImage resizeMode={'contain'} source={images.thin_arrow_down} style={styles.TncIcon} />
           </CustomTouchableOpacity>
         </>
       )}

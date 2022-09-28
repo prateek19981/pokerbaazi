@@ -3,17 +3,18 @@ import { FlatList, View, Text, RefreshControl } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { images } from '@utils'
 import { useTheme } from '@theme'
+import { useStores } from '@models'
+import { translate } from '@translate'
 
-import { makeStyles } from './target-summary.styles'
 import { TargetSummaryStats } from './components/target-summary-stats/target-summary-stats'
 import { ActiveTargetItem } from './components/active-target-item/active-target-item'
 import { RecentClaimHeader } from './components/recent-claims-header/recent-claims-header'
-import { useStores } from '@models'
 import { ClaimedDetailItem } from '../../../screens/recent-claims/components/claimed-detail-row/claimed-detail-row'
-import { translate } from '@translate'
+
+import { makeStyles } from './target-summary.styles'
 
 interface TargetSummaryScreenProps {}
 
@@ -35,7 +36,7 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     activeTargets = [],
     hasExpiredTargets = false,
     totalWinningAmount = 0,
-    isLoadingUserTargetSumary = false,
+    isLoadingUserTargetSummary = false,
     recentClaims: list = [],
     fetchRecentClaims,
     recentClaimsFiltersEdited,
@@ -172,19 +173,9 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
   }
 
   return (
-    <CustomImageBackground
-      style={{
-        flex: 1,
-      }}
-      source={images['target_summary_bg']}
-    >
-      <ScreenHeader
-        title={'Your Targets'}
-        containerStyle={{
-          backgroundColor: 'transparent',
-        }}
-      />
-      {!isRefreshing && isLoadingUserTargetSumary ? (
+    <CustomImageBackground style={styles.Container} source={images['target_summary_bg']}>
+      <ScreenHeader title={'Your Targets'} containerStyle={styles.HeaderStyle} />
+      {!isRefreshing && isLoadingUserTargetSummary ? (
         <LoadProgress containerStyle={styles.LoadingContainer} />
       ) : (
         <FlatList
@@ -197,6 +188,7 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
           renderItem={renderItem}
           ListFooterComponent={
             tempData?.length && hasActiveTargets ? (
+              // FIXME - WHY THIS LOGIC IS REQUIRED?
               <View style={[styles.ListFooter, { height: tempData.length <= 3 ? 350 - tempData.length * 30 : 50 }]} />
             ) : null
           }

@@ -1,25 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import { View, FlatList, RefreshControl, ActivityIndicator } from 'react-native'
-import { useTheme } from '@theme'
-import { makeStyles } from './all-tickets.styles'
-import { ScreenHeader, LoadProgress, GenericErrorLottie } from '@components'
-import { TicketStub } from './components/ticket-stub'
-import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
-import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 
+import { useTheme } from '@theme'
+import { ScreenHeader, LoadProgress, GenericErrorLottie } from '@components'
+import { DATE_FORMAT, formatDate, images } from '@utils'
+import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { images } from '@utils'
 
-type AllTicketsProps = {}
+import { TicketStub } from './components/ticket-stub'
 
-export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
+import { makeStyles } from './all-tickets.styles'
+
+export const AllTickets = () => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { personalisedTargetTickets = {}, totalRecords = 0, getPersonalisedTargetTickets } = store.UserTicketsStore
   const [pageNum, setPageNum] = useState(INITIAL_PAGE_NUM)
-  const [isLoadingFromBottom, setisLoadingFromBottom] = useState(false)
+  const [isLoadingFromBottom, setLoadingFromBottom] = useState(false)
 
   const screenId = 'AllTickets'
 
@@ -42,13 +41,13 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
 
   const onEndReached = async () => {
     if (isLoadingFromBottom || totalRecords < RECORD_LIMIT * (pageNum + 1)) return
-    setisLoadingFromBottom(true)
+    setLoadingFromBottom(true)
     await getPersonalisedTargetTickets(screenId, 'past', 'personalized_target', pageNum + 1)
     setPageNum(pageNum + 1)
-    setisLoadingFromBottom(false)
+    setLoadingFromBottom(false)
   }
 
-  const listFooterComponent = () =>
+  const ListFooterComponent = () =>
     isLoadingFromBottom ? (
       <ActivityIndicator
         style={styles.ActivityIndicator}
@@ -86,12 +85,10 @@ export const AllTickets: React.FunctionComponent<AllTicketsProps> = props => {
                   showsVerticalScrollIndicator={false}
                   showsHorizontalScrollIndicator={false}
                   refreshing={isRefreshing}
-                  refreshControl={
-                    <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />
-                  }
+                  refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />}
                   onEndReached={onEndReached}
                   onEndReachedThreshold={0.5}
-                  ListFooterComponent={listFooterComponent}
+                  ListFooterComponent={ListFooterComponent}
                 />
                 : <GenericErrorLottie
                   detail={translate(`emptyStateMessages.noTicketsFound`)}

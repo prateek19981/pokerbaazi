@@ -1,11 +1,13 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
 import { addKLCToNumber, images } from '@utils'
-import { CustomImage } from '@components'
-import { styles } from './milestone.styles'
+import { CustomImage, CustomText } from '@components'
 import { translate } from '@translate'
+
 import { getMilestoneSvg } from './get-milestone'
+
+import { styles } from './milestone.styles'
 
 type NotStartedMilestoneProps = {
   milestoneData: any
@@ -20,37 +22,37 @@ export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
       <View style={styles.NotStartedTooltipPoint} />
       <View style={styles.Container}>
         {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
-        <Text style={styles.TargetCompletedText}>{translate('personalisedTarget.inProgressTargetMilestoneText')}</Text>
+        <CustomText style={styles.TargetCompletedText}>{translate('personalisedTarget.inProgressTargetMilestoneText')}</CustomText>
         {rcc ? (
           <View style={styles.NotStartedPrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-            <Text numberOfLines={1} style={styles.PrizeText}>
+            <CustomText numberOfLines={1} style={styles.PrizeText}>
               {`${rcc.toString().length <= 3 ? rcc : addKLCToNumber(rcc)} Real Cash Commission`}
-            </Text>
+            </CustomText>
           </View>
         ) : null}
         {rcb ? (
           <View style={styles.NotStartedPrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-            <Text numberOfLines={1} style={styles.PrizeText}>
+            <CustomText numberOfLines={1} style={styles.PrizeText}>
               {`${rcb.toString().length <= 3 ? rcb : addKLCToNumber(rcb)} Real Cash Bonus`}
-            </Text>
+            </CustomText>
           </View>
         ) : null}
         {tournament ? (
           <View style={styles.NotStartedPrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['image_prize_ticket_icon']} style={styles.MoneyIcon} />
-            <Text numberOfLines={1} style={styles.PrizeText}>
+            <CustomText numberOfLines={1} style={styles.PrizeText}>
               {`TICKET: ${tournament}`}
-            </Text>
+            </CustomText>
           </View>
         ) : null}
         {commission ? (
           <View style={styles.NotStartedPrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-            <Text numberOfLines={1} style={styles.PrizeText}>
+            <CustomText numberOfLines={1} style={styles.PrizeText}>
               {`${commission.toString().length <= 3 ? commission : addKLCToNumber(commission)} Commission`}
-            </Text>
+            </CustomText>
           </View>
         ) : null}
       </View>

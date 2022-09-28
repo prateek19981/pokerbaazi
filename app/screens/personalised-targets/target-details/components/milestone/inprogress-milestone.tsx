@@ -1,8 +1,8 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 
 import { addCommasToNumber, addKLCToNumber, fixedToDecimal, images } from '@utils'
-import { CustomImage } from '@components'
+import { CustomImage, CustomText } from '@components'
 import { ProgressBar } from '../../../components/progress-bar'
 import { styles } from './milestone.styles'
 import { translate } from '@translate'
@@ -13,7 +13,7 @@ type InProgressMilestoneProps = {
     eligibleCoins: number
 }
 
-export const InprogressMilestone = (props: InProgressMilestoneProps) => {
+export const InProgressMilestone = (props: InProgressMilestoneProps) => {
   const { milestoneData = {}, eligibleCoins = 0 } = props
   const {
     hands = 0,
@@ -35,55 +35,55 @@ export const InprogressMilestone = (props: InProgressMilestoneProps) => {
             <View style={styles.InProgressTooltipPoint}/>
             <View style={styles.Container}>
                     {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
-                <Text style={styles.TargetCompletedText}>
+                <CustomText style={styles.TargetCompletedText}>
                     {translate('personalisedTarget.inProgressTargetMilestoneText')}
-                </Text>
+                </CustomText>
                 {
                     rcc
                       ? <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                        <Text numberOfLines={1} style={styles.PrizeText}>
+                        <CustomText numberOfLines={1} style={styles.PrizeText}>
                             {`${rcc.toString().length <= 3 ? rcc : addKLCToNumber(rcc)} Real Cash Commission`}
-                        </Text>
+                        </CustomText>
                     </View> : null
                 }
                 {
                     rcb
                       ? <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                        <Text numberOfLines={1} style={styles.PrizeText}>
+                        <CustomText numberOfLines={1} style={styles.PrizeText}>
                             {`${rcb.toString().length <= 3 ? rcb : addKLCToNumber(rcb)} Real Cash Bonus`}
-                        </Text>
+                        </CustomText>
                     </View> : null
                 }
                 {
                     tournament
                       ? <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['image_prize_ticket_icon']} style={styles.MoneyIcon} />
-                        <Text numberOfLines={1} style={styles.PrizeText}>
+                        <CustomText numberOfLines={1} style={styles.PrizeText}>
                             {`TICKET: ${tournament}`}
-                        </Text>
+                        </CustomText>
                     </View> : null
                 }
                 {
                     commission
                       ? <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                        <Text numberOfLines={1} style={styles.PrizeText}>
+                        <CustomText numberOfLines={1} style={styles.PrizeText}>
                             {`${commission.toString().length <= 3 ? commission : addKLCToNumber(commission)} Commission`}
-                        </Text>
+                        </CustomText>
                     </View> : null
                 }
                 <View style={styles.ProgressContainer}>
                     <ProgressBar progressPercentage={progress} />
                     <View style={styles.ProgressContentContainer}>
-                        <Text style={styles.EarnText}>
+                        <CustomText style={styles.EarnText}>
                             {`${Math.round(progress)}% completed. Earn`}
-                        </Text>
+                        </CustomText>
                         <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
-                        <Text style={styles.InProgressMoreCoinText}>
+                        <CustomText style={styles.InProgressMoreCoinText}>
                             {`${fixedToDecimal(addCommasToNumber(leftCoinsToEarn), 2, true)} more coins to win prize.`}
-                        </Text>
+                        </CustomText>
                     </View>
                 </View>
             </View>
