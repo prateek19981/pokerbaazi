@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeftContainer: {
-    minWidth: 215,
+    width: 215,
     flexDirection: 'column',
     justifyContent: 'center'
   } as ViewStyle,

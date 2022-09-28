@@ -70,7 +70,7 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
   return (
     <View style={styles.Container}>
     <View style={styles.LeftContainer}>
-      <CustomText style={styles.Heading}>{targetName}</CustomText>
+      <CustomText style={styles.Heading} numberOfLines={1}>{targetName}</CustomText>
       <CustomText style={styles.Subheading}>{convertNumberToCommasKLC(coins)} coins + {hands} Hands</CustomText>
       <CustomText style={styles.Date}>{formatDate(claimDate, DATE_FORMAT.Do_MMM + ' ' + DATE_FORMAT.YYYY)}</CustomText>
     </View>
