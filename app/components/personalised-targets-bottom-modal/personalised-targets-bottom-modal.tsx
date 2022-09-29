@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { FlatList, images, convertNumberToCommasKLC, getTimeLeft } from '@utils'
+import { FlatList, images, convertNumberToCommasKLC, getCountDownTime } from '@utils'
 import { GAME_LIST_TYPE, PRIZE_TYPES } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -21,6 +21,10 @@ export const PersonalisedTargetsBottomModal = observer(() => {
   const { isModalDataLoading = true, isPersonalisedTargetModalSeen = true, personalisedTargetModalData = {}, setTargetSeen } = store.UserStore
   const { prizes = [], targetId = '', expireOn = '' } = personalisedTargetModalData
 
+  const getExpiryCountDown = (expireOn) => {
+    const expireTime = getCountDownTime(expireOn)
+    return expireTime.includes('s') ? '1m' : expireTime
+  }
   const closeBottomModal = () => {
     store.UserStore.setShowPersonalisedTargetModal(true)
     setTargetSeen(targetId)
@@ -107,7 +111,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
           <View style={styles.ExpiryContainer}>
             <CustomText style={styles.DescriptionText}>
               {`Expire in `}
-              <CustomText style={styles.HighlightedText}>{getTimeLeft(expireOn)}</CustomText>
+              <CustomText style={styles.HighlightedText}>{getExpiryCountDown(expireOn)}</CustomText>
             </CustomText>
           </View>
           <CustomTouchableOpacity onPress={ handleButtonPress } style={styles.ButtonBackground}>

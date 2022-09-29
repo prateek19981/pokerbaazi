@@ -4,10 +4,9 @@ import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { makeStyles } from './home-screen-tile.styles'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
-import { FlatList, images } from '@utils'
+import { FlatList, images, addCommasToNumber, convertNumberToCommasKLC, fixedToDecimal, getCountDownTime } from '@utils'
 import { ProgressBar } from '../../../../screens/personalised-targets/components/progress-bar'
-import { getTimeLeft } from '@baazi-games/js-common-utils/src/date'
-import { addCommasToNumber, convertNumberToCommasKLC, fixedToDecimal } from '@baazi-games/js-common-utils'
+
 import { translate } from '@translate'
 import { PRIZE_TYPES } from '@constants'
 import { HomeScreenTileDataType } from '../../../../screens/personalised-targets/target-summary/model'
@@ -34,12 +33,15 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   const [percentageCompleted, setPercentageCompleted] = useState(0)
   const [coinsToEarn, setCoinsToEarn] = useState(0)
   const [prizeList, setPrizeList] = useState([])
+  const [expiresOn, setExpiresOn] = useState('')
 
   const navigateToRoute = () => {
     navigation.navigate('TargetDetails', { targetId })
   }
   const getHomeTileData = () => {
-    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []
+    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []; let tempExpiry = ''
+    const expireTime = getCountDownTime(expireOn)
+    tempExpiry = expireTime.includes('s') ? '1m' : expireTime
     const getNextMilestoneData = totalEligibleCoins >= 0 && Object.keys(activeMilestone).length ? activeMilestone : milestones[milestones.length - 1]
     if (getNextMilestoneData?.coins >= 0) {
       const { coins = 0, prizes = {} } = getNextMilestoneData
@@ -51,6 +53,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     setPercentageCompleted(Math.round(tempMilestoneProgress < 100 ? tempMilestoneProgress : 100))
     setCoinsToEarn(tempCoinsLeftToEarn)
     setPrizeList(tempPrizes)
+    setExpiresOn(tempExpiry)
   }
 
   useEffect(() => {
@@ -112,7 +115,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
         <View style={styles.Header}>
           <View style={styles.ExpiryContainer}>
             <CustomText style={styles.ExpiryText}> {`Expiring in `}
-              <CustomText style={styles.HighlightedText}>{getTimeLeft(expireOn)}</CustomText>
+              <CustomText style={styles.HighlightedText}>{expiresOn}</CustomText>
             </CustomText>
           </View>
           <View style={styles.CoinsContainer}>

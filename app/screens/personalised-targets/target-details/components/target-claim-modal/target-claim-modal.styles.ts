@@ -47,6 +47,7 @@ export const styles = StyleSheet.create({
     lineHeight: 16,
     color: colors.palette.white,
     marginLeft: 4,
+    flex: 1,
   } as TextStyle,
 
   BgImage: {
