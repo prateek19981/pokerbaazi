@@ -10,6 +10,8 @@ import { ChatBot } from '../services/haptik-chatbot'
 import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
 
+const GUEST_SCREENS = ['GuestLoginMobileNumber']
+
 const isAlert = (item) => {
   if (
     !!parseBool(item?.redirectionParams?.extraParams?.showAlert || false) &&
@@ -57,18 +59,12 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
 
   let canNavigate = true
   if (isLoggedIn) {
-    if (
-      item.redirectionParams.redirectionUrl &&
-      item.redirectionParams.redirectionUrl === "GuestLoginMobileNumber"
-    ) {
+    if (item.redirectionParams.redirectionUrl && GUEST_SCREENS.includes(item.redirectionParams.redirectionUrl)) {
       // Logger.warn('Cannot navigate to a pre-login screen since user is logged in')
       canNavigate = false
     }
   } else {
-    if (
-      item.redirectionType === "SCREEN" &&
-      item.redirectionParams.redirectionUrl !== "GuestLoginMobileNumber"
-    ) {
+    if (item.redirectionType === "SCREEN" && !GUEST_SCREENS.includes(item.redirectionParams.redirectionUrl)) {
       // Logger.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
       canNavigate = false
       await Storage.save(config.DEEP_LINKING_CONFIG.deepLinkItemStorageKey, item, Device.isRelease)
@@ -91,7 +87,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       if (item.redirectionParams?.extraParams?.fullBrowser && parseBool(item.redirectionParams?.extraParams?.fullBrowser)) {
         await openFullInternalBrowser(item.redirectionParams.redirectionUrl, (item.redirectionParams?.extraParams?.headerColor ? item.redirectionParams?.extraParams?.headerColor : colors.palette.blue04))
       } else {
-        navigation.push('BrowserView', {
+        navigation.push(isLoggedIn ? 'BrowserView' : 'GuestBrowserView', {
           source,
           uri: item.redirectionParams.redirectionUrl,
           title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
