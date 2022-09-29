@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, ClevertapNativeDisplay } from '@components'
-import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -200,7 +200,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
       trackScreenView('Home')
       branchUnsubscribe.current = await initBranch(navigation, store)
-
+      if (pendingDeeplink.navigationData) {
+        deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
+        pendingDeeplink.navigationData = null
+      }
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
       if (Device.isAndroid) {

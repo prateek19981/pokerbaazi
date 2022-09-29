@@ -125,14 +125,14 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   }
 
   const onPressTermsAndConditions = useRef(() => {
-    navigation.navigate('BrowserView', {
+    navigation.navigate('GuestBrowserView', {
       uri: Device.isSchool ? config.TERMS_OF_USE_SCHOOL : config.TERMS_OF_USE,
       title: translate("auth.termsAndCondition"),
     })
   }).current
 
   const goToContactUs = useRef(() => {
-    navigation.navigate('BrowserView', {
+    navigation.navigate('GuestBrowserView', {
       uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
     })
