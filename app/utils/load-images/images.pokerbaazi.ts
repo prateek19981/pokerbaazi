@@ -869,4 +869,7 @@ export const images = {
   'milestone_3': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-3.webp')),
   'milestone_4': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-4.webp')),
   'milestone_5': getSource(require('../../screens/personalised-targets/target-details/assets/milestone-5.webp')),
+  'td_arc_bg': getSource(require('../../screens/personalised-targets/target-details/assets/td-arc-bg.webp')),
+  'target_details_header_bg': getSource(require('../../screens/personalised-targets/target-details/assets/target-details-header-bg.webp')),
+  'expired_target_header_bg': getSource(require('../../screens/personalised-targets/expired-targets/assets/expired-target-header-bg.webp'))
 }

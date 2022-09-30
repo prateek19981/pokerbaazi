@@ -14,12 +14,18 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blue0C5,
   },
   ProgressAchieved: {
-    position: 'absolute',
     width: 8,
     zIndex: -1,
-    top: 0,
+    height: '100%', 
+    left: 0
+  },
+  ProgressAchievedContainer: {
+    width: 8,
+    zIndex: -1,
+    position: 'absolute',
     left: 17,
   },
+  
   ProgressCoin: {
     height: 8,
     width: 8,

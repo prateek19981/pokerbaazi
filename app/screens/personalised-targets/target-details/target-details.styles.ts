@@ -182,4 +182,27 @@ export const styles = StyleSheet.create({
     width: 28,
   } as ImageStyle,
 
+  MainBg: {
+    width: Device.screenWidth - 32,
+    height: 219,
+    alignSelf: 'center',
+    marginTop: 24,
+  },
+
+  HeaderBg: {
+    width: Device.screenWidth - 44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 24,
+    backgroundColor: colors.palette.blue106,
+    alignSelf: 'center',
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8
+  },
+
+  ArcBg: {
+    width: Device.screenWidth,
+    height: (73.4 *  Device.screenHeight) / 100,
+    top: -90
+  }
 })

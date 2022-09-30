@@ -1,5 +1,5 @@
-import React from 'react'
-import { View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Easing, View , Animated} from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
 import { CustomImage } from '@components'
@@ -20,17 +20,39 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
   const progress = eligibleCoins < maxCoinsToAchieve ? (eligibleCoins * 100) / maxCoinsToAchieve : 100
   const progressGradientHeight = (Math.round(progress) * progressBarHeight) / 100
 
+  const animatedHeight = useRef(new Animated.Value(0)).current
+  const animatedProgressIndicatorTop = useRef(new Animated.Value(0)).current
+
+  useEffect(() => {
+    Animated.timing(animatedHeight, {
+      toValue:  progressGradientHeight && lastMilestoneHeight ? progressGradientHeight - lastMilestoneHeight + 15 : 0,
+      duration: 5000,
+      easing: Easing.linear,
+      useNativeDriver: false 
+    }).start()
+
+    Animated.timing(animatedProgressIndicatorTop, {
+      toValue:  progressGradientHeight && lastMilestoneHeight ? progressGradientHeight - lastMilestoneHeight + 10 : 0,
+      duration: 5000,
+      easing: Easing.linear,
+      useNativeDriver: false
+    }).start()
+
+  }, [progressGradientHeight, lastMilestoneHeight])
+
   const Progress = () => (
-    <LinearGradient
-      colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
-      style={[styles.ProgressAchieved, { height: progressGradientHeight - lastMilestoneHeight + 18 }]}
-    />
+    <Animated.View style={[styles.ProgressAchievedContainer,{height: animatedHeight}]}>
+      <LinearGradient
+        colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
+        style={styles.ProgressAchieved}
+      />
+    </Animated.View>
   )
 
   const ProgressIndicator = () => (
-    <View style={[styles.ProgressIndicator, { top: progressGradientHeight - lastMilestoneHeight + 18 }]}>
+    <Animated.View style={[styles.ProgressIndicator, { top: animatedProgressIndicatorTop }]}>
       <CustomImage resizeMode={'contain'} source={images['progress_coin']} style={styles.ProgressCoin} />
-    </View>
+    </Animated.View>
   )
 
   return (

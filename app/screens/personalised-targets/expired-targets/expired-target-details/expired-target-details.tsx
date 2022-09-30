@@ -38,52 +38,58 @@ export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsP
   const MilestoneSeparator = useRef(() => <View style={styles.MilestoneSeparator} />).current
 
   return (
-    <CustomImageBackground source={images['expired_details_bg']} style={styles.Flex}>
+    <CustomImageBackground source={images.target_details_bg} style={styles.Flex}>
       <ScreenHeader containerStyle={styles.Header} title={'Target Details'} />
       {isLoadingTargetDetails ? (
         <LoadProgress visible={true} />
       ) : (
         <>
-          <View style={styles.ExpiringContainer}>
-            <CustomImage source={images['close_circle_icon']} style={styles.CloseIcon} />
-            <CustomText style={styles.ExpiringText}>
-              Expired on <CustomText style={styles.ExpiryText}>{formatDate(toDate, DATE_FORMAT.DD_MMMM_YYYY)}</CustomText>
-            </CustomText>
-          </View>
-          <View style={styles.MarginTop}>
-            <CustomText style={styles.PrizeText}>Prize claimed</CustomText>
-            <View style={styles.PrizeContainer}>
-              <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.CashImage} />
-              <CustomText style={styles.ClaimText}>₹{convertNumberToCommasKLC(totalClaimedPrizeAmount)}</CustomText>
-            </View>
-            <View style={styles.ClaimView} />
-            <CustomText style={styles.CountNum}>
-              {totalClaimsCount} <CustomText style={styles.CountText}>Total Claims Done</CustomText>
-            </CustomText>
-          </View>
-          <ScrollView style={styles.ScrollView}>
-            <FlatList
-              data={milestoneDetails}
-              renderItem={renderExpiredTargetMilestone}
-              keyExtractor={keyExtractor}
-              horizontal={true}
-              ItemSeparatorComponent={MilestoneSeparator}
-              showsHorizontalScrollIndicator={false}
-              style={styles.List}
-            />
-            <View style={styles.DetailView}>
-              <CustomText style={styles.CoinText}>COIN DETAILS</CustomText>
-              <View style={styles.TargetCoinContainer}>
-                <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
-                <CustomText style={styles.TargetText}>Coins Earned: {addCommasToNumber(totalCoinsEarned)}</CustomText>
+          <CustomImageBackground resizeMode={'stretch'} source={images.expired_target_header_bg} style={styles.MainBg}>
+            <View style={styles.HeaderBg}>
+              <View style={styles.ExpiringContainer}>
+                <CustomImage source={images['close_circle_icon']} style={styles.CloseIcon} />
+                <CustomText style={styles.ExpiringText}>
+                  Expired on <CustomText style={styles.ExpiryText}>{formatDate(toDate, DATE_FORMAT.DD_MMMM_YYYY)}</CustomText>
+                </CustomText>
               </View>
             </View>
-            {params?.targetId ? (
-              <View style={styles.ClaimDetailView}>
-                <TargetClaimDetail targetId={params?.targetId.toString()} />
+            <View style={styles.MarginTop}>
+              <CustomText style={styles.PrizeText}>Prize claimed</CustomText>
+              <View style={styles.PrizeContainer}>
+                <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.CashImage} />
+                <CustomText style={styles.ClaimText}>₹{convertNumberToCommasKLC(totalClaimedPrizeAmount)}</CustomText>
               </View>
-            ) : null}
-          </ScrollView>
+              <View style={styles.ClaimView} />
+              <CustomText style={styles.CountNum}>
+                {totalClaimsCount} <CustomText style={styles.CountText}>Total Claims Done</CustomText>
+              </CustomText>
+            </View>
+          </CustomImageBackground>
+          <CustomImageBackground resizeMode={'stretch'} source={images.td_arc_bg} style={styles.ArcBg}>
+            <ScrollView style={styles.ScrollView}>
+              <FlatList
+                data={milestoneDetails}
+                renderItem={renderExpiredTargetMilestone}
+                keyExtractor={keyExtractor}
+                horizontal={true}
+                ItemSeparatorComponent={MilestoneSeparator}
+                showsHorizontalScrollIndicator={false}
+                style={styles.List}
+              />
+              <View style={styles.DetailView}>
+                <CustomText style={styles.CoinText}>COIN DETAILS</CustomText>
+                <View style={styles.TargetCoinContainer}>
+                  <CustomImage source={images['target_coins']} style={styles.TargetCoinImage} />
+                  <CustomText style={styles.TargetText}>Coins Earned: {addCommasToNumber(totalCoinsEarned)}</CustomText>
+                </View>
+              </View>
+              {params?.targetId ? (
+                <View style={styles.ClaimDetailView}>
+                  <TargetClaimDetail targetId={params?.targetId.toString()} />
+                </View>
+              ) : null}
+            </ScrollView>
+          </CustomImageBackground>
         </>
       )}
     </CustomImageBackground>

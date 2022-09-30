@@ -35,13 +35,14 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
     if (milestone.coins <= eligibleCoins) {
       return MILESTONE_STATUS.COMPLETED
     }
-    if (chasingMilestone?.milestoneId === milestone.milestoneId) {
+    if (chasingMilestone === milestone.milestoneId) {
       return MILESTONE_STATUS.IN_PROGRESS
     }
     return MILESTONE_STATUS.NOT_STARTED
   }
 
   const [renderMilestoneStatusView] = useMilestoneStatusView()
+  
 
   const getViewHeight = (event: LayoutChangeEvent) => {
     const { height } = event.nativeEvent.layout

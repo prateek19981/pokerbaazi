@@ -82,7 +82,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
                         </CustomText>
                         <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                         <CustomText style={styles.InProgressMoreCoinText}>
-                            {`${fixedToDecimal(addCommasToNumber(leftCoinsToEarn), 2, true)} more coins to win prize.`}
+                            {`${addCommasToNumber(fixedToDecimal(leftCoinsToEarn, 2, true))} more coins to win prize.`}
                         </CustomText>
                     </View>
                 </View>

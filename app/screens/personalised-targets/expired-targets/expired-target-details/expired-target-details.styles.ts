@@ -1,4 +1,5 @@
 import { fonts } from "@theme"
+import { Device } from "@utils"
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from "react-native"
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -6,7 +7,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.transparent
   },
   ExpiringContainer: {
-    marginTop: 20,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -97,7 +97,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ScrollView: {
-    marginTop: 60,
+    marginTop: 79,
   } as ViewStyle,
 
   List: {
@@ -131,4 +131,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   MilestoneSeparator: {
     width: 16
   } as ViewStyle,
+
+  HeaderBg: {
+    width: Device.screenWidth - 44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 24,
+    backgroundColor: colors.palette.red821,
+    alignSelf: 'center',
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8
+  },
+
+  ArcBg: {
+    width: Device.screenWidth,
+    height: (73.4 *  Device.screenHeight) / 100,
+    top: -90
+  },
+  MainBg: {
+    width: Device.screenWidth - 32,
+    height: 219,
+    alignSelf: 'center',
+    marginTop: 24,
+  },
 })
