@@ -260,7 +260,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     currentUserId.current = userId
     currentUserName.current = username
     notesInputModalRef.current.setUserName(username)
-    showPlayerInfo()
 
     // Set player stats
     if (!isOpponent || !gameAnonymous) {
@@ -280,16 +279,15 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       const myCareerStats = await store.MyCareerStore.getMyCareerStats(gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
       statsData['careerStats'] = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
 
-      // Setting Career stats before fetching the tourney stats
-      playerInfoModalRef.current.setStatisticsData(statsData)
-
       if (isTourney) {
         const result = await store.WinnersStore.fetchWinnerDetails([userId], ['top_scores', 'recent_activities', 'tournament_lifetime_details'], true)
-        statsData['tourneyStats'] = result[userId] || store.WinnersStore.defaultWinnerData
         // Updating tourney stats
-        playerInfoModalRef.current.setStatisticsData(statsData)
+        statsData['tourneyStats'] = result[userId] || store.WinnersStore.defaultWinnerData
       }
+      playerInfoModalRef.current.setStatisticsData(statsData)
     }
+
+    showPlayerInfo()
   }
 
   const show = async (seatId: number, gameState) => {

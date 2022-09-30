@@ -266,9 +266,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SeparateStatView: {
-    alignItems: 'center',
     width: '20%',
     height: 61,
+    alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -284,6 +284,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PercentageText: {
+    width: '100%',
+    textAlign: 'center',
     color: colors.palette.white,
     lineHeight: 18,
     fontSize: 15,
@@ -324,6 +326,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   OrangePercentageText: {
+    width: 50,
+    textAlign: 'left',
     color: colors.palette.yellow42,
     lineHeight: 17,
     fontSize: 14,
@@ -332,6 +336,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   BluePercentageText: {
+    width: 50,
+    textAlign: 'right',
     color: colors.palette.blueE3,
     lineHeight: 17,
     fontSize: 14,
