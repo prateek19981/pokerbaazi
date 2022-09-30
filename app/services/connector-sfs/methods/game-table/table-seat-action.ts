@@ -113,12 +113,13 @@ function processUserCallAction(this: RoomHandler, params: any) {
 
 function processUserAllInAction(this: RoomHandler, params: any) {
   const stopSpinner = { timestamp: 0 }
+  const advanceAction: any = { }
 
   const betChips = getBetChipsInfo.call(this, params)
   const userStatus = getUserStatusInfo.call(this, params)
+  advanceAction.timestamp = params.timestamp
 
   stopSpinner.timestamp = params.timestamp
-
   // Data events
   this.gameState.updateGameState('table-bet-chips', betChips)
 
@@ -126,6 +127,7 @@ function processUserAllInAction(this: RoomHandler, params: any) {
   if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // username to be changed to userId later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
+    this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
   }
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
