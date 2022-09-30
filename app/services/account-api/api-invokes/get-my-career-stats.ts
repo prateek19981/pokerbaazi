@@ -67,7 +67,11 @@ export class MyCareerStats implements BaseApiHandler {
             threeBet: percentValue(ratios['3bet']),
             foldToThreeBet: percentValue(ratios.fold_to_3bet),
             cbet: percentValue(ratios.cbet),
-            foldToCbet: percentValue(ratios.fold_to_cbet)
+            foldToCbet: percentValue(ratios.fold_to_cbet),
+            allin: percentValue(ratios.allin),
+            ats: percentValue(ratios.steal),
+            fold: percentValue(ratios.fold),
+            fta: percentValue(ratios.fta)
           }
         })
         userData[user.user_id] = percentData

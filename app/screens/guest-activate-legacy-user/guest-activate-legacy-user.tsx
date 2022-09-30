@@ -78,10 +78,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
   }
 
   const goToContactUs = () => {
-    navigation.navigate('BrowserView', {
-      uri: config.SUPPORT,
-      title: 'Contact Us',
-    })
+    navigation.navigate('GuestBrowserView', { uri: config.SUPPORT, title: 'Contact Us' })
   }
 
   return (

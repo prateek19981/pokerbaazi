@@ -25,7 +25,8 @@ export const sounds = {
   foldVoice: { file: require('./sounds/player-action-fold-voice.mp3'), title: 'Fold Voice', icon: '', count: 1 },
   winnerAof: { file: require('./sounds/winner-aof.mp3'), title: 'Winner Aof', icon: '', count: 1 },
   buttonPressAof: { file: require('./sounds/aof-button-press.mp3'), title: 'AOF Button Press', icon: '', count: 1 },
-
+  generic: { file: require('./sounds/generic.mp3'), title: 'Generic Default', icon: '', count: 1 },
+  goat: { file: require('./sounds/goat.wav'), title: 'GOAT', icon: '', count: 1 },
   specialThemeAnthem: { file: require('./sounds/card-deal-community.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
 }
 
