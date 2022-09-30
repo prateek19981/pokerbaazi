@@ -62,7 +62,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
   center.delegate = self;
   // BranchIO
-  [RNBranch useTestInstance];
+  //   [RNBranch useTestInstance];
   [[Branch getInstance] setRequestMetadataKey:@"$clevertap_attribution_id" value:[[CleverTap sharedInstance] profileGetCleverTapAttributionIdentifier]];
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   [CleverTap autoIntegrate];
@@ -91,6 +91,16 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
 
   [[HPKit sharedSDK] setup];
 
+  return YES;
+}
+
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
+  [RNBranch application:app openURL:url options:options];
+  return YES;
+}
+
+- (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
+  [RNBranch continueUserActivity:userActivity];
   return YES;
 }
 
