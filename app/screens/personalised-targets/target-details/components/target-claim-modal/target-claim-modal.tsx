@@ -25,9 +25,6 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
     setClaimModalVisible(false)
   }).current
 
-  const showModal = useRef(() => {
-    setClaimModalVisible(true)
-  }).current
 
   const handleClaim = () => onConfirm(milestoneClaimId)
 
@@ -38,7 +35,6 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
       showHeader={false}
       animationOffset={-350}
       isVisible={isTargetClaimModalVisible}
-      onModalShow={showModal}
       inOutAnimation={'slide'}
       slideDirection={'top'}
     >

@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   EligibleContainer: {
-    marginTop: 22,
+    marginTop: 18,
   } as ViewStyle,
 
   EligibleText: {
