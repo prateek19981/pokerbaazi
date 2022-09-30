@@ -11,6 +11,10 @@ import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/
 
 import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
 import { styles } from './block-details.style'
+import { Sentry } from '@services'
+
+// Leaderboard cache interval of 10 mins
+const CACHE_AGE = 10 * 60 * 1000
 
 export const BlockDetails: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
@@ -19,6 +23,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
     const timerInfo = useRef(null)
     const rankAndPaidPlacesRef = useRef(null)
     const store = useStores()
+    const { leaderboardCache } = store.LeaderboardStore
 
     const details = useRef({
       gameName: '',
@@ -71,20 +76,39 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
     }).current
 
     const handleLeaderboardData = useRef(async (params) => {
-      const { fetchLeaderboard, table, bigBlind } = params
-      if (fetchLeaderboard) {
-        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, bigBlind, false)
-        const { paidPlaces, userRank, promotionName } = data || {}
-        if (userRank) {
-          params = {
-            ...params,
-            paidPlaces,
-            userRank,
-            promotionName,
+      try {
+        const { fetchLeaderboard, table, bigBlind, gameType } = params
+        const cachedData = leaderboardCache[`${gameType}-${table?.gameId}-${bigBlind}`]
+        // checking if cache is there then there is no need for another api call until CACHE_AGE (cache interval time) is exceeded
+        if (cachedData) {
+          if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
+            rankAndPaidPlacesRef?.current?.showLeaderboardData()
+            return
           }
         }
+        if (fetchLeaderboard) {
+          // Fetching 'paidPlaces' for only first time as the value of paidPlaces remains same
+          if (!table.leaderboardData.paidPlace) {
+            const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, bigBlind, false)
+            const { paidPlaces, promotionName, leaderboardId } = data || {}
+            table.setLeaderboardData({ paidPlaces, promotionName, leaderboardId })
+          }
+          // Getting current user rank
+          const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(
+            'leaderboards',
+            params.gameType,
+            store.LeaderboardStore.initialFilter(params.gameType, true, true),
+            [{ key: 'leaderboard_id', value: table.leaderboardData.leaderboardId }],
+          )
+          table.setLeaderboardData({ userRank: currentUserData?.rank || 0 })
+          // Setting leaderboard cache
+          leaderboardCache[`${gameType}-${table?.gameId}-${bigBlind}`] = { cachedTime: Date.now() }
+          rankAndPaidPlacesRef?.current?.showLeaderboardData()
+        }
+
+      } catch (err) {
+        Sentry.error(`Fetch table leaderboard data ${err})}`)
       }
-      rankAndPaidPlacesRef?.current?.setLeaderboardData(params)
     }).current
 
     useImperativeHandle(ref, () => ({ setData, handleLeaderboardData }))

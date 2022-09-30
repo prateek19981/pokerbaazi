@@ -115,6 +115,7 @@ export interface CircularProgressRef {
 
 interface CircularProgressProps {
   value?: number
+  fill?: number
   size?: number
   width: number
   maxValue?: number

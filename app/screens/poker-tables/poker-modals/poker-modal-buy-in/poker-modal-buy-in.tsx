@@ -359,6 +359,7 @@ const PokerModalBuyInComponent = memo(
                   onValueChange={setSliderValue}
                   debounceDelay={0}
                   containerStyle={styles.SliderStyle}
+                  sliderMax={buyInData.maxBuyIn}
                 />
               </View>
               <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
@@ -566,7 +567,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }
 
   const getInitialBuyIn = (buyInData, buyInPercent) => {
-    return Math.round(buyInData.gameMinBuyIn + (buyInData.gameMaxBuyIn - buyInData.gameMinBuyIn) * (buyInPercent / 100))
+    return Math.floor(buyInData.gameMinBuyIn + (buyInData.gameMaxBuyIn - buyInData.gameMinBuyIn) * (buyInPercent / 100))
   }
 
   const show = async (
