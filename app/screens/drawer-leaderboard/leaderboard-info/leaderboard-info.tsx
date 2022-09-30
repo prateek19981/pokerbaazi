@@ -106,8 +106,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       return { value: item.startTime, label }
     })
 
-  const updateUserRank = () => {
-    table.setLeaderboardData({ userRank: currentUser?.rank || 0 })
+  const updateUserRank = (currentUserData) => {
+    table.setLeaderboardData({ userRank: currentUserData?.rank || 0 })
     table.c.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: false })
   }
 
@@ -115,9 +115,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     (async () => {
       setIsLoading(true)
       const filter: any = initialFilter(gameType, isAfterStartTime, isIntervalActive)
-      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
+      const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
       setIsLoading(false)
-      updateUserRank()
+      updateUserRank(currentUserData)
     })()
 
     return () => {
@@ -227,9 +227,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { index: itemIndex, date: _date, time })
+      const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { index: itemIndex, date: _date, time })
       setIsLoading(false)
-      updateUserRank()
+      updateUserRank(currentUserData)
     })()
     setShow(false)
   }
@@ -242,9 +242,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { date: _date })
+      const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { date: _date })
       setIsLoading(false)
-      updateUserRank()
+      updateUserRank(currentUserData)
     })()
     setShow(false)
   }
