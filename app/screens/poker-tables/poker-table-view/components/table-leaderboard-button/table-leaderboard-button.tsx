@@ -25,14 +25,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const fetchLeaderBoardData = async () => {
     const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, gameState?.gameBigBlind)
-    const { paidPlaces, userRank, promotionName } = data || {}
-    if (userRank) {
-      table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
-        paidPlaces,
-        userRank,
-        promotionName,
-      })
-    }
+    const { paidPlaces, promotionName } = data || {}
+    table.setLeaderboardData({ paidPlaces, promotionName })
     return data
   }
 
