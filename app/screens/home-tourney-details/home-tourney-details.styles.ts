@@ -85,23 +85,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   // ------- footer -------- //
 
   Footer: {
-    height: Device.insetBottom ? 76 : 56,
+    paddingBottom: 20,
     paddingTop: 10,
     backgroundColor: colors.cardViewBackgroundColor,
     shadowColor: colors.palette.shadowColor,
-
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    //
-    // elevation: 4.5,
   } as ViewStyle,
 
   FooterContentContainer: {
-    flex: 1,
+    // flex: 1,
     paddingLeft: 20,
     paddingRight: 20,
   } as ViewStyle,

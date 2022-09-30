@@ -7,12 +7,13 @@ export const CleverTap: any = {
   ...CleverTapService,
 
   createNotificationChannel: () => {
-    CleverTapService.createNotificationChannel(
+    CleverTapService.createNotificationChannelWithSound(
       config.NOTIFICATION_CHANNEL_ID,
       config.NOTIFICATION_CHANNEL_NAME,
       config.NOTIFICATION_CHANNEL_DESC,
       3,
-      true
+      true,
+      'generic.mp3'
     )
   },
 

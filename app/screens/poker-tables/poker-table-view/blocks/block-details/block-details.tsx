@@ -79,8 +79,11 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       try {
         const { fetchLeaderboard, table, bigBlind, gameType } = params
         const cachedData = leaderboardCache[`${gameType}-${table?.gameId}-${bigBlind}`]
+        if (!table.leaderboardData.groupId) {
+          return
+        }
         // checking if cache is there then there is no need for another api call until CACHE_AGE (cache interval time) is exceeded
-        if (cachedData) {
+        if (cachedData && table.leaderboardData.groupId) {
           if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
             rankAndPaidPlacesRef?.current?.showLeaderboardData()
             return
@@ -90,8 +93,8 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
           // Fetching 'paidPlaces' for only first time as the value of paidPlaces remains same
           if (!table.leaderboardData.paidPlace) {
             const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, bigBlind, false)
-            const { paidPlaces, promotionName, leaderboardId } = data || {}
-            table.setLeaderboardData({ paidPlaces, promotionName, leaderboardId })
+            const { paidPlaces, promotionName, leaderboardId, groupId } = data || {}
+            table.setLeaderboardData({ paidPlaces, promotionName, leaderboardId, groupId })
           }
           // Getting current user rank
           const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(
@@ -103,6 +106,10 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
           table.setLeaderboardData({ userRank: currentUserData?.rank || 0 })
           // Setting leaderboard cache
           leaderboardCache[`${gameType}-${table?.gameId}-${bigBlind}`] = { cachedTime: Date.now() }
+          rankAndPaidPlacesRef?.current?.showLeaderboardData()
+        }
+
+        else {
           rankAndPaidPlacesRef?.current?.showLeaderboardData()
         }
 

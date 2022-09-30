@@ -71,7 +71,8 @@ const pokerTableLeaderboard = () => ({
     userRank: 0,
     paidPlaces: 0,
     promotionName: '',
-    leaderboardId: 0
+    leaderboardId: 0,
+    groupId: 1
   }
 })
 
