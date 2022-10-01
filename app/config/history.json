@@ -1,57 +1,12 @@
 [
   {
-    "time": "2022-09-30T14:48:42.680Z",
-    "version": "2.2.399+release.soft",
+    "time": "2022-10-01T11:50:01.496Z",
+    "version": "2.2.401+release.soft",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.399.apk"
-  },
-  {
-    "time": "2022-09-30T13:13:09.113Z",
-    "version": "2.2.398+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.398.apk"
-  },
-  {
-    "time": "2022-09-30T10:27:14.460Z",
-    "version": "2.2.396+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.396.apk"
-  },
-  {
-    "time": "2022-09-30T01:51:17.965Z",
-    "version": "2.2.394+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.394.apk"
-  },
-  {
-    "time": "2022-09-29T02:33:15.858Z",
-    "version": "2.2.393+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.393.apk"
-  },
-  {
-    "time": "2022-09-27T11:12:03.974Z",
-    "version": "2.2.391+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.391.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.401.apk"
   },
   {
     "time": "2022-09-22T16:29:57.583Z",
