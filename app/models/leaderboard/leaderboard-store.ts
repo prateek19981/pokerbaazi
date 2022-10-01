@@ -113,7 +113,7 @@ export const LeaderboardModel = types
       }
     },
 
-    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, gameId: number, gameBigBlind: number) {
+    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType) {
       const params = { leaderboard_type: gameType }
       try {
         self.isLoading = true
@@ -204,7 +204,7 @@ export const LeaderboardModel = types
         self.rootStore.showApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
       }
     }),
-    initialFilter: flow(function* (gameType: string, isAfterStartTime, isIntervalActive) {
+    initialFilter: (gameType: string, isAfterStartTime, isIntervalActive) => {
       const { leaderboardTypeDetails } = self.rootStore.LeaderboardStore
       const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
 
@@ -263,7 +263,7 @@ export const LeaderboardModel = types
         default:
           return {}
       }
-    }),
+    },
   }))
   .actions((self) => ({
     fetchLeaderboardUserLists: flow(function* (screenId: string, gameType: string, filter?: ObjectType, overrideParams?: any) {
