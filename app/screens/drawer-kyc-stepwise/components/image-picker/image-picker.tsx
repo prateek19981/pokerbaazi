@@ -48,6 +48,8 @@ export const ImagePicker: React.FunctionComponent<ImagePickerProps> = (props) =>
         quality={1}
         pickedImage={imageHandler}
         isEnabled={isDisabled}
+        maxHeight={500}
+        maxWidth={500}
       >
         {selectedImage.uri ? (
           <Image source={{ uri: selectedImage.uri }} style={styles.UploadDocumentUploadedImage} />
