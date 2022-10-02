@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
+import { INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -22,6 +22,9 @@ export const UserTicketsModel = types
     pastTickets: [],
     totalCurrentRecords: 0,
     totalPastRecords: 0,
+    personalisedTargetTickets: [],
+    isLoadingPersonalisedTargetTickets: false,
+    totalRecords: 0
   }))
   .actions((self) => ({
     updateTickets: (result: any, reset: boolean) => {
@@ -45,6 +48,10 @@ export const UserTicketsModel = types
       } else {
         self.pastTickets = [...self.pastTickets, ...Object.values(ticketList)]
       }
+    },
+
+    updatePersonalisedTicketsData: (result: any, reset: boolean) => {
+      self.personalisedTargetTickets = result
     },
 
     resetData: () => {
@@ -85,6 +92,33 @@ export const UserTicketsModel = types
           })
         }
       } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
+      }
+    }),
+    getPersonalisedTargetTickets: flow(function* (screenId: string, type = 'past', source:'personalized_target', pageNum?: number) {
+      try {
+        self.isLoadingPersonalisedTargetTickets = true
+        const params = [
+          { key: 'type', value: type },
+          { key: 'source', value: source },
+          { key: 'sub_type', value: 'app' },
+          { key: 'limit', value: RECORD_LIMIT },
+          { key: 'offset', value: pageNum }
+        ]
+        const data = yield Api.getPersonalisedTargetTickets(params)
+        const { tickets, totalRecords } = data.msg
+        let updatedTicketList = []
+        if (pageNum === INITIAL_PAGE_NUM) {
+          updatedTicketList = tickets
+        } else {
+          updatedTicketList = [...self.personalisedTargetTickets, ...tickets]
+        }
+        self.personalisedTargetTickets = updatedTicketList
+        self.totalRecords = totalRecords
+        self.isLoadingPersonalisedTargetTickets = false
+        return data.msg
+      } catch (error) {
+        self.isLoadingPersonalisedTargetTickets = false
         self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
       }
     })

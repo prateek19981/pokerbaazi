@@ -469,7 +469,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     </View>
   )
 
-  console.log({ feeApplicableAmount })
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Withdraw'} />
