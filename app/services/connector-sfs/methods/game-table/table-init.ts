@@ -673,7 +673,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
-    gameState.tableThemeId = isZoomGame && 'Zoom'
     gameState.gameMaxBuyIn = gameMaxBuyIn
     gameState.gameMinBuyIn = gameMinBuyIn
 
