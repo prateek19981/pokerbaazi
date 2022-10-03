@@ -1,5 +1,5 @@
-import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref } from 'react'
-import { TextInput } from 'react-native'
+import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref, useCallback } from 'react'
+import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, useAnimatedProps, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -7,7 +7,7 @@ import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFF
 import { Device } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { animateTiming } from '../common/common'
-import { cards, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-cards.assets'
+import { cards, SHOW_CARD_ICON, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-cards.assets'
 import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
 
@@ -15,6 +15,7 @@ export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
 const AnimatedImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export interface BlockHandStrengthVars {
   visibilityProgress: SharedValue<number>,
@@ -102,6 +103,7 @@ export interface BlockDealCardRef {
   getCard: () => CardType
   setCard: (card: CardType) => void
   getDeck: () => DeckType
+  setShowCardIcon: (value: number) => void
   setDeck: (backDeck: DeckType, frontDeck?: DeckType) => void
   setPosition: (point: StaticPoint) => void
 }
@@ -109,6 +111,7 @@ export interface BlockDealCardRef {
 export interface BlockDealCardProps {
   ref?: Ref<BlockDealCardRef>
   seatId: number
+  cardId: number
   cardIndex: number
   numberOfCards: number
   numberOfSeats: number
@@ -117,27 +120,36 @@ export interface BlockDealCardProps {
   seatOpen: SharedValue<number>
   seatBlackout: SharedValue<number>
   isUserCurrent: SharedValue<number>
+  showCardDetails: any,
+  onPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
+
+const formatCardNo = (index) => `showCardNo${index + 1}`
 
 export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwardRef((props, ref) => {
   const {
+    cardId,
     seatId,
     cardIndex,
     numberOfCards,
     numberOfSeats,
+    showCardDetails,
     dealing,
     seatOpen,
     seatBlackout,
     isUserCurrent,
     position = { x: 0, y: 0 },
+    onPress,
   } = props
 
   const cardValueRef = useRef<CardType>('CB')
   const deckValueRef = useRef<DeckType>('classic')
   const cardImageRef = useRef<any>(null)
+  const showCardSelected = useRef(false)
 
   const positionX = useSharedValue(position.x)
   const positionY = useSharedValue(position.y)
+  const showCardIconVisible = useSharedValue(0)
 
   const cardImageSource = cards[deckValueRef.current][cardValueRef.current]
 
@@ -185,6 +197,10 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     return { opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]) }
   })
 
+  const ShowCardIconStyle = useAnimatedStyle(() => {
+    return { opacity: showCardIconVisible.value }
+  })
+
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -195,6 +211,11 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
     getCard: () => {
       return cardValueRef.current
+    },
+
+    setShowCardIcon: (value = 1) => {
+      showCardIconVisible.value = value
+      showCardSelected.current = !!value
     },
 
     setCard: (value = 'CB') => {
@@ -223,10 +244,20 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
   }))
 
+  const onHandlerPress = useCallback(async () => {
+    showCardSelected.current = !showCardSelected.current
+    showCardDetails.current[formatCardNo(cardIndex)] = showCardSelected.current ? 1 : 0
+    const isCurrentUserCard = await onPress(seatId, showCardDetails.current)
+    if (isCurrentUserCard) {
+      await animateTiming(showCardIconVisible, showCardSelected.current ? 1 : 0, { duration: 100, easing: Easing.bounce })
+    }
+  }, [])
+
   return (
-    <Animated.View style={[styles.Container, styles.Blackout, styles.Shadow, containerStyle]}>
+    <AnimatedPress style={[styles.Container, styles.Blackout, styles.Shadow, containerStyle]} onPress={onHandlerPress}>
       <AnimatedImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
-    </Animated.View>
+      <AnimatedImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
+    </AnimatedPress>
   )
 })
 
@@ -253,10 +284,12 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   props: BlockDealCardsProps,
   ref: React.RefObject<BlockDealCardsRef>) => {
 
-  const { points, duration: DURATION } = props
+  const { points, onCardPress, duration: DURATION } = props
 
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
+  const showCardDetails = useRef({})
+
   const PLAYER_WIDTH = 62 * Device.tableScale
   const tableWidth = 140 * Device.tableScale
 
@@ -489,8 +522,16 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           handStrengthRefs.current.map((percentage) => percentage.reset(animate))
         )
       )
-      dealing.value = 0
 
+      Array(points.numberOfCards).fill(0).forEach((_, index) => {
+        showCardDetails.current[formatCardNo(index)] = 0
+      })
+
+      cardRefs.current.forEach((card) => {
+        card.setShowCardIcon(0)
+      })
+
+      dealing.value = 0
     },
 
     dimCards: async (animate = true, seatId) => {
@@ -547,8 +588,11 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       return (
         <BlockDealCard
           key={key}
+          cardId={cardId}
           seatId={seatId}
           cardIndex={cardIndex}
+          onPress={onCardPress}
+          showCardDetails={showCardDetails}
           numberOfCards={points.numberOfCards}
           numberOfSeats={points.numberOfSeats}
           dealing={dealing}
@@ -568,7 +612,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       />
     ])
 
-    return (<Animated.View pointerEvents={'none'} key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
+    return (<Animated.View key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
   })
 
   return (<>{components}</>)

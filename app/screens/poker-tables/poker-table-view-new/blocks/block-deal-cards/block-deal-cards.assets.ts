@@ -294,3 +294,4 @@ export const cards: CardMap = {
 
 export const ALL_DECKS = Object.keys(cards) as DeckType[]
 export const ALL_CARDS = Object.keys(cards['classic']) as CardType[]
+export const SHOW_CARD_ICON = images['show_card_icon']

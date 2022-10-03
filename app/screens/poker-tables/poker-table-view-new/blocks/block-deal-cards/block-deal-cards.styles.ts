@@ -74,6 +74,14 @@ export const styles = StyleSheet.create({
     paddingBottom: 0,
     includeFontPadding: false,
     top: PERCENTAGE_HEIGHT / 2,
-  }
+  },
+
+  ShowCardIcon: {
+    height: 10,
+    width: 16,
+    alignSelf: 'flex-start',
+    position: 'absolute',
+    elevation: 20,
+  },
 
 })
