@@ -133,7 +133,7 @@ export const HomeCashGamesGroupsListModel = types
     fetchZoomList: flow(function* () {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
-          const response = Device.isProd ? yield Api.getZoomLobbyList() : yield Api.getLobbyList({ lobbyId: [11] })
+          const response = yield Api.getLobbyList({ lobbyId: [11] })
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
           return self.convertZoomList(response?.msg?.list)
         } catch (e) {
