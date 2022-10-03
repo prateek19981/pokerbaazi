@@ -143,7 +143,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
                   <CustomText style={styles.EarnText}>Earn</CustomText>
                   <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                   <CustomText style={styles.InProgressMoreCoinText}>
-                    {`${fixedToDecimal(addCommasToNumber(coinsLeftToEarn), 0, true)} more coins to win prize.`}
+                    {`${addCommasToNumber(fixedToDecimal(coinsLeftToEarn, 2, true))} more coins to win prize.`}
                   </CustomText>
                 </View>
               ) : null}

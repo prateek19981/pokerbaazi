@@ -29,8 +29,8 @@ export const AudioRecorderPlayerStory = () => {
 
   const [base64Content, setBase64Content] = useState('')
 
-  const [compressedContent, setCompressedContent] = useState(new Array(ENCODINGS.LENGTH).fill(''))
-  const [decompressedContent, setDecompressedContent] = useState(new Array(ENCODINGS.LENGTH).fill(''))
+  const [compressedContent, setCompressedContent] = useState(Array(ENCODINGS.LENGTH).fill(''))
+  const [decompressedContent, setDecompressedContent] = useState(Array(ENCODINGS.LENGTH).fill(''))
 
   const [isRecording, setRecording] = useState(false)
   const [isPlaying, setPlaying] = useState(false)
