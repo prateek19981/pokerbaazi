@@ -20,7 +20,11 @@ export const styles = StyleSheet.create({
   TotalWinningAmount: {
     fontFamily: fonts.medium,
     fontSize: 32,
-    lineHeight: 38.4,
+    color: colors.palette.white,
+  },
+  TotalWinningAmountSmall: {
+    fontFamily: fonts.medium,
+    fontSize: 28,
     color: colors.palette.white,
   },
   TotalWinningsButton: {
