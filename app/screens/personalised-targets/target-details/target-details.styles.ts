@@ -204,5 +204,14 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth,
     height: (73.4 *  Device.screenHeight) / 100,
     top: -90
-  }
+  },
+  ActiveTargetTagContainer: {
+    left: 2,
+    top: 8 - 18,
+    position: 'absolute',
+  },
+  ActiveTargetTag: {
+    width: 76,
+    height: 22.5,
+  },
 })

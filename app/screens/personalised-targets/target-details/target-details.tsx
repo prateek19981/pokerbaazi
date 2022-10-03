@@ -3,7 +3,7 @@ import { Dimensions, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader } from '@components'
+import { AnimatedNumber, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader } from '@components'
 import { addCommasToNumber, Device, fixedToDecimal, getCountDownTime, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -84,10 +84,13 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                 </View>
               </View>
               <View style={styles.EligibleContainer}>
+                <View style={styles.ActiveTargetTagContainer}>
+                  <CustomImage resizeMode={'contain'} source={images['active_target_tag']} style={styles.ActiveTargetTag} />
+                </View>
                 <CustomText style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</CustomText>
                 <View style={styles.TargetCoinContainer}>
                   <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
-                  <CustomText style={styles.TargetText}>{addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))}</CustomText>
+                  <AnimatedNumber value={2000} height={38} numberStyle={styles.TargetText} />
                 </View>
                 <View style={styles.ClaimContainer}>
                   <View style={styles.PrizeContainer}>
