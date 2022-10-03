@@ -115,7 +115,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       lottieRef.current?.reset()
       lottieRef.current?.setNativeProps({
-        speed: Math.round(TIMER_LOTTIE_SPEED / milliseconds)
+        speed: TIMER_LOTTIE_SPEED / milliseconds
       })
       lottieRef.current?.play()
 
