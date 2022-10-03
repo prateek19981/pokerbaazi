@@ -156,7 +156,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
         <Animated.View style={[styles.Overflow, cutoffStyle]}>
           {/* <ReanimatedFastImage style={[styles.Spinner, spinnerStyle]} resizeMode={'contain'} source={images['image_progress']} /> */}
           <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textLabelProps} editable={false} underlineColorAndroid={null}/>
-          <CustomLottieView style={styles.SpinnerLottie} ref={lottieRef} source={timerLottie} loop={false} autoPlay={false}/>
+          <CustomLottieView style={styles.SpinnerLottie} ref={lottieRef} source={timerLottie} loop={false} autoPlay={false} resizeMode={'cover'}/>
           {/* <CustomImage style={styles.SpinnerFrame} resizeMode={'contain'} source={images['image_timer_frame']} /> */}
         </Animated.View>
       </Animated.View>
