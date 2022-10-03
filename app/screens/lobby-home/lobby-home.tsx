@@ -8,7 +8,7 @@ import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranc
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
+import { CleverTapNativeDisplayService, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
 
@@ -131,7 +131,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
-  const { personalisedTargets } = store.UserStore  
 
   const branchUnsubscribe = useRef(null)
 
@@ -228,6 +227,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       if (store.AppStateStore.showHowToPlayPokerModal) {
         navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
       }
+      const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
+      store.AppConfigStore.updateUserSegment(response?.USER_SEGMENT_ID)
+
       setLoaded(true)
     })()
     return () => {
