@@ -10,9 +10,6 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
-import { Logger } from '@baazi-games/rn-services-logger'
-Logger.logsEnabled = false
-
 const LEADERBOARD_UPDATE_DELAY = 10 * 1000
 const LEADERBOARD_CACHE_AGE = 10 * 60 * 1000 + LEADERBOARD_UPDATE_DELAY
 const LATENCY_DELAY = 5 * 1000

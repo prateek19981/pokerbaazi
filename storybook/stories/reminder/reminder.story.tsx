@@ -9,7 +9,7 @@ import { styles } from './reminder.styles'
 export const ReminderStory = () => {
 
   const setReminder = () => {
-    Reminder.getInstance().setReminder({ eventDate: 'Wed Sep 23 2021 06:30:00 GMT+0000 (Coordinated Universal Time)', eventTitle: "Test Reminder", _isUpdate: false })
+    Reminder.getInstance().setReminder({ eventDate: 'Wed Sep 23 2021 06:30:00 GMT+0000 (Coordinated Universal Time)', eventTitle: 'Test Reminder', _isUpdate: false })
   }
 
   return (

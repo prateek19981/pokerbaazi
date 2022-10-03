@@ -73,7 +73,7 @@ export const TableTabsStory = () => {
         <UseCase text={'Insert Tabs'} style={styles.UseContainer}>
           <CustomButton
             type={'solid'}
-            title="Insert Tab"
+            title={'Insert Tab'}
             onPress={insertButton}
             titleStyle={styles.ButtonTitle}
             containerStyle={styles.ButtonContainer}

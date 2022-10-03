@@ -35,7 +35,7 @@ const getScreenSize = (): string => {
     return `${screenWidth}x${screenHeight} (${actualScreenWidth}x${actualScreenHeight}) (${PixelRatio.get()}x)`
   } catch (e) {
     Sentry.log(`getScreenSize: NOT_FOUND`)
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }
 
@@ -44,7 +44,7 @@ export const getDeviceFingerprintId = (): string => {
     return Device.uniqueId
   } catch (e) {
     Sentry.log(`getDeviceFingerprintId: NOT_FOUND`)
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }
 
@@ -53,25 +53,25 @@ const getDeviceId = (): string => {
     return Device.uniqueId
   } catch (e) {
     Sentry.log(`getDeviceId: NOT_FOUND`)
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }
 
 const getDeviceAdId = async () => {
   try {
     const getAdvertisingId = await RNAdvertisingId.getAdvertisingId()
-    return getAdvertisingId?.advertisingId || "NOT_FOUND"
+    return getAdvertisingId?.advertisingId || 'NOT_FOUND'
   } catch (e) {
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }
 
 const getOS = (): string => {
   try {
-    return Device.systemName + " " + Device.systemVersion
+    return Device.systemName + ' ' + Device.systemVersion
   } catch (e) {
     Sentry.log(`getOS: NOT_FOUND`)
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }
 
@@ -80,7 +80,7 @@ const getDeviceModel = (): string => {
     return Device.model
   } catch (e) {
     Sentry.log(`getDeviceModel: NOT_FOUND`)
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }
 
@@ -108,7 +108,7 @@ const getCommonParams = async (forceRefresh = false) => {
 const getSignInParams = async () => {
   try {
     const commonParams = await getCommonParams()
-    // Specify signin specific params if any
+    // Specify sign-in specific params if any
     return {
       ...commonParams
     }
@@ -134,9 +134,9 @@ const getSignUpParams = async (signUpCode?: string) => {
     const commonParams = await getCommonParams()
     // Specify signup specific params
     const signUpParams: any = {
-      "reg_type_id": 2, // Default for mobile app
+      'reg_type_id': 2, // Default for mobile app
     }
-    if (signUpCode) signUpParams["sign_up_code"] = signUpCode
+    if (signUpCode) signUpParams['sign_up_code'] = signUpCode
     return {
       ...commonParams,
       ...signUpParams
@@ -145,15 +145,15 @@ const getSignUpParams = async (signUpCode?: string) => {
     Sentry.log(`Error while preparing sign up params: ${error}`)
     // Return required fields with default values
     return {
-      "app_type": 0,
-      "device_type": "2",
-      "device_fingerprint": "NOT_FOUND",
-      "screen_size": "NOT_FOUND",
-      "operating_system": "NOT_FOUND",
-      "device_model": "",
-      "device_unique_id": "",
-      "pack_version": "",
-      "build_version": "",
+      'app_type': 0,
+      'device_type': '2',
+      'device_fingerprint': 'NOT_FOUND',
+      'screen_size': 'NOT_FOUND',
+      'operating_system': 'NOT_FOUND',
+      'device_model': '',
+      'device_unique_id': '',
+      'pack_version': '',
+      'build_version': '',
     }
   }
 }

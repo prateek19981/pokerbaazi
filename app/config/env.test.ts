@@ -137,5 +137,5 @@ export const coreEnv = {
     APP_LINKS: 'https://sife1dce1826484ad88589102898479e0c.truecallerdevs.com'
   },
 
-  POKER_SCHOOL_DOWNLOAD_LINK: "https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school"
+  POKER_SCHOOL_DOWNLOAD_LINK: 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school'
 }
