@@ -908,6 +908,7 @@
     "commission": "Comission",
     "totalPrizeClaimed": "Total Prize claimed",
     "totalCoinsSpent": "Total coins spent",
+    "priceWon": "PRICE WON",
     "prizeTypes": {
       "rcc": "real cash commission",
       "rcb": "real cash bonus",
