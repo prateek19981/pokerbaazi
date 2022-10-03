@@ -769,11 +769,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           status: SNACKBAR_STATUS.ERROR,
           error: `${params.message}`,
         }, { translate: false })
-      } else if (event === 'table-closed-message') {
-        store.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.ERROR,
-          error: `${params.message}`,
-        }, { translate: false })
       } else if (event === 'table-show-finding-opponents') {
         modals.findingOpponents.current?.show()
       } else if (event === 'table-hide-finding-opponents') {

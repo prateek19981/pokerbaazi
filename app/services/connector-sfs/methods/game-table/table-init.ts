@@ -550,7 +550,6 @@ function getRemoveChipsData(this:RoomHandler, params) {
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   Logger.log('Table Init')
-  Logger.log(joinRoomQueue, 'JoinRoomQueue', this.room.name)
   joinRoomQueue.roomJoinAcknowledgement(this.room.name)
   try {
     const gameState: any = { }
