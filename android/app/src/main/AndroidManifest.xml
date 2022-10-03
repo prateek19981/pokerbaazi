@@ -68,6 +68,12 @@
       android:name="CLEVERTAP_USE_GOOGLE_AD_ID"
       android:value="1"/>
     <meta-data
+      android:name="CLEVERTAP_XIAOMI_APP_KEY"
+      android:value="@string/xiaomi_app_key" />
+    <meta-data
+      android:name="CLEVERTAP_XIAOMI_APP_ID"
+      android:value="@string/xiaomi_app_id" />
+    <meta-data
       android:name="com.google.android.gms.ads.AD_MANAGER_APP"
       android:value="true"/>
 

@@ -26,7 +26,8 @@ export const styles = StyleSheet.create({
   },
 
   ImageBgStyle: {
-    height: 72,
+    justifyContent: 'center',
+    flex: 1,
   },
 
   TileFooter: {
@@ -47,6 +48,7 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
+    flex: 1,
     marginHorizontal: 16
   },
 

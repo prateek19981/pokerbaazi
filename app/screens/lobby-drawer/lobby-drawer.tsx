@@ -3,7 +3,7 @@ import { Linking, ScrollView, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
+import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomImageBackground, CustomText, Text } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
@@ -17,6 +17,7 @@ import { DebugItems } from './components/debug-items'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
+import { ProfileDrawerTile } from '../../screens/personalised-targets/components/profile-drawer-tile'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -77,6 +78,9 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       </View>
       <Divider />
       <ScrollView showsVerticalScrollIndicator={false} {...props}>
+
+            <ProfileDrawerTile />
+
         <CustomTouchableOpacity style={styles.Button} onPress={() => {
           onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
           Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })

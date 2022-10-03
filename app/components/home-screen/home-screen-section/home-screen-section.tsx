@@ -9,6 +9,7 @@ import { HowToPlayTile } from '../../how-to-play-tile-view'
 import { LeaderboardDailyWinnings } from '../../leaderboard-daily-winnings'
 import { UpdateUsernameTileView } from '../../update-username-tile-view'
 import { Device } from '@utils'
+import { PersonalisedTargetsHomeScreenTile } from '../../../components/personalised-targets-home-screen-tile'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -23,6 +24,7 @@ export interface HomeScreenSectionProps {
   isHomeScreenLoaded: boolean
   showFtdTile: boolean
   appLanguage: any
+  activeTargets: Array<any>
 }
 
 const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (props) => {
@@ -39,6 +41,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     isHomeScreenLoaded = false,
     showFtdTile = false,
     appLanguage,
+    activeTargets =[]
   } = props
 
   const { colors, isDark } = useTheme()
@@ -187,6 +190,16 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
             <FTDBonusTileView />
           </Animated.View>
         )
+      
+      case 'PERSONALISED_TARGET_HOME_TILE': 
+        if(activeTargets.length) {
+          return (
+            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+              <PersonalisedTargetsHomeScreenTile />
+            </View>
+          )
+        }
+        return null
 
       case 'UPDATE_USERNAME_HOME_TILE':
         if (isUsernameChangeAllowed && userNickname) {

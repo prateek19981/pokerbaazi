@@ -4,27 +4,31 @@ import { styles } from './table-rank-paid-places.styles'
 import { CustomImage, CustomImageBackground, CustomTextInput } from '@components'
 import { images } from '@utils'
 import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
-export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
+export const TableRankAndPaidPlaces: React.FunctionComponent<any> = observer(forwardRef((
   props: TableRankAndPaidPlacesProps,
   ref: Ref<TableRankAndPaidPlacesRef>,
 ) => {
+  const store = useStores()
   const rankRef = useRef(null)
   const rankTextRef = useRef(null)
   const rankValueRef = useRef(null)
   const paidPlacesRef = useRef(null)
   const promotionNameRef = useRef(null)
+  const table = store.PokerTables.activeTable
 
   useEffect(() => {
     rankRef.current.setNativeProps({ display: 'none' })
   }, [])
 
-  const setLeaderboardData = useRef((leaderboardData) => {
-    const { userRank, paidPlaces, promotionName, userSeated } = leaderboardData || {}
-    if (userRank && userSeated) {
+  const showLeaderboardData = useRef(() => {
+    const { userRank, paidPlaces, promotionName } = table.leaderboardData || {}
+    if (userRank && table.userSeated) {
       rankTextRef.current.setNativeProps({ text: `Rank` })
       rankValueRef.current.setNativeProps({ text: `${userRank}` })
-      promotionNameRef.current.setNativeProps({ text: `${promotionName.toUpperCase() || ''}` })
+      promotionNameRef.current.setNativeProps({ text: `${promotionName?.toUpperCase() || ''}` })
       rankRef.current.setNativeProps({ display: 'flex' })
     } else {
       rankRef.current.setNativeProps({ display: 'none' })
@@ -37,7 +41,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ setLeaderboardData }))
+  useImperativeHandle(ref, () => ({ showLeaderboardData }))
 
   return (
     <View style={styles.Center} ref={rankRef}>
@@ -52,4 +56,4 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
       </View>
     </View>
   )
-})
+}))

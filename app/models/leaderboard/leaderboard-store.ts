@@ -8,9 +8,8 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
-
-// Leaderboard cache interval of 10 mins
-const CACHE_AGE = 10 * 60 * 1000
+import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, subtractFromDate, TIME_HANDS } from '@utils'
+import { get } from 'lodash'
 
 export const LeaderboardModel = types
   .model('Leaderboard', {
@@ -45,35 +44,42 @@ export const LeaderboardModel = types
     userEarningDetails: {},
     winningLedger: { totalRecords: 0, list: [] },
     ledgerItemsOffset: 0,
-    leaderboardCache: {}
+    leaderboardCache: {},
   }))
-  .views(self => ({
-
+  .views((self) => ({
     get filteredCashLeaderBoard() {
       return self.filterDetails.filter(self.cashListData)
     },
 
     get filteredFinishedLeaderBoard() {
       return self.finishedLeaderboardFilterDetails.filter(self.finishedLeaderboard)
-    }
-
+    },
   }))
   .actions((self) => ({
+    setHeaderOnClick: (selectedIndex) => {
+      self.selectedIndex = selectedIndex
+    },
 
-    setHeaderOnClick: (selectedIndex) => { self.selectedIndex = selectedIndex },
+    setSelectedLeaderboardListIndex: (index) => {
+      self.selectedLeaderboardListIndex = index
+    },
 
-    setSelectedLeaderboardListIndex: (index) => { self.selectedLeaderboardListIndex = index },
+    updateCashListData: (cashListData) => {
+      self.cashListData = cashListData
+    },
 
-    updateCashListData: (cashListData) => { self.cashListData = cashListData },
+    updateCashPromotion: (selectedCashPromotion) => {
+      self.selectedCashPromotion = selectedCashPromotion
+    },
 
-    updateCashPromotion: (selectedCashPromotion) => { self.selectedCashPromotion = selectedCashPromotion },
-
-    clearLeaderboardCache: () => { self.leaderboardCache = {} },
+    clearLeaderboardCache: () => {
+      self.leaderboardCache = {}
+    },
 
     updateLeaderboardUsers: (data) => {
-      self.leaderboardUserList = !self.isDummyList ? data.filter(tournament =>
-        tournament.rank !== 1 && tournament.rank !== 2 && tournament.rank !== 3,
-      ) : data
+      self.leaderboardUserList = !self.isDummyList
+        ? data.filter((tournament) => tournament.rank !== 1 && tournament.rank !== 2 && tournament.rank !== 3)
+        : data
     },
 
     resetLeaderboardUser: () => {
@@ -89,7 +95,7 @@ export const LeaderboardModel = types
     updateLeaderboardTypeDetails: (gameType) => {
       const gameListData = gameType === 'cash' ? self.cashListData : self.tournamentData
 
-      const game = gameListData?.find(game => game.id === self.selectedIndex)
+      const game = gameListData?.find((game) => game.id === self.selectedIndex)
       if (game) {
         self.leaderboardTypeDetails = {
           name: game.name,
@@ -107,12 +113,12 @@ export const LeaderboardModel = types
       }
     },
 
-    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, gameId: number, gameBigBlind: number) {
+    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType) {
       const params = { leaderboard_type: gameType }
       try {
         self.isLoading = true
         const { msg } = yield Api.getLeaderboard(params)
-        if (gameType === "cash") {
+        if (gameType === 'cash') {
           self.cashData = msg.leaderboardList
           self.totalPromotionWinnings = msg.totalPromotionWinnings
         } else {
@@ -127,9 +133,7 @@ export const LeaderboardModel = types
     }),
 
     fetchFinishedLeaderboard: flow(function* (promotionType: string) {
-      const params = [
-        { key: 'game_type', value: promotionType },
-      ]
+      const params = [{ key: 'game_type', value: promotionType }]
       try {
         const { msg } = yield Api.getFinishedLeaderBoard(params)
         self.finishedLeaderboard = msg?.lbList || []
@@ -139,15 +143,14 @@ export const LeaderboardModel = types
       }
     }),
 
-    fetchLeaderboardForTable: flow(function* (gameType:number, bigBlind:number) {
+    fetchLeaderboardForTable: flow(function* (gameType: number, bigBlind: number) {
       try {
         const { msg } = yield Api.getLeaderboardForTable([
           { key: 'mini_game_type', value: gameType },
           { key: 'big_blind', value: bigBlind },
         ])
         return msg
-      } catch (e) {
-      }
+      } catch (e) {}
     }),
 
     getFilterUserParams: (selectedHeader, filter) => {
@@ -156,9 +159,7 @@ export const LeaderboardModel = types
       if (Object.keys(filter).length) {
         switch (filterType) {
           case 'custom':
-            return [
-              { key: 'leaderboard_id', value: leaderboards[index]?.id },
-            ]
+            return [{ key: 'leaderboard_id', value: leaderboards[index]?.id }]
           case 'date_time':
             return [
               { key: 'group_id', value: id },
@@ -171,9 +172,7 @@ export const LeaderboardModel = types
             ]
         }
       } else {
-        return [
-          { key: 'group_id', value: id },
-        ]
+        return [{ key: 'group_id', value: id }]
       }
 
       return []
@@ -187,7 +186,7 @@ export const LeaderboardModel = types
       }
     }),
 
-    getLeaderboardWinningLedger: flow(function* (offset:number) {
+    getLeaderboardWinningLedger: flow(function* (offset: number) {
       try {
         if (offset) {
           self.ledgerItemsOffset += offset
@@ -195,7 +194,7 @@ export const LeaderboardModel = types
           self.ledgerItemsOffset = 0
         }
         const leaderboardWinningLedger = yield Api.getLeaderboardWinningLedger({ offset: self.ledgerItemsOffset, limit: 20 })
-        const { list = [], totalRecords = 0 } : any = leaderboardWinningLedger?.data || { }
+        const { list = [], totalRecords = 0 }: any = leaderboardWinningLedger?.data || {}
         if (offset) {
           self.winningLedger = { list: [...self.winningLedger.list, ...list], totalRecords }
         } else {
@@ -205,17 +204,77 @@ export const LeaderboardModel = types
         self.rootStore.showApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
       }
     }),
+    initialFilter: (gameType: string, isAfterStartTime, isIntervalActive) => {
+      const { leaderboardTypeDetails } = self.rootStore.LeaderboardStore
+      const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+
+      const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
+      const today =
+        gameType === 'tournament' && updatedLbDate
+          ? formatDate(updatedLbDate, DATE_FORMAT.YYYY_MM_DD)
+          : formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
+      let date = checkIsAfter(today, endDate) ? endDate : today
+      const currentTime = formatDate(null, DATE_FORMAT.HH)
+
+      // Sending group_id(handled in store) when tournament leaderboard has not started
+      if (!isAfterStartTime && gameType === 'tournament') {
+        return {}
+      }
+
+      let time = get(intervals, '[0].startTime', '')
+      switch (filterType) {
+        case 'custom': {
+          let index = 0
+          if (leaderboardTypeDetails.leaderboards) {
+            leaderboardTypeDetails.leaderboards.forEach((item, i) => {
+              if (item.startDate && item.endDate) {
+                const startTime = item.startTime ?? '12:00:00'
+                const endTime = item.endTime ?? '23:59:59'
+                const currentDate = getDateInUTC(new Date(), true)
+                const startDate = getDateInUTC(new Date(`${item.startDate} ${startTime}`))
+                const endDate = getDateInUTC(new Date(`${item.endDate} ${endTime}`))
+                if (checkDateInBetween(startDate, endDate, currentDate)) {
+                  index = i
+                }
+              }
+            })
+          }
+          return { index }
+        }
+        case 'date_time':
+          intervals.forEach(({ startTime, endTime }) => {
+            const hour = startTime?.slice(0, 2) || ''
+            const endHour = endTime?.slice(0, 2) || ''
+            if (+currentTime >= +hour) {
+              time = startTime
+            } else if (+hour > +endHour && isLeaderboardActive) {
+              // In case of midnight leaderboard with 10pm to 4am
+              // sending date according to 10pm
+              date = subtractFromDate(null, 1, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD)
+            }
+          })
+          return { date, time }
+        case 'date': {
+          return {
+            date,
+            time: '00:00:00',
+          }
+        }
+        default:
+          return {}
+      }
+    },
   }))
-  .actions(self => ({
-    fetchLeaderboardUserLists: flow(function* (screenId: string, gameType: string, filter?:ObjectType, overrideParams?: any) {
+  .actions((self) => ({
+    fetchLeaderboardUserLists: flow(function* (screenId: string, gameType: string, filter?: ObjectType, overrideParams?: any) {
       try {
         let params: any[]
 
-        if (gameType === "cash") {
-          const cashGame = self.cashListData.find(game => game.id === self.selectedIndex)
+        if (gameType === 'cash') {
+          const cashGame = self.cashListData.find((game) => game.id === self.selectedIndex)
           params = self.getFilterUserParams(cashGame || {}, filter)
         } else {
-          const tournamentGame = self.tournamentData.find(game => game.id === self.selectedIndex)
+          const tournamentGame = self.tournamentData.find((game) => game.id === self.selectedIndex)
           params = self.getFilterUserParams(tournamentGame || {}, filter)
         }
 
@@ -224,7 +283,7 @@ export const LeaderboardModel = types
         }
 
         // we also need to add 'cash' into params when there are overrideParams in case of cash game
-        if (gameType === "cash") {
+        if (gameType === 'cash') {
           params.push('cash')
         }
         self.isErrorUserList = false
@@ -242,7 +301,7 @@ export const LeaderboardModel = types
         self.currentUser = currentUserData
         self.topUsers = topUsers
         self.updateLeaderboardUsers(userList)
-
+        return currentUserData
       } catch (e) {
         self.isLoadingUserList = false
         self.isErrorUserList = true
@@ -251,20 +310,15 @@ export const LeaderboardModel = types
       }
     }),
 
-    fetchTableLeaderBoardData: flow (function*(table, gameBigBlind, ignoreCache = true) {
+    fetchTableLeaderBoardData: flow(function* (table, gameBigBlind) {
       let data = yield self.fetchLeaderboardForTable(table?.gameId, gameBigBlind)
       if (data?.groupId) {
         const { groupId } = data
         const gameType = LeaderboardGameType.CashLeaderboard
-        const cachedData = self.leaderboardCache[`${gameType}-${table?.gameId}-${gameBigBlind}`]
-        if (cachedData && !ignoreCache) {
-          if (Date.now() - cachedData.cachedTime < CACHE_AGE) {
-            return cachedData.response
-          }
-        }
+
         yield self.fetchLeaderboardData(gameType, table?.gameId, gameBigBlind)
 
-        const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
+        const cashPromotion = self.cashData.find((promotion) => promotion.leaderboardGroup.find((group) => group.id === groupId))
         if (!cashPromotion) {
           return
         }
@@ -272,24 +326,20 @@ export const LeaderboardModel = types
         self.setHeaderOnClick(groupId)
         self.updateCashListData(cashPromotion.leaderboardGroup)
         self.updateLeaderboardTypeDetails('cash')
-        const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
-        const { paidPlaces, userData, startDate, startTime, updatedLbDate } = leaderboard || {}
-        const lbStartTime = new Date(`${startDate} ${startTime}`).getTime()
-        const updatedLbTime = updatedLbDate ? new Date(updatedLbDate).getTime() : lbStartTime
+
+        const leaderboard = cashPromotion?.leaderboardGroup?.find((group) => group.id === groupId) || {}
+        const { paidPlaces } = leaderboard || {}
 
         const promotionName = self.selectedCashPromotion?.promotionName
 
         data = {
           ...data,
           paidPlaces: paidPlaces || 0,
-          userRank: userData?.rank || 0,
           promotionName: promotionName || '',
         }
-        self.leaderboardCache[`${gameType}-${table?.gameId}-${gameBigBlind}`] = { response: data, cachedTime: updatedLbTime }
       }
       return data
     }),
-
   }))
 
-export type LeaderboardStoreType = typeof LeaderboardModel.Type;
+export type LeaderboardStoreType = typeof LeaderboardModel.Type

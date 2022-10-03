@@ -37,13 +37,15 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
 
   const {
     tournamentBanners,
-    height = 70,
+    height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
     from = "",
     showLb = false,
     showHowToPlay = false
   } = props
+
+  const itemHeight = height || (width / 5)
 
   let banners = tournamentBanners
   const { leaderboardConfig } = store.AppStaticConfigStore
@@ -61,7 +63,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const renderTinyItem = ({ item }) => {
     if (LEADERBOARD_TYPE.includes(item?.itemType)) {
       return (
-        <View style={styles.LeaderboardView}>
+        <View style={[styles.LeaderboardView, { height: itemHeight }]}>
           <LeaderboardDailyWinningsCashList leaderboardType={item?.itemType}/>
         </View>
       )
@@ -69,10 +71,10 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
 
     return (
       <View style={styles.CardViewContainer}>
-        <View style={[styles.CardView, { height, width }]}>
+        <View style={[styles.CardView, { height: itemHeight, width }]}>
           <CustomGradient
             colors={[colors.palette.greyBB, colors.palette.grey9E]}
-            style={[styles.CardViewGradient, { height, width }]}
+            style={[styles.CardViewGradient, { height: itemHeight, width }]}
           />
           {
             item?.imageUri
@@ -88,12 +90,12 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
                     }
                   )
                 }}
-                style={[styles.CardViewImage, { height, width }]}
+                style={[styles.CardViewImage, { height: itemHeight, width }]}
               >
                 <CustomImage
                   resizeMode={'cover'}
                   source={{ uri: item.imageUri }}
-                  style={[styles.CardViewImage, { height, width }]}
+                  style={[styles.CardViewImage, { height: itemHeight, width }]}
                 />
               </CustomTouchableOpacity>
               : null

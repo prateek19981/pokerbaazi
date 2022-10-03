@@ -85,13 +85,12 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
 
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
+      <ScreenHeader
         rightComponent={getRightComponent()}
-        centerComponent={<></>}
         avatarImage={store.AuthStore.avatarImage}
         showUsername={false}
         leftContainerStyle={styles.LeftContainerLarge}
-        barStyle={'dark-content'} />
+      />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <FlatList

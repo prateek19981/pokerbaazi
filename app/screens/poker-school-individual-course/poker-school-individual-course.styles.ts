@@ -7,13 +7,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
-  HeaderContainer: {
-    zIndex: 2,
-    backgroundColor: colors.palette.white,
-    borderBottomColor: colors.palette.grey4E4,
-    borderBottomWidth: 1,
-  } as ViewStyle,
-
   IndividualContainer: {
     flex: 1
   } as ViewStyle,

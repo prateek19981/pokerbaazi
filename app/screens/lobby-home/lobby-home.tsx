@@ -3,8 +3,8 @@ import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
+import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, ClevertapNativeDisplay } from '@components'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -131,12 +131,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
+  const { personalisedTargets } = store.UserStore  
 
   const branchUnsubscribe = useRef(null)
 
   const getRequiredDetails = async (isInitialDataFetched) => {
     store.CashierStore.getCashierData(false, false)
-    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code']
+    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target']
     if (ftdHomeTileConfig?.showBannerOnHome) {
       params.push('ftd_details')
     }
@@ -200,7 +201,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
       trackScreenView('Home')
       branchUnsubscribe.current = await initBranch(navigation, store)
-
+      if (pendingDeeplink.navigationData) {
+        deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
+        pendingDeeplink.navigationData = null
+      }
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
       if (Device.isAndroid) {
@@ -224,10 +228,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       if (store.AppStateStore.showHowToPlayPokerModal) {
         navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
       }
-
       setLoaded(true)
     })()
-
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
@@ -254,6 +256,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         onRefresh={getAppConfig}
         isHomeScreenLoaded={isLoaded}
         isNudgeVisible={showUpdatePrompt}
+
       />
     )
   }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
@@ -264,7 +267,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
 
             {HeaderComponent}
-
+            {!Device.isRelease && <ClevertapNativeDisplay />}
             {HomeScreenComponent}
 
             {Device.isFull ? <PaymentFailedNudge /> : null}
