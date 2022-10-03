@@ -7,7 +7,15 @@ import { ScreenHeader, CustomYoutubeIframe, PokerSchoolBottomTile, PokerSchoolQu
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Device, images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS } from '@utils'
+import {
+  Device,
+  images,
+  trackPokerSchoolEvent,
+  randomNumberGenerator,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+  trackCustomBranchEvent,
+} from '@utils'
 import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 
 import { styles } from './poker-school-video-player.style'
@@ -169,7 +177,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       }
       navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId, currentVideoData: currentItem })
     } else if (state === 'playing') {
-      trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_CLICKED, rootStore, { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId })
+      trackEventCleverTap(TRACK_EVENTS.VIDEO_CLICKED, rootStore, { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId, videoTitle: currentItem.title }, true)
+      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_CLICKED, rootStore, { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId, videoTitle: currentItem.title })
     }
   }, [currentItemIdRef.currentItemId, videoStatus])
 
@@ -223,12 +232,10 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <View onLayout={onLayout}>
-        <ScreenHeader containerStyle={styles.HeaderContainer}
+        <ScreenHeader
           titleColor={colors.palette.black}
           backButtonColor={colors.palette.black}
           title={'Video'}
-          barStyle={'dark-content'}
-          backgroundColor={colors.palette.white}
         />
       </View>
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/> : <>

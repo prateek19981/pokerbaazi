@@ -84,7 +84,13 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
 
   const LoadingView = () => {
     return config.ENABLE_SHIMMER_PLACEHOLDER
-      ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+      ? <CustomShimmerPlaceholder
+        count={7}
+        style={styles.ShimmerPlaceholder}
+        containerStyle={styles.ShimmerPlaceholderContainer}
+        incrementalDelay={75}
+        duration={1500}
+      />
       : <LoadProgress visible={true} />
   }
 

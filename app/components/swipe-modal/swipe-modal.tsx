@@ -308,9 +308,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
                   </View>
                 </TouchableWithoutFeedback>
               ) : null}
-              {(!lazy || renderContent) ? children
-                : null
-              }
+              {(!lazy || renderContent) ? children : null}
               <View ref={loaderContainerRef} style={[styles.LoaderContainer, loaderContainerStyle]}>
                 <ActivityIndicator ref={loaderRef} style={loaderStyle} size={loaderSize} color={loaderColor} animating={false}/>
               </View>

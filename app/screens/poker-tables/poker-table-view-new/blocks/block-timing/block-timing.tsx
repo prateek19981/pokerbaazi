@@ -9,7 +9,7 @@ import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { CustomImage, CustomLottieView } from '@components'
-import timerLottie from './assets/timer-lottie.json'
+import timerLottie from './assets/timer-lottie-v2.json'
 
 export interface BlockTimingProps {
   point: FloatingPoint
@@ -24,8 +24,8 @@ export interface BlockTimingRef {
   reset: (animate?: boolean) => Promise<void>
 }
 
-const TIMER_LOTTIE_FRAMERATE = 24
-const TIMER_LOTTIE_FRAMES = 4320
+const TIMER_LOTTIE_FRAMERATE = 60
+const TIMER_LOTTIE_FRAMES = 60
 const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput as ComponentClass<TextInputProps, unknown>)
@@ -115,7 +115,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       lottieRef.current?.reset()
       lottieRef.current?.setNativeProps({
-        speed: Math.round(TIMER_LOTTIE_SPEED / milliseconds)
+        speed: TIMER_LOTTIE_SPEED / milliseconds
       })
       lottieRef.current?.play()
 
@@ -155,9 +155,9 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
         <Animated.View style={[styles.Overflow, cutoffStyle]}>
           {/* <ReanimatedFastImage style={[styles.Spinner, spinnerStyle]} resizeMode={'contain'} source={images['image_progress']} /> */}
-          <CustomLottieView style={styles.SpinnerLottie} ref={lottieRef} source={timerLottie} loop={false} autoPlay={false} resizeMode='cover' />
           <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textLabelProps} editable={false} underlineColorAndroid={null}/>
-          <CustomImage style={styles.SpinnerFrame} resizeMode={'contain'} source={images['image_timer_frame']} />
+          <CustomLottieView style={styles.SpinnerLottie} ref={lottieRef} source={timerLottie} loop={false} autoPlay={false}/>
+          {/* <CustomImage style={styles.SpinnerFrame} resizeMode={'contain'} source={images['image_timer_frame']} /> */}
         </Animated.View>
       </Animated.View>
     </>

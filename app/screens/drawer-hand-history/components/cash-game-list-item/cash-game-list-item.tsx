@@ -16,6 +16,7 @@ export const CashGameItem = (props) => {
 
   const { blinds, buyIn, winLoss, miniGamesTypeId, startGameTime, gameName, onItemPress } = props
   const isZoomGame = gameName === 'zoom'
+  const isAllInFold = gameName === 'all_in_fold'
   const isWinning = +winLoss > 0
   let stakes = 'NA'
   const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
@@ -60,6 +61,7 @@ export const CashGameItem = (props) => {
         <View style={styles.HeaderIconContainer}>
           <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</CustomText>
           {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomTag} />}
+          {isAllInFold && <CustomImage source={images['image_aof_tag']} style={styles.AofTag} />}
         </View>
         <View style={styles.TimeIconContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />

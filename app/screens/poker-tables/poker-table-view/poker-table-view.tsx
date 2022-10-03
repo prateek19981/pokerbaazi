@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomImage, CustomImageBackground } from '@components'
-import { Device, Logger, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { Device, Logger, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFB, trackEventCleverTap } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -246,9 +246,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // 04 - Everything's ready...
       else if (table.connected && table.initialized && table.pointsReady && !table.blocksReady) {
-
         Logger.log(`PokerTableView - 04 - Everything's ready, roomId:  ${table.roomId}`)
-
         table.setHideBlocker(true)
         let eventName
         if (Device.isFree || Device.isSchool) {
@@ -257,25 +255,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
         trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-        trackEventCleverTap(eventName, store.AuthStore)
-
+        trackEventCleverTap(eventName, store.AuthStore, { roomId: table.roomId }, true)
+        trackCustomBranchEvent(eventName, store.AuthStore, { roomId: table.roomId.toString() })
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
-
         if (store.PokerTables.isJoinSimilarInProgress) {
-
           await blocks.hideBlocks()
-
         } else {
-
           await blocks.showBlocks()
           table.setBlocksVisible(true)
           table.eventQueueManager.executeEventQueue(false)
-
         }
-
       }
     })()
-
   }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isJoinSimilarInProgress])
 
   useEffect(() => {

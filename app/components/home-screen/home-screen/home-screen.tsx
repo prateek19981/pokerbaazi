@@ -5,17 +5,20 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { makeStyles } from './home-screen.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
   onRefresh: FunctionType
-  isHomeScreenLoaded: boolean
+  isHomeScreenLoaded?: boolean
+  showFtdTile?: boolean
+  appLanguage?: any
   isNudgeVisible?: boolean
 }
 
@@ -30,7 +33,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { homeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
-  const { isUsernameChangeAllowed } = store.UserStore
+  const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
   const { userNickname = '' } = store.AuthStore
   const bannerStore = store.AppConfigStore
   const { ftdBonus } = store.UserStore
@@ -54,6 +57,10 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
     if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
       trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+        VIDEO_NAME: data?.extraParams?.title,
+        VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+      }, true)
+      !Device.isFull && trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
         VIDEO_NAME: data?.extraParams?.title,
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       })
@@ -82,6 +89,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         showFtdTile={showFtdTile}
         appLanguage={appLanguage}
         key={`section-${section.key}-${index}`}
+        activeTargets={personalisedTargets?.activeTargets || []}
       />
     )
   }

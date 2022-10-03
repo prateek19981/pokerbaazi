@@ -1,12 +1,13 @@
 import { ImageStyle, Insets, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     borderBottomWidth: 0,
     paddingHorizontal: 21,
-    backgroundColor: colors.headerColor,
+    borderBottomColor: Device.isSchool ? colors.palette.grey4E4 : colors.palette.white,
+    backgroundColor: Device.isSchool ? colors.palette.white : colors.headerColor,
     paddingTop: Device.statusBarHeight,
     height: (Device.isIOS ? 44 : 50) + Device.statusBarHeight,
   } as ViewStyle,

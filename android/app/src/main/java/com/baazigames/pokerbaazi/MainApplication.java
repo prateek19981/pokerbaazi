@@ -7,10 +7,12 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
 
+import com.clevertap.android.sdk.pushnotification.PushConstants;
+import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
 import com.baazigames.pokerbaazi.nativemodules.config.BuildConfigPackage;
+import com.baazigames.pokerbaazi.nativemodules.ctnativedisplay.CTNativeDisplayPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification;
-import com.baazigames.pokerbaazi.nativemodules.detector.DetectorPackage;
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage;
 import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
@@ -30,8 +32,6 @@ import com.facebook.react.config.ReactFeatureFlags;
 import com.facebook.react.modules.i18nmanager.I18nUtil;
 import com.facebook.soloader.SoLoader;
 import com.microsoft.codepush.react.CodePush;
-import com.baazigames.pokerbaazi.nativemodules.ctnativedisplay.CTNativeDisplayPackage;
-import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
 
 import org.json.JSONObject;
 
@@ -65,7 +65,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
 
         packages.add(new BuildConfigPackage());
         packages.add(new UtilsPackage());
-        packages.add(new DetectorPackage());
         packages.add(new CTNotificationPackage());
         packages.add(new ShieldPackage());
         packages.add(new TruecallerAuthPackage());
@@ -139,6 +138,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     ReactFeatureFlags.useTurboModules = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
+    CleverTapAPI.enableXiaomiPushOn(PushConstants.ALL_DEVICES);
     CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
     RNBranchModule.setRequestMetadata("$clevertap_attribution_id", CleverTapAPI.getDefaultInstance(this).getCleverTapID());
     RNBranchModule.getAutoInstance(this);

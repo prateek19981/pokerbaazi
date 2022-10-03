@@ -1,18 +1,19 @@
+import { NativeModules } from 'react-native'
 import CleverTapService from 'clevertap-react-native'
 import { config } from '@config'
-import { NativeModules } from 'react-native'
 
 export const CleverTap: any = {
 
   ...CleverTapService,
 
   createNotificationChannel: () => {
-    CleverTapService.createNotificationChannel(
+    CleverTapService.createNotificationChannelWithSound(
       config.NOTIFICATION_CHANNEL_ID,
       config.NOTIFICATION_CHANNEL_NAME,
       config.NOTIFICATION_CHANNEL_DESC,
       3,
-      true
+      true,
+      'generic.mp3'
     )
   },
 
@@ -28,7 +29,8 @@ export const CleverTap: any = {
 export const CleverTapNativeDisplayService = {
   getClevertapDisplayUnits: async() => {
     const response = await NativeModules.CTNativeDisplay?.getCTDisplayUnits()
-    if (response.payload) {
+    console.log('Response CleverTapNativeDisplay', response)
+    if (response?.payload) {
       return JSON.parse(response.payload)
     } else {
       return { error: response?.error, data: '' }

@@ -12,7 +12,7 @@ export class GetLobbyList implements BaseApiHandler {
     const result = await ApiService.getInstance().post(`${API_PATH.POKER_NEW_SERVER_LOBBY_LISTING}`, payload, {
       baseURL: config.POKER_NEW_GAME_BASE_URL,
       transformResponse: this.transformResponse,
-      extras: { timeout: 2500 }
+      extras: { timeout: 10000 }
     })
     const { data = {}, kind = '' } = result
 

@@ -14,7 +14,8 @@ import { styles } from './range-slider.styles'
 const GESTURE_INACTIVE_STATES = [State.UNDETERMINED, State.CANCELLED, State.FAILED, State.END]
 
 const normalizeSliderMax = (min, max, step) => {
-  return min + Math.ceil((max - min) / step) * step
+  const normalisedValue = min + Math.ceil((max - min) / step) * step
+  return normalisedValue > max ? max : normalisedValue
 }
 
 export const RangeSlider = React.memo(
@@ -304,8 +305,13 @@ export const RangeSlider = React.memo(
         currentValue.current = newValue
         const updatedValue = normalizeValue(newValue)
         if (horizontal) {
-          currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
-          animatedRangeMinX.setOffset(currentOffsetMin.current)
+          if (newValue === sliderMax) {
+            animatedRangeMinX.setOffset(maxAnimationValue.current)
+          }
+          else {
+            currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
+            animatedRangeMinX.setOffset(currentOffsetMin.current)
+          }
         } else {
           currentOffsetMin.current =
             maxAnimationValue.current - (updatedValue - _sliderMin.current) * pointToValueRatio.current

@@ -148,7 +148,16 @@ import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
+import { GetRecentClaims } from '../api-invokes/get-recent-claims'
+import { GetPersonalisedTargetTickets } from '../api-invokes/get-personalised-target-tickets'
+import { GetClaimDetails } from '../api-invokes/get-claimed-details'
+import { PutTargetSeen } from '../api-invokes/put-target-seen'
+import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
+import { GetTargetDetails } from '../api-invokes/get-target-details'
+import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
+import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-milestone'
 import { GetUserJoinedRoomsOld } from '../api-invokes/get-user-joined-rooms-old'
+import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments'
 
 /**
  * Manages all requests to the API.
@@ -627,6 +636,13 @@ export class Api {
   }
 
   /**
+   * Get User Personalised Target Tickets data
+   */
+  static async getPersonalisedTargetTickets(params): Promise<Types.APIResult> {
+    return new GetPersonalisedTargetTickets().invoke(params)
+  }
+
+  /**
    * Get status of Two-Step Verification Status of the user
    */
   static async getTwoStepVerificationStatus(): Promise<Types.TwoStepVerificationStatusResponse> {
@@ -778,8 +794,8 @@ export class Api {
   /**
    * Get App Configs
    */
-  static async getAppConfig() {
-    return new GetAppConfig().invoke()
+  static async getAppConfig(baseUrl) {
+    return new GetAppConfig().invoke(baseUrl)
   }
 
   /**
@@ -1211,5 +1227,61 @@ export class Api {
    */
   static async getCoinsEnquiryFiltersList() {
     return new GetCoinsEnquiryFiltersList().invoke()
+  }
+
+  /**
+   * Get Target Details
+   */
+  static async getTargetDetails(params) {
+    return new GetTargetDetails().invoke(params)
+  }
+
+  /**
+   * Get Recent Claims
+   */
+  static async getRecentClaims(params) {
+    return new GetRecentClaims().invoke(params)
+  }
+
+  /**
+   * Get Claimed Details
+   */
+  static async getClaimDetails(params) {
+    return new GetClaimDetails().invoke(params)
+  }
+
+  /**
+   * Get User target summary
+   */
+  static async getUserTargetSummary() {
+    return new GetUserTargetSummary().invoke()
+  }
+
+  /**
+   * Put Target Seen
+   */
+  static async putTargetSeen(params) {
+    return new PutTargetSeen().invoke(params)
+  }
+
+  /*
+  * Get User expired targets
+  */
+  static async getExpiredTargets(params) {
+    return new GetExpiredTargets().invoke(params)
+  }
+
+  /**
+   * Post Claim milestone
+   */
+  static async postClaimTargetMilestone(params) {
+    return new PostClaimTargetMilestone().invoke(params)
+  }
+
+  /**
+   * get user display segments
+   */
+  static async getUserDisplaySegments() {
+    return new GetUserDisplaySegments().invoke()
   }
 }
