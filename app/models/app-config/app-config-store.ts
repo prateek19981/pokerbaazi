@@ -104,8 +104,10 @@ const appStaticActions = self => ({
   }),
 
   updateUserSegment: (userSegment:any) => {
-    self.userCurrentSegment = userSegment
-    self.fetchAppConfig()
+    if (userSegment) {
+      self.userCurrentSegment = userSegment
+      self.fetchAppConfig()
+    }
   }
 })
 
