@@ -28,7 +28,7 @@ import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const authProps = {
-  avatarId: types.optional(types.number, 1),
+  avatarId: types.optional(types.maybeNull(types.number), 1),
   userNickname: types.optional(types.string, ''),
 }
 
@@ -439,23 +439,26 @@ const authSessionActions = (self) => ({
     self.rootStore.PokerSchoolStore.clearUserSchoolData()
   }),
 
-  clearUserSessionData: flow(function* () {
-    self.rootStore.PaymentStore.clearLastTransaction()
-    self.rootStore.MyRewardStore.clearStatusBenefitData()
-    self.rootStore.MyRewardStore.clearVisitedScreenState()
-    self.rootStore.CashierStore.clearCashierData()
-    self.rootStore.UserStore.clearUserData()
-    self.rootStore.FTDBonusStore.clearFtdData()
-    self.rootStore.WalletTransactionStore.clearTransactionsData()
-    self.rootStore.PaymentStore.clearPaymentData()
-    self.rootStore.OtpStore.clearOtpData()
-    self.rootStore.BiometricsStore.toggleBiometrics(false, false)
-    self.rootStore.PokerTables.exitAllTables(false)
-    self.rootStore.LeaderboardStore.clearLeaderboardCache()
-    self.rootStore.HomeCashGamesGroupsStore.clearSelectedCashGameFilters()
-    self.rootStore.HomeTourneysListStore.clearSelectedTourneyFilter()
-    self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()
-  }),
+  clearUserSessionData: () => {
+    try {
+      self.rootStore.PaymentStore.clearLastTransaction()
+      self.rootStore.MyRewardStore.clearStatusBenefitData()
+      self.rootStore.MyRewardStore.clearVisitedScreenState()
+      self.rootStore.CashierStore.clearCashierData()
+      self.rootStore.UserStore.clearUserData()
+      self.rootStore.FTDBonusStore.clearFtdData()
+      self.rootStore.WalletTransactionStore.clearTransactionsData()
+      self.rootStore.PaymentStore.clearPaymentData()
+      self.rootStore.OtpStore.clearOtpData()
+      self.rootStore.BiometricsStore.toggleBiometrics(false, false)
+      self.rootStore.PokerTables.exitAllTables(false)
+      self.rootStore.HomeCashGamesGroupsStore.clearSelectedCashGameFilters()
+      self.rootStore.HomeTourneysListStore.clearSelectedTourneyFilter()
+      self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()
+    } catch (error) {
+      console.log(error)
+    }
+  },
 
   onLoginError: flow(function* () {
     self.isLoggedIn = false
@@ -465,7 +468,7 @@ const authSessionActions = (self) => ({
   logout: flow(function* () {
     ChatBot.logout()
 
-    yield self.clearUserSessionData()
+    self.clearUserSessionData()
 
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)
@@ -498,7 +501,7 @@ const authSessionActions = (self) => ({
   }),
 
   eject: flow(function* () {
-    yield self.clearUserSessionData()
+    self.clearUserSessionData()
 
     yield self.rootStore.appResetSession()
     yield self.reset(true, true)

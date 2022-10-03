@@ -91,7 +91,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { userEarningDetails, cashData } = store.LeaderboardStore
+  const { userEarningDetails, cashLeaderboardData } = store.LeaderboardStore
   const {
     totalEarnings = 0,
     currentDayEarnings = '-',
@@ -114,14 +114,11 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   }).current
 
   const title = (value) => {
-    return cashData?.find(cashItem => cashItem?.promotionType === value)
+    return cashLeaderboardData?.find(cashItem => cashItem?.promotionType === value)
   }
 
   const onPressLeaderboardGroupItem = (promotionType) => {
-    navigation.navigate('CashLeaderboardListing', {
-      title: title(promotionType)?.promotionName,
-      promotionType,
-    })
+    navigation.navigate('CashLeaderboardListing', { title: title(promotionType)?.promotionName, promotionType })
   }
 
   return (

@@ -9,12 +9,8 @@ export class GetLeaderboardUsers implements BaseApiHandler {
    * Function to invoke GET API to fetch step progress
    * @param params
    */
-  async invoke(params: []): Promise<APIResult> {
-    // TODO: define request type.
-    const isCash = params[params.length - 1] === 'cash'
-    if (isCash) {
-      params.pop()
-    }
+  async invoke(params): Promise<APIResult> {
+    const isCash = params.gameType === 'cash'
     const queryString = getQueryString(params)
     const apiPath = isCash ? API_PATH.RETRIEVE_LEADERBOARD_USERS_V2 : API_PATH.RETRIEVE_LEADERBOARD_USERS
     const result = await ApiService.getInstance().get(`${apiPath}?${queryString}`, {

@@ -296,7 +296,7 @@ const pokerTableSetActions = (self) => ({
   setTableExiting(value:boolean) {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
-  
+
   setLeaderboardData(value:any) {
     if (value) self.leaderboardData = {
       ...self.leaderboardData,

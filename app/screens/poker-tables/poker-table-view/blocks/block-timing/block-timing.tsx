@@ -1,12 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import {
-  CustomImageBackground,
-  CustomImage,
-  CustomTextInput,
-  AnimatedCustomPressable,
-} from '@components'
+import { CustomImageBackground, CustomImage, CustomTextInput, AnimatedCustomPressable, } from '@components'
 import { images, isNumber } from '@utils'
 
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'

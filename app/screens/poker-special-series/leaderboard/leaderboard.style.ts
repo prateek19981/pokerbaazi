@@ -94,6 +94,16 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
   } as ViewStyle,
 
+  SecondCardWithBadgeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 15,
+    paddingVertical: 13.5,
+    backgroundColor: colors.palette.white,
+    borderRadius: 8,
+  } as ViewStyle,
+
   Rank: {
     fontFamily: fonts.regular,
     fontSize: 14,
