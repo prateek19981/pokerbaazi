@@ -4,6 +4,7 @@ import { RoomHandler, SfsConnector } from '../../connector'
 async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType, id, roomName) {
   const params = { doSitOut, sitOutType, ...(id && { id }) }
   const roomObject = this.sfs.getRoomByName(roomName)
+  console.log(roomObject, '----roomObject---', id)
   const eventName = id ? ZOOM_LOBBY_SITOUT_REQUEST : SITOUT_REQUEST
   this.sendExtensionRequest(eventName, params, roomObject)
 }
