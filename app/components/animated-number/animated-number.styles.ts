@@ -4,7 +4,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flexDirection: 'row',
     overflow: 'hidden',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    alignItems: 'baseline'
   } as ViewStyle,
 
   NumbersContainer: {

@@ -47,13 +47,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 5,
   } as TextStyle,
 
+  CoinAccumulatedValueContainer: {
+    marginTop: 20
+  } as TextStyle,
+
   CoinAccumulatedValueText: {
     fontFamily: fonts.medium,
     fontSize: 40,
     textAlign: 'center',
-    lineHeight: 48,
     color: colors.inverseBlackWhiteColor,
-    marginTop: 13,
   } as TextStyle,
 
   DateText: {

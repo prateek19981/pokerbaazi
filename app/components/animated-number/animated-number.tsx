@@ -8,7 +8,7 @@ import { CustomText } from '../custom-native-components'
 import { makeStyles } from './animated-number.styles'
 
 interface AnimatedNumberProps {
-  value: number
+  value: number | string
   height: number
   duration?: number
   numberStyle?: TextStyle
@@ -58,7 +58,11 @@ export const AnimatedNumber = (props: AnimatedNumberProps) => {
     <View style={[styles.Container, containerStyle, { height: finalHeight }]}>
       {
         valuesArray.map((item, index) => {
-          return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} />)
+          if ((/[0-9]/).test(item)) {
+            return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} />)
+          } else {
+            return <CustomText key={`${index}`} style={[styles.NumberText, numberStyle]}>{item}</CustomText>
+          }
         })
       }
     </View>

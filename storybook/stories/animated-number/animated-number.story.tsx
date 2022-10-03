@@ -5,11 +5,11 @@ import { AnimatedNumber, Button } from '@components'
 import { Story, UseCase } from '../../views'
 import { styles } from './animated-number.story.styles'
 
-const VALUES = [1, 23, 345, 46789, 2931809, 2000, 5000, 987654321]
+const VALUES = [1, 23, 345, 46789, 2931809, 2000, 5000, 987654321, '1,23,34,567.11']
 
 export const AnimatedNumberStory = () => {
 
-  const [value, setValue] = useState(1000)
+  const [value, setValue] = useState<number | string>(1000)
 
   return (
     <Story>
