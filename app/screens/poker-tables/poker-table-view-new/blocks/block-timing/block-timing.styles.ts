@@ -8,6 +8,7 @@ export const TIMING_HEIGHT = 68 * Device.tableScale
 export const TIMING_CUTOFF = 60 * Device.tableScale
 
 export const SPINNER_WIDTH_HEIGHT = 124 * Device.tableScale
+export const SPINNER_TOP_LEFT = (Device.isIOS ? -14 : -27) * Device.tableScale
 export const SPINNER_FRAME_WIDTH_HEIGHT = 63 * Device.tableScale
 
 export const styles = StyleSheet.create({
@@ -36,8 +37,8 @@ export const styles = StyleSheet.create({
 
   SpinnerLottie: {
     position: 'absolute',
-    top: -14 * Device.tableScale,
-    left: -14 * Device.tableScale,
+    top: SPINNER_TOP_LEFT,
+    left: SPINNER_TOP_LEFT,
     width: SPINNER_WIDTH_HEIGHT,
     height: SPINNER_WIDTH_HEIGHT,
   },
