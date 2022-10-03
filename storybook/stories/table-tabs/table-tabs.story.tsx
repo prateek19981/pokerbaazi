@@ -19,7 +19,7 @@ export const TableTabsStory = () => {
   const position = useRef(new Animated.Value(0)).current
 
   const joinSimilar = useRef({ loader: false, highlight: false }).current
-  const buttons = new Array(3).fill(0)
+  const buttons = Array(3).fill(0)
 
   const insertButton = useCallback(() => { tabs.current.insertButton('Tab') }, [])
 

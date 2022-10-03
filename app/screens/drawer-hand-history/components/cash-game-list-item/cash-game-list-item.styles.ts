@@ -42,6 +42,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 16
   } as ImageStyle,
 
+  AofTag: {
+    marginLeft: 6,
+    width: 55,
+    height: 17
+  } as ImageStyle,
+
   TimeIconContainer: {
     flexDirection: 'row',
     alignSelf: 'center',

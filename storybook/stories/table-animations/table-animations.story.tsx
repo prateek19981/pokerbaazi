@@ -141,7 +141,7 @@ export const TableAnimationsStory = () => {
       isPLO6: new Animated.Value(isPLO6 ? 1 : 0),
       currentUserSeated: new Animated.Value(0),
       isAnonymousTable: new Animated.Value(0),
-      seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0)),
+      seatsTaken: Array(8).fill(0).map(_ => new Animated.Value(0)),
       opacity: new Animated.Value(0)
     },
   }).current
@@ -1052,7 +1052,7 @@ export const TableAnimationsStory = () => {
     return (
       <UseCase text="Should spin seats">
         <View style={styles.Column}>
-          {new Array(numberOfSeats - 1).fill(0).map((v, i) => (
+          {Array(numberOfSeats - 1).fill(0).map((v, i) => (
             <Button
               key={`shift-${i}`}
               title={`${i + 1}`}
@@ -1065,7 +1065,7 @@ export const TableAnimationsStory = () => {
         </View>
         {/* <View style={ftdBonusProgressStyles.Column}> */}
         {/*  { */}
-        {/*    new Array(6).fill(0).map((v, i) => */}
+        {/*    Array(6).fill(0).map((v, i) => */}
         {/*      <Button */}
         {/*        key={`shift-${i}`} */}
         {/*        // title={`${i + 1}`} */}
@@ -1259,8 +1259,8 @@ export const TableAnimationsStory = () => {
           buttonStyle={styles.Button}
           onPress={() =>
             chipRef.current.updatePotsAmounts(0, {
-              pots: new Array(7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
-              potsRit: new Array(2).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+              pots: Array(7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+              potsRit: Array(2).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
             })
           }
           containerStyle={styles.ButtonContainer}

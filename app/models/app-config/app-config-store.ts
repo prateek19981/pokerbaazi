@@ -95,7 +95,6 @@ const appStaticActions = self => ({
   fetchAllSegments: flow(function*() {
     try {
       const response = yield Api.getUserDisplaySegments()
-      console.log('fetchAllSegments', response?.msg?.displaySegments)
       self.displaySegments = response?.msg?.displaySegments || []
       self.displaySegments = self.displaySegments || self.displaySegments[0]
     }

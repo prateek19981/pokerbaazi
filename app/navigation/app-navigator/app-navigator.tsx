@@ -28,7 +28,7 @@ import {
   BonusModal,
   CustomImage, CustomText,
   IconFooter,
-  LottieView,
+  LottieView, PersonalisedTargetsBottomModal,
   ScreenBlocker,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -240,10 +240,10 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       tabBarBackground: () => (
         Device.isIOS
           ? <BlurView
-              style={styles.tabBarBlurView}
-              blurRadius={10}
-              blurAmount={80}
-              blurType={lightBlurType}
+            style={styles.tabBarBlurView}
+            blurRadius={10}
+            blurAmount={80}
+            blurType={lightBlurType}
           />
           : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
       ),
@@ -409,12 +409,22 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='ClaimedDetails' component={Screens.ClaimDetails} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='RecentClaims' component={Screens.RecentClaims} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='RecentClaimsFilterModal' component={Screens.RecentClaimsFilterModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name= 'AllTickets' component={Screens.AllTickets} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='ExpiredTargetsList' component={Screens.ExpiredTargetsList} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='ExpiredTargetDetails' component={Screens.ExpiredTargetDetails} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='TargetSummary' component={Screens.TargetSummary} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='TargetDetails' component={Screens.TargetDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
+
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />
       <BonusModal/>
+      <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
@@ -597,7 +607,7 @@ const GuestStackNavigator = observer((props) => {
       <GuestStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestVerifyMobile' component={Screens.GuestVerifyMobile} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestBrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>

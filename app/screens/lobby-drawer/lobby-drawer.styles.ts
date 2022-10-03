@@ -193,5 +193,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     marginTop: 8,
     alignItems: 'center'
-  }
+  },
 })

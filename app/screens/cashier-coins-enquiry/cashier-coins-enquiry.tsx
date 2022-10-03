@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
+  AnimatedNumber,
   CustomImage,
   CustomSafeAreaView,
   CustomText,
@@ -107,7 +108,12 @@ const CashierCoinsEnquiryComponent = observer(() => {
                         <CoinsAccumulated style={styles.CoinsIcon} />
                         <CustomText style={styles.CoinAccumulatedText}>TOTAL COINS ACCUMULATED</CustomText>
                         <CustomText style={styles.SubText}>Used to calculate leaderboard points and deposit code criteria</CustomText>
-                        <CustomText style={styles.CoinAccumulatedValueText}>{addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}</CustomText>
+                        <AnimatedNumber
+                          value={addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}
+                          numberStyle={styles.CoinAccumulatedValueText}
+                          containerStyle={styles.CoinAccumulatedValueContainer}
+                          height={50}
+                        />
                       </>
                     ) : (
                       <GenericErrorLottie

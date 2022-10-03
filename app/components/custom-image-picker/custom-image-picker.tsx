@@ -1,5 +1,5 @@
 import React, { memo } from 'react'
-import { launchImageLibrary } from 'react-native-image-picker'
+import { ImageLibraryOptions, launchImageLibrary } from 'react-native-image-picker'
 import debounce from 'lodash/debounce'
 
 import { CustomTouchableOpacity } from '../custom-native-components'
@@ -9,10 +9,12 @@ import { CustomImagePickerProps } from './custom-image-picker.props'
 export const CustomImagePicker = memo((props: CustomImagePickerProps) => {
 
   const pickerHandler = () => {
-    launchImageLibrary({
-      mediaType: props.mediaType,
-      quality: props.quality,
-    }, (response) => {
+    const imageOptions: ImageLibraryOptions = {}
+    if (props.mediaType) imageOptions.mediaType = props.mediaType
+    if (props.quality) imageOptions.quality = props.quality
+    if (props.maxHeight) imageOptions.maxHeight = props.maxHeight
+    if (props.maxWidth) imageOptions.maxWidth = props.maxWidth
+    launchImageLibrary({ ...imageOptions }, (response) => {
       props.pickedImage(response)
     })
   }

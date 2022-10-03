@@ -44,6 +44,8 @@ import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
 import { uatConfig } from './static-uat-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
+import { personalisedTargetHomeConfig } from './personalised-target-home-config'
+
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -82,7 +84,9 @@ export const AppStaticConfigData = {
   myCareerConfig,
   emojiConfig,
   userAvatarConfig,
-  uatConfig
+  uatConfig,
+  personalisedTargetHomeConfig
+
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -142,6 +146,8 @@ export const AppStaticConfigModel = types
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     uatConfig: types.frozen(AppStaticConfigData.uatConfig),
+    personalisedTargetHomeconfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig)
+
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -325,6 +331,9 @@ export const AppStaticConfigModel = types
             }
             if (self.howToPlayPokerTileConfig.showBannerOnHome) {
               sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
+            }
+            if(self.personalisedTargetHomeconfig) {
+              sections.push({order: self.personalisedTargetHomeconfig.homeBannerOrder, key: self.personalisedTargetHomeconfig.key})
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

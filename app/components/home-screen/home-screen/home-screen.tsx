@@ -16,7 +16,9 @@ import { Device } from '@baazi-games/rn-utils-device'
 export interface HomeScreenProps {
   isRefreshing: boolean
   onRefresh: FunctionType
-  isHomeScreenLoaded: boolean
+  isHomeScreenLoaded?: boolean
+  showFtdTile?: boolean
+  appLanguage?: any
   isNudgeVisible?: boolean
 }
 
@@ -31,7 +33,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { homeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
-  const { isUsernameChangeAllowed } = store.UserStore
+  const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
   const { userNickname = '' } = store.AuthStore
   const bannerStore = store.AppConfigStore
   const { ftdBonus } = store.UserStore
@@ -87,6 +89,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         showFtdTile={showFtdTile}
         appLanguage={appLanguage}
         key={`section-${section.key}-${index}`}
+        activeTargets={personalisedTargets?.activeTargets || []}
       />
     )
   }

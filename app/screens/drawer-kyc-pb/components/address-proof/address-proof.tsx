@@ -12,7 +12,7 @@ import {
   PickerText,
   CustomText,
 } from '@components'
-import { colors, Icon } from '@theme'
+import { colors, commonStyles, Icon } from '@theme'
 import { Device, validate } from '@utils'
 import { useStores } from '@models'
 import { SnackbarStatus } from '@constants'
@@ -226,7 +226,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     setIsLoading(true)
     await processKycDetails(screenId, payload)
     setIsLoading(false)
-
   }
   const pickerText = pickerItems.filter(({ value }) => value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
 
@@ -277,6 +276,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               quality={1}
               pickedImage={frontImageHandler}
               isEnabled={isLoading}
+              maxHeight={500}
+              maxWidth={500}
             >
               {frontImageSource ? (
                 <Image source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
@@ -296,6 +297,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
               quality={1}
               pickedImage={backImageHandler}
               isEnabled={isLoading}
+              maxHeight={500}
+              maxWidth={500}
             >
               {backImageSource ? (
                 <Image source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
