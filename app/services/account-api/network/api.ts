@@ -133,7 +133,6 @@ import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leade
 import { GetLeaderboardWinningLedger } from '../api-invokes/get-leaderboard-winning-ledger'
 import { GetFtdBonusLedger } from '../api-invokes/get-ftd-bonus-ledger'
 import { GetFtdBonusOverview } from '../api-invokes/get-ftd-bonus-overview'
-import { GetZoomLobbyList } from '../api-invokes/get-zoom-lobby-list'
 import { GetUserJoinedRooms } from '../api-invokes/get-user-joined-rooms'
 import { GetSchoolBadgeHeader } from '../api-invokes/get-school-badge-header'
 import { GetSchoolEarnedBadge } from '../api-invokes/get-school-earned-badge'
@@ -143,7 +142,6 @@ import { PostUserSigninTrueCaller } from '../api-invokes/post-user-signin-trueca
 import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available'
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
 import { GetAppRemotePokerSchoolConfig } from '../api-invokes/get-app-remote-poker-school-config'
-import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
 import { GetActiveLeaderboards } from '../api-invokes/get-active-leaderboards'
 import { GetLobbyList } from '../api-invokes/get-lobby-list'
 import { GetTableList } from '../api-invokes/get-table-list'
@@ -156,7 +154,6 @@ import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
 import { GetTargetDetails } from '../api-invokes/get-target-details'
 import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
 import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-milestone'
-import { GetUserJoinedRoomsOld } from '../api-invokes/get-user-joined-rooms-old'
 import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments'
 
 /**
@@ -1142,20 +1139,6 @@ export class Api {
   }
 
   /**
-   * get zoom lobby listing
-   */
-  static async getZoomLobbyList(): Promise<Types.APIResult> {
-    return new GetZoomLobbyList().invoke()
-  }
-
-  /**
-   * get user joined rooms
-   */
-  static async getUserJoinedRoomsOld(): Promise<Types.APIResult> {
-    return new GetUserJoinedRoomsOld().invoke()
-  }
-
-  /**
    * get user joined rooms
   */
   static async getUserJoinedRooms(payload): Promise<Types.APIResult> {
@@ -1188,13 +1171,6 @@ export class Api {
    */
   static async postSignupBonusCode(payload) {
     return new PostSignupBonusCode().invoke(payload)
-  }
-
-  /**
-   * get allInOrFold listing
-   */
-  static async getAllInFoldList(): Promise<Types.APIResult> {
-    return new GetAllInFoldList().invoke()
   }
 
   /**

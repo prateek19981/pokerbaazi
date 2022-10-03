@@ -21,7 +21,7 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   const store = useStores()
   const { claimDetails, isLoadingClaimDetails, fetchClaimDetails, totalDetails } = store.PersonalisedTargetStore
   const { colors, isDark } = useTheme()
-  const { targetId } = props.route.params
+  const { targetId = 0 } = props?.route?.params
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(DETAILS_INITIAL_PAGE_NUM)
@@ -44,8 +44,8 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   useEffect(() => {
     if (isLoadingClaimDetails) return
     if (pageRefresh) {
-      setPageToInitialNum()
-      ;(async () => {
+      setPageToInitialNum();
+      (async () => {
         await fetchClaimDetails(targetId, DETAILS_INITIAL_PAGE_NUM)
         setPageRefresh(false)
       })()
@@ -59,6 +59,14 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   useEffect(() => {
     targetId && fetchClaimDetails(targetId, pageNum)
   }, [targetId])
+
+  useEffect(() => {
+    
+    return () => {
+      store.PersonalisedTargetStore.updateDetailsData([])
+      store.PersonalisedTargetStore.updateTotalRecords(0)
+    }
+  }, [])
 
   const ErrorView = () => {
     return (
