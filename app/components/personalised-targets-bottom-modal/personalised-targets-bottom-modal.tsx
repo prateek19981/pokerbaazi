@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { FlatList, images, convertNumberToCommasKLC, getCountDownTime } from '@utils'
+import { FlatList, images, convertNumberToCommasKLC, getCountDownTime, fixedToDecimal } from '@utils'
 import { GAME_LIST_TYPE, PRIZE_TYPES } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -48,7 +48,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
         return (
           <View style={[styles.TargetView, styles.TargetCash]}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(fixedToDecimal(item.value, 2, true))} `}
               <CustomText numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcc")}</CustomText>
             </CustomText>
           </View>
@@ -57,7 +57,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
         return (
           <View style={[styles.TargetView, styles.TargetCash]}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(fixedToDecimal(item.value, 2, true))} `}
               <CustomText numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.rcb")}</CustomText>
             </CustomText>
           </View>
@@ -66,7 +66,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
         return (
           <View style={[styles.TargetView, styles.TargetCash]}>
             <CustomImage source={images['image_cash_icon']} style={styles.IconContainer} resizeMode={'contain'} />
-            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+            <CustomText numberOfLines={1} style={styles.TargetText}>{`${convertNumberToCommasKLC(fixedToDecimal(item.value, 2, true))} `}
               <CustomText numberOfLines={1} style={styles.TargetText}>{translate("personalisedTarget.prizeTypes.commission")}</CustomText>
             </CustomText>
           </View>
