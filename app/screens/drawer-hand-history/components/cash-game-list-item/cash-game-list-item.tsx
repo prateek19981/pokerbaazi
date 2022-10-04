@@ -19,10 +19,10 @@ export const CashGameItem = (props) => {
   const isAllInFold = gameName === 'all_in_fold'
   const isWinning = +winLoss > 0
   let stakes = 'NA'
-  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+  const [smallBlind, bigBlind] = (blinds || '').toString().split('/')
   if (smallBlind && bigBlind) {
     stakes = convertNumberToCommasKLC(smallBlind, true, false, false, false) +
-      "/" + convertNumberToCommasKLC(bigBlind, true, false, false, false)
+      '/' + convertNumberToCommasKLC(bigBlind, true, false, false, false)
   }
 
   const displayConfig = [

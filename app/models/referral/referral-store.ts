@@ -85,7 +85,7 @@ export const ReferralModel = types
       self.transactionSelectedFilter = value
     }
 
-    const fetchReferralCode = flow(function* (screenId: string) {
+    const fetchReferralCode = flow(function* () {
       try {
         const { msg } = yield Api.getReferralCode()
         const { referralCodeData } = msg
@@ -178,5 +178,3 @@ export const ReferralModel = types
       updateTransactionSelectedFilter,
     }
   })
-
-export type LeaderboardStoreType = typeof ReferralModel.Type;

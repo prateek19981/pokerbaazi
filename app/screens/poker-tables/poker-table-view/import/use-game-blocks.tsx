@@ -171,7 +171,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       blockerVisible.current = true
       Animated.timing(blocksCommonValues.animatedValues.opacity, {
         toValue: 1,
-        duration: duration,
+        duration,
         useNativeDriver: true,
       }).start(resolve)
     })
@@ -183,7 +183,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       blockerVisible.current = false
       Animated.timing(blocksCommonValues.animatedValues.opacity, {
         toValue: 0,
-        duration: duration,
+        duration,
         useNativeDriver: true,
       }).start(resolve)
     })
@@ -211,7 +211,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.throwingObjects && <BlockThrowObjects ref={blocks.throwObjects} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} blocksCommonValues={blocksCommonValues} table={table}/>}
         {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} points={points} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.bountyChips && gameState?.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>}
       </Animated.View>

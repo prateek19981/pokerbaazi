@@ -332,7 +332,7 @@ export const TableAnimationsStory = () => {
 
   const DealCardsUseCase = () => {
     return (
-      <UseCase text="Should play deal cards animation">
+      <UseCase text='Should play deal cards animation'>
         <View style={styles.Column}>
           <Button
             title={'Deal Cards'}
@@ -407,7 +407,7 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Highlight"
+          title='Highlight'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() =>
@@ -469,7 +469,7 @@ export const TableAnimationsStory = () => {
 
   const WinningPercentageUseCase = () => {
     return (
-      <UseCase text="Should display winning percentage">
+      <UseCase text='Should display winning percentage'>
         <View style={styles.Column}>
           <Button
             title={'Show'}
@@ -525,14 +525,14 @@ export const TableAnimationsStory = () => {
       <UseCase text={'Hand strength meter'}>
         <View style={styles.Column}>
           <Button
-            title="Show"
+            title='Show'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => handStrengthMeter.current.show('Full house')}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Hide"
+            title='Hide'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => handStrengthMeter.current.hide()}
@@ -541,7 +541,7 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Reset"
+            title='Reset'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => handStrengthMeter.current.reset()}
@@ -571,21 +571,21 @@ export const TableAnimationsStory = () => {
       <UseCase text={'Should play card animation'}>
         <View style={styles.Column}>
           <Button
-            title="Flop"
+            title='Flop'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(0, cards.slice(0, 3))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(375, cards.slice(0, 3))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(null, cards.slice(0, 3))}
@@ -594,7 +594,7 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Turn"
+            title='Turn'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => {
@@ -603,14 +603,14 @@ export const TableAnimationsStory = () => {
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(375, cards.slice(0, 4))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(null, cards.slice(0, 4))}
@@ -619,21 +619,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="River"
+            title='River'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(0, cards.slice(0, 5))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(500, cards.slice(0, 5))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(null, cards.slice(0, 5))}
@@ -642,21 +642,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Flop 2"
+            title='Flop 2'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(0, cards.slice(0, 8))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(375, cards.slice(0, 8))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(null, cards.slice(0, 8))}
@@ -665,21 +665,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Turn 2"
+            title='Turn 2'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(0, cards.slice(0, 9))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(375, cards.slice(0, 9))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(null, cards.slice(0, 9))}
@@ -688,21 +688,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="River 2"
+            title='River 2'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(0, cards.slice(0, 10))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(375, cards.slice(0, 10))}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => cardsBetRef.current.open(null, cards.slice(0, 10))}
@@ -710,14 +710,14 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Highlight"
+          title='Highlight'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => cardsBetRef.current.highlight(0, cards.slice(0, 10))}
           containerStyle={styles.ButtonContainer}
         />
         <Button
-          title="Reset"
+          title='Reset'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => cardsBetRef.current.reset()}
@@ -732,14 +732,14 @@ export const TableAnimationsStory = () => {
       <UseCase text={'Should play player animation'}>
         <View style={styles.Column}>
           <Button
-            title="Init"
+            title='Init'
             onPress={() => userInit(0)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => userInit(100)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -747,7 +747,7 @@ export const TableAnimationsStory = () => {
           />
 
           <Button
-            title="null"
+            title='null'
             onPress={() => userInit(null)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -756,21 +756,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="show"
+            title='show'
             onPress={() => userShow(0)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => userShow(100)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => userShow(null)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -779,21 +779,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="show multiple"
+            title='show multiple'
             onPress={() => userShowMultiple(0)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => userShowMultiple(100)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => userShowMultiple(null)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -802,21 +802,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="hide"
+            title='hide'
             onPress={() => userHide(0)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => userHide(100)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => userHide(null)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -825,21 +825,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="hide multiple"
+            title='hide multiple'
             onPress={() => userHideMultiple(0)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => userHideMultiple(100)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => userHideMultiple(null)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -848,21 +848,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="sit out"
+            title='sit out'
             onPress={() => onToggleStatus(0, 'sitOut')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => onToggleStatus(50, 'sitOut')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => onToggleStatus(null, 'sitOut')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -871,21 +871,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="fold"
+            title='fold'
             onPress={() => onToggleStatus(0, 'fold')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => onToggleStatus(50, 'fold')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => onToggleStatus(null, 'fold')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -894,21 +894,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="muck"
+            title='muck'
             onPress={() => onToggleStatus(0, 'muck')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => onToggleStatus(50, 'muck')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => onToggleStatus(null, 'muck')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -917,21 +917,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="SB"
+            title='SB'
             onPress={() => onToggleStatus(0, 'SB')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => onToggleStatus(50, 'SB')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => onToggleStatus(null, 'SB')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -940,21 +940,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="disconnected"
+            title='disconnected'
             onPress={() => onToggleStatus(0, 'disconnected')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => onToggleStatus(50, 'disconnected')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => onToggleStatus(null, 'disconnected')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -963,21 +963,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="waiting for blinds"
+            title='waiting for blinds'
             onPress={() => onToggleStatus(0, 'waitingForBlinds')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => onToggleStatus(50, 'waitingForBlinds')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => onToggleStatus(null, 'waitingForBlinds')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -986,21 +986,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="none"
+            title='none'
             onPress={() => onToggleStatus(0, 'none')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => onToggleStatus(50, 'none')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => onToggleStatus(null, 'none')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -1009,21 +1009,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="clean"
+            title='clean'
             onPress={() => cleanStatus(0)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => cleanStatus(75)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => cleanStatus(null)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -1031,14 +1031,14 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="balance"
+          title='balance'
           onPress={() => playerBadgeRef.current.balance([{ seatId: seatIds[1], balance: 100 }])}
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           containerStyle={styles.ButtonContainer}
         />
         <Button
-          title="Reset"
+          title='Reset'
           onPress={() => userReset(0)}
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
@@ -1050,7 +1050,7 @@ export const TableAnimationsStory = () => {
 
   const SeatsSpinUseCase = () => {
     return (
-      <UseCase text="Should spin seats">
+      <UseCase text='Should spin seats'>
         <View style={styles.Column}>
           {Array(numberOfSeats - 1).fill(0).map((v, i) => (
             <Button
@@ -1083,7 +1083,7 @@ export const TableAnimationsStory = () => {
         {/*  } */}
         {/* </View> */}
         <Button
-          title="Reset Seats Spin"
+          title='Reset Seats Spin'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => points.shiftSeats(0, 500)}
@@ -1095,24 +1095,24 @@ export const TableAnimationsStory = () => {
 
   const WinnerAnimationUseCase = () => {
     return (
-      <UseCase text="Should play winner animation">
+      <UseCase text='Should play winner animation'>
         <View style={styles.Column}>
           <Button
-            title="Winner"
+            title='Winner'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => winnerShow(0)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => winnerShow(1000)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => winnerShow(null)}
@@ -1120,14 +1120,14 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Hide"
+          title='Hide'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => winnerHide(0)}
           containerStyle={styles.ButtonContainer}
         />
         <Button
-          title="Reset"
+          title='Reset'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => winnerReset()}
@@ -1139,24 +1139,24 @@ export const TableAnimationsStory = () => {
 
   const WinTheButtonAnimationUseCase = () => {
     return (
-      <UseCase text="Should play win the button animation">
+      <UseCase text='Should play win the button animation'>
         <View style={styles.Column}>
           <Button
-            title="Winner"
+            title='Winner'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => winnerShow(0, true)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => winnerShow(1000, true)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => winnerShow(null, true)}
@@ -1164,14 +1164,14 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Hide"
+          title='Hide'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => winnerHide(0)}
           containerStyle={styles.ButtonContainer}
         />
         <Button
-          title="Reset"
+          title='Reset'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => winnerReset()}
@@ -1186,21 +1186,21 @@ export const TableAnimationsStory = () => {
       <UseCase text={'Should play bet chips animation'}>
         <View style={styles.Column}>
           <Button
-            title="Chips Bet"
+            title='Chips Bet'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsBet(0)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsBet(75)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsBet(null)}
@@ -1209,21 +1209,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Update Bet"
+            title='Update Bet'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsBet(0, 2)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsBet(75, 2)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsBet(null, 2)}
@@ -1232,21 +1232,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Chips Collect"
+            title='Chips Collect'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipRef.current.collectChips(0)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipRef.current.collectChips(325)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipRef.current.collectChips(null)}
@@ -1254,7 +1254,7 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Update stacks"
+          title='Update stacks'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() =>
@@ -1266,7 +1266,7 @@ export const TableAnimationsStory = () => {
           containerStyle={styles.ButtonContainer}
         />
         <Button
-          title="bank"
+          title='bank'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => chipRef.current.bank()}
@@ -1274,21 +1274,21 @@ export const TableAnimationsStory = () => {
         />
         <View style={styles.Column}>
           <Button
-            title="Win"
+            title='Win'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsWin(0)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsWin(250)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipsWin(null)}
@@ -1296,7 +1296,7 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Reset"
+          title='Reset'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => chipRef.current.reset()}
@@ -1323,21 +1323,21 @@ export const TableAnimationsStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Timing"
+            title='Timing'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => spinner(0)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => spinner(6000)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => spinner(null)}
@@ -1345,7 +1345,7 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Reset"
+          title='Reset'
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
           onPress={() => spinnerAbort()}
@@ -1360,21 +1360,21 @@ export const TableAnimationsStory = () => {
       <UseCase text={'Should play dealer animation'}>
         <View style={styles.Column}>
           <Button
-            title="Dealer Show"
+            title='Dealer Show'
             onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="50%"
+            title='50%'
             onPress={() => dealerShow(100, Math.round(Math.random() * 7))}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="null"
+            title='null'
             onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
@@ -1382,7 +1382,7 @@ export const TableAnimationsStory = () => {
           />
         </View>
         <Button
-          title="Dealer Hide"
+          title='Dealer Hide'
           onPress={() => dealerHide(0)}
           titleStyle={styles.TableButtonTitle}
           buttonStyle={styles.Button}
@@ -1394,7 +1394,7 @@ export const TableAnimationsStory = () => {
 
   const ChatBubbleUseCase = () => {
     return (
-      <UseCase text="Should show chat bubble">
+      <UseCase text='Should show chat bubble'>
         <View style={styles.Column}>
           {users.map((_, i) => (
             <Button
@@ -1413,7 +1413,7 @@ export const TableAnimationsStory = () => {
 
   const UpdateCommonValuesUseCase = () => {
     return (
-      <UseCase text="Should update common values">
+      <UseCase text='Should update common values'>
         <View style={styles.Column}>
           <Button
             title={'Join seat'}
@@ -1452,7 +1452,7 @@ export const TableAnimationsStory = () => {
 
   const ThrowEmojiUseCase = () => {
     return (
-      <UseCase text="Should throw emoji from one player to another">
+      <UseCase text='Should throw emoji from one player to another'>
         {users.map((_, row) => (
           <View style={styles.Column} key={`throw-${row}`}>
             {users.map((_, col) =>

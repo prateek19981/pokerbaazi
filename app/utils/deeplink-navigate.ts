@@ -17,7 +17,7 @@ const isAlert = (item) => {
     !!parseBool(item?.redirectionParams?.extraParams?.showAlert || false) &&
     item?.redirectionParams?.extraParams?.alertText
   ) {
-    Alert.alert("", item?.redirectionParams?.extraParams?.alertText)
+    Alert.alert('', item?.redirectionParams?.extraParams?.alertText)
     return true
   }
   return false
@@ -48,7 +48,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     return
   }
 
-  if (item.redirectionType && item.redirectionType === "EXIT") {
+  if (item.redirectionType && item.redirectionType === 'EXIT') {
     navigation.goBack()
     return
   }
@@ -64,7 +64,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       canNavigate = false
     }
   } else {
-    if (item.redirectionType === "SCREEN" && !GUEST_SCREENS.includes(item.redirectionParams.redirectionUrl)) {
+    if (item.redirectionType === 'SCREEN' && !GUEST_SCREENS.includes(item.redirectionParams.redirectionUrl)) {
       // Logger.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
       canNavigate = false
       await Storage.save(config.DEEP_LINKING_CONFIG.deepLinkItemStorageKey, item, Device.isRelease)
@@ -73,7 +73,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
   if (!canNavigate) {
     return
   }
-  if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
+  if (item.redirectionType === 'SCREEN' && item.redirectionParams.redirectionUrl) {
     navigation.navigate(
       item.redirectionParams.redirectionUrl.trim(), {
         source,
@@ -82,8 +82,8 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
         ...item.redirectionParams.extraParams
       }
     )
-  } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {
-    if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === "internal") {
+  } else if (item.redirectionType === 'WEBLINK' && item.redirectionParams.redirectionUrl) {
+    if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === 'internal') {
       if (item.redirectionParams?.extraParams?.fullBrowser && parseBool(item.redirectionParams?.extraParams?.fullBrowser)) {
         await openFullInternalBrowser(item.redirectionParams.redirectionUrl, (item.redirectionParams?.extraParams?.headerColor ? item.redirectionParams?.extraParams?.headerColor : colors.palette.blue04))
       } else {
@@ -99,27 +99,27 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     } else {
       Linking.openURL(item.redirectionParams.redirectionUrl).then()
     }
-  } else if (item.redirectionType === "MODAL" && item.redirectionParams.redirectionUrl) {
+  } else if (item.redirectionType === 'MODAL' && item.redirectionParams.redirectionUrl) {
 
     // Can be used to open any modal in the app
 
-  } else if (item.redirectionType === "GAMELISTING") {
+  } else if (item.redirectionType === 'GAMELISTING') {
     if (item.redirectionParams.gameType) {
-      if (item.redirectionParams.gameType === "CASH") {
+      if (item.redirectionParams.gameType === 'CASH') {
         navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, ...item.redirectionParams.extraParams })
-      } else if (item.redirectionParams.gameType === "TOURNAMENT") {
+      } else if (item.redirectionParams.gameType === 'TOURNAMENT') {
         navigation.navigate('HomeTourney', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
-      } else if (item.redirectionParams.gameType === "FREEROLL") {
+      } else if (item.redirectionParams.gameType === 'FREEROLL') {
         navigation.navigate('HomePracticeGames', { screen: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
-      } else if (item.redirectionParams.gameType === "PRIVATE_GAMES") {
+      } else if (item.redirectionParams.gameType === 'PRIVATE_GAMES') {
         navigation.navigate('HomePrivateGames', item.redirectionParams.extraParams)
-      } else if (item.redirectionParams.gameType === "SIT_AND_GO") {
+      } else if (item.redirectionParams.gameType === 'SIT_AND_GO') {
         navigation.navigate('HomeSitAndGo', item.redirectionParams.extraParams)
-      } else if (item.redirectionParams.gameType === "AOF") {
+      } else if (item.redirectionParams.gameType === 'AOF') {
         navigation.navigate('HomeAllInOrFold', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
       }
     }
-  } else if (item.redirectionType === "TOURNAMENT") {
+  } else if (item.redirectionType === 'TOURNAMENT') {
     if (item.redirectionParams.tournamentId && item.redirectionParams.tournamentServerId && item.redirectionParams.tournamentServerUrl) {
       navigation.navigate('HomeTourneyDetails', {
         tourney: {

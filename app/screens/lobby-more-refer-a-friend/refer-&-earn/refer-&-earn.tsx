@@ -56,7 +56,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     if (activeTab === 'ReferAndEarn') {
       (async () => {
         setIsLoading(true)
-        await store.ReferralStore.fetchReferralCode('ReferAndEarn')
+        await store.ReferralStore.fetchReferralCode()
         setIsLoading(false)
       })()
     }
@@ -65,7 +65,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   useEffect(() => {
     if (pageRefresh) {
       (async () => {
-        await store.ReferralStore.fetchReferralCode('ReferAndEarn')
+        await store.ReferralStore.fetchReferralCode()
         setPageRefresh(false)
       })()
     }

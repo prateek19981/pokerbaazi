@@ -19,7 +19,7 @@ const createDeck = (deck) => {
 export const CardIconDecksStory = () => {
   return (
     <Story>
-      <UseCase text="Line Cards Deck" style={styles.Container}>
+      <UseCase text='Line Cards Deck' style={styles.Container}>
         {
           createDeck('line').map((item) => <IconCard key={item.card} {...item} style={styles.Card}/>)
         }
