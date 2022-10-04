@@ -22,7 +22,8 @@ export class GetUserTargetSummary implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-      const { data } = response
+    const { data } = response
+    
     const tempData = {
         activeTargets: data.active_targets.map( (target) => {
             return{
@@ -44,7 +45,7 @@ export class GetUserTargetSummary implements BaseApiHandler {
         totalTicketsAmount: data.lifetime_ticket_amount || 0,
         totalRccAmount: data.lifetime_rcc_claim_amount || 0,
         totalRcbAmount: data.lifetime_rcb_claim_amount || 0,
-        totalCashAmount: data.lifetime_cash_claim_amount || 0,
+        totalCashAmount: data.lifetime_commission_claim_amount || 0,
         hasExpiredTargets: data.has_expired_targets || false
     }
     return tempData;

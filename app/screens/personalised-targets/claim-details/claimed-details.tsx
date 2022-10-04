@@ -61,10 +61,9 @@ export const ClaimDetails: FunctionComponent<ClaimDetailsProps> = observer((prop
   }, [targetId])
 
   useEffect(() => {
-    
+
     return () => {
-      store.PersonalisedTargetStore.updateDetailsData([])
-      store.PersonalisedTargetStore.updateTotalRecords(0)
+      store.PersonalisedTargetStore.resetClaimDetails()
     }
   }, [])
 
