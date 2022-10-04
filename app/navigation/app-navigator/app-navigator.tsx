@@ -672,20 +672,19 @@ const MainStackNavigator = observer((props) => {
   return (
     <MainTabs.Navigator
       screenOptions={MainTabsScreenOptions}
-      backBehavior={'firstRoute'}
+      backBehavior={'history'}
       tabBar={() => null}
       sceneContainerStyle={SceneContainerStyle}
       {...props}
     >
-      <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
-      <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
-
       {!Device.isRelease && (
         <>
           <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
           <MainTabs.Screen name='Storybook' component={Storybook} />
         </>
       )}
+      <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
+      <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
     </MainTabs.Navigator>
   )
 })
