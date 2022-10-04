@@ -10,7 +10,7 @@ export const getDeepClone = (collectionObj) => {
     const filterObject = {}
     if (keys.length) {
       for (let i = 0; i < keys.length; i++) {
-        filterObject[camelize(keys[i])] = typeof (collectionObj[keys[i]]) === "object" && !Array.isArray(collectionObj[keys[i]])
+        filterObject[camelize(keys[i])] = typeof (collectionObj[keys[i]]) === 'object' && !Array.isArray(collectionObj[keys[i]])
           ? getDeepClone(collectionObj[keys[i]])
           : Array.isArray(collectionObj[keys[i]]) && collectionObj[keys[i]].length
             ? collectionObj[keys[i]].map(item => getDeepClone(item))
@@ -29,7 +29,7 @@ export const stringifyArray = (arrText = []) => {
     arr[length - 2] = arr[length - 2] + ' and ' + arr[length - 1]
     arr.pop()
   }
-  return arr.join(", ")
+  return arr.join(', ')
 }
 
 export const parseJwt = (token) => {

@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -75,10 +75,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const { frontCardType, backCardType } = currentTheme
       let { backgroundType } = currentTheme
       let deskType = backgroundType
-      if (table.lobbyId === 11) {
+      if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
         backgroundType = 'tourneyBackgroundZoom'
         deskType = 'tourneyDeskZoom'
-      } else if (table.lobbyId === 12) {
+      } else if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
         backgroundType = 'tourneyBackgroundAof'
         deskType = 'tourneyDeskAof'
       }
@@ -282,7 +282,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const selfTimer = params.spinnerInfo.turnSeatId === gameState?.userSeatId
         if (selfTimer) {
           vibrate()
-          play('playerTurn').then(() => {})
+          play('playerTurn')
         }
         blocks.timing.current?.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer, selfTimer, play)
       } else if (event === 'table-spinner-timing-hide') {
@@ -769,11 +769,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           status: SNACKBAR_STATUS.ERROR,
           error: `${params.message}`,
         }, { translate: false })
-      } else if (event === 'table-closed-message') {
-        store.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.ERROR,
-          error: `${params.message}`,
-        }, { translate: false })
       } else if (event === 'table-show-finding-opponents') {
         modals.findingOpponents.current?.show()
       } else if (event === 'table-hide-finding-opponents') {
@@ -787,7 +782,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.commonMessage.current?.hide()
       }
       else if (event === 'table-details-show-leaderboard-data') {
-        params = { ...params, table, bigBlind: gameState?.gameBigBlind, gameType: table.isTourney ? 'tournament' : 'cash' }
         blocks.details.current?.handleLeaderboardData(params)
       }
     } catch (e) {

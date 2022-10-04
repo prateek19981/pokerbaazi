@@ -1,12 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import {
-  CustomImageBackground,
-  CustomImage,
-  CustomTextInput,
-  AnimatedCustomPressable,
-} from '@components'
+import { CustomImageBackground, CustomImage, CustomTextInput, AnimatedCustomPressable, } from '@components'
 import { images, isNumber } from '@utils'
 
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
@@ -34,8 +29,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const point = useRef(points.timing[0]).current
     const translateX = useRef(Animated.multiply(point.x, points.seatOpacity)).current
     const translateY = useRef(Animated.multiply(point.y, points.seatOpacity)).current
-    const _timerRef = useRef(null)
-    const currentTimerValue = useRef(null)
+    const timeoutRef = useRef(null)
+
     const rotateAnim = useRef(null)
 
     const metadata = useRef({
@@ -45,7 +40,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       isHide: false,
       durationShow: 0,
       timerValue: 0,
-      listenerId: ''
+      listenerId: '',
+      startingTimestamp: 0
     }).current
 
     const anim = useRef({
@@ -84,9 +80,9 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         rotateAnim.current.stop()
         rotateAnim.current = null
       }
-      clearTimeout(_timerRef.current)
-      _timerRef.current = null
-      currentTimerValue.current = null
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
+      metadata.startingTimestamp = 0
       soundPlayed.current = false
       progress.setValue(0)
       final.setValue(0)
@@ -120,39 +116,53 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const spin = useRef((startTime, totalTime, init = false, selfTimer = false, play) => {
-      let _startTime = 0
-      let _init = false
-      if (!currentTimerValue.current) {
-        currentTimerValue.current = totalTime
-        _startTime = startTime
-        _init = init
-      }
-      updateTimer(Math.ceil((currentTimerValue.current - _startTime) / 1000) - 1, selfTimer, play)
-      if (currentTimerValue.current <= 1000) {
+    const getRemainingTime = useRef(() => metadata.durationShow - (Date.now() - metadata.startingTimestamp)).current
+
+    const startCountdown = useRef((play, selfTimer = false, init = false) => {
+      const remainingTime = getRemainingTime()
+      updateTimer(Math.ceil((remainingTime) / 1000), selfTimer, play)
+      if (remainingTime <= 1000) {
         final.setValue(1)
         Animated.timing(opacity, {
           toValue: 0,
-          duration: currentTimerValue.current / 2,
+          duration: remainingTime / 2,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start()
-      } else if (_init) {
+      } else if (init) {
         Animated.timing(opacity, {
           toValue: 1,
-          duration: duration.TIMING_HIDE,
+          duration: duration.TIMING_SHOW,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start()
       }
 
-      if (currentTimerValue.current) {
-        currentTimerValue.current = currentTimerValue.current - 1000 * (1 + Math.floor(_startTime / 1000))
-        if (currentTimerValue.current < 1000) {
-          clearTimeout(_timerRef.current)
-          _timerRef.current = null
-        }
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
+
+      if (remainingTime >= 1000) {
+        timeoutRef.current = setTimeout(() => {
+          startCountdown(play, selfTimer)
+        })
       }
+
+    }).current
+
+    const startRotation = useRef(() => {
+      progress.setValue(0)
+      rotateAnim.current = Animated.timing(progress, {
+        toValue: 1,
+        duration: 1000,
+        useNativeDriver: true,
+        easing: Easing.linear,
+      })
+      rotateAnim.current.start(({ finished }) => {
+        if (finished && getRemainingTime() > 500) {
+          progress.setValue(0)
+          startRotation()
+        }
+      })
     }).current
 
     const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false, selfTimer = false, play) => {
@@ -172,29 +182,12 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         glowRef.current && glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
 
-        selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
-        // time > 0 && progress.setValue(time / metadata.durationShow)
-        if (!_timerRef.current) {
-          spin(time, metadata.durationShow, true, selfTimer, play)
-          _timerRef.current = setTimeout(function timer() {
-            spin(time, metadata.durationShow, true, selfTimer, play)
-            if (_timerRef.current) {
-              _timerRef.current = setTimeout(timer, 1000)
-            }
-          }, 1000)
+        selfTimer && sharedComponents.tabs.current?.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
+        if (!timeoutRef.current) {
+          metadata.startingTimestamp = Date.now()
+          startCountdown(play, selfTimer, true)
+          startRotation()
         }
-        if (!rotateAnim.current) {
-          rotateAnim.current = Animated.loop(Animated.timing(progress, {
-            toValue: 1,
-            duration: 1000,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }), {
-            iterations: metadata.timerValue
-          })
-          rotateAnim.current.start()
-        }
-
       }
     }
 

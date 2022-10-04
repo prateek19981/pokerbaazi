@@ -18,8 +18,9 @@ export const PersonalisedTargetModel = types
   .extend(withRootStore)
   .volatile(() => ({
     ...targetInitialData,
+    milestoneClaimId: 0,
     isTargetClaimModalVisible: false,
-    milestoneClaimId: 0
+    isRewardClaimedModalVisible: false
   }))
   .actions((self) => {
     const updateDetailsData = (data) => {
@@ -79,6 +80,10 @@ export const PersonalisedTargetModel = types
 
     const resetClaims = () => {
       self.recentClaims = []
+    }
+
+    const updateRewardClaimedModal = (value: boolean) => {
+      self.isRewardClaimedModalVisible = value
     }
 
     const fetchRecentClaims = flow (function* (filters, pageNum = 0) {
@@ -227,7 +232,7 @@ export const PersonalisedTargetModel = types
     const setMilestoneClaimId = flow(function* (milestoneId: number) {
       self.milestoneClaimId = milestoneId
     })
-    return { fetchClaimDetails, fetchExpiredTargets, fetchTargetDetails, fetchUserTargetSummary, fetchRecentClaims, clearClaimsFilters, updateClaimsFilters, resetClaims, setClaimModalVisible, setMilestoneClaimId }
+    return { fetchClaimDetails, fetchExpiredTargets, fetchTargetDetails, fetchUserTargetSummary, fetchRecentClaims, clearClaimsFilters, updateClaimsFilters, resetClaims, setClaimModalVisible, setMilestoneClaimId, updateRewardClaimedModal }
   })
   .actions((self) => ({
     claimTargetMilestone: flow(function* (milestoneId: number, targetId: number) {

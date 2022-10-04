@@ -23,11 +23,11 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo(p
   const { filter, setFilter } = props
   const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'all' ? 1 : 0))).current
   const onPressButtonFilter = index => {
-    const seletedFilterIndex = filters.findIndex(el => el.title === filter)
-    if (index === seletedFilterIndex) {
+    const selectedFilterIndex = filters.findIndex(el => el.title === filter)
+    if (index === selectedFilterIndex) {
       return
     }
-    const prevAnimatedButton = buttons[seletedFilterIndex]
+    const prevAnimatedButton = buttons[selectedFilterIndex]
     const animatedButton = buttons[index]
 
     const animations = [
@@ -55,7 +55,6 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo(p
           <AnimatedButton
             key={'button-' + index}
             animatedValue={animatedValue}
-            title={title}
             displayTitle={name}
             iconPosition="right"
             index={index}

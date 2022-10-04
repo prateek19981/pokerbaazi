@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { makeStyles } from './home-screen-tile.styles'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
-import { FlatList, images, addCommasToNumber, convertNumberToCommasKLC, fixedToDecimal, getCountDownTime } from '@utils'
+import { FlatList, images, addCommasToNumber, fixedToDecimal, getCountDownTime, convertNumberToCommasKLC } from '@utils'
 import { ProgressBar } from '../../../../screens/personalised-targets/components/progress-bar'
 
 import { translate } from '@translate'
@@ -78,7 +78,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
-            <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+            <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(fixedToDecimal(item.value, 2, true))} `}
               <CustomText style={styles.TargetText} >{translate("personalisedTarget.prizeTypes.rcc")}</CustomText>
             </CustomText>
           </View>
@@ -87,7 +87,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'contain'} />
-            <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+            <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(fixedToDecimal(item.value, 2, true))} `}
               <CustomText style={styles.TargetText} >{translate("personalisedTarget.prizeTypes.commission")}</CustomText>
             </CustomText>
           </View>
@@ -96,7 +96,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
         return (
           <View style={styles.TargetView}>
             <CustomImage source={images['image_cash_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
-            <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(item.value, true, false, false, false)} `}
+            <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`${convertNumberToCommasKLC(fixedToDecimal(item.value, 2, true))} `}
               <CustomText style={styles.TargetText} >{translate("personalisedTarget.prizeTypes.rcb")}</CustomText>
             </CustomText>
           </View>

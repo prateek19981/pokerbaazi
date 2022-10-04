@@ -29,7 +29,7 @@ export const BranchService: React.FunctionComponent<BranchServiceProps> = () => 
           onPress={send}
           delayPressIn={0}
           activeOpacity={0.3}
-          accessibilityRole="button"
+          accessibilityRole='button'
         >
           <CustomText style={styles.SendEvent}>Send Event</CustomText>
         </CustomTouchableOpacity>

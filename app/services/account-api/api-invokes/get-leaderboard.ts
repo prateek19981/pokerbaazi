@@ -79,9 +79,9 @@ export class GetLeaderboard implements BaseApiHandler {
       const leaderboardList = this.formatLeaderGroupData(data.leaderboard_group)
       return { leaderboardList }
     } else {
-      let totalPromotionWinnings = 0
+      let totalCashPromotionWinnings = 0
       const leaderboardList = data.promotions.map((item) => {
-        totalPromotionWinnings += item?.total_promotion_winnings || 0
+        totalCashPromotionWinnings += item?.total_promotion_winnings || 0
         return {
           promotionName: item.promotion_name,
           promotionType: item.promotion_type,
@@ -96,7 +96,7 @@ export class GetLeaderboard implements BaseApiHandler {
           recentWinnings: item.recent_winnings?.start_date ? item.recent_winnings : null,
         }
       })
-      return { leaderboardList, totalPromotionWinnings }
+      return { leaderboardList, totalCashPromotionWinnings }
     }
   }
 }

@@ -588,7 +588,7 @@ const pokerTableModelHooks = (self) => ({
 
       }
       self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-      self.setShiftingTable(true)
+      self.lobbyId === LOBBY_ID.ZOOM_GAME && self.setShiftingTable(true)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
 
@@ -612,24 +612,6 @@ const pokerTableModelHooks = (self) => ({
     } catch (e) {
       Logger.error(e, 'connect')
     }
-
-    // try {
-    //   Logger.log('POKER_TABLE_VIEW_NEW - CONNECTED', { joinRoom })
-    //   if (!self.connector.isLoginInProgress) {
-    //     if (self.connector.connected && self.connector.sfs?.isConnected) {
-    //       self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
-    //       self.setConnectStatus(CONNECT_STATUS.CONNECTED)
-    //       if (joinRoom) {
-    //         yield self.connector.joinRoomRequest(self.roomId)
-    //       }
-    //     } else {
-    //       self.connector.initSFS()
-    //     }
-    //   }
-    //
-    // } catch (e) {
-    //   Logger.error(e, 'connect')
-    // }
   }),
 
   initialize: flow(function* () {

@@ -58,6 +58,7 @@ export const LeaderboardListFilterModel = types
       blindsLow: false,
       blindsMid: false,
       blindsHigh: false,
+      promotionType: ''
     }
   }))
   .views(self => ({
@@ -92,13 +93,18 @@ export const LeaderboardListFilterModel = types
 
   }))
   .views(self => ({
-    filter: (list = []) => {
-      return list.filter(item => {
-        let isAllowed = true
-        if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
-        if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-        return isAllowed
-      }).sort(sortComparator)
+    filter: (data:any = []) => {
+      const promotion = data.find(promotion => promotion.promotionType === self.filterData.promotionType)
+
+      if (promotion?.leaderboardGroup?.length) {
+        return promotion.leaderboardGroup.filter(item => {
+          let isAllowed = true
+          if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
+          if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+          return isAllowed
+        }).sort(sortComparator)
+      }
+      return []
     }
   }))
   .actions(self => ({
@@ -113,6 +119,12 @@ export const LeaderboardListFilterModel = types
       self.filterData = updatedFilterData
     },
 
+    updatePromotionType: (promotionType) => {
+      if (self.filterData.promotionType !== promotionType) {
+        self.filterData = { ...self.filterData, promotionType }
+      }
+    },
+
     clearFilters: () => {
       self.filterData = {
         gameTypeTexas: false,
@@ -121,6 +133,7 @@ export const LeaderboardListFilterModel = types
         blindsLow: false,
         blindsMid: false,
         blindsHigh: false,
+        promotionType: '',
       }
     }
   }))

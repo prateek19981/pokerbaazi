@@ -1,16 +1,15 @@
-import { View } from 'react-native'
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useEffect } from 'react'
-import { styles } from './table-rank-paid-places.styles'
-import { CustomImage, CustomImageBackground, CustomTextInput } from '@components'
-import { images } from '@utils'
-import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
-import { useStores } from '@models'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-export const TableRankAndPaidPlaces: React.FunctionComponent<any> = observer(forwardRef((
-  props: TableRankAndPaidPlacesProps,
-  ref: Ref<TableRankAndPaidPlacesRef>,
-) => {
+import { CustomImage, CustomTextInput } from '@components'
+import { images } from '@utils'
+import { useStores } from '@models'
+
+import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
+import { styles } from './table-rank-paid-places.styles'
+
+export const TableRankAndPaidPlaces: React.FunctionComponent<any> = observer(forwardRef((props: TableRankAndPaidPlacesProps, ref: Ref<TableRankAndPaidPlacesRef>,) => {
   const store = useStores()
   const rankRef = useRef(null)
   const rankTextRef = useRef(null)
