@@ -984,6 +984,10 @@ const pokerTableViews = (self) => ({
 
   get isZoom() {
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
+  },
+
+  get configId() {
+    return self.room?.roomProperties?.configId
   }
 })
 

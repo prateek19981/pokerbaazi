@@ -56,7 +56,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
       }
     },
-    [onItemPress, openTablesConfigIds, activeLeaderboards],
+    [onItemPress, openTablesConfigIds.length, activeLeaderboards],
   )
 
   const HeaderComponent = useMemo(() => {
