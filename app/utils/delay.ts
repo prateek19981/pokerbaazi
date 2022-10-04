@@ -1,5 +1,5 @@
 /**
- * A "modern" sleep statement.
+ * A 'modern' sleep statement.
  *
  * @param ms The number of milliseconds to wait.
  */

@@ -282,7 +282,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const selfTimer = params.spinnerInfo.turnSeatId === gameState?.userSeatId
         if (selfTimer) {
           vibrate()
-          play('playerTurn').then(() => {})
+          play('playerTurn')
         }
         blocks.timing.current?.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer, selfTimer, play)
       } else if (event === 'table-spinner-timing-hide') {
@@ -782,7 +782,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.commonMessage.current?.hide()
       }
       else if (event === 'table-details-show-leaderboard-data') {
-        params = { ...params, table, bigBlind: gameState?.gameBigBlind, gameType: table.isTourney ? 'tournament' : 'cash' }
         blocks.details.current?.handleLeaderboardData(params)
       }
     } catch (e) {

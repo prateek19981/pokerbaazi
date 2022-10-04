@@ -19,10 +19,10 @@ export const isHermes = () => {
 
 export const getPackVersion = () => {
   try {
-    return `${VERSION.split("+")[0]}`
+    return `${VERSION.split('+')[0]}`
   } catch (e) {
     Sentry.log(`getPackVersion: NOT_FOUND`)
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }
 
@@ -32,6 +32,6 @@ export const getBuildVersion = () => {
     return VERSION_NAME
   } catch (e) {
     Sentry.log(`getBuildVersion: NOT_FOUND`)
-    return "NOT_FOUND"
+    return 'NOT_FOUND'
   }
 }

@@ -40,13 +40,11 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     // isLoadingTargetDetails = false,
     milestoneDetails = [],
     isTargetClaimModalVisible,
-    // claimTargetMilestone,
   } = store.PersonalisedTargetStore
   const {
     toDate = '',
     totalCoinsConsumed = 0,
     totalCoinsEarned = 0,
-    // isExpired = '',
     totalClaimsCount = 0,
     totalClaimedPrizeAmount = 0,
   } = targetDetails
@@ -62,10 +60,17 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
   }
 
   useEffect(() => {
+    return () => {
+      store.PersonalisedTargetStore.resetTargetDetails()
+    }
+  }, [])
+
+  useEffect(() => {
     if (targetId) {
       store.PersonalisedTargetStore.fetchTargetDetails(targetId)
     }
   }, [targetId])
+
 
   return (
     <CustomImageBackground source={images.target_details_bg} style={styles.ImageBackground}>
@@ -89,7 +94,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                 <CustomText style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</CustomText>
                 <View style={styles.TargetCoinContainer}>
                   <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
-                  <AnimatedNumber value={addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))} height={38} numberStyle={styles.TargetText} />
+                  <AnimatedNumber value={eligibleCoins} height={38} numberStyle={styles.TargetText} />
                 </View>
                 <View style={styles.ClaimContainer}>
                   <View style={styles.PrizeContainer}>

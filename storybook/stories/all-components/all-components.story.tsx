@@ -17,18 +17,18 @@ const cardImage = { uri: 'image_card' }
 export const AllComponentsStory = () => {
   return (
     <Story>
-      <UseCase text="Should play audio clips">
+      <UseCase text='Should play audio clips'>
         <View style={styles.AudioButtonsContainer}>
-          <Button title="Flop" onPress={() => AudioPlayer.playSound('flop')} containerStyle={styles.AudioButton} />
-          <Button title="Turn" onPress={() => AudioPlayer.playSound('turn')} containerStyle={styles.AudioButton} />
-          <Button title="River" onPress={() => AudioPlayer.playSound('river')} containerStyle={styles.AudioButton} />
-          <Button title="Win" onPress={() => AudioPlayer.playSound('chipDistribution')} containerStyle={styles.AudioButton} />
+          <Button title='Flop' onPress={() => AudioPlayer.playSound('flop')} containerStyle={styles.AudioButton} />
+          <Button title='Turn' onPress={() => AudioPlayer.playSound('turn')} containerStyle={styles.AudioButton} />
+          <Button title='River' onPress={() => AudioPlayer.playSound('river')} containerStyle={styles.AudioButton} />
+          <Button title='Win' onPress={() => AudioPlayer.playSound('chipDistribution')} containerStyle={styles.AudioButton} />
         </View>
       </UseCase>
-      <UseCase text="Switch" style={styles.Switch}>
+      <UseCase text='Switch' style={styles.Switch}>
         <Switch/>
       </UseCase>
-      <UseCase text="Should support horizontal sliders" style={styles.HorizontalSliders}>
+      <UseCase text='Should support horizontal sliders' style={styles.HorizontalSliders}>
         <RangeSlider
           activeColor={colors.palette.blue}
           inActiveColor={colors.palette.greyE2}
@@ -58,7 +58,7 @@ export const AllComponentsStory = () => {
           debounceDelay={16}
         />
       </UseCase>
-      <UseCase text="Should support vertical sliders" style={styles.VerticalSliders}>
+      <UseCase text='Should support vertical sliders' style={styles.VerticalSliders}>
         <RangeSlider
           activeColor={colors.palette.blue}
           inActiveColor={colors.palette.greyE2}
@@ -88,7 +88,7 @@ export const AllComponentsStory = () => {
           debounceDelay={16}
         />
       </UseCase>
-      <UseCase text="Should render a pie-chart">
+      <UseCase text='Should render a pie-chart'>
         <PieChart
           containerStyle={styles.PieChartContainer}
           segmentPercents={[10, 20, 30, 10]}
@@ -97,18 +97,18 @@ export const AllComponentsStory = () => {
           segmentColors={[colors.palette.green8B, colors.palette.red4E, colors.palette.orange43, colors.palette.angry]}
         />
       </UseCase>
-      <UseCase text="Should render lottie or stub">
+      <UseCase text='Should render lottie or stub'>
         <LottieView style={styles.LottieStyle} source={WheelLottie} autoPlay loop />
       </UseCase>
-      <UseCase text="Should render SVG image">
+      <UseCase text='Should render SVG image'>
         <SvgImage height={50} />
       </UseCase>
-      <UseCase text="Should render tappable CardView">
+      <UseCase text='Should render tappable CardView'>
         <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView} onPress={() => {}}>
           <CustomImage source={cardImage} style={styles.CardViewImage} />
         </CardView>
       </UseCase>
-      <UseCase text="Should render custom icon font">
+      <UseCase text='Should render custom icon font'>
         <View style={styles.CustomIcon}>
           {IconObject.icons.map(icon => <Icon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={20} style={styles.M10} color={colors.palette.black}/>)}
         </View>

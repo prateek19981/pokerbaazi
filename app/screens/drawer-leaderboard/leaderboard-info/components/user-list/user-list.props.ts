@@ -15,4 +15,5 @@ export interface UserListProps {
   isActive: boolean
   leaderBoardFinished: boolean
   startingIn: string
+  leaderboardTypeDetails: any
 }

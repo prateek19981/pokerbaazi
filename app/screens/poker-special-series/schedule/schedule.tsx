@@ -59,11 +59,11 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
   )
 
   const onPressButtonFilter = index => {
-    const seletedFilterIndex = filters.findIndex(el => el.title === filterSelected)
-    if (index === seletedFilterIndex) {
+    const selectedFilterIndex = filters.findIndex(el => el.title === filterSelected)
+    if (index === selectedFilterIndex) {
       return
     }
-    const prevAnimatedButton = buttons[seletedFilterIndex]
+    const prevAnimatedButton = buttons[selectedFilterIndex]
     const animatedButton = buttons[index]
 
     const animations = [
@@ -115,7 +115,6 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
                 <AnimatedButton
                   key={'button-' + index}
                   animatedValue={animatedValue}
-                  title={title}
                   displayTitle={name}
                   iconPosition="right"
                   index={index}

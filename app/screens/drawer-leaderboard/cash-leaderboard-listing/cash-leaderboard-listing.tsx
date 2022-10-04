@@ -23,27 +23,21 @@ export const CashLeaderboardListing = observer((props:any) => {
 
   const [isLoading, setLoading] = useState(true)
 
-  const { filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
+  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
 
-  const banners = promotionType === 'lic'
-    ? store?.AppConfigStore?.licBanners
-    : store?.AppConfigStore?.cashSmashBanners
+  const banners = promotionType === 'lic' ? store?.AppConfigStore?.licBanners : store?.AppConfigStore?.cashSmashBanners
 
   useEffect(() => {
     (async () => {
-      if (!filteredCashLeaderBoard.length) {
+      store.LeaderboardStore.filterDetails.updatePromotionType(promotionType)
+      if (!cashLeaderboardData.length) {
         setLoading(true)
         await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-        const promotion = store.LeaderboardStore.cashData.find(promotion => promotion.promotionType === promotionType)
-        store.LeaderboardStore.updateCashPromotion(promotion)
-        store.LeaderboardStore.updateCashListData(promotion.leaderboardGroup)
       }
       setLoading(false)
     })()
 
     return () => {
-      store.LeaderboardStore.updateCashListData([])
-      store.LeaderboardStore.updateCashPromotion(null)
       store.LeaderboardStore.filterDetails.clearFilters()
     }
   }, [])

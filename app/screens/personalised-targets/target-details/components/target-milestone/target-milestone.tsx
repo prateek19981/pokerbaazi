@@ -21,8 +21,8 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
   const [chasingMilestone, setChasingMilestone] = useState(null)
 
   const getChasingMilestoneIndex = () => {
-    const chasingMilestone = eligibleCoins ? milestones.find((item) => item.coins > eligibleCoins) : milestones?.[0]?.milestoneId || 0
-    setChasingMilestone(chasingMilestone || '')
+    const chasingMilestone = eligibleCoins ? milestones.find((item) => item.coins > eligibleCoins) : milestones?.[0] || 0
+    setChasingMilestone(chasingMilestone?.milestoneId || '')
   }
 
   useEffect(() => {
@@ -39,8 +39,7 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
       return MILESTONE_STATUS.IN_PROGRESS
     }
     return MILESTONE_STATUS.NOT_STARTED
-  }
-
+  }  
   const [renderMilestoneStatusView] = useMilestoneStatusView()
   
 

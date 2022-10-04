@@ -57,7 +57,9 @@ const GameListComponent: React.FunctionComponent<AofGameListProps> = (props) => 
           onRefresh={onRefresh}
           ListEmptyComponent={
             <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noGamesAvailable`)}
+              style={styles.ErrorLottie}
+              title={translate(`emptyStateMessages.noAllinFoldAvailableHeading`)}
+              detail={translate(`emptyStateMessages.noAllinFoldAvailableText`)}
               lottieSource={images['image_no_results']}
               isLottie={false}
               isImage={true}

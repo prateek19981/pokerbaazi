@@ -151,7 +151,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     const dealerState: any = {}
     const userSeatedState: any = {}
     const extraTime: any = {}
-    const hideState: any = { }
+    // const hideState: any = { }
     const dealCardsInfo = getDealCardsInfo.call(this, params)
 
     const {
@@ -170,10 +170,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
 
     const dealSeatId = getDealerSeatIdInfo.call(this, params)
 
-    const reJoinState = {
-      isAutoSitout,
-      timestamp: null
-    }
+    // const reJoinState = { isAutoSitout, timestamp: null }
 
     gameState.userSeatId = userSeatId
     gameState.userSeated = userSeated
@@ -199,7 +196,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     extraTime.timestamp = params.timestamp
 
     this.gameState.setState(gameState)
-    this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
+    this.fireAnimationEvent('table-details-show-leaderboard-data', { })
     this.fireAnimationEvent('table-dealer-show', dealerState)
     if (userInGame && isExtraTimeEnabled) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)

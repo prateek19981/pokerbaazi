@@ -32,7 +32,7 @@ export const FormattingFunctionsStory = () => {
 
         <View style={styles.Row}>
 
-          <Input label="value" containerStyle={styles.ContainerStyle} onChangeText={value => setValue(parseFloat(value))} />
+          <Input label='value' containerStyle={styles.ContainerStyle} onChangeText={value => setValue(parseFloat(value))} />
           <CustomText style={result ? styles.ResultText : styles.NoResultText}>{result || '(no result)'}</CustomText>
 
         </View>
@@ -78,7 +78,7 @@ export const FormattingFunctionsStory = () => {
         </View>
 
         <Button
-          title="Test"
+          title='Test'
           containerStyle={styles.TestButton}
           onPress={testMoneyConversion}
         />

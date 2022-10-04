@@ -3,21 +3,8 @@ import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomGradient, CustomImage, CustomText, GenericErrorLottie } from '@components'
-import {
-  checkDateInBetween,
-  checkIsAfter,
-  convertNumberToCommasKLC,
-  DATE_FORMAT,
-  getCountDownTime,
-  getDateDifference,
-  getDateFromTime,
-  getDateInUTC,
-  getFormattedDate,
-  images,
-  TIME_HANDS
-} from '@utils'
+import { checkDateInBetween, checkIsAfter, convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getDateDifference, getDateFromTime, getDateInUTC, getFormattedDate, images, TIME_HANDS } from '@utils'
 import { translate } from '@translate'
-import { useStores } from '@models'
 import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { LeaderboardGameType } from '@constants'
@@ -138,7 +125,6 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const store = useStores()
   const navigation = useNavigation()
 
   const {
@@ -185,10 +171,10 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
   ]
 
   const onPress = () => {
-    store.LeaderboardStore.setHeaderOnClick(item.id)
-    store.LeaderboardStore.updateLeaderboardTypeDetails(listType)
     navigation.navigate('LeaderboardInfo', {
       gameType: listType,
+      promotionType,
+      groupId: item.id,
       startingIn: text,
       isIntervalActive,
       leaderBoardFinished: finished,

@@ -1,11 +1,11 @@
-import React, { memo, useMemo, useState } from "react"
+import React, { memo, useMemo, useState } from 'react'
 import { Alert, ActivityIndicator, View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { config } from '@config'
-import { Sentry, Updater } from "@services"
-import { translate } from "@translate"
+import { Sentry, Updater } from '@services'
+import { translate } from '@translate'
 
 import { Box } from '../components/box'
 
@@ -80,7 +80,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
       subTitle={
         !isLoading
           ? (<CustomText style={styles.SubTitle} >{ info && `(${info.version})`}</CustomText>)
-          : (<ActivityIndicator animating size="small" style={styles.Indicator}/>)
+          : (<ActivityIndicator animating size='small' style={styles.Indicator}/>)
       }
       headerRight={(
         !info ? (
@@ -88,7 +88,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
             onPress={onCheck}
             delayPressIn={0}
             activeOpacity={0.3}
-            accessibilityRole="button"
+            accessibilityRole='button'
           >
             <CustomText style={styles.AlignRight}> Update </CustomText>
           </CustomTouchableOpacity>
@@ -99,7 +99,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                 onPress={onSkip}
                 delayPressIn={0}
                 activeOpacity={0.3}
-                accessibilityRole="button"
+                accessibilityRole='button'
                 style={styles.MR20}
               >
                 <CustomText style={styles.AlignRight}> Skip </CustomText>
@@ -110,7 +110,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                 onPress={onInstall}
                 delayPressIn={0}
                 activeOpacity={0.3}
-                accessibilityRole="button"
+                accessibilityRole='button'
               >
                 <CustomText style={styles.AlignRight}> Install </CustomText>
               </CustomTouchableOpacity>
@@ -122,7 +122,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                   onPress={onDownload}
                   delayPressIn={0}
                   activeOpacity={0.3}
-                  accessibilityRole="button"
+                  accessibilityRole='button'
                 >
                   <CustomText style={styles.AlignRight}> Download </CustomText>
                 </CustomTouchableOpacity>

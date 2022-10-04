@@ -76,7 +76,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             source={images[appendType === 'Tournament' ? 'image_prize_ticket_icon' : 'milestone_money']}
             style={styles.PrizeIcon} />
             <CustomText numberOfLines={1} style={styles.PrizeText}>
-                { appendType !== 'Tournament' ? `₹${convertNumberToCommasKLC(value, true, false, false, false)} ${appendType}` : value}
+                { appendType !== 'Tournament' ? `₹${convertNumberToCommasKLC(fixedToDecimal(value, 2, true))} ${appendType}` : value}
             </CustomText>
         </View>
   )
