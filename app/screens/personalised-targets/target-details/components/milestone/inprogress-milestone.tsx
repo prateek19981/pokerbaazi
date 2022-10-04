@@ -16,9 +16,7 @@ type InProgressMilestoneProps = {
 export const InProgressMilestone = (props: InProgressMilestoneProps) => {
   const { milestoneData = {}, eligibleCoins = 0 } = props
   const {
-    hands = 0,
     coins = 0,
-    claimCount = 0,
     commission = 0,
     tournament = "",
     rcb = 0,
@@ -78,7 +76,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
                     <ProgressBar progressPercentage={progress} />
                     <View style={styles.ProgressContentContainer}>
                         <CustomText style={styles.EarnText}>
-                            {`${Math.round(progress)}% completed. Earn`}
+                            {`${fixedToDecimal(progress, 2, true)}% completed. Earn`}
                         </CustomText>
                         <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                         <CustomText style={styles.InProgressMoreCoinText}>

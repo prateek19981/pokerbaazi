@@ -22,23 +22,24 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
 
   const animatedHeight = useRef(new Animated.Value(0)).current
   const animatedProgressIndicatorTop = useRef(new Animated.Value(0)).current
+  const showAnimation = progressGradientHeight > 0 && lastMilestoneHeight > 0
 
   useEffect(() => {
     Animated.timing(animatedHeight, {
-      toValue:  progressGradientHeight && lastMilestoneHeight ? progressGradientHeight - lastMilestoneHeight + 15 : 0,
+      toValue:  showAnimation ? progressGradientHeight - lastMilestoneHeight + 15 : 0,
       duration: 5000,
       easing: Easing.linear,
       useNativeDriver: false 
     }).start()
 
     Animated.timing(animatedProgressIndicatorTop, {
-      toValue:  progressGradientHeight && lastMilestoneHeight ? progressGradientHeight - lastMilestoneHeight + 10 : 0,
+      toValue:  showAnimation ? progressGradientHeight - lastMilestoneHeight + 10 : 0,
       duration: 5000,
       easing: Easing.linear,
       useNativeDriver: false
     }).start()
 
-  }, [progressGradientHeight, lastMilestoneHeight])
+  }, [showAnimation])
 
   const Progress = () => (
     <Animated.View style={[styles.ProgressAchievedContainer,{height: animatedHeight}]}>
@@ -58,7 +59,7 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
   return (
     <View style={styles.Container}>
       <View>
-        {progress < 100 && <ProgressIndicator />}
+        <ProgressIndicator />
         <Progress />
         <LinearGradient
           colors={[colors.palette.blue0C5, colors.palette.blue153]}
