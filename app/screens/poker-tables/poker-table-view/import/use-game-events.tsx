@@ -282,7 +282,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const selfTimer = params.spinnerInfo.turnSeatId === gameState?.userSeatId
         if (selfTimer) {
           vibrate()
-          play('playerTurn').then(() => {})
+          play('playerTurn')
         }
         blocks.timing.current?.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer, selfTimer, play)
       } else if (event === 'table-spinner-timing-hide') {
