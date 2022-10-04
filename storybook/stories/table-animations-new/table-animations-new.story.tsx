@@ -622,32 +622,32 @@ export const NewTableAnimationStory = () => {
     }
 
     const onNoteShow = () => {
-      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(true)
+      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(true, true)
     }
     const onNoteHide = () => {
-      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(false)
+      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(true, false)
     }
 
     const onToggleTurn = (status?: BlockPlayerTurnsBadge) => {
-      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status, animate)
+      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(animate, status)
     }
 
     const onToggleExtra = (status?: BlockPlayerTurnsBadge) => {
-      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status, animate)
+      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(animate, status)
     }
 
     const onShowBlackout = () => {
-      blocks.players.current.getByIndex(0).getStatus().showBlackout(true, animate)
+      blocks.players.current.getByIndex(0).getStatus().showBlackout(animate, true)
     }
     const onHideBlackout = () => {
-      blocks.players.current.getByIndex(0).getStatus().showBlackout(false, animate)
+      blocks.players.current.getByIndex(0).getStatus().showBlackout(animate, false)
     }
     const onShowSitOut = () => {
-      blocks.players.current.getByIndex(0).getStatus().showSitout(true, animate)
+      blocks.players.current.getByIndex(0).getStatus().showSitout(animate, true)
     }
 
     const onHideSitOut = () => {
-      blocks.players.current.getByIndex(0).getStatus().showSitout(false, animate)
+      blocks.players.current.getByIndex(0).getStatus().showSitout(animate, false)
     }
     return (
       <UseCase text={'Should Statuses animation'}>
@@ -828,7 +828,7 @@ export const NewTableAnimationStory = () => {
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (point, seatIndex) => {
-        await blocks.dealCards.current.showPercentage(seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random() * 1))
+        await blocks.dealCards.current.showPercentage(true, seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random() * 1))
       })
     }
     const hide = () => {
