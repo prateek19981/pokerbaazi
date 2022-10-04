@@ -1,16 +1,10 @@
-import { DATE_FORMAT, formatDate } from "@baazi-games/js-common-utils"
-import {
-  CLAIMS_INITIAL_PAGE_NUM,
-  CLAIMS_LIMIT,
-  DETAILS_INITIAL_PAGE_NUM,
-  DETAILS_LIMIT,
-  INITIAL_PAGE_NUM,
-  RECORD_LIMIT,
-  SNACKBAR_STATUS,
-} from '@constants'
-import { Api } from "@services"
-import { ERROR_CODES } from "app/services/account-api/network/api-error-code"
 import { flow, types } from "mobx-state-tree"
+
+import { DATE_FORMAT, formatDate } from "@utils"
+import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT, DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
+import { Api } from "@services"
+
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { withRootStore } from "../extensions/with-root-store"
 import { defaultFilterValues, targetInitialData } from "./targets-data"
 
