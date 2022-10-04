@@ -6,6 +6,10 @@ import { deeplinkNavigate } from '../deeplink-navigate'
 import { parseString } from '../helper'
 import { getAppInstanceId } from './firebase-events'
 
+export const pendingDeeplink = {
+  navigationData: null
+}
+
 export const handleBranchDeeplink = (navigation, params, store) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
@@ -50,6 +54,7 @@ export const handleBranchDeeplink = (navigation, params, store) => {
       params.redirection_type === "GAMELISTING" ||
       params.redirection_type === "SCREEN"
     ) {
+      pendingDeeplink.navigationData = branchDeepLinkItem
       deeplinkNavigate(navigation, branchDeepLinkItem, store)
     } else {
       // Do nothing as this kind of redirection, our app does not support

@@ -1,5 +1,5 @@
 import {
-  AllComponentsStory,
+  AllComponentsStory, AnimatedNumberStory,
   AudioRecorderPlayerStory,
   CardIconDecksStory,
   CheckServicesStory,
@@ -32,4 +32,5 @@ export const Stories = [
   { name: "Table Tabs", component: TableTabsStory },
   { name: "Truecaller Auth", component: TruecallerAuthStory },
   { name: "Reminder", component: ReminderStory },
+  { name: "Animated Number", component: AnimatedNumberStory },
 ]

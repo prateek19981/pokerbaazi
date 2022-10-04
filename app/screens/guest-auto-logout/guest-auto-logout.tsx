@@ -16,7 +16,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
   const isFocused = useIsFocused()
 
   const goToContactUs = () => {
-    navigation.navigate('BrowserView', {
+    navigation.navigate('GuestBrowserView', {
       uri: config.SUPPORT,
       title: 'Contact Us',
     })

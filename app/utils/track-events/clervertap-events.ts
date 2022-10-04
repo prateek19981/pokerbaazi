@@ -19,7 +19,6 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   CleverTap.getCleverTapID((error, cleverTapId) => {
     !error && setFireBaseUserProperty('ct_objectId', String(cleverTapId))
   })
-
 }
 
 export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true) => {

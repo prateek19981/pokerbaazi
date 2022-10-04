@@ -246,6 +246,11 @@ export const TransactionsConfig = {
     requestSubType: 'all',
     ...DefaultConfig
   },
+  RCC: {
+    requestType: 'personalised_target',
+    requestSubType: 'rcc',
+    ...DefaultConfig
+  },
   TDS: {
     requestType: 'tds',
     requestSubType: 'all',

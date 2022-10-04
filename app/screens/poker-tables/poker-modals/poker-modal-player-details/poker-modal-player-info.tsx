@@ -162,6 +162,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const tournamentRecentsTabRef = useRef(null)
   const tabBarRef = useRef(null)
   const allInFoldStatRef = useRef(null)
+  const circularCareerStats = useRef(null)
 
   const navigation = useNavigation()
 
@@ -466,6 +467,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
       wonShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wsd') })
       showDownProgressRef.current.updateShowDownProgress(careerStats)
       !isAllInFold && onTabChange(0)
+      isAllInFold && circularCareerStats.current.updateCareerStatisticsData(careerStats)
     } else {
 
     }
@@ -569,14 +571,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   )).current
 
   const PlayerStats = useRef(() => {
-    // TODO: static data for now, needs to be done using APIs
-    const staticStats = [
-      { title: 'All in', value: 77, color: colors.palette.orange },
-      { title: 'ATS', value: 40, color: colors.palette.redF27 },
-      { title: 'Fold', value: 56, color: colors.palette.green00C },
-      { title: 'FTA', value: 90, color: colors.palette.lightblue },
-    ]
-
     return (
       <>
         <View ref={tabBarRef} style={styles.TabContainer}>
@@ -594,7 +588,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           }
         </View>
         <View ref={allInFoldStatRef}>
-          <AllinOrFoldCircularStats stats={staticStats} />
+          <AllinOrFoldCircularStats ref={circularCareerStats} />
         </View>
         <View ref={gameStatTabRef} style={styles.StatisticContainer}>
           <StatsRow/>

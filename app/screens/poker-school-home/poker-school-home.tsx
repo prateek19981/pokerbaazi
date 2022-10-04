@@ -32,7 +32,7 @@ import {
   trackCustomEventFirebase,
   trackScreenView,
   transformDateTime,
-  trackPokerSchoolEvent,
+  trackPokerSchoolEvent, pendingDeeplink,
 } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { useTheme } from '@theme'
@@ -133,7 +133,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
       trackScreenView("Home")
       branchUnsubscribe.current = await initBranch(navigation, store)
-
+      if (pendingDeeplink.navigationData) {
+        deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
+        pendingDeeplink.navigationData = null
+      }
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
       if (Device.isAndroid) {
@@ -645,9 +648,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         rightComponent={getRightComponent()}
         centerComponent={<></>}
         avatarImage={avatarImage}
-        containerStyle={styles.HeaderContainer}
         leftContainerStyle={styles.LeftContainerLarge}
-        barStyle={'dark-content'}
       />
       {
         isLoading

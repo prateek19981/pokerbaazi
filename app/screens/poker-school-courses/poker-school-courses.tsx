@@ -151,12 +151,9 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     <View style={styles.MainContainer}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        centerComponent={<></>}
         avatarImage={store.AuthStore.avatarImage}
-        containerStyle={styles.HeaderContainer}
         showUsername={false}
         leftContainerStyle={styles.LeftContainerLarge}
-        barStyle={'dark-content'}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
           {courses.length > 0 &&

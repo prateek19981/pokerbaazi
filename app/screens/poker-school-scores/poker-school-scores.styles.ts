@@ -211,5 +211,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue06,
   } as ViewStyle,
 
-  ScrollContainer: { paddingBottom: 20 }
+  ScrollContainer: { paddingBottom: 20 },
+
+  ScreenHeader: {
+    backgroundColor: colors.palette.blue04,
+    borderBottomColor: colors.palette.blue04,
+    borderBottomWidth: 0,
+  } as ViewStyle,
 })

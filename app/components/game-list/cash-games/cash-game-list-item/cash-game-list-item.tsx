@@ -194,6 +194,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   return (
       <CustomPressable
+        unstable_pressDelay={150}
         animated={true}
         cardView={true}
         onPress={onItemPress}

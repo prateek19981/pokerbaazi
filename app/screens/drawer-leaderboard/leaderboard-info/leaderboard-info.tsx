@@ -2,7 +2,6 @@ import React, { memo, useEffect, useRef, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { get } from 'lodash'
 
 import { CustomPicker, CustomText, CustomTouchableOpacity, LoadProgress, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
 import { checkDateInBetween, checkIsAfter, DATE_FORMAT, Device, formatDate, getDateInUTC, subtractFromDate, TIME_HANDS } from '@utils'
@@ -72,6 +71,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const infoRef = useRef(null)
+  const table = store.PokerTables.activeTable
 
   const {
     leaderboardTypeDetails,
@@ -82,7 +82,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     info,
     lastFilter,
     isPodium,
-    howItWorks
+    howItWorks,
+    initialFilter
   } = store.LeaderboardStore
 
   const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
@@ -98,63 +99,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     })()
   }
 
-  const initialFilter = () => {
-    const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
-    const today = (gameType === 'tournament' && updatedLbDate)
-      ? formatDate(updatedLbDate, DATE_FORMAT.YYYY_MM_DD)
-      : formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
-    let date = checkIsAfter(today, endDate) ? endDate : today
-    const currentTime = formatDate(null, DATE_FORMAT.HH)
-
-    // Sending group_id(handled in store) when tournament leaderboard has not started
-    if (!isAfterStartTime && gameType === 'tournament') {
-      return {}
-    }
-
-    let time = get(intervals, '[0].startTime', '')
-    switch (filterType) {
-      case 'custom': {
-        let index = 0
-        if (leaderboardTypeDetails.leaderboards) {
-          leaderboardTypeDetails.leaderboards.forEach((item, i) => {
-            if (item.startDate && item.endDate) {
-              const startTime = item.startTime ?? '12:00:00'
-              const endTime = item.endTime ?? '23:59:59'
-              const currentDate = getDateInUTC(new Date(), true)
-              const startDate = getDateInUTC(new Date(`${item.startDate} ${startTime}`))
-              const endDate = getDateInUTC(new Date(`${item.endDate} ${endTime}`))
-              if (checkDateInBetween(startDate, endDate, currentDate)) {
-                index = i
-              }
-            }
-          })
-        }
-        return { index }
-      }
-      case 'date_time':
-        intervals.forEach(({ startTime, endTime }) => {
-          const hour = startTime?.slice(0, 2) || ''
-          const endHour = endTime?.slice(0, 2) || ''
-          if (+currentTime >= +hour) {
-            time = startTime
-          } else if (+hour > +endHour && isLeaderboardActive) {
-            // In case of midnight leaderboard with 10pm to 4am
-            // sending date according to 10pm
-            date = subtractFromDate(null, 1, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD)
-          }
-        })
-        return { date, time }
-      case 'date': {
-        return {
-          date,
-          time: '00:00:00',
-        }
-      }
-      default:
-        return {}
-    }
-  }
-
   const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
     ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.id, label: item.name }))
     : leaderboardTypeDetails?.intervals?.map(item => {
@@ -162,12 +106,18 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       return { value: item.startTime, label }
     })
 
+  const updateUserRank = (currentUserData) => {
+    table.setLeaderboardData({ userRank: currentUserData?.rank || 0 })
+    table.c.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: false })
+  }
+
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      const filter: any = initialFilter()
-      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
+      const filter: any = initialFilter(gameType, isAfterStartTime, isIntervalActive)
+      const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
       setIsLoading(false)
+      updateUserRank(currentUserData)
     })()
 
     return () => {
@@ -277,8 +227,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { index: itemIndex, date: _date, time })
+      const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { index: itemIndex, date: _date, time })
       setIsLoading(false)
+      updateUserRank(currentUserData)
     })()
     setShow(false)
   }
@@ -291,8 +242,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { date: _date })
+      const currentUserData = await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, { date: _date })
       setIsLoading(false)
+      updateUserRank(currentUserData)
     })()
     setShow(false)
   }

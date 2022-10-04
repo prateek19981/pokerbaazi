@@ -116,6 +116,7 @@ export const API_PATH = {
   USER_SIGNIN_TRUECALLER: '/oauth/user/signin/truecaller',
   IS_USERNAME_AVAILABLE: '/user/is-username-available',
   POST_SIGNUP_BONUS_CODE: '/user/post-signup-bonus',
+  USER_DISPLAY_SEGMENTS: '/user/display/segments',
   ACTIVE_LEADERBOARDS: '/v2/leaderboard/user/active-lobby-lb',
 
   /* Uses game api endpoint */
@@ -161,8 +162,16 @@ export const API_PATH = {
   POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list',
 
   POKER_NEW_SERVER_LOBBY_LISTING: '/get-lobby-list',
-  POKER_NEW_SERVER_TABLE_LISTING: '/get-table-list'
+  POKER_NEW_SERVER_TABLE_LISTING: '/get-table-list',
 
+  // Personalised targets endpoints
+  RETRIEVE_USER_RECENT_CLAIMS: '/user/target/claim',
+  RETRIEVE_USER_CLAIMED_DETAILS: '/user/target/coin-details',
+  GET_USER_TARGET_SUMMARY: '/user/target',
+  RETRIEVE_TARGET_DETAILS: '/user/target/details',
+  TARGET_SEEN: '/user/target/seen',
+  RETRIEVE_USER_EXPIRED_TARGETS: '/user/target/expired',
+  CLAIM_TARGET_MILESTONE: '/user/target/claim'
 }
 
 // Axios config

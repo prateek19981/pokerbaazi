@@ -14,6 +14,9 @@ interface CustomShimmerPlaceholderProps {
   count?: number
   containerStyle?: any
   isInteraction?: boolean
+  delay?: number,
+  incrementalDelay?: number
+  duration?: number
 }
 
 export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps> = observer((props) => {
@@ -27,16 +30,21 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
       : [colors.palette.greyEC, colors.palette.greyE2, colors.palette.greyEC],
     count = 1,
     containerStyle,
-    isInteraction = false
+    isInteraction = false,
+    delay = 0,
+    incrementalDelay = 100,
+    duration = 1000,
   } = props
 
   if (count === 1) {
     return (
       <ShimmerPlaceHolder
+        delay={delay}
         LinearGradient={LinearGradient}
         style={[styles.ShimmerContainer, style]}
         shimmerColors={shimmerColors}
         isInteraction={isInteraction}
+        duration={duration}
       />
     )
   }
@@ -47,10 +55,12 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
         return (
           <ShimmerPlaceHolder
             key={index}
+            delay={index * incrementalDelay}
             LinearGradient={LinearGradient}
             style={[styles.ShimmerContainer, style]}
             shimmerColors={shimmerColors}
             isInteraction={isInteraction}
+            duration={duration}
           />
         )
       })}

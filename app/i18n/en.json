@@ -296,7 +296,8 @@
     "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started",
     "somethingWentWrong": "Something went wrong. Please try again",
     "cashierWithdrawRemoveFeeText": "Remove this fee by playing more",
-    "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby."
+    "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby.",
+    "TournamentPopupHeader": "All Tickets"
   },
 
   "authApi": {
@@ -371,7 +372,12 @@
     "noTicketsAvailableHeading": "No tickets found",
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
     "noTicketsAvailableActionText": "VIEW OFFERS",
-    "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again"
+    "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again",
+    "noClaimedTargets": "You have not claimed any rewards between this date range",
+    "noClaimedDetails": "Your completed targets and rewards will be shown here.",
+    "noClaimedTitle": "No Claims Yet!",
+    "noTicketsFound": "No Tickets Found",
+    "noExpiredTargetsFound": "No Expired Targets Found"
   },
 
   "tableTourneyMessages": {
@@ -875,6 +881,37 @@
     "successPokerBreakMessage": "Your poker break has been successfully enabled",
     "surityLimitChangesHeader": "Are you sure, you want to change limit?",
     "surityLimitChangesMessage": "Please, note that once you change the limit, you will be restricted to play the games only within those limits."
-
+  },
+  "personalisedTarget": {
+    "prizeToBeClaimed": "PRIZE TO BE CLAIMED",
+    "claimAlert": "Are you sure, you want to claim?",
+    "totalCoinsToBeUsed": "TOTAL COINS TO BE USED",
+    "claimMilestoneText": "Yes, Claim",
+    "inProgressTargetMilestoneText": "Complete the target and win prize",
+    "completedTargetMilestoneText": "Target completed. Claim the prize",
+    "eligibleCoins": "ELIGIBLE COINS",
+    "prizeClaimed": "Prize Claimed",
+    "totalClaimsDone": "Total Claims Done",
+    "viewDetails": "VIEW DETAILS",
+    "coinsLedger": "Coins Ledger",
+    "earnAndWin": "EARN & WIN",
+    "recentClaims": "Recent Claims",
+    "completedTarget": "Completed Target",
+    "totalWinnings": "Total Winnings",
+    "checkCoinsEarned": "Check Coins earned",
+    "noClaimsText": "No Claims Yet!",
+    "completedTargetShowMsg": "Your completed targets and rewards will be shown here.",
+    "viewExpiredTargets": "View expired targets",
+    "viewAllClaims": "VIEW ALL CLAIMS",
+    "rcc": "RCC",
+    "rcb": "RCB",
+    "commission": "Comission",
+    "totalPrizeClaimed": "Total Prize claimed",
+    "totalCoinsSpent": "Total coins spent",
+    "prizeTypes": {
+      "rcc": "real cash commission",
+      "rcb": "real cash bonus",
+      "commission": "commission"
+    }
   }
 }

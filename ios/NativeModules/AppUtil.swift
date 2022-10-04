@@ -1,11 +1,3 @@
-//
-//  AppUtil.swift
-//  PokerBaazi
-//
-//  Created by Mohit Chandnani on 09/08/22.
-//
-import Foundation
-
 @objc(AppUtil)
 class AppUtil: NSObject {
 
@@ -30,7 +22,7 @@ class AppUtil: NSObject {
             UIApplication.shared.setAlternateIconName(iconName)
         }
     }
-  
+
     @objc func setNewIcon(_ resolve: @escaping RCTPromiseResolveBlock, rejecter reject: @escaping RCTPromiseRejectBlock) -> Void {
       let iconName = "chip"
          DispatchQueue.main.async {

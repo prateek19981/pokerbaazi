@@ -1,10 +1,115 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { LOBBY_ID } from '@constants'
+import { config } from '@config'
 import { fastImagePreload } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
+
+const appStaticActions = self => ({
+  fetchAppConfig: flow(function* () {
+    try {
+      const response = yield Api.getAppConfig(self.displaySegmentBannerBaseUrl)
+      const data = response.msg
+
+      if (data) {
+        const imageUriData = []
+        const formattedTinyCarousel = []
+
+        Object.keys(data).forEach((item) => {
+          if (item === 'tinyCarousel') {
+            const tinyCarouselData = Object.keys(response.msg[item])
+            tinyCarouselData.forEach((carousel) => {
+              formattedTinyCarousel.push(...response.msg[item][carousel])
+              imageUriData.push(...response.msg[item][carousel].map((i) => ({ uri: i?.imageUri })))
+            })
+          } else if (item === 'tournamentTabs') {
+            const tabsData = Object.keys(response.msg[item])
+            tabsData.forEach((tab) => {
+              imageUriData.push({ uri: response.msg[item][tab]?.imageUri })
+            })
+          } else {
+            imageUriData.push(...response.msg[item].map((i) => ({ uri: i?.imageUri })))
+          }
+        })
+
+        self.tournamentList = data.tournamentList
+        self.sitAndGoList = data.sitAndGoList
+        self.freeRollList = data.freerollList
+        self.privateTablesList = data.privateTablesList
+        self.cashGamesList = data.cashGamesList
+        self.allinOrFoldList = data.allinOrFoldList
+        self.leaderboardTournamentList = data.leaderboardTournamentList
+        self.leaderboardCashList = data.leaderboardCashList
+        self.tinyCarousel = data.tinyCarousel
+        self.tournamentTabs = data.tournamentTabs
+        self.cashSmashBanners = data.cashSmash
+        self.licBanners = data.lic
+        self.homeLobbyBanners = data.homeLobbyBanners
+        self.tinyCarouselNew = formattedTinyCarousel
+        self.homePopularFormats = data.homePopularFormats
+        self.homeFreeGameFormats = data.homeFreeGameFormats
+        self.homeFunFormats = data.homeFunFormats
+        self.homeSpecialHighlight = data.homeSpecialHighlight
+        self.homeFeatured = data.homeFeatured
+        self.homeOffers = data.homeOffers
+        self.homeAllGames = data.homeAllGames
+        self.homeFooterImage = data.homeFooterImage
+        self.homeSocialIcons = data.homeSocialIcons
+        self.homeBaaziStore = data.homeBaaziStore
+        self.homeTinyCarousel = data.homeTinyCarousel
+        self.homeVideos = data.homeVideos
+        self.homeLearnVideos = data.homeLearnVideos
+        self.homeHowToPlay = data.homeHowToPlay
+        self.homeSpecialHighlight2 = data.homeSpecialHighlight2
+        self.homeSpecialHighlight3 = data.homeSpecialHighlight3
+        self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
+        self.referFriendBannerHowItWorks =
+          (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
+        self.rafTestimonial = data.rafTestimonial
+        self.cashierBanners = data.cashierBanners
+        // Preloading all banner images
+        fastImagePreload(imageUriData)
+      }
+    } catch (err) {
+      Sentry.log(`Fetch app config: ${err}`)
+    }
+  }),
+
+  fetAppRemotePokerSchoolConfig: flow(function *() {
+    try {
+      const response = yield Api.getAppRemotePokerSchoolConfig()
+      const data = response.msg
+      if (Object.keys(data).length && data.pokerSchoolAllApps) {
+        self.pokerSchoolIntroConfigData = data.pokerSchoolAllApps[0]
+      } else {
+        self.pokerSchoolIntroConfigData = {}
+      }
+
+    }
+    catch (error) {
+      Sentry.log(`Fetch app remote poker school config: ${error}`)
+    }
+  }),
+
+  fetchAllSegments: flow(function*() {
+    try {
+      const response = yield Api.getUserDisplaySegments()
+      self.displaySegments = response?.msg?.displaySegments || []
+      self.displaySegments = self.displaySegments || self.displaySegments[0]
+    }
+    catch (error) {
+      Sentry.log(`getUserDisplaySegments: ${error}`)
+    }
+  }),
+
+  updateUserSegment: (userSegment:any) => {
+    if (userSegment) {
+      self.userCurrentSegment = userSegment
+      self.fetchAppConfig()
+    }
+  }
+})
 
 export const AppConfigData = {
   tournamentList: [],
@@ -78,91 +183,15 @@ export const AppConfigModel = types
     homeSpecialHighlight3: types.maybe(types.frozen()),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
-    pokerSchoolIntroConfigData: types.maybe(types.frozen())
+    pokerSchoolIntroConfigData: types.maybe(types.frozen()),
+    userCurrentSegment: types.maybe(types.frozen())
   })
-  .actions((self) => ({
-    fetchAppConfig: flow(function* () {
-      try {
-        const response = yield Api.getAppConfig()
-        const data = response.msg
-
-        if (data) {
-          const imageUriData = []
-          const formattedTinyCarousel = []
-
-          Object.keys(data).forEach((item) => {
-            if (item === 'tinyCarousel') {
-              const tinyCarouselData = Object.keys(response.msg[item])
-              tinyCarouselData.forEach((carousel) => {
-                formattedTinyCarousel.push(...response.msg[item][carousel])
-                imageUriData.push(...response.msg[item][carousel].map((i) => ({ uri: i?.imageUri })))
-              })
-            } else if (item === 'tournamentTabs') {
-              const tabsData = Object.keys(response.msg[item])
-              tabsData.forEach((tab) => {
-                imageUriData.push({ uri: response.msg[item][tab]?.imageUri })
-              })
-            } else {
-              imageUriData.push(...response.msg[item].map((i) => ({ uri: i?.imageUri })))
-            }
-          })
-
-          self.tournamentList = data.tournamentList
-          self.sitAndGoList = data.sitAndGoList
-          self.freeRollList = data.freerollList
-          self.privateTablesList = data.privateTablesList
-          self.cashGamesList = data.cashGamesList
-          self.allinOrFoldList = data.allinOrFoldList
-          self.leaderboardTournamentList = data.leaderboardTournamentList
-          self.leaderboardCashList = data.leaderboardCashList
-          self.tinyCarousel = data.tinyCarousel
-          self.tournamentTabs = data.tournamentTabs
-          self.cashSmashBanners = data.cashSmash
-          self.licBanners = data.lic
-          self.homeLobbyBanners = data.homeLobbyBanners
-          self.tinyCarouselNew = formattedTinyCarousel
-          self.homePopularFormats = data.homePopularFormats
-          self.homeFreeGameFormats = data.homeFreeGameFormats
-          self.homeFunFormats = data.homeFunFormats
-          self.homeSpecialHighlight = data.homeSpecialHighlight
-          self.homeFeatured = data.homeFeatured
-          self.homeOffers = data.homeOffers
-          self.homeAllGames = data.homeAllGames
-          self.homeFooterImage = data.homeFooterImage
-          self.homeSocialIcons = data.homeSocialIcons
-          self.homeBaaziStore = data.homeBaaziStore
-          self.homeTinyCarousel = data.homeTinyCarousel
-          self.homeVideos = data.homeVideos
-          self.homeLearnVideos = data.homeLearnVideos
-          self.homeHowToPlay = data.homeHowToPlay
-          self.homeSpecialHighlight2 = data.homeSpecialHighlight2
-          self.homeSpecialHighlight3 = data.homeSpecialHighlight3
-          self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
-          self.referFriendBannerHowItWorks =
-            (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
-          self.rafTestimonial = data.rafTestimonial
-          self.cashierBanners = data.cashierBanners
-          // Preloading all banner images
-          fastImagePreload(imageUriData)
-        }
-      } catch (err) {
-        Sentry.log(`Fetch app config: ${err}`)
-      }
-    }),
-
-    fetAppRemotePokerSchoolConfig: flow(function *() {
-      try {
-        const response = yield Api.getAppRemotePokerSchoolConfig()
-        const data = response.msg
-        if (Object.keys(data).length && data.pokerSchoolAllApps) {
-          self.pokerSchoolIntroConfigData = data.pokerSchoolAllApps[0]
-        } else {
-          self.pokerSchoolIntroConfigData = {}
-        }
-
-      }
-      catch (error) {
-        Sentry.log(`Fetch app remote poker school config: ${error}`)
-      }
-    })
+  .actions(appStaticActions)
+  .volatile(() => ({
+    displaySegments: [],
+  }))
+  .views(self => ({
+    get displaySegmentBannerBaseUrl() {
+      return config.APP_REMOTE_CONFIG.baseUrl + (self.userCurrentSegment?.segmentKey ? `${self.userCurrentSegment.segmentKey}` : '')
+    }
   }))
