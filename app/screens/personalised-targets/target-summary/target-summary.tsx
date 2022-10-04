@@ -169,6 +169,16 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
     setRefreshing(false)
   }
 
+  const getFooterComponent = () => (
+    <View
+    style={[
+      styles.ListFooter,
+      {
+        height: list?.length ? tempData.length <= 3 ? 350 - tempData.length * 30 : 50  : 0
+      }
+    ]} />
+  )
+
   return (
     <CustomImageBackground style={styles.Container} source={images['target_summary_bg']}>
       <ScreenHeader title={'Your Targets'} containerStyle={styles.HeaderStyle} />
@@ -183,12 +193,7 @@ export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = 
           refreshing={isRefreshing}
           refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
           renderItem={renderItem}
-          ListFooterComponent={
-            tempData?.length && hasActiveTargets ? (
-              // FIXME - WHY THIS LOGIC IS REQUIRED?
-              <View style={[styles.ListFooter, { height: tempData.length <= 3 ? 350 - tempData.length * 30 : 50 }]} />
-            ) : null
-          }
+          ListFooterComponent={getFooterComponent}
         />
       )}
     </CustomImageBackground>
