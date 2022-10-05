@@ -4,19 +4,21 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  Container: {
+    flex: 1,
+    margin: 0,
+    backgroundColor: colors.screenBackgroundColorLow,
+    zIndex: 3,
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
+  } as ViewStyle,
+
   ItemLeftHeaderContainer: {
     height: 55,
   } as ViewStyle,
 
   ItemCenterHeaderContainer: {
     height: 45,
-  } as ViewStyle,
-
-  Container: {
-    flex: 1,
-    margin: 0,
-    backgroundColor: colors.screenBackgroundColorLow,
-    zIndex: 3,
   } as ViewStyle,
 
   Row: {
@@ -29,14 +31,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     paddingLeft: 4,
   } as TextStyle,
-
-  ModalContainer: {
-    flex: 1,
-    // height: '100%',
-    backgroundColor: colors.screenBackgroundColorLow,
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-  } as ViewStyle,
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,

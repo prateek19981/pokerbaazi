@@ -5,6 +5,7 @@ import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
 import { useKeepAwake } from 'expo-keep-awake'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, Toaster } from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
@@ -31,11 +32,11 @@ import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkL
 import { translate } from '@translate'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
-import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
 
+Logger.logsEnabled = false
 const APP_VERSION_KEY = 'APP_VERSION'
 
 interface AppProps {

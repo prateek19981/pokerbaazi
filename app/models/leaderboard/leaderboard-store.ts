@@ -10,14 +10,13 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
+const LEADERBOARD_REFRESH_IN_MINUTES = 10
+
 const LEADERBOARD_UPDATE_DELAY = 10 * 1000
-const LEADERBOARD_CACHE_AGE = 10 * 60 * 1000 + LEADERBOARD_UPDATE_DELAY
+const LEADERBOARD_CACHE_AGE = LEADERBOARD_REFRESH_IN_MINUTES * 60 * 1000 + LEADERBOARD_UPDATE_DELAY
 const LATENCY_DELAY = 5 * 1000
 
 const leaderboardActions = self => ({
-  setSelectedLeaderboardListIndex: (index) => {
-    self.selectedLeaderboardListIndex = index
-  },
 
   updateLeaderboardUsers: (data) => {
     self.leaderboardUserList = !self.isDummyList ? data.filter((tournament) => ![1, 2, 3].includes(tournament.rank)) : data
@@ -36,7 +35,7 @@ const leaderboardActions = self => ({
   getLeaderboardTypeDetails: (gameType, promotionType, groupId, isFinished) => {
     const gameListData =
       isFinished
-        ? self.finishedLeaderboard
+        ? self.finishedLeaderboards
         : gameType === 'cash'
           ? self.cashLeaderboardData.find(promotion => promotion.promotionType === promotionType)?.leaderboardGroup
           : self.tournamentLeaderboardData
@@ -69,6 +68,7 @@ const leaderboardActions = self => ({
           const { msg } = yield Api.getLeaderboard(params)
           self.cashLeaderboardData = msg.leaderboardList
           self.totalCashPromotionWinnings = msg.totalCashPromotionWinnings
+          self.leaderboardLastUpdated.cash = 0
           msg.leaderboardList.forEach(promotion => {
             promotion.leaderboardGroup.forEach((leaderboard) => {
               const lastUpdated = leaderboard.updatedLbDate ? getMillis(leaderboard.updatedLbDate) : 0
@@ -77,7 +77,13 @@ const leaderboardActions = self => ({
               }
             })
           })
-          self.leaderboardLastUpdated.cash = Date.now()
+          if (!self.leaderboardLastUpdated.cash) {
+            const date = new Date()
+            date.setMilliseconds(0)
+            date.setSeconds(10)
+            date.setMinutes(Math.floor(date.getMinutes() / LEADERBOARD_REFRESH_IN_MINUTES) * LEADERBOARD_REFRESH_IN_MINUTES)
+            self.leaderboardLastUpdated.cash = Date.now()
+          }
         }
       } else {
         if (self.leaderboardLastUpdated.tournament + LEADERBOARD_CACHE_AGE < Date.now()) {
@@ -97,8 +103,8 @@ const leaderboardActions = self => ({
     const params = { game_type: promotionType }
     try {
       const { msg } = yield Api.getFinishedLeaderBoard(params)
-      self.finishedLeaderboard = msg?.lbList || []
-      return self.finishedLeaderboard
+      self.finishedLeaderboards = msg?.lbList || []
+      return self.finishedLeaderboards
     } catch (e) {
       return null
     }
@@ -306,11 +312,10 @@ export const LeaderboardModel = types
     lastFilter: {},
     isPodium: false,
     isErrorUserList: false,
-    finishedLeaderboard: [],
+    finishedLeaderboards: [],
     selectedIndex: 0,
     leaderboardUserList: [],
     currentUser: {},
-    selectedLeaderboardListIndex: 0,
     topUsers: {},
     info: '',
     startDate: '',
@@ -333,7 +338,7 @@ export const LeaderboardModel = types
     },
 
     get filteredFinishedLeaderBoard() {
-      return self.finishedLeaderboardFilterDetails.filter(self.finishedLeaderboard)
+      return self.finishedLeaderboardFilterDetails.filter(self.finishedLeaderboards)
     }
 
   }))
