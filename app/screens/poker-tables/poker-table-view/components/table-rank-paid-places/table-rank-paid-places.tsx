@@ -4,26 +4,25 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTextInput } from '@components'
 import { images } from '@utils'
-import { useStores } from '@models'
 
 import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
 import { styles } from './table-rank-paid-places.styles'
 
 export const TableRankAndPaidPlaces: React.FunctionComponent<any> = observer(forwardRef((props: TableRankAndPaidPlacesProps, ref: Ref<TableRankAndPaidPlacesRef>,) => {
-  const store = useStores()
+  const { table } = props
+
   const rankRef = useRef(null)
   const rankTextRef = useRef(null)
   const rankValueRef = useRef(null)
   const paidPlacesRef = useRef(null)
   const promotionNameRef = useRef(null)
-  const table = store.PokerTables.activeTable
 
   useEffect(() => {
     rankRef.current.setNativeProps({ display: 'none' })
   }, [])
 
-  const showLeaderboardData = useRef(() => {
-    const { userRank, paidPlaces, promotionName } = table.leaderboardData || {}
+  const showLeaderboardData = useRef((data) => {
+    const { userRank, paidPlaces, promotionName } = data || {}
     if (userRank && table.userSeated) {
       rankTextRef.current.setNativeProps({ text: `Rank` })
       rankValueRef.current.setNativeProps({ text: `${userRank}` })

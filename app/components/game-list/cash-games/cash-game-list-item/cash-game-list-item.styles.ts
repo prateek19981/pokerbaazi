@@ -96,6 +96,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.regular,
+    textTransform: 'uppercase'
   } as TextStyle,
 
   ActiveBadgeText: {

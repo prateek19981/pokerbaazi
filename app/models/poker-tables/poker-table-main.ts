@@ -274,7 +274,7 @@ const pokerTableMainActions = (self) => ({
 
   disconnectTables: () => {
     self.openTables.forEach(table => !table.newGameEngine && table.setConnectStatus(-1))
-  }
+  },
 
 })
 

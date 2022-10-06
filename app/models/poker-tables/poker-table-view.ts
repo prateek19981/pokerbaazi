@@ -66,16 +66,6 @@ const pokerTableGameState = (self) => ({
 
 })
 
-const pokerTableLeaderboard = () => ({
-  leaderboardData: {
-    userRank: 0,
-    paidPlaces: 0,
-    promotionName: '',
-    leaderboardId: 0,
-    groupId: 1
-  }
-})
-
 const pokerTableModelHooks = (self) => ({
 
   afterAttach: flow(function*() {
@@ -297,12 +287,6 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
-  setLeaderboardData(value:any) {
-    if (value) self.leaderboardData = {
-      ...self.leaderboardData,
-      ...value
-    }
-  },
 })
 
 const pokerTableEventActions = (self) => ({
@@ -414,7 +398,6 @@ export const PokerTableViewModel = types
   .volatile(pokerTableInstances)
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
-  .volatile(pokerTableLeaderboard)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
   .actions(pokerTableEventActions)

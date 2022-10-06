@@ -59,7 +59,7 @@ export const CashGameItem = (props) => {
     <CardView isTouchable={true} style={styles.Container} onPress={onItemPress}>
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderIconContainer}>
-          <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</CustomText>
+          <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId] || 'NA'}</CustomText>
           {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomTag} />}
           {isAllInFold && <CustomImage source={images['image_aof_tag']} style={styles.AofTag} />}
         </View>

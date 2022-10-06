@@ -52,7 +52,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         promotionType,
         overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
       })
-
+      table?.c?.fireAnimationEvent('table-details-show-leaderboard-data', {})
     } else {
       navigation.navigate('Leaderboards', {
         screen: 'Cash',
