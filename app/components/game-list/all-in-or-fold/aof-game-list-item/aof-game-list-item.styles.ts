@@ -108,6 +108,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.white,
       fontSize: 10,
       fontFamily: fonts.regular,
+      textTransform: 'uppercase'
     } as TextStyle,
 
     PlaceholderContent: {

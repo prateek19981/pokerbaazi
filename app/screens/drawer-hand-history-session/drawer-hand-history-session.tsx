@@ -176,7 +176,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
                 <CustomText style={styles.TournamentNameText}>{tournamentName}</CustomText>
               ) : (
                 <CustomText style={[styles.HeaderLeftText, GameVariantColorPresets[miniGamesTypeId]]}>
-                  {GameVariants[miniGamesTypeId]?.toUpperCase()}
+                  {GameVariants[miniGamesTypeId]}
                 </CustomText>
               )}
               <CustomText style={styles.HeaderRightText}>

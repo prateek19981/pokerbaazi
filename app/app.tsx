@@ -36,7 +36,6 @@ import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
 
-Logger.logsEnabled = false
 const APP_VERSION_KEY = 'APP_VERSION'
 
 interface AppProps {
