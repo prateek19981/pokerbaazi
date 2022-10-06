@@ -1,7 +1,7 @@
 [
   {
-    "time": "2022-10-06T08:10:19.854Z",
-    "version": "2.2.410+staging-test.soft",
+    "time": "2022-10-06T08:23:38.187Z",
+    "version": "2.2.410+staging-test.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
