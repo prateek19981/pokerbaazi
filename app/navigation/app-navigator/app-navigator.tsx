@@ -652,7 +652,7 @@ const MainStackNavigator = observer((props) => {
   return (
     <MainTabs.Navigator
       screenOptions={MainTabsScreenOptions}
-      backBehavior={'firstRoute'}
+      backBehavior={'history'}
       tabBar={() => null}
       sceneContainerStyle={SceneContainerStyle}
       {...props}
