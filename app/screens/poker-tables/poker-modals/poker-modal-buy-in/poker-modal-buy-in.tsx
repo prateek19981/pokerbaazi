@@ -149,9 +149,10 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current?.setValue(initialBuyIn)
     }
 
-    const setBalance = useRef((balance: number) => {
-      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
-      balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+    const setBalance = useRef(async (balance: number) => {
+      const actualBalance = store.PokerTables?.activeTable?.newGameEngine && !balance ? await store.PokerTables.getUserBalance() : balance
+      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(actualBalance)}` })
+      balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(actualBalance)}` })
     }).current
 
     const hideBalanceContainer = useRef((hide: boolean) => {
