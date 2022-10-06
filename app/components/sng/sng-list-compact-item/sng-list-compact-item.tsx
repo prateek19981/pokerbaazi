@@ -132,7 +132,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
           </View>
         </View>
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
+          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId] : GameVariants[0]}</CustomText>
         </View>
       </View>
     </CardView>

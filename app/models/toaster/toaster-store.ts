@@ -74,6 +74,20 @@ interface DialogWithViewOptions {
   priority?: string
 }
 
+interface NotificationData {
+  title: string,
+  body: string,
+  data: any,
+  messageId: string,
+  sentTime: number,
+  duration?: number
+}
+
+interface NotificationOptions {
+  translate?: boolean,
+  priority?: string
+}
+
 const toasterActions = self => ({
   addSnackbar: (message: string, status: string, autoHide: boolean, duration: number) => {
     const alreadyExistIndex = self.snackbars.findIndex((s) => s.message === message)
@@ -126,6 +140,36 @@ const toasterActions = self => ({
 
   removeDialogWithView: id => {
     self.dialogsWithView = self.dialogsWithView.filter(d => d.id !== id)
+  },
+
+  addNotification: (props: NotificationData) => {
+    const alreadyExistIndex = self.notifications.findIndex((notif) => (notif.messageId === props.messageId && notif.sentTime === props.sentTime))
+    if (alreadyExistIndex === -1) {
+      self.notifications = [...self.notifications, { ...props }]
+      return props.messageId
+    } else {
+      return ''
+    }
+  },
+
+  removeNotification: id => {
+    self.notifications = self.notifications.filter(notif => notif.messageId !== id)
+  },
+
+  showNotification: (notificationData: NotificationData, option: NotificationOptions = {}) => {
+    let { title, body, messageId, sentTime, data, duration } = notificationData
+    const { translate = false, priority = ''} = option || {}
+
+    const stack = self.rootStore.NavigationState?.state?.routeNames
+    if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH)
+      return null
+
+    if (translate) {
+      title = getTranslation(title)
+      body = getTranslation(body)
+    }
+
+    self.addNotification({ title, body, messageId, sentTime, data, duration })
   },
 
   showDialogWithView: (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {
@@ -198,6 +242,7 @@ export const ToasterModel = types.model('ToasterStore')
     snackbars: [],
     dialogs: [],
     dialogsWithView: [],
+    notifications: [],
   }))
 
 export interface SnackbarOptions {

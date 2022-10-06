@@ -73,19 +73,19 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
     }
   }).current
 
-  const handleLeaderboardData = useRef(async () => {
+  const showLeaderboardData = useRef(async () => {
     try {
-      const { gameBigBlind } = table?.c?.gameState || {}
-      const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind)
-      const { paidPlaces, promotionName, leaderboardId, groupId, userRank } = data || {}
-      table.setLeaderboardData({ paidPlaces, promotionName, leaderboardId, groupId, userRank })
-      rankAndPaidPlacesRef?.current?.showLeaderboardData()
+      if (!table?.isTourney) {
+        const { gameBigBlind } = table?.c?.gameState || {}
+        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind)
+        rankAndPaidPlacesRef.current?.showLeaderboardData(data)
+      }
     } catch (err) {
       Sentry.error(`Fetch table leaderboard data ${err})}`)
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ setData, handleLeaderboardData }))
+  useImperativeHandle(ref, () => ({ setData, showLeaderboardData }))
 
   return (
       <View style={styles.Container}>
@@ -101,7 +101,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}
         />
-        <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef}/>
+        <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table}/>
         <CustomTextInput
           ref={timerInfo}
           editable={false}

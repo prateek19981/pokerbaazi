@@ -56,7 +56,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 13,
     paddingVertical: 1,
     backgroundColor: colors.palette.blue67,
-    borderRadius: 2
+    borderRadius: 2,
+    textTransform: 'uppercase'
   } as TextStyle,
 
   TournamentNameText: {
