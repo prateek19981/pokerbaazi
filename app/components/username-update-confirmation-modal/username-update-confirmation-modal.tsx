@@ -20,7 +20,7 @@ export const UsernameUpdateConfirmationModal = observer(() => {
   const { isUsernameUpdateConfirmationVisible, newUsername } = store.UserStore
 
   const header = translate('userProfile.updateUsername') + ` "${newUsername}"`
-  const note = translate("userProfile.updateUsernameNote")
+  const note = translate('userProfile.updateUsernameNote')
 
   const onCancelPress = () => {
     store.UserStore.setUsernameUpdateConfirmationVisible(false)

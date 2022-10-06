@@ -4,7 +4,7 @@ const enableViewModals = true
 
 export default {
   BUTTON_ACTIVE_OPACITY: 0.6,
-  PARTNER_ID: "10001",
+  PARTNER_ID: '10001',
   // Lobby socket
   LOBBY_SOCKET_CONFIG: {
     transports: ['websocket'],

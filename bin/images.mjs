@@ -26,7 +26,6 @@ const execCommand = function(command) {
         reject(stderr)
         return
       }
-      // console.log(`stdout: ${stdout}`);
       resolve(stdout)
     })
   })

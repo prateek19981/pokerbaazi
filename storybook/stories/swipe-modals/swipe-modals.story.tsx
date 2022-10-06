@@ -24,14 +24,14 @@ export const SwipeModalsStory = () => {
 
   return (
     <Story>
-      <UseCase text="Vertical Animated" style={styles.UseCaseContainer}>
+      <UseCase text='Vertical Animated' style={styles.UseCaseContainer}>
         <Button
           title={'Vertical Animated'}
           containerStyle={styles.MarkupButton}
           onPress={() => setVisibleVertical(true)}
         />
       </UseCase>
-      <UseCase text="Horizontal Animated" style={styles.UseCaseContainer}>
+      <UseCase text='Horizontal Animated' style={styles.UseCaseContainer}>
         <Button
           title={'Horizontal Animated'}
           containerStyle={styles.MarkupButton}

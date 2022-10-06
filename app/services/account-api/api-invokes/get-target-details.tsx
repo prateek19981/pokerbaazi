@@ -37,9 +37,9 @@ export class GetTargetDetails implements BaseApiHandler {
         prizes = {},
         total_claimed_prize_amount: totalClaimedPrizeAmount = 0,
         total_coins_spent: totalCoinsSpent = 0,
-        claim_count: claimCount = 0
+        claim_count: claimCount = 0,
+        claim_date: claimDate,
       } = claim
-      const { commission, claim_date: claimDate, tournament, tournament_start_date: tournamentStartDate, rcb, rcc } = prizes
       const claimItem = {
         hands,
         coins,
@@ -48,11 +48,22 @@ export class GetTargetDetails implements BaseApiHandler {
         totalClaimedPrizeAmount,
         totalCoinsSpent,
         claimCount,
-        commission: commission || null,
-        tournament: tournament || null,
-        tournamentStartDate: tournamentStartDate || null,
-        rcb: rcb || null,
-        rcc: rcc || null
+        commission: null,
+        tournament:  null,
+        tournamentStartDate:  null,
+        rcb: null,
+        rcc:  null
+      }
+      if(prizes?.length) {
+        prizes.forEach(item => {
+          claimItem[item.type] = item.value || null
+          if(item?.tournament_start_date){
+            claimItem.tournamentStartDate = item.tournament_start_date
+          }
+          if(item?.tournament_name){
+            claimItem.tournament = item.tournament_name
+          }
+        })
       }
       targetList.push(claimItem)
     })

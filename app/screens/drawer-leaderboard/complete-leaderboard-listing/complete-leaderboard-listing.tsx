@@ -3,15 +3,7 @@ import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CardView,
-  CustomImage,
-  CustomText,
-  FilterButtons,
-  GenericErrorLottie,
-  LoadProgress,
-  ScreenHeader,
-} from '@components'
+import { CardView, CustomImage, CustomText, FilterButtons, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
@@ -115,6 +107,7 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
   const store = useStores()
   const navigation = useNavigation()
 
+  const promotionType = props?.route?.params?.promotionType
   const { filteredFinishedLeaderBoard, finishedLeaderboardFilterDetails } = store.LeaderboardStore
 
   const [isLoading, setLoading] = useState(false)
@@ -122,7 +115,7 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
   useEffect(() => {
     (async() => {
       setLoading(true)
-      await store.LeaderboardStore.fetchFinishedLeaderboard(props?.route?.params?.promotionType)
+      await store.LeaderboardStore.fetchFinishedLeaderboard(promotionType)
       setLoading(false)
     })()
 
@@ -134,20 +127,21 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
 
   const onItemPress = (item) => {
     const { id, name, startDate, endDate } = item
-    store.LeaderboardStore.setHeaderOnClick(id)
 
     const startTime = formatDate(startDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss)
     const endTime = formatDate(endDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss)
     const desc = `${formatDate(startDate, DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
 
     navigation.navigate('LeaderboardInfo', {
-      gameType: "cash",
-      startingIn: "Finished",
+      gameType: 'cash',
+      startingIn: 'Finished',
       isIntervalActive: false,
       leaderBoardFinished: true,
       isAfterStartTime: true,
-      overrideParams: [{ key: 'leaderboard_id', value: id }],
+      overrideParams: { leaderboard_id: id },
       title: name,
+      promotionType,
+      groupId: id,
       desc
     })
   }

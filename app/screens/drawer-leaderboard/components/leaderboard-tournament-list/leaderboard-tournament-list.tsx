@@ -3,21 +3,8 @@ import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage, CustomText, GenericErrorLottie } from '@components'
-import {
-  checkDateInBetween,
-  checkIsAfter,
-  convertNumberToCommasKLC,
-  DATE_FORMAT,
-  formatDate,
-  getCountDownTime,
-  getDateDifference,
-  getDateInUTC,
-  getFormattedDate,
-  images,
-  TIME_HANDS,
-} from '@utils'
+import { checkDateInBetween, checkIsAfter, convertNumberToCommasKLC, DATE_FORMAT, formatDate, getCountDownTime, getDateDifference, getDateInUTC, getFormattedDate, images, TIME_HANDS } from '@utils'
 import { translate } from '@translate'
-import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { LeaderboardGameType } from '@constants'
@@ -123,28 +110,18 @@ export const LeaderboardTournamentListItem = ({ item, listType }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const store = useStores()
   const navigation = useNavigation()
 
-  const {
-    buttonStyle = {},
-    textStyle = {},
-    text,
-    arrowStyle = {},
-    isIntervalActive = false,
-    finished = false,
-    isAfterStartTime,
-  } = getLeaderboardTournamentDetails(item, isDark)
+  const { buttonStyle = {}, textStyle = {}, text, arrowStyle = {}, isIntervalActive = false, finished = false, isAfterStartTime } = getLeaderboardTournamentDetails(item, isDark)
 
   const onPress = () => {
-    store.LeaderboardStore.setHeaderOnClick(item.id)
-    store.LeaderboardStore.updateLeaderboardTypeDetails(listType)
     navigation.navigate('LeaderboardInfo', {
       gameType: listType,
       startingIn: text,
       isIntervalActive,
       leaderBoardFinished: finished,
-      isAfterStartTime
+      isAfterStartTime,
+      groupId: item.id,
     })
   }
 
@@ -206,7 +183,7 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
   )
 
   const renderItem = useRef(({ item }) => {
-    return <LeaderboardTournamentListItem item={item} listType={listType} />
+    return <LeaderboardTournamentListItem item={item} listType={listType}/>
   }).current
 
   return (

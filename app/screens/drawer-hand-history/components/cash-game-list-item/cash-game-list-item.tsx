@@ -19,10 +19,10 @@ export const CashGameItem = (props) => {
   const isAllInFold = gameName === 'all_in_fold'
   const isWinning = +winLoss > 0
   let stakes = 'NA'
-  const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+  const [smallBlind, bigBlind] = (blinds || '').toString().split('/')
   if (smallBlind && bigBlind) {
     stakes = convertNumberToCommasKLC(smallBlind, true, false, false, false) +
-      "/" + convertNumberToCommasKLC(bigBlind, true, false, false, false)
+      '/' + convertNumberToCommasKLC(bigBlind, true, false, false, false)
   }
 
   const displayConfig = [
@@ -59,7 +59,7 @@ export const CashGameItem = (props) => {
     <CardView isTouchable={true} style={styles.Container} onPress={onItemPress}>
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderIconContainer}>
-          <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</CustomText>
+          <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId] || 'NA'}</CustomText>
           {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomTag} />}
           {isAllInFold && <CustomImage source={images['image_aof_tag']} style={styles.AofTag} />}
         </View>

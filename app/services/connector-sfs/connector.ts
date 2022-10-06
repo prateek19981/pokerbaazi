@@ -72,7 +72,7 @@ import { sfsLoginDetails } from './sfs-login-details'
 import { Sentry } from '../sentry'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { v4 as uuid } from 'uuid'
-import { LOBBY_ID } from '@constants'
+import { GAME_TYPE, LOBBY_ID } from '@constants'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -309,6 +309,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected tableInitialized = false
   previousUserSeatId = null
   gameState = new GameState()
+  serverAddress: string
 
   get roomProperties(): any {
     return this._roomProperties
@@ -395,10 +396,11 @@ export class RoomHandler extends SfSBaseConnector {
     this.userList = userList
   }
 
-  setRoomData(sfs, roomData) {
+  setRoomData(sfs, roomData, serverAddress) {
     this.sfs = sfs
     this.room = roomData
     this._roomProperties = this.getSFSVariable(roomData, 'GameRoomProperties')
+    this.serverAddress = serverAddress
   }
 
   setGameHandId(evtParams: any) {
@@ -857,11 +859,27 @@ export class SfsConnector extends SfSBaseConnector {
         }
       })
       Logger.info('userJoinedLobbies', userJoinedLobbies)
+      Logger.info('userJoinedTables', userJoinedTables)
 
       roomManager.getAllRooms().forEach((room) => {
-        if (!uniqueLobbyNames.has(room.lobbyName)) {
-          // this.emit('table-remove', { uniquePlayerId: room.uniquePlayerId, roomId: room.roomId })
+        if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
           room.roomHandler.fireAnimationEvent('table-closed', {})
+        } else if (!userJoinedTables.includes(room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
+          // For reconnection of tables on which current user is not playing
+          const result = {
+            zoomTable: null,
+            error: null,
+          }
+
+          result.zoomTable = {
+            isSuccess: true,
+            lobbyId: room.roomHandler.roomProperties.lobbyId,
+            isZoom: false,
+            roomId: room.roomHandler.room.name,
+            serverAddress: room.roomHandler.serverAddress,
+            newGameEngine: true,
+          }
+          this.fireLobbyDataEvent('zoom-go-to-table', result)
         }
       })
       this.emit('join-zoom-lobby', { userJoinedLobbies })
@@ -871,6 +889,9 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
+  /**
+ * Handles auto opening and reconnection of user joined tables other than flash for new game server
+ */
   autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number}>) {
     joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
       const result = {
@@ -897,7 +918,7 @@ export class SfsConnector extends SfSBaseConnector {
   public closeExtraTables(zoomConfigId : string|number, userTables: any[]) {
     roomManager.getRoomsUsingZoomConfigId(zoomConfigId).forEach((room) => {
       const userTable = userTables.find((userTable) => userTable.uniquePlayerId === room.uniquePlayerId)
-      if (!userTable) {
+      if (!userTable && room.gameType === GAME_TYPE.ZOOM_GAME) {
         room.roomHandler.fireAnimationEvent('table-closed', {})
       }
     })
@@ -972,36 +993,6 @@ export class SfsConnector extends SfSBaseConnector {
     this.disconnect(willReconnect)
 
     Logger.log(`Login failure:  ${evtParams.errorMessage} - ${evtParams.errorCode} - address: ${this.address}`)
-  }
-
-  onRoomJoined(evtParams: any) {
-    try {
-      this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-      this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
-
-      Logger.log(`onRoomJoined called - RoomName: ${evtParams.room.name} - Address: ${this.address} - ${evtParams.room.name}`)
-      if (evtParams.room !== null && evtParams.room.name !== this.LOBBY_ROOM_NAME) {
-        this.emit('room_joined', { roomName: evtParams.room.name })
-        if (evtParams.room.name.includes('Lobby_ZOOM_')) {
-          this.setJoinedZoomLobbyData(evtParams.room)
-        } else {
-          roomManager.getRoomUsingRoomId(evtParams.room.name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
-        }
-      }
-      return { success: true }
-    } catch (e) {
-      Logger.log(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
-    }
-    return { success: false }
-  }
-
-  onRoomJoinError(evtParams: any) {
-    this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-    this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
-
-    Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
-    this.emit('room_join_error', evtParams)
-    return { success: false }
   }
 
   onUserExitRoom(evtParams: any) {

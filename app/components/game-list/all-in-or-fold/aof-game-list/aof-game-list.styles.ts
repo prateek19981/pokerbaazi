@@ -55,4 +55,10 @@ export const styles = StyleSheet.create({
     marginVertical: 8,
   } as ViewStyle,
 
+  ErrorLottie: {
+    height: Device.screenWidth / 2.3,
+    width: Device.screenWidth / 2.3,
+    marginVertical: 10
+  }
+
 })

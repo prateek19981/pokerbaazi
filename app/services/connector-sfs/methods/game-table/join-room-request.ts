@@ -18,7 +18,7 @@ export default function joinRoomRequest(this: SfsConnector, roomName) {
             if (evtParams.room.name.includes('Lobby_ZOOM_')) {
               this.setJoinedZoomLobbyData(evtParams.room)
             } else {
-              roomManager.getRoomUsingRoomId(evtParams.room.name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
+              roomManager.getRoomUsingRoomId(evtParams.room.name)?.roomHandler.setRoomData(this.sfs, evtParams.room, this.address)
             }
           }
           Logger.info(`onRoomJoined resolve success 1`)

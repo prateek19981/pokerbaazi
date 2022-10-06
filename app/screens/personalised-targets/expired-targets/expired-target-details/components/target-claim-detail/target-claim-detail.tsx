@@ -12,12 +12,19 @@ interface TargetClaimProps {
 
 export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((props) => {
   const store = useStores()
-  const { targetId = 31 } = props
+  const { targetId = 0 } = props
   const { claimDetails, isLoadingClaimDetails } = store.PersonalisedTargetStore
 
   useEffect(() => {
     targetId && store.PersonalisedTargetStore.fetchClaimDetails(targetId)
   }, [targetId])
+
+  useEffect(() => {
+    
+    return () => {
+      store.PersonalisedTargetStore.resetClaimDetails()
+    }
+  }, [])
 
   const renderItem = ({ item, index }) => {
     const isEnd = index === claimDetails.length - 1

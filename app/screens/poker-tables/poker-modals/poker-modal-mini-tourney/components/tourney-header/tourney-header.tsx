@@ -43,14 +43,14 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
   const { isAddOnAvailable, gameLevel } = props || { }
 
   const formattedCurrentLevel = currentLevel
-    ? convertNumberToCommasKLC(currentLevel.split("/")[0], true, false, true) +
-      "/" +
-      convertNumberToCommasKLC(currentLevel.split("/")[1], true, false, true)
+    ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
+      '/' +
+      convertNumberToCommasKLC(currentLevel.split('/')[1], true, false, true)
     : '-'
 
-  const formattedNextLevel = nextLevel ? convertNumberToCommasKLC(nextLevel.split("/")[0], true, false, true) +
-      "/" +
-      convertNumberToCommasKLC(nextLevel.split("/")[1], true, false, true)
+  const formattedNextLevel = nextLevel ? convertNumberToCommasKLC(nextLevel.split('/')[0], true, false, true) +
+      '/' +
+      convertNumberToCommasKLC(nextLevel.split('/')[1], true, false, true)
     : '-'
 
   const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)

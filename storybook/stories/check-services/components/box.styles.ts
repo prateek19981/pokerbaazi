@@ -16,9 +16,9 @@ export default StyleSheet.create({
     zIndex: 4,
   },
   Header: {
-    alignItems: "center",
+    alignItems: 'center',
     flexDirection: 'row',
-    justifyContent: "center",
+    justifyContent: 'center',
   },
   HR: {
     borderTopColor: colors.palette.black,
@@ -31,7 +31,7 @@ export default StyleSheet.create({
     textAlign: 'left',
   },
   HeaderRight: {
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     flex: 1,
     justifyContent: 'flex-end',
     textAlign: 'right',

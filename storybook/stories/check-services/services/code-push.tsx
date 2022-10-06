@@ -40,14 +40,14 @@ export const CodePushScreen: React.FunctionComponent = () => {
       subTitle={
         !hasLoading
           ? (<CustomText style={styles.version} >{ metadata && `(${metadata.version})`}</CustomText>)
-          : (<ActivityIndicator animating size="small" style={styles.Loader}/>)
+          : (<ActivityIndicator animating size='small' style={styles.Loader}/>)
       }
       headerRight={(
         <CustomTouchableOpacity
           onPress={onCheck}
           delayPressIn={0}
           activeOpacity={0.3}
-          accessibilityRole="button"
+          accessibilityRole='button'
         >
           <CustomText style={styles.UpdateText}>Update</CustomText>
         </CustomTouchableOpacity>

@@ -31,7 +31,7 @@ export const Storybook: FunctionComponent = () => {
   const headerLeft = () => (
     <IconHeader
       onPress={() => navigation.goBack()}
-      icon="header-back"
+      icon='header-back'
       size={41}
       color={colors.palette.white}
       style={styles.HeaderLeft}

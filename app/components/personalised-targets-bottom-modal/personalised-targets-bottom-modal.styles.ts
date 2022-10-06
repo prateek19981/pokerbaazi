@@ -5,7 +5,7 @@ import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ModalContainer: {
-    maxHeight: Device.screenHeight * 0.7,
+    minHeight: Device.screenHeight * 0.7,
     width: Device.screenWidth,
     backgroundColor: colors.palette.blue04,
     borderTopRightRadius: 32,
