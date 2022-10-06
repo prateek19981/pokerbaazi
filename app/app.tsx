@@ -25,9 +25,10 @@ import {
   useBackButtonHandler,
   Biometrics,
   BIOMETRICS_RESPONSE,
-  BIOMETRICS_STATUS
+  BIOMETRICS_STATUS,
+  AudioPlayer
 } from '@utils'
-import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging } from '@services'
+import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener } from '@services'
 import { translate } from '@translate'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
@@ -263,7 +264,26 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     }
   }).current
 
+  const listenForegroundNotifications = useRef(async () => {
+    await addNotificationListener(async (remoteMessage) => {
+      if (!store.isAppMinimized && remoteMessage?.data?.is_visible_in_app === '1')
+        AudioPlayer.playSoundNew('generic', true)
+          .then(() => {
+            const { notification, data, messageId, sentTime } = remoteMessage
+            store.ToasterStore.showNotification({
+              title: notification.title,
+              body: notification.body,
+              data,
+              messageId,
+              sentTime,
+              duration: 5
+            }, {})
+          })
+    })
+  }).current
+
   useEffect(() => {
+    let unsubscribe
     (async () => {
       setSentryUserData(isLoggedIn)
 
@@ -273,6 +293,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
+      unsubscribe = await listenForegroundNotifications()
 
       // After a basic app initialization we should render our init screen and
       // replace native splash screen with a custom one that we control. If we
@@ -288,6 +309,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     return () => {
       CleverTap.removeNotificationClickedListener()
+      unsubscribe()
     }
 
   }, [])

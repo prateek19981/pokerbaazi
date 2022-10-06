@@ -1,4 +1,5 @@
 export * from './check-services/check-services.story'
+export * from './notifications/notifications.story'
 export * from './all-components/all-components.story'
 export * from './table-animations/table-animations.story'
 export * from './table-tabs/table-tabs.story'
