@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { Switch, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
 import { useStores } from '@models'
-import { deeplinkNavigate, images, Storage } from '@utils'
+import { codePush, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
 import { makeStyles } from './options.styles'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -21,7 +21,7 @@ export const Options = observer(() => {
   const [imageChanged, setImageChanged] = useState(false)
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled } = store.AppStaticConfigStore
-  const { isM0M3User } = store.AppStateStore
+  const { isM0M3User, isBottom } = store.AppStateStore
 
   Logger.logsEnabled = logsEnabled
 
@@ -57,6 +57,11 @@ export const Options = observer(() => {
       : store?.AppStateStore?.setAppSessionCount(0)
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }).current
+
+  const onPressToggleTabs = () => {
+    store.AppStateStore.toggleTabType()
+    codePush.default.restartApp(false)
+  }
 
   const openTutorial = useRef(() => {
     navigation.navigate('PokerTableMain', {
@@ -130,6 +135,12 @@ export const Options = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>New Poker Animations</CustomText>
           <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressToggleTabs}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Use Bottom Tabs</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={isBottom} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressMoM3}>
