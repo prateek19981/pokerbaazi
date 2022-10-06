@@ -49,7 +49,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     totalClaimedPrizeAmount = 0,
   } = targetDetails
 
-  const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
+  const eligibleCoins = (totalCoinsEarned - totalCoinsConsumed) >= 0 ? totalCoinsEarned - totalCoinsConsumed : 0  
 
   const handleOnPress = () => {
     navigation.navigate('ClaimedDetails', { targetId })

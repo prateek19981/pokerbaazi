@@ -29,6 +29,8 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     totalEligibleCoins = 0,
     targetId = 0
   } = targetData
+  
+  const eligibleCoinsToDisplay = totalEligibleCoins >= 0 ? totalEligibleCoins : 0
 
   const [percentageCompleted, setPercentageCompleted] = useState(0)
   const [coinsToEarn, setCoinsToEarn] = useState(0)
@@ -122,7 +124,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
           <View style={styles.CoinsContainer}>
             <CustomImage source={images['image_coins_stack']} resizeMode={'contain'} style={styles.CoinIcon} />
-            <CustomText style={styles.CoinText}>{`Eligible Coins: ${addCommasToNumber(fixedToDecimal(totalEligibleCoins, 2, true))}`}</CustomText>
+            <CustomText style={styles.CoinText}>{`Eligible Coins: ${addCommasToNumber(fixedToDecimal(eligibleCoinsToDisplay, 2, true))}`}</CustomText>
           </View>
         </View>
         <View style={styles.MiddleView}>
