@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
 import { useTheme } from '@theme'
 import { makeStyles } from './home-screen-tile.styles'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
@@ -29,6 +30,8 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     totalEligibleCoins = 0,
     targetId = 0
   } = targetData
+  
+  const eligibleCoinsToDisplay = totalEligibleCoins >= 0 ? totalEligibleCoins : 0
 
   const [percentageCompleted, setPercentageCompleted] = useState(0)
   const [coinsToEarn, setCoinsToEarn] = useState(0)
@@ -48,20 +51,21 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
       const percentage = coins ? (100 * totalEligibleCoins) / coins : 0
       tempMilestoneProgress = percentage >= 100 ? 100 : percentage
       tempCoinsLeftToEarn = coins - totalEligibleCoins
-      tempPrizes = prizes['type'] ? [prizes] : Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
+      tempPrizes = prizes
     }
     const tempPercentageCompleted = tempMilestoneProgress < 100 ? tempMilestoneProgress : 100
     setPercentageCompleted(fixedToDecimal(tempPercentageCompleted, 2, true))
     setCoinsToEarn(tempCoinsLeftToEarn)
     setPrizeList(tempPrizes)
     setExpiresOn(tempExpiry)
-  }  
+  }
 
   useEffect(() => {
     if (totalCoinsConsumed >= 0 && totalCoinsEarned >= 0) {
       getHomeTileData()
     }
   }, [targetData])
+
 
   const renderItem = ({ item }) => {
     switch (item.type) {
@@ -71,7 +75,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
             <CustomImage source={images['image_prize_ticket_icon']} style={styles.TargetIconContainer} resizeMode={'cover'}
             />
             <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`ticket: `}
-              <CustomText style={styles.TargetText}>{`${item.value}`}</CustomText>
+              <CustomText style={styles.TargetText}>{`${item.tournament_name}`}</CustomText>
             </CustomText>
           </View>
         )
@@ -103,8 +107,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
         )
       default:
-        return <>
-        </>
+        return <View />
     }
   }
   return (
@@ -121,7 +124,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
           <View style={styles.CoinsContainer}>
             <CustomImage source={images['image_coins_stack']} resizeMode={'contain'} style={styles.CoinIcon} />
-            <CustomText style={styles.CoinText}>{`Eligible Coins: ${addCommasToNumber(fixedToDecimal(totalEligibleCoins, 2, true))}`}</CustomText>
+            <CustomText style={styles.CoinText}>{`Eligible Coins: ${addCommasToNumber(fixedToDecimal(eligibleCoinsToDisplay, 2, true))}`}</CustomText>
           </View>
         </View>
         <View style={styles.MiddleView}>

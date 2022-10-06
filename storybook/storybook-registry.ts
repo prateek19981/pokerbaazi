@@ -1,5 +1,6 @@
 import {
   AllComponentsStory,
+  Notifications,
   AnimatedNumberStory,
   AudioRecorderPlayerStory,
   CardIconDecksStory,
@@ -18,6 +19,7 @@ import {
 
 export const Stories = [
   { name: 'All Components', component: AllComponentsStory },
+  { name: 'Notifications', component: Notifications },
   { name: 'Audio Recorder Player', component: AudioRecorderPlayerStory },
   { name: 'Card Icon Decks', component: CardIconDecksStory },
   { name: 'Check Services', component: CheckServicesStory },

@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.yellowFFD5,
     alignItems: 'center',
-    width: '100%',
+    width: 260,
     minWidth: 280,
     borderRadius: 4,
     backgroundColor: colors.palette.blue0B3,
@@ -52,6 +52,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.white,
     marginLeft: 9,
+    width: 260 - 30
   } as TextStyle,
 
   BgImage: {
@@ -129,4 +130,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginHorizontal: 4,
   } as TextStyle,
+
+  TournamentDate: { fontSize: 10, marginTop: 5, fontFamily: fonts.regular }
 })
