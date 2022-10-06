@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+
 import { useTheme } from '@theme'
 import { makeStyles } from './home-screen-tile.styles'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
@@ -106,8 +107,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
         )
       default:
-        return <>
-        </>
+        return <View />
     }
   }
   return (

@@ -15,7 +15,8 @@ export const PersonalisedTargetModel = types
     ...targetInitialData,
     milestoneClaimId: 0,
     isTargetClaimModalVisible: false,
-    isRewardClaimedModalVisible: false
+    isRewardClaimedModalVisible: false,
+    isClaimTrigerred: false
   }))
   .actions((self) => {
     const updateDetailsData = (data) => {
@@ -84,6 +85,10 @@ export const PersonalisedTargetModel = types
 
     const updateRewardClaimedModal = (value: boolean) => {
       self.isRewardClaimedModalVisible = value
+      if(!value) {
+        self.milestoneClaimId = 0
+        self.isClaimTrigerred = false
+      }
     }
 
     const fetchRecentClaims = flow (function* (filters, pageNum = 0) {
@@ -249,7 +254,7 @@ export const PersonalisedTargetModel = types
         }
         const data = yield Api.postClaimTargetMilestone(params)
         self.isTargetClaimModalVisible = false
-        self.milestoneClaimId = 0
+        self.isClaimTrigerred = true
         self.fetchTargetDetails(targetId)
         return data?.msg
       }
