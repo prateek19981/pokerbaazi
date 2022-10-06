@@ -32,7 +32,7 @@ const GameListComponent: React.FunctionComponent<AofGameListProps> = (props) => 
     ({ item }) => {
       return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onItemLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     },
-    [onItemPress, openTablesConfigIds],
+    [onItemPress, openTablesConfigIds.length],
   )
 
   return (

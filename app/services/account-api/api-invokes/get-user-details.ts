@@ -144,13 +144,19 @@ export class GetProfileDetails implements BaseApiHandler {
       }
       resultantObject = { ...resultantObject, postSignupBonusCode }
     }
-
+    // TODO: this needs refactor
     if (personalisedTarget) {
       const { active_targets: activeTargets } = personalisedTarget
       const personalisedTargets = {
         hasActiveTargets: personalisedTarget.has_active_targets || false,
         hasExpiredTargets: personalisedTarget.has_expired_targets || false,
         activeTargets: activeTargets.map((target) => {
+          const targetPrizes = []
+          if(target?.milestones?.length){
+            target.milestones.forEach(milestone => {
+              targetPrizes.push(...milestone.prizes)
+            });
+          }
           return {
             targetId: target.target_id,
             targetName: target.target_name,
@@ -160,26 +166,25 @@ export class GetProfileDetails implements BaseApiHandler {
             totalCoinsEarned: target.total_coins_earned,
             totalCoinsConsumed: target.total_coins_consumed,
             totalEligibleCoins: (target.total_coins_earned - target.total_coins_consumed),
-            prizes: target?.milestones.reduce((prizes, current) => {
-              const { rcb = 0, rcc = 0, tournament = '', commission = 0, tournament_start_date: tournamentStartDate = '' } = current.prizes
-              rcb && prizes.push({ type: 'rcb', value: rcb })
-              rcc && prizes.push({ type: 'rcc', value: rcc })
-              tournament && prizes.push({ type: 'tournament', value: tournament })
-              commission && prizes.push({ type: 'commission', value: commission })
-              return prizes
-            }, []).sort((a, b) => {
-              const nameA = a.type.toUpperCase()
-              const nameB = b.type.toUpperCase()
-              if (nameA < nameB) {
-                return 1
-              }
-              if (nameA > nameB) {
-                return -1
-              }
-              return 0
+            prizes: targetPrizes.map((prize) => {
+              const {type, value, tournament_name } = prize
+              return {type, value: tournament_name ? tournament_name : value}
             }),
             activeMilestone: target?.milestones.find((milestone) => milestone.coins > (target.total_coins_earned - target.total_coins_consumed)),
-            milestones: target?.milestones
+            milestones: target?.milestones,
+            stakes: target.stakes || [],
+            gameTypes: target.game_types.map(item => {
+              return {
+                minigamesTypeId: item.minigames_type_id,
+                minigamesTypeName: item.minigames_type_name
+              }
+            }) || [],
+            tournamentTypes: target.tournament_types.map(item => {
+              return {
+                tournamentTypeId: item.tournament_type_id || null,
+                tournamentTypeName: item.tournament_type_name || null
+              }
+            }) || []
           }
         })
       }

@@ -123,8 +123,7 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
     const isRIT = item.runItTwice
     const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous
-    const isOpenTable = openTablesRoomIds.includes(item.roomId)
-
+    const isOpenTable = openTablesRoomIds.includes(item.roomName)
     return (
       <CardView
         isTouchable={true}

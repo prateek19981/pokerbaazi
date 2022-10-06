@@ -19,7 +19,7 @@ export const LedgerItem = (props: Props) => {
         <View style={styles.ColumnContainer}>
           <View style={styles.GameTypeColumn}>
             <View style={[styles.GameTypeTextContainer, GameVariantColorPresets[data.gameType]]}>
-              <CustomText style={styles.GameTypeText}>{GameVariants[data.gameType]?.toUpperCase() || ''}</CustomText>
+              <CustomText style={styles.GameTypeText}>{GameVariants[data.gameType] || ''}</CustomText>
             </View>
             <CustomText style={styles.DateText}>{formatDate(data.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</CustomText>
           </View>

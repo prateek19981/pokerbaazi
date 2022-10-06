@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomText } from '@components'
-import { images, addCommasToNumber, fixedToDecimal } from '@utils'
+import { images, addCommasToNumber, fixedToDecimal, convertNumberToCommasKLC } from '@utils'
 
 import { styles } from './expired-target-items.styles'
 
@@ -35,7 +35,7 @@ export const ExpiredTargetItem = (props: ExpiredTargetProps) => {
         <CustomImageBackground source={images['expired_bg_overlay']} style={styles.ExpiredBackgroundOverlay}>
           <View style={styles.BottomInfoContainer}>
             <CustomText style={styles.CoinText}>
-              Coins Earned: <CustomText style={styles.InnerCoinText}>{`${addCommasToNumber(fixedToDecimal(totalCoinsEarned, 2, true))}`}</CustomText>
+              Coins Earned: <CustomText style={styles.InnerCoinText}>{`${convertNumberToCommasKLC(totalCoinsEarned, true, false, false)}`}</CustomText>
             </CustomText>
             <CustomText style={styles.ExpiryDateText}>Expired: <CustomText style={styles.InnerDateText}>{`${expireOn}`}</CustomText></CustomText>
           </View>

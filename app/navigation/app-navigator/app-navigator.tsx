@@ -117,7 +117,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
           />
           : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
       ),
-    }
+    } as any
   }, [colors, isDark])
 
   return (
@@ -615,27 +615,6 @@ const GuestStackNavigator = observer((props) => {
     </GuestStack.Navigator>
   )
 })
-
-// const GuestSchoolStackNavigator = observer((props) => {
-//
-//   const store = useStores()
-//   return (
-//     <GuestSchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-//       {store.AuthStore.autoLogout && (
-//         <GuestSchoolStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
-//       )}
-//       <GuestSchoolStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
-//     </GuestSchoolStack.Navigator>
-//   )
-// })
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
