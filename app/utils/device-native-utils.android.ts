@@ -34,12 +34,12 @@ export const AndroidUtils = {
   getApps: async () => {
     const getAppsResponse = {
       success: false,
-      installedApps: ""
+      installedApps: ''
     }
     try {
       if (Device.isAndroid) {
         const response = await NativeModules.AndroidUtils.getApps()
-        const installedApps = JSON.parse(response || "")?.installedApps || ""
+        const installedApps = JSON.parse(response || '')?.installedApps || ''
         if (installedApps) {
           const userApps = installedApps.filter((item) => {
             return (item.isSystem === false)

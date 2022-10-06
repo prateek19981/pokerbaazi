@@ -33,12 +33,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.palette.black75,
-    borderColor: colors.palette.blue04,
-    borderWidth: 8,
+    backgroundColor: colors.palette.black35,
+    borderColor: isDark ? colors.palette.green04 : colors.palette.green22,
+    borderWidth: 6,
     zIndex: 1,
     opacity: 1,
-    borderRadius: AVATAR_BASE_RADIUS / 2
+    borderRadius: AVATAR_BASE_RADIUS / 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
+
+  OverlayView: {
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
+    zIndex: 1,
+    opacity: 1,
+    borderBottomLeftRadius: AVATAR_BASE_RADIUS / 2,
+    borderBottomRightRadius: AVATAR_BASE_RADIUS / 2,
+    position: 'absolute',
+    height: 20,
+    width: AVATAR_BASE_RADIUS,
+    left: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
   } as ViewStyle,
 
   TickIcon: {
@@ -59,17 +78,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 19,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.blue04,
   } as ViewStyle,
 
   DisabledButtonContainer: {
-    backgroundColor: colors.palette.greyDB,
+    backgroundColor: isDark ? colors.palette.grey41 : colors.palette.grey989,
+    opacity: 0.6,
   } as ViewStyle,
 
   ButtonText: {
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 20,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
     color: colors.palette.white
   } as TextStyle,
 

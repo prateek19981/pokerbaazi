@@ -1,15 +1,10 @@
-import { DATE_FORMAT, formatDate } from "@baazi-games/js-common-utils"
-import {
-  CLAIMS_INITIAL_PAGE_NUM,
-  CLAIMS_LIMIT,
-  DETAILS_INITIAL_PAGE_NUM,
-  DETAILS_LIMIT,
-  INITIAL_PAGE_NUM,
-  RECORD_LIMIT,
-  SNACKBAR_STATUS,
-} from '@constants'
-import { Api } from "@services"
 import { flow, types } from "mobx-state-tree"
+
+import { DATE_FORMAT, formatDate } from "@utils"
+import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT, DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
+import { Api } from "@services"
+
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { withRootStore } from "../extensions/with-root-store"
 import { defaultFilterValues, targetInitialData } from "./targets-data"
 
@@ -18,8 +13,9 @@ export const PersonalisedTargetModel = types
   .extend(withRootStore)
   .volatile(() => ({
     ...targetInitialData,
+    milestoneClaimId: 0,
     isTargetClaimModalVisible: false,
-    milestoneClaimId: 0
+    isRewardClaimedModalVisible: false
   }))
   .actions((self) => {
     const updateDetailsData = (data) => {
@@ -54,7 +50,7 @@ export const PersonalisedTargetModel = types
         self.isLoadingClaimDetails = false
         const errCode = error?.code
         switch (errCode) {
-          case 422209: self.rootStore.ToasterStore.showSnackbar({
+          case ERROR_CODES.TARGET_NOT_EXIST: self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: error.message,
           })
@@ -69,6 +65,11 @@ export const PersonalisedTargetModel = types
       }
     })
 
+    const resetClaimDetails = () => {
+      updateDetailsData([])
+      updateTotalRecords(0)
+    }
+
     const updateClaimsData = (data) => {
       self.recentClaims = data
     }
@@ -79,6 +80,10 @@ export const PersonalisedTargetModel = types
 
     const resetClaims = () => {
       self.recentClaims = []
+    }
+
+    const updateRewardClaimedModal = (value: boolean) => {
+      self.isRewardClaimedModalVisible = value
     }
 
     const fetchRecentClaims = flow (function* (filters, pageNum = 0) {
@@ -193,6 +198,12 @@ export const PersonalisedTargetModel = types
         })
       }
     })
+
+    const resetTargetDetails = flow(function* () {
+      self.targetDetails = {}
+      self.milestoneDetails = []
+    })
+
     const fetchExpiredTargets = flow(function* (pageNum?: number) {
       try {
         const params: any = [
@@ -227,7 +238,7 @@ export const PersonalisedTargetModel = types
     const setMilestoneClaimId = flow(function* (milestoneId: number) {
       self.milestoneClaimId = milestoneId
     })
-    return { fetchClaimDetails, fetchExpiredTargets, fetchTargetDetails, fetchUserTargetSummary, fetchRecentClaims, clearClaimsFilters, updateClaimsFilters, resetClaims, setClaimModalVisible, setMilestoneClaimId }
+    return { fetchClaimDetails, fetchExpiredTargets, fetchTargetDetails, fetchUserTargetSummary, fetchRecentClaims, clearClaimsFilters, updateClaimsFilters, resetClaims, setClaimModalVisible, setMilestoneClaimId, updateRewardClaimedModal, resetClaimDetails, resetTargetDetails }
   })
   .actions((self) => ({
     claimTargetMilestone: flow(function* (milestoneId: number, targetId: number) {
@@ -243,11 +254,20 @@ export const PersonalisedTargetModel = types
         return data?.msg
       }
       catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'claimTargetMilestoneFailed',
-          sentryLogText: 'claimTargetMilestone'
-        })
+        const errCode = error?.code
+        switch (errCode) {
+          case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: error.message,
+          })
+            break
+          default:
+            self.rootStore.showApiError({
+              error,
+              defaultError: 'claimTargetMilestoneFailed',
+              sentryLogText: 'claimTargetMilestone'
+            })
+        }
       }
     }),
   }))

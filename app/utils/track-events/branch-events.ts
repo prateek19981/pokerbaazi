@@ -49,10 +49,10 @@ export const handleBranchDeeplink = (navigation, params, store) => {
       Logger.warn(error, params.extra_params)
     }
     if (
-      (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) ||
-      params.redirection_type === "WEBLINK" ||
-      params.redirection_type === "GAMELISTING" ||
-      params.redirection_type === "SCREEN"
+      (params.redirection_type === 'TOURNAMENT' && params.tournament_id && params.server_id && params.server_url) ||
+      params.redirection_type === 'WEBLINK' ||
+      params.redirection_type === 'GAMELISTING' ||
+      params.redirection_type === 'SCREEN'
     ) {
       pendingDeeplink.navigationData = branchDeepLinkItem
       deeplinkNavigate(navigation, branchDeepLinkItem, store)
@@ -101,7 +101,7 @@ export const trackEventBranchPurchase = async (userId, username, signUpCode, met
   }
 }
 
-export const trackCustomBranchEvent = async (eventName = "customEvent", authDetails: any, extraParams:any = {}) => {
+export const trackCustomBranchEvent = async (eventName = 'customEvent', authDetails: any, extraParams:any = {}) => {
   try {
     const event = new RNBranch.BranchEvent(eventName)
     event.customData = {

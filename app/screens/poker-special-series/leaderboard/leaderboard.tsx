@@ -45,7 +45,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
     return (
       <View style={styles.ItemContainer}>
         <CardView>
-          <View style={[styles.SecondCardContainer, badgesIndex.includes(index) && { paddingVertical: 13.5 }]}>
+          <View style={badgesIndex.includes(index) ? styles.SecondCardWithBadgeContainer : styles.SecondCardContainer}>
             {badgesIndex.includes(index)
               ? <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
               : <CustomText style={styles.Rank}>#{item.rank}</CustomText>
@@ -69,11 +69,11 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
   }, [leaderboard])
 
   const onPressButtonFilter = index => {
-    const seletedFilterIndex = segments.findIndex(el => el.filterTitle === filterSelected)
-    if (index === seletedFilterIndex) {
+    const selectedFilterIndex = segments.findIndex(el => el.filterTitle === filterSelected)
+    if (index === selectedFilterIndex) {
       return
     }
-    const prevAnimatedButton = buttons.current[seletedFilterIndex]
+    const prevAnimatedButton = buttons.current[selectedFilterIndex]
     const animatedButton = buttons.current[index]
 
     const animations = [
@@ -166,7 +166,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
               windowSize={50}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
-                  <CustomText style={styles.TextCaption}>Currently no leaderboad data available</CustomText>
+                  <CustomText style={styles.TextCaption}>Currently no leaderboard data available</CustomText>
                 </View>
               }
             />

@@ -29,7 +29,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
 
   const [isLoading, setIsLoading] = useState(true)
   const leaderboardTournamentListBanners = store?.AppConfigStore?.leaderboardTournamentList
-  const { tournamentData } = store.LeaderboardStore
+  const { tournamentLeaderboardData } = store.LeaderboardStore
   const banners = leaderboardTournamentListBanners
 
   useEffect(() => {
@@ -47,8 +47,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
-          <LeaderboardTournamentList listData={tournamentData}
-            listType={LeaderboardGameType[screenName]} />
+          <LeaderboardTournamentList listData={tournamentLeaderboardData} listType={LeaderboardGameType[screenName]} />
         )}
       </View>
       <FloatingRedirection type={'tournament'}/>

@@ -270,7 +270,7 @@ const pokerTableMainActions = (self) => ({
 
   disconnectTables: () => {
     self.openTables.forEach(table => !table.newGameEngine && table.setConnectStatus(-1))
-  }
+  },
 
 })
 
@@ -290,7 +290,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   get openTablesConfigIds() {
-    return self.openTables?.map((table) => table?.zoomConfigId || -1) || []
+    return self.openTables?.filter(table => table.blocksReady).map((table) => table?.configId || -1) || []
   },
 
   get isReady() {

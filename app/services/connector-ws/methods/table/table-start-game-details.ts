@@ -434,7 +434,7 @@ function processStartGame(this: TableConnector, response: any) {
   }
   else {
     // showing leaderboard data only for cash game
-    this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
+    this.fireAnimationEvent('table-details-show-leaderboard-data', {})
   }
 
   // Animation events

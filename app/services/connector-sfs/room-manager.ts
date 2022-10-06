@@ -13,11 +13,15 @@ class JoinedRoom {
   }
 
   get lobbyName() {
-    return `Lobby_ZOOM_${this.roomHandler.roomProperties.configId}`
+    return `Lobby_ZOOM_${this.roomHandler?.roomProperties?.configId}`
   }
 
   get zoomConfigId() {
-    return this.roomHandler.roomProperties.configId
+    return this.roomHandler?.roomProperties?.configId
+  }
+
+  get gameType() {
+    return this.roomHandler?.roomProperties?.gameType
   }
 
 }

@@ -68,11 +68,10 @@ const DataItem = (props:any) => {
 
 const GameTypeBadge = (props:any) => {
   const { styles, gameId } = props
-  const label = (GameVariants[gameId] || GameVariants[1]).toUpperCase()
 
   return (
     <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-      <CustomText style={styles.GameTypeBadgeText}>{label}</CustomText>
+      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
     </View>
   )
 }

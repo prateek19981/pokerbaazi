@@ -7,7 +7,7 @@ import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, convertNum
 import { translate } from '@translate'
 
 import { ProgressBar } from '../../../components/progress-bar'
-import { ActiveTargetDataType, MilestoneType } from '../../model'
+import { ActiveTargetDataType, MilestonePrizesType, MilestoneType } from '../../model'
 
 import { styles } from './active-target-item.styles'
 
@@ -65,7 +65,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
   }, [targetData])
 
   const getTargetHoodHeight: number =
-    nextMilestoneData && Object.keys(nextMilestoneData.prizes).filter((item) => !!nextMilestoneData.prizes[item]).length > 1
+    nextMilestoneData && nextMilestoneData.prizes.filter((item) => !!item.value).length > 1
       ? 132 + 32
       : 132
 
@@ -76,25 +76,23 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             source={images[appendType === 'Tournament' ? 'image_prize_ticket_icon' : 'milestone_money']}
             style={styles.PrizeIcon} />
             <CustomText numberOfLines={1} style={styles.PrizeText}>
-                { appendType !== 'Tournament' ? `₹${convertNumberToCommasKLC(value, true, false, false, false)} ${appendType}` : value}
+                { appendType !== 'Tournament' ? `₹${convertNumberToCommasKLC(fixedToDecimal(value, 2, true))} ${appendType}` : value}
             </CustomText>
         </View>
   )
 
-  const getPrizeView = (key: string, value: number | string) => {
-    if (key === EXCLUDE_PRIZE_TYPE.TOURNAMENT_START_DATE) {
+  const getPrizeView = (prize: MilestonePrizesType) => {
+    const {type, value, tournamentName} = prize
+    if (prize.hasOwnProperty(EXCLUDE_PRIZE_TYPE.TOURNAMENT_START_DATE) || !value) {
       return <View />
     }
-    if (!value) {
-      return <View />
-    }
-    switch (key) {
+    switch (type) {
       case PRIZE_TYPES.RCC:
         return <PrizeView appendType={PRIZE_APPEND_TYPES.RCC} value={value} />
       case PRIZE_TYPES.RCB:
         return <PrizeView appendType={PRIZE_APPEND_TYPES.RCB} value={value} />
       case PRIZE_TYPES.TOURNAMENT:
-        return <PrizeView appendType={PRIZE_APPEND_TYPES.TOURNAMENT} value={value} />
+        return <PrizeView appendType={PRIZE_APPEND_TYPES.TOURNAMENT} value={tournamentName} />
       case PRIZE_TYPES.COMMISSION:
         return <PrizeView appendType={PRIZE_APPEND_TYPES.COMMISSION} value={value} />
       default:
@@ -118,8 +116,8 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowIcon} />
           </View>
           {nextMilestoneData
-            ? Object.keys(nextMilestoneData.prizes).map((prize, index) => (
-                <View key={`prize-view-${prize}-${index}`}>{getPrizeView(prize, nextMilestoneData.prizes[prize])}</View>
+            ? nextMilestoneData.prizes.map((prize, index) => (
+                <View key={`prize-view-${prize}-${index}`}>{getPrizeView(prize)}</View>
             ))
             : null}
         </CustomImageBackground>

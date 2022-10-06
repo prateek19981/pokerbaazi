@@ -143,7 +143,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onThemeSettingsPress = () => {
     hide()
     const themeConfig = {
-      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId,
+      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState.isAllInFold && !gameState.isZoomGame,
       cardEnabled: true,
       cardBackEnabled: true,
     }
@@ -359,7 +359,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     const sitOut = !gameState?.sitOutNextHand
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     const table = activeTable.newGameEngine ? activeTable : activeTable.c
-    table.userSitOut(sitOut, gameState?.isZoomGame ? 2 : 1)
+    table.userSitOut(sitOut, activeTable.newGameEngine ? 2 : 1)
   }
 
   useEffect(() => {

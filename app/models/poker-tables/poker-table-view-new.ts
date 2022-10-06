@@ -81,16 +81,6 @@ const pokerTableGameState = (self) => ({
   replacingTableData: null
 })
 
-const pokerTableLeaderboard = () => ({
-  leaderboardData: {
-    userRank: 0,
-    paidPlaces: 0,
-    promotionName: '',
-    leaderboardId: 0,
-    groupId: 1
-  }
-})
-
 const pokerTableModelHooks = (self) => ({
   afterAttach: () => {
     if (self.isDummy) {
@@ -588,7 +578,7 @@ const pokerTableModelHooks = (self) => ({
 
       }
       self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-      self.setShiftingTable(true)
+      self.lobbyId === LOBBY_ID.ZOOM_GAME && self.setShiftingTable(true)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
 
@@ -612,24 +602,6 @@ const pokerTableModelHooks = (self) => ({
     } catch (e) {
       Logger.error(e, 'connect')
     }
-
-    // try {
-    //   Logger.log('POKER_TABLE_VIEW_NEW - CONNECTED', { joinRoom })
-    //   if (!self.connector.isLoginInProgress) {
-    //     if (self.connector.connected && self.connector.sfs?.isConnected) {
-    //       self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
-    //       self.setConnectStatus(CONNECT_STATUS.CONNECTED)
-    //       if (joinRoom) {
-    //         yield self.connector.joinRoomRequest(self.roomId)
-    //       }
-    //     } else {
-    //       self.connector.initSFS()
-    //     }
-    //   }
-    //
-    // } catch (e) {
-    //   Logger.error(e, 'connect')
-    // }
   }),
 
   initialize: flow(function* () {
@@ -812,12 +784,6 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
-  setLeaderboardData(value:any) {
-    if (value) self.leaderboardData = {
-      ...self.leaderboardData,
-      ...value
-    }
-  },
 })
 
 const pokerTableEventActions = (self) => ({
@@ -1021,6 +987,10 @@ const pokerTableViews = (self) => ({
 
   get isZoom() {
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
+  },
+
+  get configId() {
+    return self.room?.roomProperties?.configId
   }
 })
 
@@ -1032,7 +1002,6 @@ export const PokerTableViewNewModel = types
   .volatile(pokerTableInstances)
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
-  .volatile(pokerTableLeaderboard)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
   .actions(pokerTableEventActions)

@@ -74,13 +74,13 @@ const execCommand = function(command) {
 }
 
 async function updateAndroidBuildVersionCode(newVersion) {
-  const versionCodeString = await execCommand(`grep -n "versionCode.toInteger()"  ${buildGradleFile}`)
+  const versionCodeString = await execCommand(`grep -n 'versionCode.toInteger()'  ${buildGradleFile}`)
   const currentVersionCode = +versionCodeString.split(':').reverse()[0]
   await execCommand(`sed -i '' -e 's/versionCode.toInteger() : ${currentVersionCode}/versionCode.toInteger() : ${currentVersionCode + 1}/g' ${buildGradleFile}`)
 
-  const versionNameString = await execCommand(`grep -n "project.hasProperty('versionName') ? versionName"  ${buildGradleFile}`)
+  const versionNameString = await execCommand(`grep -n 'project.hasProperty('versionName') ? versionName'  ${buildGradleFile}`)
   const currentVersionName = versionNameString.split(':').reverse()[0].trim()
-  await execCommand(`sed -i '' -e 's/${currentVersionName}/"${newVersion}"/g' ${buildGradleFile}`)
+  await execCommand(`sed -i '' -e 's/${currentVersionName}/'${newVersion}'/g' ${buildGradleFile}`)
 }
 
 function welcomeUser() {
@@ -227,7 +227,7 @@ async function saveChanges() {
 
     packageFileJson.version = deployedVersion
     packageLockJson.version = deployedVersion
-    packageLockJson.packages[""].version = deployedVersion
+    packageLockJson.packages[''].version = deployedVersion
 
     if(!isHard){
       deployJson.hardMandatory[config.type] = deployBoth
@@ -255,8 +255,8 @@ async function saveChanges() {
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
     process.stdout.write(chalk.bold('  Working, please wait '))
-    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}" "${deployFile}" "${deployScript}" "${buildGradleFile}"`)
-    await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`)
+    await execCommand(`git add '${historyFile}' '${packageFile}' '${packageLock}' '${deployFile}' '${deployScript}' '${buildGradleFile}'`)
+    await execCommand(`git commit --no-verify -m '${COMMIT_MSG.replace('$VERSION$', deployedVersion)}'`)
     if (isRelease) {
       await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
       await execCommand(`git push origin ${deployedVersion}`)

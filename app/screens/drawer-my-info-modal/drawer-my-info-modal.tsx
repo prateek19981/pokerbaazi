@@ -3,11 +3,12 @@ import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomButton, CustomTouchableOpacity, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomPressable, CustomText, CustomTouchableOpacity, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './drawer-my-info-modal.styles'
+import { Device } from '@utils'
 
 export interface DrawerMyInfoModalProps {
   route?: any
@@ -52,18 +53,17 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   ), [])
 
   const Footer = useCallback(() => {
+    const disabled = currentSelectedIcon === authDetails.avatarImage
     return (
       <CardView style={styles.Footer}>
-        <CustomButton
-          title="APPLY"
-          type="solid"
-          disabled={currentSelectedIcon === authDetails.avatarImage}
-          containerStyle={styles.ButtonContainer}
-          disabledContainerStyle={styles.DisabledButtonContainer}
-          titleStyle={styles.ButtonText}
-          disabledTitleStyle={styles.DisabledButtonText}
+        <CustomPressable
+          disabled={disabled}
+          animated={true}
+          style={disabled ? [styles.ButtonContainer, styles.DisabledButtonContainer] : styles.ButtonContainer}
           onPress={updateIcon}
-        />
+        >
+          <CustomText style={styles.ButtonText}>Change Avatar</CustomText>
+        </CustomPressable>
       </CardView>
     )
   }, [currentSelectedIcon, isDark])
@@ -72,14 +72,16 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
     return (
       <>
         <View style={styles.Overlay}/>
-        <Icon name={'tick'} size={50} style={styles.TickIcon}/>
+        <View style={styles.OverlayView}>
+          <Icon name={'tick'} size={22} style={styles.TickIcon}/>
+        </View>
       </>
     )
   }, [])
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Select Avatar'} leftComponent={LeftComponent} onBackButtonPress={onBackButtonPress}/>
+      <ScreenHeader isModal={Device.isIOS} title={'Select Avatar'} leftComponent={LeftComponent} onBackButtonPress={onBackButtonPress}/>
       {isUpdatingProfileDetails ? (<LoadProgress visible={true} absoluteCenter={true}/>) : null}
       <ScrollView contentContainerStyle={styles.IconContainer}>
         {availableIcons.map((icon) => (

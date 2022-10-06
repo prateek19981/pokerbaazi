@@ -31,6 +31,7 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
   const gradient = [colors.palette.lighterGrey, colors.palette.offWhite]
 
   const { claimDate, coins, commission, hands, targetName, rcb, rcc, tournament, tournamentStartDate } = props
+  const coinsSubheading = hands ? (coins ? `${convertNumberToCommasKLC(coins)} coins + ${hands} Hands` : `${hands} Hands`) : `${convertNumberToCommasKLC(coins)} coins`
 
   const renderPopUp = () => {
     return <View style={styles.PopUpContainer}>
@@ -71,7 +72,7 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
     <View style={styles.Container}>
     <View style={styles.LeftContainer}>
       <CustomText style={styles.Heading} numberOfLines={1}>{targetName}</CustomText>
-      <CustomText style={styles.Subheading}>{convertNumberToCommasKLC(coins)} coins + {hands} Hands</CustomText>
+      <CustomText style={styles.Subheading}>{coinsSubheading}</CustomText>
       <CustomText style={styles.Date}>{formatDate(claimDate, DATE_FORMAT.Do_MMM + ' ' + DATE_FORMAT.YYYY)}</CustomText>
     </View>
     <View style={{ ...styles.RightContainer, ...styling }}>

@@ -20,9 +20,10 @@ export const RecentWinnings = observer((props:RecentWinningsProps) => {
   const navigation = useNavigation()
   const store = useStores()
   const { title, promotionType } = props
-  const { recentWinnings } = store.LeaderboardStore.selectedCashPromotion || {}
 
-  const handleButtonClick = () => navigation.navigate('CompleteLeaderboardListing')
+  const { recentWinnings } = store.LeaderboardStore.cashLeaderboardData.find(leaderboard => leaderboard.promotionType === promotionType) || {}
+
+  const handleButtonClick = () => navigation.navigate('CompleteLeaderboardListing', { promotionType })
 
   const onNoWinningsPress = () => navigation.navigate('HomeCashGames', {
     gameListType: GAME_LIST_TYPE.CASH_GAME,

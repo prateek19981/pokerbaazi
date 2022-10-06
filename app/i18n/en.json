@@ -332,6 +332,8 @@
     "somethingWentWrong": "Something went wrong. Please try again",
     "noInternetAvailable": "Something went wrong. Please check your network connection and try again",
     "noGamesAvailable": "No tables match your filter criteria. Please change filters and try again",
+    "noAllinFoldAvailableHeading": "No All-in or Fold available",
+    "noAllinFoldAvailableText": "Please change filters",
     "noPrivateTablesHeading": "You haven't created/joined any private table",
     "noPrivateTablesAvailable": "You can create your own private table and invite your friends to play with you",
     "noRegisteredTournamentsAvailableText": "You can play from a wide range of tournaments",
@@ -908,6 +910,7 @@
     "commission": "Comission",
     "totalPrizeClaimed": "Total Prize claimed",
     "totalCoinsSpent": "Total coins spent",
+    "priceWon": "PRICE WON",
     "prizeTypes": {
       "rcc": "real cash commission",
       "rcb": "real cash bonus",

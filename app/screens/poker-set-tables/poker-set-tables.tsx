@@ -39,7 +39,7 @@ export const PokerSetTables = observer(() => {
           translate(`sitAndGo.sitAndGoStarting`),
           translate(`sitAndGo.couldNotStartSitAndGo`),
         )
-      } else {
+      } else if (table.isTourney) {
         Alert.alert(
           translate(`tableTourneyMessages.tournamentStarting`),
           translate(`tableTourneyMessages.couldNotStartTourney`),

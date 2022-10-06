@@ -6,10 +6,11 @@ import { useStores } from '@models'
 import { Dialog } from './component/dialog/dialog'
 import { Snackbar } from './component/snackbar/snackbar'
 import { DialogWithView } from './component/dialog-with-view/dialog-with-view'
+import { Notification } from './component/notification/notification'
 
 export const Toaster: FunctionComponent = observer(() => {
   const store = useStores()
-  const { snackbars, dialogs, dialogsWithView } = store.ToasterStore
+  const { snackbars, dialogs, dialogsWithView, notifications } = store.ToasterStore
   return (
     <>
       {snackbars.map(t => (
@@ -20,6 +21,9 @@ export const Toaster: FunctionComponent = observer(() => {
       ))}
       {dialogsWithView.map(d => (
         <DialogWithView key={d.id} remove={() => store.ToasterStore.removeDialogWithView(d.id)} {...d}/>
+      ))}
+      {notifications.map(notif => (
+        <Notification key={notif.messageId} data={notif.data} title={notif.title} body={notif.body} duration={notif.duration} remove={() => store.ToasterStore.removeNotification(notif.messageId)} />
       ))}
     </>
   )

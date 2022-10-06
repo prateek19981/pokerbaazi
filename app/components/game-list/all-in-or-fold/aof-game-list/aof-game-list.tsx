@@ -32,7 +32,7 @@ const GameListComponent: React.FunctionComponent<AofGameListProps> = (props) => 
     ({ item }) => {
       return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onItemLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     },
-    [onItemPress, openTablesConfigIds],
+    [onItemPress, openTablesConfigIds.length],
   )
 
   return (
@@ -57,7 +57,9 @@ const GameListComponent: React.FunctionComponent<AofGameListProps> = (props) => 
           onRefresh={onRefresh}
           ListEmptyComponent={
             <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noGamesAvailable`)}
+              style={styles.ErrorLottie}
+              title={translate(`emptyStateMessages.noAllinFoldAvailableHeading`)}
+              detail={translate(`emptyStateMessages.noAllinFoldAvailableText`)}
               lottieSource={images['image_no_results']}
               isLottie={false}
               isImage={true}

@@ -19,24 +19,37 @@ export class GetRecentClaims implements BaseApiHandler {
     const { list = [], total_records: totalRecords } = response.data
 
     const claimsList = []
+
     list.forEach((claim) => {
       const {
         hands = 0,
         coins = 0,
         target_name: targetName = '',
-        prizes = {},
+        claim_date: claimDate,
+        prizes = []
       } = claim
-      const { commission, claim_date: claimDate, tournament, tournament_start_date: tournamentStartDate, rcb, rcc } = prizes
       const claimItem = {
         targetName,
         hands,
         coins,
         claimDate,
-        commission: commission || null,
-        tournament: tournament || null,
-        tournamentStartDate: tournamentStartDate || null,
-        rcb: rcb || null,
-        rcc: rcc || null
+        commission: null,
+        tournament: null,
+        tournamentStartDate: null,
+        rcb: null,
+        rcc: null
+      }
+
+      if(prizes?.length) {
+        prizes.forEach(item => {
+          claimItem[item.type] = item.value || null
+          if(item?.tournament_start_date){
+            claimItem.tournamentStartDate = item.tournament_start_date
+          }
+          if(item?.tournament_name){
+            claimItem.tournament = item.tournament_name
+          }
+        })
       }
       claimsList.push(claimItem)
     })

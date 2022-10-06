@@ -550,7 +550,6 @@ function getRemoveChipsData(this:RoomHandler, params) {
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   Logger.log('Table Init')
-  Logger.log(joinRoomQueue, 'JoinRoomQueue', this.room.name)
   joinRoomQueue.roomJoinAcknowledgement(this.room.name)
   try {
     const gameState: any = { }
@@ -674,7 +673,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
-    gameState.tableThemeId = isZoomGame && 'Zoom'
     gameState.gameMaxBuyIn = gameMaxBuyIn
     gameState.gameMinBuyIn = gameMinBuyIn
 

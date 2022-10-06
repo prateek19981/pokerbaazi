@@ -23,7 +23,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
 
   const [isLoading, setIsLoading] = useState(true)
 
-  const { cashData } = store.LeaderboardStore
+  const { cashLeaderboardData } = store.LeaderboardStore
   const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
   useEffect(() => {
@@ -38,14 +38,8 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
     <CardView
       style={styles.CardContainer}
       isTouchable={true}
-      onPress={() => {
-        store.LeaderboardStore.updateCashPromotion(item)
-        store.LeaderboardStore.updateCashListData(item.leaderboardGroup)
-        navigation.navigate('CashLeaderboardListing', {
-          title: item.promotionName,
-          promotionType: item.promotionType,
-        })
-      }}
+      onPress={() => navigation.navigate('CashLeaderboardListing', { title: item.promotionName, promotionType: item.promotionType })
+    }
     >
       <View style={styles.Row}>
         <CustomImage source={{ uri: item.promotionIcon }} resizeMode={'contain'} style={styles.PromotionIcon} />
@@ -86,7 +80,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
             <View style={styles.DailyWinningWidgetContainer}>
               <LeaderboardDailyWinnings type={'leaderboard'}/>
             </View>
-            <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
+            <FlatList data={cashLeaderboardData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
             <FloatingRedirection type={'cash'}/>
           </>
         )}
