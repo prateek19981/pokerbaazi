@@ -23,7 +23,7 @@ export class GetUserTargetSummary implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data } = response
-    
+
     const tempData = {
         activeTargets: data.active_targets.map( (target) => {
             return{
@@ -36,7 +36,14 @@ export class GetUserTargetSummary implements BaseApiHandler {
                     return {
                         milestoneId: milestone.milestone_id,
                         coins: milestone.coins,
-                        prizes : {...milestone.prizes}
+                        prizes : milestone.prizes.map(item => {
+                          return {
+                            type: item.type,
+                            value: item.value,
+                            tournamentName: item.tournament_name,
+                            startDate: item.start_date
+                          }
+                        })
                     }
                 })
             }

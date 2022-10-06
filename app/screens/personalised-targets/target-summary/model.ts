@@ -1,14 +1,21 @@
 export type MilestoneType = {
     coins: number,
     milestoneId: number
-    prizes: MilestonePrizesType
+    prizes: Array<MilestonePrizesType>
 }
 
 export type MilestonePrizesType = {
-    rcb?: number
-    tournament?: string
-    rcc?: number
-    commission?: number
+    type: PRIZE_TYPES
+    value: string
+    tournamentName?: string
+    startDate?: string
+}
+
+export enum PRIZE_TYPES {
+    RCB = 'rcb',
+    RCC = 'rcc',
+    TOURNAMENT = 'tournament',
+    COMMISSION = 'commission'
 }
 
 export type ActiveTargetDataType = {

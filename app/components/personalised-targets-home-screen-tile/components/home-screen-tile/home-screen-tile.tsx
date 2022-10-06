@@ -48,20 +48,21 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
       const percentage = coins ? (100 * totalEligibleCoins) / coins : 0
       tempMilestoneProgress = percentage >= 100 ? 100 : percentage
       tempCoinsLeftToEarn = coins - totalEligibleCoins
-      tempPrizes = prizes['type'] ? [prizes] : Object.entries(prizes).map(([key, value]) => ({ type: key, value }))
+      tempPrizes = prizes
     }
     const tempPercentageCompleted = tempMilestoneProgress < 100 ? tempMilestoneProgress : 100
     setPercentageCompleted(fixedToDecimal(tempPercentageCompleted, 2, true))
     setCoinsToEarn(tempCoinsLeftToEarn)
     setPrizeList(tempPrizes)
     setExpiresOn(tempExpiry)
-  }  
+  }
 
   useEffect(() => {
     if (totalCoinsConsumed >= 0 && totalCoinsEarned >= 0) {
       getHomeTileData()
     }
   }, [targetData])
+
 
   const renderItem = ({ item }) => {
     switch (item.type) {
@@ -71,7 +72,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
             <CustomImage source={images['image_prize_ticket_icon']} style={styles.TargetIconContainer} resizeMode={'cover'}
             />
             <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`ticket: `}
-              <CustomText style={styles.TargetText}>{`${item.value}`}</CustomText>
+              <CustomText style={styles.TargetText}>{`${item.tournament_name}`}</CustomText>
             </CustomText>
           </View>
         )
