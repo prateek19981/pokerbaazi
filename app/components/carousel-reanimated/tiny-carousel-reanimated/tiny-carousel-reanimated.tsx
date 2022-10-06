@@ -33,9 +33,9 @@ const LEADERBOARD_TYPE = [
 ]
 
 const LeaderboardView = (props: any) => {
-  const { styles, itemType } = props
+  const { styles, itemType, itemHeight } = props
   return (
-    <View style={styles.LeaderboardView}>
+    <View style={[styles.LeaderboardView, { height: itemHeight }]}>
       <LeaderboardDailyWinningsCashList leaderboardType={itemType}/>
     </View>
   )
@@ -59,7 +59,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
 
   const {
     tournamentBanners,
-    height = 70,
+    height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
     from = "",
@@ -69,6 +69,8 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     loop = true,
     scrollAnimationDuration = 500,
   } = props
+
+  const itemHeight = height || (width / 5)
 
   let banners = tournamentBanners
   const { leaderboardConfig } = store.AppStaticConfigStore
@@ -97,10 +99,10 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     }
 
     if (LEADERBOARD_TYPE.includes(item?.itemType)) {
-      return <LeaderboardView styles={styles} itemType={item?.itemType}/>
+      return <LeaderboardView styles={styles} itemType={item?.itemType} itemHeight={itemHeight} />
     }
 
-    return <Banner styles={styles} onItemPress={onItemPress} imageUri={item?.imageUri} height={height} width={width} />
+    return <Banner styles={styles} onItemPress={onItemPress} imageUri={item?.imageUri} height={itemHeight} width={width} />
   }).current
 
   if (banners?.length) {
@@ -109,7 +111,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
         <ReanimatedCarousel
           loop={loop}
           width={Device.screenWidth}
-          height={height + 20}
+          height={itemHeight + 20}
           autoPlay={autoplay}
           data={banners}
           scrollAnimationDuration={scrollAnimationDuration}

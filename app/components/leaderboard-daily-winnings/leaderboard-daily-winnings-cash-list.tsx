@@ -109,7 +109,7 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
   )
 
   return (
-    <CustomPressable pressInScale={0.97} style={styles.Container} onPress={onContainerPress} animated={true} cardView={true}>
+    <CustomPressable pressInScale={0.97} style={styles.Container} onPress={onContainerPress} animated={true} cardView={false}>
         <ImageBackground
           source={leaderboardInfo[leaderboardType].imageSource}
           style={styles.ImageBgStyle}
