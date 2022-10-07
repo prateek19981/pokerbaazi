@@ -97,7 +97,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                 <CustomText style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</CustomText>
                 <View style={styles.TargetCoinContainer}>
                   <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
-                  <AnimatedNumber value={eligibleCoins} height={38} numberStyle={styles.TargetText} />
+                  <AnimatedNumber value={addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))} height={38} numberStyle={styles.TargetText} />
                 </View>
                 <View style={styles.ClaimContainer}>
                   <View style={styles.PrizeContainer}>

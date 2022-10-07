@@ -54,7 +54,8 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
       tempPrizes = prizes
     }
     const tempPercentageCompleted = tempMilestoneProgress < 100 ? tempMilestoneProgress : 100
-    setPercentageCompleted(fixedToDecimal(tempPercentageCompleted, 2, true))
+    const progressPercentage = tempPercentageCompleted >= 0 ? tempPercentageCompleted : 0
+    setPercentageCompleted(fixedToDecimal(progressPercentage, 2, true))
     setCoinsToEarn(tempCoinsLeftToEarn)
     setPrizeList(tempPrizes)
     setExpiresOn(tempExpiry)

@@ -30,8 +30,8 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
 
   useEffect(() => {
     Animated.timing(animatedHeight, {
-      toValue:  progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight + 15 : 0,
-      duration: 5000,
+      toValue:  progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight + 5 : 0,
+      duration: 500,
       easing: Easing.linear,
       useNativeDriver: false
     }).start(() => {      
@@ -41,8 +41,8 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
     })
 
     Animated.timing(animatedProgressIndicatorTop, {
-      toValue:  progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight + 10 : 0,
-      duration: 5000,
+      toValue:  progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight : 0,
+      duration: 500,
       easing: Easing.linear,
       useNativeDriver: false
     }).start()
