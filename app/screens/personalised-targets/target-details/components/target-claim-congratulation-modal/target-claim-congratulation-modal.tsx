@@ -23,7 +23,7 @@ export interface TargetClaimCongratulationModalProps {}
 export const TargetClaimCongratulationModal = observer((props: TargetClaimCongratulationModalProps) => {
   const store = useStores()
   const circularProgressRef = useRef(null)
-  const circularTimer = useRef({value: 10})
+  const circularTimer = useRef({value: 3})
 
   const { milestoneDetails, milestoneClaimId, isRewardClaimedModalVisible } = store.PersonalisedTargetStore
 
@@ -37,7 +37,7 @@ export const TargetClaimCongratulationModal = observer((props: TargetClaimCongra
   useEffect(() => {
     const timeout = setTimeout(() => {
       store.PersonalisedTargetStore.updateRewardClaimedModal(false)
-    }, 10000)
+    }, 3000)
     const timer = setInterval(() => {
       if(circularTimer.current.value > 0) {
         const value = circularTimer.current.value - 1
@@ -53,7 +53,7 @@ export const TargetClaimCongratulationModal = observer((props: TargetClaimCongra
 
   const setCountDown = useRef((value) => {
     circularTimer.current.value = value 
-    circularProgressRef.current?.animate((100 * value) / 9 , 500)
+    circularProgressRef.current?.animate((100 * value) / 3 , 500)
   }).current
 
   const renderCircularProgressCap = useRef(() => (
@@ -144,7 +144,7 @@ export const TargetClaimCongratulationModal = observer((props: TargetClaimCongra
           style={styles.CircularProgress}
           size={24}
           width={2}
-          value={10}
+          value={3}
           tintColor={colors.palette.greyA4A}
           backgroundColor={colors.palette.white}
           renderCap={renderCircularProgressCap}

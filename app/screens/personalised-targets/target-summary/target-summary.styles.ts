@@ -100,7 +100,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ClaimItemContainer: {
     minHeight: 77,
     alignItems: 'center',
-    paddingTop: 15,
     borderColor: colors.palette.grey,
   },
 })

@@ -50,6 +50,11 @@ export const coreEnv = {
     configFileName: 'miniBanner.json?V=10',
     timeout: 5000,
   },
+  APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
+    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',
+    configFileName: 'mSite.json',
+    timeout: 5000,
+  },
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/v2/',
     configFileName: 'app-static-config.json',
@@ -113,4 +118,5 @@ export const coreEnv = {
     APP_KEY: 'R5kOxbd782c496edb4d538c4ef8649782a8bf',
     APP_LINKS: 'https://si04d92a2c39424f1ba31151fd7c055ea7.truecallerdevs.com'
   }
+
 }
