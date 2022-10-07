@@ -65,7 +65,7 @@ const badges = [
   { value: StatusLabelsType.Straddle, title: 'Straddle', style: Object.assign({}, styles.Badge, styles.BadgeStraddle, styles.FontMiddle), },
   { value: StatusLabelsType.SB, title: 'SB', style: Object.assign({}, styles.Badge, styles.BadgeSB, styles.FontMiddle), },
   { value: StatusLabelsType.BB, title: 'BB', style: Object.assign({}, styles.Badge, styles.BadgeBB, styles.FontMiddle), },
-  { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.Badge, styles.BadgeMuck, styles.FontLarge), },
+  { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.Badge, styles.BadgeMuck, styles.FontMiddle), },
   { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', style: Object.assign({}, styles.Badge, styles.BadgeWaitingForBlinds, styles.FontSmall), },
   { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', style: Object.assign({}, styles.Badge, styles.BadgeWaitingForRebuy, styles.FontSmall), },
   { value: StatusLabelsType.ExtraTime, title: 'Extra Time', style: Object.assign({}, styles.Badge, styles.BadgeExtraTime, styles.FontSmall), },
