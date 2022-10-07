@@ -305,7 +305,7 @@ export interface BlockBankChipsRef {
     amounts: { potsRit: Array<number | string>; pots: Array<number | string> },
     normalize: (value: string | number) => string
   ) => Promise<void>
-  updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => void
+  updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => Promise<void>
   reset: (animate: boolean) => Promise<void>
   isWait: () => Promise<void>
 }
@@ -454,7 +454,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         }, [])
       )
 
-      Promise.all(chips.map(async ({ seatId }) => {
+      await Promise.all(chips.map(async ({ seatId }) => {
         const chip = winChips[Number(seatId)]
         const point = points.seats[Number(seatId)]
         const coords = getPointCoordinates(
@@ -480,7 +480,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
       const total = sum(amounts)
 
-      potChips.forEach(async (chip, chipId) => {
+      await Promise.all(potChips.map(async (chip, chipId) => {
         const isRowFirst = chip.row === 0
         let amount = isRowFirst ? total[chip.section][chip.column] : amounts[chipId]
 
@@ -560,12 +560,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           await chip.setPosition(position, animationConfig)
         }
-      })
+      }))
     },
 
-    updateTotalPotAmount: (animate, amount, hidePot) => {
+    updateTotalPotAmount: async (animate, amount, hidePot) => {
       if (!amount) return null
-      setTotalPotAmount(amount, hidePot, animate)
+      await setTotalPotAmount(amount, hidePot, animate)
     },
 
     collectChips: async (animate = true, chips = []) => {

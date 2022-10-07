@@ -295,6 +295,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
     if (!table.isAlive) return
 
+    const onCatch = (err) => console.log(`Error in use game events roomId: ${table.roomId}`, event, params, err)
+
     try {
 
       const theme = store.PokerTables.pokerTableSettings.currentTheme
@@ -370,7 +372,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
                 statusUpdate(false, user.seatId, user.state),
               ])
             })
-          ])
+          ]).catch(onCatch)
 
           return
         }
@@ -417,7 +419,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           Promise.all([
             // ...blocks.bountyChips?.current?.getAll().map((chip) => chip.hide()) as any,
             ...blocks.player?.current?.getAll().map((player) => player.getBountyChip().hide()) as any
-          ])
+          ]).catch(onCatch)
         }
 
         potsRef.current = [...params.gamePots]
@@ -447,7 +449,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             Promise.all([
               previousPlayer.setVisibility(false, false),
               previousPlayer.getSeat().setVisibility(false, true),
-            ])
+            ]).catch(onCatch)
 
             const player = blocks.player?.current?.getByIndex(currentUserData.seatId)
             player.setUsername(currentUserData.username)
@@ -458,7 +460,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               player.getSeat().setVisibility(false, false),
               player.setVisibility(false, true),
               statusUpdate(false, currentUserData.seatId, currentUserData.state),
-            ])
+            ]).catch(onCatch)
           }
 
           const _seats = seats.filter(user => user.seatId !== params.userSeatId)
@@ -481,7 +483,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               player.setVisibility(false, true),
               statusUpdate(false, user.seatId, user.state),
             ])
-          }))
+          })).catch(onCatch)
 
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
@@ -515,7 +517,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
                 ])
               }
             })
-          )
+          ).catch(onCatch)
 
           Promise.all(
             seats.map(user => {
@@ -530,7 +532,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
                 statusUpdate(false, user.seatId, user.state),
               ])
             })
-          )
+          ).catch(onCatch)
         }
 
         const openCards = params.openCards.map(normalizeCard)
@@ -539,8 +541,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           .map((seat: any) => ({ seatId: seat.seatId, cards: seat.cards.map(normalizeCard) }))
 
         ;(async () => {
-          await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId)
-          await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId)
+          try {
+            await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId)
+            await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId)
+          } catch (err) {
+            onCatch(err)
+          }
         })()
 
         Promise.all([
@@ -549,13 +555,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           blocks.bankChips?.current?.updateTotalPotAmount(false, totalPotAmount, hideTotalPot),
           blocks.bankChips?.current?.updatePotsAmounts(false, { pots, potsRit }),
           blocks.userChips?.current?.betChips(false, userChips),
-        ])
+        ]).catch(onCatch)
 
         if (params.dealSeatId > -1) {
           blocks.dealer?.current?.getByIndex().show(false, params.dealSeatId)
         }
 
-        blocks.details?.current?.setData(params)
+        blocks.details?.current?.setData(params).catch(onCatch)
 
         table.getPlayerStats(gameState?.isTourney, params.userSeats.map(user => user.userId))
 
@@ -589,7 +595,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               status.resetBlackout(shouldAnimateOnReset),
             ])
           }))
-        ])
+        ]).catch(onCatch)
 
         // blocks.player?.current?.clean(false, false, true)
         // blocks.handStrength?.current?.hide()
@@ -611,7 +617,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
                 player.getSeat().setVisibility(false, true)
               ])
             })
-          )
+          ).catch(onCatch)
           table?.setTableClosed(true)
           modals.tourneyMessage?.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
           sharedComponents.tabs?.current?.hideTabCards(table.tableIndex, null)
@@ -621,8 +627,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           modals.zoomBuyIn?.current?.hide()
           modals.findingOpponents?.current?.hide()
           // blocks.timing?.current?.hideExtraTimer()
-          blocks.timeExtra?.current?.hide(false)
-          blocks.dealer?.current?.getByIndex().hide(false)
+          blocks.timeExtra?.current?.hide(false).catch(onCatch)
+          blocks.dealer?.current?.getByIndex().hide(false).catch(onCatch)
         }
       } else if (event === 'table-spinner-timing-show') {
         if (params.spinnerInfo.timerTime === 0) return
@@ -651,19 +657,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               blocks.timeExtra?.current?.tick(currentTime)
 
           }
-        )
+        ).catch(onCatch)
 
       } else if (event === 'table-spinner-timing-hide') {
-        blocks.timing?.current?.getByIndex().hide()
+        blocks.timing?.current?.getByIndex().hide().catch(onCatch)
       } else if (event === 'table-spinner-timing-stop') {
         const timing = points.timings.find(point => point.seatId === params.seatI)
         if (timing) {
-          blocks.timing?.current?.getByIndex().hide()
+          blocks.timing?.current?.getByIndex().hide().catch(onCatch)
         }
       } else if (event === 'table-dealer-show') {
-        blocks.dealer?.current?.getByIndex().show(shouldAnimate, params.dealSeatId)
+        blocks.dealer?.current?.getByIndex().show(shouldAnimate, params.dealSeatId).catch(onCatch)
       } else if (event === 'table-dealer-hide') {
-        blocks.dealer?.current?.getByIndex().hide(shouldAnimate)
+        blocks.dealer?.current?.getByIndex().hide(shouldAnimate).catch(onCatch)
       } else if (event === 'table-player-show') {
         if (params.userSeated) {
           // blocks.commonValues?.current?.setCurrentUserSeated(true)
@@ -692,7 +698,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setVisibility(shouldAnimate, true),
             statusUpdate(shouldAnimate, joinSeat.seatId, joinSeat.state),
           ])
-        })
+        }).catch(onCatch)
         table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
@@ -725,7 +731,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           player.setVisibility(shouldAnimate, false),
           player.getSeat().setVisibility(shouldAnimate, true),
           winnerIndex !== -1 && blocks.winner?.current?.getByIndex(winnerIndex).hide(shouldAnimate)
-        ])
+        ]).catch(onCatch)
 
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
@@ -746,7 +752,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               statusUpdate(false, user.seatId, user.state),
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
-          })
+          }).catch(onCatch)
         )
       } else if (event === 'table-player-init-clear') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
@@ -772,7 +778,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               return null
             }
           })
-        )
+        ).catch(onCatch)
 
         Promise.all(
           seats.map(async user => {
@@ -787,7 +793,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
           })
-        )
+        ).catch(onCatch)
 
       } else if (event === 'table-player-update') {
         const seats = params.seats.map(user => {
@@ -804,7 +810,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               await statusUpdate(shouldAnimate, user.seatId, user.state)
             }
           })
-        )
+        ).catch(onCatch)
       } else if (event === 'table-zoom-players-show') {
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
@@ -826,7 +832,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           Promise.all([
             previousPlayer.setVisibility(false, false),
             previousPlayer.getSeat().setVisibility(false, true),
-          ])
+          ]).catch(onCatch)
 
           const player = blocks.player?.current?.getByIndex(currentUserData.seatId)
           player.setUsername(currentUserData.username)
@@ -837,7 +843,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setVisibility(false, true),
             statusUpdate(false, currentUserData.seatId, currentUserData.state),
             updateBorder(false, currentUserData.seatId, gameState.userNotes, currentUserData.username, currentUserData.userId),
-          ])
+          ]).catch(onCatch)
         }
 
         const otherUserSeats = seats.filter(user => user.seatId !== params.userSeatId)
@@ -859,7 +865,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               statusUpdate(shouldAnimate, user.seatId, user.state),
               player.setVisibility(shouldAnimate, true),
             ]))
-          })
+          }).catch(onCatch)
         )
 
       } else if (event === 'table-zoom-players-hide') {
@@ -887,7 +893,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               player.getSeat().setVisibility(shouldAnimate, true),
             ])
           })
-        )
+        ).catch(onCatch)
       } else if (event === 'table-player-balance') {
 
         const userChips = params.betChipsInfo.map(user => {
@@ -904,10 +910,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         statusClean(false, true, false)
       } else if (event === 'table-player-extra-timer-show') {
         // blocks.timing?.current?.showExtraTimer(params.availableExtraTime)
-        blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime)
+        blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime).catch(onCatch)
       } else if (event === 'table-player-extra-timer-hide') {
         // blocks.timing?.current?.hideExtraTimer()
-        blocks.timeExtra?.current?.hide(shouldAnimate)
+        blocks.timeExtra?.current?.hide(shouldAnimate).catch(onCatch)
       } else if (event === 'table-player-update-balance') {
         const userChips = params.betChipsInfo.map(betChipUser => {
           const userCurrentBalance = gameState?.userSeats.find(user => user.seatId === betChipUser.seatId)?.stake || 0
@@ -936,23 +942,27 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           return { ...user, amount }
         })
 
-        blocks.userChips?.current?.betChips(shouldAnimate, userChips)
+        blocks.userChips?.current?.betChips(shouldAnimate, userChips).catch(onCatch)
       } else if (event === 'table-move-chips-win-chips') {
         play('chipDistribution').then(() => {});
         (async () => {
-          await blocks.bankChips?.current?.isWait()
-          await Promise.all([
-            blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
-            blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
-            Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId).bump(shouldAnimate)))
-          ])
+          try {
+            await blocks.bankChips?.current?.isWait()
+            await Promise.all([
+              blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
+              blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
+              Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId).bump(shouldAnimate)))
+            ])
+          } catch (err) {
+            onCatch(err)
+          }
         })()
       } else if (event === 'table-move-chips-collect-chips') {
         play('chipCollection').then(() => {})
         Promise.all([
           blocks.userChips?.current?.collectChips(shouldAnimate),
           blocks.bankChips?.current?.collectChips(shouldAnimate, chipsRef.current)
-        ])
+        ]).catch(onCatch)
         chipsRef.current = []
       } else if (event === 'table-move-chips-update-pot-amounts') {
         potsRef.current = params.gamePots ? [...params.gamePots] : []
@@ -960,16 +970,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const pots = params.gamePots ? [...params.gamePots] : []
         const potsRit = params.gamePotsRit ? [...params.gamePotsRit] : []
 
-        blocks.bankChips?.current?.updatePotsAmounts(shouldAnimate, { pots, potsRit }, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney))
+        blocks.bankChips?.current?.updatePotsAmounts(shouldAnimate, { pots, potsRit }, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)).catch(onCatch)
 
       } else if (event === 'table-move-chips-update-total-pot-amount') {
         const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
         const hideTotalPot = params.gameTotalPotAmount === 0
-        blocks.bankChips?.current?.updateTotalPotAmount(shouldAnimate, totalPotAmount, hideTotalPot)
+        blocks.bankChips?.current?.updateTotalPotAmount(shouldAnimate, totalPotAmount, hideTotalPot).catch(onCatch)
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
         // For Voice
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
-        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId).show(shouldAnimate, message)
+        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId).show(shouldAnimate, message).catch(onCatch)
       } else if (event === 'table-emoji-show') {
         if (!shouldAnimate) return null
         if (params.showOnAllPlayers && gameState?.isTourney) {
@@ -977,9 +987,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             gameState?.userSeats?.map(user => {
               return blocks.emoji?.current?.getByIndex(user.seatId).show(params.emojiId, params.emojiSeatId === gameState.userSeatId)
             })
-          )
+          ).catch(onCatch)
         } else {
-          blocks.emoji?.current?.getByIndex(params.emojiSeatId).show(params.emojiId, params.emojiSeatId === gameState.userSeatId)
+          blocks.emoji?.current?.getByIndex(params.emojiSeatId).show(params.emojiId, params.emojiSeatId === gameState.userSeatId).catch(onCatch)
         }
       } else if (event === 'table-winner-show') {
         Promise.all(params.winnerInfo.map(async (winner, winnerIndex) => {
@@ -999,7 +1009,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           }
 
           blocks.winner?.current?.getByIndex(winnerIndex).show(shouldAnimate, winner.seatId, formattedProfit, winner.isWinTheButton)
-        }))
+        })).catch(onCatch)
 
       } else if (event === 'table-deal-cards-open-cards') {
         if (flipCardResp.length !== params.userCards.length) {
@@ -1012,7 +1022,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         Promise.all([
           blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId),
           statusClean(false, false, true)
-        ])
+        ]).catch(onCatch)
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
         const setTableTabCards = () => {
@@ -1026,14 +1036,18 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           .map((seat) => ({ seatId: seat.seatId, cards: seat.cards.map(normalizeCard) }))
 
         ;(async () => {
-          await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId)
-          await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, setTableTabCards)
+          try {
+            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId)
+            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, setTableTabCards)
+          } catch (err) {
+            onCatch(err)
+          }
         })()
 
       } else if (event === 'table-deal-cards-remove-cards') {
-        blocks.dealCards?.current?.removeCards(shouldAnimate, params.seatId)
+        blocks.dealCards?.current?.removeCards(shouldAnimate, params.seatId).catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
-        blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)
+        blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId).catch(onCatch)
       } else if (event === 'table-open-cards-open') {
 
         const numberOfCards = params.openCards.length
@@ -1045,16 +1059,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const displayHandStrength = async () => { // Passing this as a callback so that hand strength will only update after table card animation completes
           if (!table?.newGameEngine) {
             if (params.handStrength) {
-              await blocks.handStrength?.current?.show(shouldAnimate, params.handStrength)
+              await blocks.handStrength?.current?.show(shouldAnimate, params.handStrength).catch(onCatch)
               modals.handStrengthMeter?.current?.update(params.handStrength)
             } else {
-              await blocks.handStrength?.current?.hide(shouldAnimate)
+              await blocks.handStrength?.current?.hide(shouldAnimate).catch(onCatch)
               modals.handStrengthMeter?.current?.reset()
             }
           }
         }
         const openCards = params.openCards.map(normalizeCard)
-        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength)
+        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength).catch(onCatch)
 
       } else if (event === 'table-shift-seats') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
@@ -1062,13 +1076,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // if (shiftSeatId >= 0 && shiftSeatId !== gameState.userSeatId)
         shiftSeats(shouldAnimate, shiftSeatId)
       } else if (event === 'table-player-hand-strength-show') {
-        blocks.handStrength?.current?.show(params.handStrength)
+        blocks.handStrength?.current?.show(params.handStrength).catch(onCatch)
       } else if (event === 'table-player-hand-strength-hide') {
-        blocks.handStrength?.current?.hide(shouldAnimate)
+        blocks.handStrength?.current?.hide(shouldAnimate).catch(onCatch)
       } else if (event === 'table-rit-show') {
-        blocks.rit?.current?.show(shouldAnimate)
+        blocks.rit?.current?.show(shouldAnimate).catch(onCatch)
       } else if (event === 'table-rit-hide') {
-        blocks.rit?.current?.hide(shouldAnimate)
+        blocks.rit?.current?.hide(shouldAnimate).catch(onCatch)
       } else if (event === 'table-win-percentage') {
 
         const winPercentagesInfo = {}
@@ -1104,7 +1118,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               await blocks.dealCards?.current?.showPercentage(shouldAnimate, seatIndex, text, color)
             }
           })
-        )
+        ).catch(onCatch)
         // blocks.dealHandStrength?.current?.showPercentage(true, winPercentagesInfo)
       } else if (event === 'table-top-up-show-status') {
         store.ToasterStore.showSnackbar({
@@ -1155,9 +1169,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             }
             return bountyChip.hide(shouldAnimate)
           })
-        )
+        ).catch(onCatch)
       } else if (event === 'table-bounty-hide-chip') {
-        blocks.player?.current?.getByIndex(params.seatId).getBountyChip().hide(shouldAnimate)
+        blocks.player?.current?.getByIndex(params.seatId).getBountyChip().hide(shouldAnimate).catch(onCatch)
 
       } else if (event === 'table-player-hand-strength-meter-show') {
         if (store.PokerTables.isShowHandStrengthSelected) {
@@ -1291,7 +1305,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.buyIn?.current?.hide()
         modals.commonMessage?.current?.show(params)
       } else if (event === 'table-details-set-data') {
-        blocks.details?.current?.setData(params)
+        blocks.details?.current?.setData(params).catch(onCatch)
       } else if (event === 'table-buy-in-open') {
         modals.buyIn.current.show(gameState, null, true, table.tableIndex)
       } else if (event === 'table-buy-in-hide') {
@@ -1360,9 +1374,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
       } else if (event === 'table-throw-objects-show') {
         if (!shouldAnimate) return null
-        blocks.emoji?.current?.getByIndex(params.fromSeatId).throw(params.toSeatId, params.objectId)
+        blocks.emoji?.current?.getByIndex(params.fromSeatId).throw(params.toSeatId, params.objectId).catch(onCatch)
       } else if (event === 'table-throw-objects-hide') {
-        blocks.emoji?.current?.getByIndex(params.seatId).hide()
+        blocks.emoji?.current?.getByIndex(params.seatId).hide().catch(onCatch)
       } else if (event === 'table-throw-objects-message') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,

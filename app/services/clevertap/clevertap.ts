@@ -37,7 +37,7 @@ export const CleverTapNativeDisplayService = {
         return { error: response?.error, data: '' }
       }
     } catch (error) {
-      return { error: error?.message || '', data: '' }
+      return { error: (error && error?.message) || '', data: '' }
     }
   }
 }
