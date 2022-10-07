@@ -79,13 +79,7 @@ const appStaticActions = self => ({
   fetAppRemotePokerSchoolConfig: flow(function *() {
     try {
       const response = yield Api.getAppRemotePokerSchoolConfig()
-      const data = response.msg
-      if (Object.keys(data).length && data.pokerSchoolAllApps) {
-        self.pokerSchoolIntroConfigData = data.pokerSchoolAllApps[0]
-      } else {
-        self.pokerSchoolIntroConfigData = {}
-      }
-
+      self.pokerSchoolIntroConfigData = response.msg
     }
     catch (error) {
       Sentry.log(`Fetch app remote poker school config: ${error}`)

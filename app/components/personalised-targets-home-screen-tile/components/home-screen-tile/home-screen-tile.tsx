@@ -30,7 +30,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     totalEligibleCoins = 0,
     targetId = 0
   } = targetData
-  
+
   const eligibleCoinsToDisplay = totalEligibleCoins >= 0 ? totalEligibleCoins : 0
 
   const [percentageCompleted, setPercentageCompleted] = useState(0)
@@ -42,9 +42,12 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     navigation.navigate('TargetDetails', { targetId })
   }
   const getHomeTileData = () => {
-    let tempMilestoneProgress = 0; let tempCoinsLeftToEarn = 0; let tempPrizes = []; let tempExpiry = ''
+    let tempMilestoneProgress = 0
+    let tempCoinsLeftToEarn = 0
+    let tempPrizes = []
+
     const expireTime = getCountDownTime(expireOn)
-    tempExpiry = expireTime.includes('s') ? '1m' : expireTime
+    const tempExpiry = expireTime.includes('s') ? '1m' : expireTime
     const getNextMilestoneData = totalEligibleCoins >= 0 && Object.keys(activeMilestone).length ? activeMilestone : milestones[milestones.length - 1]
     if (getNextMilestoneData?.coins >= 0) {
       const { coins = 0, prizes = {} } = getNextMilestoneData
@@ -67,14 +70,12 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     }
   }, [targetData])
 
-
   const renderItem = ({ item }) => {
     switch (item.type) {
       case PRIZE_TYPES.TOURNAMENT:
         return (
           <View style={styles.TargetView}>
-            <CustomImage source={images['image_prize_ticket_icon']} style={styles.TargetIconContainer} resizeMode={'cover'}
-            />
+            <CustomImage source={images['image_prize_ticket_icon']} style={styles.TargetIconContainer} resizeMode={'cover'} />
             <CustomText numberOfLines={1} style={[styles.TargetText, styles.UppercaseStyle]}>{`ticket: `}
               <CustomText style={styles.TargetText}>{`${item.tournament_name}`}</CustomText>
             </CustomText>

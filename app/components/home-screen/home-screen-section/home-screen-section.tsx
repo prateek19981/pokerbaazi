@@ -41,7 +41,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     isHomeScreenLoaded = false,
     showFtdTile = false,
     appLanguage,
-    activeTargets =[]
+    activeTargets = []
   } = props
 
   const { colors, isDark } = useTheme()
@@ -190,9 +190,9 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
             <FTDBonusTileView />
           </Animated.View>
         )
-      
-      case 'PERSONALISED_TARGET_HOME_TILE': 
-        if(activeTargets.length) {
+
+      case 'PERSONALISED_TARGET_HOME_TILE':
+        if (activeTargets.length) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
               <PersonalisedTargetsHomeScreenTile />
