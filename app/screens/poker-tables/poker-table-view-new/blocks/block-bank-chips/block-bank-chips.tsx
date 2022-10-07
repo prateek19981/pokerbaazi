@@ -555,8 +555,15 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           const animationConfig = animate && { duration: DURATION.BANK_CHIPS_UPDATE }
 
+          await chip.setScale(1.20, animationConfig)
+
           chip.setType(type)
           chip.setAmount(amount)
+
+          await Promise.all([
+            chip.setScale(1, animationConfig),
+            chip.setPosition(position, animationConfig)
+          ])
 
           await chip.setPosition(position, animationConfig)
         }

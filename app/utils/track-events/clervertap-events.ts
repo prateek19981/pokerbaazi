@@ -3,6 +3,7 @@ import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { setFireBaseUserProperty, trackCustomEventFirebase } from './firebase-events'
+import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
 export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
   const onBoardData: any = {
@@ -28,7 +29,7 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
     {
       userName: parseString(authDetails.userNickname),
       userId: parseString(authDetails?.userId),
-      timeStamp: Date.now(),
+      timeStamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z)),
       ...deviceParams,
       ...extraParams
     }

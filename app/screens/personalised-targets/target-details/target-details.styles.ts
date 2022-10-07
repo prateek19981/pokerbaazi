@@ -56,21 +56,23 @@ export const styles = StyleSheet.create({
   TargetCoinImage: {
     width: 24,
     height: 24,
+  } as ImageStyle,
+
+  CoinsContainer: {
+    marginLeft: 4,
+    height: 38,
   } as ViewStyle,
 
   TargetText: {
     fontSize: 32,
-    lineHeight: 38.4,
     fontFamily: fonts.semibold,
     color: colors.palette.white,
-    marginLeft: 4,
   } as ViewStyle,
 
   ClaimContainer: {
     marginTop: 15.5,
     flexDirection: 'row',
-    marginHorizontal: 17,
-    paddingHorizontal: 22,
+    marginHorizontal: 25,
   } as ViewStyle,
 
   PrizeContainer: {
@@ -80,14 +82,12 @@ export const styles = StyleSheet.create({
 
   PrizeText: {
     fontSize: 18,
-    lineHeight: 21.6,
     fontFamily: fonts.medium,
     color: colors.palette.white,
   } as ViewStyle,
 
   PrizeClaimTitle: {
     fontSize: 14,
-    lineHeight: 16.8,
     color: colors.palette.greyE9E,
     marginTop: 2,
   } as ViewStyle,
@@ -132,13 +132,13 @@ export const styles = StyleSheet.create({
   TncText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    lineHeight: 16.8,
     color: colors.palette.greyF2,
   } as ViewStyle,
 
   TncIcon: {
     width: 10,
     height: 18,
+    transform: [{ rotate: '180deg' }],
   } as ViewStyle,
 
   ViewDetailsIcon: {
@@ -151,7 +151,6 @@ export const styles = StyleSheet.create({
   ViewDetailsText: {
     fontFamily: fonts.medium,
     fontSize: 12,
-    lineHeight: 16,
     color: colors.palette.white,
   } as ViewStyle,
 
@@ -202,7 +201,7 @@ export const styles = StyleSheet.create({
 
   ArcBg: {
     width: Device.screenWidth,
-    height: (73.4 *  Device.screenHeight) / 100,
+    height: (73.4 * Device.screenHeight) / 100,
     top: -90
   },
   ActiveTargetTagContainer: {

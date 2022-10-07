@@ -99,7 +99,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     show: async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
 
       // Sync with player bump animate
-      const delay = DURATION.BANK_CHIPS_WIN * 0.6
+      const delay = DURATION.WINNER_DELAY
 
       amountValue.value = amount
 

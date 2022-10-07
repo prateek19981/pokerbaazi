@@ -177,7 +177,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
       } else {
-        cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(user.state) || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
+        cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(state) || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
       }
       const userData = getUserData.call(this, user.userName)
 
