@@ -1039,6 +1039,10 @@ export const NewTableAnimationStory = () => {
       await blocks.timing.current?.getByIndex().hide(true)
     }
 
+    const reset = async () => {
+      await blocks.timing.current?.getByIndex().reset(true)
+    }
+
     return (
       <UseCase text={'Should play spinner animation'}>
         <View style={styles.Column}>
@@ -1063,10 +1067,17 @@ export const NewTableAnimationStory = () => {
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Reset"
+            title="Hide"
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             onPress={hide}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="Reset"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={reset}
             containerStyle={styles.ButtonContainer}
           />
         </View>
