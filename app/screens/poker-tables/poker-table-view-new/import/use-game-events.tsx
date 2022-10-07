@@ -1099,7 +1099,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         Promise.all(
           points.seats.map(async (point, seatIndex) => {
             if (winPercentagesInfo[seatIndex]) {
-              const color = Number(maxWinPercentSeatId) === seatIndex
+              const color = (Number(maxWinPercentSeatId) === seatIndex || winPercentagesInfo[seatIndex] >= 50)
               const text = `${winPercentagesInfo[seatIndex]}%`
               await blocks.dealCards?.current?.showPercentage(shouldAnimate, seatIndex, text, color)
             }
