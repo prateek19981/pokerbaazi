@@ -138,6 +138,7 @@ export const styles = StyleSheet.create({
   TncIcon: {
     width: 10,
     height: 18,
+    transform: [{ rotate: '180deg' }],
   } as ViewStyle,
 
   ViewDetailsIcon: {

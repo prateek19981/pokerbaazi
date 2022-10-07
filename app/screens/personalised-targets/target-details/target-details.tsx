@@ -11,6 +11,7 @@ import { translate } from '@translate'
 import { TargetProgressBar } from './components/target-progress-bar/target-progress-bar'
 import { TargetMilestone } from './components/target-milestone/target-milestone'
 import { TargetClaimModal } from './components/target-claim-modal/target-claim-modal'
+import { EligibilityCriteriaModal } from './components/eligibility-criteria-modal'
 
 import { styles } from './target-details.styles'
 import { TargetClaimCongratulationModal } from './components/target-claim-congratulation-modal/target-claim-congratulation-modal'
@@ -42,7 +43,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     milestoneDetails = [],
     isTargetClaimModalVisible,
     isRewardClaimedModalVisible,
-    isClaimTrigerred
+    isClaimTriggered
   } = store.PersonalisedTargetStore
   const {
     toDate = '',
@@ -60,6 +61,10 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
 
   const claimMilestone = (milestoneId: number) => {
     store.PersonalisedTargetStore.claimTargetMilestone(milestoneId, targetId)
+  }
+
+  const renderModal = () => {
+    store.PersonalisedTargetStore.setShowEligibilityModal(true)
   }
 
   useEffect(() => {
@@ -122,7 +127,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                       lastMilestoneHeight={lastMilestoneHeight}
                       eligibleCoins={eligibleCoins}
                       lastMilestone={milestoneDetails?.[milestoneDetails.length - 1] || {}}
-                      isClaimTrigerred={isClaimTrigerred}
+                      isClaimTriggered={isClaimTriggered}
                     />
                   </View>
                   <View style={styles.MilestoneContainer}>
@@ -141,8 +146,8 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                   </CustomTouchableOpacity>
                 </View>
               </ScrollView>
-              <CustomTouchableOpacity onPress={null} style={styles.TermsConditionsContainer}>
-                <CustomText style={styles.TncText}>{translate('auth.termsAndCondition')}</CustomText>
+              <CustomTouchableOpacity onPress={renderModal} style={styles.TermsConditionsContainer}>
+                <CustomText style={styles.TncText}>{translate('personalisedTarget.eligibilityCriteria')}</CustomText>
                 <CustomImage resizeMode={'contain'} source={images.thin_arrow_down} style={styles.TncIcon} />
               </CustomTouchableOpacity>
             </CustomImageBackground>
@@ -150,6 +155,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
         </>
       }
       {isTargetClaimModalVisible && <TargetClaimModal onConfirm={claimMilestone} />}
+      {<EligibilityCriteriaModal targetData={targetDetails}/>}
       {isRewardClaimedModalVisible && <TargetClaimCongratulationModal />}
     </CustomImageBackground>
   )
