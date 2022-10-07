@@ -75,6 +75,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     paddingTop: 14,
+    paddingBottom: 14
   } as ViewStyle,
 
   LeftContainer: {
