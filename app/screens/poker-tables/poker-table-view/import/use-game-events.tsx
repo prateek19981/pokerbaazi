@@ -260,6 +260,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         !gameState?.isZoomGame && blocks.timing.current?.hideExtraTimer()
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
+        table?.newGameEngine && blocks.dealer.current?.hide(null)
 
         if (prvHandId) gameState.setState({ lastGameResetHandId: prvHandId })
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event

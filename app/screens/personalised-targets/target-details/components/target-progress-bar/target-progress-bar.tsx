@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { Easing, View , Animated, StyleSheet} from 'react-native'
+import { Easing, View, Animated, StyleSheet } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
 import { CustomImage } from '@components'
@@ -13,44 +13,43 @@ type ProgressBarProps = {
   lastMilestoneHeight: number
   eligibleCoins: number
   lastMilestone: { [key: string]: string | null | number }
-  isClaimTrigerred: boolean
+  isClaimTriggered: boolean
 }
 
 export const TargetProgressBar = (props: ProgressBarProps) => {
-  const { progressBarHeight = 0, lastMilestoneHeight = 0, eligibleCoins = 0, lastMilestone = {}, isClaimTrigerred= false } = props
+  const { progressBarHeight = 0, lastMilestoneHeight = 0, eligibleCoins = 0, lastMilestone = {}, isClaimTriggered = false } = props
   const store = useStores()
   const { coins: maxCoinsToAchieve = 0 }: any = lastMilestone
   const progress = eligibleCoins < maxCoinsToAchieve ? (eligibleCoins * 100) / maxCoinsToAchieve : 100
-  const progressStickHeight = progressBarHeight ? progressBarHeight  - lastMilestoneHeight + 18: 0
+  const progressStickHeight = progressBarHeight ? progressBarHeight - lastMilestoneHeight + 18 : 0
   const progressGradientHeight = (progress * progressStickHeight) / 100
 
   const animatedHeight = useRef(new Animated.Value(0)).current
   const animatedProgressIndicatorTop = useRef(new Animated.Value(0)).current
 
-
   useEffect(() => {
     Animated.timing(animatedHeight, {
-      toValue:  progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight + 15 : 0,
-      duration: 5000,
+      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight + 5 : 0,
+      duration: 500,
       easing: Easing.linear,
       useNativeDriver: false
-    }).start(() => {      
-      if(isClaimTrigerred){
+    }).start(() => {
+      if (isClaimTriggered) {
         store.PersonalisedTargetStore.updateRewardClaimedModal(true)
       }
     })
 
     Animated.timing(animatedProgressIndicatorTop, {
-      toValue:  progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight + 10 : 0,
-      duration: 5000,
+      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight : 0,
+      duration: 500,
       easing: Easing.linear,
       useNativeDriver: false
     }).start()
 
-  }, [progressGradientHeight, lastMilestoneHeight, isClaimTrigerred])
+  }, [progressGradientHeight, lastMilestoneHeight, isClaimTriggered])
 
   const Progress = () => (
-    <Animated.View style={[styles.ProgressAchievedContainer,{height: animatedHeight}]}>
+    <Animated.View style={[styles.ProgressAchievedContainer, { height: animatedHeight }]}>
       <LinearGradient
         colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
         style={styles.ProgressAchieved}

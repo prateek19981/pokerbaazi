@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   NotStartedPrizeContainer: {
     flexDirection: 'row',
     marginTop: 8,
-    height: 24,
+    minHeight: 24,
     borderWidth: 1,
     borderColor: colors.palette.yellowFFD5,
     alignItems: 'center',

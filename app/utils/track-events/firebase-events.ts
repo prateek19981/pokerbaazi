@@ -35,6 +35,7 @@ export const trackCustomEventFirebase = async (eventName = 'customEvent', authDe
     if (authDetails?.userId) {
       analytics().setUserId(parseString((authDetails.userId)))
     }
+    eventName = eventName + (Device.isProd ? '' : '_fe')
     await analytics().logEvent(eventName, data)
 
   } catch (e) {

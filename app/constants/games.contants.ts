@@ -121,6 +121,12 @@ export enum TOURNEY_TYPE {
   ALL_IN = 14,
 }
 
+export const TOURNEY_TYPE_LABEL = {
+  [TOURNEY_TYPE.CASH]: 'NORMAL CASH GAMES',
+  [TOURNEY_TYPE.ZOOM]: 'FLASH',
+  [TOURNEY_TYPE.ALL_IN]: 'ALL IN FOLD',
+}
+
 export const GAME_TYPES = {
   CASH: 'cash',
   TOURNAMENT: 'tournament',

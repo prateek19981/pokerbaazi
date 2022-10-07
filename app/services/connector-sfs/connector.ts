@@ -266,7 +266,11 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         }
 
         try {
-          // const roomObject = this.sfs.getRoomByName(roomName)
+          if (type === CONSTANTS.TOPUP_LOAD_REQUEST) {
+            const roomObject = this.sfs.getRoomByName(roomName)
+            Logger.log(roomObject, 'roomObject')
+            Logger.log('User in room', roomObject?.containsUser(this.sfs?.mySelf))
+          }
           // if (!roomObject?.containsUser(this.sfs.mySelf)) {
           //   reject(new Error(`${roomName} not connected`))
           // }
