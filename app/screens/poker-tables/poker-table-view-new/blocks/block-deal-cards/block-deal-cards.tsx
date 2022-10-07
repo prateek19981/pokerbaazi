@@ -459,8 +459,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     bump: async (animate = true, userSeats = []): Promise<void> => {
 
-      const duration = 1000
-      const delay = DURATION.BANK_CHIPS_WIN * 0.6
+      const duration = DURATION.WINNER_BUMP_DURATION
+      const delay = DURATION.WINNER_BUMP_DELAY
 
       await Promise.all(
         userSeats.map(async (user: any) => {

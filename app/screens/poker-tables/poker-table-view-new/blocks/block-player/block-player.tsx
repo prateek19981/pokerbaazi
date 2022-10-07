@@ -204,8 +204,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     bump: async (animate = true): Promise<void> => {
-      const duration = 1000
-      const delay = DURATION.BANK_CHIPS_WIN * 0.6
+      const duration = DURATION.WINNER_BUMP_DURATION
+      const delay = DURATION.WINNER_BUMP_DELAY
 
       scaleProgress.value = 0
       await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.bounce })
