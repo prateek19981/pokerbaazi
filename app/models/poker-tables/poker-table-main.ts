@@ -304,7 +304,7 @@ const pokerTableMainViews = (self) => ({
       return false
     }
 
-    return !self.openTables.every(table => table.isReady === false)
+    return !self.openTables.map(table => table.isReady).includes(false)
   },
 
   get blocksReady() {
