@@ -244,12 +244,12 @@ export class PlayerPoints {
       // Fade out -> fade in
       } else if (animationType === SeatShiftAnimationType.Standard) {
 
-        await new Promise((resolve, reject) => {
+        await new Promise((resolve) => {
           this.emergenceTimeline.value = withTiming(0, {
             duration: SeatShiftAnimationTypeDuration.Standard,
             easing: Easing.in(Easing.cubic)
           }, function(finished) {
-            runOnJS(finished ? resolve : reject)()
+            runOnJS(resolve)(finished)
           })
         })
 
@@ -257,18 +257,18 @@ export class PlayerPoints {
         seatShiftActual.value = seatShiftTargetValue
         seatShiftTarget.value = seatShiftTargetValue
 
-        await new Promise((resolve, reject) => {
+        await new Promise((resolve) => {
           this.emergenceTimeline.value = withTiming(1, {
             duration: 750,
             easing: Easing.out(Easing.cubic)
           }, function(finished) {
-            runOnJS(finished ? resolve : reject)()
+            runOnJS(resolve)(finished)
           })
         })
 
       } else if (animationType === SeatShiftAnimationType.Orbiting) {
 
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
           seatShiftTarget.value = seatShiftTargetValue
           seatShiftTimeline.value = 0
           seatShiftTimeline.value = withTiming(1, {
@@ -278,19 +278,19 @@ export class PlayerPoints {
             if (finished) {
               seatShiftTimeline.value = 0
               seatShiftActual.value = seatShiftTarget.value
-              runOnJS(finished ? resolve : reject)()
+              runOnJS(resolve)(finished)
             }
           })
         })
 
       } else if (animationType === SeatShiftAnimationType.Centered) {
 
-        await new Promise((resolve, reject) => {
+        await new Promise((resolve) => {
           this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(0, {
             duration: SeatShiftAnimationTypeDuration.Centered,
             easing: Easing.in(Easing.cubic)
           }, function(finished) {
-            runOnJS(finished ? resolve : reject)()
+            runOnJS(resolve)(finished)
           })
         })
 
@@ -298,12 +298,12 @@ export class PlayerPoints {
         seatShiftActual.value = seatShiftTargetValue
         seatShiftTarget.value = seatShiftTargetValue
 
-        await new Promise((resolve, reject) => {
+        await new Promise((resolve) => {
           this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(1, {
             duration: 750,
             easing: Easing.out(Easing.cubic)
           }, function(finished) {
-            runOnJS(finished ? resolve : reject)()
+            runOnJS(resolve)(finished)
           })
         })
 
@@ -313,15 +313,15 @@ export class PlayerPoints {
         seatShiftTimeline.value = 0
 
         await Promise.all([
-          new Promise((resolve, reject) => {
+          new Promise((resolve) => {
             this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(0, {
               duration: SeatShiftAnimationTypeDuration.Combined,
               easing: Easing.in(Easing.cubic)
             }, function(finished) {
-              runOnJS(finished ? resolve : reject)()
+              runOnJS(resolve)(finished)
             })
           }),
-          new Promise((resolve, reject) => {
+          new Promise((resolve) => {
             seatShiftTimeline.value = withTiming(1, {
               duration: 750,
               easing: Easing.in(Easing.cubic)
@@ -329,19 +329,19 @@ export class PlayerPoints {
               if (finished) {
                 seatShiftTimeline.value = 0
                 seatShiftActual.value = seatShiftTarget.value
-                runOnJS(finished ? resolve : reject)()
+                runOnJS(resolve)(finished)
               }
             })
           }),
         ])
 
         await Promise.all([
-          new Promise((resolve, reject) => {
+          new Promise((resolve) => {
             this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(1, {
               duration: 750,
               easing: Easing.out(Easing.cubic)
             }, function(finished) {
-              runOnJS(finished ? resolve : reject)()
+              runOnJS(resolve)(finished)
             })
           }),
         ])
