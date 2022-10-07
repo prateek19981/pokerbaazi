@@ -54,6 +54,7 @@ export const PersonalisedTargetModel = types
           case ERROR_CODES.TARGET_NOT_EXIST: self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: error.message,
+            translate: false
           })
             break
           default:
@@ -264,6 +265,7 @@ export const PersonalisedTargetModel = types
           case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: error.message,
+            translate: false
           })
             break
           default:

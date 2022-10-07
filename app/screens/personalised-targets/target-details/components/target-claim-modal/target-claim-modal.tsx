@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { addCommasToNumber, addKLCToNumber, fixedToDecimal, images } from '@utils'
+import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -51,7 +51,7 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
           <CustomText style={styles.CoinsText}>{translate('personalisedTarget.totalCoinsToBeUsed')}</CustomText>
           <View style={styles.TargetCoinContainer}>
             <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
-            <CustomText style={styles.TargetText}>{addCommasToNumber(fixedToDecimal(coins, 2, true))}</CustomText>
+            <CustomText style={styles.TargetText}>{convertNumberToCommasKLC(fixedToDecimal(coins, 2, true))}</CustomText>
           </View>
           <View style={styles.Divider} />
           <CustomText style={[styles.CoinsText, styles.PrizeToClaimText]}>{translate('personalisedTarget.prizeToBeClaimed')}</CustomText>
@@ -59,13 +59,13 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
             {rcc ? (
               <View style={styles.NotStartedPrizeContainer}>
                 <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.MoneyIcon} />
-                <CustomText style={styles.PrizeText}>{`${rcc.toString().length <= 3 ? rcc : addKLCToNumber(rcc)} Real Cash Commission`}</CustomText>
+                <CustomText style={styles.PrizeText}>{`${convertNumberToCommasKLC(fixedToDecimal(rcc, 2, true))} Real Cash Commission`}</CustomText>
               </View>
             ) : null}
             {rcb ? (
               <View style={styles.NotStartedPrizeContainer}>
                 <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.MoneyIcon} />
-                <CustomText style={styles.PrizeText}>{`${rcb.toString().length <= 3 ? rcb : addKLCToNumber(rcb)} Real Cash Bonus`}</CustomText>
+                <CustomText style={styles.PrizeText}>{`${convertNumberToCommasKLC(fixedToDecimal(rcb, 2, true))} Real Cash Bonus`}</CustomText>
               </View>
             ) : null}
             {tournament ? (
@@ -80,7 +80,7 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
               <View style={styles.NotStartedPrizeContainer}>
                 <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.MoneyIcon} />
                 <CustomText style={styles.PrizeText}>
-                  {`${commission.toString().length <= 3 ? commission : addKLCToNumber(commission)} Commission`}
+                  {`${convertNumberToCommasKLC(fixedToDecimal(commission, 2, true))} Commission`}
                 </CustomText>
               </View>
             ) : null}

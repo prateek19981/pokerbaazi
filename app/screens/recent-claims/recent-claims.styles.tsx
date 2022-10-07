@@ -12,14 +12,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 14,
   } as ViewStyle,
   LeftContainer: {
-    flex: 1,
-    flexGrow: 3,
+    width: 215,
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
   RightContainer: {
-    flexGrow: 2,
-    flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-start',
     flexDirection: 'row',

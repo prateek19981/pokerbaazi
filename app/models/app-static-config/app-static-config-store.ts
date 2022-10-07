@@ -46,7 +46,6 @@ import { uatConfig } from './static-uat-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 
-
 export const AppStaticConfigData = {
   chatPhrases,
   voiceMaxDuration,
@@ -146,8 +145,7 @@ export const AppStaticConfigModel = types
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     uatConfig: types.frozen(AppStaticConfigData.uatConfig),
-    personalisedTargetHomeconfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig)
-
+    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -332,8 +330,8 @@ export const AppStaticConfigModel = types
             if (self.howToPlayPokerTileConfig.showBannerOnHome) {
               sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
             }
-            if(self.personalisedTargetHomeconfig) {
-              sections.push({order: self.personalisedTargetHomeconfig.homeBannerOrder, key: self.personalisedTargetHomeconfig.key})
+            if (self.personalisedTargetHomeConfig) {
+              sections.push({ order: self.personalisedTargetHomeConfig.homeBannerOrder, key: self.personalisedTargetHomeConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

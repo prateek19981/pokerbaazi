@@ -9,7 +9,7 @@ import { makeStyles } from './animated-number.styles'
 
 interface AnimatedNumberProps {
   value: number | string
-  height: number
+  height?: number
   duration?: number
   numberStyle?: TextStyle
   containerStyle?: ViewStyle

@@ -52,7 +52,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     totalClaimedPrizeAmount = 0,
   } = targetDetails
 
-  const eligibleCoins = (totalCoinsEarned - totalCoinsConsumed) >= 0 ? totalCoinsEarned - totalCoinsConsumed : 0  
+  const eligibleCoins = (totalCoinsEarned - totalCoinsConsumed) >= 0 ? totalCoinsEarned - totalCoinsConsumed : 0
 
   const handleOnPress = () => {
     navigation.navigate('ClaimedDetails', { targetId })
@@ -73,7 +73,6 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
       store.PersonalisedTargetStore.fetchTargetDetails(targetId)
     }
   }, [targetId])
-
 
   return (
     <CustomImageBackground source={images.target_details_bg} style={styles.ImageBackground}>
@@ -97,7 +96,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                 <CustomText style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</CustomText>
                 <View style={styles.TargetCoinContainer}>
                   <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
-                  <AnimatedNumber value={eligibleCoins} height={38} numberStyle={styles.TargetText} />
+                  <AnimatedNumber value={addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))} containerStyle={styles.CoinsContainer} numberStyle={styles.TargetText} />
                 </View>
                 <View style={styles.ClaimContainer}>
                   <View style={styles.PrizeContainer}>

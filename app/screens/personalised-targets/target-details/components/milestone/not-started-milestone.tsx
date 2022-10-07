@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { addKLCToNumber, images } from '@utils'
+import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { CustomImage, CustomText } from '@components'
 import { translate } from '@translate'
 
@@ -27,7 +27,7 @@ export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
           <View style={styles.NotStartedPrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
             <CustomText numberOfLines={1} style={styles.PrizeText}>
-              {`${rcc.toString().length <= 3 ? rcc : addKLCToNumber(rcc)} Real Cash Commission`}
+              {`${convertNumberToCommasKLC(fixedToDecimal(rcc, 2, true))} Real Cash Commission`}
             </CustomText>
           </View>
         ) : null}
@@ -35,7 +35,7 @@ export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
           <View style={styles.NotStartedPrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
             <CustomText numberOfLines={1} style={styles.PrizeText}>
-              {`${rcb.toString().length <= 3 ? rcb : addKLCToNumber(rcb)} Real Cash Bonus`}
+              {`${convertNumberToCommasKLC(fixedToDecimal(rcb, 2, true))} Real Cash Bonus`}
             </CustomText>
           </View>
         ) : null}
@@ -51,7 +51,7 @@ export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
           <View style={styles.NotStartedPrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
             <CustomText numberOfLines={1} style={styles.PrizeText}>
-              {`${commission.toString().length <= 3 ? commission : addKLCToNumber(commission)} Commission`}
+              {`${convertNumberToCommasKLC(fixedToDecimal(commission, 2, true))} Commission`}
             </CustomText>
           </View>
         ) : null}
