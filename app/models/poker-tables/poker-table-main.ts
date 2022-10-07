@@ -300,7 +300,11 @@ const pokerTableMainViews = (self) => ({
     // })
     // return result
 
-    return self.openTables.find((table: any) => table.isReady)
+    if (!self.openTables.length) {
+      return false
+    }
+
+    return !self.openTables.every(table => table.isReady === false)
   },
 
   get blocksReady() {
