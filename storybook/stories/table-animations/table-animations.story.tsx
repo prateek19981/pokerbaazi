@@ -368,7 +368,7 @@ export const TableAnimationsStory = () => {
                   ...user,
                   cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards),
                 })),
-              )
+                0)
             }}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}

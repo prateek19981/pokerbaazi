@@ -113,6 +113,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       visibility.value = 0
       tickCallback.current = callback
 
+      lottieRef.current?.pause()
       lottieRef.current?.reset()
       lottieRef.current?.setNativeProps({
         speed: TIMER_LOTTIE_SPEED / milliseconds
@@ -136,14 +137,15 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
     hide: async (animate = true) => {
       finishing.value = 0
+      lottieRef.current?.pause()
       await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
-      lottieRef.current?.reset()
     },
 
     reset: async (animate = true) => {
       finishing.value = 0
       await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
       tickCallback.current = null
+      lottieRef.current?.pause()
       lottieRef.current?.reset()
     },
 

@@ -5,7 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomSafeAreaView, CustomText, ScreenHeader } from '@components'
 import { Device } from '@utils'
 
-import { styles } from './leaderboard-details.style'
+import { makeStyles } from './leaderboard-details.style'
+import { useTheme } from '@theme'
 
 export interface SpecialSeriesLeaderboardDetailsProps {
   route: {
@@ -18,11 +19,14 @@ export interface SpecialSeriesLeaderboardDetailsProps {
 }
 
 export const SpecialSeriesLeaderboardDetails: React.FunctionComponent<SpecialSeriesLeaderboardDetailsProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { description, name, title = 'Leaderboard Details' } = props.route.params
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['left'] : []}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={title} />
+      <ScreenHeader title={title} />
       <ScrollView>
         <CardView style={styles.CardView} >
           <CustomText style={styles.Title}>{name}</CustomText>

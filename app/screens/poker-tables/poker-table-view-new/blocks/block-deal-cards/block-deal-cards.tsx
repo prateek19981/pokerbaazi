@@ -3,7 +3,7 @@ import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, useAnimatedProps, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
-import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
+import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
 import { Device } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { animateTiming } from '../common/common'
@@ -128,7 +128,6 @@ const formatCardNo = (index) => `showCardNo${index + 1}`
 
 export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwardRef((props, ref) => {
   const {
-    cardId,
     seatId,
     cardIndex,
     numberOfCards,
@@ -336,13 +335,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       )
 
       const scale = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
+      const translateX = offsetPointCards + (open.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
 
       return {
         opacity: visible.value,
         transform: [
           { translateY: coords.translateY },
           { translateX: coords.translateX },
-          { translateX: offsetPointCards * scale },
+          { translateX: translateX * scale },
           { scale }
         ]
       }

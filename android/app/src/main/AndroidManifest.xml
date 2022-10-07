@@ -40,6 +40,7 @@
     android:supportsRtl="false"
     android:theme="@style/AppTheme"
     android:usesCleartextTraffic="false"
+    android:largeHeap="true"
     tools:ignore="GoogleAppIndexingWarning"
     tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic"
     tools:targetApi="28"

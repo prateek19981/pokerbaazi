@@ -13,6 +13,7 @@ import { TargetMilestone } from './components/target-milestone/target-milestone'
 import { TargetClaimModal } from './components/target-claim-modal/target-claim-modal'
 
 import { styles } from './target-details.styles'
+import { TargetClaimCongratulationModal } from './components/target-claim-congratulation-modal/target-claim-congratulation-modal'
 
 export enum MILESTONE_STATUS {
   COMPLETED = 'completed',
@@ -40,18 +41,18 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     // isLoadingTargetDetails = false,
     milestoneDetails = [],
     isTargetClaimModalVisible,
-    // claimTargetMilestone,
+    isRewardClaimedModalVisible,
+    isClaimTrigerred
   } = store.PersonalisedTargetStore
   const {
     toDate = '',
     totalCoinsConsumed = 0,
     totalCoinsEarned = 0,
-    // isExpired = '',
     totalClaimsCount = 0,
     totalClaimedPrizeAmount = 0,
   } = targetDetails
 
-  const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
+  const eligibleCoins = (totalCoinsEarned - totalCoinsConsumed) >= 0 ? totalCoinsEarned - totalCoinsConsumed : 0  
 
   const handleOnPress = () => {
     navigation.navigate('ClaimedDetails', { targetId })
@@ -62,10 +63,17 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
   }
 
   useEffect(() => {
+    return () => {
+      store.PersonalisedTargetStore.resetTargetDetails()
+    }
+  }, [])
+
+  useEffect(() => {
     if (targetId) {
       store.PersonalisedTargetStore.fetchTargetDetails(targetId)
     }
   }, [targetId])
+
 
   return (
     <CustomImageBackground source={images.target_details_bg} style={styles.ImageBackground}>
@@ -89,7 +97,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                 <CustomText style={styles.EligibleText}>{translate('personalisedTarget.eligibleCoins')}</CustomText>
                 <View style={styles.TargetCoinContainer}>
                   <CustomImage source={images.target_coins} style={styles.TargetCoinImage} />
-                  <AnimatedNumber value={addCommasToNumber(fixedToDecimal(eligibleCoins, 2, true))} height={38} numberStyle={styles.TargetText} />
+                  <AnimatedNumber value={eligibleCoins} height={38} numberStyle={styles.TargetText} />
                 </View>
                 <View style={styles.ClaimContainer}>
                   <View style={styles.PrizeContainer}>
@@ -115,6 +123,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
                       lastMilestoneHeight={lastMilestoneHeight}
                       eligibleCoins={eligibleCoins}
                       lastMilestone={milestoneDetails?.[milestoneDetails.length - 1] || {}}
+                      isClaimTrigerred={isClaimTrigerred}
                     />
                   </View>
                   <View style={styles.MilestoneContainer}>
@@ -142,6 +151,7 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
         </>
       }
       {isTargetClaimModalVisible && <TargetClaimModal onConfirm={claimMilestone} />}
+      {isRewardClaimedModalVisible && <TargetClaimCongratulationModal />}
     </CustomImageBackground>
   )
 })

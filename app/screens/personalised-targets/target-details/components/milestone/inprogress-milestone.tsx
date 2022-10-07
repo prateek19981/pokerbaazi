@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { addCommasToNumber, addKLCToNumber, fixedToDecimal, images } from '@utils'
+import { addCommasToNumber, addKLCToNumber, convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { CustomImage, CustomText } from '@components'
 import { ProgressBar } from '../../../components/progress-bar'
 import { styles } from './milestone.styles'
@@ -16,9 +16,7 @@ type InProgressMilestoneProps = {
 export const InProgressMilestone = (props: InProgressMilestoneProps) => {
   const { milestoneData = {}, eligibleCoins = 0 } = props
   const {
-    hands = 0,
     coins = 0,
-    claimCount = 0,
     commission = 0,
     tournament = "",
     rcb = 0,
@@ -43,7 +41,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
                       ? <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                         <CustomText numberOfLines={1} style={styles.PrizeText}>
-                            {`${rcc.toString().length <= 3 ? rcc : addKLCToNumber(rcc)} Real Cash Commission`}
+                            {`${convertNumberToCommasKLC(rcc, true, false, false)} Real Cash Commission`}
                         </CustomText>
                     </View> : null
                 }
@@ -52,7 +50,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
                       ? <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                         <CustomText numberOfLines={1} style={styles.PrizeText}>
-                            {`${rcb.toString().length <= 3 ? rcb : addKLCToNumber(rcb)} Real Cash Bonus`}
+                            {`${convertNumberToCommasKLC(rcb, true, false, false)} Real Cash Bonus`}
                         </CustomText>
                     </View> : null
                 }
@@ -70,7 +68,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
                       ? <View style={styles.InProgressPrizeContainer}>
                         <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
                         <CustomText numberOfLines={1} style={styles.PrizeText}>
-                            {`${commission.toString().length <= 3 ? commission : addKLCToNumber(commission)} Commission`}
+                            {`${convertNumberToCommasKLC(commission, true, false, false)} Commission`}
                         </CustomText>
                     </View> : null
                 }
@@ -78,7 +76,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
                     <ProgressBar progressPercentage={progress} />
                     <View style={styles.ProgressContentContainer}>
                         <CustomText style={styles.EarnText}>
-                            {`${Math.round(progress)}% completed. Earn`}
+                            {`${fixedToDecimal(progress, 2, true)}% completed. Earn`}
                         </CustomText>
                         <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
                         <CustomText style={styles.InProgressMoreCoinText}>

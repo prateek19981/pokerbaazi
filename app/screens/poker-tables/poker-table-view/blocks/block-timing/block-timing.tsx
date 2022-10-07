@@ -68,8 +68,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         }
         const timerText = `0${value}`.slice(-2)
         timerRef.current && timerRef.current.setNativeProps({ text: timerText })
-        metadata.isExtraTimer && extraTimerTextRef.current && extraTimerTextRef.current.setNativeProps({ text: timerText })
-        selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, timerText)
+        metadata.isExtraTimer && extraTimerTextRef.current?.setNativeProps({ text: timerText })
+        selfTimer && sharedComponents.tabs.current?.setTabTimer(tableIndex.current, timerText)
       }
     }).current
 
@@ -144,7 +144,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       if (remainingTime >= 1000) {
         timeoutRef.current = setTimeout(() => {
           startCountdown(play, selfTimer)
-        })
+        }, 1000)
       }
 
     }).current

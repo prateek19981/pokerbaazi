@@ -54,7 +54,6 @@ const MainTabsScreenOptions = {
   headerShown: false,
   swipeEnabled: false,
 }
-const MainTabs = createMaterialTopTabNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
@@ -117,7 +116,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
           />
           : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
       ),
-    }
+    } as any
   }, [colors, isDark])
 
   return (
@@ -616,27 +615,6 @@ const GuestStackNavigator = observer((props) => {
   )
 })
 
-// const GuestSchoolStackNavigator = observer((props) => {
-//
-//   const store = useStores()
-//   return (
-//     <GuestSchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-//       {store.AuthStore.autoLogout && (
-//         <GuestSchoolStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
-//       )}
-//       <GuestSchoolStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
-//       <GuestSchoolStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
-//     </GuestSchoolStack.Navigator>
-//   )
-// })
-
 const MainStackNavigator = observer((props) => {
   const store = useStores()
   const { colors } = useTheme()
@@ -669,23 +647,24 @@ const MainStackNavigator = observer((props) => {
     backgroundColor: colors.headerColor
   }
 
+  const MainTabs = store.AppStateStore.isBottom ? createBottomTabNavigator() : createMaterialTopTabNavigator()
+
   return (
     <MainTabs.Navigator
       screenOptions={MainTabsScreenOptions}
-      backBehavior={'firstRoute'}
+      backBehavior={'history'}
       tabBar={() => null}
       sceneContainerStyle={SceneContainerStyle}
       {...props}
     >
-      <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
-      <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
-
       {!Device.isRelease && (
         <>
           <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
           <MainTabs.Screen name='Storybook' component={Storybook} />
         </>
       )}
+      <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
+      <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
     </MainTabs.Navigator>
   )
 })
