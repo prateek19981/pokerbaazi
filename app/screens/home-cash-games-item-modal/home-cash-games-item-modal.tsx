@@ -109,8 +109,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (item?.isPrivate) {
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
-      navigation.goBack()
 
+      navigation.goBack()
       navigation.navigate('PokerTableMain', {
         openTableIds: [item && {
           id: item.id,

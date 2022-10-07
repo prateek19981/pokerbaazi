@@ -180,7 +180,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useFocusEffect(
     useCallback(() => {
-      (async () => {
+      requestAnimationFrame(async () => {
         store.AudioPlayerStore.setForcePause(true)
         const openTableIds = props?.route?.params?.openTableIds || []
         Logger.log(
@@ -193,13 +193,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
           const activeTable = store.PokerTables.activeTable
-          if (activeTable)
-            requestAnimationFrame(() => {
-              const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === activeTable.id)
-              tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
-            })
+          if (activeTable) {
+            const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === activeTable.id)
+            tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
+          }
         }
-      })()
+      })
 
       return () => {
         store.AudioPlayerStore.setForcePause(false)

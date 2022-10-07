@@ -2,6 +2,7 @@ import React, { useEffect, useCallback, useRef, memo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { autorun } from 'mobx'
+
 // import { detach } from 'mobx-state-tree'
 
 import { useStores } from '@models'
@@ -138,14 +139,14 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   }, [])
 
   useFocusEffect(useCallback(() => {
+    requestAnimationFrame(() => {
+      gameState.isTableActive = true
+      store.PokerTables.setActiveTable(table)
 
-    gameState.isTableActive = true
-    store.PokerTables.setActiveTable(table)
-
-    if (table.isReady) {
-      table.eventQueueManager.executeEventQueue(false)
-    }
-
+      if (table.isReady) {
+        table.eventQueueManager.executeEventQueue(false)
+      }
+    })
   }, []))
 
   useEffect(() => {
@@ -379,4 +380,4 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     </View>
   )
 
-})
+}, () => false)
