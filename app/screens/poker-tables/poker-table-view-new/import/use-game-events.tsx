@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { RoomHandler, Sentry } from '@services'
@@ -197,9 +197,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             let { backgroundType } = currentTheme
             let deskType = backgroundType
 
-            if (table.lobbyId === 11) {
+            if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
               backgroundType = 'tourneyBackgroundZoom'
               deskType = 'tourneyDeskZoom'
+            } else if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+              backgroundType = 'tourneyBackgroundAof'
+              deskType = 'tourneyDeskAof'
             }
 
             if (!isFinalGame && !tableThemeId) {
