@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Fragment, useEffect, useRef, useState } from 'react'
 import { View, ScrollView, TouchableOpacity, Linking } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -48,9 +48,9 @@ export const PokerSchoolIntro = observer(() => {
         <ScrollView style={styles.Container}>
           <View style={styles.VideoListContainer}>
             {
-              sections?.map(section =>
-                <>
-                <CustomText style={styles.MainDescriptionText}>{section.description}</CustomText>
+              sections?.map((section, index) =>
+                <Fragment key={`${section.description}-${index}`}>
+                  <CustomText style={styles.MainDescriptionText}>{section.description}</CustomText>
                   {
                     section.videoParams?.map(video => (
                       <View key={`${video.link}-poker-school-videos-${video}`} style={styles.VideoContainer}>
@@ -58,7 +58,7 @@ export const PokerSchoolIntro = observer(() => {
                       </View>
                     ))
                   }
-                </>
+                </Fragment>
               )
             }
 

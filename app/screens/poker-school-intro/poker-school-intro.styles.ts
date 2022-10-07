@@ -1,4 +1,4 @@
-import { colors } from "@theme"
+import { colors, fonts } from '@theme'
 import { StyleSheet, TextStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -11,11 +11,12 @@ export const styles = StyleSheet.create({
   },
 
   MainDescriptionText: {
-    fontSize: 14,
+    fontSize: 15,
     color: colors.palette.white,
     textAlign: 'center',
     marginTop: 15,
-    paddingHorizontal: 10
+    paddingHorizontal: 10,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   VideoListContainer: {
