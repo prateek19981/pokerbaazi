@@ -23,7 +23,7 @@ export const Toaster: FunctionComponent = observer(() => {
         <DialogWithView key={d.id} remove={() => store.ToasterStore.removeDialogWithView(d.id)} {...d}/>
       ))}
       {notifications.map(notif => (
-        <Notification key={notif.messageId} data={notif.data} title={notif.title} body={notif.body} duration={notif.duration} remove={() => store.ToasterStore.removeNotification(notif.messageId)} />
+        <Notification key={notif.messageId} navigation={notif.navigation} data={notif.data} title={notif.title} body={notif.body} duration={notif.duration} remove={() => store.ToasterStore.removeNotification(notif.messageId)} />
       ))}
     </>
   )
