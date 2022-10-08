@@ -17,19 +17,20 @@ type ProgressBarProps = {
 }
 
 export const TargetProgressBar = (props: ProgressBarProps) => {
-  const { progressBarHeight = 0, lastMilestoneHeight = 0, eligibleCoins = 0, lastMilestone = {}, isClaimTriggered = false } = props
+  const { progressBarHeight = 0, lastMilestoneHeight = 0,  lastMilestone = {}, isClaimTriggered = false, eligibleCoins = 0 } = props
   const store = useStores()
   const { coins: maxCoinsToAchieve = 0 }: any = lastMilestone
   const progress = eligibleCoins < maxCoinsToAchieve ? (eligibleCoins * 100) / maxCoinsToAchieve : 100
-  const progressStickHeight = progressBarHeight ? progressBarHeight - lastMilestoneHeight + 18 : 0
-  const progressGradientHeight = (progress * progressStickHeight) / 100
+  const progressStickHeight = progressBarHeight ? progressBarHeight - lastMilestoneHeight + 10 : 0
+  const progressGradientHeight = (progress * progressBarHeight) / 100
 
   const animatedHeight = useRef(new Animated.Value(0)).current
   const animatedProgressIndicatorTop = useRef(new Animated.Value(0)).current
+  
 
   useEffect(() => {
     Animated.timing(animatedHeight, {
-      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight + 5 : 0,
+      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight - lastMilestoneHeight + 15 : 0,
       duration: 500,
       easing: Easing.linear,
       useNativeDriver: false
@@ -40,7 +41,7 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
     })
 
     Animated.timing(animatedProgressIndicatorTop, {
-      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight : 0,
+      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight - lastMilestoneHeight + 10 : 0,
       duration: 500,
       easing: Easing.linear,
       useNativeDriver: false

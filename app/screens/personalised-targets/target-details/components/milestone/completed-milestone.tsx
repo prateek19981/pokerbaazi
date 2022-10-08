@@ -1,11 +1,12 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { addKLCToNumber, convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { getMilestoneSvg } from './get-milestone'
+import { MilestonePrizeView } from '../../../components/milestone-prize-view/milestone-prize-view'
+
 
 import { styles } from './milestone.styles'
 
@@ -19,7 +20,11 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
   const { setClaimModalVisible, setMilestoneClaimId } = store.PersonalisedTargetStore
 
   const { milestoneData = {} } = props
-  const { claimCount = 0, commission = 0, tournament = '', rcb = 0, rcc = 0, milestoneId = 0 } = milestoneData
+  const {
+    claimCount = 0,
+    milestoneId = 0,
+    prizeList = []
+  } = milestoneData
 
   const handleTargetClaimPress = () => {
     setClaimModalVisible(true)
@@ -34,38 +39,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
         <View>
           {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
           <CustomText style={styles.TargetCompletedText}>{translate('personalisedTarget.completedTargetMilestoneText')}</CustomText>
-          {rcc ? (
-            <View style={styles.CompletedPrizeContainer}>
-              <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-              <CustomText numberOfLines={1} style={styles.PrizeText}>
-                {`${convertNumberToCommasKLC(fixedToDecimal(rcc, 2, true))} Real Cash Commission`}
-              </CustomText>
-            </View>
-          ) : null}
-          {rcb ? (
-            <View style={styles.CompletedPrizeContainer}>
-              <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-              <CustomText numberOfLines={1} style={styles.PrizeText}>
-                {`${convertNumberToCommasKLC(fixedToDecimal(rcb, 2, true))} Real Cash Bonus`}
-              </CustomText>
-            </View>
-          ) : null}
-          {tournament ? (
-            <View style={styles.CompletedPrizeContainer}>
-              <CustomImage resizeMode={'contain'} source={images['image_prize_ticket_icon']} style={styles.MoneyIcon} />
-              <CustomText numberOfLines={1} style={styles.PrizeText}>
-                {`TICKET: ${tournament}`}
-              </CustomText>
-            </View>
-          ) : null}
-          {commission ? (
-            <View style={styles.CompletedPrizeContainer}>
-              <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-              <CustomText numberOfLines={1} style={styles.PrizeText}>
-                {`${convertNumberToCommasKLC(fixedToDecimal(commission, 2, true))} Commission`}
-              </CustomText>
-            </View>
-          ) : null}
+          <MilestonePrizeView prizeList={prizeList} prizeContainerStyle={styles.CompletedPrizeContainer} prizeTextStyle={styles.PrizeText} iconStyle={styles.MoneyIcon} />
         </View>
         <View style={styles.ClaimContainer}>
           <CustomText style={styles.ClaimedText}>{`CLAIMED: ${claimCount || 0}`}</CustomText>

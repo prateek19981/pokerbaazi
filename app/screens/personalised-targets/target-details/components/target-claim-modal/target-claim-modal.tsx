@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 
 import { styles } from './target-claim-modal.styles'
+import { MilestonePrizeView } from '../../../components/milestone-prize-view/milestone-prize-view'
 
 type TargetClaimModalProps = {
   onConfirm: (milestoneId: number) => void
@@ -19,12 +20,14 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
   const { onConfirm } = props
 
   const milestoneData = milestoneClaimId ? milestoneDetails.find((milestone) => milestone.milestoneId === milestoneClaimId) || {} : {}
-  const { commission = 0, tournament = '', rcb = 0, rcc = 0, coins = 0 } = milestoneData
+  const {
+    prizeList = [],
+    coins = 0
+  } = milestoneData
 
   const closeModal = useRef(() => {
     setClaimModalVisible(false)
   }).current
-
 
   const handleClaim = () => onConfirm(milestoneClaimId)
 
@@ -55,36 +58,7 @@ export const TargetClaimModal = observer((props: TargetClaimModalProps) => {
           </View>
           <View style={styles.Divider} />
           <CustomText style={[styles.CoinsText, styles.PrizeToClaimText]}>{translate('personalisedTarget.prizeToBeClaimed')}</CustomText>
-          <View>
-            {rcc ? (
-              <View style={styles.NotStartedPrizeContainer}>
-                <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.MoneyIcon} />
-                <CustomText style={styles.PrizeText}>{`${convertNumberToCommasKLC(fixedToDecimal(rcc, 2, true))} Real Cash Commission`}</CustomText>
-              </View>
-            ) : null}
-            {rcb ? (
-              <View style={styles.NotStartedPrizeContainer}>
-                <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.MoneyIcon} />
-                <CustomText style={styles.PrizeText}>{`${convertNumberToCommasKLC(fixedToDecimal(rcb, 2, true))} Real Cash Bonus`}</CustomText>
-              </View>
-            ) : null}
-            {tournament ? (
-              <View style={styles.NotStartedPrizeContainer}>
-                <CustomImage resizeMode={'contain'} source={images.image_prize_ticket_icon} style={styles.MoneyIcon} />
-                <CustomText numberOfLines={1} style={styles.PrizeText}>
-                  {`TICKET: ${tournament}`}
-                </CustomText>
-              </View>
-            ) : null}
-            {commission ? (
-              <View style={styles.NotStartedPrizeContainer}>
-                <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.MoneyIcon} />
-                <CustomText style={styles.PrizeText}>
-                  {`${convertNumberToCommasKLC(fixedToDecimal(commission, 2, true))} Commission`}
-                </CustomText>
-              </View>
-            ) : null}
-          </View>
+          <MilestonePrizeView prizeList={prizeList} prizeContainerStyle={styles.NotStartedPrizeContainer} prizeTextStyle={styles.PrizeText} iconStyle={styles.MoneyIcon} />
         </View>
         <View style={styles.FooterContainer}>
           <CustomText style={styles.ClaimAlertText}>{translate('personalisedTarget.claimAlert')}</CustomText>

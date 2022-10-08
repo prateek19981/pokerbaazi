@@ -21,7 +21,8 @@ export interface ClaimedDetailRowProps {
   tournament?: string,
   hands: number,
   targetName: string,
-  tournamentStartDate?: string
+  tournamentStartDate?: string,
+  prizeList: Array<any>
 }
 
 const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props) => {
@@ -30,11 +31,11 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
   const store = useStores()
   const gradient = [colors.palette.lighterGrey, colors.palette.offWhite]
 
-  const { claimDate, coins, commission, hands, targetName, rcb, rcc, tournament, tournamentStartDate } = props
-  const coinsSubheading = hands ? (coins ? `${convertNumberToCommasKLC(coins)} coins + ${hands} Hands` : `${hands} Hands`) : `${convertNumberToCommasKLC(coins)} coins`
+  const { claimDate, coins, hands, targetName, prizeList } = props
+  const coinsSubheading = hands ? (coins ? `${convertNumberToCommasKLC(coins)} coins + ${hands} Hands` : `${hands} Hands`) : `${convertNumberToCommasKLC(coins)} coins`  
 
-  const renderPopUp = () => {
-    return <View style={styles.PopUpContainer}>
+  const RenderPopup = ({tournamentStartDate, tournament}) => (
+    <View style={styles.PopUpContainer}>
       <CustomText style={styles.TourneyName}>{tournament}</CustomText>
       <View style={styles.DateContainer}>
       <CustomText style={styles.TourneyDate}>{formatDate(tournamentStartDate, DATE_FORMAT.DD_MMM_YYYY)}</CustomText>
@@ -48,12 +49,11 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
           {getFormattedDateInUTC(tournamentStartDate, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
           </CustomText>
         </LinearGradient>
-        {/* <CustomText style={styles.TourneyTime}>{formatDate(tournamentStartDate, DATE_FORMAT.HH)}:{formatDate(tournamentStartDate, DATE_FORMAT.MM)}</Text> */}
       </View>
     </View>
-  }
+  )
 
-  const onPress = () => {
+  const onPress = (tournamentStartDate, tournament) => {
     store.ToasterStore.showDialogWithView({
       status: DIALOG_STATE.TICKET,
       header: 'accountApi.TournamentPopupHeader',
@@ -62,31 +62,51 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
           actionText: 'OKAY',
         },
       ],
-      renderCustomView: renderPopUp,
+      renderCustomView: () => <RenderPopup tournamentStartDate={tournamentStartDate} tournament={tournament} />,
     })
   }
 
-  const styling = tournament ? styles.JustifyStart : styles.JustifyCenter
+  const getPrizeView = (prize: any) => {
+    const {
+      commission = 0,
+      tournament = "",
+      rcb = 0,
+      rcc = 0,
+      tournamentStartDate = ''
+    } = prize
+
+    const onPressTournament = () => onPress(tournamentStartDate, tournament)
+    const styling = tournament ? styles.JustifyStart : styles.JustifyCenter
+
+    return(
+      <View style={styling}>
+        {tournament && <View style={styles.Tournament}>
+          <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={'TOURNAMENT TICKET'} placeholderTextColor={'black'} selectionColor={'black'} />
+          <CustomTouchableOpacity onPress={onPressTournament}>
+            <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+          </CustomTouchableOpacity>
+        </View>
+        }
+        { commission && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(commission)} COMMISSION`}/>}
+        { rcc && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcc)} RCC`}/>}
+        { rcb && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcb)} RCB`}/>}
+      </View>
+    )
+  }
+
 
   return (
     <View style={styles.Container}>
-    <View style={styles.LeftContainer}>
-      <CustomText style={styles.Heading} numberOfLines={1}>{targetName}</CustomText>
-      <CustomText style={styles.Subheading}>{coinsSubheading}</CustomText>
-      <CustomText style={styles.Date}>{formatDate(claimDate, DATE_FORMAT.Do_MMM + ' ' + DATE_FORMAT.YYYY)}</CustomText>
-    </View>
-    <View style={{ ...styles.RightContainer, ...styling }}>
-      {tournament && <View style={styles.Tournament}>
-        <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={'TOURNAMENT TICKET'} placeholderTextColor={'black'} selectionColor={'black'} />
-        <CustomTouchableOpacity onPress={onPress}>
-          <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-        </CustomTouchableOpacity>
+      <View style={styles.LeftContainer}>
+        <CustomText style={styles.Heading} numberOfLines={1}>{targetName}</CustomText>
+        <CustomText style={styles.Subheading}>{coinsSubheading}</CustomText>
+        <CustomText style={styles.Date}>{formatDate(claimDate, DATE_FORMAT.Do_MMM + ' ' + DATE_FORMAT.YYYY)}</CustomText>
       </View>
-      }
-      { commission && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(commission)} COMMISSION`}/>}
-      { rcc && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcc)} RCC`}/>}
-      { rcb && <CustomTextInput style={{ ...styles.Commission, ...styles.LeftBorder }} editable={false} value={`${convertNumberToCommasKLC(rcb)} RCB`}/>}
-    </View>
+      <View style={{ ...styles.RightContainer}}>
+        {
+          prizeList.map(prize => getPrizeView(prize))
+        }
+      </View>
     </View>
   )
 }

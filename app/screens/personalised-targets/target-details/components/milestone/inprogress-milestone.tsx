@@ -7,6 +7,7 @@ import { ProgressBar } from '../../../components/progress-bar'
 import { styles } from './milestone.styles'
 import { translate } from '@translate'
 import { getMilestoneSvg } from './get-milestone'
+import { MilestonePrizeView } from '../../../components/milestone-prize-view/milestone-prize-view'
 
 type InProgressMilestoneProps = {
     milestoneData: any
@@ -14,64 +15,26 @@ type InProgressMilestoneProps = {
 }
 
 export const InProgressMilestone = (props: InProgressMilestoneProps) => {
-  const { milestoneData = {}, eligibleCoins = 0 } = props
-  const {
-    coins = 0,
-    commission = 0,
-    tournament = "",
-    rcb = 0,
-    rcc = 0,
-    milestoneId
-  } = milestoneData
+    const { milestoneData = {}, eligibleCoins = 0 } = props
+    const {
+        coins = 0,
+        milestoneId,
+        prizeList = []
+    } = milestoneData
 
-  const progress = eligibleCoins < coins ? (100 * eligibleCoins) / coins : 100
-  const leftCoinsToEarn = coins - eligibleCoins
+    const progress = eligibleCoins < coins ? (100 * eligibleCoins) / coins : 100
+    const leftCoinsToEarn = coins - eligibleCoins
 
-  return (
+    return (
         <View style={styles.InProgressContainer}>
-            <View style={styles.InProgressAbsoluteContainer}/>
-            <View style={styles.InProgressTooltipPoint}/>
+            <View style={styles.InProgressAbsoluteContainer} />
+            <View style={styles.InProgressTooltipPoint} />
             <View style={styles.Container}>
-                    {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
+                {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
                 <CustomText style={styles.TargetCompletedText}>
                     {translate('personalisedTarget.inProgressTargetMilestoneText')}
                 </CustomText>
-                {
-                    rcc
-                      ? <View style={styles.InProgressPrizeContainer}>
-                        <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                        <CustomText numberOfLines={1} style={styles.PrizeText}>
-                            {`${convertNumberToCommasKLC(fixedToDecimal(rcc, 2, true))} Real Cash Commission`}
-                        </CustomText>
-                    </View> : null
-                }
-                {
-                    rcb
-                      ? <View style={styles.InProgressPrizeContainer}>
-                        <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                        <CustomText numberOfLines={1} style={styles.PrizeText}>
-                            {`${convertNumberToCommasKLC(fixedToDecimal(rcb, 2, true))} Real Cash Bonus`}
-                        </CustomText>
-                    </View> : null
-                }
-                {
-                    tournament
-                      ? <View style={styles.InProgressPrizeContainer}>
-                        <CustomImage resizeMode={'contain'} source={images['image_prize_ticket_icon']} style={styles.MoneyIcon} />
-                        <CustomText numberOfLines={1} style={styles.PrizeText}>
-                            {`TICKET: ${tournament}`}
-                        </CustomText>
-                    </View> : null
-                }
-                {
-                    commission
-                      ? <View style={styles.InProgressPrizeContainer}>
-                        <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />
-                        <CustomText numberOfLines={1} style={styles.PrizeText}>
-                            {`${convertNumberToCommasKLC(fixedToDecimal(commission, 2, true))} Commission`}
-                        </CustomText>
-                    </View> : null
-                }
+                <MilestonePrizeView prizeList={prizeList} prizeContainerStyle={styles.InProgressPrizeContainer} prizeTextStyle={styles.PrizeText} iconStyle={styles.MoneyIcon} />
                 <View style={styles.ProgressContainer}>
                     <ProgressBar progressPercentage={progress} />
                     <View style={styles.ProgressContentContainer}>
@@ -87,5 +50,5 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
             </View>
             <View style={styles.InProgressBottomCutView} />
         </View>
-  )
+    )
 }

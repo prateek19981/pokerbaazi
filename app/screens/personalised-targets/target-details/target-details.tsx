@@ -39,7 +39,6 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
 
   const {
     targetDetails = {},
-    // isLoadingTargetDetails = false,
     milestoneDetails = [],
     isTargetClaimModalVisible,
     isRewardClaimedModalVisible,

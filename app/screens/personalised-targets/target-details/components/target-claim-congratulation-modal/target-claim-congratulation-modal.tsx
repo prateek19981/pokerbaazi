@@ -17,18 +17,24 @@ import { translate } from '@translate'
 
 import { styles } from './target-claim-congratulation-modal.styles'
 import { colors, Icon } from '@theme'
+import { MilestonePrizeView } from '../../../components/milestone-prize-view/milestone-prize-view'
 
-export interface TargetClaimCongratulationModalProps {}
+export interface TargetClaimCongratulationModalProps { }
 
 export const TargetClaimCongratulationModal = observer((props: TargetClaimCongratulationModalProps) => {
   const store = useStores()
   const circularProgressRef = useRef(null)
-  const circularTimer = useRef({value: 3})
+  const circularTimer = useRef({ value: 3 })
+
+
 
   const { milestoneDetails, milestoneClaimId, isRewardClaimedModalVisible } = store.PersonalisedTargetStore
 
   const milestoneData = milestoneClaimId ? milestoneDetails.find((milestone) => milestone.milestoneId === milestoneClaimId) || {} : {}
-  const { commission = 0, tournament = '', rcb = 0, rcc = 0, tournamentStartDate='' } = milestoneData  
+  const {
+    prizeList = []
+  } = milestoneData
+
 
   const closeModal = useRef(() => {
     store.PersonalisedTargetStore.updateRewardClaimedModal(false)
@@ -39,7 +45,7 @@ export const TargetClaimCongratulationModal = observer((props: TargetClaimCongra
       store.PersonalisedTargetStore.updateRewardClaimedModal(false)
     }, 3000)
     const timer = setInterval(() => {
-      if(circularTimer.current.value > 0) {
+      if (circularTimer.current.value > 0) {
         const value = circularTimer.current.value - 1
         setCountDown(value)
       }
@@ -49,18 +55,17 @@ export const TargetClaimCongratulationModal = observer((props: TargetClaimCongra
       clearTimeout(timeout)
     }
   }, [])
-  
 
   const setCountDown = useRef((value) => {
-    circularTimer.current.value = value 
-    circularProgressRef.current?.animate((100 * value) / 3 , 500)
+    circularTimer.current.value = value
+    circularProgressRef.current?.animate((100 * value) / 3, 500)
   }).current
 
   const renderCircularProgressCap = useRef(() => (
     <View style={styles.Cross}>
       <Icon name={'header-cross'} size={36} color={colors.palette.white} />
     </View>
-  )).current  
+  )).current
 
   return (
     <SwipeModal
@@ -98,37 +103,7 @@ export const TargetClaimCongratulationModal = observer((props: TargetClaimCongra
               <CustomText style={styles.CoinsText}>{translate('personalisedTarget.priceWon')}</CustomText>
               <CustomImage source={images.image_star} style={styles.StarIcon} />
             </View>
-            <View>
-              {rcc ? (
-                <View style={styles.NotStartedPrizeContainer}>
-                  <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.RewardIcon} />
-                  <CustomText style={styles.PrizeText}>{`${convertNumberToCommasKLC(rcc, true, false, false)} Real Cash Commission`}</CustomText>
-                </View>
-              ) : null}
-              {rcb ? (
-                <View style={styles.NotStartedPrizeContainer}>
-                  <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.RewardIcon} />
-                  <CustomText style={styles.PrizeText}>{`${convertNumberToCommasKLC(rcb, true, false, false)} Real Cash Bonus`}</CustomText>
-                </View>
-              ) : null}
-              {tournament ? (
-                <View style={styles.NotStartedPrizeContainer}>
-                  <CustomImage resizeMode={'contain'} source={images.image_prize_ticket_icon} style={styles.RewardIcon} />
-                  <View>
-                    <CustomText style={styles.PrizeText}>{`TICKET: ${tournament}`}</CustomText>
-                    <CustomText style={StyleSheet.flatten([styles.PrizeText, styles.TournamentDate])}>{`STARTING AT ${formatDate(tournamentStartDate, DATE_FORMAT.DD_MM_YYYY_hh_mm_A)}`}</CustomText>
-                  </View>
-                </View>
-              ) : null}
-              {commission ? (
-                <View style={styles.NotStartedPrizeContainer}>
-                  <CustomImage resizeMode={'contain'} source={images.milestone_money} style={styles.RewardIcon} />
-                  <CustomText style={styles.PrizeText}>
-                    {`${convertNumberToCommasKLC(commission, true, false, false)} Commission`}
-                  </CustomText>
-                </View>
-              ) : null}
-            </View>
+            <MilestonePrizeView prizeList={prizeList} prizeContainerStyle={styles.NotStartedPrizeContainer} prizeTextStyle={styles.PrizeText} iconStyle={styles.RewardIcon} />
           </View>
         </CustomImageBackground>
       </CustomImageBackground>
