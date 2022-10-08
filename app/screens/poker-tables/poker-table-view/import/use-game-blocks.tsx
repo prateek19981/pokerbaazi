@@ -195,7 +195,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   useEffect(() => {
     gameStateRef.current = gameState
-  }, [gameState])
+  }, [JSON.stringify(gameState)])
 
   const cachedBlocks = useMemo(() => {
     return table.pointsReady && (
