@@ -1,15 +1,11 @@
 import React from 'react'
 import { View } from 'react-native'
-
-import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
-import { CustomImage, CustomText } from '@components'
+import { CustomText, PersonalisedTargetsPrizeItem } from '@components'
 import { translate } from '@translate'
 
 import { getMilestoneSvg } from './get-milestone'
 
 import { styles } from './milestone.styles'
-import { MilestonePrizeView } from '../../../components/milestone-prize-view/milestone-prize-view'
-
 
 type NotStartedMilestoneProps = {
   milestoneData: any
@@ -17,10 +13,7 @@ type NotStartedMilestoneProps = {
 
 export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
   const { milestoneData = {} } = props
-  const {
-    prizeList = [],
-    milestoneId
-  } = milestoneData
+  const { prizes = [], milestoneId } = milestoneData
 
   return (
     <View style={styles.NotStartedContainer}>
@@ -29,7 +22,14 @@ export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
       <View style={styles.Container}>
         {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
         <CustomText style={styles.TargetCompletedText}>{translate('personalisedTarget.inProgressTargetMilestoneText')}</CustomText>
-        <MilestonePrizeView numberOfLines={1} prizeList={prizeList} prizeContainerStyle={styles.NotStartedPrizeContainer} prizeTextStyle={styles.PrizeText} iconStyle={styles.MoneyIcon} />
+        {prizes.map((prize, index) => (
+          <PersonalisedTargetsPrizeItem
+            key={`prize-${index}`}
+            prize={prize}
+            containerStyle={styles.NotStartedPrizeContainer}
+            textStyle={styles.PrizeText}
+            imageStyle={styles.MoneyIcon}/>
+        ))}
       </View>
       <View style={styles.NotStartedBottomCutView} />
     </View>

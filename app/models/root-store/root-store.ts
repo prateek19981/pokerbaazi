@@ -17,15 +17,11 @@ import { HomePrivateGamesModel } from '../home-private-games'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
 
-import { BaaziRewardsModel } from '../baazi-rewards'
-import { BalanceModel } from '../balance'
 import { CashierModel } from '../cashier'
-import { DashboardModel } from '../dashboard'
 import { GamingHistoryModel } from '../gaming-history'
 import { LockedAmountModel } from '../locked-amount'
 import { MyRewardsModel } from '../my-rewards'
 import { PaymentModel } from '../payment'
-import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel } from '../responsible-gaming'
 import { UserModel } from '../user'
@@ -103,13 +99,9 @@ const rootStoreProps = {
   RedeemGiftCardStore: types.optional(RedeemGiftCardModel, {}),
   PokerSchoolStore: types.optional(PokerSchoolModel, {}),
   FantasyGameStore: types.optional(FantasyGameModel, {}),
-  BaaziRewardStore: types.optional(BaaziRewardsModel, {}),
-  BalanceStore: types.optional(BalanceModel, {}),
   CashierStore: types.optional(CashierModel, {}),
-  DashboardStore: types.optional(DashboardModel, {}),
   GamingHistoryStore: types.optional(GamingHistoryModel, {}),
   LockedAmountStore: types.optional(LockedAmountModel, {}),
-  PokerInsuranceStore: types.optional(PokerInsuranceModel, {}),
   PromoCardStore: types.optional(PromoCardModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, {}),
   MyCareerStore: types.optional(MyCareerModel, {}),

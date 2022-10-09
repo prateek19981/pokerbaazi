@@ -17,7 +17,6 @@ export const styles = StyleSheet.create({
 
   TargetText: {
     fontSize: 32,
-    lineHeight: 38.4,
     fontFamily: fonts.semibold,
     color: colors.palette.white,
     marginLeft: 4,
@@ -26,28 +25,23 @@ export const styles = StyleSheet.create({
   NotStartedPrizeContainer: {
     flexDirection: 'row',
     marginTop: 8,
-    minHeight: 24,
     borderWidth: 1,
     borderColor: colors.palette.yellowFFD5,
     alignItems: 'center',
-    width: 182,
     borderRadius: 4,
     backgroundColor: colors.palette.blue0B3,
-    alignSelf: 'center',
+    marginHorizontal: 30,
   } as ViewStyle,
 
   MoneyIcon: {
     width: 22,
-    height: 16.25,
-  } as ViewStyle,
+    height: 16,
+  } as ImageStyle,
 
   PrizeText: {
     fontFamily: fonts.medium,
     fontSize: 12,
-    lineHeight: 16,
     color: colors.palette.white,
-    marginLeft: 4,
-    width: 182 - 26
   } as TextStyle,
 
   BgImage: {
@@ -86,7 +80,6 @@ export const styles = StyleSheet.create({
   CoinsText: {
     color: colors.palette.greyE9E,
     fontSize: 14,
-    lineHeight: 16.8,
     textAlign: 'center',
   } as TextStyle,
 
@@ -103,11 +96,11 @@ export const styles = StyleSheet.create({
   FooterContainer: {
     marginTop: 24,
     top: -50,
+    width: '80%'
   } as ViewStyle,
 
   ClaimAlertText: {
     fontSize: 16,
-    lineHeight: 20,
     color: colors.palette.greyF2,
     textAlign: 'center',
   } as TextStyle,
@@ -119,18 +112,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CancelButton: {
-    height: 39,
-    paddingHorizontal: 40,
+    flex: 1,
     borderWidth: 1,
     borderRadius: 5,
     borderColor: colors.palette.greyBDB,
     justifyContent: 'center',
     alignItems: 'center',
+    paddingVertical: 8
   } as ViewStyle,
 
   CancelText: {
     fontSize: 16,
-    lineHeight: 19,
     color: colors.palette.greyBDB,
   } as TextStyle,
 
@@ -139,17 +131,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ClaimButton: {
-    height: 39,
-    paddingHorizontal: 25,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.green22,
+    flex: 1,
+    paddingVertical: 8
   } as ViewStyle,
 
   ClaimText: {
     fontSize: 16,
-    lineHeight: 19,
     color: colors.palette.white,
   } as TextStyle,
 

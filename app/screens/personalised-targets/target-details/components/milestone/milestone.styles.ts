@@ -1,6 +1,7 @@
-import { colors, fonts } from "@theme"
-import { Device } from "@utils"
-import { StyleSheet } from "react-native"
+import { StyleSheet } from 'react-native'
+
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -48,28 +49,16 @@ export const styles = StyleSheet.create({
     marginTop: 10
   },
   NotStartedPrizeContainer: {
-    flexDirection: 'row',
-    marginTop: 6,
-    height: 24,
-    paddingHorizontal: 3,
-    borderWidth: 1,
     borderColor: colors.palette.yellowFFD5,
-    alignItems: 'center',
-    width: 182,
-    borderRadius: 4,
-    backgroundColor: colors.palette.blue0B3
+    backgroundColor: colors.palette.blue0B3,
+    paddingVertical: 3
   },
   MoneyIcon: {
     width: 22,
-    height: 16.25
+    height: 16
   },
   PrizeText: {
-    fontFamily: fonts.medium,
     fontSize: 12,
-    lineHeight: 16,
-    color: colors.palette.white,
-    marginLeft: 4,
-    flex: 1
   },
   NotStartedBottomCutView: {
     position: 'absolute',
@@ -108,20 +97,14 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.purple4C2,
     borderColor: colors.palette.purple935
   },
+
   InProgressPrizeContainer: {
-    flexDirection: 'row',
-    marginTop: 6,
-    height: 24,
-    paddingHorizontal: 3,
-    borderWidth: 1,
     borderColor: colors.palette.yellowFFD5,
-    alignItems: 'center',
-    width: 182,
-    borderRadius: 4,
-    backgroundColor: colors.palette.purple401
+    backgroundColor: colors.palette.purple401,
+    paddingVertical: 3
   },
   ProgressContainer: {
-    marginTop: 13.64
+    marginTop: 14
   },
   ProgressContentContainer: {
     marginTop: 8,
@@ -191,16 +174,10 @@ export const styles = StyleSheet.create({
     paddingRight: 8
   },
   CompletedPrizeContainer: {
-    flexDirection: 'row',
-    marginTop: 6,
-    height: 24,
-    paddingHorizontal: 3,
-    borderWidth: 1,
     borderColor: colors.palette.yellowFFD5,
-    alignItems: 'center',
-    width: 182,
-    borderRadius: 4,
-    backgroundColor: colors.palette.green0C5
+    backgroundColor: colors.palette.green0C5,
+    marginHorizontal: 5,
+    paddingVertical: 3
   },
   ClaimContainer: {
     justifyContent: 'flex-end',

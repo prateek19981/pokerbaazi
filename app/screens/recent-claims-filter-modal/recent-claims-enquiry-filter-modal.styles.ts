@@ -88,6 +88,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 5,
   } as ViewStyle,
 
+  DisabledApplyButtonContainer: {
+    backgroundColor: isDark ? colors.palette.grey2B : colors.palette.greyDB,
+  } as ViewStyle,
+
   ApplyButtonText: {
     fontSize: 14,
     color: colors.palette.white,

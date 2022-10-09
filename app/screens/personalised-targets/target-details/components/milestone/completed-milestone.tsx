@@ -1,35 +1,23 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomText, CustomTouchableOpacity } from '@components'
-import { useStores } from '@models'
+import { CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem } from '@components'
 import { translate } from '@translate'
 import { getMilestoneSvg } from './get-milestone'
-import { MilestonePrizeView } from '../../../components/milestone-prize-view/milestone-prize-view'
-
 
 import { styles } from './milestone.styles'
 
 type CompletedMilestoneProps = {
   milestoneData: any
+  onClaimPress: (milestone) => void
 }
 
 export const CompletedMilestone = (props: CompletedMilestoneProps) => {
-  const store = useStores()
 
-  const { setClaimModalVisible, setMilestoneClaimId } = store.PersonalisedTargetStore
+  const { milestoneData = {}, onClaimPress } = props
+  const { claimCount = 0, milestoneId = 0, prizes = [] } = milestoneData
 
-  const { milestoneData = {} } = props
-  const {
-    claimCount = 0,
-    milestoneId = 0,
-    prizeList = []
-  } = milestoneData
-
-  const handleTargetClaimPress = () => {
-    setClaimModalVisible(true)
-    setMilestoneClaimId(milestoneId)
-  }
+  const handleTargetClaimPress = useRef(() => onClaimPress(milestoneData)).current
 
   return (
     <View style={styles.CompletedContainer}>
@@ -39,7 +27,14 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
         <View>
           {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
           <CustomText style={styles.TargetCompletedText}>{translate('personalisedTarget.completedTargetMilestoneText')}</CustomText>
-          <MilestonePrizeView prizeList={prizeList} prizeContainerStyle={styles.CompletedPrizeContainer} prizeTextStyle={styles.PrizeText} iconStyle={styles.MoneyIcon} />
+          {prizes.map((prize, index) => (
+            <PersonalisedTargetsPrizeItem
+              key={`prize-${index}`}
+              prize={prize}
+              containerStyle={styles.CompletedPrizeContainer}
+              textStyle={styles.PrizeText}
+              imageStyle={styles.MoneyIcon}/>
+          ))}
         </View>
         <View style={styles.ClaimContainer}>
           <CustomText style={styles.ClaimedText}>{`CLAIMED: ${claimCount || 0}`}</CustomText>

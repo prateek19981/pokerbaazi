@@ -17,9 +17,7 @@ export const PersonalisedTargetsHomeScreenTile = observer(() => {
   const { activeTargets = [] } = personalisedTargets
   const listKeyExtractor = useRef((item, index) => `RenderKey-${index}`).current
 
-  const renderItem = useRef(({ item }) => (
-    <HomeScreenTile targetData={item} />
-  )).current
+  const renderItem = useRef(({ item }) => (<HomeScreenTile targetData={item} />)).current
 
   return (
     <CustomHorizontalList

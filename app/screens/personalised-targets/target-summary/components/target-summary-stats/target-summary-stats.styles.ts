@@ -34,13 +34,8 @@ export const styles = StyleSheet.create({
   },
   TotalWinningsText: {
     fontSize: 14,
-    lineHeight: 16.8,
     color: colors.palette.white,
-  },
-  ArrowDown: {
-    height: 6,
-    width: 11.25,
-    marginLeft: 6,
+    marginRight: 6
   },
   CheckCoinsEarnedButton: {
     flexDirection: 'row',
@@ -55,13 +50,9 @@ export const styles = StyleSheet.create({
   CheckCoinsEarnedText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    lineHeight: 16.8,
     color: colors.palette.white,
   },
   ArrowDownDefault: {
-    height: 4.5,
-    width: 8,
     marginLeft: 6,
-    transform: [{ rotate: '-90deg' }],
   },
 })

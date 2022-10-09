@@ -907,7 +907,7 @@
     "viewAllClaims": "VIEW ALL CLAIMS",
     "rcc": "RCC",
     "rcb": "RCB",
-    "commission": "Comission",
+    "commission": "Commission",
     "totalPrizeClaimed": "Total Prize claimed",
     "totalCoinsSpent": "Total coins spent",
     "priceWon": "PRICE WON",
@@ -921,6 +921,7 @@
     "eligibleGameTypes": "Eligible Game Types",
     "eligibleStakes": "Eligible Stakes",
     "duration": "Duration",
-    "allStakesEligible": "All Stacks Are Eligible"
+    "allStakesEligible": "All Stacks Are Eligible",
+    "prize": "Prize"
   }
 }

@@ -6,7 +6,8 @@ import { Device } from '@utils'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContainerStyle: {
     justifyContent: 'flex-end'
-  },
+  } as ViewStyle,
+
   HeaderNotch: {
     height: 4,
     width: 38,
@@ -14,7 +15,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'center',
     marginBottom: 5,
     borderRadius: 16
-  },
+  } as ViewStyle,
+
   ModalContainer: {
     minHeight: Device.screenHeight * 0.5,
     width: Device.screenWidth,
@@ -22,29 +24,36 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopRightRadius: 32,
     borderTopLeftRadius: 32,
   } as ViewStyle,
+
   Heading: {
     marginTop: 26,
     fontSize: 16,
     color: colors.palette.white,
     fontFamily: fonts.semibold
-  }as TextStyle,
+  } as TextStyle,
+
   Divider: {
     marginTop: 16,
     height: 1,
     width: Device.screenWidth - 64,
     backgroundColor: colors.palette.blue1C3A
-  },
+  } as ViewStyle,
+
   HeaderSection: {
     alignItems: 'center',
-  },
+  } as ViewStyle,
+
   DataSection: {
     marginHorizontal: 34,
     marginTop: 15,
     minHeight: 200,
-  },
+    paddingBottom: 70
+  } as ViewStyle,
+
   SectionContainer: {
     flex: 1,
-  },
+  } as ViewStyle,
+
   SectionHeading: {
     fontSize: 14,
     fontFamily: fonts.medium,
@@ -52,25 +61,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 15,
     marginBottom: 5,
     textTransform: 'capitalize'
-  },
+  } as TextStyle,
+
   SubHeading: {
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.white,
     marginTop: 10,
     marginBottom: 5
-  },
+  } as TextStyle,
+
   ListItem: {
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     marginBottom: 5,
     textTransform: 'uppercase'
-  },
-  EmptyBottom: {
-    marginBottom: 63
-  },
-  Capitalize: {
-    textTransform: 'capitalize'
-  }
+  } as TextStyle
 })

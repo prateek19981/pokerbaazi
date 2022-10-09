@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
   RewardIcon: {
     width: 24,
     height: 24,
-  } as ViewStyle,
+  } as ImageStyle,
 
   StarIcon: { width: 12, height: 12 } as ImageStyle,
 

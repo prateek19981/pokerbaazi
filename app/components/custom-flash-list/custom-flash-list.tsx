@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo } from "react"
-import { View } from "react-native"
+import { View } from 'react-native'
 import { FlashList } from "@shopify/flash-list"
 
 import { images, Device } from "@utils"
@@ -27,31 +27,33 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     ItemSeparatorComponent,
     ListEmptyComponent,
     ListHeaderComponent,
+    StickyHeaderComponent,
     ListFooterComponent,
     loaderComponent,
     contentContainerStyle,
     onEndReached,
     onEndReachedThreshold,
     emptyListTitle,
-    emptyListMessage
+    emptyListMessage,
+    stickyHeaderIndices,
+    refreshControl,
+    extraData
   } = props
 
   const renderEmptyComponent = () => {
     if (ListEmptyComponent) {
-      return (
-        <ListEmptyComponent />
-      )
+      return (<ListEmptyComponent />)
     } else {
       return (
-           <View style={styles.FlashListEmptyView}>
-             <GenericErrorLottie
-               title={emptyListTitle}
-               detail={emptyListMessage}
-               lottieSource={images['image_no_results']}
-               isLottie={false}
-               isImage
-             />
-           </View>
+        <View style={styles.FlashListEmptyView}>
+          <GenericErrorLottie
+            title={emptyListTitle}
+            detail={emptyListMessage}
+            lottieSource={images.image_no_results}
+            isLottie={false}
+            isImage={true}
+          />
+        </View>
       )
     }
   }
@@ -67,7 +69,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
   }
 
   const LoaderComponent = () => (
-    loaderComponent || <LoadProgress absoluteCenter={true} visible />
+    loaderComponent || <LoadProgress absoluteCenter={true} visible={true} />
   )
 
   return (
@@ -78,17 +80,21 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
           data={data}
           renderItem={renderItem}
           onRefresh={onRefresh}
+          refreshControl={refreshControl}
           estimatedItemSize={estimatedItemSize}
           ListEmptyComponent={isLoading ? null : renderEmptyComponent}
           keyExtractor={keyExtractor}
           ListFooterComponent={renderFooterComponent}
           ListHeaderComponent={ListHeaderComponent}
+          StickyHeaderComponent={StickyHeaderComponent}
           ItemSeparatorComponent={ItemSeparatorComponent}
           contentContainerStyle={contentContainerStyle}
           onEndReached={onEndReached}
           onEndReachedThreshold={onEndReachedThreshold}
           showsVerticalScrollIndicator={false}
           showsHorizontalScrollIndicator={false}
+          stickyHeaderIndices={stickyHeaderIndices}
+          extraData={extraData}
         />
       </View>
       {isLoading ? <LoaderComponent /> : null}

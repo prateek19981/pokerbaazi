@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { addCommasToNumber, images } from '@utils'
 import { translate } from '@translate'
+import { colors, Icon } from '@theme'
 
 import { OverallStats } from './overall-stats/overall-stats'
 
@@ -25,29 +26,21 @@ export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
     setShowStats(!showStats)
   }
 
-  const checkCoinEarnedPress = useRef(() => {
-    navigation.navigate('CashierCoinsEnquiry')
-  }).current
+  const checkCoinEarnedPress = useRef(() => navigation.navigate('CashierCoinsEnquiry')).current
 
   return (
     <View style={styles.Container}>
       <View style={styles.ContentContainer}>
-        <CustomImage resizeMode={'contain'} source={images['target_icon']} style={styles.TargetIcon} />
+        <CustomImage resizeMode={'contain'} source={images.target_icon} style={styles.TargetIcon} />
         <View style={styles.InnerContainer}>
-          <CustomText style={totalWinningAmount > 999999 ? styles.TotalWinningAmountSmall :  styles.TotalWinningAmount}>{`₹ ${addCommasToNumber(totalWinningAmount)}`}</CustomText>
+          <CustomText style={totalWinningAmount > 999999 ? styles.TotalWinningAmountSmall : styles.TotalWinningAmount}>{`₹ ${addCommasToNumber(totalWinningAmount)}`}</CustomText>
           <CustomTouchableOpacity disabled={!totalWinningAmount} onPress={handleWinningPress} style={styles.TotalWinningsButton}>
             <CustomText style={styles.TotalWinningsText}>{translate('personalisedTarget.totalWinnings')}</CustomText>
-            {totalWinningAmount ? (
-              <CustomImage
-                resizeMode={'contain'}
-                source={images['thin_arrow_down']}
-                style={[styles.ArrowDown, { transform: [{ rotate: showStats ? '180deg' : '0deg' }] }]}
-              />
-            ) : null}
+            {totalWinningAmount ? <Icon name={showStats ? 'table-arrow-up' : 'table-arrow-down'} size={12} color={colors.palette.white} /> : null}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity onPress={checkCoinEarnedPress} style={styles.CheckCoinsEarnedButton}>
             <CustomText style={styles.CheckCoinsEarnedText}>{translate('personalisedTarget.checkCoinsEarned')}</CustomText>
-            <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDownDefault} />
+            <Icon name={'more-arrow'} size={10} color={colors.palette.white} style={styles.ArrowDownDefault} />
           </CustomTouchableOpacity>
         </View>
       </View>

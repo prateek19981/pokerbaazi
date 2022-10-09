@@ -1,42 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
   Container: {
     flex: 1,
-    backgroundColor: isDark ? colors.palette.black : colors.screenBackgroundColorHigh,
-  } as ViewStyle,
-  Header: {
-    flex: 1,
-    flexDirection: 'row',
-    paddingBottom: 14,
-  } as ViewStyle,
-  LeftContainer: {
-    width: 215,
-    flexDirection: 'row',
-    alignItems: 'center',
-  } as ViewStyle,
-  RightContainer: {
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  Heading: {
-    fontSize: 12,
-    fontFamily: fonts.medium,
-    marginLeft: 4,
-    color: isDark ? colors.palette.white : colors.palette.black
-  } as TextStyle,
-
-  InnerContainer: {
-    flex: 1,
-    margin: 16
-  } as ViewStyle,
-
-  HeaderContainer: {
-    backgroundColor: colors.headerColor,
-    borderBottomWidth: 1,
+    backgroundColor: isDark ? colors.palette.black : colors.palette.white,
   } as ViewStyle,
 
   FilterIconContainer: {
@@ -48,23 +18,60 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 4,
     marginBottom: 25,
     justifyContent: 'center',
-    alignItems: 'center'
-  },
+    alignItems: 'center',
+    marginHorizontal: 16
+  } as ViewStyle,
+
   FilterIcon: {
-    width: 13.5,
-    height: 13.5,
+    width: 14,
+    height: 14,
     marginRight: 5,
-  },
+  } as ImageStyle,
+
   FilterText: {
     fontSize: 12,
-    lineHeight: 16,
     color: isDark ? colors.palette.grey9E : colors.palette.greyA6A,
-  },
-  DetailsContainer: {
-    flex: 1
+  } as TextStyle,
+
+  ListHeaderContainer: {
+    flexDirection: 'row',
+    paddingBottom: 14,
+    marginHorizontal: 16,
+    backgroundColor: isDark ? colors.palette.black : colors.palette.white
   } as ViewStyle,
+
+  LeftContainer: {
+    width: 215,
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RightContainer: {
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  ListHeader: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    marginLeft: 4,
+    color: isDark ? colors.palette.white : colors.palette.black
+  } as TextStyle,
+
+  InnerContainer: {
+    flex: 1,
+    marginVertical: 16,
+    backgroundColor: isDark ? colors.palette.black : colors.white,
+  } as ViewStyle,
+
   ImageIcon: {
     width: 16,
     height: 16,
-  } as ImageStyle
+  } as ImageStyle,
+
+  ListFooter: {
+    height: 100
+  } as ViewStyle,
+
 })

@@ -112,35 +112,19 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginLeft: 1,
   },
-  PrizeContainer: {
-    height: 30,
-    marginTop: 8,
-    alignItems: 'center',
-    flexDirection: 'row',
-    borderWidth: 1,
-    backgroundColor: colors.palette.blue1F4,
-    borderColor: colors.palette.yellowFFE,
-    borderRadius: 4,
-    marginHorizontal: 35,
-    paddingLeft: 20,
-    alignContent: 'flex-start'
-  },
-  PrizeIcon: {
-    height: 20,
-    width: 30,
-    marginRight: 6
-  },
-  PrizeText: {
-    fontSize: 16,
-    color: colors.palette.white,
-    fontFamily: fonts.semibold,
-    maxWidth: 160 - 31,
-    flex: 1
-  },
   EarnWinText: {
     fontSize: 12,
     lineHeight: 14.4,
     color: colors.palette.white,
     textAlign: 'center',
   },
+
+  TargetPrizeContainer: {
+    paddingVertical: 2
+  },
+
+  TargetPrizeText: {
+    fontSize: 14
+  }
+
 })

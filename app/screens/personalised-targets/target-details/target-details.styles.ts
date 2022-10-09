@@ -37,12 +37,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   EligibleContainer: {
-    marginTop: 18,
+    marginTop: 14,
   } as ViewStyle,
 
   EligibleText: {
     fontSize: 14,
-    lineHeight: 16.8,
     color: colors.palette.greyE9E,
     textAlign: 'center',
   } as ViewStyle,
@@ -60,7 +59,7 @@ export const styles = StyleSheet.create({
 
   CoinsContainer: {
     marginLeft: 4,
-    height: 38,
+    height: 45,
   } as ViewStyle,
 
   TargetText: {
@@ -70,7 +69,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ClaimContainer: {
-    marginTop: 15.5,
+    marginTop: 10,
     flexDirection: 'row',
     marginHorizontal: 25,
   } as ViewStyle,
