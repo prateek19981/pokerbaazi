@@ -19,11 +19,11 @@ interface ExpiredTargetDetailsProps {
 export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsProps> = observer((props) => {
   const store = useStores()
   const params = props.route.params || { targetId: 0 }
-  const { targetDetails, isLoadingTargetDetails, milestoneDetails } = store.PersonalisedTargetStore
+  const { targetDetails, isLoadingTargetDetails } = store.PersonalisedTargetStore
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { toDate = '', totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
+  const { toDate = '', totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0, milestones = [] } = targetDetails
 
   useEffect(() => {
     params?.targetId && store.PersonalisedTargetStore.fetchTargetDetails(params?.targetId)
@@ -68,7 +68,7 @@ export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsP
           <CustomImageBackground resizeMode={'stretch'} source={images.td_arc_bg} style={styles.ArcBg}>
             <ScrollView style={styles.ScrollView}>
               <FlatList
-                data={milestoneDetails}
+                data={milestones}
                 renderItem={renderExpiredTargetMilestone}
                 keyExtractor={keyExtractor}
                 horizontal={true}
