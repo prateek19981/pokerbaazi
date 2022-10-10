@@ -18,7 +18,6 @@ export class GetTargetDetails implements BaseApiHandler {
   transformResponse = ({ response }) => {
     if (response.data) {
       const {
-        milestones = [],
         target_name: targetName,
         from_date: fromDate,
         to_date: toDate,
@@ -29,48 +28,31 @@ export class GetTargetDetails implements BaseApiHandler {
         total_coins_consumed: totalCoinsConsumed,
       } = response.data
 
-      const targetList = []
-      milestones.forEach((claim) => {
-        const {
-          hands = 0,
-          coins = 0,
-          milestone_id: milestoneId = 0,
-          prizes = {},
-          total_claimed_prize_amount: totalClaimedPrizeAmount = 0,
-          total_coins_spent: totalCoinsSpent = 0,
-          claim_count: claimCount = 0,
-          claim_date: claimDate,
-        } = claim
-        const claimItem = {
-          hands,
-          coins,
-          claimDate,
-          milestoneId,
-          totalClaimedPrizeAmount,
-          totalCoinsSpent,
-          claimCount,
-          commission: null,
-          tournament: null,
-          tournamentStartDate: null,
-          rcb: null,
-          rcc: null,
+      const milestones = []
+      response.data.milestones.forEach((milestoneItem) => {
+        const milestone = {
+          hands: milestoneItem.hands || 0,
+          coins: milestoneItem.coins || 0,
+          claimDate: milestoneItem.claim_date,
+          milestoneId: milestoneItem.milestone_id,
+          totalClaimedPrizeAmount: milestoneItem.total_claimed_prize_amount || 0,
+          totalCoinsSpent: milestoneItem.total_coins_spent || 0,
+          claimCount: milestoneItem.claim_count || 0,
+          prizes: [],
         }
-        if (prizes?.length) {
-          prizes.forEach((item) => {
-            claimItem[item.type] = item.value || null
-            if (item?.tournament_start_date) {
-              claimItem.tournamentStartDate = item.tournament_start_date
-            }
-            if (item?.tournament_name) {
-              claimItem.tournament = item.tournament_name
-            }
+        milestoneItem.prizes?.forEach((prize) => {
+          milestone.prizes.push({
+            type: prize.type,
+            value: prize.value,
+            tournamentName: prize.tournament_name,
+            tournamentStartDate: prize.tournament_start_date
           })
-        }
-        targetList.push(claimItem)
+        })
+        milestones.push(milestone)
       })
 
       return {
-        targetList,
+        milestones,
         targetName,
         fromDate,
         toDate,

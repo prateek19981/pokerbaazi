@@ -193,44 +193,48 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     (async () => {
-      store.AppStateStore.updateAppSessionCount()
-      store.AppBannersStore.fetchAppBanners()
-      store.AppStaticConfigStore.fetchAppStaticConfig()
-      store.AuthStore.setAutoOpenTrueCallerModal(false)
+      try {
+        store.AppStateStore.updateAppSessionCount()
+        store.AppBannersStore.fetchAppBanners()
+        store.AppStaticConfigStore.fetchAppStaticConfig()
+        store.AuthStore.setAutoOpenTrueCallerModal(false)
 
-      trackScreenView('Home')
-      branchUnsubscribe.current = await initBranch(navigation, store)
-      if (pendingDeeplink.navigationData) {
-        deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
-        pendingDeeplink.navigationData = null
-      }
-      const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
+        trackScreenView('Home')
+        branchUnsubscribe.current = await initBranch(navigation, store)
+        if (pendingDeeplink.navigationData) {
+          deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
+          pendingDeeplink.navigationData = null
+        }
+        const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
-      if (Device.isAndroid) {
-        NativeModules.CTNotification.readOnceAsync((data) => {
-          if (data?.data) {
-            try {
-              const item = JSON.parse(data.data)
-              deeplinkNavigate(navigation, item, store)
-            } catch (err) {
-              Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+        if (Device.isAndroid) {
+          NativeModules.CTNotification.readOnceAsync((data) => {
+            if (data?.data) {
+              try {
+                const item = JSON.parse(data.data)
+                deeplinkNavigate(navigation, item, store)
+              } catch (err) {
+                Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+              }
             }
-          }
-        })
-      }
+          })
+        }
 
-      if (iosNotification) {
-        deeplinkNavigate(navigation, iosNotification, store)
-        Storage.remove('IOS_NOTIFICATION', false)
-      }
+        if (iosNotification) {
+          deeplinkNavigate(navigation, iosNotification, store)
+          Storage.remove('IOS_NOTIFICATION', false)
+        }
 
-      if (store.AppStateStore.showHowToPlayPokerModal) {
-        navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
-      }
-      const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
-      store.AppConfigStore.updateUserSegment(response?.custom_kv?.USER_SEGMENT_ID)
+        if (store.AppStateStore.showHowToPlayPokerModal) {
+          navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
+        }
+        const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
+        store.AppConfigStore.updateUserSegment(response?.custom_kv?.USER_SEGMENT_ID)
 
-      setLoaded(true)
+        setLoaded(true)
+      } catch (err) {
+        console.log('ERROR', err)
+      }
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()

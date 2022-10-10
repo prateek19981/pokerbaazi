@@ -5,7 +5,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FriendReferralStage: {
     flexDirection: 'row',
+    width: '100%',
     marginLeft: 5,
+    paddingLeft: 10,
+    paddingRight: 20
   } as ViewStyle,
 
   AlignItemCenter: {
@@ -31,16 +34,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   RightComponent: {
-    height: 110,
+    flex: 1,
     marginLeft: 8,
-    minWidth: 200,
-    flexGrow: 1
   } as ViewStyle,
 
   Date: {
     color: colors.palette.greyBDB,
     fontSize: 12,
-    lineHeight: 16,
     fontFamily: fonts.regular,
     marginBottom: 4
   } as TextStyle,
@@ -61,12 +61,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   GameTypeBadgeText: {
-    lineHeight: 19,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.regular,
   } as TextStyle,
+
   Container: {
     flex: 1,
     borderRadius: 8,
@@ -76,12 +76,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 12,
     backgroundColor: isDark ? colors.palette.white : colors.cardViewBackgroundColor,
     flexDirection: 'row',
-    flexBasis: 0,
     borderRadius: 6,
     justifyContent: 'space-around',
     padding: 14,
     alignItems: 'center',
-    minHeight: 62
   } as ViewStyle,
 
   SubHeading: {

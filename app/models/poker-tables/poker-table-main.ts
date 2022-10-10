@@ -294,11 +294,17 @@ const pokerTableMainViews = (self) => ({
   },
 
   get isReady() {
-    let result = true
-    self.openTables.forEach((table: any) => {
-      result = result && table.isReady
-    })
-    return result
+    // let result = true
+    // self.openTables.forEach((table: any) => {
+    //   result = result && table.isReady
+    // })
+    // return result
+
+    if (!self.openTables.length) {
+      return false
+    }
+
+    return !self.openTables.map(table => table.isReady).includes(false)
   },
 
   get blocksReady() {

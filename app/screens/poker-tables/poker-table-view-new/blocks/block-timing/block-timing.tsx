@@ -136,17 +136,31 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     },
 
     hide: async (animate = true) => {
+      if (!visibility.value) return
+
       finishing.value = 0
       lottieRef.current?.pause()
-      await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
+
+      const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
+
+      if (finished) {
+        lottieRef.current?.reset()
+        tickCallback.current = null
+      }
     },
 
     reset: async (animate = true) => {
+      if (!visibility.value) return
+
       finishing.value = 0
-      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
-      tickCallback.current = null
       lottieRef.current?.pause()
-      lottieRef.current?.reset()
+
+      const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
+
+      if (finished) {
+        lottieRef.current?.reset()
+        tickCallback.current = null
+      }
     },
 
   }))

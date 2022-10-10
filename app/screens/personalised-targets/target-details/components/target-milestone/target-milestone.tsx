@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react'
-import { View, LayoutChangeEvent } from 'react-native'
+import React, { useMemo, useRef } from 'react'
+import { LayoutChangeEvent, View } from 'react-native'
 
 import { MILESTONE_STATUS } from '../../target-details'
-import { useMilestoneStatusView } from '../milestone-status-view/milestone-status-view'
+import { MilestoneStatusView } from '../milestone-status-view/milestone-status-view'
 import { CompletedMilestone, InProgressMilestone, NotStartedMilestone } from '../milestone'
 
 import { styles } from './target-milestone.styles'
@@ -14,73 +14,62 @@ type TargetMilestoneProps = {
   setLastMilestoneHeight: (height: number) => void
   milestones: Array<any>
   eligibleCoins: number
+  onClaimPress: (milestone) => void
+}
+
+const getMilestoneStatus = (milestone: any, eligibleCoins, chasingMilestone) => {
+  if (milestone.coins <= eligibleCoins) {
+    return MILESTONE_STATUS.COMPLETED
+  }
+  if (chasingMilestone.milestoneId === milestone.milestoneId) {
+    return MILESTONE_STATUS.IN_PROGRESS
+  }
+  return MILESTONE_STATUS.NOT_STARTED
+}
+
+const MilestoneItem = (props : { status: MILESTONE_STATUS, milestoneData, eligibleCoins, onClaimPress }) => {
+  const { status, milestoneData, eligibleCoins, onClaimPress } = props
+
+  switch (status) {
+    case MILESTONE_STATUS.COMPLETED:
+      return <CompletedMilestone milestoneData={milestoneData} onClaimPress={onClaimPress}/>
+    case MILESTONE_STATUS.IN_PROGRESS:
+      return <InProgressMilestone milestoneData={milestoneData} eligibleCoins={eligibleCoins} />
+    case MILESTONE_STATUS.NOT_STARTED:
+      return <NotStartedMilestone milestoneData={milestoneData} />
+  }
+  return null
 }
 
 export const TargetMilestone = (props: TargetMilestoneProps) => {
-  const { setMilestoneHeight, setLastMilestoneHeight, milestones = [], eligibleCoins = 0 } = props
-  const [chasingMilestone, setChasingMilestone] = useState(null)
 
-  const getChasingMilestoneIndex = () => {
-    const chasingMilestone = eligibleCoins ? milestones.find((item) => item.coins > eligibleCoins) : milestones?.[0] || 0
-    setChasingMilestone(chasingMilestone?.milestoneId || '')
-  }
+  const { milestones, eligibleCoins, setMilestoneHeight, setLastMilestoneHeight, onClaimPress } = props
 
-  useEffect(() => {
-    if (milestones) {
-      getChasingMilestoneIndex()
-    }
+  const chasingMilestone = useMemo(() => {
+    return milestones.find((item) => item.coins > (eligibleCoins || 0))
   }, [eligibleCoins, milestones])
 
-  const getMilestoneStatus = (milestone: any) => {
-    if (milestone.coins <= eligibleCoins) {
-      return MILESTONE_STATUS.COMPLETED
-    }
-    if (chasingMilestone === milestone.milestoneId) {
-      return MILESTONE_STATUS.IN_PROGRESS
-    }
-    return MILESTONE_STATUS.NOT_STARTED
-  }  
-  const [renderMilestoneStatusView] = useMilestoneStatusView()
-  
+  const onLayoutContainer = useRef((event: LayoutChangeEvent) => {
+    setMilestoneHeight(event.nativeEvent.layout.height)
+  }).current
 
-  const getViewHeight = (event: LayoutChangeEvent) => {
-    const { height } = event.nativeEvent.layout
-    setMilestoneHeight(height)
-  }
-
-  const statusView = {
-    [MILESTONE_STATUS.COMPLETED]: renderMilestoneStatusView(MILESTONE_STATUS.COMPLETED),
-    [MILESTONE_STATUS.IN_PROGRESS]: renderMilestoneStatusView(MILESTONE_STATUS.IN_PROGRESS),
-    [MILESTONE_STATUS.NOT_STARTED]: renderMilestoneStatusView(MILESTONE_STATUS.NOT_STARTED),
-  }
-  const getLastMilestoneHeight = (event: LayoutChangeEvent) => {
-    const { height } = event.nativeEvent.layout
-    setLastMilestoneHeight(height)
-  }
-
-  const getMilestoneView = (status: MILESTONE_STATUS, milestoneNumber: number, milestoneData) => {
-    switch (status) {
-      case MILESTONE_STATUS.COMPLETED:
-        return <CompletedMilestone milestoneData={milestoneData} />
-      case MILESTONE_STATUS.IN_PROGRESS:
-        return <InProgressMilestone milestoneData={milestoneData} eligibleCoins={eligibleCoins} />
-      case MILESTONE_STATUS.NOT_STARTED:
-        return <NotStartedMilestone milestoneData={milestoneData} />
-    }
-  }
+  const onLayoutLastMilestone = useRef((event: LayoutChangeEvent) => {
+    setLastMilestoneHeight(event.nativeEvent.layout.height)
+  }).current
 
   return (
-    <View onLayout={getViewHeight} style={styles.Container}>
+    <View onLayout={onLayoutContainer} style={styles.Container}>
       {milestones.map((item, index) => {
-        const status = getMilestoneStatus(item)
+        const status = getMilestoneStatus(item, eligibleCoins, chasingMilestone)
+        const isLastMilestone = index === milestones.length - 1
         return (
           <View
             key={`target-milestones-view-${item.milestoneId}-${index}`}
-            onLayout={(event: LayoutChangeEvent) => (index === milestones.length - 1 ? getLastMilestoneHeight(event) : null)}
+            onLayout={isLastMilestone ? onLayoutLastMilestone : null}
             style={styles.MilestoneContainer}
           >
-            <View>{statusView[status]}</View>
-            {getMilestoneView(status, index + 1, item)}
+            <MilestoneStatusView milestoneStatus={status}/>
+            <MilestoneItem status={status} milestoneData={item} eligibleCoins={eligibleCoins} onClaimPress={onClaimPress}/>
           </View>
         )
       })}

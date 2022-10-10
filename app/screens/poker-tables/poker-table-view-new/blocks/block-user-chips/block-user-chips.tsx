@@ -169,13 +169,13 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
 
     collectChips: async (animate = true) => {
       await animateTiming(collectProgress, 1, animate && { duration: duration.USER_CHIPS_COLLECTION / 2 })
-      await Promise.all(chipsRefs.current.map(async (chipRef) => {
+      collectProgress.value = 0
+      chipsRefs.current.forEach(async (chipRef) => {
         if (chipRef.betProgress) {
           chipRef.betProgress.value = 0
         }
         chipRef.setAmount(0)
-      }))
-      collectProgress.value = 0
+      })
     },
 
     reset: () => {

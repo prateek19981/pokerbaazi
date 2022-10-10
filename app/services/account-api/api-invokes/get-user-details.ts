@@ -146,12 +146,26 @@ export class GetProfileDetails implements BaseApiHandler {
         hasActiveTargets: personalisedTarget.has_active_targets || false,
         hasExpiredTargets: personalisedTarget.has_expired_targets || false,
         activeTargets: personalisedTarget.active_targets.map((target) => {
-          const targetPrizes = []
-          if (target?.milestones?.length) {
-            target.milestones.forEach((milestone) => {
-              targetPrizes.push(...milestone.prizes)
+
+          const milestones = []
+          target.milestones?.forEach((milestoneItem) => {
+            const milestone = {
+              milestoneId: milestoneItem.milestone_id,
+              coins: milestoneItem.coins,
+              prizes: []
+            }
+            milestoneItem.prizes.forEach((prize) => {
+              milestone.prizes.push({
+                type: prize.type,
+                value: prize.value,
+                tournamentName: prize.tournament_name,
+                tournamentStartDate: prize.tournament_start_date
+              })
             })
-          }
+            milestones.push(milestone)
+          })
+
+          const activeMilestone = milestones.find((milestone) => milestone.coins > target.total_coins_earned - target.total_coins_consumed) || milestones[milestones.length - 1]
           return {
             targetId: target.target_id,
             targetName: target.target_name,
@@ -161,12 +175,8 @@ export class GetProfileDetails implements BaseApiHandler {
             totalCoinsEarned: target.total_coins_earned,
             totalCoinsConsumed: target.total_coins_consumed,
             totalEligibleCoins: target.total_coins_earned - target.total_coins_consumed,
-            prizes: targetPrizes?.map((prize) => ({
-              type: prize.type,
-              value: prize.tournament_name || prize.value
-            })) || [],
-            activeMilestone: target?.milestones.find((milestone) => milestone.coins > target.total_coins_earned - target.total_coins_consumed,),
-            milestones: target?.milestones,
+            milestones,
+            activeMilestone,
             stakes: target.stakes?.map((stake) => ({
               smallBlind: stake.small_blind,
               bigBlind: stake.big_blind

@@ -45,7 +45,7 @@ export const animate = async (
   const animationTimeout = animationDelays.get(variable)
   if (animationTimeout) {
     clearTimeout(animationTimeout.timeout)
-    animationTimeout.resolve()
+    animationTimeout.resolve(false)
     animationDelays.delete(variable)
   }
 

@@ -80,7 +80,8 @@ interface NotificationData {
   data: any,
   messageId: string,
   sentTime: number,
-  duration?: number
+  duration?: number,
+  navigation?: any
 }
 
 interface NotificationOptions {
@@ -157,7 +158,7 @@ const toasterActions = self => ({
   },
 
   showNotification: (notificationData: NotificationData, option: NotificationOptions = {}) => {
-    let { title, body, messageId, sentTime, data, duration } = notificationData
+    let { title, body, messageId, sentTime, data, duration, navigation } = notificationData
     const { translate = false, priority = ''} = option || {}
 
     const stack = self.rootStore.NavigationState?.state?.routeNames
@@ -169,7 +170,7 @@ const toasterActions = self => ({
       body = getTranslation(body)
     }
 
-    self.addNotification({ title, body, messageId, sentTime, data, duration })
+    self.addNotification({ title, body, messageId, sentTime, data, duration, navigation })
   },
 
   showDialogWithView: (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {

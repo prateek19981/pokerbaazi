@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { AppHaptics } from '@utils'
+import { AppHaptics, deeplinkNavigate } from '@utils'
 
 import { SwipeModal } from '../../../swipe-modal'
 import { styles } from './notification.style'
@@ -15,9 +15,10 @@ interface NotificationProps {
    body: string,
    remove: any,
    duration?: number
+   navigation?: any
 }
 
-export const Notification: React.FunctionComponent<NotificationProps> = ({ data, title, body, remove, duration = 3 }) => {
+export const Notification: React.FunctionComponent<NotificationProps> = ({ data, title, body, remove, navigation, duration = 3 }) => {
    const store = useStores()
    const [isVisible, setVisible] = useState(true)
    
@@ -41,7 +42,9 @@ export const Notification: React.FunctionComponent<NotificationProps> = ({ data,
    }, [])
 
    const handlePress = () => {
-      console.log(data)
+      const actualRedirectionParams = JSON.parse(data.redirectionParams)
+      const actualData = { ...data, redirectionParams: actualRedirectionParams }
+      deeplinkNavigate(navigation, actualData, store)
    }
 
    return (

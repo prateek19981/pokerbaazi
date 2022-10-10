@@ -148,13 +148,13 @@ import { GetTableList } from '../api-invokes/get-table-list'
 import { GetCoinsEnquiryFiltersList } from '../api-invokes/get-coins-enquiry-filters-list'
 import { GetRecentClaims } from '../api-invokes/get-recent-claims'
 import { GetPersonalisedTargetTickets } from '../api-invokes/get-personalised-target-tickets'
-import { GetClaimDetails } from '../api-invokes/get-claimed-details'
 import { PutTargetSeen } from '../api-invokes/put-target-seen'
 import { GetUserTargetSummary } from '../api-invokes/get-user-target-summary'
 import { GetTargetDetails } from '../api-invokes/get-target-details'
 import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
 import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-milestone'
 import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments'
+import { GetTargetCoinsDetails } from '../api-invokes/get-target-coins-details'
 
 /**
  * Manages all requests to the API.
@@ -1220,10 +1220,10 @@ export class Api {
   }
 
   /**
-   * Get Claimed Details
+   * Get target coins details
    */
-  static async getClaimDetails(params) {
-    return new GetClaimDetails().invoke(params)
+  static async getTargetCoinsDetails(params) {
+    return new GetTargetCoinsDetails().invoke(params)
   }
 
   /**

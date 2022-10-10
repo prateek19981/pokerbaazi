@@ -1,16 +1,15 @@
-import { StyleSheet, ViewStyle } from "react-native"
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { fonts } from "@theme"
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ModalContainer: {
-    minHeight: Device.screenHeight * 0.7,
-    width: Device.screenWidth,
     backgroundColor: colors.palette.blue04,
     borderTopRightRadius: 32,
     borderTopLeftRadius: 32,
     alignItems: 'center',
+    paddingBottom: 50
   } as ViewStyle,
 
   HeaderImage: {
@@ -27,28 +26,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     top: -60
   } as ViewStyle,
+
   StarImage: {
-    flex: 1,
     alignItems: 'center',
+    paddingBottom: 20
   },
+
   StarImageContainer: {
     marginTop: 43,
-    minHeight: Device.screenHeight * 0.30,
-    minWidth: Device.screenWidth - 48,
     alignItems: 'center',
     flexDirection: 'column',
     justifyContent: 'flex-start',
   } as ViewStyle,
-  TargetView: {
-    borderRadius: 5,
-    height: 40,
-    width: '100%',
-    borderWidth: 1,
-    alignContent: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
+
   TargetCash: {
     borderColor: colors.palette.yellowFFD5,
     backgroundColor: colors.palette.blue0B3,
@@ -64,13 +54,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     marginBottom: 12
   },
-  TargetText: {
-    color: colors.palette.white,
-    fontFamily: fonts.medium,
-    textTransform: 'uppercase',
-    fontSize: 14,
-    flex: 1
-  },
   ExpiryContainer: {
     borderBottomRightRadius: 8,
     borderBottomLeftRadius: 8,
@@ -79,7 +62,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: Device.screenWidth - 48,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 24
   },
   DescriptionText: {
     color: colors.palette.white,
@@ -96,6 +78,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: Device.screenWidth - 20,
     alignItems: 'center',
     justifyContent: 'center',
+    marginTop: 20,
     marginBottom: 10
   },
   ButtonText: {
@@ -104,18 +87,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     paddingBottom: 10
   },
-  IconContainer: {
-    height: 24,
-    width: 24,
-    margin: 10,
-  },
   ScrollContainer: {
-    flex: 1,
-    marginTop: 12,
     width: Device.screenWidth - 48,
     paddingHorizontal: 24,
   },
   ContainerStyle: {
     justifyContent: 'flex-end'
-  }
+  },
+
+  PrizeViewContainer: {
+    paddingVertical: 5,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  PrizeViewImage: {
+    height: 24,
+    width: 24,
+  } as ImageStyle,
+
+  PrizeViewText: {
+    fontFamily: fonts.medium,
+    textTransform: 'uppercase',
+    fontSize: 14,
+  } as TextStyle,
 })

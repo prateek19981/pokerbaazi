@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.412+release.soft",
+  "version": "2.2.415+staging-test.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
@@ -122,7 +122,7 @@
     "react-native-shimmer-placeholder": "2.0.9",
     "react-native-size-matters": "0.4.0",
     "react-native-snap-carousel": "4.0.0-beta.6",
-    "react-native-sound": "0.11.0",
+    "react-native-sound": "0.11.2",
     "react-native-svg": "13.2.0",
     "react-native-svg-charts": "5.4.0",
     "react-native-tab-view": "3.1.1",
