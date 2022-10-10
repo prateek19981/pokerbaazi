@@ -9,9 +9,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderRadius: 20 * Device.tableScale,
-    borderColor: colors.palette.whiteAD,
-    backgroundColor: colors.palette.whiteO1,
+    borderRadius: 20,
+    borderColor: colors.inverseBlackWhiteColor,
+    backgroundColor: colors.inverseWhiteBlackColor,
   } as ViewStyle,
 
   ContainerLarge: {
@@ -31,8 +31,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as TextStyle,
 
   CircularWrapper: {
-    position: 'relative',
-    overflow: 'hidden'
+    borderRadius: 20,
+    overflow: 'hidden',
+    backgroundColor: colors.palette.black00
   } as ViewStyle,
 
   MusicControlIcon: {
