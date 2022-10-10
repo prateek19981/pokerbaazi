@@ -45,10 +45,10 @@ const PersonalisedTargetsPrizeItemComponent = (props: PersonalisedTargetsPrizeIt
   const showTournamentStartDate = prize.tournamentStartDate && numberOfLines > 1
   return (
     <View style={[styles.PrizeContainer, containerStyle]}>
-      <CustomImage source={images[prizeImages[prize.type]]} style={[styles.PrizeIcon, imageStyle]} resizeMode={'contain'}/>
+      <CustomImage source={images[prizeImages[prize.type]]} style={[styles.PrizeIcon, imageStyle]} resizeMode={'contain'} />
       <CustomText numberOfLines={numberOfLines} style={[styles.PrizeText, textStyle]}>
         {getPrizeString(prize)}
-        {showTournamentStartDate ? <CustomText style={styles.TourneyStartDate}>{`\n${getFormattedDate(prize.tournamentStartDate, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}`}</CustomText> : null}
+        {showTournamentStartDate ? <CustomText style={styles.TourneyStartDate}>{`\n STARTING AT ${getFormattedDate(prize.tournamentStartDate, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}`}</CustomText> : null}
       </CustomText>
     </View>
   )

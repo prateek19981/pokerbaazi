@@ -77,7 +77,7 @@ export const TargetClaimCongratulationModal = (props: TargetClaimCongratulationM
           <View style={styles.RewardsContainer}>
             <View style={styles.PriceWonTextContainer}>
               <CustomImage source={images.image_star} style={styles.StarIcon} />
-              <CustomText style={styles.CoinsText}>{translate('personalisedTarget.priceWon')}</CustomText>
+              <CustomText style={styles.CoinsText}>{translate('personalisedTarget.prizeWon')}</CustomText>
               <CustomImage source={images.image_star} style={styles.StarIcon} />
             </View>
             {prizes.map((prize, index) => (
