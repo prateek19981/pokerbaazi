@@ -60,7 +60,7 @@ export const TargetClaimCongratulationModal = (props: TargetClaimCongratulationM
         ref={lottieViewRef}
         source={require('./assets/congrats.json')}
         style={styles.CongratulationLottie}
-        resizeMode={'cover'}
+        resizeMode={'contain'}
       />
       <View style={styles.BlankView} />
       <CustomImageBackground
