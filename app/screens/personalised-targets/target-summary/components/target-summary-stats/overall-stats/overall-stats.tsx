@@ -3,10 +3,10 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
-import { addCommasToNumber, images } from '@utils'
+import { colors, Icon } from '@theme'
+import { addCommasToNumber } from '@utils'
 
 import { styles } from './overall-stats.styles'
 
@@ -16,47 +16,27 @@ export const OverallStats = observer(() => {
 
   const { totalTicketsAmount = 0, totalRccAmount = 0, totalRcbAmount = 0, totalCashAmount = 0 } = store.PersonalisedTargetStore
 
-  const statsMapping = {
-    tickets: {
-      title: 'Tickets',
-      amount: totalTicketsAmount,
-      displayAmount: `₹ ${addCommasToNumber(totalTicketsAmount)}`,
-    },
-    rcc: {
-      title: 'RCC',
-      displayAmount: `₹ ${addCommasToNumber(totalRccAmount)}`,
-      amount: totalRccAmount,
-    },
-    rcb: {
-      title: 'RCB',
-      displayAmount: `₹ ${addCommasToNumber(totalRcbAmount)}`,
-      amount: totalRcbAmount,
-    },
-    cash: {
-      title: 'Cash',
-      displayAmount: `₹ ${addCommasToNumber(totalCashAmount)}`,
-      amount: totalCashAmount,
-    },
-  }
+  const stats = [
+    { key: 'tickets', title: 'Tickets', amount: totalTicketsAmount },
+    { key: 'rcc', title: 'RCC', amount: totalRccAmount },
+    { key: 'rcb', title: 'RCB', amount: totalRcbAmount },
+    { key: 'cash', title: 'Cash', amount: totalCashAmount },
+  ]
 
   const handleTicketsOnPress = useRef(() => navigation.navigate('AllTickets')).current
 
   return (
     <View style={styles.Container}>
-      {Object.keys(statsMapping).map((stat, index) => {
-        if (statsMapping[stat].amount) {
-          const showInfoIcon = stat === 'tickets'
+      {stats.map((stat) => {
+        if (stat.amount) {
+          const showInfoIcon = stat.key === 'tickets'
           return (
-            <View key={`overall-target-stat-${stat}-${index}`}>
-              <CustomText style={styles.DisplayAmount}>{statsMapping[stat].displayAmount}</CustomText>
-              <View style={styles.StatContainer}>
-                <CustomText style={styles.StatTitle}>{statsMapping[stat].title}</CustomText>
-                {showInfoIcon ? (
-                  <CustomTouchableOpacity onPress={handleTicketsOnPress}>
-                    <CustomImage tintColor={colors.palette.grey050} source={images['image_info']} style={styles.InfoIcon} />
-                  </CustomTouchableOpacity>
-                ) : null}
-              </View>
+            <View key={`stat-${stat.key}`}>
+              <CustomText style={styles.DisplayAmount}>{`₹ ${addCommasToNumber(stat.amount)}`}</CustomText>
+              <CustomTouchableOpacity style={styles.StatContainer} onPress={handleTicketsOnPress} disabled={!showInfoIcon}>
+                <CustomText style={styles.StatTitle}>{stat.title}</CustomText>
+                {showInfoIcon ? (<Icon name={'info-icon-cashier'} color={colors.palette.grey050} size={16} style={styles.InfoIcon}/>) : null}
+              </CustomTouchableOpacity>
             </View>
           )
         }

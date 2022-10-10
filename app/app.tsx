@@ -276,7 +276,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               data,
               messageId,
               sentTime,
-              duration: 5
+              duration: 5,
+              navigation: appNavRef.current,
             }, {})
           })
     })

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -12,13 +12,15 @@ import { makeStyles } from './recent-claims-enquiry-filter-modal.styles'
 
 export enum DATE_FILTERS {
   START_DATE = 'startDate',
-  END_DATE = 'endDate'
+  END_DATE = 'endDate',
 }
 export const filterOptions = ['Reward Type', 'Date']
 
 interface RecentClaimFilterProps {
-  isVisible: boolean,
+  isVisible: boolean
+  isLoading: boolean
   onModalClose: () => void
+  onApplyFilter: () => void
 }
 
 const prizeTypeFilters = [
@@ -29,16 +31,14 @@ const prizeTypeFilters = [
 ]
 
 const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps) => {
-  const { isVisible, onModalClose } = props
+  const { isVisible, isLoading, onApplyFilter, onModalClose } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { isLoadingRecentClaims } = store.PersonalisedTargetStore
 
-  const filter = store.PersonalisedTargetStore.recentClaimsFilters
+  const { recentClaimsFiltersEdited, filtersUpdated } = store.PersonalisedTargetStore
   const animCurrentSection = useRef(new Animated.Value(0)).current
-  const [form, setForm] = useState<any>(filter)
   const [currentSection, setCurrentSection] = useState(0)
 
   const [datePickerVisible, setDatePickerVisible] = useState('')
@@ -48,63 +48,7 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
 
   const onClear = useRef(() => {
     store.PersonalisedTargetStore.clearClaimsFilters()
-    setForm(filter)
   }).current
-
-  useEffect(() => {
-    if (isVisible) {
-      setForm(filter)
-    }
-  }, [isVisible])
-
-  const updateValue = useCallback((filterName, value, key = null) => {
-    setForm(prevForm => {
-      let newForm: ObjectType
-
-      switch (filterName) {
-        case 'prizeType':
-          if (key === 'all') {
-            const formatValues = prevForm[filterName]
-            // formatFilterValues.forEach(key => { prevForm[key] = value })
-            newForm = { ...prevForm, format: formatValues }
-          } else {
-            newForm = { ...prevForm, [key]: value, all: false }
-          }
-          break
-
-        default:
-          newForm = { ...prevForm, [key]: value }
-          break
-      }
-      return newForm
-    })
-  }, [])
-
-  const renderFirstFilterSection = () => {
-    return (
-      <View style={styles.GameFormatContainer}>
-      {
-        prizeTypeFilters.map(filter => {
-          const isSelected = form[filter.key]
-          return (
-            <CheckBox
-              key={filter.key}
-              title={filter.title}
-              textStyle={styles.SelectionTitle}
-              checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              checkedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
-              uncheckedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
-              checked={isSelected}
-              onPress={() => updateValue('prizeType', !isSelected, filter.key)}
-              containerStyle={styles.CheckBoxContainerStyle}
-            />
-          )
-        })
-      }
-    </View>
-    )
-  }
 
   const showDatePicker = useRef((type) => {
     activeDatePicker.current = type
@@ -116,83 +60,92 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
   }).current
 
   const onConfirmDate = useRef((date) => {
-    updateValue('date', date, activeDatePicker.current)
+    store.PersonalisedTargetStore.updateClaimsFilters({ [activeDatePicker.current]: date })
     hideDatePicker()
   }).current
 
-  const renderSecondFilterSection = () => {
+  const FirstFilterSection = () => {
+    return (
+      <View style={styles.GameFormatContainer}>
+        {prizeTypeFilters.map((filter) => {
+          const isSelected = recentClaimsFiltersEdited[filter.key]
+          return (
+            <CheckBox
+              key={filter.key}
+              title={filter.title}
+              textStyle={styles.SelectionTitle}
+              checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+              uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+              checkedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
+              uncheckedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
+              checked={isSelected}
+              onPress={() => store.PersonalisedTargetStore.updateClaimsFilters({ [filter.key]: !isSelected })}
+              containerStyle={styles.CheckBoxContainerStyle}
+            />
+          )
+        })}
+      </View>
+    )
+  }
+
+  const SecondFilterSection = () => {
     return (
       <View style={styles.DateFilterScreenContainer}>
+        <CustomText style={styles.DateFromText}>From</CustomText>
+        <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.START_DATE)}>
+          <CustomText style={styles.DateText}>{formatDate(recentClaimsFiltersEdited.startDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
+          <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
+        </CustomTouchableOpacity>
 
-      <CustomText style={styles.DateFromText}>From</CustomText>
-      <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.START_DATE)}>
-        <CustomText style={styles.DateText}>{formatDate(form.startDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
-        <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
-      </CustomTouchableOpacity>
+        <CustomText style={styles.DateToText}>To</CustomText>
+        <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.END_DATE)}>
+          <CustomText style={styles.DateText}>{formatDate(recentClaimsFiltersEdited.endDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
+          <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
+        </CustomTouchableOpacity>
 
-      <CustomText style={styles.DateToText}>To</CustomText>
-      <CustomTouchableOpacity style={styles.DateFilterContainer} onPress={() => showDatePicker(DATE_FILTERS.END_DATE)}>
-        <CustomText style={styles.DateText}>{formatDate(form.endDate, DATE_FORMAT.MM_DD_YYYY)}</CustomText>
-        <Icon name={'calendar'} size={24} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
-      </CustomTouchableOpacity>
-
-      <RNDateTimePickerModal
-        date={new Date(form[datePickerVisible])}
-        customCancelButtonIOS={() => null}
-        pickerContainerStyleIOS={styles.PickerContainer}
-        modalStyleIOS={styles.PickerModal}
-        isVisible={!!datePickerVisible}
-        mode='date'
-        headerTextIOS={isStartDateFilterActive ? 'Select Start Date' : 'Select End Date'}
-        display={Device.isIOS ? 'inline' : 'default'}
-        minimumDate={new Date(isStartDateFilterActive ? 0 : filter.startDate)}
-        maximumDate={new Date(isStartDateFilterActive ? filter.endDate : Date.now())}
-        onConfirm={onConfirmDate}
-        onCancel={hideDatePicker}
-      />
-
-    </View>
+        <RNDateTimePickerModal
+          date={new Date(recentClaimsFiltersEdited[datePickerVisible])}
+          customCancelButtonIOS={() => null}
+          pickerContainerStyleIOS={styles.PickerContainer}
+          modalStyleIOS={styles.PickerModal}
+          isVisible={!!datePickerVisible}
+          mode="date"
+          headerTextIOS={isStartDateFilterActive ? 'Select Start Date' : 'Select End Date'}
+          display={Device.isIOS ? 'inline' : 'default'}
+          minimumDate={new Date(isStartDateFilterActive ? 0 : recentClaimsFiltersEdited.startDate)}
+          maximumDate={new Date(isStartDateFilterActive ? recentClaimsFiltersEdited.endDate : Date.now())}
+          onConfirm={onConfirmDate}
+          onCancel={hideDatePicker}
+        />
+      </View>
     )
   }
 
   const sections = [
-    {
-      render: renderFirstFilterSection,
-      modelKey: 'prizeType'
-    },
-    {
-      render: renderSecondFilterSection,
-      modelKey: 'date'
-    }
+    { modelKey: 'prizeType', render: FirstFilterSection },
+    { modelKey: 'date', render: SecondFilterSection },
   ]
 
-  const getRightComponent = () => (
+  const RightComponent = () => (
     <CustomTouchableOpacity onPress={onClear}>
       <CustomText style={styles.ClearAllButton}>Clear All</CustomText>
     </CustomTouchableOpacity>
   )
 
-  const getLeftComponent = () => (
-    <IconHeader
-      onPress={onModalClose}
-      icon={'header-cross'}
-      size={34}
-      color={colors.palette.white}
-      style={styles.IconBack}
-    />
+  const LeftComponent = () => (
+    <IconHeader onPress={onModalClose} icon={'header-cross'} size={34} color={colors.palette.white} style={styles.IconBack} />
   )
 
   const renderFilter = () => {
     if (sections[currentSection]) {
       return sections[currentSection].render()
     }
-
     return <View />
   }
 
   const onSubmit = () => {
     onModalClose?.()
-    store.PersonalisedTargetStore.fetchRecentClaims(form)
+    onApplyFilter?.()
   }
 
   return (
@@ -206,8 +159,8 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
       <View style={styles.ContentContainer}>
         <ScreenHeader
           title={'Filters'}
-          rightComponent={getRightComponent()}
-          leftComponent={getLeftComponent()}
+          rightComponent={<RightComponent />}
+          leftComponent={<LeftComponent />}
           containerStyle={styles.HeaderContainer}
           isModal={true}
         />
@@ -251,13 +204,12 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
                     style={[
                       styles.FilterTitle,
                       {
-                        color: isCurrentSection ? (colors.inverseBlackWhiteColor) : (isDark ? colors.palette.greyA2 : colors.palette.grey70),
+                        color: isCurrentSection ? colors.inverseBlackWhiteColor : isDark ? colors.palette.greyA2 : colors.palette.grey70,
                       },
                     ]}
                   >
                     {title}
                   </CustomAnimatedText>
-
                 </CustomTouchableOpacity>
               )
             })}
@@ -265,16 +217,18 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
           <View style={styles.FilterOptionsTab}>{renderFilter()}</View>
         </View>
 
-          <View style={styles.FooterContainer}>
-            <CustomButton
-              title={'APPLY'}
-              type={'solid'}
-              isLoading={isLoadingRecentClaims}
-              onPress={onSubmit}
-              style={styles.ApplyButtonContainer}
-              titleStyle = {styles.ApplyButtonText}
-            />
-          </View>
+        <View style={styles.FooterContainer}>
+          <CustomButton
+            title={'APPLY'}
+            type={'solid'}
+            disabled={!filtersUpdated}
+            isLoading={isLoading}
+            onPress={onSubmit}
+            style={styles.ApplyButtonContainer}
+            titleStyle={styles.ApplyButtonText}
+            disabledContainerStyle={styles.DisabledApplyButtonContainer}
+          />
+        </View>
       </View>
     </SwipeModal>
   )

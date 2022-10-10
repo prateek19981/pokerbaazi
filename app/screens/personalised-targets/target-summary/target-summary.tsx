@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, RefreshControl, View } from 'react-native'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomFlashList, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { images } from '@utils'
-import { useTheme } from '@theme'
+import { useTheme, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -27,175 +27,151 @@ enum RENDER_ITEM_TYPE {
   VIEW_ALL_CLAIMS = 'viewAllClaims',
 }
 
-export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = observer(() => {
+const EmptyListItem = ({ styles }) => {
+  return (
+    <View style={styles.EmptyListContainer}>
+      <CustomImage source={images.no_claim_icon} resizeMode={'contain'} style={styles.EmptyListImage} />
+      <CustomText style={styles.EmptyListHeading}>{translate('personalisedTarget.noClaimsText')}</CustomText>
+      <CustomText style={styles.EmptyListSubHeading}>{translate('personalisedTarget.completedTargetShowMsg')}</CustomText>
+    </View>
+  )
+}
+
+const ViewExpiredTargets = () => {
+
   const navigation = useNavigation()
-  const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const {
-    activeTargets = [],
-    hasExpiredTargets = false,
-    totalWinningAmount = 0,
-    isLoadingUserTargetSummary = false,
-    recentClaims: list = [],
-    recentClaimsFiltersEdited,
-  } = store.PersonalisedTargetStore
 
-  const [isRefreshing, setRefreshing] = useState(false)
+  const onViewExpiredTargetsPress = useRef(() => navigation.navigate('ExpiredTargetsList')).current
 
-  const getSummaryData = () => {
-    store.PersonalisedTargetStore.fetchRecentClaims(recentClaimsFiltersEdited)
-    store.PersonalisedTargetStore.fetchUserTargetSummary()
-  }
-
-  const handleViewAllClaimPress = useRef(() => navigation.navigate('RecentClaims')).current
-
-  useEffect(() => {
-    store.PersonalisedTargetStore.fetchRecentClaims(recentClaimsFiltersEdited)
-  }, [recentClaimsFiltersEdited])
-
-  useEffect(() => {
-    getSummaryData()
-  }, [])
-
-  const hasActiveTargets = !!activeTargets?.length
-
-  const tempData = [{ type: RENDER_ITEM_TYPE.TARGET_SUMMARY_STATS }, { type: RENDER_ITEM_TYPE.NO_ACTIVE_TARGETS }]
-  if (hasActiveTargets) {
-    tempData[1] = { type: RENDER_ITEM_TYPE.ACTIVE_TARGETS }
-  }
-  if (!list?.length) {
-    tempData.push({ type: RENDER_ITEM_TYPE.RECENT_CLAIMS_EMPTY_LIST })
-  } else {
-    tempData.push({ type: RENDER_ITEM_TYPE.RECENT_CLAIMS_HEADER }, ...list, { type: RENDER_ITEM_TYPE.VIEW_ALL_CLAIMS })
-  }
-
-  const handleViewExpiredTargets = () => {
-    navigation.navigate('ExpiredTargetsList')
-  }
-
-  const EmptyListItem = () => {
-    return (
-      <View style={styles.EmptyItemContainer}>
-        <CustomImage source={images['no_claim_icon']} resizeMode={'contain'} style={styles.EmptyImage} />
-        <View style={styles.TextContainer}>
-          <CustomText style={styles.Heading}>{translate('personalisedTarget.noClaimsText')}</CustomText>
-          <CustomText style={styles.SubHeading}>{translate('personalisedTarget.completedTargetShowMsg')}</CustomText>
-        </View>
-      </View>
-    )
-  }
-
-  const ViewExpiredTargets = () => (
-    <CustomTouchableOpacity onPress={handleViewExpiredTargets} style={styles.ViewExpiredTargetsButton}>
+  return (
+    <CustomTouchableOpacity onPress={onViewExpiredTargetsPress} style={styles.ViewExpiredTargetsButton}>
       <CustomText style={styles.ViewExpiredTargetText}>{translate('personalisedTarget.viewExpiredTargets')}</CustomText>
-      <CustomImage tintColor={colors.palette.white} resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowDown} />
+      <Icon name={'more-arrow'} size={10} color={colors.palette.white} />
     </CustomTouchableOpacity>
   )
+}
 
-  const ViewAllClaims = () => (
+const NoActiveTargets = ({ styles, hasExpiredTargets }) => {
+  return (
+    <View style={styles.NoActiveTargetContainer}>
+      <CustomImage source={images.no_active_target} style={styles.NoActiveTargetIcon} />
+      {hasExpiredTargets ? <ViewExpiredTargets /> : null}
+    </View>
+  )
+}
+
+const ActiveTargets = ({ activeTargets = [], hasExpiredTargets, styles }) => {
+
+  const navigation = useNavigation()
+
+  const onActiveTargetPress = useRef((target: any) => navigation.navigate('TargetDetails', { targetId: target.targetId })).current
+
+  return (
+    <View style={styles.ActiveTargetsContainer}>
+      {activeTargets?.map((target) => (
+        <CustomTouchableOpacity key={`active-target-${target.targetId}`} onPress={() => onActiveTargetPress(target)}>
+          <ActiveTargetItem targetData={target} />
+        </CustomTouchableOpacity>
+      ))}
+      {hasExpiredTargets ? <ViewExpiredTargets /> : null}
+    </View>
+  )
+}
+
+const ViewAllClaims = () => {
+  const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const onViewAllClaimsPress = useRef(() => navigation.navigate('RecentClaims')).current
+
+  return (
     <View style={styles.ViewClaimContainer}>
-      <CustomTouchableOpacity onPress={handleViewAllClaimPress} style={styles.ViewClaimButton}>
+      <CustomTouchableOpacity onPress={onViewAllClaimsPress} style={styles.ViewClaimButton}>
         <CustomText style={styles.ViewClaimText}>{translate('personalisedTarget.viewAllClaims')}</CustomText>
-        <CustomImage
-          tintColor={isDark ? colors.palette.white : colors.palette.black}
-          resizeMode={'contain'}
-          source={images['thin_arrow_down']}
-          style={styles.ArrowDown}
-        />
+        <Icon name={'more-arrow'} size={10} color={isDark ? colors.palette.white : colors.palette.black} />
       </CustomTouchableOpacity>
     </View>
   )
+}
 
-  const NoActiveTargets = () => {
-    return (
-      <View style={styles.NoActiveContainer}>
-        <CustomImage source={images['no_active_target']} style={styles.NoActiveIcon} />
-        {hasExpiredTargets ? <ViewExpiredTargets /> : null}
-      </View>
-    )
+export const TargetSummary: React.FunctionComponent<TargetSummaryScreenProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+  const { activeTargets, hasExpiredTargets, totalWinningAmount, recentClaimsSummary } = store.PersonalisedTargetStore
+  const hasActiveTargets = !!activeTargets?.length
+
+  const [isLoading, setLoading] = useState(true)
+  const [isRefreshing, setRefreshing] = useState(false)
+
+  const getTargetSummaryData = async (isRefreshing = false) => {
+    const setLoader = isRefreshing ? setRefreshing : setLoading
+    setLoader(true)
+    await store.PersonalisedTargetStore.fetchRecentClaims(false, true)
+    await store.PersonalisedTargetStore.fetchUserTargetSummary()
+    setLoader(false)
   }
 
-  const handleActiveTargetPress = useRef((id: number) => {
-    navigation.navigate('TargetDetails', { targetId: id })
-  }).current
+  const onRefresh = useRef(() => getTargetSummaryData(true)).current
 
-  const GetActiveTargets = () => {
-    return (
-      <View style={styles.GetActiveTargetContainer}>
-        {activeTargets.map((target, index) => (
-          <CustomTouchableOpacity
-            key={`active-target-in-summary-${target.targetId}-${index}`}
-            onPress={() => handleActiveTargetPress(target?.targetId)}
-          >
-            <ActiveTargetItem targetData={target} />
-          </CustomTouchableOpacity>
-        ))}
-        {hasExpiredTargets ? <ViewExpiredTargets /> : null}
-      </View>
-    )
-  }
+  useEffect(() => {
+    getTargetSummaryData()
+  }, [])
 
-  const RecentClaimItem = ({ item }) => (
-    <View style={styles.RecentClaimContainer}>
-      <View style={styles.ClaimItemContainer}>
-        <ClaimedDetailItem {...item} />
-      </View>
-    </View>
-  )
+  const data = useMemo(() => {
+    const list = [{ type: RENDER_ITEM_TYPE.TARGET_SUMMARY_STATS }]
+    if (hasActiveTargets) {
+      list.push({ type: RENDER_ITEM_TYPE.ACTIVE_TARGETS })
+    } else {
+      list.push({ type: RENDER_ITEM_TYPE.NO_ACTIVE_TARGETS })
+    }
+    if (recentClaimsSummary.length) {
+      list.push({ type: RENDER_ITEM_TYPE.RECENT_CLAIMS_HEADER })
+      list.push(...recentClaimsSummary)
+      list.push({ type: RENDER_ITEM_TYPE.VIEW_ALL_CLAIMS })
+    } else {
+      list.push({ type: RENDER_ITEM_TYPE.RECENT_CLAIMS_EMPTY_LIST })
+    }
+    return list
+  }, [recentClaimsSummary, totalWinningAmount])
 
   const renderItem = ({ item }) => {
     switch (item.type) {
       case RENDER_ITEM_TYPE.TARGET_SUMMARY_STATS:
         return <TargetSummaryStats totalWinningAmount={totalWinningAmount} />
       case RENDER_ITEM_TYPE.NO_ACTIVE_TARGETS:
-        return <NoActiveTargets />
+        return <NoActiveTargets styles={styles} hasExpiredTargets={hasExpiredTargets}/>
       case RENDER_ITEM_TYPE.ACTIVE_TARGETS:
-        return <GetActiveTargets />
+        return <ActiveTargets activeTargets={activeTargets} hasExpiredTargets={hasExpiredTargets} styles={styles} />
       case RENDER_ITEM_TYPE.RECENT_CLAIMS_EMPTY_LIST:
-        return <EmptyListItem />
+        return <EmptyListItem styles={styles}/>
       case RENDER_ITEM_TYPE.RECENT_CLAIMS_HEADER:
         return <RecentClaimHeader />
       case RENDER_ITEM_TYPE.VIEW_ALL_CLAIMS:
         return <ViewAllClaims />
       default:
-        return <RecentClaimItem item={item} />
+        return <ClaimedDetailItem {...item} />
     }
   }
 
-  const onRefresh = async () => {
-    setRefreshing(true)
-    await getSummaryData()
-    setRefreshing(false)
-  }
-
-  const getFooterComponent = () => (
-    <View
-    style={[
-      styles.ListFooter,
-      {
-        height: list?.length ? tempData.length <= 3 ? 350 - tempData.length * 30 : 50  : 0
-      }
-    ]} />
-  )
-
   return (
-    <CustomImageBackground style={styles.Container} source={images['target_summary_bg']}>
+    <CustomImageBackground style={styles.Container} source={images.target_summary_bg}>
       <ScreenHeader title={'Your Targets'} containerStyle={styles.HeaderStyle} />
-      {!isRefreshing && isLoadingUserTargetSummary ? (
-        <LoadProgress containerStyle={styles.LoadingContainer} />
-      ) : (
-        <FlatList
-          keyExtractor={(_, index) => `target-summary-${index}`}
-          stickyHeaderIndices={[2]}
-          removeClippedSubviews={false}
-          data={tempData}
-          refreshing={isRefreshing}
-          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
-          renderItem={renderItem}
-          ListFooterComponent={getFooterComponent}
-        />
-      )}
+      <CustomFlashList
+        keyExtractor={(_, index) => `target-summary-${index}`}
+        stickyHeaderIndices={[2]}
+        data={data}
+        isRefreshing={isRefreshing}
+        renderItem={renderItem}
+        onRefresh={onRefresh}
+        isLoading={!isRefreshing && isLoading}
+        refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh}/>}
+      />
     </CustomImageBackground>
   )
 })

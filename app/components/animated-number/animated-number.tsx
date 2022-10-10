@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { memo, useEffect, useRef } from 'react'
 import { View, Animated, TextStyle, ViewStyle } from 'react-native'
 
 import { useTheme } from '@theme'
@@ -13,11 +13,12 @@ interface AnimatedNumberProps {
   duration?: number
   numberStyle?: TextStyle
   containerStyle?: ViewStyle
+  onAnimationFinished: () => void
 }
 
 const numbers = Array(10).fill(0).map((_, i) => i)
 
-const NumberElement = ({ value, height, numberStyle, duration = 500 }) => {
+const NumberElement = ({ value, height, numberStyle, duration = 500, onAnimationFinished }) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -34,7 +35,7 @@ const NumberElement = ({ value, height, numberStyle, duration = 500 }) => {
       toValue: +value,
       duration,
       useNativeDriver: true
-    }).start()
+    }).start(({ finished }) => finished && onAnimationFinished?.())
   }, [value])
 
   return (
@@ -44,22 +45,35 @@ const NumberElement = ({ value, height, numberStyle, duration = 500 }) => {
   )
 }
 
-export const AnimatedNumber = (props: AnimatedNumberProps) => {
-  const { value, height, duration, containerStyle, numberStyle } = props
+const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
+  const { value, height, duration, containerStyle, numberStyle, onAnimationFinished } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const animationEventSent = useRef(false)
+
   const valuesArray = String(value).split('')
 
   const finalHeight = height || containerStyle.height || 50
+
+  const onNumberUpdated = () => {
+    if (!animationEventSent.current) {
+      animationEventSent.current = true
+      onAnimationFinished?.()
+    }
+  }
+
+  useEffect(() => {
+    animationEventSent.current = false
+  }, [value])
 
   return (
     <View style={[styles.Container, containerStyle, { height: finalHeight }]}>
       {
         valuesArray.map((item, index) => {
           if ((/[0-9]/).test(item)) {
-            return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} />)
+            return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} onAnimationFinished={onNumberUpdated}/>)
           } else {
             return <CustomText key={`${index}`} style={[styles.NumberText, numberStyle]}>{item}</CustomText>
           }
@@ -68,3 +82,5 @@ export const AnimatedNumber = (props: AnimatedNumberProps) => {
     </View>
   )
 }
+
+export const AnimatedNumber = memo(AnimatedNumberComponent, (prevProps, nextProps) => prevProps.value === nextProps.value)

@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { useMemo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomText } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, PersonalisedTargetsPrizeItem } from '@components'
+import { addCommasToNumber, fixedToDecimal, getCountDownTime, images } from '@utils'
 import { colors } from '@theme'
-import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, convertNumberToCommasKLC } from '@utils'
 import { translate } from '@translate'
 
 import { ProgressBar } from '../../../components/progress-bar'
-import { ActiveTargetDataType, MilestonePrizesType, MilestoneType } from '../../model'
+import { ActiveTargetDataType } from '../../model'
 
 import { styles } from './active-target-item.styles'
 
@@ -15,53 +15,27 @@ type ActiveTargetProps = {
   targetData: ActiveTargetDataType
 }
 
-enum PRIZE_TYPES {
-  RCC = 'rcc',
-  RCB = 'rcb',
-  TOURNAMENT = 'tournament',
-  COMMISSION = 'commission',
-}
-
-enum PRIZE_APPEND_TYPES {
-  RCC = 'RCC',
-  RCB = 'RCB',
-  TOURNAMENT = 'Tournament',
-  COMMISSION = 'Commission',
-}
-
-enum EXCLUDE_PRIZE_TYPE {
-  TOURNAMENT_START_DATE = 'tournament_start_date',
-}
-
 export const ActiveTargetItem = (props: ActiveTargetProps) => {
   const { targetData } = props
   const { totalCoinsConsumed, totalCoinsEarned, milestones, expireOn } = targetData
 
-  const [milestoneProgress, setMilestoneProgress] = useState(0)
-  const [nextMilestoneData, setNextMilestoneData] = useState<MilestoneType>(null)
-  const [coinsLeftToEarn, setCoinsLeftToEarn] = useState(0)
-
-  const getCoinProgress = () => {
+  const [milestoneProgress, nextMilestoneData, coinsLeftToEarn] = useMemo(() => {
     const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
     let tempMilestoneProgress = 0
     let tempCoinsLeftToEarn = 0
-    const getNextMilestoneData = eligibleCoins
+    const nextMilestoneData = eligibleCoins
       ? milestones.find((item) => item.coins > eligibleCoins) || milestones[milestones.length - 1]
       : milestones?.[0] || null
-    if (getNextMilestoneData?.coins) {
-      const { coins = 0 } = getNextMilestoneData
+    if (nextMilestoneData?.coins) {
+      const { coins = 0 } = nextMilestoneData
       tempMilestoneProgress = coins ? (100 * eligibleCoins) / coins : 0
       tempCoinsLeftToEarn = coins - eligibleCoins
     }
-    setNextMilestoneData(getNextMilestoneData)
-    setMilestoneProgress(tempMilestoneProgress < 100 ? tempMilestoneProgress : 100)
-    setCoinsLeftToEarn(tempCoinsLeftToEarn)
-  }
-
-  useEffect(() => {
-    if (targetData) {
-      getCoinProgress()
-    }
+    return [
+      tempMilestoneProgress < 100 ? tempMilestoneProgress : 100,
+      nextMilestoneData,
+      tempCoinsLeftToEarn
+    ]
   }, [targetData])
 
   const getTargetHoodHeight: number =
@@ -69,61 +43,33 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
       ? 132 + 32
       : 132
 
-  const PrizeView = ({ appendType, value }) => (
-        <View style={styles.PrizeContainer}>
-            <CustomImage
-            resizeMode={'contain'}
-            source={images[appendType === 'Tournament' ? 'image_prize_ticket_icon' : 'milestone_money']}
-            style={styles.PrizeIcon} />
-            <CustomText numberOfLines={1} style={styles.PrizeText}>
-                { appendType !== 'Tournament' ? `₹${convertNumberToCommasKLC(fixedToDecimal(value, 2, true))} ${appendType}` : value}
-            </CustomText>
-        </View>
-  )
-
-  const getPrizeView = (prize: MilestonePrizesType) => {
-    const {type, value, tournamentName} = prize
-    if (prize.hasOwnProperty(EXCLUDE_PRIZE_TYPE.TOURNAMENT_START_DATE) || !value) {
-      return <View />
-    }
-    switch (type) {
-      case PRIZE_TYPES.RCC:
-        return <PrizeView appendType={PRIZE_APPEND_TYPES.RCC} value={value} />
-      case PRIZE_TYPES.RCB:
-        return <PrizeView appendType={PRIZE_APPEND_TYPES.RCB} value={value} />
-      case PRIZE_TYPES.TOURNAMENT:
-        return <PrizeView appendType={PRIZE_APPEND_TYPES.TOURNAMENT} value={tournamentName} />
-      case PRIZE_TYPES.COMMISSION:
-        return <PrizeView appendType={PRIZE_APPEND_TYPES.COMMISSION} value={value} />
-      default:
-        return <PrizeView appendType={''} value={value} />
-    }
-  }
-
   return (
     <View style={styles.Container}>
       <View style={styles.HeaderContainer}>
         <CustomImageBackground
           resizeMode={'stretch'}
-          source={images['active_target_bg']}
+          source={images.active_target_bg}
           style={[styles.BgIcon, { minHeight: getTargetHoodHeight }]}
         >
           <View style={styles.ActiveTargetTagContainer}>
-            <CustomImage resizeMode={'contain'} source={images['active_target_tag']} style={styles.ActiveTargetTag} />
+            <CustomImage resizeMode={'contain'} source={images.active_target_tag} style={styles.ActiveTargetTag} />
           </View>
           <View style={styles.EarnWinContainer}>
             <CustomText style={styles.EarnWinText}>{translate('personalisedTarget.earnAndWin')}</CustomText>
-            <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowIcon} />
+            <CustomImage resizeMode={'contain'} source={images.thin_arrow_down} style={styles.ArrowIcon} />
           </View>
-          {nextMilestoneData
-            ? nextMilestoneData.prizes.map((prize, index) => (
-                <View key={`prize-view-${prize}-${index}`}>{getPrizeView(prize)}</View>
-            ))
-            : null}
+          {nextMilestoneData?.prizes?.map((prize, index) => (
+            <PersonalisedTargetsPrizeItem
+              key={`prize-view-${prize}-${index}`}
+              prize={prize}
+              containerStyle={styles.TargetPrizeContainer}
+              textStyle={styles.TargetPrizeText}
+            />
+          )) || null}
         </CustomImageBackground>
       </View>
       <View style={styles.FooterContainer}>
-        <CustomImageBackground source={images['active_target_overlay']} style={styles.ActiveTargetOverlay}>
+        <CustomImageBackground source={images.active_target_overlay} style={styles.ActiveTargetOverlay}>
           <View style={styles.CoinsEarnedContainer}>
             <CustomText style={styles.CoinsEarnedText}>
               Coins Earned: <CustomText style={styles.TotalCoinsEarned}>{addCommasToNumber(fixedToDecimal(totalCoinsEarned, 2, true))}</CustomText>
@@ -139,7 +85,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
               {milestoneProgress < 100 ? (
                 <View style={styles.MilestoneProgressContainer}>
                   <CustomText style={styles.EarnText}>Earn</CustomText>
-                  <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+                  <CustomImage resizeMode={'contain'} source={images.money_coin} style={styles.InProgressMoneyCoin} />
                   <CustomText style={styles.InProgressMoreCoinText}>
                     {`${addCommasToNumber(fixedToDecimal(coinsLeftToEarn, 2, true))} more coins to win prize.`}
                   </CustomText>

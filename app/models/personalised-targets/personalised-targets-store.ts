@@ -1,298 +1,266 @@
-import { flow, types } from "mobx-state-tree"
+import { flow, types } from 'mobx-state-tree'
 
-import { DATE_FORMAT, formatDate } from "@utils"
-import { CLAIMS_INITIAL_PAGE_NUM, CLAIMS_LIMIT, DETAILS_INITIAL_PAGE_NUM, DETAILS_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
-import { Api } from "@services"
+import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
+import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
+import { Api } from '@services'
 
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
-import { withRootStore } from "../extensions/with-root-store"
-import { defaultFilterValues, targetInitialData } from "./targets-data"
+import { withRootStore } from '../extensions/with-root-store'
 
-export const PersonalisedTargetModel = types
-  .model('PersonalisedTargetStore')
-  .extend(withRootStore)
-  .volatile(() => ({
-    ...targetInitialData,
-    milestoneClaimId: 0,
-    isTargetClaimModalVisible: false,
-    isRewardClaimedModalVisible: false,
-    isClaimTriggered: false
-  }))
-  .actions((self) => {
-    const updateDetailsData = (data) => {
-      self.claimDetails = data
-    }
+export const defaultFilterValues = {
+  prizeTypeRCC: false,
+  prizeTypeRCB: false,
+  prizeTypeCommission: false,
+  prizeTypeTicket: false,
+  startDate: subtractFromDate(null, 30, TIME_HANDS.DAYS),
+  endDate: new Date(),
+  totalFilterCount: 0,
+}
 
-    const updateTotalRecords = (data) => {
-      self.totalDetails = data
-    }
+const personalisedTargetActions = self => ({
 
-    const fetchClaimDetails = flow(function* (targetId: number, pageNum = 0) {
+  clearClaimsFilters: () => {
+    self.recentClaimsFiltersEdited = { ...defaultFilterValues }
+  },
+
+  updateClaimsFilters: (filters) => {
+    self.recentClaimsFiltersEdited = { ...self.recentClaimsFiltersEdited, ...filters }
+  },
+
+  resetClaimDetails: () => {
+    self.coinsLedger = []
+    self.coinsLedgerTotalRecords = 0
+  },
+
+  resetTargetDetails: () => {
+    self.targetDetails = {}
+  },
+
+  fetchCoinsLedger: flow(function* (targetId: number, increaseOffset = false) {
+
+    if (!increaseOffset || (increaseOffset && self.coinsLedgerTotalRecords > self.coinsLedger.length)) {
       try {
-        self.isLoadingClaimDetails = true
-        const params = [
-          { key: 'offset', value: pageNum },
-          { key: 'target_id', value: targetId },
-          { key: 'limit', value: DETAILS_LIMIT },
-        ]
-        const data = yield Api.getClaimDetails(params)
-        const { claimsList, totalRecords } = data.msg
-        let updatedDetailsList
-        if (pageNum === DETAILS_INITIAL_PAGE_NUM) {
-          updatedDetailsList = claimsList
+        if (increaseOffset) {
+          self.claimDetailsOffset += 1
         } else {
-          updatedDetailsList = [...self.claimDetails, ...claimsList]
+          self.claimDetailsOffset = 0
         }
-        updateDetailsData(updatedDetailsList)
-        updateTotalRecords(totalRecords)
-        self.isLoadingClaimDetails = false
+        const params = { offset: self.claimDetailsOffset, target_id: targetId, limit: COINS_LEDGER_LIMIT, }
+        const data = yield Api.getTargetCoinsDetails(params)
+        const { coinsLedger, totalRecords } = data.msg
+        self.coinsLedger = increaseOffset ? [...self.coinsLedger, ...coinsLedger] : coinsLedger
+        self.coinsLedgerTotalRecords = totalRecords
         return data.msg
       } catch (error) {
-        self.isLoadingClaimDetails = false
         const errCode = error?.code
         switch (errCode) {
-          case ERROR_CODES.TARGET_NOT_EXIST: self.rootStore.ToasterStore.showSnackbar({
-            status: SNACKBAR_STATUS.ERROR,
-            error: error.message,
-            translate: false
-          })
+          case ERROR_CODES.TARGET_NOT_EXIST:
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: error.message,
+              translate: false
+            })
             break
           default:
             self.rootStore.showApiError({
               error,
               defaultError: 'userClaimDetailsFailed',
-              sentryLogText: 'fetchClaimDetails',
+              sentryLogText: 'fetchCoinsLedger',
             })
         }
       }
-    })
-
-    const resetClaimDetails = () => {
-      updateDetailsData([])
-      updateTotalRecords(0)
     }
+  }),
 
-    const updateClaimsData = (data) => {
-      self.recentClaims = data
-    }
+  fetchRecentClaims: flow (function* (increaseOffset = false, isSummary = false) {
 
-    const updateClaimRecords = (data) => {
-      self.totalClaims = data
-    }
+    if (self.filtersUpdated || !increaseOffset || (increaseOffset && self.totalRecentClaims > self.recentClaims.length)) {
+      try {
+        const { startDate, endDate, prizeTypeRCC, prizeTypeRCB, prizeTypeCommission, prizeTypeTicket } = self.recentClaimsFiltersEdited
+        self.recentClaimsFilters = { ...self.recentClaimsFilters, ...self.recentClaimsFiltersEdited }
 
-    const resetClaims = () => {
-      self.recentClaims = []
-    }
-    const setShowEligibilityModal = (value: boolean) => {
-      self.showEligibilityModal = value
-    }
+        if (increaseOffset) {
+          self.recentClaimsOffset += 1
+        } else {
+          self.recentClaimsOffset = 0
+        }
 
-    const updateRewardClaimedModal = (value: boolean) => {
-      self.isRewardClaimedModalVisible = value
-      if (!value) {
-        self.milestoneClaimId = 0
-        self.isClaimTriggered = false
+        const params: any = {
+          offset: self.recentClaimsOffset,
+          limit: CLAIMS_LIMIT,
+          from_date: formatDate(startDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss),
+          to_date: formatDate(endDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss),
+        }
+        if (!isSummary && (prizeTypeRCC || prizeTypeRCB || prizeTypeCommission || prizeTypeTicket)) {
+          const type = []
+          prizeTypeRCC && type.push('rcc')
+          prizeTypeRCB && type.push('rcb')
+          prizeTypeCommission && type.push('commission')
+          prizeTypeTicket && type.push('ticket')
+          params.prize_type = type.join(',')
+        }
+
+        const data = yield Api.getRecentClaims(params)
+
+        const { claimsList, totalRecentClaims } = data.msg
+
+        self.recentClaims = increaseOffset ? [...self.recentClaims, ...claimsList] : claimsList
+        if (isSummary) self.recentClaimsSummary = claimsList
+        self.totalRecentClaims = totalRecentClaims
+
+      } catch (error) {
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'userRecentClaimsFailed',
+          sentryLogText: 'fetchRecentClaims',
+        })
       }
     }
+  }),
 
-    const fetchRecentClaims = flow (function* (filters, pageNum = 0) {
-      let areFiltersUnchanged = true
-      Object.keys(filters).forEach(filterKey => {
-        areFiltersUnchanged = areFiltersUnchanged && filters[filterKey] === self.recentClaimsFilters[filterKey]
+  fetchUserTargetSummary: flow(function* () {
+    try {
+      const apiResp = yield Api.getUserTargetSummary()
+      const {
+        activeTargets = [],
+        hasExpiredTargets = false,
+        totalWinningAmount = 0,
+        totalTicketsAmount = 0,
+        totalRccAmount = 0,
+        totalRcbAmount = 0,
+        totalCashAmount = 0,
+      } = apiResp.msg
+      self.activeTargets = activeTargets
+      self.hasExpiredTargets = hasExpiredTargets
+      self.totalWinningAmount = totalWinningAmount
+      self.totalTicketsAmount = totalTicketsAmount
+      self.totalRccAmount = totalRccAmount
+      self.totalRcbAmount = totalRcbAmount
+      self.totalCashAmount = totalCashAmount
+      return apiResp?.msg
+    }
+    catch (error) {
+      self.rootStore.showApiError({
+        error,
+        defaultError: 'fetchUserTargetSummaryFailed',
+        sentryLogText: 'fetchUserTargetSummary',
       })
+    }
+  }),
 
-      if (!areFiltersUnchanged || self.totalClaims > CLAIMS_LIMIT * (pageNum + 1) || pageNum === CLAIMS_INITIAL_PAGE_NUM) {
-        try {
-          const { startDate, endDate, prizeTypeRCC, prizeTypeRCB, prizeTypeCommission, prizeTypeTicket } = filters
-          self.recentClaimsFilters = { ...self.recentClaimsFilters, ...filters }
-          self.isLoadingRecentClaims = true
-          const params = [
-            { key: 'offset', value: pageNum || 0 },
-            { key: 'limit', value: CLAIMS_LIMIT },
-            { key: 'from_date', value: formatDate(startDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) },
-            { key: 'to_date', value: formatDate(endDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) },
-          ]
-          if (prizeTypeRCC || prizeTypeRCB || prizeTypeCommission || prizeTypeTicket) {
-            const type = []
-            prizeTypeRCC && type.push('rcc')
-            prizeTypeRCB && type.push('rcb')
-            prizeTypeCommission && type.push('commission')
-            prizeTypeTicket && type.push('ticket')
-            params.push({ key: 'prize_type', value: type.join(',') })
-          }
+  fetchTargetDetails: flow (function* (targetId: number) {
+    try {
+      self.isLoadingTargetDetails = true
+      const params: any = {
+        target_id: targetId,
+      }
 
-          const data = yield Api.getRecentClaims(params)
-          const { claimsList, totalRecords } = data.msg
-          let updatedClaimsList
-          if (pageNum === CLAIMS_INITIAL_PAGE_NUM) {
-            updatedClaimsList = claimsList
-          } else {
-            updatedClaimsList = [...self.recentClaims, ...claimsList]
-          }
-          updateClaimsData(updatedClaimsList)
-          updateClaimRecords(totalRecords)
-          self.isLoadingRecentClaims = false
-          return data.msg
-        } catch (error) {
-          self.isLoadingRecentClaims = false
+      const data = yield Api.getTargetDetails(params)
+      self.targetDetails = data.msg
+      self.isLoadingTargetDetails = false
+      return data.msg
+    } catch (error) {
+      self.isLoadingTargetDetails = false
+      self.targetDetails = {}
+      self.rootStore.showApiError({
+        error,
+        defaultError: 'userTargetDetailsFailed',
+        sentryLogText: 'fetchTargetDetails',
+      })
+    }
+  }),
+
+  fetchExpiredTargets: flow(function* (pageNum?: number) {
+    try {
+      const params: any = [
+        { key: 'limit', value: RECORD_LIMIT },
+        { key: 'offset', value: pageNum }
+      ]
+      const data = yield Api.getExpiredTargets(params)
+      const { expiredTargetsList, totalRecords } = data.msg
+      let updatedList: any[]
+      if (pageNum === INITIAL_PAGE_NUM) {
+        updatedList = expiredTargetsList
+      } else {
+        updatedList = [...self.expiredTargets, ...expiredTargetsList]
+      }
+      self.expiredTargets = updatedList
+      self.totalRecords = totalRecords
+      return data.msg
+    }
+    catch (error) {
+      self.rootStore.showApiError({
+        error,
+        defaultError: 'userExpiredTargetsFailed',
+        sentryLogText: 'fetchExpiredTargets'
+      })
+    }
+  }),
+
+  claimTargetMilestone: flow(function* (milestoneId: number, targetId: number) {
+    try {
+      const params: any = { target_id: targetId, milestone_id: milestoneId }
+      const data = yield Api.postClaimTargetMilestone(params)
+      return data?.msg
+
+    } catch (error) {
+      const errCode = error?.code
+      switch (errCode) {
+        case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: error.message,
+          translate: false
+        })
+          break
+        default:
           self.rootStore.showApiError({
             error,
-            defaultError: 'userRecentClaimsFailed',
-            sentryLogText: 'fetchRecentClaims',
+            defaultError: 'claimTargetMilestoneFailed',
+            sentryLogText: 'claimTargetMilestone'
           })
-        }
       }
-    })
-
-    const clearClaimsFilters = () => {
-      self.recentClaimsFiltersEdited = { ...defaultFilterValues }
     }
+  }),
+})
 
-    const updateClaimsFilters = (filters) => {
-      self.recentClaimsFiltersEdited = { ...self.recentClaimsFiltersEdited, ...filters }
+export const PersonalisedTargetModel = types
+  .model('PersonalisedTargetStore')
+  .extend(withRootStore)
+  .actions(personalisedTargetActions)
+  .volatile(() => ({
+
+    activeTargets: [],
+    hasExpiredTargets: false,
+    totalWinningAmount: 0,
+    totalTicketsAmount: 0,
+    totalRccAmount: 0,
+    totalRcbAmount: 0,
+    totalCashAmount: 0,
+    isLoadingTargetDetails: false,
+    targetDetails: {},
+    expiredTargets: [],
+
+    totalRecords: 0,
+    isRewardClaimedModalVisible: false,
+
+    coinsLedger: [],
+    coinsLedgerTotalRecords: 0,
+
+    recentClaimsFilters: { ...defaultFilterValues },
+    recentClaimsFiltersEdited: { ...defaultFilterValues },
+    recentClaims: [],
+    recentClaimsSummary: [],
+    totalRecentClaims: 0,
+    recentClaimsOffset: 0,
+
+  }))
+  .views(self => ({
+    get filtersUpdated () {
+      let areFiltersUnchanged = true
+      Object.keys(self.recentClaimsFilters).forEach(filterKey => {
+        areFiltersUnchanged = areFiltersUnchanged && self.recentClaimsFiltersEdited[filterKey] === self.recentClaimsFilters[filterKey]
+      })
+
+      return !areFiltersUnchanged
     }
-
-    const fetchUserTargetSummary = flow(function* () {
-      try {
-        const apiResp = yield Api.getUserTargetSummary()
-        const {
-          activeTargets = [],
-          hasExpiredTargets = false,
-          totalWinningAmount = 0,
-          totalTicketsAmount = 0,
-          totalRccAmount = 0,
-          totalRcbAmount = 0,
-          totalCashAmount = 0,
-        } = apiResp.msg
-        self.activeTargets = activeTargets
-        self.hasExpiredTargets = hasExpiredTargets
-        self.totalWinningAmount = totalWinningAmount
-        self.totalTicketsAmount = totalTicketsAmount
-        self.totalRccAmount = totalRccAmount
-        self.totalRcbAmount = totalRcbAmount
-        self.totalCashAmount = totalCashAmount
-        self.isLoadingUserTargetSummary = false
-        return apiResp?.msg
-      }
-      catch (error) {
-        self.isLoadingUserTargetSummary = false
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'fetchUserTargetSummaryFailed',
-          sentryLogText: 'fetchUserTargetSummary',
-        })
-      }
-    })
-    const fetchTargetDetails = flow (function* (targetId: number) {
-      try {
-        self.isLoadingTargetDetails = true
-        const params: any = {
-          target_id: targetId,
-        }
-
-        const data = yield Api.getTargetDetails(params)
-        self.milestoneDetails = data.msg.targetList
-        const { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount, stakes, gameTypes, tournamentTypes, isAllStakesIncluded } = data.msg
-        self.targetDetails = { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount, stakes, gameTypes, tournamentTypes, isAllStakesIncluded }
-        self.isLoadingTargetDetails = false
-        return data.msg
-      } catch (error) {
-        self.isLoadingTargetDetails = false
-        self.targetDetails = {}
-        self.milestoneDetails = []
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'userTargetDetailsFailed',
-          sentryLogText: 'fetchTargetDetails',
-        })
-      }
-    })
-
-    const resetTargetDetails = flow(function* () {
-      self.targetDetails = {}
-      self.milestoneDetails = []
-    })
-
-    const fetchExpiredTargets = flow(function* (pageNum?: number) {
-      try {
-        const params: any = [
-          { key: 'limit', value: RECORD_LIMIT },
-          { key: 'offset', value: pageNum }
-        ]
-        const data = yield Api.getExpiredTargets(params)
-        const { expiredTargetsList, totalRecords } = data.msg
-        let updatedList: any[]
-        if (pageNum === INITIAL_PAGE_NUM) {
-          updatedList = expiredTargetsList
-        } else {
-          updatedList = [...self.expiredTargets, ...expiredTargetsList]
-        }
-        self.expiredTargets = updatedList
-        self.totalRecords = totalRecords
-        return data.msg
-      }
-      catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'userExpiredTargetsFailed',
-          sentryLogText: 'fetchExpiredTargets'
-        })
-      }
-    })
-
-    const setClaimModalVisible = flow(function* (status: boolean) {
-      self.isTargetClaimModalVisible = status
-    })
-
-    const setMilestoneClaimId = flow(function* (milestoneId: number) {
-      self.milestoneClaimId = milestoneId
-    })
-    return {
-      fetchClaimDetails,
-      fetchExpiredTargets,
-      fetchTargetDetails,
-      fetchUserTargetSummary,
-      fetchRecentClaims,
-      clearClaimsFilters,
-      updateClaimsFilters,
-      resetClaims,
-      setClaimModalVisible,
-      setMilestoneClaimId,
-      updateRewardClaimedModal,
-      setShowEligibilityModal,
-      resetClaimDetails,
-      resetTargetDetails
-    }
-  })
-  .actions((self) => ({
-    claimTargetMilestone: flow(function* (milestoneId: number, targetId: number) {
-      try {
-        const params: any = {
-          target_id: targetId,
-          milestone_id: milestoneId
-        }
-        const data = yield Api.postClaimTargetMilestone(params)
-        self.isTargetClaimModalVisible = false
-        self.isClaimTriggered = true
-        self.fetchTargetDetails(targetId)
-        return data?.msg
-      }
-      catch (error) {
-        const errCode = error?.code
-        switch (errCode) {
-          case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
-            status: SNACKBAR_STATUS.ERROR,
-            error: error.message,
-            translate: false
-          })
-            break
-          default:
-            self.rootStore.showApiError({
-              error,
-              defaultError: 'claimTargetMilestoneFailed',
-              sentryLogText: 'claimTargetMilestone'
-            })
-        }
-      }
-    }),
   }))

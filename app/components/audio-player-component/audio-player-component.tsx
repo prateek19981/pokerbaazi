@@ -109,12 +109,10 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
   }, [isMiniPlayer, shouldPlayAudio])
 
   useEffect(() => {
-    (async() => {
-      if (audio && audio !== currentAudio && specialThemeAnthemConfig?.enabled) {
-        currentAudio = audio
-        await loadAudio()
-      }
-    })()
+    if (audio && audio !== currentAudio && specialThemeAnthemConfig?.enabled) {
+      currentAudio = audio
+      loadAudio()
+    }
   }, [audio])
 
   useEffect(() => {

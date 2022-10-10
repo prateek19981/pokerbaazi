@@ -87,27 +87,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 15,
   },
   TargetView: {
-    borderRadius: 4,
-    height: 24,
     borderColor: colors.palette.yellow0A,
-    borderWidth: 1,
     backgroundColor: colors.palette.blue0B3,
-    flexDirection: 'row',
-    alignItems: 'center',
     marginTop: 5,
-    marginRight: 5,
+    paddingVertical: 3
   },
   TargetText: {
-    color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 12,
-    flex: 1
   },
   TargetIconContainer: {
     height: 13,
     width: 18,
-    alignSelf: 'center',
-    margin: 5,
   },
   HighlightedText: {
     color: colors.palette.redFF8,

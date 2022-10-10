@@ -18,7 +18,7 @@ type ProgressBarProps = {
 export const ProgressBar = (props: ProgressBarProps) => {
   const { progressPercentage = 0, progressBackgroundColor } = props
 
-  const progress = progressPercentage >= 0 ? progressPercentage : 0
+  const progress = Math.min(Math.max(progressPercentage, 0), 100)
 
   const ProgressIndicator = () => (
     <View style={[styles.ProgressIndicator, { left: (progress * PROGRESS_BAR_WIDTH) / 100 - 10 }]}>

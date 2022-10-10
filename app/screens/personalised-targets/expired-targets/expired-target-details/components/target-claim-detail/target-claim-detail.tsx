@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 
-import { DetailItem } from '../../../../claim-details/components/details-item'
+import { DetailsItem } from '../../../../../personalised-targets-coins-ledger/components/details-item'
 
 interface TargetClaimProps {
   targetId: string
@@ -13,22 +13,22 @@ interface TargetClaimProps {
 export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((props) => {
   const store = useStores()
   const { targetId = 0 } = props
-  const { claimDetails, isLoadingClaimDetails } = store.PersonalisedTargetStore
+  const { coinsLedger, isLoadingClaimDetails } = store.PersonalisedTargetStore
 
   useEffect(() => {
-    targetId && store.PersonalisedTargetStore.fetchClaimDetails(targetId)
+    targetId && store.PersonalisedTargetStore.fetchCoinsLedger(targetId)
   }, [targetId])
 
   useEffect(() => {
-    
+
     return () => {
       store.PersonalisedTargetStore.resetClaimDetails()
     }
   }, [])
 
   const renderItem = ({ item, index }) => {
-    const isEnd = index === claimDetails.length - 1
-    return <DetailItem {...item} index={index} isEnd={isEnd} />
+    const isEnd = index === coinsLedger.length - 1
+    return <DetailsItem {...item} index={index} isEnd={isEnd} />
   }
 
   return (
@@ -36,7 +36,7 @@ export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((
       {!isLoadingClaimDetails && (
         <FlatList
           keyExtractor={(item, index) => `${item.targetName}${index}`}
-          data={claimDetails}
+          data={coinsLedger}
           renderItem={renderItem}
           showsVerticalScrollIndicator={false}
         />

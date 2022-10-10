@@ -14,7 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NumberText: {
     fontSize: 50,
-    color: colors.inverseWhiteBlackColor
+    color: colors.inverseWhiteBlackColor,
   } as TextStyle
 
 })

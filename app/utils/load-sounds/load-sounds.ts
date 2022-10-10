@@ -27,7 +27,7 @@ export const sounds = {
   buttonPressAof: { file: require('./sounds/aof-button-press.mp3'), title: 'AOF Button Press', icon: '', count: 1 },
   generic: { file: require('./sounds/generic.mp3'), title: 'Generic Default', icon: '', count: 1 },
   goat: { file: require('./sounds/goat.wav'), title: 'GOAT', icon: '', count: 1 },
-  specialThemeAnthem: { file: require('./sounds/card-deal-community.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
+  specialThemeAnthem: { file: require('./sounds/goat-theme.mp3'), title: 'GOAT', icon: 'image_nps_music_icon', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds
@@ -158,11 +158,8 @@ const loadSound = async (id: SoundType, source?: string | number, title?: string
   if (assets[id]) {
     return assets[id]
   }
-  const sound: Sound = new Sound()
-  assets[id] = sound.load(source, title, icon, count)
-    .then(() => {
-      assets[id] = sound
-    })
+  assets[id] = new Sound()
+  await (assets[id] as Sound).load(source, title, icon, count)
   return assets[id]
 }
 
