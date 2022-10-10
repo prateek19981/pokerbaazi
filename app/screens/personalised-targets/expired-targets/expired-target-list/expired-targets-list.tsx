@@ -28,10 +28,10 @@ export const ExpiredTargetsList = () => {
   const [isLoadingFromBottom, setLoadingFromBottom] = useState(false)
 
   const handleExpireTargetItemPress = (id: number) => {
-    navigation.navigate('ExpiredTargetDetails', { targetId: id })
+    navigation.navigate('TargetDetails', { targetId: id })
   }
 
-  const onRefresh = async() => {
+  const onRefresh = async () => {
     setIsRefreshing(true)
     await store.PersonalisedTargetStore.fetchExpiredTargets(INITIAL_PAGE_NUM)
     setIsRefreshing(false)

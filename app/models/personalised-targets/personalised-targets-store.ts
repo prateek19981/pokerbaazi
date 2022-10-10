@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
-import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
+import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { Api } from '@services'
 
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
@@ -58,8 +58,7 @@ const personalisedTargetActions = self => ({
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: error.message,
-              translate: false
-            })
+            }, { translate: false, priority: ToasterPriority.HIGH })
             break
           default:
             self.rootStore.showApiError({
@@ -209,14 +208,13 @@ const personalisedTargetActions = self => ({
         case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
           error: error.message,
-          translate: false
-        })
+        }, { translate: false, priority: ToasterPriority.HIGH })
           break
         default:
           self.rootStore.showApiError({
             error,
             defaultError: 'claimTargetMilestoneFailed',
-            sentryLogText: 'claimTargetMilestone'
+            sentryLogText: 'claimTargetMilestone',
           })
       }
     }
