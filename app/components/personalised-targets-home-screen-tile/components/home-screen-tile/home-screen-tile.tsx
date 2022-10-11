@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useMemo } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -24,7 +24,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   const { targetData } = props
   const { expireOn, activeMilestone, totalEligibleCoins, targetId } = targetData || {}
 
-  const navigateToRoute = useRef(() => navigation.navigate('TargetDetails', { targetId })).current
+  const navigateToRoute = () => navigation.navigate('TargetDetails', { targetId })
 
   const [percentageCompleted, coinsToEarn, expiresOn] = useMemo(() => {
 

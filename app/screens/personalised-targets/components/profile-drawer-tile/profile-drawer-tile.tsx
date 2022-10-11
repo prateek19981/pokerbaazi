@@ -1,6 +1,5 @@
 import React from 'react'
 import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
@@ -9,18 +8,15 @@ import { useStores } from '@models'
 
 import { makeStyles } from './profile-drawer-tile.styles'
 
-export const ProfileDrawerTile = () => {
+export const ProfileDrawerTile = ({ onPress }) => {
   const { colors, isDark } = useTheme()
-  const navigation = useNavigation()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { personalisedTargets = {} } = store.UserStore
   const { hasActiveTargets = false, hasExpiredTargets = false } = personalisedTargets
 
-  const onPressNavigate = () => navigation.navigate('TargetSummary', { goBackRoute: null })
-
   return hasActiveTargets || hasExpiredTargets ? (
-    <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={onPressNavigate}>
+    <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={onPress}>
       <CustomImageBackground source={images['image_personalised_target']} resizeMode={'contain'} style={styles.PersonalisedTileBackground}>
         <View style={styles.TargetIconContainer}>
           <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetIcon} />
