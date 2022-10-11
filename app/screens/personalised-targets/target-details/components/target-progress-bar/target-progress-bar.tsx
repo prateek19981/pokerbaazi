@@ -26,8 +26,6 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
 
   const animatedProgress = useRef(new Animated.Value(0)).current
 
-  console.log({ milestoneStatusPositions, progressBarHeight, progress })
-
   useEffect(() => {
     Animated.timing(animatedProgress, {
       toValue: progress,
@@ -42,6 +40,9 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
     const offset = 30
     const inputRange = milestones.map((milestones) => 100 * (milestones.coins / maxCoinsToAchieve))
     const outputRange = inputRange.map((item, index) => milestoneStatusPositions[index] + offset || item)
+
+    inputRange.unshift(0)
+    outputRange.unshift(0)
 
     return { inputRange, outputRange }
 
