@@ -1,7 +1,7 @@
 {
   "hardMandatory": {
     "release": true,
-    "staging-test": true,
+    "staging-test": false,
     "staging-prod": false
   }
 }

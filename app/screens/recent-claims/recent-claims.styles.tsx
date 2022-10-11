@@ -16,7 +16,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: isDark ? colors.palette.grey9E : colors.palette.greyA6A,
     borderRadius: 4,
-    marginBottom: 25,
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 16
@@ -36,17 +35,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ListHeaderContainer: {
     flexDirection: 'row',
     paddingBottom: 14,
-    marginHorizontal: 16,
-    backgroundColor: isDark ? colors.palette.black : colors.palette.white
+    backgroundColor: isDark ? colors.palette.black : colors.palette.white,
   } as ViewStyle,
 
   LeftContainer: {
-    width: 215,
+    flex: 1.2,
     flexDirection: 'row',
     alignItems: 'center',
+    paddingLeft: 16,
   } as ViewStyle,
 
   RightContainer: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-start',
     flexDirection: 'row',

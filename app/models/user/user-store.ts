@@ -57,6 +57,7 @@ const userActions = self => ({
       self.personalisedTargets = personalisedTargets
       const activeTarget = personalisedTargets.activeTargets?.find((target) => !target.isSeen)
       if (activeTarget) {
+        self.personalisedModalTargetIdToBeSeen = activeTarget?.targetId
         self.personalisedTargetModalData = activeTarget
         self.isPersonalisedTargetModalSeen = activeTarget.isSeen
         self.isModalDataLoading = false
@@ -609,12 +610,15 @@ const coinEnquiryActions = self => ({
 
 const personalisedTargetsActions = self => ({
 
-  setTargetSeen: flow(function* (targetId) {
+  setTargetSeen: flow(function* () {
     const params: any = {
-      target_id: targetId
+      target_id: self.personalisedModalTargetIdToBeSeen
     }
     try {
       const result = yield Api.putTargetSeen(params)
+      self.isPersonalisedTargetModalSeen = true
+      self.personalisedTargetModalData = {}
+      self.personalisedModalTargetIdToBeSeen = 0
       const data = result?.msg
       return data
     }

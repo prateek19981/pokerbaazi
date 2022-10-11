@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
@@ -13,46 +13,43 @@ type ProgressBarProps = {
   lastMilestoneHeight: number
   eligibleCoins: number
   milestones: any[]
+  milestoneStatusPositions: number[]
 }
 
 export const TargetProgressBar = (props: ProgressBarProps) => {
-  const { progressBarHeight = 0, lastMilestoneHeight = 0, milestones, eligibleCoins = 0 } = props
-
+  const { progressBarHeight = 0, lastMilestoneHeight = 0, milestoneStatusPositions, milestones, eligibleCoins = 0 } = props
   const lastMilestone = milestones?.[milestones.length - 1] || {}
 
-  // TODO - Need to set the progress to precise value
-  // const currentActiveMilestoneIndex = milestones.findIndex(milestone => milestone.coins > eligibleCoins) || 0
-  // const previousMilestoneCoins = (currentActiveMilestoneIndex > 0 ? milestones?.[currentActiveMilestoneIndex - 1] : {})?.coins || 0
-  // const currentMilestoneCoins = milestones[currentActiveMilestoneIndex]?.coins - previousMilestoneCoins
-  // console.log(currentActiveMilestoneIndex, previousMilestoneCoins, currentMilestoneCoins, progressBarHeight, lastMilestoneHeight)
-
   const { coins: maxCoinsToAchieve = 0 }: any = lastMilestone
-  const progress = eligibleCoins < maxCoinsToAchieve ? (eligibleCoins * 100) / maxCoinsToAchieve : 100
+  const progress = Math.max(Math.min(100 * (eligibleCoins / maxCoinsToAchieve), 100), 0)
   const progressStickHeight = progressBarHeight ? progressBarHeight - lastMilestoneHeight + 10 : 0
-  const progressGradientHeight = (progress * progressBarHeight) / 100
 
-  const animatedHeight = useRef(new Animated.Value(0)).current
-  const animatedProgressIndicatorTop = useRef(new Animated.Value(0)).current
+  const animatedProgress = useRef(new Animated.Value(0)).current
 
   useEffect(() => {
-    Animated.timing(animatedHeight, {
-      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight - lastMilestoneHeight + 15 : 0,
+    Animated.timing(animatedProgress, {
+      toValue: progress,
       duration: 500,
       easing: Easing.linear,
       useNativeDriver: false
     }).start()
 
-    Animated.timing(animatedProgressIndicatorTop, {
-      toValue: progressGradientHeight > 0 && lastMilestoneHeight > 0 ? progressGradientHeight - lastMilestoneHeight + 10 : 0,
-      duration: 500,
-      easing: Easing.linear,
-      useNativeDriver: false
-    }).start()
+  }, [progress])
 
-  }, [progressGradientHeight, lastMilestoneHeight])
+  const animatedProgressConfig = useMemo(() => {
+    const offset = 30
+    const inputRange = milestones.map((milestones) => 100 * (milestones.coins / maxCoinsToAchieve))
+    const outputRange = inputRange.map((item, index) => milestoneStatusPositions[index] + offset || item)
+
+    inputRange.unshift(0)
+    outputRange.unshift(0)
+
+    return { inputRange, outputRange }
+
+  }, [milestoneStatusPositions])
 
   const Progress = () => (
-    <Animated.View style={[styles.ProgressAchievedContainer, { height: animatedHeight }]}>
+    <Animated.View style={[styles.ProgressAchievedContainer, { height: animatedProgress.interpolate(animatedProgressConfig) }]}>
       <LinearGradient
         colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
         style={styles.ProgressAchieved}
@@ -61,7 +58,7 @@ export const TargetProgressBar = (props: ProgressBarProps) => {
   )
 
   const ProgressIndicator = () => (
-    <Animated.View style={[styles.ProgressIndicator, { top: animatedProgressIndicatorTop }]}>
+    <Animated.View style={[styles.ProgressIndicator, { transform: [{ translateY: animatedProgress.interpolate(animatedProgressConfig) }] }]}>
       <CustomImage resizeMode={'contain'} source={images.progress_coin} style={styles.ProgressCoin} />
     </Animated.View>
   )

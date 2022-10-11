@@ -102,6 +102,7 @@ export * from './carousel-reanimated'
 export * from './personalised-targets-bottom-modal'
 export * from './personalised-targets-home-screen-tile'
 export * from './personalised-targets-prize-item'
+export * from './personalised-targets-milestone-achieved-modal'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

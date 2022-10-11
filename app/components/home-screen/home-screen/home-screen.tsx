@@ -12,6 +12,7 @@ import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { makeStyles } from './home-screen.styles'
 import { Device } from '@baazi-games/rn-utils-device'
+import { PersonalisedTargetsMilestoneAchievedModal } from '../../personalised-targets-milestone-achieved-modal'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -128,6 +129,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         useBlurViewForIOS={true}
         containerStyle={isNudgeVisible ? { bottom: 140 } : {}}
       />
+
+      {personalisedTargets?.activeTargets?.length ? <PersonalisedTargetsMilestoneAchievedModal /> : null}
+
     </>
   )
 })

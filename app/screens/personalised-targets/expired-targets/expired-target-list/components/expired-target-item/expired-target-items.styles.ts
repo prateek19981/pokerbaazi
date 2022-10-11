@@ -44,9 +44,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   },
   ArrowIcon: {
-    width: 11,
-    height: 6,
-    transform: [{ rotate: '-90deg' }],
     marginLeft: 4,
   },
   InfoContainer: {

@@ -6,19 +6,29 @@ import { convertNumberToCommasKLC, images, DATE_FORMAT, getFormattedDate } from 
 import { useTheme } from '@theme'
 
 import { makeStyles } from './personalised-targets-prize-item.styles'
+import { translate } from '@translate'
 
 interface PersonalisedTargetsPrizeItemProps {
   prize: any
   numberOfLines?: number
+  showFullTitle?: boolean
   containerStyle?: ViewStyle
   imageStyle?: ImageStyle
   textStyle?: TextStyle
 }
+
 const prizeLabels = {
   rcc: 'RCC',
   rcb: 'RCB',
   commission: 'Commission',
   tournament: 'Tournament',
+}
+
+const prizeLabelsFull = {
+  rcc: translate('personalisedTarget.prizeTypes.rcc'),
+  rcb: translate('personalisedTarget.prizeTypes.rcb'),
+  commission: translate('personalisedTarget.prizeTypes.commission'),
+  tournament: translate('personalisedTarget.prizeTypes.ticket'),
 }
 
 const prizeImages = {
@@ -28,16 +38,20 @@ const prizeImages = {
   tournament: 'image_prize_ticket_icon',
 }
 
-const getPrizeString = (prize) => {
+const getPrizeString = (prize, showFullTitle) => {
   const { type, value } = prize
   if (type === 'tournament') {
-    return prize.tournamentName
+    return (showFullTitle ? prizeLabelsFull.tournament : '') + prize.tournamentName
   }
-  return `${convertNumberToCommasKLC(value)} ${prizeLabels[type]}`
+  if (showFullTitle) {
+    return `${convertNumberToCommasKLC(value)} ${prizeLabelsFull[type]}`
+  } else {
+    return `${convertNumberToCommasKLC(value)} ${prizeLabels[type]}`
+  }
 }
 
 const PersonalisedTargetsPrizeItemComponent = (props: PersonalisedTargetsPrizeItemProps) => {
-  const { prize, numberOfLines = 1, containerStyle, imageStyle, textStyle } = props
+  const { prize, numberOfLines = 1, showFullTitle, containerStyle, imageStyle, textStyle } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -45,10 +59,10 @@ const PersonalisedTargetsPrizeItemComponent = (props: PersonalisedTargetsPrizeIt
   const showTournamentStartDate = prize.tournamentStartDate && numberOfLines > 1
   return (
     <View style={[styles.PrizeContainer, containerStyle]}>
-      <CustomImage source={images[prizeImages[prize.type]]} style={[styles.PrizeIcon, imageStyle]} resizeMode={'contain'}/>
+      <CustomImage source={images[prizeImages[prize.type]]} style={[styles.PrizeIcon, imageStyle]} resizeMode={'contain'} />
       <CustomText numberOfLines={numberOfLines} style={[styles.PrizeText, textStyle]}>
-        {getPrizeString(prize)}
-        {showTournamentStartDate ? <CustomText style={styles.TourneyStartDate}>{`\n${getFormattedDate(prize.tournamentStartDate, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}`}</CustomText> : null}
+        {getPrizeString(prize, showFullTitle)}
+        {showTournamentStartDate ? <CustomText style={styles.TourneyStartDate}>{`\n STARTING AT ${getFormattedDate(prize.tournamentStartDate, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}`}</CustomText> : null}
       </CustomText>
     </View>
   )

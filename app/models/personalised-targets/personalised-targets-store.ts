@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
-import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
+import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { Api } from '@services'
 
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
@@ -33,7 +33,7 @@ const personalisedTargetActions = self => ({
   },
 
   resetTargetDetails: () => {
-    self.targetDetails = {}
+    self.targetDetails = null
   },
 
   fetchCoinsLedger: flow(function* (targetId: number, increaseOffset = false) {
@@ -58,8 +58,7 @@ const personalisedTargetActions = self => ({
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: error.message,
-              translate: false
-            })
+            }, { translate: false, priority: ToasterPriority.HIGH })
             break
           default:
             self.rootStore.showApiError({
@@ -150,18 +149,15 @@ const personalisedTargetActions = self => ({
 
   fetchTargetDetails: flow (function* (targetId: number) {
     try {
-      self.isLoadingTargetDetails = true
       const params: any = {
         target_id: targetId,
       }
 
       const data = yield Api.getTargetDetails(params)
       self.targetDetails = data.msg
-      self.isLoadingTargetDetails = false
       return data.msg
     } catch (error) {
-      self.isLoadingTargetDetails = false
-      self.targetDetails = {}
+      self.targetDetails = null
       self.rootStore.showApiError({
         error,
         defaultError: 'userTargetDetailsFailed',
@@ -206,17 +202,18 @@ const personalisedTargetActions = self => ({
     } catch (error) {
       const errCode = error?.code
       switch (errCode) {
+        case ERROR_CODES.TARGET_NOT_EXIST:
+        case ERROR_CODES.TARGET_PRIZE_NOT_VALID:
         case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
           error: error.message,
-          translate: false
-        })
+        }, { translate: false, priority: ToasterPriority.HIGH })
           break
         default:
           self.rootStore.showApiError({
             error,
             defaultError: 'claimTargetMilestoneFailed',
-            sentryLogText: 'claimTargetMilestone'
+            sentryLogText: 'claimTargetMilestone',
           })
       }
     }
@@ -236,8 +233,7 @@ export const PersonalisedTargetModel = types
     totalRccAmount: 0,
     totalRcbAmount: 0,
     totalCashAmount: 0,
-    isLoadingTargetDetails: false,
-    targetDetails: {},
+    targetDetails: null,
     expiredTargets: [],
 
     totalRecords: 0,

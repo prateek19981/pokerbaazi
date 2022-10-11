@@ -910,11 +910,12 @@
     "commission": "Commission",
     "totalPrizeClaimed": "Total Prize claimed",
     "totalCoinsSpent": "Total coins spent",
-    "priceWon": "PRICE WON",
+    "prizeWon": "PRIZE WON",
     "prizeTypes": {
       "rcc": "real cash commission",
       "rcb": "real cash bonus",
-      "commission": "commission"
+      "commission": "commission",
+      "ticket": "TICKET: "
     },
     "eligibilityCriteria": "Eligibility Criteria",
     "eligibleGameFormat": "Eligible Game Format",

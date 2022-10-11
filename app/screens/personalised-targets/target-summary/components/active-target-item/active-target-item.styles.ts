@@ -65,9 +65,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   ArrowIcon: {
-    width: 11,
-    height: 6,
-    transform: [{ rotate: '-90deg' }],
     marginLeft: 4,
   },
   FooterContainer: {

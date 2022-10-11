@@ -21,6 +21,15 @@
 #import <TrueSDK/TrueSDK.h>
 #import <HPWebKit/HPWebKit.h>
 
+#ifdef FB_SONARKIT_ENABLED
+  #import <FlipperKit/FlipperClient.h>
+  #import <FlipperKitLayoutPlugin/FlipperKitLayoutPlugin.h>
+  #import <FlipperKitNetworkPlugin/FlipperKitNetworkPlugin.h>
+  #import <FlipperKitReactPlugin/FlipperKitReactPlugin.h>
+  #import <FlipperKitUserDefaultsPlugin/FKUserDefaultsPlugin.h>
+  #import <SKIOSNetworkPlugin/SKIOSNetworkAdapter.h>
+#endif
+
 #if RCT_NEW_ARCH_ENABLED
   #import <React/CoreModulesPlugins.h>
   #import <React/RCTCxxBridgeDelegate.h>
