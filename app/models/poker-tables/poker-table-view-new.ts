@@ -8,6 +8,7 @@ import { config } from '@config'
 import {
   CONNECT_STATUS,
   GAME_ID,
+  GameVariantsCards,
   LOBBY_ID,
   LOBBY_QUIT_REASON,
   NUMBER_OF_CARDS,
@@ -77,6 +78,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param isJoiningSimilarTable: {types.boolean} */
   isJoiningSimilarTable: false,
+
+  /** @param numberOfSeats: {types.number} */
+  numberOfSeats: 0,
 
   replacingTableData: null
 })
@@ -539,7 +543,7 @@ const pokerTableModelHooks = (self) => ({
 
   changeToNewTable: flow(function* (data) {
     try {
-      Logger.log('changeToNewTable', data)
+      Logger.log('changeToNewTable', data, self.blocksReady)
       if (!self.blocksReady) {
         self.replacingTableData = data
         return
@@ -979,6 +983,10 @@ const pokerTableViews = (self) => ({
 
   get lobbyRoomName() {
     return joinedZoomLobby.get(self.zoomConfigId)?.lobbyName
+  },
+
+  get numberOfCards() {
+    return GameVariantsCards[self.gameId]
   },
 
   get isTableAllInFold() {

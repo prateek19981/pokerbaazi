@@ -717,9 +717,10 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         const eventName = evtParams.cmd
         if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
-          const { configId, miniGameTypeId } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
+          const { configId, miniGameTypeId, maxSize } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
           data.miniGameTypeId = miniGameTypeId
           data.zoomConfigId = configId
+          data.numberOfSeats = maxSize
         }
         const autoResponseModules = this.processExtensionResponse()
         const handlerMethod = autoResponseModules[eventName]
@@ -847,7 +848,7 @@ export class SfsConnector extends SfSBaseConnector {
       const userJoinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
-          serverRoomSetMap[serverAddress].forEach(({ roomName, miniGameTypeId, lobbyId }) => {
+          serverRoomSetMap[serverAddress].forEach(({ roomName, miniGameTypeId, lobbyId, numberOfSeats }) => {
             const [address] = serverAddress.split(';')
             if (roomName && roomName.includes('Lobby_ZOOM_')) {
               if (!userJoinedLobbies[address]) {
@@ -857,7 +858,7 @@ export class SfsConnector extends SfSBaseConnector {
               }
               uniqueLobbyNames.add(roomName)
             } else {
-              userJoinedTables.push({ serverAddress: address, tableName: roomName, lobbyId, gameId: miniGameTypeId })
+              userJoinedTables.push({ serverAddress: address, tableName: roomName, lobbyId, gameId: miniGameTypeId, numberOfSeats })
             }
           })
         }
@@ -896,7 +897,7 @@ export class SfsConnector extends SfSBaseConnector {
   /**
  * Handles auto opening and reconnection of user joined tables other than flash for new game server
  */
-  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number}>) {
+  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number}>) {
     joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
       const result = {
         zoomTable: null,
@@ -914,6 +915,7 @@ export class SfsConnector extends SfSBaseConnector {
         serverAddress: table.serverAddress || '',
         newGameEngine: true,
         gameId: table.gameId || 1,
+        numberOfSeats: table.numberOfSeats
       }
       this.fireLobbyDataEvent('zoom-go-to-table', result)
     })

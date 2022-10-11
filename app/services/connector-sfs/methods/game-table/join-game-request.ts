@@ -23,6 +23,7 @@ async function processJoinTable(this: SfsConnector, response) {
           serverAddress: table.serverAddress || '',
           newGameEngine: true,
           gameId: table.miniGameTypeId || 1,
+          numberOfSeats: table.numberOfSeats || 4
         }
         this.fireLobbyDataEvent('zoom-go-to-table', result)
       })

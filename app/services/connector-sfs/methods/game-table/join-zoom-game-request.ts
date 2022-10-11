@@ -41,7 +41,8 @@ async function processJoinZoomGame(this: SfsConnector, response) {
       zoomConfigId: response.zoomConfigId,
       isZoom: true,
       isDummy: true,
-      startingPlayerChips: response.playerChips || 0
+      startingPlayerChips: response.playerChips || 0,
+      numberOfSeats: response.numberOfSeats
     }
   } else {
     result.errorCode = response.errorCode
