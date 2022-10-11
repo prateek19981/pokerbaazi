@@ -313,13 +313,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           play('foldVoice')
         }
 
+        gameState?.userSeats?.forEach(user => {
+          if (user.seatId === params.seatId && user.cards.length && params.status === 'rejoin')
+            user.isSitOut = false
+        })
+        const user = gameState?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
         if (params.status === 'waitingForBlinds') {
           // Here we have put check because we cannot limit this event at connector
           // and this event applies only to users which are in the game.
-          const user = gameState?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
           !user && blocks.player.current?.status(time, params.seatId, params.status)
         } else {
-          blocks.player.current?.status(time, params.seatId, params.status)
+          blocks.player.current?.status(time, params.seatId, params.status, user?.isSitOut)
         }
       } else if (event === 'table-player-hide') {
         if (params.userWasSeated) {

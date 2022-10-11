@@ -449,7 +449,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
 
       const seatIndices = userSeats
-        .filter((seat: any) => seat.cards.length > 0 && (userCurrentSeatId === seat.seatId || seat.state !== 'fold'))
+        .filter((seat: any) => seat.cards.length > 0 && (userCurrentSeatId === seat.seatId || seat.state !== 'fold' || !seat.isSitOut))
         .map((seat: any) => seat.seatId)
         .sort()
 
