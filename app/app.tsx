@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AppState, AppStateStatus } from 'react-native'
+import { AppState, LogBox, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
@@ -43,6 +43,12 @@ interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
 Logger.logsEnabled = false
+
+// `new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.
+// react-native-appearance, react-native-sound, hyper-sdk-react, TruecallerAuthPackage
+// https://stackoverflow.com/questions/69538962/new-nativeeventemitter-was-called-with-a-non-null-argument-without-the-requir
+LogBox.ignoreLogs(['new NativeEventEmitter'])
+
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
