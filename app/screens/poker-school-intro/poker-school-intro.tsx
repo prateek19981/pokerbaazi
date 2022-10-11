@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Fragment, useEffect, useRef, useState } from 'react'
 import { View, ScrollView, TouchableOpacity, Linking } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -15,15 +15,14 @@ import { styles } from './poker-school-intro.styles'
 export const PokerSchoolIntro = observer(() => {
   const stores = useStores()
 
-  const appConfigStore = stores.AppConfigStore
-  const { pokerSchoolIntroConfigData = {} } = appConfigStore
-  const { videoParams: videoList = [] } = pokerSchoolIntroConfigData
+  const { pokerSchoolIntroConfigData = {} } = stores.AppConfigStore
+  const { sections = [] } = pokerSchoolIntroConfigData || {}
 
   const [loading, setLoading] = useState(false)
 
   const getAppConfigData = async () => {
     setLoading(true)
-    await appConfigStore.fetAppRemotePokerSchoolConfig()
+    await stores.AppConfigStore.fetAppRemotePokerSchoolConfig()
     setLoading(false)
   }
 
@@ -32,7 +31,7 @@ export const PokerSchoolIntro = observer(() => {
   }, [])
 
   const handleDownloadPress = useRef(() => {
-    Linking.openURL(config.POKER_SCHOOL_DOWNLOAD_LINK)
+    Linking.openURL(config.POKERBAAZI_SCHOOL_PLAY_STORE)
   }).current
 
   return (
@@ -44,18 +43,25 @@ export const PokerSchoolIntro = observer(() => {
       <ScreenHeader title={'Poker School'} backgroundColor={colors.palette.white} />
       {
         loading ? (
-        <LoadProgress />
+          <LoadProgress />
         ) : (
         <ScrollView style={styles.Container}>
-          <View style={styles.DescriptionContainer}>
-            <CustomText style={styles.MainDescriptionText}>{pokerSchoolIntroConfigData?.description}</CustomText>
-          </View>
           <View style={styles.VideoListContainer}>
-            {videoList.map((item, index) => (
-              <View key={`${item.link}-poker-school-videos-${index}`} style={styles.VideoContainer}>
-                <VideoContainer link={item?.link} title={item?.title} description={item?.description} />
-              </View>
-            ))}
+            {
+              sections?.map((section, index) =>
+                <Fragment key={`${section.description}-${index}`}>
+                  <CustomText style={styles.MainDescriptionText}>{section.description}</CustomText>
+                  {
+                    section.videoParams?.map(video => (
+                      <View key={`${video.link}-poker-school-videos-${video}`} style={styles.VideoContainer}>
+                        <VideoContainer link={video?.link} title={video?.title} description={video?.description} />
+                      </View>
+                    ))
+                  }
+                </Fragment>
+              )
+            }
+
           </View>
           <View style={styles.ImageContainer}>
             <CustomImage resizeMode={'contain'} source={images['poker_school_icon']} style={styles.Image} />

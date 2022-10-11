@@ -91,7 +91,7 @@ export const coreEnv = {
   },
 
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
-    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/pokerSchoolAllApps/',
+    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/',
     configFileName: 'mSite.json',
     timeout: 5000,
   },
@@ -131,5 +131,4 @@ export const coreEnv = {
     APP_LINKS: 'https://sife1dce1826484ad88589102898479e0c.truecallerdevs.com'
   },
 
-  POKER_SCHOOL_DOWNLOAD_LINK: 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school'
 }

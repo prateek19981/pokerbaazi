@@ -315,7 +315,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     return () => {
       CleverTap.removeNotificationClickedListener()
-      unsubscribe()
+      unsubscribe?.()
     }
 
   }, [])

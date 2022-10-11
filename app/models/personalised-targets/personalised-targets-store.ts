@@ -16,7 +16,7 @@ export const PersonalisedTargetModel = types
     milestoneClaimId: 0,
     isTargetClaimModalVisible: false,
     isRewardClaimedModalVisible: false,
-    isClaimTrigerred: false
+    isClaimTriggered: false
   }))
   .actions((self) => {
     const updateDetailsData = (data) => {
@@ -54,6 +54,7 @@ export const PersonalisedTargetModel = types
           case ERROR_CODES.TARGET_NOT_EXIST: self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: error.message,
+            translate: false
           })
             break
           default:
@@ -82,12 +83,15 @@ export const PersonalisedTargetModel = types
     const resetClaims = () => {
       self.recentClaims = []
     }
+    const setShowEligibilityModal = (value: boolean) => {
+      self.showEligibilityModal = value
+    }
 
     const updateRewardClaimedModal = (value: boolean) => {
       self.isRewardClaimedModalVisible = value
-      if(!value) {
+      if (!value) {
         self.milestoneClaimId = 0
-        self.isClaimTrigerred = false
+        self.isClaimTriggered = false
       }
     }
 
@@ -188,8 +192,8 @@ export const PersonalisedTargetModel = types
 
         const data = yield Api.getTargetDetails(params)
         self.milestoneDetails = data.msg.targetList
-        const { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount } = data.msg
-        self.targetDetails = { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount }
+        const { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount, stakes, gameTypes, tournamentTypes, isAllStakesIncluded } = data.msg
+        self.targetDetails = { targetName, fromDate, toDate, totalCoinsConsumed, totalCoinsEarned, isExpired, totalClaimsCount, totalClaimedPrizeAmount, stakes, gameTypes, tournamentTypes, isAllStakesIncluded }
         self.isLoadingTargetDetails = false
         return data.msg
       } catch (error) {
@@ -243,7 +247,22 @@ export const PersonalisedTargetModel = types
     const setMilestoneClaimId = flow(function* (milestoneId: number) {
       self.milestoneClaimId = milestoneId
     })
-    return { fetchClaimDetails, fetchExpiredTargets, fetchTargetDetails, fetchUserTargetSummary, fetchRecentClaims, clearClaimsFilters, updateClaimsFilters, resetClaims, setClaimModalVisible, setMilestoneClaimId, updateRewardClaimedModal, resetClaimDetails, resetTargetDetails }
+    return {
+      fetchClaimDetails,
+      fetchExpiredTargets,
+      fetchTargetDetails,
+      fetchUserTargetSummary,
+      fetchRecentClaims,
+      clearClaimsFilters,
+      updateClaimsFilters,
+      resetClaims,
+      setClaimModalVisible,
+      setMilestoneClaimId,
+      updateRewardClaimedModal,
+      setShowEligibilityModal,
+      resetClaimDetails,
+      resetTargetDetails
+    }
   })
   .actions((self) => ({
     claimTargetMilestone: flow(function* (milestoneId: number, targetId: number) {
@@ -254,7 +273,7 @@ export const PersonalisedTargetModel = types
         }
         const data = yield Api.postClaimTargetMilestone(params)
         self.isTargetClaimModalVisible = false
-        self.isClaimTrigerred = true
+        self.isClaimTriggered = true
         self.fetchTargetDetails(targetId)
         return data?.msg
       }
@@ -264,6 +283,7 @@ export const PersonalisedTargetModel = types
           case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: error.message,
+            translate: false
           })
             break
           default:

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View, Alert, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -29,14 +29,18 @@ const customProps = {
 }
 
 export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = observer(props => {
+  const navigation = useNavigation()
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const navigation = useNavigation()
   const store = useStores()
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-  const { joinPrivateTable, isLoading } = store.HomePrivateGamesStore
-  const [inviteCode, setInviteCode] = useState(props?.route?.params?.inviteCode || '')
+
+  const inviteCodeParam = props?.route?.params?.inviteCode || ''
+
+  const [inviteCode, setInviteCode] = useState(inviteCodeParam)
   const [errorMsg, setErrorMsg] = useState('')
+  const [isLoading, setLoading] = useState(!!inviteCode)
 
   const getLeftComponent = () => (
     <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
@@ -74,7 +78,8 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
   }
 
   const handleJoinPrivateTable = async () => {
-    const data = await joinPrivateTable(inviteCode)
+    setLoading(true)
+    const data = await store.HomePrivateGamesStore.joinPrivateTable(inviteCode)
     if (data.table) {
       const isOpenTable = openTablesRoomIds.includes(data.table.roomId)
       if (store.PokerTables.canJoinTables || isOpenTable) {
@@ -89,10 +94,18 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
           ],
         )
       }
+      setLoading(false)
     } else {
       setErrorMsg(data.message)
     }
   }
+
+  useEffect(() => {
+    if (inviteCodeParam === inviteCode && store.isLobbyConnected) {
+      props.route.params.inviteCode = null
+      handleJoinPrivateTable()
+    }
+  }, [inviteCodeParam, store.isLobbyConnected])
 
   return (
     <View style={styles.Container}>

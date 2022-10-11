@@ -13,7 +13,7 @@ export class GetProfileDetails implements BaseApiHandler {
     })
     const queryString = `${params.key}=[${queryParams}]`
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_PROFILE}?${queryString}`, {
-      transformResponse: this.transformResponse
+      transformResponse: this.transformResponse,
     })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
@@ -31,7 +31,7 @@ export class GetProfileDetails implements BaseApiHandler {
       ftd_details: ftdDetails,
       username_status: userNameChangeDetails,
       post_signup_bonus_code: postSignupBonus,
-      personalized_target: personalisedTarget
+      personalized_target: personalisedTarget,
     } = response.data
 
     let resultantObject = {}
@@ -91,9 +91,7 @@ export class GetProfileDetails implements BaseApiHandler {
         documents: {
           documentType: documents.document_type,
           documentNumber: documents.document_no,
-          verificationStatus: documents.verification_status
-            ? documents.verification_status
-            : 0,
+          verificationStatus: documents.verification_status ? documents.verification_status : 0,
           docUpdatedDate: documents.document_updated_date,
         },
         address: {
@@ -103,9 +101,7 @@ export class GetProfileDetails implements BaseApiHandler {
           state,
           country,
           pinCode,
-          verificationStatus: address.verification_status
-            ? address.verification_status
-            : 0,
+          verificationStatus: address.verification_status ? address.verification_status : 0,
           docUpdatedDate: address.document_updated_date,
         },
       }
@@ -125,14 +121,14 @@ export class GetProfileDetails implements BaseApiHandler {
       const ftdBonus = {
         ftdStatus: !!ftdDetails.ftd_status,
         ftdPromotionMsg: ftdDetails.ftd_promotion_msg || '',
-        ftdFeaturedCode: ftdDetails.ftd_featured_code || ''
+        ftdFeaturedCode: ftdDetails.ftd_featured_code || '',
       }
       resultantObject = { ...resultantObject, ftdBonus }
     }
     if (userNameChangeDetails) {
       const userNameDetails = {
         isChanged: userNameChangeDetails.is_changed || false,
-        sessionCount: userNameChangeDetails.session_count || null
+        sessionCount: userNameChangeDetails.session_count || null,
       }
       resultantObject = { ...resultantObject, userNameDetails }
     }
@@ -140,22 +136,21 @@ export class GetProfileDetails implements BaseApiHandler {
     if (postSignupBonus) {
       const postSignupBonusCode = {
         isBonusApplicable: postSignupBonus.is_bonus_applicable || false,
-        bonusExpiry: postSignupBonus.bonus_expiry || ''
+        bonusExpiry: postSignupBonus.bonus_expiry || '',
       }
       resultantObject = { ...resultantObject, postSignupBonusCode }
     }
-    // TODO: this needs refactor
+
     if (personalisedTarget) {
-      const { active_targets: activeTargets } = personalisedTarget
       const personalisedTargets = {
         hasActiveTargets: personalisedTarget.has_active_targets || false,
         hasExpiredTargets: personalisedTarget.has_expired_targets || false,
-        activeTargets: activeTargets.map((target) => {
+        activeTargets: personalisedTarget.active_targets.map((target) => {
           const targetPrizes = []
-          if(target?.milestones?.length){
-            target.milestones.forEach(milestone => {
+          if (target?.milestones?.length) {
+            target.milestones.forEach((milestone) => {
               targetPrizes.push(...milestone.prizes)
-            });
+            })
           }
           return {
             targetId: target.target_id,
@@ -165,28 +160,27 @@ export class GetProfileDetails implements BaseApiHandler {
             isSeen: target.is_seen,
             totalCoinsEarned: target.total_coins_earned,
             totalCoinsConsumed: target.total_coins_consumed,
-            totalEligibleCoins: (target.total_coins_earned - target.total_coins_consumed),
-            prizes: targetPrizes.map((prize) => {
-              const {type, value, tournament_name } = prize
-              return {type, value: tournament_name ? tournament_name : value}
-            }),
-            activeMilestone: target?.milestones.find((milestone) => milestone.coins > (target.total_coins_earned - target.total_coins_consumed)),
+            totalEligibleCoins: target.total_coins_earned - target.total_coins_consumed,
+            prizes: targetPrizes?.map((prize) => ({
+              type: prize.type,
+              value: prize.tournament_name || prize.value
+            })) || [],
+            activeMilestone: target?.milestones.find((milestone) => milestone.coins > target.total_coins_earned - target.total_coins_consumed,),
             milestones: target?.milestones,
-            stakes: target.stakes || [],
-            gameTypes: target.game_types.map(item => {
-              return {
-                minigamesTypeId: item.minigames_type_id,
-                minigamesTypeName: item.minigames_type_name
-              }
-            }) || [],
-            tournamentTypes: target.tournament_types.map(item => {
-              return {
-                tournamentTypeId: item.tournament_type_id || null,
-                tournamentTypeName: item.tournament_type_name || null
-              }
-            }) || []
+            stakes: target.stakes?.map((stake) => ({
+              smallBlind: stake.small_blind,
+              bigBlind: stake.big_blind
+            })) || [],
+            gameTypes: target.game_types?.map((stake) => ({
+              miniGamesTypeId: stake.minigames_type_id,
+              miniGamesTypeName: stake.minigames_type_name
+            })) || [],
+            tournamentTypes: target.tournament_types?.map((stake) => ({
+              tournamentTypeId: stake.tournament_type_id,
+              tournamentTypeName: stake.tournament_type_name
+            })) || []
           }
-        })
+        }),
       }
       resultantObject = { ...resultantObject, personalisedTargets }
     }

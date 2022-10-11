@@ -23,12 +23,12 @@ export const PersonalisedTargetsHomeScreenTile = observer(() => {
 
   return (
     <CustomHorizontalList
-    keyExtractor={listKeyExtractor}
-    containerStyle={styles.FlatListContainer}
-    data={activeTargets}
-    scrollEnabled={activeTargets?.length > 1}
-    renderItem={renderItem}
-    showIndicator={activeTargets?.length > 1}
-     />
+      keyExtractor={listKeyExtractor}
+      containerStyle={styles.FlatListContainer}
+      data={activeTargets}
+      scrollEnabled={activeTargets?.length > 1}
+      renderItem={renderItem}
+      showIndicator={activeTargets?.length > 1}
+    />
   )
 })

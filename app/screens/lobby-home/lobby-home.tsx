@@ -229,7 +229,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
         }
         const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
-        store.AppConfigStore.updateUserSegment(response?.USER_SEGMENT_ID)
+        store.AppConfigStore.updateUserSegment(response?.custom_kv?.USER_SEGMENT_ID)
 
         setLoaded(true)
       } catch (err) {

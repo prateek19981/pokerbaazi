@@ -127,7 +127,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         return
       }
 
-      if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(status)) {
+      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status)) {
         player.getVisibility() && await playerStatus.showBlackout(animate, true)
       } else {
         await playerStatus.showBlackout(animate, false)
@@ -147,7 +147,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
         await playerStatus.showSitout(animate, false)
       }
-      if (['sitOut', 'disconnected'].includes(status) && player.getVisibility()) {
+      if (['sitOut'].includes(status) && player.getVisibility()) {
         await playerStatus.showSitout(animate, true)
       }
     } catch (error) {
@@ -1113,7 +1113,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         Promise.all(
           points.seats.map(async (point, seatIndex) => {
             if (winPercentagesInfo[seatIndex]) {
-              const color = Number(maxWinPercentSeatId) === seatIndex
+              const color = (Number(maxWinPercentSeatId) === seatIndex || winPercentagesInfo[seatIndex] >= 50)
               const text = `${winPercentagesInfo[seatIndex]}%`
               await blocks.dealCards?.current?.showPercentage(shouldAnimate, seatIndex, text, color)
             }

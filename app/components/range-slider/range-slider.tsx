@@ -305,11 +305,11 @@ export const RangeSlider = React.memo(
         currentValue.current = newValue
         const updatedValue = normalizeValue(newValue)
         if (horizontal) {
+          currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
           if (newValue === sliderMax) {
             animatedRangeMinX.setOffset(maxAnimationValue.current)
           }
           else {
-            currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
             animatedRangeMinX.setOffset(currentOffsetMin.current)
           }
         } else {

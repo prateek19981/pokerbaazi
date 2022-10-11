@@ -79,7 +79,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
         <View style={styles.Header}>
         <View style={styles.LeftContainer}>
           <Trophy width={12} height={13} />
-          <CustomText style={styles.Heading}>Completed Target</CustomText>
+          <CustomText style={styles.Heading}>{translate('personalisedTarget.completedTarget')}</CustomText>
         </View>
         <View style={styles.RightContainer}>
           <CustomImage source={images['image_money']} style={styles.ImageIcon} />

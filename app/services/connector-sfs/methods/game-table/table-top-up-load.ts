@@ -25,6 +25,7 @@ async function topUpLoadRequest(this: SfsConnector, seatId, isOverride, uniquePl
       id: uniquePlayerId
     }
 
+    Logger.log(`topUpLoadRequest address - ${this.address} roomName -  ${roomName} uniquePlayerId - ${uniquePlayerId}`)
     const response: any = await this.emitAsync(
       TOPUP_LOAD_REQUEST, data, roomName, [{
         triggerAction: TOPUP_LOAD_REQUEST,
