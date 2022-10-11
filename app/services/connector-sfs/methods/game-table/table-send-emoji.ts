@@ -5,7 +5,6 @@ async function sendEmoji(this: RoomHandler, smilyId) {
   const roomObject = this.sfs.getRoomByName(this.room.name)
   const params = { smilyId }
   this.sendExtensionRequest(SMILY_REQUEST, params, roomObject)
-
 }
 
 async function processSendEmoji(this: RoomHandler, params) {
@@ -17,7 +16,11 @@ async function processSendEmoji(this: RoomHandler, params) {
     result.gameHandId = this.parseInt(this.gameHandId)
     result.timestamp = params.timestamp
 
-    this.fireAnimationEvent('table-emoji-show', result)
+    const emojiFiredUserIndex = this.userList?.findIndex((item) => item.seatId === result.emojiSeatId)
+
+    if (emojiFiredUserIndex !== -1) {
+      this.fireAnimationEvent('table-emoji-show', result)
+    }
   }
 }
 

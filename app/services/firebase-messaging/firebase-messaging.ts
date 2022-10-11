@@ -63,8 +63,8 @@ export const unsubscribeNotificationTopic = async (topicName: any) => {
   await messaging().unsubscribeFromTopic(topicName)
 }
 
-export const addNotificationListener = async (listener) => {
-  await messaging().onMessage(listener)
+export const addNotificationListener = (listener) => {
+  messaging().onMessage(listener)
 }
 
 export const initFirebaseMessaging = async (onTokenRefresh?: TokenRefreshCallback) => {

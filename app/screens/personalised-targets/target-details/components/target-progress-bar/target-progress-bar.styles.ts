@@ -16,25 +16,28 @@ export const styles = StyleSheet.create({
   ProgressAchieved: {
     width: 8,
     zIndex: -1,
-    height: '100%', 
+    height: '100%',
     left: 0
   },
+
   ProgressAchievedContainer: {
     width: 8,
     zIndex: -1,
     position: 'absolute',
     left: 17,
   },
-  
+
   ProgressCoin: {
     height: 8,
     width: 8,
   },
+
   ProgressIndicator: {
     position: 'absolute',
     left: 17,
     width: 10,
     height: 10,
     borderRadius: 5,
+    top: -5
   },
 })

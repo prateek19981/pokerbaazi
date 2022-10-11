@@ -10,18 +10,22 @@ import Trophy from '../../assets/trophy.svg'
 
 import { makeStyles } from './recent-claims-header.styles'
 
-export const RecentClaimHeader = () => {
+export const RecentClaimHeader = ({ showMainTitle = true }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
     <View style={styles.Container}>
-      <View style={styles.TitleContentContainer}>
-        <View style={styles.TitleContainer}>
-          <CustomImage source={images.recent_claim_target_icon} style={styles.HeaderImage} />
-          <CustomText style={styles.HeaderTitle}>{translate('personalisedTarget.recentClaims')}</CustomText>
-        </View>
-      </View>
+      {
+        showMainTitle ? (
+          <View style={styles.TitleContentContainer}>
+            <View style={styles.TitleContainer}>
+              <CustomImage source={images.recent_claim_target_icon} style={styles.HeaderImage} />
+              <CustomText style={styles.HeaderTitle}>{translate('personalisedTarget.recentClaims')}</CustomText>
+            </View>
+          </View>
+        ) : null
+      }
       <View style={styles.Header}>
         <View style={styles.LeftContainer}>
           <Trophy width={12} height={13} />

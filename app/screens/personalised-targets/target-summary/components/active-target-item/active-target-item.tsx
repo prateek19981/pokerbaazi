@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomText, PersonalisedTargetsPrizeItem } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images } from '@utils'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 
 import { ProgressBar } from '../../../components/progress-bar'
@@ -56,7 +56,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
           </View>
           <View style={styles.EarnWinContainer}>
             <CustomText style={styles.EarnWinText}>{translate('personalisedTarget.earnAndWin')}</CustomText>
-            <CustomImage resizeMode={'contain'} source={images.thin_arrow_down} style={styles.ArrowIcon} />
+            <Icon name={'more-arrow'} size={10} color={colors.palette.white} style={styles.ArrowIcon} />
           </View>
           {nextMilestoneData?.prizes?.map((prize, index) => (
             <PersonalisedTargetsPrizeItem

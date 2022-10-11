@@ -15,6 +15,7 @@ type TargetMilestoneProps = {
   milestones: Array<any>
   eligibleCoins: number
   onClaimPress: (milestone) => void
+  setMilestoneStatusPositions: (positions: number[]) => void
 }
 
 const getMilestoneStatus = (milestone: any, eligibleCoins, chasingMilestone) => {
@@ -43,7 +44,10 @@ const MilestoneItem = (props : { status: MILESTONE_STATUS, milestoneData, eligib
 
 export const TargetMilestone = (props: TargetMilestoneProps) => {
 
-  const { milestones, eligibleCoins, setMilestoneHeight, setLastMilestoneHeight, onClaimPress } = props
+  const { milestones, eligibleCoins, setMilestoneHeight, setLastMilestoneHeight, onClaimPress, setMilestoneStatusPositions } = props
+
+  const milestoneStatusRefs = useRef<View[]>([]).current
+  const containerRef = useRef(null)
 
   const chasingMilestone = useMemo(() => {
     return milestones.find((item) => item.coins > (eligibleCoins || 0))
@@ -51,6 +55,18 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
 
   const onLayoutContainer = useRef((event: LayoutChangeEvent) => {
     setMilestoneHeight(event.nativeEvent.layout.height)
+    const milestoneStatusPositionsY = []
+    milestoneStatusRefs.forEach((milestoneStatusRef, index) => {
+      milestoneStatusRef.measureLayout(
+        containerRef.current,
+        (...result) => {
+          milestoneStatusPositionsY[index] = result[1]
+          if (milestones.length && milestoneStatusPositionsY.length === milestones.length) {
+            setMilestoneStatusPositions?.(milestoneStatusPositionsY)
+          }
+        },
+        () => {})
+    })
   }).current
 
   const onLayoutLastMilestone = useRef((event: LayoutChangeEvent) => {
@@ -58,7 +74,7 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
   }).current
 
   return (
-    <View onLayout={onLayoutContainer} style={styles.Container}>
+    <View ref={containerRef} onLayout={onLayoutContainer} style={styles.Container}>
       {milestones.map((item, index) => {
         const status = getMilestoneStatus(item, eligibleCoins, chasingMilestone)
         const isLastMilestone = index === milestones.length - 1
@@ -68,7 +84,9 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
             onLayout={isLastMilestone ? onLayoutLastMilestone : null}
             style={styles.MilestoneContainer}
           >
-            <MilestoneStatusView milestoneStatus={status}/>
+            <View ref={ref => { milestoneStatusRefs[index] = ref }} collapsable={false}>
+              <MilestoneStatusView milestoneStatus={status}/>
+            </View>
             <MilestoneItem status={status} milestoneData={item} eligibleCoins={eligibleCoins} onClaimPress={onClaimPress}/>
           </View>
         )

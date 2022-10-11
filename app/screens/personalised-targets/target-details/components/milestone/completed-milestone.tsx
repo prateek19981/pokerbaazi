@@ -31,6 +31,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
             <PersonalisedTargetsPrizeItem
               key={`prize-${index}`}
               prize={prize}
+              showFullTitle={true}
               containerStyle={styles.CompletedPrizeContainer}
               textStyle={styles.PrizeText}
               imageStyle={styles.MoneyIcon}/>

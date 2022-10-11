@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.415+staging-test.hard",
+  "version": "2.2.417+staging-test.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
@@ -146,7 +146,8 @@
   },
   "overrides": {
     "react-native": "$react-native",
-    "react-native-safe-area-context": "$react-native-safe-area-context"
+    "react-native-safe-area-context": "$react-native-safe-area-context",
+    "react-devtools-core": "$react-devtools-core"
   },
   "devDependencies": {
     "@babel/core": "7.19.1",

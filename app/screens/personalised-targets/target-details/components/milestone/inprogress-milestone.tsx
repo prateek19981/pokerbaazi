@@ -32,6 +32,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
         {prizes.map((prize, index) => (
           <PersonalisedTargetsPrizeItem
             key={`prize-${index}`}
+            showFullTitle={true}
             prize={prize}
             containerStyle={styles.InProgressPrizeContainer}
             textStyle={styles.PrizeText}

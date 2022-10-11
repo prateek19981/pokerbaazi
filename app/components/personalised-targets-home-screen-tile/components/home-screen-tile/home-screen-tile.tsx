@@ -71,6 +71,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
               <PersonalisedTargetsPrizeItem
                 key={`item-${index}`}
                 prize={prize}
+                showFullTitle={true}
                 containerStyle={styles.TargetView}
                 imageStyle={styles.TargetIconContainer}
                 textStyle={styles.TargetText}

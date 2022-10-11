@@ -1,5 +1,6 @@
-import { fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
@@ -9,7 +10,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopRightRadius: 20,
     paddingTop: 16,
     paddingHorizontal: 16,
-    marginBottom: -1
   } as ViewStyle,
 
   TitleContainer: {
@@ -21,7 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingBottom: 5,
+    paddingBottom: 20,
   } as ViewStyle,
 
   HeaderImage: {
@@ -87,20 +87,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Header: {
     flex: 1,
     flexDirection: 'row',
-    paddingTop: 14,
     paddingBottom: 14
   } as ViewStyle,
 
   LeftContainer: {
-    width: 215,
+    flex: 1.3,
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
 
   RightContainer: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-start',
     flexDirection: 'row',
+    paddingLeft: 10,
   } as ViewStyle,
 
   Heading: {

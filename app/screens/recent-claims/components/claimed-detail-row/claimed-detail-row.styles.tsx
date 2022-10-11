@@ -20,9 +20,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LeftContainer: {
-    width: 215,
+    flex: 1.3,
     flexDirection: 'column',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   Heading: {
@@ -46,11 +46,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   RightContainer: {
+    flex: 1,
     alignItems: 'flex-start',
     justifyContent: 'center',
-    borderLeftColor: colors.palette.greyD9,
-    borderLeftWidth: 1,
-    paddingLeft: 5,
   } as ViewStyle,
 
   PopUpContainer: {
@@ -98,14 +96,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PrizeViewContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    borderLeftWidth: 1,
+    marginVertical: 3,
+    borderColor: isDark ? colors.palette.white : colors.palette.greyD9,
   } as ViewStyle,
 
   PrizeValue: {
     fontSize: 10,
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.white : colors.palette.black00,
-    marginVertical: 3,
+    paddingHorizontal: 8,
   } as TextStyle,
 
   InfoIcon: {

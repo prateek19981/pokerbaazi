@@ -407,7 +407,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='RecentClaimsFilterModal' component={Screens.RecentClaimsFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name= 'AllTickets' component={Screens.AllTickets} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='ExpiredTargetsList' component={Screens.ExpiredTargetsList} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='ExpiredTargetDetails' component={Screens.ExpiredTargetDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='TargetSummary' component={Screens.TargetSummary} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='TargetDetails' component={Screens.TargetDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>

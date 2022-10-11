@@ -163,7 +163,8 @@ export const userInitialData = {
   coinEnquiryFiltersEdited: {
     ...defaultFilterValues
   },
-  coinsFetched: false
+  coinsFetched: false,
+  personalisedModalTargetIdToBeSeen: 0
 }
 
 export const KycStep = {

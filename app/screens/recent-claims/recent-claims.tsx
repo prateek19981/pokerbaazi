@@ -8,9 +8,9 @@ import { useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 
-import Trophy from './assets/trophy.svg'
 import { ClaimedDetailItem } from './components/claimed-detail-row/claimed-detail-row'
 import { RecentClaimsFilterModal } from '../recent-claims-filter-modal'
+import { RecentClaimHeader } from '../personalised-targets/target-summary/components/recent-claims-header/recent-claims-header'
 
 import { makeStyles } from './recent-claims.styles'
 
@@ -62,21 +62,6 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
 
   const onApplyFilter = useRef(() => getRecentClaimsData(false, false)).current
 
-  const ListHeaderComponent = useCallback(() => {
-    return (
-      <View style={styles.ListHeaderContainer}>
-        <View style={styles.LeftContainer}>
-          <Trophy width={12} height={13} />
-          <CustomText style={styles.ListHeader}>{translate('personalisedTarget.completedTarget')}</CustomText>
-        </View>
-        <View style={styles.RightContainer}>
-          <CustomImage source={images.image_money} style={styles.ImageIcon} />
-          <CustomText style={styles.ListHeader}>{translate('personalisedTarget.prize')}</CustomText>
-        </View>
-      </View>
-    )
-  }, [isDark])
-
   const ListEmptyComponent = useRef(() => {
     return (
       <GenericErrorLottie
@@ -90,7 +75,7 @@ export const RecentClaims: FunctionComponent<RecentClaimsProps> = observer(() =>
 
   const ListFooterComponent = useRef(() => <View style={styles.ListFooter}/>).current
 
-  const renderItem = useCallback(({ item }) => item.isHeader ? <ListHeaderComponent /> : <ClaimedDetailItem {...item} />, [isDark])
+  const renderItem = useCallback(({ item }) => item.isHeader ? <RecentClaimHeader showMainTitle={false} /> : <ClaimedDetailItem {...item} />, [isDark])
 
   return (
     <View style={styles.Container}>
