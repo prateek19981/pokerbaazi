@@ -5,16 +5,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     overflow: 'hidden',
     justifyContent: 'center',
-    alignItems: 'baseline'
   } as ViewStyle,
 
   NumbersContainer: {
-    overflow: 'hidden'
+    overflow: 'hidden',
   } as ViewStyle,
 
   NumberText: {
     fontSize: 50,
     color: colors.inverseWhiteBlackColor,
+    height: '100%',
+  } as TextStyle,
+
+  DecimalCommaText: {
+    fontSize: 50,
+    color: colors.inverseWhiteBlackColor,
+    height: '100%',
+    left: -2,
   } as TextStyle
 
 })

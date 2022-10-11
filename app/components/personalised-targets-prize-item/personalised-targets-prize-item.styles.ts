@@ -26,7 +26,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     fontSize: 16,
     color: colors.palette.white,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    textTransform: 'uppercase'
   } as TextStyle,
 
   TourneyStartDate: {

@@ -17,6 +17,7 @@ export const AppStateModel = types
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
+    achievedMilestone: types.maybe(types.frozen(null)),
     isBottom: types.optional(types.boolean, false),
   })
   .volatile(() => ({
@@ -49,11 +50,13 @@ export const AppStateModel = types
         self.appSessionCount = value
       }
     },
+
     setSplashVisible: (value: boolean) => {
       if (self.isSplashVisible !== value) {
         self.isSplashVisible = value
       }
     },
+
     setShowVideoPlayer: (value: boolean, videoUrl: string) => {
       if (self.showVideoPlayer !== value) {
         self.showVideoPlayer = value
@@ -62,6 +65,7 @@ export const AppStateModel = types
         self.lastPlayedVideoUrl = videoUrl
       }
     },
+
     updateVideoPlayedCount: (reset = false) => {
       if (reset) {
         self.videoPlayedCount = 1
@@ -69,6 +73,7 @@ export const AppStateModel = types
         self.videoPlayedCount++
       }
     },
+
     toggleAppLanguage: () => {
       const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
       self.appLanguage = (newAppLanguage)
@@ -79,14 +84,23 @@ export const AppStateModel = types
         }
       )
     },
+
     toggleTabType: () => {
       self.isBottom = !self.isBottom
     },
+
     hideHowToUnlockFtdBonus: () => {
       self.showHowToUnlockFtd = false
     },
+
+    setAchievedMilestone: (value) => {
+      self.achievedMilestone = value
+    },
+
     clearAppData: () => {
       self.showHowToUnlockFtd = true
+      self.achievedMilestone = null
+
     }
 
   }))

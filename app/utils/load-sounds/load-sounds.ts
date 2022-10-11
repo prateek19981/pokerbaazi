@@ -188,7 +188,7 @@ export const playClickSound = async () => {
   // TODO - Avneet - Commenting below as sound synchronization with click is not very accurate
 }
 
-export const playSoundNew = async (id: SoundType, force = false) => {
+export const playSoundNew = (id: SoundType, force = false) => {
   if (config.ENABLE_AUDIO) {
     playSound(id, force)
   }

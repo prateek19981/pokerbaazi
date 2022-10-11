@@ -92,15 +92,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LeftContainer: {
-    width: 215,
+    flex: 1.3,
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
 
   RightContainer: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-start',
     flexDirection: 'row',
+    paddingLeft: 10,
   } as ViewStyle,
 
   Heading: {

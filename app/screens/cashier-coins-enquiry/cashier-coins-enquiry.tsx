@@ -112,7 +112,7 @@ const CashierCoinsEnquiryComponent = observer(() => {
                           value={addCommasToNumber(fixedToDecimal(totalCoins, 2, true))}
                           numberStyle={styles.CoinAccumulatedValueText}
                           containerStyle={styles.CoinAccumulatedValueContainer}
-                          height={50}
+                          height={60}
                         />
                       </>
                     ) : (

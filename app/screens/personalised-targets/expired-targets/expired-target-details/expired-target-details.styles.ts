@@ -100,11 +100,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 79,
   } as ViewStyle,
 
-  List: {
-    marginLeft: 16,
-    marginRight: 2,
-  },
-
   DetailView: {
     width: '100%',
     height: 60,
@@ -128,10 +123,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     zIndex: -1
   } as ViewStyle,
 
-  MilestoneSeparator: {
-    width: 16
-  } as ViewStyle,
-
   HeaderBg: {
     width: Device.screenWidth - 44,
     justifyContent: 'center',
@@ -145,7 +136,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ArcBg: {
     width: Device.screenWidth,
-    height: (73.4 *  Device.screenHeight) / 100,
+    height: (73.4 * Device.screenHeight) / 100,
     top: -90
   },
   MainBg: {

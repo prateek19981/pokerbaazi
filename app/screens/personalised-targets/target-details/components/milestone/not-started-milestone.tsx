@@ -25,6 +25,7 @@ export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
         {prizes.map((prize, index) => (
           <PersonalisedTargetsPrizeItem
             key={`prize-${index}`}
+            showFullTitle={true}
             prize={prize}
             containerStyle={styles.NotStartedPrizeContainer}
             textStyle={styles.PrizeText}

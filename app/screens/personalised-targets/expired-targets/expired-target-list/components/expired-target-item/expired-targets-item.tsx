@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomText } from '@components'
 import { images, addCommasToNumber, fixedToDecimal, convertNumberToCommasKLC } from '@utils'
-
+import { Icon, colors } from '@theme'
 import { styles } from './expired-target-items.styles'
 
 type ExpiredTargetProps = {
@@ -23,7 +23,7 @@ export const ExpiredTargetItem = (props: ExpiredTargetProps) => {
           </View>
           <View style={styles.ExpiryInfoContainer}>
             <CustomText style={styles.PrizeText}>PRIZE CLAIMED</CustomText>
-            <CustomImage resizeMode={'contain'} source={images['thin_arrow_down']} style={styles.ArrowIcon} />
+            <Icon name={'more-arrow'} size={10} color={colors.palette.white} style={styles.ArrowIcon} />
           </View>
           <View style={styles.InfoContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.MoneyIcon} />

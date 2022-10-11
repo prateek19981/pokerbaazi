@@ -13,7 +13,7 @@ interface AnimatedNumberProps {
   duration?: number
   numberStyle?: TextStyle
   containerStyle?: ViewStyle
-  onAnimationFinished: () => void
+  onAnimationFinished?: () => void
 }
 
 const numbers = Array(10).fill(0).map((_, i) => i)
@@ -57,12 +57,12 @@ const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
 
   const finalHeight = height || containerStyle.height || 50
 
-  const onNumberUpdated = () => {
+  const onNumberUpdated = onAnimationFinished ? () => {
     if (!animationEventSent.current) {
       animationEventSent.current = true
       onAnimationFinished?.()
     }
-  }
+  } : null
 
   useEffect(() => {
     animationEventSent.current = false
@@ -75,7 +75,8 @@ const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
           if ((/[0-9]/).test(item)) {
             return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} onAnimationFinished={onNumberUpdated}/>)
           } else {
-            return <CustomText key={`${index}`} style={[styles.NumberText, numberStyle]}>{item}</CustomText>
+            const isCommaOrDecimal = [',', '.'].includes(item)
+            return <CustomText key={`${index}`} style={[isCommaOrDecimal ? styles.DecimalCommaText : styles.NumberText, numberStyle]}>{item}</CustomText>
           }
         })
       }

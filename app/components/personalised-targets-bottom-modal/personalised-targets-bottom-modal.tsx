@@ -51,6 +51,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
                     <PersonalisedTargetsPrizeItem
                       key={`prize-${milestone.milestoneId}-${index}`}
                       prize={prize}
+                      showFullTitle={true}
                       containerStyle={styles.PrizeViewContainer}
                       imageStyle={styles.PrizeViewImage}
                       textStyle={styles.PrizeViewText}

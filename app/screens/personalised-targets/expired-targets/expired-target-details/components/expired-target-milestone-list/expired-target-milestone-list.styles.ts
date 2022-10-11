@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
     width: 152,
     height: 185,
     paddingVertical: 11,
+    marginStart: 20,
   },
   MilestoneTagContainer: {
     flexDirection: 'row',

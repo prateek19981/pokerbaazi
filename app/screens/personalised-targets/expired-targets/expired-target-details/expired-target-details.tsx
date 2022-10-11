@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, CustomText, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomText } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, ScrollView } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -17,21 +17,21 @@ interface ExpiredTargetDetailsProps {
 }
 
 export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsProps> = observer((props) => {
-  const store = useStores()
-  const { targetId = 0 } = props
-  const { targetDetails, milestoneDetails } = store.PersonalisedTargetStore
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { toDate = '', totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
+  const store = useStores()
+  const { targetId = 0 } = props
+  const { targetDetails } = store.PersonalisedTargetStore
+
+  const { toDate = '', totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0, milestones = [] } = targetDetails
 
   const renderExpiredTargetMilestone = (item) => {
     return <ExpiredTargetMilestoneList {...item} />
   }
 
   const keyExtractor = useRef((item, index) => `expired-target-${item}-${index}`).current
-
-  const MilestoneSeparator = useRef(() => <View style={styles.MilestoneSeparator} />).current
 
   return (
     <View style={styles.Flex}>
@@ -59,13 +59,11 @@ export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsP
       <CustomImageBackground resizeMode={'stretch'} source={images.td_arc_bg} style={styles.ArcBg}>
         <ScrollView style={styles.ScrollView}>
           <FlatList
-            data={milestoneDetails}
+            data={milestones}
             renderItem={renderExpiredTargetMilestone}
             keyExtractor={keyExtractor}
             horizontal={true}
-            ItemSeparatorComponent={MilestoneSeparator}
             showsHorizontalScrollIndicator={false}
-            style={styles.List}
           />
           <View style={styles.DetailView}>
             <CustomText style={styles.CoinText}>COIN DETAILS</CustomText>
