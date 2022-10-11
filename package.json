@@ -145,7 +145,8 @@
   },
   "overrides": {
     "react-native": "$react-native",
-    "react-native-safe-area-context": "$react-native-safe-area-context"
+    "react-native-safe-area-context": "$react-native-safe-area-context",
+    "react-devtools-core": "$react-devtools-core"
   },
   "devDependencies": {
     "@babel/core": "7.19.1",
