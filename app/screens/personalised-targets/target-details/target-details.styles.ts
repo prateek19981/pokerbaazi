@@ -14,7 +14,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ExpiringContainer: {
-    // marginTop: 24,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -100,7 +99,6 @@ export const styles = StyleSheet.create({
 
   ContentContainer: {
     flex: 1,
-    marginBottom: 50,
   } as ViewStyle,
 
   ProgressContainer: {
@@ -108,7 +106,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MilestoneContainer: {
-    // marginTop: 80,
     marginLeft: 4,
   } as ViewStyle,
 
@@ -118,14 +115,14 @@ export const styles = StyleSheet.create({
     left: 16,
     right: 16,
     bottom: 34,
-    // position: 'absolute',
-    // alignSelf: 'flex-end',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: colors.palette.blue183,
     borderRadius: 4,
     paddingHorizontal: 15,
+    marginTop: 50,
+    marginBottom: 8,
   } as ViewStyle,
 
   TncText: {

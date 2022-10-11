@@ -17,16 +17,17 @@ export const PersonalisedTargetsBottomModal = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { isModalDataLoading = true, isPersonalisedTargetModalSeen = true, personalisedTargetModalData = {}, setTargetSeen } = store.UserStore
-  const { milestones = [], targetId = '', expireOn = '' } = personalisedTargetModalData
+  const { isModalDataLoading = true, isPersonalisedTargetModalSeen = true, personalisedTargetModalData = {}, personalisedModalTargetIdToBeSeen } = store.UserStore
+  const { milestones = [], expireOn = '' } = personalisedTargetModalData
 
   const getExpiryCountDown = (expireOn) => {
     const expireTime = getCountDownTime(expireOn)
     return expireTime.includes('s') ? '1m' : expireTime
   }
   const closeBottomModal = () => {
-    store.UserStore.setShowPersonalisedTargetModal(true)
-    setTargetSeen(targetId)
+    if (personalisedModalTargetIdToBeSeen) {
+      store.UserStore.setTargetSeen()
+    }
   }
 
   const handleButtonPress = () => {

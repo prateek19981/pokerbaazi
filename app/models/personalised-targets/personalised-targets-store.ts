@@ -205,6 +205,8 @@ const personalisedTargetActions = self => ({
     } catch (error) {
       const errCode = error?.code
       switch (errCode) {
+        case ERROR_CODES.TARGET_NOT_EXIST:
+        case ERROR_CODES.TARGET_PRIZE_NOT_VALID:
         case ERROR_CODES.TARGET_EXPIRED: self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
           error: error.message,
