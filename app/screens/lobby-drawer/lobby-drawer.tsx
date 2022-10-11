@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
+import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -49,6 +49,11 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const onAvatarPress = useRef(() => {
     onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
     Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.PROFILE_CLICKED, store.AuthStore)
+  }).current
+
+  const onChatWithUsPress = useRef(() => {
+    closeDrawer()
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
   }).current
 
   return (
@@ -236,21 +241,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
       <SocialMediaIcons/>
 
-      <CustomTouchableOpacity
-        style={styles.HelpContainer}
-        onPress={() => {
-          const queryString = store.UserStore.getProfileQueryString()
-          navigation.navigate('BrowserView', {
-            uri: !Device.isFull ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
-            title: 'Helpdesk',
-            showHeader: !Device.isFull,
-          })
-        }}
-        disabled={false}
-      >
+      <CustomTouchableOpacity style={styles.HelpContainer} onPress={onChatWithUsPress}>
         <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
-          <CustomText style={styles.HelpText}>Helpdesk</CustomText>
+          <CustomText style={styles.HelpText}>Chat with us</CustomText>
           <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
         </View>
         <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={() => onPressNavigateToScreen('AppDebug')} disabled={Device.isRelease}>
