@@ -47,7 +47,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
         isVisible.current = true
         containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         if (store.PokerTables.isSoundSelected && !store.isAppMinimized && config.ENABLE_AUDIO) {
-          AudioPlayer.playSoundNew('zoomFastFold', false).then(() => {})
+          AudioPlayer.playSoundNew('zoomFastFold', false)
         }
         Animated.timing(animatedValue, {
           toValue: 1,
