@@ -23,13 +23,6 @@ type ActiveTargetDetailsProps = {
 export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) => {
   const { targetId = 0 } = props
 
-  const [milestoneHeight, setMilestoneHeight] = useState(0)
-  const [lastMilestoneHeight, setLastMilestoneHeight] = useState(0)
-  const [isEligibilityCriteriaVisible, setEligibilityCriteriaVisible] = useState(false)
-  const [isTargetClaimModalVisible, setTargetClaimModalVisible] = useState(false)
-  const [milestoneToClaim, setMilestoneToClaim] = useState(null)
-  const [isClaimInProgress, setClaimInProgress] = useState(false)
-
   const navigation = useNavigation()
   const store = useStores()
 
@@ -39,6 +32,14 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
   const { milestones, toDate = '', totalCoinsConsumed = 0, totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
 
   const eligibleCoins = totalCoinsEarned - totalCoinsConsumed >= 0 ? totalCoinsEarned - totalCoinsConsumed : 0
+
+  const [milestoneHeight, setMilestoneHeight] = useState(0)
+  const [lastMilestoneHeight, setLastMilestoneHeight] = useState(0)
+  const [milestoneStatusPositions, setMilestoneStatusPositions] = useState([])
+  const [isEligibilityCriteriaVisible, setEligibilityCriteriaVisible] = useState(false)
+  const [isTargetClaimModalVisible, setTargetClaimModalVisible] = useState(false)
+  const [milestoneToClaim, setMilestoneToClaim] = useState(null)
+  const [isClaimInProgress, setClaimInProgress] = useState(false)
 
   const onCoinsLedgerPress = useRef(() => navigation.navigate('PersonalisedTargetCoinsLedger', { targetId })).current
 
@@ -107,6 +108,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
             <TargetProgressBar
               progressBarHeight={milestoneHeight}
               lastMilestoneHeight={lastMilestoneHeight}
+              milestoneStatusPositions={milestoneStatusPositions}
               milestones={milestones}
               eligibleCoins={eligibleCoins}
             />
@@ -114,6 +116,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
               <TargetMilestone
                 setMilestoneHeight={setMilestoneHeight}
                 setLastMilestoneHeight={setLastMilestoneHeight}
+                setMilestoneStatusPositions={setMilestoneStatusPositions}
                 milestones={milestones || []}
                 eligibleCoins={eligibleCoins}
                 onClaimPress={onClaimMilestonePrizePress}
