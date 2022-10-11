@@ -848,7 +848,7 @@ export class SfsConnector extends SfSBaseConnector {
       const userJoinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
-          serverRoomSetMap[serverAddress].forEach(({ roomName, miniGameTypeId, lobbyId, numberOfSeats }) => {
+          serverRoomSetMap[serverAddress].forEach(({ roomName, roomProperties }) => {
             const [address] = serverAddress.split(';')
             if (roomName && roomName.includes('Lobby_ZOOM_')) {
               if (!userJoinedLobbies[address]) {
@@ -858,7 +858,13 @@ export class SfsConnector extends SfSBaseConnector {
               }
               uniqueLobbyNames.add(roomName)
             } else {
-              userJoinedTables.push({ serverAddress: address, tableName: roomName, lobbyId, gameId: miniGameTypeId, numberOfSeats })
+              userJoinedTables.push({
+                serverAddress: address,
+                tableName: roomName,
+                lobbyId: roomProperties?.lobbyId,
+                gameId: roomProperties?.miniGameTypeId,
+                numberOfSeats: roomProperties?.tableSize
+              })
             }
           })
         }
@@ -890,7 +896,6 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('join-zoom-lobby', { userJoinedLobbies })
 
       this.autoOpenTables(userJoinedTables)
-
     }
   }
 

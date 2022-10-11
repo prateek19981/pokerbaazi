@@ -477,12 +477,11 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
       for (let i = 0; i < 7; i++) amounts.push(pots[i])
       if (potsRit.length) { for (let i = 0; i < 7; i++) amounts.push(potsRit[i]) }
-
       const total = sum(amounts)
 
       await Promise.all(potChips.map(async (chip, chipId) => {
         const isRowFirst = chip.row === 0
-        let amount = isRowFirst ? total[chip.section][chip.column] : amounts[chipId]
+        let amount = isRowFirst ? total[chip.section]?.[chip.column] : amounts[chipId]
 
         if (!amount) {
           if (!chip.getVisibility()) return null

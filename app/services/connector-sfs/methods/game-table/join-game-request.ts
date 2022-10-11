@@ -16,14 +16,14 @@ async function processJoinTable(this: SfsConnector, response) {
         result.zoomTable = {
           uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
           isSuccess: true,
-          lobbyId: table.lobbyId,
+          lobbyId: table.roomProperties.lobbyId,
           isZoom: false,
           id: String(uniquePlayerId) + uuid(),
           roomId: table.tableName,
           serverAddress: table.serverAddress || '',
           newGameEngine: true,
-          gameId: table.miniGameTypeId || 1,
-          numberOfSeats: table.numberOfSeats || 4
+          gameId: table.roomProperties.miniGameTypeId || 1,
+          numberOfSeats: table.roomProperties.tableSize
         }
         this.fireLobbyDataEvent('zoom-go-to-table', result)
       })
