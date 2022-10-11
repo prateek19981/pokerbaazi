@@ -1079,7 +1079,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // if (shiftSeatId >= 0 && shiftSeatId !== gameState.userSeatId)
         shiftSeats(shouldAnimate, shiftSeatId)
       } else if (event === 'table-player-hand-strength-show') {
-        blocks.handStrength?.current?.show(params.handStrength).catch(onCatch)
+        blocks.handStrength?.current?.show(shouldAnimate, params.handStrength).catch(onCatch)
       } else if (event === 'table-player-hand-strength-hide') {
         blocks.handStrength?.current?.hide(shouldAnimate).catch(onCatch)
       } else if (event === 'table-rit-show') {
