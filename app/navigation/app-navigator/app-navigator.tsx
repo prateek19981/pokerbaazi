@@ -327,7 +327,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGamesFilterModal' component={Screens.HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AllinOrFoldFilterModal' component={Screens.AllinOrFoldFilterModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.modalConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesJoinTableModal' component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesCreateTableModal' component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig}/>

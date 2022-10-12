@@ -87,6 +87,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const hideCards = useRef((index: number, duration = animationDuration) => {
+    if (!tabsInfo[index]) return
+
     Animated.timing(tabsInfo[index].cardsOpacity, {
       toValue: 0,
       duration,
@@ -96,6 +98,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const toggleTurnTimer = useRef((index: number, toValue: number, duration = animationDuration) => {
+    if (!tabsInfo[index]) return
     if (duration) {
       Animated.timing(
         tabsInfo[index].turnIndicatorOpacity,
