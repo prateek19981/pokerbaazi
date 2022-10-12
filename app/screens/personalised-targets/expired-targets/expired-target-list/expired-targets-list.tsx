@@ -3,7 +3,7 @@ import { ActivityIndicator, RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { DATE_FORMAT, FlatList, formatDate, images } from '@utils'
+import { DATE_FORMAT, FlatList, formatDate, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
@@ -27,7 +27,11 @@ export const ExpiredTargetsList = () => {
   const [pageNum, setPageNum] = useState(INITIAL_PAGE_NUM)
   const [isLoadingFromBottom, setLoadingFromBottom] = useState(false)
 
-  const handleExpireTargetItemPress = (id: number) => {
+  const handleExpireTargetItemPress = (id: number, expireOn: any) => {
+    trackEventCleverTap(TRACK_EVENTS.EXPIRED_TARGET_TILE_CLICKED, store.AuthStore, {
+      targetId: id,
+      targetExpiry: expireOn
+    })
     navigation.navigate('TargetDetails', { targetId: id })
   }
 
@@ -64,7 +68,7 @@ export const ExpiredTargetsList = () => {
     ) : null
 
   const renderExpiredTargetItem = ({ item }) => (
-    <CustomTouchableOpacity onPress={() => handleExpireTargetItemPress(item?.targetId)}>
+    <CustomTouchableOpacity onPress={() => handleExpireTargetItemPress(item?.targetId, item?.expireOn)}>
       <ExpiredTargetItem expireOn={formatDate(item.expireOn, DATE_FORMAT.Do_MMMM)} totalCoinsEarned={item.totalCoinsEarned} totalPrizeClaimed={item.totalClaimedPrizeAmount} />
     </CustomTouchableOpacity>
   )

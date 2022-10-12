@@ -3,13 +3,14 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem } from '@components'
-import { addCommasToNumber, fixedToDecimal, getCountDownTime, images } from '@utils'
+import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 
 import { ProgressBar } from '../../../../screens/personalised-targets/components/progress-bar'
 import { HomeScreenTileDataType } from '../../../../screens/personalised-targets/target-summary/model'
 
 import { makeStyles } from './home-screen-tile.styles'
+import { useStores } from '@models'
 
 type HomeScreenTileProps = {
   targetData: HomeScreenTileDataType | any
@@ -21,10 +22,17 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const store = useStores()
+
   const { targetData } = props
   const { expireOn, activeMilestone, totalEligibleCoins, targetId } = targetData || {}
 
-  const navigateToRoute = () => navigation.navigate('TargetDetails', { targetId })
+  const navigateToRoute = () => {
+    trackEventCleverTap(TRACK_EVENTS.TARGET_HOME_TILE_CLICKED, store.AuthStore, {
+      targetId: targetId || ''
+    })
+    navigation.navigate('TargetDetails', { targetId })
+  }
 
   const [percentageCompleted, coinsToEarn, expiresOn] = useMemo(() => {
 

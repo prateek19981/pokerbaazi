@@ -176,4 +176,10 @@ export interface SwipeModalProps {
    * Loader ref.
    */
   loaderRef?: MutableRefObject<ActivityIndicator>
+
+  /**
+   * Set modal header container style.
+   */
+  headerContainerStyle?: ViewStyle,
+
 }

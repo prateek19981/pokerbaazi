@@ -136,6 +136,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
+      modals.activeTableLogs?.current?.showLogs({
+        logs: `Frontend - Event - ${event} params - ${JSON.stringify(params)}`,
+        title: table.roomId,
+      })
       Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
@@ -788,6 +792,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
       else if (event === 'table-details-show-leaderboard-data') {
         blocks.details.current?.showLeaderboardData(params)
+      }
+      else if (event === 'table-show-active-table-logs') {
+        modals.activeTableLogs?.current?.showLogs(params)
       }
     } catch (e) {
       console.error(e)

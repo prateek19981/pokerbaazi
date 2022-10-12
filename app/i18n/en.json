@@ -474,6 +474,9 @@
     "close": "Close",
     "ok": "OK",
     "cancel": "Cancel",
+    "clearLogs": "Clear logs",
+    "stopLogging": "Stop logging",
+    "resumeLogging": "Resume logging",
     "miniTourneyFailed": "We could not fetch this information right now. Please try again in sometime",
     "ploGameMessage": "Last option is fixed as Pot for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
@@ -923,6 +926,7 @@
     "eligibleStakes": "Eligible Stakes",
     "duration": "Duration",
     "allStakesEligible": "All Stacks Are Eligible",
+    "targetIsNoMoreAvailable": "This target is no more available. Please contact player relations for more details",
     "prize": "Prize"
   }
 }

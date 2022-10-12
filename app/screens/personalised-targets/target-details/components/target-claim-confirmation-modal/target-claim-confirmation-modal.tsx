@@ -4,9 +4,9 @@ import { ActivityIndicator, View } from 'react-native'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { translate } from '@translate'
+import { colors } from '@theme'
 
 import { styles } from './target-claim-confirmation-modal.styles'
-import { colors } from '@theme'
 
 type TargetClaimModalProps = {
   isVisible: boolean
@@ -67,11 +67,11 @@ export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
             </CustomTouchableOpacity>
             <View style={styles.Separator} />
             <CustomTouchableOpacity onPress={onConfirm} style={styles.ClaimButton}>
-              {isClaimInProgress
-                ? <ActivityIndicator color={colors.palette.white} />
-                : <CustomText style={styles.ClaimText}>{translate('personalisedTarget.claimMilestoneText')}</CustomText>
-              }
-
+              {isClaimInProgress ? (
+                <ActivityIndicator color={colors.palette.white} />
+              ) : (
+                <CustomText style={styles.ClaimText}>{translate('personalisedTarget.claimMilestoneText')}</CustomText>
+              )}
             </CustomTouchableOpacity>
           </View>
         </View>

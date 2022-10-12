@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { addCommasToNumber } from '@utils'
+import { addCommasToNumber, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { styles } from './overall-stats.styles'
 
@@ -23,7 +23,10 @@ export const OverallStats = observer(() => {
     { key: 'cash', title: 'Cash', amount: totalCashAmount },
   ]
 
-  const handleTicketsOnPress = useRef(() => navigation.navigate('AllTickets')).current
+  const handleTicketsOnPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.TICKET_WINNINGS_CLICKED, store.AuthStore)
+    navigation.navigate('AllTickets')
+  }).current
 
   return (
     <View style={styles.Container}>

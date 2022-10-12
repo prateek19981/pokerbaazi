@@ -2,7 +2,7 @@ import React, { memo, useRef } from 'react'
 import { View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUTC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUTC, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
@@ -80,6 +80,10 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
   )
 
   const onPress = useRef((tournamentStartDate, tournament) => {
+    trackEventCleverTap(TRACK_EVENTS.TICKET_CLAIMS_CLICKED, store.AuthStore, {
+      tournamentName: tournament,
+      tournamentStartDate
+    })
     store.ToasterStore.showDialogWithView({
       status: DIALOG_STATE.TICKET,
       header: 'accountApi.TournamentPopupHeader',

@@ -243,6 +243,15 @@ export const apiErrorMessages = {
   '422202': {
     'fallbackMessage': 'User request is already in pending',
   },
+  '422208': {
+    'fallbackMessage': 'This target is expired now. Please contact player relations for more details',
+  },
+  '422209': {
+    'fallbackMessage': 'This target is no more available. Please contact player relations for more details',
+  },
+  '422216': {
+    'fallbackMessage': 'Prize claim request is not valid. Please contact player relations for more details',
+  },
   '500000': {
     'fallbackMessage': 'Something went wrong. Please try again',
   },
