@@ -250,7 +250,9 @@ export const AppStaticConfigModel = types
           self.bannedState = cashierConfig?.bannedStates
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
           self.socialMedia = socialLinkConfig
-          if (data.apiErrorMessages) self.apiErrorMessages = data.apiErrorMessages
+
+          // if (data.apiErrorMessages) self.apiErrorMessages = data.apiErrorMessages
+          self.apiErrorMessages = self.apiErrorMessages || AppStaticConfigData.apiErrorMessages
 
           if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
 

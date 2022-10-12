@@ -30,7 +30,7 @@ export const ExpiredTargetsList = () => {
   const handleExpireTargetItemPress = (id: number, expireOn: any) => {
     trackEventCleverTap(TRACK_EVENTS.EXPIRED_TARGET_TILE_CLICKED, store.AuthStore, {
       targetId: id,
-      targetExpiry: formatDate(expireOn, DATE_FORMAT.Do_MMMM)
+      targetExpiry: expireOn
     })
     navigation.navigate('TargetDetails', { targetId: id })
   }

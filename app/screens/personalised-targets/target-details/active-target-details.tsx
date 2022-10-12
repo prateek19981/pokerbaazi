@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -62,21 +62,11 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
   }
 
   const onEligibilityCriteriaPress = useRef(() => {
-    trackEventCleverTap(TRACK_EVENTS.ELIGIBILITY_CRITERIA_CLICKED, store.AuthStore, {
-      targetId: targetId || ''
-    })
+    trackEventCleverTap(TRACK_EVENTS.ELIGIBILITY_CRITERIA_CLICKED, store.AuthStore, { targetId: targetId || '' })
     setEligibilityCriteriaVisible(true)
   }).current
 
   const onEligibilityCriteriaModalClose = useRef(() => setEligibilityCriteriaVisible(false)).current
-
-  const onTargetClaimModalClose = useRef(() => {
-    trackEventCleverTap(TRACK_EVENTS.TARGET_MILESTONE_CLAIM_CANCEL_CLICKED, store.AuthStore, {
-      targetId: targetId || '',
-      milestoneId: milestoneToClaim.milestoneId
-    })
-    setTargetClaimModalVisible(false)
-  }).current
 
   const onClaimMilestonePrizePress = useRef((milestone) => {
     trackEventCleverTap(TRACK_EVENTS.CLAIM_MILESTONE_CLICKED, store.AuthStore, {
@@ -86,6 +76,14 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
     setMilestoneToClaim(milestone)
     setTargetClaimModalVisible(true)
   }).current
+
+  const onTargetClaimModalClose = useCallback(() => {
+    trackEventCleverTap(TRACK_EVENTS.TARGET_MILESTONE_CLAIM_CANCEL_CLICKED, store.AuthStore, {
+      targetId: targetId || '',
+      milestoneId: milestoneToClaim.milestoneId
+    })
+    setTargetClaimModalVisible(false)
+  }, [milestoneToClaim, targetId])
 
   return (
     <>

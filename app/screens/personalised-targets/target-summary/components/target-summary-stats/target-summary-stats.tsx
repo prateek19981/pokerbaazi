@@ -26,12 +26,14 @@ export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
   const [showStats, setShowStats] = useState(false)
 
   const handleWinningPress = () => {
-    trackEventCleverTap(TRACK_EVENTS.SHOW_TOTAL_WINNINGS_CLICKED, store.AuthStore, {
-      rcc: totalRccAmount,
-      rcb: totalRcbAmount,
-      cash: totalCashAmount,
-      tickets: totalTicketsAmount
-    })
+    if (!showStats) {
+      trackEventCleverTap(TRACK_EVENTS.SHOW_TOTAL_WINNINGS_CLICKED, store.AuthStore, {
+        rcc: !!totalRccAmount,
+        rcb: !!totalRcbAmount,
+        cash: !!totalCashAmount,
+        tickets: !!totalTicketsAmount,
+      })
+    }
     setShowStats(!showStats)
   }
 
