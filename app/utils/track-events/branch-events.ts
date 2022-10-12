@@ -3,7 +3,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '../../services/sentry'
 import { RNBranch } from '../../services/branch'
 import { deeplinkNavigate } from '../deeplink-navigate'
-import { parseString } from '../helper'
+import { convertValuesToString, parseString } from '../helper'
 import { getAppInstanceId } from './firebase-events'
 
 export const pendingDeeplink = {
@@ -110,7 +110,7 @@ export const trackCustomBranchEvent = async (eventName = 'customEvent', authDeta
       'app_instance_id': await getAppInstanceId(),
       'user_login_status': parseString(!!authDetails.isLoggedIn),
       'user_registration_status': parseString(!!authDetails.isLoggedIn),
-      ...extraParams
+      ...convertValuesToString(extraParams)
     }
     event.logEvent().then(() => {})
   } catch (e) {

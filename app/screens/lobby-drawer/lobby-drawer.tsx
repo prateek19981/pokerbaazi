@@ -17,7 +17,7 @@ import { DebugItems } from './components/debug-items'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { ProfileDrawerTile } from '../../screens/personalised-targets/components/profile-drawer-tile'
+import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -83,7 +83,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       </View>
       <Divider />
       <ScrollView showsVerticalScrollIndicator={false} {...props}>
-        <ProfileDrawerTile onPress={() => onPressNavigateToScreen('TargetSummary', { goBackRoute: null })}/>
+        <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })}/>
         <CustomTouchableOpacity style={styles.Button} onPress={() => {
           onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
           Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })
