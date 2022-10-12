@@ -149,7 +149,9 @@ export const Z_INDEX_BLOCKS = {
 
   HAND_STRENGTH_METER: 17,
 
-  SHOW_CARD_EYE_ICON: 15
+  SHOW_CARD_EYE_ICON: 15,
+
+  TABLE_LOGS: 2
 
 }
 
@@ -205,7 +207,9 @@ export const Z_INDEX_MODALS = {
 
   DEAL_LIST: 21,
 
-  COMMON_MODAL: 21
+  COMMON_MODAL: 21,
+
+  TABLE_LOGS: 21
 }
 
 export const SPEED_BLOCKS = {

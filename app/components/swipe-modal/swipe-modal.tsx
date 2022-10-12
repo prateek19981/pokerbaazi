@@ -43,7 +43,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     loaderContainerRef,
     loaderRef,
     loaderSize = 'large',
-    loaderColor = colors.palette.grey99
+    loaderColor = colors.palette.grey99,
+    headerContainerStyle,
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -303,7 +304,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
             >
               {showHeader ? (
                 <TouchableWithoutFeedback onPress={hide}>
-                  <View style={styles.ModalHeaderContainer}>
+                  <View style={[styles.ModalHeaderContainer, headerContainerStyle]}>
                     <CustomText style={styles.ModalHeaderTitle}> {title} </CustomText>
                   </View>
                 </TouchableWithoutFeedback>
