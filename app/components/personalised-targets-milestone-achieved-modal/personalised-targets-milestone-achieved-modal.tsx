@@ -9,6 +9,7 @@ import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './personalised-targets-milestone-achieved-modal.styles'
+import { CustomLottieView } from '../custom-lottie-view'
 
 const ANIMATION_DURATION = 5000
 
@@ -66,7 +67,7 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
       inOutAnimation={'slide'}
       slideDirection={'bottom'}
     >
-      <LottieView
+      <CustomLottieView
         ref={lottieViewRef}
         source={require('./assets/congrats.json')}
         style={styles.CongratulationLottie}

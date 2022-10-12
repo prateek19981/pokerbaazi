@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CircularProgress, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, LottieView, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
+import { CircularProgress, CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, LottieView, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
@@ -60,7 +60,7 @@ export const TargetClaimCongratulationModal = (props: TargetClaimCongratulationM
       inOutAnimation={'slide'}
       slideDirection={'bottom'}
     >
-      <LottieView
+      <CustomLottieView
         ref={lottieViewRef}
         source={require('./assets/congrats.json')}
         style={styles.CongratulationLottie}
