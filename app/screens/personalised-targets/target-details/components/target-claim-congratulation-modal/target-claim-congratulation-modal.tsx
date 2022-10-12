@@ -2,11 +2,12 @@ import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CircularProgress, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, LottieView, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
-import { images } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 
 import { styles } from './target-claim-congratulation-modal.styles'
+import { useStores } from '@models'
 
 export interface TargetClaimCongratulationModalProps {
   isVisible: boolean
@@ -18,7 +19,7 @@ const ANIMATION_DURATION = 5000
 
 export const TargetClaimCongratulationModal = (props: TargetClaimCongratulationModalProps) => {
   const { isVisible, milestoneData, onCloseModal } = props
-
+  const store = useStores()
   const circularProgressRef = useRef(null)
   const lottieViewRef = useRef(null)
   const timeoutRef = useRef(null)
@@ -27,6 +28,9 @@ export const TargetClaimCongratulationModal = (props: TargetClaimCongratulationM
 
   useEffect(() => {
     if (isVisible) {
+      trackEventCleverTap(TRACK_EVENTS.MILESTONE_ACHIEVED_POPUP_SHOWN, store.AuthStore, {
+        milestoneId: milestoneData.milestoneId || ''
+      })
       timeoutRef.current = setTimeout(onCloseModal, ANIMATION_DURATION)
       circularProgressRef.current?.animate(0, 0)
       circularProgressRef.current?.animate(100, ANIMATION_DURATION)

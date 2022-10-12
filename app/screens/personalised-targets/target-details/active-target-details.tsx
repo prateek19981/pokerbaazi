@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedNumber, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, IconAvatar } from '@components'
-import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, ScrollView } from '@utils'
+import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, ScrollView, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
@@ -41,10 +41,19 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
   const [milestoneToClaim, setMilestoneToClaim] = useState(null)
   const [isClaimInProgress, setClaimInProgress] = useState(false)
 
-  const onCoinsLedgerPress = useRef(() => navigation.navigate('PersonalisedTargetCoinsLedger', { targetId })).current
+  const onCoinsLedgerPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.COIN_LEDGER_CLICKED, store.AuthStore, {
+      targetId: targetId || ''
+    })
+    navigation.navigate('PersonalisedTargetCoinsLedger', { targetId })
+  }).current
 
   const onConfirmClaim = async () => {
     setClaimInProgress(true)
+    trackEventCleverTap(TRACK_EVENTS.TARGET_MILESTONE_CLAIM_CONFIRM_CLICKED, store.AuthStore, {
+      targetId: targetId || '',
+      milestoneId: milestoneToClaim.milestoneId
+    })
     await store.PersonalisedTargetStore.claimTargetMilestone(milestoneToClaim.milestoneId, targetId)
     setClaimInProgress(false)
     setTargetClaimModalVisible(false)
@@ -52,13 +61,28 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
     store.PersonalisedTargetStore.fetchTargetDetails(targetId)
   }
 
-  const onEligibilityCriteriaPress = useRef(() => setEligibilityCriteriaVisible(true)).current
+  const onEligibilityCriteriaPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.ELIGIBILITY_CRITERIA_CLICKED, store.AuthStore, {
+      targetId: targetId || ''
+    })
+    setEligibilityCriteriaVisible(true)
+  }).current
 
   const onEligibilityCriteriaModalClose = useRef(() => setEligibilityCriteriaVisible(false)).current
 
-  const onTargetClaimModalClose = useRef(() => setTargetClaimModalVisible(false)).current
+  const onTargetClaimModalClose = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.TARGET_MILESTONE_CLAIM_CANCEL_CLICKED, store.AuthStore, {
+      targetId: targetId || '',
+      milestoneId: milestoneToClaim.milestoneId
+    })
+    setTargetClaimModalVisible(false)
+  }).current
 
   const onClaimMilestonePrizePress = useRef((milestone) => {
+    trackEventCleverTap(TRACK_EVENTS.CLAIM_MILESTONE_CLICKED, store.AuthStore, {
+      targetId: targetId || '',
+      milestoneId: milestone.milestoneId || ''
+    })
     setMilestoneToClaim(milestone)
     setTargetClaimModalVisible(true)
   }).current

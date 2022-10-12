@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomFlashList, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { images } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -40,10 +40,14 @@ const EmptyListItem = ({ styles }) => {
 const ViewExpiredTargets = () => {
 
   const navigation = useNavigation()
+  const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const onViewExpiredTargetsPress = useRef(() => navigation.navigate('ExpiredTargetsList')).current
+  const onViewExpiredTargetsPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.VIEW_EXPIRED_TARGETS_CLICKED, store.AuthStore)
+    navigation.navigate('ExpiredTargetsList')
+  }).current
 
   return (
     <CustomTouchableOpacity onPress={onViewExpiredTargetsPress} style={styles.ViewExpiredTargetsButton}>
@@ -65,8 +69,14 @@ const NoActiveTargets = ({ styles, hasExpiredTargets }) => {
 const ActiveTargets = ({ activeTargets = [], hasExpiredTargets, styles }) => {
 
   const navigation = useNavigation()
+  const store = useStores()
 
-  const onActiveTargetPress = useRef((target: any) => navigation.navigate('TargetDetails', { targetId: target.targetId })).current
+  const onActiveTargetPress = useRef((target: any) => {
+    trackEventCleverTap(TRACK_EVENTS.TARGET_TILE_CLICKED, store.AuthStore, {
+      targetId: target.targetId
+    })
+    navigation.navigate('TargetDetails', { targetId: target.targetId })
+  }).current
 
   return (
     <View style={styles.ActiveTargetsContainer}>
@@ -82,11 +92,14 @@ const ActiveTargets = ({ activeTargets = [], hasExpiredTargets, styles }) => {
 
 const ViewAllClaims = () => {
   const navigation = useNavigation()
-
+  const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const onViewAllClaimsPress = useRef(() => navigation.navigate('RecentClaims')).current
+  const onViewAllClaimsPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.VIEW_ALL_CLAIMS_CLICKED, store.AuthStore)
+    navigation.navigate('RecentClaims')
+  }).current
 
   return (
     <View style={styles.ViewClaimContainer}>
