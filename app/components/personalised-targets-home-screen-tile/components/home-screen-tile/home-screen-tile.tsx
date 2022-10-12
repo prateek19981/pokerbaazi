@@ -6,8 +6,8 @@ import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity,
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 
-import { ProgressBar } from '../../../../screens/personalised-targets/components/progress-bar'
-import { HomeScreenTileDataType } from '../../../../screens/personalised-targets/target-summary/model'
+import { ProgressBar } from '../../../../components/personalised-targets-progress-bar'
+import { HomeScreenTileDataType } from '../../../../screens/personalised-target-summary/model'
 
 import { makeStyles } from './home-screen-tile.styles'
 import { useStores } from '@models'
@@ -31,7 +31,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
     trackEventCleverTap(TRACK_EVENTS.TARGET_HOME_TILE_CLICKED, store.AuthStore, {
       targetId: targetId || ''
     })
-    navigation.navigate('TargetDetails', { targetId })
+    navigation.navigate('PersonalisedTargetDetails', { targetId })
   }
 
   const [percentageCompleted, coinsToEarn, expiresOn] = useMemo(() => {

@@ -404,12 +404,12 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='PersonalisedTargetCoinsLedger' component={Screens.PersonalisedTargetsCoinsLedger} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='RecentClaims' component={Screens.RecentClaims} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='RecentClaimsFilterModal' component={Screens.RecentClaimsFilterModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name= 'AllTickets' component={Screens.AllTickets} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='PersonalisedTargetsRecentClaims' component={Screens.PersonalisedTargetsRecentClaims} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='PersonalisedTargetsRecentClaimsFilterModal' component={Screens.PersonalisedTargetsRecentClaimsFilterModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='PersonalisedTargetsAllTickets' component={Screens.PersonalisedTargetsAllTickets} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='ExpiredTargetsList' component={Screens.ExpiredTargetsList} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='TargetSummary' component={Screens.TargetSummary} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='TargetDetails' component={Screens.TargetDetails} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='PersonalisedTargetSummary' component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='PersonalisedTargetDetails' component={Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
 
       </LobbyStack.Navigator>
