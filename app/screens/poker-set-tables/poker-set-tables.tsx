@@ -70,7 +70,7 @@ export const PokerSetTables = observer(() => {
           alreadyOpenTable.changeToNewTable(zoomTable)
         } else {
           if (store.PokerTables.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
-            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+            AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
           openPokerTable(zoomTable)
         }
@@ -92,7 +92,7 @@ export const PokerSetTables = observer(() => {
           dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
         } else {
           if (store.PokerTables.isSoundSelected) {
-            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+            AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
           openPokerTable(data.zoomTable)
         }
