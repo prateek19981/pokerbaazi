@@ -259,16 +259,16 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     }
   }
 
+  const handleOnBackdropPress = useCallback(() => {
+    backdropPressed.current = true
+    onBackdropPress()
+  }, [isVisible])
+
   useEffect(() => {
     isVisible ? show() : hide()
   }, [isVisible])
 
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
-
-  const handleOnBackdropPress = useRef(() => {
-    backdropPressed.current = true
-    onBackdropPress()
-  }).current
 
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && { opacity: 1 }]}>

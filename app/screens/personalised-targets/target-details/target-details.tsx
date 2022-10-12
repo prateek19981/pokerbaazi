@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
+import { CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 import { styles } from './target-details.styles'
 import { ExpiredTargetDetails } from '../expired-targets'
@@ -44,12 +45,26 @@ export const TargetDetails = observer((props: TargetDetailsProps) => {
     }
   }, [])
 
+  const NoTargetDetailsView = useCallback(() => {
+    if (isLoading) {
+      return null
+    }
+    return (
+      <GenericErrorLottie
+        detail={translate(`personalisedTarget.targetIsNoMoreAvailable`)}
+        lottieSource={images.image_no_results}
+        isImage={true}
+        isLottie={false}
+      />
+    )
+  }, [isLoading])
+
   return (
     <CustomImageBackground source={images.target_details_bg} style={styles.ImageBackground}>
       <ScreenHeader containerStyle={styles.Header} title={'Target Details'} />
-      {targetDetails ? (
+       {targetDetails ? (
         <>{targetDetails.isExpired ? <ExpiredTargetDetails targetId={targetId} /> : <ActiveTargetDetails targetId={targetId} />}</>
-      ) : null}
+       ) : <NoTargetDetailsView/>}
       {isLoading ? <LoadProgress visible={true} absoluteCenter={true} /> : null}
     </CustomImageBackground>
   )

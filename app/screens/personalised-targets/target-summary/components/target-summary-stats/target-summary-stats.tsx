@@ -3,13 +3,14 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { addCommasToNumber, images } from '@utils'
+import { addCommasToNumber, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 
 import { OverallStats } from './overall-stats/overall-stats'
 
 import { styles } from './target-summary-stats.styles'
+import { useStores } from '@models'
 
 type TargetSummaryStatsProps = {
   totalWinningAmount: number
@@ -19,14 +20,27 @@ export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
   const { totalWinningAmount = 0 } = props
 
   const navigation = useNavigation()
+  const store = useStores()
+  const { totalTicketsAmount = 0, totalRccAmount = 0, totalRcbAmount = 0, totalCashAmount = 0 } = store.PersonalisedTargetStore
 
   const [showStats, setShowStats] = useState(false)
 
   const handleWinningPress = () => {
+    if (!showStats) {
+      trackEventCleverTap(TRACK_EVENTS.SHOW_TOTAL_WINNINGS_CLICKED, store.AuthStore, {
+        rcc: !!totalRccAmount,
+        rcb: !!totalRcbAmount,
+        cash: !!totalCashAmount,
+        tickets: !!totalTicketsAmount,
+      })
+    }
     setShowStats(!showStats)
   }
 
-  const checkCoinEarnedPress = useRef(() => navigation.navigate('CashierCoinsEnquiry')).current
+  const checkCoinEarnedPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.CHECK_COINS_EARNED_CLICKED, store.AuthStore)
+    navigation.navigate('CashierCoinsEnquiry')
+  }).current
 
   return (
     <View style={styles.Container}>
