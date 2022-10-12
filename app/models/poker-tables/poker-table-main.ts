@@ -260,6 +260,10 @@ const pokerTableMainActions = (self) => ({
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
 
+  setOpenTablesInProgress: (value: boolean) => {
+    if (self.openTablesInProgress !== value) self.openTablesInProgress = value
+  },
+
   setLoadUserTables: (value: boolean) => {
     if (self.loadUserTables !== value) self.loadUserTables = value
   },
@@ -427,6 +431,8 @@ const pokerTableMainInstances = () => ({
   isFocused: false,
   loadUserTables: false,
   selectedEmojiSectionId: '0',
+
+  openTablesInProgress: false,
 
   zoomLobbyName: '',
   zoomLobbyAddress: '',
