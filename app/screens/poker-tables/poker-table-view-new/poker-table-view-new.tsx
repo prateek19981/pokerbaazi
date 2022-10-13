@@ -233,7 +233,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
           prevRoomId.current = table?.roomId
 
           // Hide animation blocks (user feedback first).
-          blocks.hideBlocks().then(() => {})
+          // blocks.hideBlocks().then(() => {})
 
           Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
           // When our game table screen unmounts, we should stop event handling ASAP,

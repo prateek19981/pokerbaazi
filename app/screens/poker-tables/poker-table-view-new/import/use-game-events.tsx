@@ -868,8 +868,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               statusUpdate(shouldAnimate, user.seatId, user.state),
               player.setVisibility(shouldAnimate, true),
             ]))
-          }).catch(onCatch)
-        )
+          })
+        ).catch(onCatch)
 
       } else if (event === 'table-zoom-players-hide') {
         if (params.userWasSeated) {
