@@ -1,6 +1,7 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   TargetCoinImage: {
@@ -26,26 +27,29 @@ export const styles = StyleSheet.create({
 
   ContentContainer: {
     height: Device.screenHeight,
-    flexGrow: 1,
     width: '100%',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
+    paddingBottom: 100,
   } as ViewStyle,
 
-  CongratulationLottie: {
-    width: Device.screenWidth,
-    height: Device.screenHeight - Device.tabBarHeight,
-    zIndex: 2,
+  LottieContainer: {
     position: 'absolute',
-  },
-
-  BlankView: { flex: 0.52 },
+    top: Device.tabBarHeight,
+    bottom: 100,
+    left: 0,
+    right: 0,
+    zIndex: 1,
+  }as ViewStyle,
 
   RewardIcon: {
     width: 24,
     height: 24,
   } as ImageStyle,
 
-  StarIcon: { width: 12, height: 12 } as ImageStyle,
+  StarIcon: {
+    width: 12,
+    height: 12
+  } as ImageStyle,
 
   PrizeText: {
     fontFamily: fonts.medium,
@@ -75,7 +79,6 @@ export const styles = StyleSheet.create({
   TargetIcon: {
     width: 148,
     height: 108,
-    // position:'absolute',
   } as ViewStyle,
 
   PrizeContainer: {
@@ -84,7 +87,6 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '100%',
     paddingVertical: 14,
-    // padding: 16,
   } as ViewStyle,
 
   PriceContainerImage: {
@@ -108,8 +110,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalClosingBottomIcon: {
-    marginTop: 32,
-    zIndex: 3,
+    alignSelf: 'center',
+    borderWidth: 2,
+    borderColor: colors.palette.white,
+    borderRadius: 25,
+    padding: 5,
+    zIndex: 5,
   } as ViewStyle,
 
   CircularProgress: {
@@ -122,7 +128,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 5,
     left: 6,
-  },
+  } as ViewStyle,
 
   CoinsText: {
     color: colors.palette.greyE9E,
@@ -131,5 +137,26 @@ export const styles = StyleSheet.create({
     marginHorizontal: 4,
   } as TextStyle,
 
-  TournamentDate: { fontSize: 10, marginTop: 5, fontFamily: fonts.regular }
+  TournamentDate: {
+    fontSize: 10,
+    marginTop: 5,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ClaimNowButton: {
+    height: 32,
+    backgroundColor: colors.palette.green22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 4,
+    marginBottom: 15
+  } as ViewStyle,
+
+  ClaimNowLabel: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.palette.white,
+    textTransform: 'uppercase'
+  } as TextStyle
+
 })

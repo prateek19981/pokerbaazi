@@ -17,13 +17,13 @@ export const AppStateModel = types
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
-    achievedMilestone: types.maybe(types.frozen(null)),
     isBottom: types.optional(types.boolean, false),
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+    achievedMilestone: null,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -93,8 +93,18 @@ export const AppStateModel = types
       self.showHowToUnlockFtd = false
     },
 
-    setAchievedMilestone: (value) => {
-      self.achievedMilestone = value
+    setAchievedMilestone: (targetId, milestoneId) => {
+      const target = self.rootStore.UserStore.personalisedTargets?.activeTargets?.find((target) => target.targetId === Number(targetId))
+      if (target) {
+        const achievedMilestone = target.milestones?.find((milestone) => milestone.milestoneId === Number(milestoneId))
+        if (achievedMilestone) {
+          self.achievedMilestone = { ...achievedMilestone, targetId }
+        }
+      }
+    },
+
+    clearAchievedMilestone: () => {
+      self.achievedMilestone = null
     },
 
     clearAppData: () => {
