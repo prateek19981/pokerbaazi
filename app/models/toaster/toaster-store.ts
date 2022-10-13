@@ -84,11 +84,6 @@ interface NotificationData {
   navigation?: any
 }
 
-interface NotificationOptions {
-  translate?: boolean,
-  priority?: string
-}
-
 const toasterActions = self => ({
   addSnackbar: (message: string, status: string, autoHide: boolean, duration: number) => {
     const alreadyExistIndex = self.snackbars.findIndex((s) => s.message === message)
@@ -144,33 +139,20 @@ const toasterActions = self => ({
   },
 
   addNotification: (props: NotificationData) => {
-    const alreadyExistIndex = self.notifications.findIndex((notif) => (notif.messageId === props.messageId && notif.sentTime === props.sentTime))
-    if (alreadyExistIndex === -1) {
+    const alreadyExist = self.notifications.find((notification) => (notification.messageId === props.messageId && notification.sentTime === props.sentTime))
+    if (!alreadyExist) {
       self.notifications = [...self.notifications, { ...props }]
       return props.messageId
-    } else {
-      return ''
     }
+    return ''
   },
 
   removeNotification: id => {
-    self.notifications = self.notifications.filter(notif => notif.messageId !== id)
+    self.notifications = self.notifications.filter(notification => notification.messageId !== id)
   },
 
-  showNotification: (notificationData: NotificationData, option: NotificationOptions = {}) => {
-    let { title, body, messageId, sentTime, data, duration, navigation } = notificationData
-    const { translate = false, priority = ''} = option || {}
-
-    const stack = self.rootStore.NavigationState?.state?.routeNames
-    if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH)
-      return null
-
-    if (translate) {
-      title = getTranslation(title)
-      body = getTranslation(body)
-    }
-
-    self.addNotification({ title, body, messageId, sentTime, data, duration, navigation })
+  showNotification: (notificationData: NotificationData) => {
+    self.addNotification(notificationData)
   },
 
   showDialogWithView: (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {

@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
-import { CircularProgress, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, LottieView, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, LottieView, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
 import { images } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
@@ -10,17 +11,13 @@ import { useStores } from '@models'
 
 import { styles } from './personalised-targets-milestone-achieved-modal.styles'
 
-const ANIMATION_DURATION = 5000
-
 export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
 
+  const navigation = useNavigation()
   const store = useStores()
 
-  const circularProgressRef = useRef(null)
   const lottieViewRef = useRef(null)
   const timeoutRef = useRef(null)
-
-  const milestone = store.UserStore.personalisedTargets?.activeTargets?.[0]?.milestones?.[0]
 
   const { achievedMilestone = {} } = store.AppStateStore
   const { prizes = [] } = achievedMilestone || {}
@@ -28,32 +25,23 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
   const isVisible = !!achievedMilestone
 
   const onCloseModal = useRef(() => {
-    store.AppStateStore.setAchievedMilestone(null)
+    store.AppStateStore.clearAchievedMilestone()
   }).current
 
-  useEffect(() => {
-    // store.AppStateStore.setAchievedMilestone(milestone)
-  }, [milestone])
+  const onClaimPress = useCallback(() => {
+    navigation.navigate('PersonalisedTargetDetails', { targetId: achievedMilestone.targetId })
+  }, [achievedMilestone])
 
   useEffect(() => {
     if (isVisible) {
-      timeoutRef.current = setTimeout(onCloseModal, ANIMATION_DURATION)
-      circularProgressRef.current?.animate(0, 0)
-      circularProgressRef.current?.animate(100, ANIMATION_DURATION)
-      lottieViewRef.current.pause()
-      lottieViewRef.current.reset()
-      lottieViewRef.current.play()
+      lottieViewRef.current?.pause()
+      lottieViewRef.current?.reset()
+      lottieViewRef.current?.play()
     } else {
       clearTimeout(timeoutRef.current)
     }
 
   }, [isVisible])
-
-  const renderCircularProgressCap = useRef(() => (
-    <View style={styles.Cross}>
-      <Icon name={'header-cross'} size={36} color={colors.palette.white} />
-    </View>
-  )).current
 
   return (
     <SwipeModal
@@ -66,14 +54,14 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
       inOutAnimation={'slide'}
       slideDirection={'bottom'}
     >
-      <LottieView
-        ref={lottieViewRef}
-        source={require('./assets/congrats.json')}
-        style={styles.CongratulationLottie}
-        resizeMode={'contain'}
-        loop={false}
-      />
-      <View style={styles.BlankView} />
+      <View style={styles.LottieContainer} pointerEvents={'none'}>
+        <LottieView
+          ref={lottieViewRef}
+          source={require('./assets/congrats.json')}
+          resizeMode={'contain'}
+          loop={false}
+        />
+      </View>
       <CustomImageBackground
         resizeMode={'stretch'}
         source={images.target_claim_bg}
@@ -103,19 +91,13 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
             ))}
           </View>
         </CustomImageBackground>
+        <CustomTouchableOpacity onPress={onClaimPress} style={styles.ClaimNowButton}>
+          <CustomText style={styles.ClaimNowLabel}>{translate('personalisedTarget.claimNow')}</CustomText>
+        </CustomTouchableOpacity>
       </CustomImageBackground>
 
       <CustomTouchableOpacity onPress={onCloseModal} style={styles.ModalClosingBottomIcon}>
-        <CircularProgress
-          ref={circularProgressRef}
-          style={styles.CircularProgress}
-          size={24}
-          width={2}
-          value={3}
-          tintColor={colors.palette.greyA4A}
-          backgroundColor={colors.palette.white}
-          renderCap={renderCircularProgressCap}
-        />
+        <Icon name={'header-cross'} size={36} color={colors.palette.white} />
       </CustomTouchableOpacity>
     </SwipeModal>
   )
