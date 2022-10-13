@@ -927,6 +927,7 @@
     "duration": "Duration",
     "allStakesEligible": "All Stacks Are Eligible",
     "targetIsNoMoreAvailable": "This target is no more available. Please contact player relations for more details",
-    "prize": "Prize"
+    "prize": "Prize",
+    "claimNow": "Claim Now"
   }
 }

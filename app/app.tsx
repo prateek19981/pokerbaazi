@@ -27,7 +27,7 @@ import {
   Biometrics,
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS,
-  AudioPlayer
+  handleNotification,
 } from '@utils'
 import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener } from '@services'
 import { translate } from '@translate'
@@ -82,22 +82,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const appNotificationListener = useRef((remoteMessage) => {
-    console.log('appNotificationListener', JSON.stringify(remoteMessage))
-    if (!store.isAppMinimized && remoteMessage?.data?.is_visible_in_app === '1') {
-      AudioPlayer.playSoundNew('generic', true)
-      const { notification, data, messageId, sentTime } = remoteMessage
-      store.ToasterStore.showNotification({
-        title: notification.title,
-        body: notification.body,
-        data,
-        messageId,
-        sentTime,
-        duration: 5,
-        navigation: appNavRef.current,
-      })
-    } else if (remoteMessage) {
-      console.log(remoteMessage)
-    }
+    handleNotification(remoteMessage, store)
   }).current
 
   const onNotificationClickedListener = useRef((event) => {
@@ -340,7 +325,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                 <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
                   <RootNavigator />
                 </NavigationContainer>
-                <Toaster />
+                <Toaster navigationRef={appNavRef}/>
                 <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
                 <NetworkLogs />
                 <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
