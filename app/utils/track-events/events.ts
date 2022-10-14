@@ -199,6 +199,7 @@ export const TRACK_EVENTS = {
   VIEW_EXPIRED_TARGETS_CLICKED: 'view_expired_targets_clicked',
   EXPIRED_TARGET_TILE_CLICKED: 'expired_target_tile_clicked',
   MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
+  MILESTONE_ACHIEVED_POP_UP_CLAIM_CLICKED: 'milestone_achieved_pop_up_claim_clicked',
 
   ...TRACK_EVENTS_SCHOOL
 }

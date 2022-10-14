@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, LottieView, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
-import { images } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -33,6 +33,10 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
   const onClaimPress = useCallback(() => {
     onCloseModal()
     navigation.navigate('PersonalisedTargetDetails', { targetId: achievedMilestone.targetId })
+    trackEventCleverTap(TRACK_EVENTS.MILESTONE_ACHIEVED_POP_UP_CLAIM_CLICKED, store.AuthStore, {
+      milestoneId: achievedMilestone.milestoneId || '',
+      targetId: achievedMilestone.targetId || ''
+    })
   }, [achievedMilestone])
 
   useEffect(() => {
@@ -40,6 +44,10 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
       lottieViewRef.current?.pause()
       lottieViewRef.current?.reset()
       lottieViewRef.current?.play()
+      trackEventCleverTap(TRACK_EVENTS.MILESTONE_ACHIEVED_POPUP_SHOWN, store.AuthStore, {
+        milestoneId: achievedMilestone.milestoneId || '',
+        targetId: achievedMilestone.targetId || ''
+      })
     } else {
       clearTimeout(timeoutRef.current)
     }
