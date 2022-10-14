@@ -16,7 +16,7 @@ import { registerScreenConfig } from './static-auth-config'
 import { socialMedia } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
 import { homeConfigDefault } from './static-home-config'
-import { apiErrorMessages } from './static-api-error-config'
+import { apiErrorConfig } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
@@ -53,7 +53,7 @@ export const AppStaticConfigData = {
   suggestedAddCashAmounts,
   registerScreenConfig,
   mainBannersDefault,
-  apiErrorMessages,
+  apiErrorConfig,
   socialMedia,
   specialThemeAnthemConfig,
   satelliteDescriptionConfig,
@@ -112,7 +112,7 @@ export const AppStaticConfigModel = types
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : (Device.isFree ? AppTheme.DARK : AppTheme.LIGHT)),
-    apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
+    apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
@@ -251,8 +251,7 @@ export const AppStaticConfigModel = types
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
           self.socialMedia = socialLinkConfig
 
-          // if (data.apiErrorMessages) self.apiErrorMessages = data.apiErrorMessages
-          self.apiErrorMessages = self.apiErrorMessages || AppStaticConfigData.apiErrorMessages
+          self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
 
           if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
 
