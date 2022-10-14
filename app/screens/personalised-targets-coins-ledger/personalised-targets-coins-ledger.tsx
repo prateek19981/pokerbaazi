@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshControl, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -69,6 +69,9 @@ export const PersonalisedTargetsCoinsLedger: FunctionComponent<ClaimDetailsProps
     return (<DetailsItem {...item} index={index} isEnd={isEnd} />)
   }
 
+  const listFooter = useRef(() => <View style={styles.ListFooter} />).current
+  const listKeyExtractor = useRef((item, index) => `${item.targetName}${index}`).current
+
   return (
     <View style={styles.Container}>
 
@@ -76,7 +79,7 @@ export const PersonalisedTargetsCoinsLedger: FunctionComponent<ClaimDetailsProps
 
       <View style={styles.InnerContainer}>
         <CustomFlashList
-          keyExtractor={(item, index) => `${item.targetName}${index}`}
+          keyExtractor={listKeyExtractor}
           data={coinsLedger}
           renderItem={renderItem}
           refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
@@ -84,7 +87,7 @@ export const PersonalisedTargetsCoinsLedger: FunctionComponent<ClaimDetailsProps
           onEndReached={onEndReached}
           isLoading={isLoading && !isRefreshing && !isLoadingMore}
           ListEmptyComponent={ErrorView}
-          ListFooterComponent={() => <View style={styles.ListFooter}/>}
+          ListFooterComponent={listFooter}
         />
       </View>
     </View>

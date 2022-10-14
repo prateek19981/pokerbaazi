@@ -1,6 +1,6 @@
-import React, { FunctionComponent, useEffect } from 'react'
-import { FlatList } from 'react-native'
+import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
+import { FlatList } from 'react-native'
 
 import { useStores } from '@models'
 
@@ -31,14 +31,15 @@ export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((
     return <DetailsItem {...item} index={index} isEnd={isEnd} />
   }
 
+  const listKeyExtractor = useRef((item, index) => `${item.targetName}${index}`).current
+
   return (
     <>
       {!isLoadingClaimDetails && (
         <FlatList
-          keyExtractor={(item, index) => `${item.targetName}${index}`}
+          keyExtractor={listKeyExtractor}
           data={coinsLedger}
           renderItem={renderItem}
-          showsVerticalScrollIndicator={false}
         />
       )}
     </>

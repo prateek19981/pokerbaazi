@@ -92,7 +92,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
           <View style={styles.ExpiringContainer}>
             <CustomImage source={images.close_circle_icon} style={styles.CloseIcon} />
             <CustomText style={styles.ExpiringText}>
-              Expiring in <CustomText style={styles.ExpiryText}>{getCountDownTime(toDate)}</CustomText>
+              {translate('personalisedTarget.expiringIn')} <CustomText style={styles.ExpiryText}>{getCountDownTime(toDate)}</CustomText>
             </CustomText>
           </View>
         </View>

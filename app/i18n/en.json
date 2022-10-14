@@ -925,6 +925,11 @@
     "allStakesEligible": "All Stacks Are Eligible",
     "targetIsNoMoreAvailable": "This target is no more available. Please contact player relations for more details",
     "prize": "Prize",
-    "claimNow": "Claim Now"
+    "claimNow": "Claim Now",
+    "coinsEarned": "Coins Earned:",
+    "expiringIn": "Expiring in",
+    "filter": "Filter",
+    "expiredOn": "Expired on",
+    "capPrizeClaimed": "PRIZE CLAIMED"
   }
 }
