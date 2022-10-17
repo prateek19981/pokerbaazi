@@ -1,7 +1,6 @@
-import { types, flow } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
-import { Api, Sentry } from '@services'
+import { Api } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -35,7 +34,7 @@ export const PromoCardModel = types
           params: [
             { key: 'code_type', value: codeType },
           ],
-          withAuth: withAuth,
+          withAuth,
         }
         self.isPromoCodesLoading = true
         const data = yield Api.getPromoCards(payload)

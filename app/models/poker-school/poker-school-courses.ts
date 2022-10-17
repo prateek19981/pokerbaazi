@@ -1,11 +1,12 @@
 import { flow, types } from 'mobx-state-tree'
 import uniqBy from 'lodash/uniqBy'
 
+import { SNACKBAR_STATUS } from '@constants'
+import { formatHMSToSec, formatStringToHHMMSS, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import { ChapterDetailsTabs, SchoolItemType, SchoolQuizVideoFinalStatus } from '../../constants/school.constants'
-import { SNACKBAR_STATUS } from '@constants'
-import { formatHMSToSec, formatStringToHHMMSS, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 const initialState = {
   courses: [],
@@ -16,7 +17,7 @@ const initialState = {
   freeLessons: [],
   chapterDetails: {},
   chapterTabs: [],
-  courseDetails: {},
+  courseDetails: { courseId: null, name: '' },
   courseChapterDetails: [],
   currentCourseId: '',
   individualCourseDetail: {
@@ -71,7 +72,7 @@ export const PokerSchoolCoursesModel = types
     freeLessons: [],
     chapterDetails: {},
     chapterTabs: [],
-    courseDetails: {},
+    courseDetails: { courseId: null, name: '' },
     courseChapterDetails: [],
     currentCourseId: '',
     individualCourseDetail: {
@@ -482,9 +483,7 @@ export const PokerSchoolCoursesModel = types
 
     setUserLastSeenCoursesVideo: (courseId, videoId) => {
       if (self.userLastSeenCoursesVideo[courseId]?.videoId === videoId) return
-      self.userLastSeenCoursesVideo[courseId] = {
-        videoId: videoId
-      }
+      self.userLastSeenCoursesVideo[courseId] = { videoId }
       self.postUserLastSeenCoursesVideoBulkData()
     },
 
@@ -560,7 +559,7 @@ export const PokerSchoolCoursesModel = types
       self.chapterDetails = {}
       self.chapterTabs = []
       self.courseChapterDetails = []
-      self.courseDetails = {}
+      self.courseDetails = { courseId: null, name: '' }
       self["individualCourseDetail"] = initialState["individualCourseDetail"]
     },
 

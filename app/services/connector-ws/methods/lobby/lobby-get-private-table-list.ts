@@ -36,7 +36,7 @@ async function getPrivateTableList(this: LobbyConnector, gameType: number) {
       'PlayersPrivateTablesRequest', {
         sessionId: session.SESSION_ID,
         userId: session.USER_ID,
-        gameType: gameType,
+        gameType,
       }
     )
     return processPrivateTableList.call(this, response)

@@ -2,10 +2,11 @@ import React, { useState } from 'react'
 import { Alert, View } from 'react-native'
 
 import { BetterInput, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { colors } from '@theme'
 
 import { Box } from '../components/box'
 import { Keychain } from '../../../../app/services/keychain'
+
+import { styles } from '../check-services.styles'
 
 export const KeychainService = () => {
   const [visible, setVisible] = useState(false)
@@ -48,57 +49,19 @@ export const KeychainService = () => {
         onBackdropPress={hide}
         onModalHide={hide}
         showHeader={false}
-        containerStyle={{ justifyContent: 'flex-end' }}
+        containerStyle={styles.KeyChainModalContainer}
       >
-        <View
-          style={{
-            backgroundColor: colors.palette.white,
-            height: 500,
-            borderTopLeftRadius: 35,
-            borderTopRightRadius: 35,
-            paddingTop: 10,
-          }}
-        >
-          <BetterInput placeholder={'Username'} value={username} onChangeText={text => setName(text)} />
-          <BetterInput placeholder={'Password'} value={password} onChangeText={text => setPassword(text)} />
-          <CustomTouchableOpacity
-            style={{
-              borderRadius: 5,
-              height: 50,
-              backgroundColor: colors.palette.blue04,
-              justifyContent: 'center',
-              alignItems: 'center',
-              margin: 8,
-            }}
-            onPress={saveCredential}
-          >
-            <CustomText style={{ color: colors.palette.white }}>Save Credential</CustomText>
+        <View style={styles.KeyChainContainer}>
+          <BetterInput placeholder={'Username'} value={username} onChangeText={setName} />
+          <BetterInput placeholder={'Password'} value={password} onChangeText={setPassword} />
+          <CustomTouchableOpacity style={styles.KeyChainButton} onPress={saveCredential}>
+            <CustomText style={styles.KeyChainButtonLabel}>Save Credential</CustomText>
           </CustomTouchableOpacity>
-          <CustomTouchableOpacity
-            style={{
-              borderRadius: 5,
-              height: 50,
-              backgroundColor: colors.palette.blue04,
-              justifyContent: 'center',
-              alignItems: 'center',
-              margin: 8,
-            }}
-            onPress={getCredential}
-          >
-            <CustomText style={{ color: colors.palette.white }}>Get Credential</CustomText>
+          <CustomTouchableOpacity style={styles.KeyChainButton} onPress={getCredential}>
+            <CustomText style={styles.KeyChainButtonLabel}>Get Credential</CustomText>
           </CustomTouchableOpacity>
-          <CustomTouchableOpacity
-            style={{
-              borderRadius: 5,
-              height: 50,
-              backgroundColor: colors.palette.blue04,
-              justifyContent: 'center',
-              alignItems: 'center',
-              margin: 8,
-            }}
-            onPress={resetCredential}
-          >
-            <CustomText style={{ color: colors.palette.white }}>Reset Credential</CustomText>
+          <CustomTouchableOpacity style={styles.KeyChainButton} onPress={resetCredential}>
+            <CustomText style={styles.KeyChainButtonLabel}>Reset Credential</CustomText>
           </CustomTouchableOpacity>
         </View>
       </SwipeModal>

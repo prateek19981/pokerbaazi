@@ -5,12 +5,12 @@ async function setAutoAddOn(this: TableConnector, addonTarget: number) {
   const session = lobbyConnector.getSession()
 
   try {
-    const response: any = await this.emitAsync(
+    await this.emitAsync(
       'AutoAddonTargetRequest', {
         roomId: this.roomId,
         gameType: this.gameType,
         sessionId: session.SESSION_ID,
-        addonTarget: addonTarget,
+        addonTarget,
       },
     )
   } catch {

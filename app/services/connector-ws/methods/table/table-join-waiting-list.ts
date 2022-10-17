@@ -29,11 +29,11 @@ async function joinWaitingList(this: TableConnector, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
+  await this.emitAsync(
     'WaitingListRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      add: add,
+      add,
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'WaitingListResponse',

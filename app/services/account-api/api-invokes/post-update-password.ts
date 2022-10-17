@@ -10,7 +10,7 @@ export class PostUpdatePassword implements BaseApiHandler {
   async invoke(payload): Promise<AuthResult> {
     const result = await ApiService.getInstance().post(`${API_PATH.UPDATE_PASSWORD}`, payload, {
       baseURL: config.AUTH_URL,
-      extras: {                              
+      extras: {
         timeout: AUTH_API_TIMEOUT,
       }
     })

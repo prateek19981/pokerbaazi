@@ -95,14 +95,14 @@ export const ExpiredTargetsList = () => {
                 onEndReachedThreshold={0.5}
                 ListFooterComponent={ListFooterComponent}
               />
-            ) : (
+              ) : (
               <GenericErrorLottie
                 detail={translate(`emptyStateMessages.noExpiredTargetsFound`)}
                 lottieSource={images['image_no_results']}
                 isLottie={false}
                 isImage={true}
               />
-            )
+              )
         )
       }
     </View>

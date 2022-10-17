@@ -345,7 +345,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
-    const status = (time: number, seatId: number, statusName: string, isSitOut: boolean = false) => {
+    const status = (time: number, seatId: number, statusName: string, isSitOut = false) => {
       const meta = metadata[seatId]
       if (meta) {
         // if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
@@ -388,7 +388,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
 
         // If user gets status of none i.e. active in the game and user was previously in waitingForBlinds then hide waitingForBlinds badge
-        // Maybe manage this exception in more better way
+        // Maybe manage this exception in better way
         if (statusName === 'none' && meta.statusName.label === 'waitingForBlinds') {
           meta.status['action'].value.setValue(0)
         }

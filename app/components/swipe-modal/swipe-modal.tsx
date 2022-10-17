@@ -200,7 +200,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         }
         Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
           toValue,
-           duration,
+          duration,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }).start(() => {
@@ -271,7 +271,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
   return (
-    <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && { opacity: 1 }]}>
+    <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
@@ -293,11 +293,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
             {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
             <Animated.View
               style={[
-                {
-                  borderTopLeftRadius: showHeader ? 20 : 0,
-                  borderTopRightRadius: showHeader ? 20 : 0,
-                  overflow: 'hidden',
-                },
+                showHeader ? styles.ModalHeaderRoundBorder : styles.ModalHeaderBorder,
                 isSpring && { transform: [{ scale: animatedValue }] },
                 contentContainerStyle,
               ]}

@@ -12,6 +12,10 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   } as ViewStyle,
 
+  ContainerOpacity: {
+    opacity: 1
+  } as ViewStyle,
+
   SubContainer: {
     height: '100%',
     justifyContent: 'center',
@@ -33,6 +37,18 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     margin: 6,
     alignSelf: 'center',
+  } as ViewStyle,
+
+  ModalHeaderBorder: {
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
+    overflow: 'hidden',
+  } as ViewStyle,
+
+  ModalHeaderRoundBorder: {
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    overflow: 'hidden',
   } as ViewStyle,
 
   ModalHeaderContainer: {

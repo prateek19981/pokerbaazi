@@ -26,7 +26,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   const webViewConfig : WebViewProps = {
     renderToHardwareTextureAndroid: true,
     androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= 22 ? 'hardware' : 'none',
-    onError: onError
+    onError
   }
 
   const addVideoProgressListener = async () => {

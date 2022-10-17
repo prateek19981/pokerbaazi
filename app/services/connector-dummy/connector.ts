@@ -260,4 +260,3 @@ export class DummyRoomHandler extends DummyBaseConnector {
     this._roomProperties[key] = value
   }
 }
-

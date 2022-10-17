@@ -18,15 +18,7 @@ export class GetKycUrl implements BaseApiHandler {
 
   transformResponse = (result) => {
     if (result?.status === 'fail') return result
-    const {
-      url,
-      expired_on: expiredOn,
-      message
-    } = result.response?.data[0]
-
-    const resultantObject = {
-      url, expiredOn, message
-    }
-    return { ...resultantObject }
+    const { url, expired_on: expiredOn, message } = result?.response?.data[0] || {}
+    return { url, expiredOn, message }
   }
 }

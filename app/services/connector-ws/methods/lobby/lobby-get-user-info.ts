@@ -25,12 +25,12 @@ async function getUserInfo(this: LobbyConnector, appType, authToken, deviceType,
   try {
     const response: any = await this.emitAsync(
       'PlayerInfoRequest', {
-        appType: appType,
-        authToken: authToken,
-        deviceType: deviceType,
-        gameType: gameType,
-        sessionId: sessionId,
-        mobileRequest: mobileRequest,
+        appType,
+        authToken,
+        deviceType,
+        gameType,
+        sessionId,
+        mobileRequest,
       })
     return processUserInfo.call(this, response)
   } catch {

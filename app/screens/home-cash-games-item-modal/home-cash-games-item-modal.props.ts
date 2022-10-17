@@ -1,4 +1,5 @@
-import { HomeCashGamesItemInterface } from "../home-cash-games/components/game-list-item/game-list-item.props";
+import { HomeCashGamesItemInterface } from '../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.props'
+
 export interface CashGamesModalProps {
   route: {
     params: {

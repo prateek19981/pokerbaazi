@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
-import { useStores } from '@models'
+import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
-import { Device } from '@utils'
+
+import { useStores } from '@models'
 
 export const useUpdateExpiredPassword = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -12,10 +12,10 @@ export const useUpdateExpiredPassword = () => {
   const submitDetails = async (userKey, keyType, currentPassword, newPassword) => {
     setLoading(true)
     const apiStatus = await updatePassword({
-      "userKey": userKey,
-      "pass": currentPassword,
-      "new_pass": newPassword,
-      "key_type": keyType,
+      userKey,
+      pass: currentPassword,
+      new_pass: newPassword,
+      key_type: keyType,
     })
     setLoading(false)
     if (typeof apiStatus === 'boolean') {

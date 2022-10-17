@@ -346,9 +346,9 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
   try {
     const response: any = await this.emitAsync(
       'TableRequest', {
-        lobbyId: lobbyId,
+        lobbyId,
         gameId: 0,
-        gameType: gameType,
+        gameType,
         sessionId: session.SESSION_ID,
         userId: session.USER_ID
       }
