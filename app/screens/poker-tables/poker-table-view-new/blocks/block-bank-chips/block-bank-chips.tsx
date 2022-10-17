@@ -8,6 +8,8 @@ import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from '
 import { TOGGLE, RANDOM, animateTiming, AnimationConfig } from '../common/common'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
+import { CustomTouchableOpacity } from '@components'
+import { useStores } from '@models'
 
 export interface BlockBankWinRef {
   timeline: SharedValue<number>
@@ -114,6 +116,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     type = ChipType.Default,
   } = props
 
+  const store = useStores()
   const positionX = useSharedValue(position.x)
   const positionY = useSharedValue(position.y)
 
@@ -285,10 +288,12 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   }))
 
   return (
-    <Animated.View style={[styles.Container, containerStyle, style]}>
-      <AnimatedTextInput animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
-      <ReanimatedFastImage /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
-    </Animated.View>
+    <CustomTouchableOpacity onPress={store.PokerTables.formatBalance} activeOpacity={1}>
+      <Animated.View style={[styles.Container, containerStyle, style]}>
+        <AnimatedTextInput animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
+        <ReanimatedFastImage /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
+      </Animated.View>
+    </CustomTouchableOpacity>
   )
 })
 

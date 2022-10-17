@@ -415,6 +415,15 @@ const pokerTableMainViews = (self) => ({
       return '0'
     }
   },
+
+  formatBalance() {
+    const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
+    if (settingOptions) {
+      const SETTINGS = self.activeTable?.isTourney ? SETTINGS_OPTIONS.showStackInBBTourney : SETTINGS_OPTIONS.showStackInBBCashGame
+      settingOptions[SETTINGS].isSelected = !settingOptions[SETTINGS].isSelected
+      self.saveTableSwitchSettings(settingOptions)
+    }
+  },
 })
 
 const pokerTableMainProps = {

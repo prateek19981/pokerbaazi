@@ -60,7 +60,7 @@ const badgeLabelsType = [
 ]
 
 export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
-  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom } = props
+  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom, onLongPressHandler } = props
 
   const anim = useMemo(() => {
     const _scaleAvatar = isZoom ? 0 : scaleAvatar
@@ -186,7 +186,7 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         <CustomTextInput ref={playerRef.balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
       </Animated.View>
 
-      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} activeOpacity={1}/>
+      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} onLongPress={onLongPressHandler} activeOpacity={1}/>
     </>
   )
 })
@@ -811,6 +811,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             statusName={meta.statusName}
             playerRef={meta.playerRef}
             isZoom={isZoom}
+            onLongPressHandler={store.PokerTables.formatBalance}
           />
         ))}
       </>
