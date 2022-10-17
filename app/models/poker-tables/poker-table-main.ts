@@ -579,7 +579,7 @@ const newServerTableMainActions = (self) => ({
   }),
 
   leaveZoomLobby: flow(function* () {
-    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress].sfs.getRoomByName(self.zoomLobbyName)
+    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress]?.sfs.getRoomByName(self.zoomLobbyName)
     if (roomJoined) {
       yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
     }
