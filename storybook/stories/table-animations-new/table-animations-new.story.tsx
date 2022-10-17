@@ -445,8 +445,8 @@ export const NewTableAnimationStory = () => {
         ...user,
         cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
       }))
-      await blocks.dealCards.current.dealCards(animation, user, 0)
-      await blocks.dealCards.current.openCards(animation, user, 0)
+      await blocks.dealCards.current.dealCards(animation, user, 0, 'classic')
+      await blocks.dealCards.current.openCards(animation, user, 0, 'classic')
     }
     return (
       <UseCase text="Should play deal cards animation">
@@ -496,7 +496,7 @@ export const NewTableAnimationStory = () => {
                   cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
                 }),
                 ),
-                0
+                0, 'classic'
               )
             }}
             buttonStyle={styles.Button}
@@ -506,7 +506,7 @@ export const NewTableAnimationStory = () => {
           <Button
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => blocks.dealCards.current.dealCards(false, USERS)}
+            onPress={() => blocks.dealCards.current.dealCards(false, USERS, 0, 'classic')}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -522,7 +522,7 @@ export const NewTableAnimationStory = () => {
                   ...user,
                   cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
                 })),
-                0,
+                0, 'classic'
               )
             }}
             buttonStyle={styles.Button}
@@ -538,7 +538,7 @@ export const NewTableAnimationStory = () => {
                   ...user,
                   cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
                 })),
-                0,
+                0, 'classic'
               )
             }
             buttonStyle={styles.Button}
