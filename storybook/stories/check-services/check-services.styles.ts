@@ -1,4 +1,4 @@
-import { StyleSheet, Platform, StatusBar } from 'react-native'
+import { StyleSheet, Platform, StatusBar, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -62,4 +62,30 @@ export const styles = StyleSheet.create({
   MR20: {
     marginRight: 20,
   },
+
+  KeyChainModalContainer: {
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  KeyChainContainer: {
+    backgroundColor: colors.palette.white,
+    height: 500,
+    borderTopLeftRadius: 35,
+    borderTopRightRadius: 35,
+    paddingTop: 10,
+  } as ViewStyle,
+
+  KeyChainButton: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+    alignItems: 'center',
+    margin: 8,
+  } as ViewStyle,
+
+  KeyChainButtonLabel: {
+    color: colors.palette.white
+  } as ViewStyle,
+
 })

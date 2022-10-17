@@ -35,7 +35,7 @@ async function updatePlayerNotes(this: TableConnector, opponentUserId, message, 
   const session = lobbyConnector.getSession()
   const params: any = {
     roomId: this.roomId,
-    opponentUserId: opponentUserId,
+    opponentUserId,
     type: 'add',
     sessionId: session.SESSION_ID,
   }
@@ -48,7 +48,7 @@ async function updatePlayerNotes(this: TableConnector, opponentUserId, message, 
   }
   try {
     const response: any = await this.emitAsync('PlayerNotesRequest', params)
-    const result = processPlayerNotes.call(this, response)
+    processPlayerNotes.call(this, response)
 
     return { success: true }
   } catch {

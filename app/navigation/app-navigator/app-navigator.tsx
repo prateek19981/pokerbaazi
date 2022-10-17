@@ -23,6 +23,7 @@ import {
   IconFooter,
   CustomLottieView,
   PersonalisedTargetsBottomModal,
+  PersonalisedTargetsMilestoneAchievedModal,
   ScreenBlocker,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -423,6 +424,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
       <VideoHome />
+      <PersonalisedTargetsMilestoneAchievedModal />
     </>
   )
 })

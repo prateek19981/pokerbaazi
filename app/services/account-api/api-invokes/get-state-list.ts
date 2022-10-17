@@ -9,7 +9,7 @@ export class GetStatesList implements BaseApiHandler {
    * @param data
    */
   async invoke(): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_STATES_LIST,{
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_STATES_LIST, {
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

@@ -51,7 +51,7 @@ export interface Theme {
 
 export const ThemeContext = createContext<Theme>({
   isDark: false,
-  colors: colors,
+  colors,
   setScheme: () => {},
 })
 

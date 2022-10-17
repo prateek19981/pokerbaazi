@@ -11,6 +11,7 @@ import { ExpiredTargetMilestoneList } from './components/expired-target-mileston
 import { TargetClaimDetail } from './components/target-claim-detail/target-claim-detail'
 
 import { makeStyles } from './expired-target-details.styles'
+import { translate } from '@translate'
 
 interface ExpiredTargetDetailsProps {
   targetId: number | string
@@ -40,12 +41,12 @@ export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsP
           <View style={styles.ExpiringContainer}>
             <CustomImage source={images['close_circle_icon']} style={styles.CloseIcon} />
             <CustomText style={styles.ExpiringText}>
-              Expired on <CustomText style={styles.ExpiryText}>{formatDate(toDate, DATE_FORMAT.DD_MMMM_YYYY)}</CustomText>
+              {translate('personalisedTarget.expiredOn')} <CustomText style={styles.ExpiryText}>{formatDate(toDate, DATE_FORMAT.DD_MMMM_YYYY)}</CustomText>
             </CustomText>
           </View>
         </View>
         <View style={styles.MarginTop}>
-          <CustomText style={styles.PrizeText}>Prize claimed</CustomText>
+          <CustomText style={styles.PrizeText}>{translate('personalisedTarget.prizeClaimed')}</CustomText>
           <View style={styles.PrizeContainer}>
             <CustomImage resizeMode={'contain'} source={images['milestone_money']} style={styles.CashImage} />
             <CustomText style={styles.ClaimText}>₹{convertNumberToCommasKLC(totalClaimedPrizeAmount)}</CustomText>

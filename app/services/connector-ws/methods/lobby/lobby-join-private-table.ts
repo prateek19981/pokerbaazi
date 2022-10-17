@@ -33,8 +33,8 @@ async function joinPrivateTable(this: LobbyConnector, gameType: number, inviteCo
     const response: any = await this.emitAsync('PlayersPrivateTableAuthRequest', {
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
-      gameType: gameType,
-      inviteCode: inviteCode,
+      gameType,
+      inviteCode,
     })
     return processPrivateTable.call(this, response)
   } catch {

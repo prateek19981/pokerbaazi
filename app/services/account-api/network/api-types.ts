@@ -1,8 +1,7 @@
-/* eslint-disable camelcase */
 import * as ApiConstants from './api-constants'
 
 export interface User {
-  profileDetails: {};
+  profileDetails: ObjectType;
   userDetails: {
     balance: number;
     profileCompleteness: number;
@@ -82,27 +81,7 @@ export type UserLoginResponse = {
   authToken: string;
 };
 
-export enum AuthType {
-  OTP = 'otp_token',
-  Password = 'password',
-}
-
-export type ChangePasswordRequest = {
-  uuid: string;
-  password: string;
-  auth_type: AuthType;
-  auth_token: string;
-  firebase_id?: string;
-  fingerprint_id?: string;
-  os?: string;
-  browser_name?: string;
-  branch_fingerprint_id?: string;
-  screen_size?: string;
-};
-
-export type ChangePasswordResponse = { kind: ApiConstants.API_TYPE_OK; msg: {} };
-
-export type UserCrendentialsResponse = {
+export type UserCredentialsResponse = {
   kind: ApiConstants.API_TYPE_OK;
   data: {
     firebaseId?: string;

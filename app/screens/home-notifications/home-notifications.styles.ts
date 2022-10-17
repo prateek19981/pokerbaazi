@@ -1,15 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  Container: {
-    justifyContent: 'center',
-    paddingTop: 10,
-    flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
-  } as ViewStyle,
 
-  MainContainer: {
-    flexGrow: 1,
+  Container: {
+    flex: 1,
     backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
@@ -95,11 +89,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
-  NoNotificationContainer: {
-    alignItems: 'center',
-    flex: 1,
-  } as ViewStyle,
-
   FooterLoader: {
     marginTop: 20,
     alignItems: 'center'
@@ -107,10 +96,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Header: {
     marginBottom: 4
-  },
+  } as ViewStyle,
+
   ListContainer: {
-    flexGrow: 1,
-    paddingBottom: 15
-  }
+    paddingBottom: 100,
+  } as ViewStyle
 
 })

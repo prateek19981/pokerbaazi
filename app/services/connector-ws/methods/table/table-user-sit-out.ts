@@ -15,12 +15,12 @@ async function userSitOut(this: TableConnector, sitOut, type) {
   const session = lobbyConnector.getSession()
 
   try {
-    const response: any = await this.emitAsync(
+    await this.emitAsync(
       'SitoutRequest', {
         roomId: this.roomId,
         gameType: this.gameType,
-        sitOut: sitOut,
-        type: type,
+        sitOut,
+        type,
         sessionId: session.SESSION_ID,
       }, [{
         triggerAction: 'SitOutResponse',

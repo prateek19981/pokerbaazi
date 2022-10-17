@@ -60,7 +60,7 @@ const badgeLabelsType = [
 ]
 
 export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
-  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom } = props
+  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom, onLongPressHandler } = props
 
   const anim = useMemo(() => {
     const _scaleAvatar = isZoom ? 0 : scaleAvatar
@@ -186,7 +186,7 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         <CustomTextInput ref={playerRef.balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
       </Animated.View>
 
-      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} activeOpacity={1}/>
+      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} onLongPress={onLongPressHandler} activeOpacity={1}/>
     </>
   )
 })
@@ -345,7 +345,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
-    const status = (time: number, seatId: number, statusName: string, isSitOut: boolean = false) => {
+    const status = (time: number, seatId: number, statusName: string, isSitOut = false) => {
       const meta = metadata[seatId]
       if (meta) {
         // if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
@@ -388,7 +388,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
 
         // If user gets status of none i.e. active in the game and user was previously in waitingForBlinds then hide waitingForBlinds badge
-        // Maybe manage this exception in more better way
+        // Maybe manage this exception in better way
         if (statusName === 'none' && meta.statusName.label === 'waitingForBlinds') {
           meta.status['action'].value.setValue(0)
         }
@@ -811,6 +811,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             statusName={meta.statusName}
             playerRef={meta.playerRef}
             isZoom={isZoom}
+            onLongPressHandler={store.PokerTables.formatBalance}
           />
         ))}
       </>

@@ -5,14 +5,12 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { Device, AppHaptics, deeplinkNavigate, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { makeStyles } from './home-screen.styles'
-import { Device } from '@baazi-games/rn-utils-device'
-import { PersonalisedTargetsMilestoneAchievedModal } from '../../personalised-targets-milestone-achieved-modal'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -127,11 +125,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         ref={scrollButtonRef}
         onPress={onScrollPress}
         useBlurViewForIOS={true}
-        containerStyle={isNudgeVisible ? { bottom: 140 } : {}}
+        containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
       />
-
-      {personalisedTargets?.activeTargets?.length ? <PersonalisedTargetsMilestoneAchievedModal /> : null}
-
     </>
   )
 })

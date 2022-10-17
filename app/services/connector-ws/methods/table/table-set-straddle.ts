@@ -10,7 +10,7 @@ async function setStraddle(this: TableConnector, straddle) {
         roomId: this.roomId,
         gameType: this.gameType,
         sessionId: session.SESSION_ID,
-        straddle: straddle,
+        straddle,
       },
     )
   } catch {

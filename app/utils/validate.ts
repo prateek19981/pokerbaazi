@@ -5,7 +5,7 @@ const ValidateJS = require('validate.js')
 const Validate: any = ValidateJS.default ? ValidateJS.default : ValidateJS
 
 /**
- * Validates that 1 attribute doesn't appear in another's attributes content.
+ * Validates that 1 attribute doesn't appear in another attributes content.
  */
 Validate.validators.excludes = function custom(value, options, key, attributes) {
   const list = attributes[options.attribute] || []
@@ -30,14 +30,14 @@ Validate.validators.tripped = function custom(value, options, key, attributes) {
  *
  */
 export interface ValidationRules {
-  [key: string]: {}
+  [key: string]: ObjectType
 }
 
 /**
  * An object containing any errors found.
  */
 export interface ValidationErrors {
-  [key: string]: {}
+  [key: string]: ObjectType
 }
 
 /**
@@ -46,7 +46,7 @@ export interface ValidationErrors {
  * @param rules The rules to apply.
  * @param data The object to validate.
  */
-export const validate = (rules: ValidationRules, data: {}): ValidationErrors => {
+export const validate = (rules: ValidationRules, data: ObjectType): ValidationErrors => {
   if (typeof data !== 'object') return {} as ValidationErrors
   return Validate(data, rules, { fullMessages: false }) || {}
 }

@@ -1,4 +1,4 @@
-export const apiErrorMessages = {
+export const apiErrorConfig = {
   '0': { 'fallbackMessage': 'Network Error. Please try again' },
   '50': { 'fallbackMessage': 'There seems to be a technical glitch. Please try again after sometime or contact support' },
   '100': { 'fallbackMessage': 'Two factor authentication required' },

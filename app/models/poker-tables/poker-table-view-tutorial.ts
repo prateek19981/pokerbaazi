@@ -1,11 +1,13 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
+
 import { DummyRoomHandler } from '@services'
+import { CONNECT_STATUS, GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { delay, Logger } from '@utils'
+
+import { roomManager } from '../../services/connector-dummy/room-manager'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
-import { CONNECT_STATUS, GAME_ID, NUMBER_OF_CARDS } from '@constants'
-import { roomManager } from '../../services/connector-dummy/room-manager'
-import { delay, Logger } from '@utils'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -77,24 +79,24 @@ const pokerTableModelHooks = (self) => ({
   },
 
   playTutorial: async() => {
-    try {   
+    try {
       const { events } = self.rootStore.AppStaticConfigStore.tutorialConfig
       for (const event of events) {
         self.room.handleExtensionResponse(event)
-        if(event.userActionRequired){
+        if (event.userActionRequired) {
           await new Promise(resolve => {
             setTimeout(resolve, event.delay)
             self.room.attachClickEventHandler(resolve)
-          }) 
+          })
         }
         else {
           await delay(event.delay)
         }
       }
-    }catch(error){
+    } catch (error) {
       Logger.error("Error in handling events", error)
     }
-    finally{
+    finally {
       self.room.detachClickEventHandler()
     }
   },
@@ -111,7 +113,7 @@ const pokerTableModelHooks = (self) => ({
     self.room.setUserList(userSeats)
     self.room.setGameHandId(handId)
     self.room.setCurrentUser(userName.currentUser)
-    
+
     let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
     if (self.gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
     if (self.gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
@@ -129,7 +131,7 @@ const pokerTableModelHooks = (self) => ({
     gameState.isDummyTable = true
     self.room.fireDataEvent('table-init', gameState)
     self.room.fireAnimationEvent('table-init', gameState)
-    
+
     self.playTutorial()
   },
 

@@ -27,9 +27,9 @@ async function spectateTable(this: TableConnector, tableId, gameType, userName) 
     const response: any = await this.emitAsync(
       'TournamentObserveTableRequest', {
         tournamentId: '',
-        tableId: tableId,
-        gameType: gameType,
-        userName: userName,
+        tableId,
+        gameType,
+        userName,
         sessionId: session.SESSION_ID,
         userId: session.USER_ID,
       },

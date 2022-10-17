@@ -3,7 +3,7 @@ import { Device } from '@utils'
 import { MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs'
 
 export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = true, tabsVisibleInFirstView = 2): MaterialTopTabNavigationOptions => ({
-  lazy: lazy,
+  lazy,
   tabBarIndicatorStyle: {
     backgroundColor: colors.tabBarActiveIndicatorColor,
     width: Device.screenWidth / tabsVisibleInFirstView,

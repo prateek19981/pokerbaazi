@@ -40,13 +40,13 @@ async function createPrivateTable(this: LobbyConnector, gameType: number, smallB
       'PlayersPrivateTableCreateRequest', {
         sessionId: session.SESSION_ID,
         userId: session.USER_ID,
-        gameType: gameType,
-        bigBlind: bigBlind,
         gameId: gameType,
-        maxBuyIn: maxBuyIn,
-        minBuyIn: minBuyIn,
-        players: players,
-        smallBlind: smallBlind
+        gameType,
+        bigBlind,
+        maxBuyIn,
+        minBuyIn,
+        players,
+        smallBlind
       }
     )
     return processPrivateTable.call(this, response)

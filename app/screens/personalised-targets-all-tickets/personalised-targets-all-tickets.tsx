@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { View, FlatList, RefreshControl, ActivityIndicator } from 'react-native'
 
 import { useTheme } from '@theme'
-import { ScreenHeader, LoadProgress, GenericErrorLottie } from '@components'
+import { ScreenHeader, LoadProgress, GenericErrorLottie, CustomFlashList } from '@components'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 import { useStores } from '@models'
@@ -64,22 +64,22 @@ export const PersonalisedTargetsAllTickets = () => {
     )
   }
 
+  const listKeyExtractor = useRef((item, index) => `RenderItem${index}`).current
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'All Tickets'} containerStyle={styles.HeaderStyle} titleColor={colors.headerTitleColor} isModal={false} />
       {isLoading
-        ? <LoadProgress visible={true}/>
+        ? <LoadProgress visible={true} />
         : (
           <View style={styles.FlatListContainer}>
             {
               personalisedTargetTickets?.length
-                ? <FlatList
+                ? <CustomFlashList
                   data={personalisedTargetTickets}
                   renderItem={renderItem}
-                  keyExtractor={(item, index) => `RenderItem${index}`}
-                  showsVerticalScrollIndicator={false}
-                  showsHorizontalScrollIndicator={false}
-                  refreshing={isRefreshing}
+                  keyExtractor={listKeyExtractor}
+                  isRefreshing={isRefreshing}
                   refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />}
                   onEndReached={onEndReached}
                   onEndReachedThreshold={0.5}

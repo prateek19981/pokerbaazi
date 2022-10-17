@@ -21,7 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PercentageTextOrientation: {
-    transform: [{rotate: '-90deg'}]
+    transform: [{ rotate: '-90deg' }]
   } as TextStyle,
 
   ProgressBackgroundEllipse: {
@@ -31,7 +31,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ProgressBackgroundEllipseRowOrientation: {
     right: -5,
-    transform: [{rotate: '90deg'}],
+    transform: [{ rotate: '90deg' }],
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -70,7 +70,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     backgroundColor: colors.palette.blue26,
     borderRadius: 11,
-    opacity:0.5,
+    opacity: 0.5,
   } as ViewStyle,
 
   ProgressBarEllipse: {
@@ -79,7 +79,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ProgressBarEllipseOrientation: {
     right: -5,
-    transform: [{rotate: '90deg'}]
+    transform: [{ rotate: '90deg' }]
   } as ViewStyle,
 
   ProgressBackgroundBottomCircle: {
@@ -87,10 +87,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HorizontalProgress: {
-    transform: [{rotate: '90deg'}]
+    transform: [{ rotate: '90deg' }]
   } as ViewStyle,
 
   VerticalProgress: {
-    transform: [{rotate: '0deg'}]
+    transform: [{ rotate: '0deg' }]
   } as ViewStyle,
 })

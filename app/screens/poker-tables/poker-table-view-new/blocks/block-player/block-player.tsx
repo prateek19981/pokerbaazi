@@ -231,7 +231,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   return (
     <>
-      <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler}>
+      <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
         <SeatButton duration={DURATION} ref={seatRef} />
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
           <CustomFastImage style={styles.Background} source={background} resizeMode={'contain'} />

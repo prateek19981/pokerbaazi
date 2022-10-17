@@ -16,7 +16,7 @@ import { ClaimedDetailItem } from '../../screens/personalised-targets-recent-cla
 
 import { makeStyles } from './personalised-target-summary.styles'
 
-interface TargetSummaryScreenProps {}
+interface TargetSummaryScreenProps { }
 
 enum RENDER_ITEM_TYPE {
   TARGET_SUMMARY_STATS = 'targetSummaryStats',
@@ -78,13 +78,19 @@ const ActiveTargets = ({ activeTargets = [], hasExpiredTargets, styles }) => {
     navigation.navigate('PersonalisedTargetDetails', { targetId: target.targetId })
   }).current
 
-  return (
-    <View style={styles.ActiveTargetsContainer}>
+  const ActiveTargetList = () => (
+    <>
       {activeTargets?.map((target) => (
         <CustomTouchableOpacity key={`active-target-${target.targetId}`} onPress={() => onActiveTargetPress(target)}>
           <ActiveTargetItem targetData={target} />
         </CustomTouchableOpacity>
       ))}
+    </>
+  )
+
+  return (
+    <View style={styles.ActiveTargetsContainer}>
+      <ActiveTargetList />
       {hasExpiredTargets ? <ViewExpiredTargets /> : null}
     </View>
   )
@@ -153,16 +159,18 @@ export const PersonalisedTargetSummary: React.FunctionComponent<TargetSummaryScr
     return list
   }, [recentClaimsSummary, totalWinningAmount])
 
+  const listKeyExtractor = useRef((_, index) => `target-summary-${index}`).current
+
   const renderItem = ({ item }) => {
     switch (item.type) {
       case RENDER_ITEM_TYPE.TARGET_SUMMARY_STATS:
         return <TargetSummaryStats totalWinningAmount={totalWinningAmount} />
       case RENDER_ITEM_TYPE.NO_ACTIVE_TARGETS:
-        return <NoActiveTargets styles={styles} hasExpiredTargets={hasExpiredTargets}/>
+        return <NoActiveTargets styles={styles} hasExpiredTargets={hasExpiredTargets} />
       case RENDER_ITEM_TYPE.ACTIVE_TARGETS:
         return <ActiveTargets activeTargets={activeTargets} hasExpiredTargets={hasExpiredTargets} styles={styles} />
       case RENDER_ITEM_TYPE.RECENT_CLAIMS_EMPTY_LIST:
-        return <EmptyListItem styles={styles}/>
+        return <EmptyListItem styles={styles} />
       case RENDER_ITEM_TYPE.RECENT_CLAIMS_HEADER:
         return <RecentClaimHeader />
       case RENDER_ITEM_TYPE.VIEW_ALL_CLAIMS:
@@ -176,14 +184,14 @@ export const PersonalisedTargetSummary: React.FunctionComponent<TargetSummaryScr
     <CustomImageBackground style={styles.Container} source={images.target_summary_bg}>
       <ScreenHeader title={'Your Targets'} containerStyle={styles.HeaderStyle} />
       <CustomFlashList
-        keyExtractor={(_, index) => `target-summary-${index}`}
+        keyExtractor={listKeyExtractor}
         stickyHeaderIndices={[2]}
         data={data}
         isRefreshing={isRefreshing}
         renderItem={renderItem}
         onRefresh={onRefresh}
         isLoading={!isRefreshing && isLoading}
-        refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh}/>}
+        refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
       />
     </CustomImageBackground>
   )

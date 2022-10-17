@@ -48,7 +48,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   InitialLayout: {
-    width: width,
+    width,
     height: 43,
   },
 

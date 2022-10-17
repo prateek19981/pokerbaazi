@@ -114,7 +114,7 @@ export const BlockChatBubble: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockChatBubbleProps, ref: Ref<any>) => {
     const { playerChatBubbles } = props.points
     const chatBubbleRef = useRef<any>([]).current
-    const messageRef = useRef<Arrayany>([]).current
+    const messageRef = useRef<Array<any>>([]).current
 
     const show = useRef((seatId: number, message: string) => {
       if (seatId < 0) {

@@ -32,7 +32,7 @@ async function reBuyAvailability(this: TableConnector, tableIndex) {
         roomId: this.roomId,
         gameType: this.gameType,
         sessionId: session.SESSION_ID,
-        tableIndex: tableIndex,
+        tableIndex,
       },
     )
 

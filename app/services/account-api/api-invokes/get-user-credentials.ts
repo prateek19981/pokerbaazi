@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { UserCrendentialsResponse, BaseApiHandler } from '../network/api-types'
+import { UserCredentialsResponse, BaseApiHandler } from '../network/api-types'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 import { config } from '@config'
@@ -9,7 +9,7 @@ export class GetUserCredentials implements BaseApiHandler {
    * Function to invoke GET API to fetch user credentials
    * @param data
    */
-  async invoke(username: string): Promise<UserCrendentialsResponse> {
+  async invoke(username: string): Promise<UserCredentialsResponse> {
     const result = await ApiService.getInstance().get(`${API_PATH.GET_USER_CREDENTIALS}?uuid=${username}`, {
       baseURL: config.ACCOUNT_MOCK_API
     })

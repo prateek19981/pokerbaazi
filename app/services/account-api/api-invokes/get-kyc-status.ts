@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
@@ -27,7 +26,8 @@ export class GetKycStatus implements BaseApiHandler {
       active_method: activeMethod,
       address_documents: addressDocuments,
       state_data: stateData
-    } = result.response?.data[0]
+    } = result.response?.data[0] || {}
+
     const kycStepStatus = status.replace('_', ' ')
     let transformDetails = {}
     if (docDetails) {
