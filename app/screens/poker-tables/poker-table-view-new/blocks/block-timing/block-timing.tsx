@@ -9,7 +9,7 @@ import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { CustomImage, CustomLottieView } from '@components'
-import timerLottie from './assets/timer-lottie-v2.json'
+import timerLottie from './assets/timer-lottie.json'
 
 export interface BlockTimingProps {
   point: FloatingPoint
