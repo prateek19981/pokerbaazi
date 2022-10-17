@@ -1,5 +1,6 @@
 import { SITOUT_REQUEST, ZOOM_LOBBY_SITOUT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
+import { roomManager } from '@services'
 
 async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType, id, roomName) {
   const params = { doSitOut, sitOutType, ...(id && { id }) }
@@ -14,7 +15,13 @@ async function processSitOut(this: SfsConnector | RoomHandler, response) {
     timestamp: null
   }
 
-  this.fireDataEvent('table-sitout-state-update', gameState)
+  if (response.id) {
+    // For handling sitOut at flash lobby level
+    const room = roomManager.getRoomUsingUniquePlayerId(response.id)
+    room.roomHandler.gameState.setState(gameState)
+  } else {
+    (this as RoomHandler).gameState.setState(gameState)
+  }
 }
 
 export default {
