@@ -10,6 +10,7 @@ import { ProgressBar } from '../../../../components/personalised-targets-progres
 import { ActiveTargetDataType } from '../../model'
 
 import { styles } from './active-target-item.styles'
+import { DOUBLE_PRIZE_TARGET_HOOD_HEIGHT, SINGLE_PRIZE_TARGET_HOOD_HEIGHT } from '@constants'
 
 type ActiveTargetProps = {
   targetData: ActiveTargetDataType
@@ -38,10 +39,23 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
     ]
   }, [targetData])
 
+  const TartgetPrizeList = () => (
+    <>
+      {nextMilestoneData?.prizes?.map((prize, index) => (
+        <PersonalisedTargetsPrizeItem
+          key={`prize-view-${prize}-${index}`}
+          prize={prize}
+          containerStyle={styles.TargetPrizeContainer}
+          textStyle={styles.TargetPrizeText}
+        />
+      )) || <View />}
+    </>
+  )
+
   const getTargetHoodHeight: number =
     nextMilestoneData && nextMilestoneData.prizes.filter((item) => !!item.value).length > 1
-      ? 132 + 32
-      : 132
+      ? DOUBLE_PRIZE_TARGET_HOOD_HEIGHT
+      : SINGLE_PRIZE_TARGET_HOOD_HEIGHT
 
   return (
     <View style={styles.Container}>
@@ -58,24 +72,17 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             <CustomText style={styles.EarnWinText}>{translate('personalisedTarget.earnAndWin')}</CustomText>
             <Icon name={'more-arrow'} size={10} color={colors.palette.white} style={styles.ArrowIcon} />
           </View>
-          {nextMilestoneData?.prizes?.map((prize, index) => (
-            <PersonalisedTargetsPrizeItem
-              key={`prize-view-${prize}-${index}`}
-              prize={prize}
-              containerStyle={styles.TargetPrizeContainer}
-              textStyle={styles.TargetPrizeText}
-            />
-          )) || null}
+          <TartgetPrizeList />
         </CustomImageBackground>
       </View>
       <View style={styles.FooterContainer}>
         <CustomImageBackground source={images.active_target_overlay} style={styles.ActiveTargetOverlay}>
           <View style={styles.CoinsEarnedContainer}>
             <CustomText style={styles.CoinsEarnedText}>
-              Coins Earned: <CustomText style={styles.TotalCoinsEarned}>{addCommasToNumber(fixedToDecimal(totalCoinsEarned, 2, true))}</CustomText>
+              {translate('personalisedTarget.coinsEarned')} <CustomText style={styles.TotalCoinsEarned}>{addCommasToNumber(fixedToDecimal(totalCoinsEarned, 2, true))}</CustomText>
             </CustomText>
             <CustomText style={styles.ExpiryText}>
-              Expiring in <CustomText style={styles.ExpireOn}>{getCountDownTime(expireOn)}</CustomText>
+              {translate('personalisedTarget.expiringIn')} <CustomText style={styles.ExpireOn}>{getCountDownTime(expireOn)}</CustomText>
             </CustomText>
           </View>
           <View style={styles.ProgressContainer}>

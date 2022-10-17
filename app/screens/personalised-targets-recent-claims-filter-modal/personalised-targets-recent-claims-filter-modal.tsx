@@ -64,26 +64,32 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
     hideDatePicker()
   }).current
 
+  const PrizeTypeFilters = () => (
+    <>
+      {prizeTypeFilters.map((filter) => {
+        const isSelected = recentClaimsFiltersEdited[filter.key]
+        return (
+          <CheckBox
+            key={filter.key}
+            title={filter.title}
+            textStyle={styles.SelectionTitle}
+            checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+            uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+            checkedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
+            uncheckedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
+            checked={isSelected}
+            onPress={() => store.PersonalisedTargetStore.updateClaimsFilters({ [filter.key]: !isSelected })}
+            containerStyle={styles.CheckBoxContainerStyle}
+          />
+        )
+      })}
+    </>
+  )
+
   const FirstFilterSection = () => {
     return (
       <View style={styles.GameFormatContainer}>
-        {prizeTypeFilters.map((filter) => {
-          const isSelected = recentClaimsFiltersEdited[filter.key]
-          return (
-            <CheckBox
-              key={filter.key}
-              title={filter.title}
-              textStyle={styles.SelectionTitle}
-              checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              checkedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
-              uncheckedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
-              checked={isSelected}
-              onPress={() => store.PersonalisedTargetStore.updateClaimsFilters({ [filter.key]: !isSelected })}
-              containerStyle={styles.CheckBoxContainerStyle}
-            />
-          )
-        })}
+        <PrizeTypeFilters />
       </View>
     )
   }

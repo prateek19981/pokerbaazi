@@ -14,7 +14,7 @@ import { RecentClaimHeader } from '../personalised-target-summary/components/rec
 
 import { makeStyles } from './personalised-targets-recent-claims.styles'
 
-interface PersonalisedTargetsRecentClaimsProps {}
+interface PersonalisedTargetsRecentClaimsProps { }
 
 export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTargetsRecentClaimsProps> = observer(() => {
   const { colors, isDark } = useTheme()
@@ -73,7 +73,7 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
     )
   }).current
 
-  const ListFooterComponent = useRef(() => <View style={styles.ListFooter}/>).current
+  const ListFooterComponent = useRef(() => <View style={styles.ListFooter} />).current
 
   const renderItem = useCallback(({ item }) => item.isHeader ? <RecentClaimHeader showMainTitle={false} /> : <ClaimedDetailItem {...item} />, [isDark])
 
@@ -84,7 +84,7 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
 
         <CustomTouchableOpacity onPress={onViewAllFiltersPress} style={styles.FilterIconContainer}>
           <CustomImage source={images.filter_icon} tintColor={colors.palette.greyA6A} style={styles.FilterIcon} resizeMode={'contain'} />
-          <CustomText style={styles.FilterText}>Filter</CustomText>
+          <CustomText style={styles.FilterText}>{translate('personalisedTarget.filter')}</CustomText>
         </CustomTouchableOpacity>
 
         <CustomFlashList

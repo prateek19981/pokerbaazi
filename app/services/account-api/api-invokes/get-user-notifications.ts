@@ -26,7 +26,7 @@ export class GetUserNotifications implements BaseApiHandler {
     }
 
     if (response) {
-      result.totalNotifications = response.total_records || 0
+      result.totalNotifications = response.data?.total_records || 0
       result.notifications = response.data?.list?.map(notification => ({
         title: notification.title,
         description: notification.description,

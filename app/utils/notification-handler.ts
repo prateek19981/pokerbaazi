@@ -27,8 +27,8 @@ export const handleNotification = (remoteMessage, store) => {
       Logger.log('Invalid notification data - ', data.redirectionParams)
     }
 
-    const targetId = redirectionData.redirectionParams?.extraParams?.targetId || redirectionData.redirectionParams?.extraParams?.target_id
-    const milestoneId = redirectionData.redirectionParams?.extraParams?.milestoneId || redirectionData.redirectionParams?.extraParams?.milestone_id
+    const targetId = redirectionData.redirectionParams?.extraParams?.TARGET_ID
+    const milestoneId = redirectionData.redirectionParams?.extraParams?.MILESTONE_ID
 
     if (targetId && milestoneId) {
       store.AppStateStore.setAchievedMilestone(targetId, milestoneId)

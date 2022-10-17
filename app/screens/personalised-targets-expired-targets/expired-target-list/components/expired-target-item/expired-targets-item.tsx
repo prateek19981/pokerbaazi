@@ -5,6 +5,7 @@ import { CustomImage, CustomImageBackground, CustomText } from '@components'
 import { images, addCommasToNumber, fixedToDecimal, convertNumberToCommasKLC } from '@utils'
 import { Icon, colors } from '@theme'
 import { styles } from './expired-target-items.styles'
+import { translate } from '@translate'
 
 type ExpiredTargetProps = {
   expireOn: string
@@ -22,7 +23,7 @@ export const ExpiredTargetItem = (props: ExpiredTargetProps) => {
             <CustomImage resizeMode={'contain'} source={images['expired_tag']} style={styles.ExpiredTag} />
           </View>
           <View style={styles.ExpiryInfoContainer}>
-            <CustomText style={styles.PrizeText}>PRIZE CLAIMED</CustomText>
+            <CustomText style={styles.PrizeText}>{translate('personalisedTarget.capPrizeClaimed')}</CustomText>
             <Icon name={'more-arrow'} size={10} color={colors.palette.white} style={styles.ArrowIcon} />
           </View>
           <View style={styles.InfoContainer}>

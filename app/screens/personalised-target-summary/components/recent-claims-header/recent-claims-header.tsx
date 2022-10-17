@@ -33,7 +33,7 @@ export const RecentClaimHeader = ({ showMainTitle = true }) => {
         </View>
         <View style={styles.RightContainer}>
           <CustomImage source={images.image_money} style={styles.ImageIcon} />
-          <CustomText style={styles.Heading}>Prize</CustomText>
+          <CustomText style={styles.Heading}>{translate('personalisedTarget.prize')}</CustomText>
         </View>
       </View>
     </View>
