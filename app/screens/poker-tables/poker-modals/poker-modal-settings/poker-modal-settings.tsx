@@ -41,12 +41,12 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const preFlopList = useRef(initialPreFlops)
   const preFlop = useRef<Array<View>>([]).current
   const preFlopSliderRef = useRef(null)
-  const preFlopInputRef = useRef<Arrayany>([]).current
+  const preFlopInputRef = useRef<Array<any>>([]).current
 
   const betOptionsList = useRef(initialBetOptions)
   const betOptions = useRef<Array<View>>([]).current
   const betOptionsSliderRef = useRef(null)
-  const betOptionsInputRef = useRef<Arrayany>([]).current
+  const betOptionsInputRef = useRef<Array<any>>([]).current
 
   const settingsRef = useRef(null)
   const switchRefs = useRef<Array<any>>([]).current
@@ -239,7 +239,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   }).current
 
   const onBetViewLayout = useRef(({ nativeEvent }) => {
-    raiseActionsDisabledRef.current.setNativeProps({ style: { height: nativeEvent.layout.height }})
+    raiseActionsDisabledRef.current?.setNativeProps({ style: { height: nativeEvent.layout.height } })
   }).current
 
   return (

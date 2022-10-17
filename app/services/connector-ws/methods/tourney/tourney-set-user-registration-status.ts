@@ -44,10 +44,10 @@ async function setUserRegistrationStatus(this: TourneyConnector, action: string,
   try {
     const response: any = await this.emitAsync(
       'ScheduledTournmentRegRequest', {
-        action: action,
+        action,
         tournamentId: tourneyId,
-        gameType: gameType,
-        userName: userName,
+        gameType,
+        userName,
         userId: session.USER_ID,
         sessionId: session.SESSION_ID,
       },

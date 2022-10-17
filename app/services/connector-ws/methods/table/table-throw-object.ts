@@ -34,7 +34,7 @@ async function throwObject(this: TableConnector, fromSeatId: number, toSeatId: n
         sessionId: session.SESSION_ID,
         fromSeatIndex: fromSeatId,
         toSeatIndex: toSeatId,
-        objectId: objectId,
+        objectId,
       }
     )
     processThrowObject.call(this, response)

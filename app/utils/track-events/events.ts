@@ -183,5 +183,23 @@ export const TRACK_EVENTS = {
   FLASH_COMPACT_LIST_ITEM_CLICKED: 'flash_compact_list_item_clicked',
   APP_LANGUAGE_CHANGED: 'app_language_changed',
 
+  // Personalised target events
+  TARGET_HOME_TILE_CLICKED: 'target_home_tile_clicked',
+  COIN_LEDGER_CLICKED: 'coin_ledger_clicked',
+  CLAIM_MILESTONE_CLICKED: 'claim_milestone_clicked',
+  ELIGIBILITY_CRITERIA_CLICKED: 'eligibility_criteria_clicked',
+  TARGET_MILESTONE_CLAIM_CANCEL_CLICKED: 'target_milestone_claim_cancel_clicked',
+  TARGET_MILESTONE_CLAIM_CONFIRM_CLICKED: 'target_milestone_claim_confirm_clicked',
+  CHECK_COINS_EARNED_CLICKED: 'check_coins_earned_clicked',
+  SHOW_TOTAL_WINNINGS_CLICKED: 'show_total_winnings_clicked',
+  TICKET_WINNINGS_CLICKED: 'ticket_winnings_clicked',
+  TARGET_TILE_CLICKED: 'target_tile_clicked',
+  VIEW_ALL_CLAIMS_CLICKED: 'view_all_claims_clicked',
+  TICKET_CLAIMS_CLICKED: 'ticket_claims_clicked',
+  VIEW_EXPIRED_TARGETS_CLICKED: 'view_expired_targets_clicked',
+  EXPIRED_TARGET_TILE_CLICKED: 'expired_target_tile_clicked',
+  MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
+  MILESTONE_ACHIEVED_POP_UP_CLAIM_CLICKED: 'milestone_achieved_pop_up_claim_clicked',
+
   ...TRACK_EVENTS_SCHOOL
 }

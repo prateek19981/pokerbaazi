@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react'
+import React from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -8,7 +8,7 @@ import { Snackbar } from './component/snackbar/snackbar'
 import { DialogWithView } from './component/dialog-with-view/dialog-with-view'
 import { Notification } from './component/notification/notification'
 
-export const Toaster: FunctionComponent = observer(() => {
+export const Toaster = observer(({ navigationRef } : any) => {
   const store = useStores()
   const { snackbars, dialogs, dialogsWithView, notifications } = store.ToasterStore
   return (
@@ -22,8 +22,8 @@ export const Toaster: FunctionComponent = observer(() => {
       {dialogsWithView.map(d => (
         <DialogWithView key={d.id} remove={() => store.ToasterStore.removeDialogWithView(d.id)} {...d}/>
       ))}
-      {notifications.map(notif => (
-        <Notification key={notif.messageId} data={notif.data} title={notif.title} body={notif.body} duration={notif.duration} remove={() => store.ToasterStore.removeNotification(notif.messageId)} />
+      {notifications.map(notification => (
+        <Notification key={notification.messageId} navigationRef={navigationRef} notificationData={notification}/>
       ))}
     </>
   )

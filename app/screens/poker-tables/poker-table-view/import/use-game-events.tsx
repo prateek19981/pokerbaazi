@@ -136,6 +136,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
+      modals.activeTableLogs?.current?.showLogs({
+        logs: `Frontend - Event - ${event} params - ${JSON.stringify(params)}`,
+        title: table.roomId,
+      })
       Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
@@ -313,13 +317,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           play('foldVoice')
         }
 
+        gameState?.userSeats?.forEach(user => {
+          if (user.seatId === params.seatId && user.cards.length && params.status === 'rejoin')
+            user.isSitOut = false
+        })
+        const user = gameState?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
         if (params.status === 'waitingForBlinds') {
           // Here we have put check because we cannot limit this event at connector
           // and this event applies only to users which are in the game.
-          const user = gameState?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
           !user && blocks.player.current?.status(time, params.seatId, params.status)
         } else {
-          blocks.player.current?.status(time, params.seatId, params.status)
+          blocks.player.current?.status(time, params.seatId, params.status, user?.isSitOut)
         }
       } else if (event === 'table-player-hide') {
         if (params.userWasSeated) {
@@ -784,6 +792,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
       else if (event === 'table-details-show-leaderboard-data') {
         blocks.details.current?.showLeaderboardData(params)
+      }
+      else if (event === 'table-show-active-table-logs') {
+        modals.activeTableLogs?.current?.showLogs(params)
       }
     } catch (e) {
       console.error(e)

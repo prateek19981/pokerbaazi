@@ -43,7 +43,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     loaderContainerRef,
     loaderRef,
     loaderSize = 'large',
-    loaderColor = colors.palette.grey99
+    loaderColor = colors.palette.grey99,
+    headerContainerStyle,
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -199,7 +200,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         }
         Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
           toValue,
-           duration,
+          duration,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }).start(() => {
@@ -258,19 +259,19 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     }
   }
 
+  const handleOnBackdropPress = useCallback(() => {
+    backdropPressed.current = true
+    onBackdropPress()
+  }, [isVisible])
+
   useEffect(() => {
     isVisible ? show() : hide()
   }, [isVisible])
 
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
-  const handleOnBackdropPress = useRef(() => {
-    backdropPressed.current = true
-    onBackdropPress()
-  }).current
-
   return (
-    <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && { opacity: 1 }]}>
+    <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
@@ -292,18 +293,14 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
             {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
             <Animated.View
               style={[
-                {
-                  borderTopLeftRadius: showHeader ? 20 : 0,
-                  borderTopRightRadius: showHeader ? 20 : 0,
-                  overflow: 'hidden',
-                },
+                showHeader ? styles.ModalHeaderRoundBorder : styles.ModalHeaderBorder,
                 isSpring && { transform: [{ scale: animatedValue }] },
                 contentContainerStyle,
               ]}
             >
               {showHeader ? (
                 <TouchableWithoutFeedback onPress={hide}>
-                  <View style={styles.ModalHeaderContainer}>
+                  <View style={[styles.ModalHeaderContainer, headerContainerStyle]}>
                     <CustomText style={styles.ModalHeaderTitle}> {title} </CustomText>
                   </View>
                 </TouchableWithoutFeedback>

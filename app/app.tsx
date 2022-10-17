@@ -27,7 +27,7 @@ import {
   Biometrics,
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS,
-  AudioPlayer
+  handleNotification,
 } from '@utils'
 import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener } from '@services'
 import { translate } from '@translate'
@@ -87,6 +87,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   }).current
 
+  const appNotificationListener = useRef((remoteMessage) => {
+    handleNotification(remoteMessage, store)
+  }).current
+
   const onNotificationClickedListener = useRef((event) => {
     try {
       if (event?.data) {
@@ -137,6 +141,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
+    addNotificationListener(appNotificationListener)
     appTrackingTransparency()
     store.AppConfigStore.fetchAppConfig()
     store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -270,26 +275,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     }
   }).current
 
-  const listenForegroundNotifications = useRef(async () => {
-    await addNotificationListener(async (remoteMessage) => {
-      if (!store.isAppMinimized && remoteMessage?.data?.is_visible_in_app === '1')
-        AudioPlayer.playSoundNew('generic', true)
-          .then(() => {
-            const { notification, data, messageId, sentTime } = remoteMessage
-            store.ToasterStore.showNotification({
-              title: notification.title,
-              body: notification.body,
-              data,
-              messageId,
-              sentTime,
-              duration: 5
-            }, {})
-          })
-    })
-  }).current
-
   useEffect(() => {
-    let unsubscribe
     (async () => {
       setSentryUserData(isLoggedIn)
 
@@ -299,7 +285,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
-      unsubscribe = await listenForegroundNotifications()
 
       // After a basic app initialization we should render our init screen and
       // replace native splash screen with a custom one that we control. If we
@@ -315,7 +300,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     return () => {
       CleverTap.removeNotificationClickedListener()
-      unsubscribe?.()
     }
 
   }, [])
@@ -347,7 +331,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                 <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
                   <RootNavigator />
                 </NavigationContainer>
-                <Toaster />
+                <Toaster navigationRef={appNavRef}/>
                 <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
                 <NetworkLogs />
                 <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />

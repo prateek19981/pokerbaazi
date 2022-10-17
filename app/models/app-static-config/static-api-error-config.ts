@@ -1,4 +1,4 @@
-export const apiErrorMessages = {
+export const apiErrorConfig = {
   '0': { 'fallbackMessage': 'Network Error. Please try again' },
   '50': { 'fallbackMessage': 'There seems to be a technical glitch. Please try again after sometime or contact support' },
   '100': { 'fallbackMessage': 'Two factor authentication required' },
@@ -242,6 +242,15 @@ export const apiErrorMessages = {
   },
   '422202': {
     'fallbackMessage': 'User request is already in pending',
+  },
+  '422208': {
+    'fallbackMessage': 'This target is expired now. Please contact player relations for more details',
+  },
+  '422209': {
+    'fallbackMessage': 'This target is no more available. Please contact player relations for more details',
+  },
+  '422216': {
+    'fallbackMessage': 'Prize claim request is not valid. Please contact player relations for more details',
   },
   '500000': {
     'fallbackMessage': 'Something went wrong. Please try again',

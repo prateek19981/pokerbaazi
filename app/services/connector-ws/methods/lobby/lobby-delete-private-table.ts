@@ -23,8 +23,8 @@ async function deletePrivateTable(this: LobbyConnector, gameType: number, id: st
       'PlayersPrivateTableDisableRequest', {
         sessionId: session.SESSION_ID,
         userId: session.USER_ID,
-        gameType: gameType,
-        id: id
+        gameType,
+        id
       }
     )
     return processPrivateTable.call(this, response)

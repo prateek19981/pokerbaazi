@@ -19,8 +19,8 @@ const address = types.model('address', {
 })
 
 const AddressProof = types.model('KycDetail', {
-  documents: documents,
-  address: address,
+  documents,
+  address,
 })
 
 export default AddressProof

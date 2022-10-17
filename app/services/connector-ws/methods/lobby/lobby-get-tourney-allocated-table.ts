@@ -14,7 +14,8 @@ function processUserTourneyTableList(this: LobbyConnector, response: any) {
       lobbyId: this.parseInt(source.lobbyId),
       gameType: this.parseInt(source.gameType),
       serverUrl: this.parseString(source.serverURL),
-      isSng: this.parseBool(source.sitAndGo)
+      isSng: this.parseBool(source.sitAndGo),
+      numberOfSeats: this.parseInt(source.maxPlayers)
     }
   }
 

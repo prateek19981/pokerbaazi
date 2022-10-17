@@ -1,7 +1,9 @@
 import React, { ReactElement, useRef } from 'react'
 import { Animated, PanResponder, View } from 'react-native'
-import { makeStyles } from './scrollable-item.style'
+
 import { useTheme } from '@theme'
+
+import { makeStyles } from './scrollable-item.style'
 
 interface ScrollableItemProps {
   children: ReactElement
@@ -30,7 +32,7 @@ export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (pro
     }
 
     Animated.timing(translateX, {
-      toValue: toValue,
+      toValue,
       duration: 100,
       useNativeDriver: false
     }).start(() => {
@@ -58,12 +60,12 @@ export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (pro
   }).current
 
   const panResponder = React.useMemo(() => PanResponder.create({
-    onStartShouldSetPanResponderCapture: evt => false,
-    onMoveShouldSetPanResponderCapture: evt => true,
-    onShouldBlockNativeResponder: evt => false,
-    onMoveShouldSetPanResponder: evt => false,
+    onStartShouldSetPanResponderCapture: () => false,
+    onMoveShouldSetPanResponderCapture: () => true,
+    onShouldBlockNativeResponder: () => false,
+    onMoveShouldSetPanResponder: () => false,
     onPanResponderTerminationRequest: () => true,
-    onStartShouldSetPanResponder: (evt, gestureState) => true,
+    onStartShouldSetPanResponder: () => true,
     onPanResponderMove: onMove,
     onPanResponderRelease: onReleaseOrTerminate,
     onPanResponderTerminate: onReleaseOrTerminate,

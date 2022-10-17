@@ -28,12 +28,12 @@ export const useUpdatePassword = () => {
     const signInParams = await getSignInParams()
     const firebaseIdToken = await store.AuthStore.getFirebaseIdToken()
     const apiStatus = await store.AuthStore.changePassword({
-      'uuid': uuid,
-      'otp': otp,
-      'password': newPassword,
-      'old_password': currentPassword,
-      'fingerprint_id': signInParams.device_fingerprint,
-      'firebase_token': firebaseIdToken
+      uuid,
+      otp,
+      password: newPassword,
+      old_password: currentPassword,
+      fingerprint_id: signInParams.device_fingerprint,
+      firebase_token: firebaseIdToken
     })
     if (typeof apiStatus === 'boolean' && apiStatus) {
       // change password success

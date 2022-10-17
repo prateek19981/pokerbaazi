@@ -1,6 +1,8 @@
 import React, { FunctionComponent, memo, forwardRef, useImperativeHandle, useEffect } from "react"
+import { View } from 'react-native'
 import { FlashList } from "@shopify/flash-list"
-import { View } from "react-native"
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
 import { images, Device } from "@utils"
 
 import { GenericErrorLottie } from "../generic-error-lottie"
@@ -8,7 +10,6 @@ import { LoadProgress } from "../load-progress"
 
 import { CustomFlashListProps } from "./custom-flash-list.props"
 import { styles } from './custom-flash-list.styles'
-import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 const width = Device.screenWidth
 
@@ -28,6 +29,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardR
     ItemSeparatorComponent,
     ListEmptyComponent,
     ListHeaderComponent,
+    StickyHeaderComponent,
     ListFooterComponent,
     loaderComponent,
     contentContainerStyle,
@@ -42,24 +44,24 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardR
     onLoad,
     extraData,
     ListHeaderComponentStyle,
+    stickyHeaderIndices,
+    refreshControl,
   } = props
 
   const visibility = useSharedValue(isLoading ? 1 : 0)
 
   const renderEmptyComponent = () => {
     if (ListEmptyComponent) {
-      return (
-        <ListEmptyComponent />
-      )
+      return (<ListEmptyComponent />)
     } else {
       return (
         <View style={styles.FlashListEmptyView}>
           <GenericErrorLottie
             title={emptyListTitle}
             detail={emptyListMessage}
-            lottieSource={images['image_no_results']}
+            lottieSource={images.image_no_results}
             isLottie={false}
-            isImage
+            isImage={true}
           />
         </View>
       )
@@ -105,7 +107,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardR
   }))
 
   const LoaderComponent = () => (
-    loaderComponent || <LoadProgress absoluteCenter={true} visible />
+    loaderComponent || <LoadProgress absoluteCenter={true} visible={true} />
   )
 
   return (
@@ -123,18 +125,18 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = forwardR
             extraData={extraData}
             renderItem={renderItem}
             onRefresh={onRefresh}
-            estimatedItemSize={estimatedItemSize}
+            refreshControl={refreshControl}estimatedItemSize={estimatedItemSize}
             ListEmptyComponent={isLoading ? null : renderEmptyComponent}
             keyExtractor={keyExtractor}
             ListFooterComponent={renderFooterComponent}
-            ListHeaderComponent={ListHeaderComponent}
+            ListHeaderComponent={ListHeaderComponent}StickyHeaderComponent={StickyHeaderComponent}
             ItemSeparatorComponent={ItemSeparatorComponent}
             contentContainerStyle={contentContainerStyle}
             onEndReached={onEndReached}
             onEndReachedThreshold={onEndReachedThreshold}
             ListHeaderComponentStyle={ListHeaderComponentStyle}
             showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}stickyHeaderIndices={stickyHeaderIndices}
           />
         </Reanimated.View>
         <Reanimated.View style={[loaderStyle, styles.FlashListLoaderView]} pointerEvents={'none'}>

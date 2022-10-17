@@ -1,68 +1,82 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { AppHaptics } from '@utils'
+import { AppHaptics, deeplinkNavigate } from '@utils'
+import { useTheme } from '@theme'
 
 import { SwipeModal } from '../../../swipe-modal'
-import { styles } from './notification.style'
-import { colors } from '@theme'
+import { makeStyles } from './notification.style'
 
 interface NotificationProps {
-   data: any,
-   title: string,
-   body: string,
-   remove: any,
-   duration?: number
+  notificationData: {
+    messageId: string,
+    title: string,
+    description: string,
+    imageUrl: string,
+    duration?: number
+    redirectionData?: any
+  }
+  navigationRef?: any
 }
 
-export const Notification: React.FunctionComponent<NotificationProps> = ({ data, title, body, remove, duration = 3 }) => {
-   const store = useStores()
-   const [isVisible, setVisible] = useState(true)
-   
-   const removeDialogFromStore = () => {
-      setTimeout(remove, 250)
-   }
+export const Notification: React.FunctionComponent<NotificationProps> = (props) => {
 
-   const onModalHide = () => {
-      setVisible(false)
-      removeDialogFromStore()
-   }
+  const { notificationData, navigationRef } = props
+  const { messageId, title, description, imageUrl, duration = 3000, redirectionData } = notificationData
 
-   useEffect(() => {
-      (() => {
-         if (store.PokerTables.isVibrationSelected) {
-            AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-         }
-      })()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-      setTimeout(onModalHide, duration * 1000)
-   }, [])
+  const timeoutRef = useRef(null)
 
-   const handlePress = () => {
-      console.log(data)
-   }
+  const store = useStores()
+  const [isVisible, setVisible] = useState(true)
 
-   return (
-      <SwipeModal
-         isVisible={isVisible}
-         backdropColor={colors.palette.transparent}
-         onBackdropPress={onModalHide}
-         slideDirection={'top'}
-         enableSwipe={true}
-         onModalHide={onModalHide}
-         animationOffset={150}
-         showHeader={false}
-         containerStyle={styles.ModalContainerStyle}
-      >
-         <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={styles.Container}>
-            {data?.imageUrl && <CustomImage source={{ uri: data?.imageUrl }} style={styles.IconImage} />}
-            <View style={data?.imageUrl && styles.WithImageView}>
-               <Text style={styles.Title}>{title}</Text>
-               <Text style={styles.Body}>{body}</Text>
-            </View>
-         </CustomTouchableOpacity>
-      </SwipeModal>
-   )
+  const removeDialogFromStore = () => {
+    setTimeout(() => store.ToasterStore.removeNotification(messageId), 250)
+  }
+
+  const onModalHide = () => {
+    setVisible(false)
+    removeDialogFromStore()
+  }
+
+  useEffect(() => {
+    if (store.PokerTables.isVibrationSelected) {
+      AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
+    }
+    timeoutRef.current = setTimeout(onModalHide, duration)
+  }, [])
+
+  const handlePress = () => {
+    console.log(redirectionData)
+    clearTimeout(timeoutRef.current)
+    timeoutRef.current = null
+    setVisible(false)
+    deeplinkNavigate(navigationRef.current, redirectionData, store)
+  }
+
+  return (
+    <SwipeModal
+      isVisible={isVisible}
+      backdropColor={colors.palette.transparent}
+      onBackdropPress={onModalHide}
+      slideDirection={'top'}
+      enableSwipe={true}
+      onModalHide={onModalHide}
+      animationOffset={150}
+      showHeader={false}
+      containerStyle={styles.ModalContainerStyle}
+    >
+      <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={styles.Container} disabled={!redirectionData}>
+        {imageUrl && <CustomImage source={{ uri: imageUrl }} style={styles.IconImage} />}
+        <View style={imageUrl && styles.WithImageView}>
+          <Text style={styles.Title}>{title}</Text>
+          <Text style={styles.Body}>{description}</Text>
+        </View>
+      </CustomTouchableOpacity>
+    </SwipeModal>
+  )
 }

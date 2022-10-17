@@ -91,7 +91,13 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` }, true)
     trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    store.AppBannersStore.showBanner(true)
+    homeScreenBanner?.redirectionParams?.redirectionUrl && navigation.navigate('BrowserView', {
+      uri: homeScreenBanner.redirectionParams.redirectionUrl,
+      title: homeScreenBanner.redirectionParams.browserHeaderName ? homeScreenBanner.redirectionParams.browserHeaderName : 'PokerBaazi',
+      showHeader: !((homeScreenBanner.redirectionParams.showHeader && homeScreenBanner.redirectionParams.showHeader === '0')),
+      headerColor: (homeScreenBanner.redirectionParams.headerColor ? homeScreenBanner.redirectionParams.headerColor : colors.palette.blue04),
+      ...homeScreenBanner.redirectionParams.extraParams
+    })
   }
 
   const getFreeUserAvatarComponent = () => (

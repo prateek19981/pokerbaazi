@@ -20,7 +20,7 @@ async function throwObject(this: RoomHandler, fromSeatId: number, toSeatId: numb
   const params = {
     fromSeatId: fromSeatId + 1,
     toSeatId: toSeatId + 1,
-    objectId: objectId,
+    objectId,
   }
   this.sendExtensionRequest(THROW_OBJECT, params, this.room)
 }

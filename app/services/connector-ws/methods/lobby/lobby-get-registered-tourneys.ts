@@ -70,8 +70,8 @@ async function getRegisteredTourneys(this: LobbyConnector, lobbyId, gameType) {
   try {
     const response: any = await this.emitAsync(
       'MyRegTournamentGroupingDetailsRequest', {
-        gameType: gameType,
-        lobbyId: lobbyId,
+        gameType,
+        lobbyId,
         sessionId: session.SESSION_ID,
         userId: session.USER_ID
       }

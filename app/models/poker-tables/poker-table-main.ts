@@ -419,6 +419,15 @@ const pokerTableMainViews = (self) => ({
       return '0'
     }
   },
+
+  formatBalance() {
+    const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
+    if (settingOptions) {
+      const SETTINGS = self.activeTable?.isTourney ? SETTINGS_OPTIONS.showStackInBBTourney : SETTINGS_OPTIONS.showStackInBBCashGame
+      settingOptions[SETTINGS].isSelected = !settingOptions[SETTINGS].isSelected
+      self.saveTableSwitchSettings(settingOptions)
+    }
+  },
 })
 
 const pokerTableMainProps = {
@@ -586,7 +595,7 @@ const newServerTableMainActions = (self) => ({
   }),
 
   leaveZoomLobby: flow(function* () {
-    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress].sfs.getRoomByName(self.zoomLobbyName)
+    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress]?.sfs.getRoomByName(self.zoomLobbyName)
     if (roomJoined) {
       yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
     }

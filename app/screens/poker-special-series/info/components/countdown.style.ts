@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
   },
   Seperator: {
-    width: 20, 
+    width: 20,
     height: 60
   },
   SeparatorTxt: {

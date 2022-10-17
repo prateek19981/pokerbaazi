@@ -14,7 +14,7 @@ async function getUserBalance(this: LobbyConnector, gameType: number,) {
   await this.emitAsync('BalanceRefreshRequest', {
     sessionId: session.SESSION_ID,
     userId: session.USER_ID,
-    gameType: gameType,
+    gameType,
   })
 }
 

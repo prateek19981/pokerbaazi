@@ -1,0 +1,38 @@
+import React from 'react'
+import { View } from 'react-native'
+import { CustomText, PersonalisedTargetsPrizeItem } from '@components'
+import { translate } from '@translate'
+
+import { getMilestoneSvg } from './get-milestone'
+
+import { styles } from './milestone.styles'
+
+type NotStartedMilestoneProps = {
+  milestoneData: any
+}
+
+export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
+  const { milestoneData = {} } = props
+  const { prizes = [], milestoneId } = milestoneData
+
+  return (
+    <View style={styles.NotStartedContainer}>
+      <View style={styles.NotStartedAbsoluteContainer} />
+      <View style={styles.NotStartedTooltipPoint} />
+      <View style={styles.Container}>
+        {getMilestoneSvg(milestoneId, styles.MilestoneStyle)}
+        <CustomText style={styles.TargetCompletedText}>{translate('personalisedTarget.inProgressTargetMilestoneText')}</CustomText>
+        {prizes.map((prize, index) => (
+          <PersonalisedTargetsPrizeItem
+            key={`prize-${index}`}
+            showFullTitle={true}
+            prize={prize}
+            containerStyle={styles.NotStartedPrizeContainer}
+            textStyle={styles.PrizeText}
+            imageStyle={styles.MoneyIcon}/>
+        ))}
+      </View>
+      <View style={styles.NotStartedBottomCutView} />
+    </View>
+  )
+}

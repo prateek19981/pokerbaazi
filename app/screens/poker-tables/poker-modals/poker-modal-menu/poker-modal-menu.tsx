@@ -423,7 +423,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
         })
     }
-  }, [gameState])
+  }, [JSON.stringify(gameState)])
 
   const handleOpenRemoveChipsModal = () => {
     hide()

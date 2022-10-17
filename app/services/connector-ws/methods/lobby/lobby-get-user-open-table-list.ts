@@ -31,7 +31,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       'userPlayedTableRequest', {
         sessionId: session.SESSION_ID,
         userId: session.USER_ID,
-        gameType: gameType,
+        gameType,
       }
     )
     return { success: true }

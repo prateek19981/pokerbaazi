@@ -1,11 +1,10 @@
-import { ViewStyle, StyleProp } from "react-native"
-import { Ref } from 'react'
+import React, { Ref } from 'react'
+import { RefreshControlProps, ViewStyle, StyleProp } from 'react-native'
 
 export interface CustomFlashListRef {
   show?: () => void
   hide?: () => void
 }
-
 export interface CustomFlashListProps {
   ref?: Ref<CustomFlashListRef>
 
@@ -18,7 +17,10 @@ export interface CustomFlashListProps {
   onRefresh?: () => void
 
   data: any[]
+  extraData?: any
+  stickyHeaderIndices?: number[]
   renderItem: (item: any) => JSX.Element
+  refreshControl?: React.ReactElement<RefreshControlProps> | undefined;
 
   estimatedItemSize?: number
   keyExtractor?: (item: any, index: any) => string
@@ -29,6 +31,7 @@ export interface CustomFlashListProps {
   ItemSeparatorComponent?: (item: any) => JSX.Element
   ListEmptyComponent?: (item: any) => JSX.Element
   ListHeaderComponent?: (item: any) => JSX.Element
+  StickyHeaderComponent?: (item: any) => JSX.Element
   ListFooterComponent?: (item: any) => JSX.Element
   loaderComponent?: any
 
@@ -44,6 +47,5 @@ export interface CustomFlashListProps {
   onLoad?: (info: { elapsedTimeInMs: number }) => void;
   style?: StyleProp<ViewStyle> | undefined;
   ListHeaderComponentStyle?: StyleProp<ViewStyle> | undefined;
-  extraData?: any;
 
 }

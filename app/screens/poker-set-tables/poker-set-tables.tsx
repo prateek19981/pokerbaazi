@@ -70,11 +70,12 @@ export const PokerSetTables = observer(() => {
           alreadyOpenTable.changeToNewTable(zoomTable)
         } else {
           if (store.PokerTables.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
-            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+            AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
           openPokerTable(zoomTable)
         }
       } catch (e) {
+        console.error(e)
         Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
       }
     }
@@ -92,7 +93,7 @@ export const PokerSetTables = observer(() => {
           dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
         } else {
           if (store.PokerTables.isSoundSelected) {
-            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+            AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
           openPokerTable(data.zoomTable)
         }

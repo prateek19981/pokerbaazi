@@ -89,13 +89,13 @@ async function sendChatMessage(this: RoomHandler, chatData) {
   } = chatData
   try {
     const params = {
-      message: message,
-      type: type,
-      replyToMessageType: replyToMessageType,
-      replyToUsername: replyToUsername,
-      replyToMessage: replyToMessage,
-      voiceMessage: voiceMessage,
-      voiceDuration: voiceDuration,
+      message,
+      type,
+      replyToMessageType,
+      replyToUsername,
+      replyToMessage,
+      voiceMessage,
+      voiceDuration,
     }
 
     const response: any = await this.emitAsync(

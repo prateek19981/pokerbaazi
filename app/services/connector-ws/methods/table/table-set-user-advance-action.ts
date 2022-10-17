@@ -8,8 +8,8 @@ async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {
     await this.emitAsync('AdvancedCheckUpdateAction', {
       roomId: this.roomId,
       gameType: this.gameType,
-      checkKey: checkKey,
-      betAmount: betAmount,
+      checkKey,
+      betAmount,
       sessionId: session.SESSION_ID,
     })
   } catch {

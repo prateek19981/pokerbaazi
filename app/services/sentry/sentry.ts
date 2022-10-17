@@ -51,7 +51,7 @@ export const Sentry = {
     if (Device.isDebug) {
       Logger.log(message)
     } else {
-      SentryService.addBreadcrumb({ message: message })
+      SentryService.addBreadcrumb({ message })
       if (!Device.isRelease) {
         Logger.info(message)
       }

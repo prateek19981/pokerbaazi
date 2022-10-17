@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.413+staging-prod.soft",
+  "version": "2.2.429+staging-test.soft",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
@@ -17,7 +17,7 @@
     "hack:types-react-native": "rimraf node_modules/@types/react-native/node_modules/@types",
     "hack:react-native-tab-view": "npm explore react-native-tab-view bob build",
     "jetify": "npx jetify",
-    "lint": "eslint app storybook test --fix --ext .js,.ts,.tsx",
+    "lint": "eslint app storybook --fix --ext .js,.ts,.tsx",
     "patch": "patch-package",
     "postinstall": "npm-run-all -s solidarity patch hack:* pods jetify",
     "pods": "cd ios && pod repo update && pod install && cd ..",
@@ -30,7 +30,8 @@
     "deploy": "node ./bin/deploy.mjs",
     "splash": "node ./bin/splash.mjs",
     "images": "node ./bin/images.mjs",
-    "watchman:clean": "watchman watch-del './'; watchman watch-project './'"
+    "watchman:clean": "watchman watch-del './'; watchman watch-project './'",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@baazi-games/js-common-utils": "0.2.7",
@@ -122,7 +123,7 @@
     "react-native-shimmer-placeholder": "2.0.9",
     "react-native-size-matters": "0.4.0",
     "react-native-snap-carousel": "4.0.0-beta.6",
-    "react-native-sound": "0.11.0",
+    "react-native-sound": "0.11.2",
     "react-native-svg": "13.2.0",
     "react-native-svg-charts": "5.4.0",
     "react-native-tab-view": "3.1.1",
@@ -146,7 +147,8 @@
   },
   "overrides": {
     "react-native": "$react-native",
-    "react-native-safe-area-context": "$react-native-safe-area-context"
+    "react-native-safe-area-context": "$react-native-safe-area-context",
+    "react-devtools-core": "$react-devtools-core"
   },
   "devDependencies": {
     "@babel/core": "7.19.1",
@@ -177,6 +179,7 @@
     "jest": "29.0.3",
     "jest-react-native": "18.0.0",
     "jetifier": "2.0.0",
+    "lint-staged": "13.0.3",
     "metro-config": "0.72.3",
     "npm-run-all": "4.1.5",
     "patch-package": "6.4.7",

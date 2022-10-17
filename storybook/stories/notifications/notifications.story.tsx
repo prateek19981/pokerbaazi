@@ -7,7 +7,7 @@ import { styles } from './notifications.styles'
 export const Notification = ({ image = false }) => {
   const title = image ? `SERVER MAINTENANCE TILL 9:00 AM` : `Server Maintenance Till 9:00 AM`
   const message = image ? `For a better experience, we will start updating our servers in 30 minutes. We request you to close any active table(s) before time.` : `We are updating our servers for a better gaming experience, because you deserve the best.`
-  
+
   return (
     <View style={styles.Container}>
       {image && <CustomImage source={{ uri: 'https://pngimg.com/uploads/pokemon/pokemon_PNG129.png' }} style={styles.DangerImage} />}

@@ -3,10 +3,10 @@ import { Linking, ScrollView, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomImageBackground, CustomText, Text } from '@components'
+import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
+import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -17,7 +17,7 @@ import { DebugItems } from './components/debug-items'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { ProfileDrawerTile } from '../../screens/personalised-targets/components/profile-drawer-tile'
+import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -51,6 +51,11 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
     Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.PROFILE_CLICKED, store.AuthStore)
   }).current
 
+  const onChatWithUsPress = useRef(() => {
+    closeDrawer()
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+  }).current
+
   return (
     <View style={styles.Container}>
       <View style={styles.UserInfoContainer}>
@@ -78,9 +83,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       </View>
       <Divider />
       <ScrollView showsVerticalScrollIndicator={false} {...props}>
-
-            <ProfileDrawerTile />
-
+        <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })}/>
         <CustomTouchableOpacity style={styles.Button} onPress={() => {
           onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
           Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })
@@ -232,21 +235,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
       <SocialMediaIcons/>
 
-      <CustomTouchableOpacity
-        style={styles.HelpContainer}
-        onPress={() => {
-          const queryString = store.UserStore.getProfileQueryString()
-          navigation.navigate('BrowserView', {
-            uri: !Device.isFull ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
-            title: 'Helpdesk',
-            showHeader: !Device.isFull,
-          })
-        }}
-        disabled={false}
-      >
+      <CustomTouchableOpacity style={styles.HelpContainer} onPress={onChatWithUsPress}>
         <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
-          <CustomText style={styles.HelpText}>Helpdesk</CustomText>
+          <CustomText style={styles.HelpText}>Chat with us</CustomText>
           <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
         </View>
         <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={() => onPressNavigateToScreen('AppDebug')} disabled={Device.isRelease}>

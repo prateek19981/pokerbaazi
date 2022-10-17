@@ -27,9 +27,9 @@ async function reJoinTable(this: TourneyConnector, tourneyId, gameType, userName
     const response: any = await this.emitAsync(
       'TournamentJoinNowTableRequest', {
         tournamentId: tourneyId,
-        gameType: gameType,
+        gameType,
         userId: session.USER_ID,
-        userName: userName,
+        userName,
         sessionId: session.SESSION_ID,
       },
     )

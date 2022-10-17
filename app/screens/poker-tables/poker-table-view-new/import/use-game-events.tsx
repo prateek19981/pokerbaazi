@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { RoomHandler, Sentry } from '@services'
@@ -204,9 +204,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             let { backgroundType } = currentTheme
             let deskType = backgroundType
 
-            if (table.lobbyId === 11) {
+            if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
               backgroundType = 'tourneyBackgroundZoom'
               deskType = 'tourneyDeskZoom'
+            } else if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+              backgroundType = 'tourneyBackgroundAof'
+              deskType = 'tourneyDeskAof'
             }
 
             if (!isFinalGame && !tableThemeId) {
@@ -918,8 +921,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               statusUpdate(shouldAnimate, user.seatId, user.state),
               player.setVisibility(shouldAnimate, true),
             ]))
-          }).catch(onCatch)
-        )
+          })
+        ).catch(onCatch)
 
       } else if (event === 'table-zoom-players-hide') {
         if (params.userWasSeated) {
@@ -1132,7 +1135,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // if (shiftSeatId >= 0 && shiftSeatId !== gameState.userSeatId)
         shiftSeats(shouldAnimate, shiftSeatId)
       } else if (event === 'table-player-hand-strength-show') {
-        blocks.handStrength?.current?.show(params.handStrength).catch(onCatch)
+        blocks.handStrength?.current?.show(shouldAnimate, params.handStrength).catch(onCatch)
       } else if (event === 'table-player-hand-strength-hide') {
         blocks.handStrength?.current?.hide(shouldAnimate).catch(onCatch)
       } else if (event === 'table-rit-show') {

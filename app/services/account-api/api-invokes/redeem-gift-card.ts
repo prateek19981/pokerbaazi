@@ -1,8 +1,8 @@
+import { config } from '@config'
+
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
-
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 export class RedeemGiftCard implements BaseApiHandler {
   async invoke(payload): Promise<DefaultResult> {
@@ -38,5 +38,5 @@ export class RedeemGiftCard implements BaseApiHandler {
       userSelectedState: data?.state_data?.state_name || '',
       digiLockerUrlError: data?.digilocker_url_error || ''
     }
-  };
+  }
 }

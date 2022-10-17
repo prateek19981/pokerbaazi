@@ -98,6 +98,7 @@ export default {
     findingOpponents: enableViewModals && true,
     handId: enableViewModals && true,
     removeChips: enableViewModals && true,
+    activeTableLogs: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,

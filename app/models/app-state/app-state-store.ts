@@ -23,6 +23,7 @@ export const AppStateModel = types
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+    achievedMilestone: null,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -49,11 +50,13 @@ export const AppStateModel = types
         self.appSessionCount = value
       }
     },
+
     setSplashVisible: (value: boolean) => {
       if (self.isSplashVisible !== value) {
         self.isSplashVisible = value
       }
     },
+
     setShowVideoPlayer: (value: boolean, videoUrl: string) => {
       if (self.showVideoPlayer !== value) {
         self.showVideoPlayer = value
@@ -62,6 +65,7 @@ export const AppStateModel = types
         self.lastPlayedVideoUrl = videoUrl
       }
     },
+
     updateVideoPlayedCount: (reset = false) => {
       if (reset) {
         self.videoPlayedCount = 1
@@ -69,6 +73,7 @@ export const AppStateModel = types
         self.videoPlayedCount++
       }
     },
+
     toggleAppLanguage: () => {
       const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
       self.appLanguage = (newAppLanguage)
@@ -79,14 +84,33 @@ export const AppStateModel = types
         }
       )
     },
+
     toggleTabType: () => {
       self.isBottom = !self.isBottom
     },
+
     hideHowToUnlockFtdBonus: () => {
       self.showHowToUnlockFtd = false
     },
+
+    setAchievedMilestone: (targetId, milestoneId) => {
+      const target = self.rootStore.UserStore.personalisedTargets?.activeTargets?.find((target) => target.targetId === Number(targetId))
+      if (target) {
+        const achievedMilestone = target.milestones?.find((milestone) => milestone.milestoneId === Number(milestoneId))
+        if (achievedMilestone) {
+          self.achievedMilestone = { ...achievedMilestone, targetId }
+        }
+      }
+    },
+
+    clearAchievedMilestone: () => {
+      self.achievedMilestone = null
+    },
+
     clearAppData: () => {
       self.showHowToUnlockFtd = true
+      self.achievedMilestone = null
+
     }
 
   }))

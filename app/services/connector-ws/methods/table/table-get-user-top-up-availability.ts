@@ -27,7 +27,7 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
         roomId: this.roomId,
         gameType: this.gameType,
         tableIndex: seatId,
-        override: override,
+        override,
         sessionId: session.SESSION_ID,
       },
     )

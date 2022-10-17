@@ -60,7 +60,7 @@ const badgeLabelsType = [
 ]
 
 export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
-  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom } = props
+  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom, onLongPressHandler } = props
 
   const anim = useMemo(() => {
     const _scaleAvatar = isZoom ? 0 : scaleAvatar
@@ -186,7 +186,7 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         <CustomTextInput ref={playerRef.balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
       </Animated.View>
 
-      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} activeOpacity={1}/>
+      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} onLongPress={onLongPressHandler} activeOpacity={1}/>
     </>
   )
 })
@@ -345,7 +345,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
-    const status = (time: number, seatId: number, statusName: string) => {
+    const status = (time: number, seatId: number, statusName: string, isSitOut = false) => {
       const meta = metadata[seatId]
       if (meta) {
         // if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
@@ -357,14 +357,14 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         // Ignore in case of zoom if user is folded and statusName is inuse coming from seat-info
         if (meta.statusName.label === 'fold' && (statusName === 'rejoin' || statusName === "inuse")) return
 
-        if (meta.statusName.label === 'sitOut' && statusName === 'rejoin') {
+        if ((meta.statusName.label === 'sitOut' || !isSitOut) && statusName === 'rejoin') {
           statusName = 'none'
         }
 
         // if(meta.sta)
 
         // Fade player image and badge
-        if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName)) {
+        if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName) || isSitOut) {
           meta.status.isFade.setValue(1)
         } else {
           meta.status.isFade.setValue(0)
@@ -388,7 +388,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
 
         // If user gets status of none i.e. active in the game and user was previously in waitingForBlinds then hide waitingForBlinds badge
-        // Maybe manage this exception in more better way
+        // Maybe manage this exception in better way
         if (statusName === 'none' && meta.statusName.label === 'waitingForBlinds') {
           meta.status['action'].value.setValue(0)
         }
@@ -448,7 +448,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
         if (['none', 'empty', 'reserved'].includes(statusName)) {
           userImageStatus = 'seatStatusImage'
-        } else if (['sitOut'].includes(statusName)) {
+        } else if (['sitOut'].includes(statusName) || isSitOut) {
           userImageStatus = 'userStatusImage'
         }
 
@@ -480,7 +480,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
               if (finished) {
               // Setting empty seat if user is seating or game is tourney
-                meta.setImageStatus(statusName)
+                meta.setImageStatus(isSitOut ? 'sitOut' : statusName)
               }
               meta.statusAnimated = null
               onStatusAnimationEnd && onStatusAnimationEnd()
@@ -494,7 +494,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             })
 
           } else {
-            meta.setImageStatus(statusName)
+            meta.setImageStatus(isSitOut ? 'sitOut' : statusName)
             prvStatus && prvStatus.setValue(0) // Hide previous status
             currentStatus && currentStatus.setValue(1) // Show current status
           }
@@ -548,7 +548,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
           setEmpty(true)
         }
-        status(time, user.seatId, user.state)
+        status(time, user.seatId, user.state, user.isSitOut)
         meta.setName(user.username)
         meta.setBalance(user.stake)
         !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
@@ -634,7 +634,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
           meta.setBalance(user.stake)
           if (!meta.playerSeated) {
-            status(time, user.seatId, user.state)
+            status(time, user.seatId, user.state, user.isSitOut)
             meta.setName(user.username)
             !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
             meta.setAvatar(user.avatarId)
@@ -739,7 +739,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.setBalance(user.stake)
           !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
           meta.setAvatar(user.avatarId)
-          status(time, user.seatId, user.state)
+          status(time, user.seatId, user.state, user.isSitOut)
           meta.visible.setValue(1)
           meta.setUserOnFire(user.isOnFire)
         }
@@ -751,8 +751,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         const meta = metadata[user.seatId]
         if (meta) {
           meta.setBalance(user.stake)
-          if (['muck', 'sitOut'].includes(user.state)) {
-            status(time, user.seatId, user.state)
+          if (['muck', 'sitOut'].includes(user.state) || user.isSitOut) {
+            status(time, user.seatId, user.state, user.isSitOut)
           }
         }
       })
@@ -811,6 +811,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             statusName={meta.statusName}
             playerRef={meta.playerRef}
             isZoom={isZoom}
+            onLongPressHandler={store.PokerTables.formatBalance}
           />
         ))}
       </>

@@ -8,6 +8,8 @@ import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from '
 import { TOGGLE, RANDOM, animateTiming, AnimationConfig } from '../common/common'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
+import { CustomTouchableOpacity } from '@components'
+import { useStores } from '@models'
 
 export interface BlockBankWinRef {
   timeline: SharedValue<number>
@@ -114,6 +116,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     type = ChipType.Default,
   } = props
 
+  const store = useStores()
   const positionX = useSharedValue(position.x)
   const positionY = useSharedValue(position.y)
 
@@ -285,10 +288,12 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   }))
 
   return (
-    <Animated.View style={[styles.Container, containerStyle, style]}>
-      <AnimatedTextInput animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
-      <ReanimatedFastImage /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
-    </Animated.View>
+    <CustomTouchableOpacity onPress={store.PokerTables.formatBalance} activeOpacity={1}>
+      <Animated.View style={[styles.Container, containerStyle, style]}>
+        <AnimatedTextInput animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
+        <ReanimatedFastImage /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
+      </Animated.View>
+    </CustomTouchableOpacity>
   )
 })
 
@@ -477,12 +482,11 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
       for (let i = 0; i < 7; i++) amounts.push(pots[i])
       if (potsRit.length) { for (let i = 0; i < 7; i++) amounts.push(potsRit[i]) }
-
       const total = sum(amounts)
 
       await Promise.all(potChips.map(async (chip, chipId) => {
         const isRowFirst = chip.row === 0
-        let amount = isRowFirst ? total[chip.section][chip.column] : amounts[chipId]
+        let amount = isRowFirst ? total[chip.section]?.[chip.column] : amounts[chipId]
 
         if (!amount) {
           if (!chip.getVisibility()) return null

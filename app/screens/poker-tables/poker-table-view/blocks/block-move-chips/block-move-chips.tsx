@@ -1,11 +1,12 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, ViewStyle } from 'react-native'
 
-import { CustomAnimatedTextInput, CustomTextInput, IconChip, IconChipTypes } from '@components'
+import { CustomAnimatedTextInput, CustomTextInput, CustomTouchableOpacity, IconChip, IconChipTypes } from '@components'
 import { Device, interpolate, isNumber } from '@utils'
 
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
+import { useStores } from '@models'
 
 const POT_UPDATE_DURATION = 100
 const POT_CREATE_DURATION = 200
@@ -47,6 +48,7 @@ const getChipType = index => {
 
 const Pot: React.FunctionComponent<any> = memo(
   props => {
+    const store = useStores()
     const { duration, animatedValue, amountRef, isMove, point, index, potsCount } = props
 
     const animatedStyles = useMemo(
@@ -91,14 +93,16 @@ const Pot: React.FunctionComponent<any> = memo(
       [],
     )
     return (
-      <Animated.View style={[styles.Container, animatedStyles.container]} >
-        <Animated.View style={[styles.PotContainer, animatedStyles.background]}>
-          <CustomTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null}/>
+      <CustomTouchableOpacity onPress={store.PokerTables.formatBalance} activeOpacity={1}>
+        <Animated.View style={[styles.Container, animatedStyles.container]} >
+          <Animated.View style={[styles.PotContainer, animatedStyles.background]}>
+            <CustomTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null}/>
+          </Animated.View>
+          <Animated.View style={animatedStyles.chip}>
+            <IconChip type={getChipType(potsCount < 2 ? 1 : index)} style={styles.Image} />
+          </Animated.View>
         </Animated.View>
-        <Animated.View style={animatedStyles.chip}>
-          <IconChip type={getChipType(potsCount < 2 ? 1 : index)} style={styles.Image} />
-        </Animated.View>
-      </Animated.View>
+      </CustomTouchableOpacity>
     )
   }, () => true,
 )

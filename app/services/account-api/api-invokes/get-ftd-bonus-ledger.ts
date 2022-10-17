@@ -17,8 +17,8 @@ export class GetFtdBonusLedger implements BaseApiHandler {
   }
 
   transformResponse = ({ response }) => {
-    const { list, total_records } = response?.data
-    if(list && list.length){
+    const { list, total_records: totalRecords } = response?.data || {}
+    if (list?.length) {
       response.data.list = list.map(item => {
         return ({
           gameType: item.game_type,
@@ -29,7 +29,7 @@ export class GetFtdBonusLedger implements BaseApiHandler {
         })
       })
     }
-    response.data = { list: response.data.list, totalRecords: total_records }
+    response.data = { list: response.data.list, totalRecords }
     return response
   }
 }
