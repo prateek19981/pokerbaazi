@@ -15,6 +15,7 @@ export interface BlockTimeExtraProps {
 export interface BlockTimeExtraRef {
   show: (animate: boolean, time: number) => Promise<void>
   hide: (animate: boolean) => Promise<void>
+  tick: (time: number) => void
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)

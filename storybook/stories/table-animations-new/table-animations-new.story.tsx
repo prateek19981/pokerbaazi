@@ -1022,25 +1022,27 @@ export const NewTableAnimationStory = () => {
     }
 
     const timingExtra = () => async () => {
-      // const seconds = 5000
-      // await blocks.timeExtra.current?.show(true, seconds)
+      const seconds = 1
+      await blocks.timeExtra.current?.show(true, seconds)
 
       await blocks.timing.current?.getByIndex().show(
         true,
         0,
         5000,
         function(currentTime) {
-          console.log(currentTime)
+          blocks.timeExtra?.current?.tick(currentTime)
         }
       )
     }
 
     const hide = async () => {
       await blocks.timing.current?.getByIndex().hide(true)
+      await blocks.timeExtra.current?.hide(true)
     }
 
     const reset = async () => {
       await blocks.timing.current?.getByIndex().reset(true)
+      await blocks.timeExtra.current?.hide(true)
     }
 
     return (

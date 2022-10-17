@@ -600,6 +600,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // blocks.player?.current?.clean(false, false, true)
         // blocks.handStrength?.current?.hide()
         // !gameState?.isZoomGame && blocks.timing?.current?.getByIndex().hideExtraTimer()
+        !gameState?.isZoomGame && blocks.timeExtra?.current?.hide(false).catch(onCatch)
 
         modals.handStrengthMeter?.current?.reset()
         modals.hideAllActions()

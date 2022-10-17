@@ -59,6 +59,7 @@ export default {
   ENABLE_AUDIO: true,
   ENABLE_LAZY_MODALS: true,
   ENABLED_BLOCKS: {
+    timeExtra: enableBlocks && true,
     dealCards: enableBlocks && true,
     moveChips: enableBlocks && true,
     openCards: enableBlocks && true,
