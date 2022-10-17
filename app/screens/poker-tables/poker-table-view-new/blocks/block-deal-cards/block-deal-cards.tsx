@@ -261,8 +261,8 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 })
 
 export interface BlockDealCardsRef {
-  dealCards: (animate: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
-  openCards: (animate: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => Promise<void>
+  dealCards: (animate: boolean, userSeats: any, userCurrentSeatId: number, backDeckType: DeckType, onFinished?: () => void) => Promise<void>
+  openCards: (animate: boolean, userSeats: any, userCurrentSeatId: number, frontDeckType: DeckType, onFinished?: () => void) => Promise<void>
   dimCards: (animate: boolean, seatId: number) => Promise<void>
   updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
   reset: (animate: boolean) => Promise<void>
@@ -353,7 +353,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   useImperativeHandle(ref, () => ({
 
-    dealCards: async (animate, userSeats = [], userCurrentSeatId, onFinished) => {
+    dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
 
       // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
@@ -398,6 +398,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           )
 
           cardRef.setCard('CB')
+          cardRef.setDeck(backDeckType)
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
         })
       })
@@ -413,7 +414,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     },
 
-    openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, onFinished) => {
+    openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
       const duration = DURATION.DEAL_CARDS_OPEN + DURATION.DEAL_CARDS_OPEN
 
       await Promise.all(userSeats.map(async info => {
@@ -438,6 +439,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           )
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
           cardRef.setCard(card)
+          cardRef.setDeck(frontDeckType)
         })
 
         seat.visible.value = 1

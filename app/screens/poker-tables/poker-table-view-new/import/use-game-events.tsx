@@ -542,8 +542,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         ;(async () => {
           try {
-            await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId)
-            await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId)
+            await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId, theme.backCardType)
+            await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType)
           } catch (err) {
             onCatch(err)
           }
@@ -1021,7 +1021,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
 
         Promise.all([
-          blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId),
+          blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType),
           statusClean(false, false, true)
         ]).catch(onCatch)
       } else if (event === 'table-deal-cards-deal-cards') {
@@ -1038,8 +1038,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         ;(async () => {
           try {
-            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId)
-            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, setTableTabCards)
+            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId, theme.backCardType)
+            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, theme.frontCardType, setTableTabCards)
           } catch (err) {
             onCatch(err)
           }
