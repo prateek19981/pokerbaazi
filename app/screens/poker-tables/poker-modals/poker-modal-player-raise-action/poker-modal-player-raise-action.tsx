@@ -35,6 +35,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const [raiseValue, setRaiseValue] = useState(0)
     const [callAmount, setCallAmount] = useState(0)
 
+    const raiseRefValue = useRef(0)
     const step = useRef(0.2 * (gameState?.gameBigBlind || 1))
     const values = useRef({
       min: 0,
@@ -50,6 +51,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const updateRaiseValue = (value) => {
       setRaiseValue(table?.isTourney ? parseInt(value) : value)
+      raiseRefValue.current = table?.isTourney ? parseInt(value) : value
     }
 
     const setData = useRef((data) => {
@@ -121,7 +123,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onRaiseRequest = async () => {
-      const raiseAmount = validateRaiseValue(raiseValue)
+      // when we instantly press 'Raise' button after changing slider value,
+      // setState being asynchronous sometimes is not able to set the updated value and raises the previously set minimum value,
+      // so using useRef which is synchronous
+      const raiseAmount = validateRaiseValue(raiseRefValue.current)
       await table.c.gameRaiseAction(raiseAmount)
       hide()
     }
@@ -233,7 +238,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       returnKeyType={'done'}
                       inputContainerStyle={styles.InputUnderline}
                       containerStyle={styles.InputContainer}
-                      value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
+                      value={`${Math.ceil(raiseValue) >= values.max && values.max >= Math.floor(userBalance)
                         ? getStatusText()
                         : store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)}`}
                       inputStyle={styles.InputText}
