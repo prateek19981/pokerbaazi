@@ -396,7 +396,7 @@ const pokerTableViews = (self) => ({
   },
 
   get numberOfCards() {
-    return GameVariantsCards[self.gameType]
+    return GameVariantsCards[self.gameId]
   },
 
   get isTourney() {
