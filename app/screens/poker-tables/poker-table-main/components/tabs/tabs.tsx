@@ -87,6 +87,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const hideCards = useRef((index: number, duration = animationDuration) => {
+    if (!tabsInfo[index]) return
+
     Animated.timing(tabsInfo[index].cardsOpacity, {
       toValue: 0,
       duration,
@@ -96,6 +98,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const toggleTurnTimer = useRef((index: number, toValue: number, duration = animationDuration) => {
+    if (!tabsInfo[index]) return
     if (duration) {
       Animated.timing(
         tabsInfo[index].turnIndicatorOpacity,
@@ -212,30 +215,38 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   useEffect(() => {
-    const listener = ({ value }) => {
-      function limit(v) {
-        v = Math.max(v, 0)
-        v = Math.min(activeTabsCount.current - 1, v)
-        return v
-      }
+    let cache = []
+    function limit(v) {
+      v = Math.max(v, 0)
+      v = Math.min(activeTabsCount.current - 1, v)
+      return v
+    }
 
+    function compare(a1, a2) {
+      return a1.length === a2.length && a1.every((v, i) => v === a2[i])
+    }
+
+    const listener = ({ value }) => {
+      let result = []
       const progress = value % 1
       const start = 0.1
-      let result = []
 
       if (progress >= start && progress <= (1 - start)) {
         const tableOne = Math.floor(value)
         const tableTwo = Math.ceil(value)
-
         result.push(limit(tableOne))
         result.push(limit(tableTwo))
 
         result = uniq(result)
       } else {
-        result.push(limit(value))
+        const tableOne = Math.floor(value)
+        result.push(limit(tableOne))
       }
 
-      onActiveScreenChange(result)
+      if (!compare(cache, result)) {
+        cache = result
+        onActiveScreenChange(result)
+      }
     }
 
     const animatedListenerId = position.addListener(listener)

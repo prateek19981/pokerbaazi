@@ -68,6 +68,7 @@ export interface PlayerProps {
     fireRimRef: { current: CustomImageRef | null }
   }
   isZoom: boolean
+  onLongPressHandler: () => void
 }
 
 export interface BlockPlayerProps {

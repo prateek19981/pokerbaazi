@@ -180,8 +180,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useFocusEffect(
     useCallback(() => {
+      store.PokerTables.setOpenTablesInProgress(true)
+
       requestAnimationFrame(async () => {
         store.AudioPlayerStore.setForcePause(true)
+
         const openTableIds = props?.route?.params?.openTableIds || []
         Logger.log(
           `${Date.now()}, 'PokerTableMain - OPENING TABLES, roomIds:  ${openTableIds
@@ -198,6 +201,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
           }
         }
+        store.PokerTables.setOpenTablesInProgress(false)
       })
 
       return () => {
@@ -213,7 +217,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     } else {
       navigation.navigate('HomeNavigator')
     }
-  }, [store.PokerTables.openTables.length])
+  }, [
+    store.PokerTables.isReady,
+    store.PokerTables.openTables.length,
+    store.PokerTables.isJoiningSimilarTable,
+    store.PokerTables.activeTable,
+    store.PokerTables.openTablesInProgress
+  ])
 
   useEffect(() => {
     Logger.log(`PokerTableMain - MOUNT`)
@@ -304,7 +314,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const tables = useMemo(() => {
-    return !store.PokerTables.openTables.length ? (
+    return !store.PokerTables.openTables.length && !store.PokerTables.openTablesInProgress ? (
       <TableStub />
     ) : (
       <CustomTabView
@@ -323,7 +333,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       />
     )
 
-  }, [store.PokerTables.openTables.length])
+  }, [store.PokerTables.openTables.length, store.PokerTables.openTablesInProgress])
 
   return (
     <View style={styles.Container}>

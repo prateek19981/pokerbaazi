@@ -10,6 +10,7 @@ import { makeStyles } from './options.styles'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { Icon, useTheme } from '@theme'
 import { LOBBY_ID, SnackbarStatus } from '@constants'
+import { config } from '@config'
 
 export const Options = observer(() => {
   const store = useStores()
@@ -20,7 +21,7 @@ export const Options = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig } = store.AppStaticConfigStore
   const { isM0M3User, isBottom } = store.AppStateStore
 
   Logger.logsEnabled = logsEnabled
@@ -57,6 +58,17 @@ export const Options = observer(() => {
       : store?.AppStateStore?.setAppSessionCount(0)
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }).current
+
+  const toggleUAT = () => {
+    if (uatConfig.uatEnabled) {
+      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
+      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_QA
+    } else {
+      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
+      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+    }
+    store.AppStaticConfigStore.toggleUAT()
+  }
 
   const onPressToggleTabs = () => {
     store.AppStateStore.toggleTabType()
@@ -135,6 +147,12 @@ export const Options = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>New Poker Animations</CustomText>
           <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={toggleUAT}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Enable UAT</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={uatConfig.uatEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressToggleTabs}>

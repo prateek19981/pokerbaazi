@@ -260,6 +260,10 @@ const pokerTableMainActions = (self) => ({
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
 
+  setOpenTablesInProgress: (value: boolean) => {
+    if (self.openTablesInProgress !== value) self.openTablesInProgress = value
+  },
+
   setLoadUserTables: (value: boolean) => {
     if (self.loadUserTables !== value) self.loadUserTables = value
   },
@@ -415,6 +419,15 @@ const pokerTableMainViews = (self) => ({
       return '0'
     }
   },
+
+  formatBalance() {
+    const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
+    if (settingOptions) {
+      const SETTINGS = self.activeTable?.isTourney ? SETTINGS_OPTIONS.showStackInBBTourney : SETTINGS_OPTIONS.showStackInBBCashGame
+      settingOptions[SETTINGS].isSelected = !settingOptions[SETTINGS].isSelected
+      self.saveTableSwitchSettings(settingOptions)
+    }
+  },
 })
 
 const pokerTableMainProps = {
@@ -427,6 +440,8 @@ const pokerTableMainInstances = () => ({
   isFocused: false,
   loadUserTables: false,
   selectedEmojiSectionId: '0',
+
+  openTablesInProgress: false,
 
   zoomLobbyName: '',
   zoomLobbyAddress: '',
@@ -580,7 +595,7 @@ const newServerTableMainActions = (self) => ({
   }),
 
   leaveZoomLobby: flow(function* () {
-    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress].sfs.getRoomByName(self.zoomLobbyName)
+    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress]?.sfs.getRoomByName(self.zoomLobbyName)
     if (roomJoined) {
       yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
     }

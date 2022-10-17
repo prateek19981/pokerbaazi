@@ -15,7 +15,7 @@ function processUserOpenTableList(this: LobbyConnector, response: any) {
         lobbyId: this.parseInt(table.lobbyId),
         gameType: this.parseInt(table.gameType),
         serverUrl: this.parseString(table.serverURL),
-        numberOfSeats: this.parseInt(table.maxPlayers)
+        numberOfSeats: this.parseInt(table.maxPlayers),
       })
     })
   }
