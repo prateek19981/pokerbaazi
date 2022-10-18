@@ -84,6 +84,7 @@ target 'PokerBaazi' do
   pod 'FirebaseCore', :modular_headers => true
   pod 'FirebaseCoreInternal', :modular_headers => true
   pod 'GoogleUtilities', :modular_headers => true
+  pod 'PayUIndia-CheckoutPro'
 
   dynamic_frameworks = ['TrueSDK','SSZipArchive'] # <- swift libraries names
 

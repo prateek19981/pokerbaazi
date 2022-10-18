@@ -178,6 +178,11 @@ android {
 
   compileSdkVersion rootProject.ext.compileSdkVersion
 
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+
   defaultConfig {
     applicationId 'com.baazigames'
     minSdkVersion rootProject.ext.minSdkVersion
@@ -676,6 +681,8 @@ dependencies {
   // Required for Xiomi Push notifications
   implementation 'com.clevertap.android:clevertap-xiaomi-sdk:1.5.0'
   implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
+  // Required for PayU payment gateway
+  implementation 'in.payu:payu-checkout-pro:1.8.2'
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!
