@@ -1,5 +1,5 @@
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
-import { ViewStyle, StyleProp, TextInput } from 'react-native'
+import { ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle, useAnimatedProps } from 'react-native-reanimated'
 import { Device, images, isNumber } from '@utils'
 import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
@@ -8,7 +8,6 @@ import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from '
 import { TOGGLE, RANDOM, animateTiming, AnimationConfig } from '../common/common'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
-import { CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 export interface BlockBankWinRef {
@@ -21,6 +20,8 @@ export interface BlockBankWinProps {
   bank: StaticPoint,
   collectProgress: SharedValue<number>,
 }
+
+const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardRef((props, ref) => {
   const { bank, collectProgress } = props
@@ -288,12 +289,10 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   }))
 
   return (
-    <CustomTouchableOpacity onPress={store.PokerTables.formatBalance} activeOpacity={1}>
-      <Animated.View style={[styles.Container, containerStyle, style]}>
-        <AnimatedTextInput animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
-        <ReanimatedFastImage /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
-      </Animated.View>
-    </CustomTouchableOpacity>
+    <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={store.PokerTables.formatBalance}>
+      <AnimatedTextInput animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
+      <ReanimatedFastImage /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
+    </AnimatedPress>
   )
 })
 
