@@ -106,7 +106,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       point.points.seatShiftTimeline,
       point.points.spreadingTimeline,
     )
-    const scaleValue = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
+    const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
 
     return {
       transform: [
@@ -208,7 +208,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       const delay = DURATION.WINNER_BUMP_DELAY
 
       scaleProgress.value = 0
-      await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.bounce })
+      await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.linear })
     },
 
     updateBorder: async (color?: string, animate = true) => {
