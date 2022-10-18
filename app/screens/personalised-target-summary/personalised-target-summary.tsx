@@ -131,8 +131,8 @@ export const PersonalisedTargetSummary: React.FunctionComponent<TargetSummaryScr
   const getTargetSummaryData = async (isRefreshing = false) => {
     const setLoader = isRefreshing ? setRefreshing : setLoading
     setLoader(true)
-    await store.PersonalisedTargetStore.fetchRecentClaims(false, true)
     await store.PersonalisedTargetStore.fetchUserTargetSummary()
+    await store.PersonalisedTargetStore.fetchRecentClaims(false, true)
     setLoader(false)
   }
 

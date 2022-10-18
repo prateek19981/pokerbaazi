@@ -20,8 +20,24 @@ export const handleNotification = (remoteMessage, store) => {
     try {
       if (data?.redirectionType) {
         redirectionData.redirectionType = data.redirectionType
+        const redirectionParams = data.redirectionParams
+        if (redirectionParams) {
 
-        redirectionData.redirectionParams = data.redirectionParams ? JSON.parse(data.redirectionParams) : null
+          if (typeof redirectionParams === 'string') {
+            redirectionData.redirectionParams = JSON.parse(redirectionParams)
+          } else {
+            redirectionData.redirectionParams = redirectionParams
+          }
+
+          const extraParams = redirectionData.redirectionParams.extraParams
+          if (extraParams) {
+            if (typeof extraParams === 'string') {
+              redirectionData.redirectionParams.extraParams = JSON.parse(extraParams)
+            } else {
+              redirectionData.redirectionParams.extraParams = extraParams
+            }
+          }
+        }
       }
     } catch (error) {
       Logger.log('Invalid notification data - ', data.redirectionParams)
