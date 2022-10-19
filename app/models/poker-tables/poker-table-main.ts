@@ -416,7 +416,7 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel))),
+  activeTable: types.maybeNull(types.late(() => types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel)))),
   openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel)),
 }
 
