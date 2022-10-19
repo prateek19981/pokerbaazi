@@ -1002,7 +1002,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         blocks.userChips?.current?.betChips(shouldAnimate, userChips).catch(onCatch)
       } else if (event === 'table-move-chips-win-chips') {
-        play('chipDistribution').then(() => {});
         (async () => {
           try {
             await blocks.bankChips?.current?.isWait()
@@ -1011,6 +1010,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
               Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
             ])
+            await play('chipDistribution')
           } catch (err) {
             onCatch(err)
           }
