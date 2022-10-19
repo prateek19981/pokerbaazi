@@ -25,7 +25,8 @@ export class GetExpiredTargets implements BaseApiHandler {
             targetId: target.target_id,
             expireOn: target.expire_on,
             totalCoinsEarned: target.total_coins_earned,
-            totalClaimedPrizeAmount: target.total_claimed_prize_amount
+            totalClaimedPrizeAmount: target.total_claimed_prize_amount,
+            targetName: target.target_name
           }
         }),
         totalRecords: response.data.total_records

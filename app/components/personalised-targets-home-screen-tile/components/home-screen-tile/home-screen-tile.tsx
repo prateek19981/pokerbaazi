@@ -25,11 +25,12 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
   const store = useStores()
 
   const { targetData } = props
-  const { expireOn, activeMilestone, totalEligibleCoins, targetId } = targetData || {}
+  const { expireOn, activeMilestone, totalEligibleCoins, targetId, targetName } = targetData || {}
 
   const navigateToRoute = () => {
     trackEventCleverTap(TRACK_EVENTS.TARGET_HOME_TILE_CLICKED, store.AuthStore, {
-      targetId: targetId || ''
+      targetId: targetId || '',
+      targetName: targetName || ''
     })
     navigation.navigate('PersonalisedTargetDetails', { targetId })
   }
