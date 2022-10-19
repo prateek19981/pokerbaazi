@@ -38,7 +38,7 @@ const prizeImages = {
   tournament: 'image_prize_ticket_icon',
 }
 
-const getPrizeString = (prize, showFullTitle) => {
+export const getPrizeString = (prize, showFullTitle) => {
   const { type, value } = prize
   if (type === 'tournament') {
     return (showFullTitle ? prizeLabelsFull.tournament : '') + prize.tournamentName

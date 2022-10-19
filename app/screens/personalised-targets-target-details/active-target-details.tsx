@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedNumber, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, IconAvatar } from '@components'
+import { AnimatedNumber, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, getPrizeString, IconAvatar } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, ScrollView, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -29,7 +29,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
   const { avatarImage } = store.AuthStore
 
   const { targetDetails = {} } = store.PersonalisedTargetStore
-  const { milestones, toDate = '', totalCoinsConsumed = 0, totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0 } = targetDetails
+  const { milestones, toDate = '', totalCoinsConsumed = 0, totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0, targetName } = targetDetails
 
   const eligibleCoins = totalCoinsEarned - totalCoinsConsumed >= 0 ? totalCoinsEarned - totalCoinsConsumed : 0
 
@@ -43,7 +43,8 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
 
   const onCoinsLedgerPress = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.COIN_LEDGER_CLICKED, store.AuthStore, {
-      targetId: targetId || ''
+      targetId: targetId || '',
+      targetName: targetName || ''
     })
     navigation.navigate('PersonalisedTargetCoinsLedger', { targetId })
   }).current
@@ -52,7 +53,10 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
     setClaimInProgress(true)
     trackEventCleverTap(TRACK_EVENTS.TARGET_MILESTONE_CLAIM_CONFIRM_CLICKED, store.AuthStore, {
       targetId: targetId || '',
-      milestoneId: milestoneToClaim.milestoneId
+      milestoneId: milestoneToClaim.milestoneId,
+      targetName: targetName || '',
+      prize1: milestoneToClaim.prizes[0] ? getPrizeString(milestoneToClaim.prizes[0], false) : '',
+      prize2: milestoneToClaim.prizes[1] ? getPrizeString(milestoneToClaim.prizes[1], false) : '',
     })
     await store.PersonalisedTargetStore.claimTargetMilestone(milestoneToClaim.milestoneId, targetId)
     setClaimInProgress(false)
@@ -62,7 +66,10 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
   }
 
   const onEligibilityCriteriaPress = useRef(() => {
-    trackEventCleverTap(TRACK_EVENTS.ELIGIBILITY_CRITERIA_CLICKED, store.AuthStore, { targetId: targetId || '' })
+    trackEventCleverTap(TRACK_EVENTS.ELIGIBILITY_CRITERIA_CLICKED, store.AuthStore, {
+      targetId: targetId || '',
+      targetName: targetName || ''
+    })
     setEligibilityCriteriaVisible(true)
   }).current
 
@@ -71,7 +78,10 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
   const onClaimMilestonePrizePress = useRef((milestone) => {
     trackEventCleverTap(TRACK_EVENTS.CLAIM_MILESTONE_CLICKED, store.AuthStore, {
       targetId: targetId || '',
-      milestoneId: milestone.milestoneId || ''
+      milestoneId: milestone.milestoneId || '',
+      targetName: targetName || '',
+      prize1: milestone.prizes[0] ? getPrizeString(milestone.prizes[0], false) : '',
+      prize2: milestone.prizes[1] ? getPrizeString(milestone.prizes[1], false) : '',
     })
     setMilestoneToClaim(milestone)
     setTargetClaimModalVisible(true)
@@ -80,7 +90,10 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
   const onTargetClaimModalClose = useCallback(() => {
     trackEventCleverTap(TRACK_EVENTS.TARGET_MILESTONE_CLAIM_CANCEL_CLICKED, store.AuthStore, {
       targetId: targetId || '',
-      milestoneId: milestoneToClaim.milestoneId
+      milestoneId: milestoneToClaim.milestoneId,
+      targetName: targetName || '',
+      prize1: milestoneToClaim.prizes[0] ? getPrizeString(milestoneToClaim.prizes[0], false) : '',
+      prize2: milestoneToClaim.prizes[1] ? getPrizeString(milestoneToClaim.prizes[1], false) : '',
     })
     setTargetClaimModalVisible(false)
   }, [milestoneToClaim, targetId])
