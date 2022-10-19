@@ -255,7 +255,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
             await Promise.all([
               blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
-              blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo),
+              blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
               blocks.userChips?.current?.betChips(true, userChips),
             ])
           }
@@ -581,7 +581,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           // blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId),
           blocks.openCards?.current?.open(false, openCards, theme.frontCardType, theme.backCardType),
           blocks.bankChips?.current?.updateTotalPotAmount(false, totalPotAmount, hideTotalPot),
-          blocks.bankChips?.current?.updatePotsAmounts(false, { pots, potsRit }),
+          blocks.bankChips?.current?.updatePotsAmounts(false, { pots, potsRit }, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
           blocks.userChips?.current?.betChips(false, userChips),
         ]).catch(onCatch)
 
@@ -776,7 +776,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
           return { ...user, stake }
         })
-
         // blocks.player?.current?.init(null, seats, gameState.userNotes)
         Promise.all(
           seats.map(user => {
@@ -793,8 +792,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               statusUpdate(false, user.seatId, user.state),
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
-          }).catch(onCatch)
-        )
+          })
+        ).catch(onCatch)
       } else if (event === 'table-player-init-clear') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
         // console.log('===== table-player-init-clear / SHIFT-SEATS: ')
