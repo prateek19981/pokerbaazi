@@ -31,6 +31,7 @@ import {
   ActiveTableLogs,
 } from '../../poker-modals'
 import { ZoomModalBuyIn } from '../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { useStores } from '@models'
 
 interface Blocks {
   show: (...args) => void
@@ -39,6 +40,8 @@ interface Blocks {
 }
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
+
+  const store = useStores()
 
   const modals = {
     playerAction: useRef<Blocks>(null),
@@ -111,7 +114,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.tourneyMessageModal && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter ref={modals.handStrengthMeter}/>}
       {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
-      {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && <ActiveTableLogs ref={modals.activeTableLogs}/>}
+      {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.AppStaticConfigStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>}
     </>
   ), [])
 

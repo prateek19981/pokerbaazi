@@ -21,7 +21,7 @@ export const Options = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled } = store.AppStaticConfigStore
   const { isM0M3User, isBottom } = store.AppStateStore
 
   Logger.logsEnabled = logsEnabled
@@ -183,6 +183,12 @@ export const Options = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Enable All-in/Fold</CustomText>
           <Switch style={styles.MenuItemSwitch} value={allinOrFoldGameConfig.allinOrFoldGameEnabled} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleTableLogsEnabled}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Enable Table Logs</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={tableLogsEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBiometrics}>
