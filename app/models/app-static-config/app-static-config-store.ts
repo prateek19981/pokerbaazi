@@ -136,7 +136,7 @@ export const AppStaticConfigModel = types
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     newBlocksEnabled: types.optional(types.boolean, true),
     tableLogsEnabled: types.optional(types.boolean, false),
-    optionsOpen: types.optional(types.boolean, false),
+    optionsOpen: types.optional(types.boolean, true),
     logsEnabled: types.optional(types.boolean, false),
     drawerStatus: types.optional(types.string, 'closed'),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
