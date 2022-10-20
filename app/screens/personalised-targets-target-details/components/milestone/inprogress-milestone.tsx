@@ -18,7 +18,7 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
   const { milestoneData = {}, eligibleCoins = 0 } = props
   const { coins = 0, milestoneId, prizes = [] } = milestoneData
 
-  const progress = eligibleCoins < coins ? (100 * eligibleCoins) / coins : 100
+  const progress = eligibleCoins < coins ? Math.min((100 * eligibleCoins) / coins, 99.99) : 100
   const leftCoinsToEarn = Math.max(coins - eligibleCoins, 0)
 
   return (
@@ -40,10 +40,12 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
         <View style={styles.ProgressContainer}>
           <PersonalisedTargetsProgressBar progressPercentage={progress} />
           <View style={styles.ProgressContentContainer}>
-            <CustomText style={styles.EarnText}>{`${fixedToDecimal(progress, 2, true)}% completed. Earn`}</CustomText>
-            <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
-            <CustomText style={styles.InProgressMoreCoinText}>
-              {`${convertNumberToCommasKLC(fixedToDecimal(leftCoinsToEarn, 2, true))} more coins to win prize.`}
+            <CustomText style={styles.EarnText}>
+              {`${fixedToDecimal(progress, 2, true)}% completed. Earn ` }
+              <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+              <CustomText style={styles.InProgressMoreCoinText}>
+                {` ${convertNumberToCommasKLC(fixedToDecimal(leftCoinsToEarn, 2, true))} more coins to win prize.`}
+              </CustomText>
             </CustomText>
           </View>
         </View>

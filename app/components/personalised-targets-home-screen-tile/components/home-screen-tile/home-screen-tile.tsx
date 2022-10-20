@@ -38,11 +38,13 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
 
     const expireTime = getCountDownTime(expireOn)
     const targetExpiry = expireTime.includes('s') ? '1m' : expireTime
-    const progressPercentage = 100 * (totalEligibleCoins / activeMilestone.coins)
+    const progressPercentage = totalEligibleCoins < activeMilestone.coins
+      ? Math.max(Math.min(100 * (totalEligibleCoins / activeMilestone.coins), 99.99), 0)
+      : 100
     const coinsLeftToEarn = activeMilestone.coins - totalEligibleCoins
 
     return [
-      fixedToDecimal(Math.min(Math.max(progressPercentage, 0), 100), 2, true),
+      fixedToDecimal(progressPercentage, 2, true),
       Math.max(coinsLeftToEarn, 0),
       targetExpiry
     ]

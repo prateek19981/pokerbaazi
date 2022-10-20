@@ -32,13 +32,13 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
       tempCoinsLeftToEarn = coins - eligibleCoins
     }
     return [
-      tempMilestoneProgress < 100 ? tempMilestoneProgress : 100,
+      tempMilestoneProgress < 100 ? Math.min(tempMilestoneProgress, 99.99) : 100,
       nextMilestoneData,
       tempCoinsLeftToEarn
     ]
   }, [targetData])
 
-  const TartgetPrizeList = () => (
+  const TargetPrizeList = () => (
     <>
       {nextMilestoneData?.prizes?.map((prize, index) => (
         <PersonalisedTargetsPrizeItem
@@ -71,7 +71,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             <CustomText style={styles.EarnWinText}>{translate('personalisedTarget.earnAndWin')}</CustomText>
             <Icon name={'more-arrow'} size={10} color={colors.palette.white} style={styles.ArrowIcon} />
           </View>
-          <TartgetPrizeList />
+          <TargetPrizeList />
         </CustomImageBackground>
       </View>
       <View style={styles.FooterContainer}>
@@ -87,7 +87,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
           <View style={styles.ProgressContainer}>
             <PersonalisedTargetsProgressBar progressPercentage={milestoneProgress} progressBackgroundColor={colors.palette.blue385} />
             <View style={styles.ProgressContentContainer}>
-              <CustomText style={styles.EarnText}>{`${fixedToDecimal(milestoneProgress, 0, true)}% completed.`}</CustomText>
+              <CustomText style={styles.EarnText}>{`${fixedToDecimal(milestoneProgress, 2, true)}% completed.`}</CustomText>
               {milestoneProgress < 100 ? (
                 <View style={styles.MilestoneProgressContainer}>
                   <CustomText style={styles.EarnText}>Earn</CustomText>

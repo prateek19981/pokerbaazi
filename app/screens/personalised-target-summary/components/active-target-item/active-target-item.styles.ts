@@ -6,9 +6,10 @@ export const styles = StyleSheet.create({
   ProgressContainer: {
     marginTop: 6,
     alignSelf: 'center',
-    marginHorizontal: 20,
+    paddingHorizontal: 20,
     position: 'absolute',
     bottom: 9,
+    width: '100%'
   },
   ProgressContentContainer: {
     marginTop: 8,
