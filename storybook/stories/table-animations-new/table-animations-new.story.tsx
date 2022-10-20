@@ -871,7 +871,7 @@ export const NewTableAnimationStory = () => {
     // }
 
     const update = () => {
-      blocks.players.current.getByIndex(0).getSeat().setType(RANDOM)
+      blocks.players.current.getByIndex(0).getSeat().setType(true, RANDOM)
     }
 
     const hide = (animation) => {
@@ -888,15 +888,15 @@ export const NewTableAnimationStory = () => {
 
     const show = (animation) => {
       blocks.players.current.getAll().forEach(async (player) => {
-        await player.getSeat().setVisibility(false)
-        await player.setVisibility(true)
+        await player.getSeat().setVisibility(true, false)
+        await player.setVisibility(true, true)
       })
     }
 
     const playerRandom = () => {
       blocks.players.current.getAll().forEach((player) => {
-        player.setAvatar(RANDOM)
-        player.getBountyChip().show(random(10, 1000), true)
+        player.setAvatar(true, RANDOM)
+        player.getBountyChip().show(true, random(10, 1000), true)
         player.setUsername(`User-${Math.round(Math.random() * 25)}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
@@ -905,6 +905,18 @@ export const NewTableAnimationStory = () => {
     const userReset = (animation) => {
       blocks.players.current.getAll().forEach((player) => {
         player.setVisibility(false, false)
+      })
+    }
+
+    const bump = (animation) => {
+      blocks.players.current.getAll().forEach((player) => {
+        player.bump(true)
+      })
+    }
+
+    const flip = (animation) => {
+      blocks.players.current.getAll().forEach((player) => {
+        player.flip(true)
       })
     }
 
@@ -935,6 +947,22 @@ export const NewTableAnimationStory = () => {
          <Button
             title="Random Type"
             onPress={update}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="bump"
+            onPress={() => bump(true)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="flip"
+            onPress={() => flip(true)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1364,13 +1392,13 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <PlayerUseCase/>
             <TimingUseCase/>
             <OpenCardsUseCase/>
             <BankUseCase/>
             <DealCardsUseCase/>
             <ResetUseCase/>
             <ChipsUseCase/>
-            <PlayerUseCase/>
             <StatusesUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerHandStrengthUseCase/>

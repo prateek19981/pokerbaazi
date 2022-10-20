@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useCallback, useImperativeHandle, ForwardedRef, Ref } from 'react'
-import { StyleProp, TextInput, ViewStyle, View, Pressable } from 'react-native'
+import { StyleProp, TextInput, ViewStyle, Pressable } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -43,6 +43,7 @@ export interface BlockPlayerRef {
   getVisibility?: () => boolean
   setVisibility?: (animate: boolean, value: boolean) => Promise<void>
   bump: (animate?: boolean) => Promise<void>
+  flip: (animate?: boolean) => Promise<void>
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
   getBountyChip(): BountyChipsRef
@@ -79,6 +80,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const store = useStores()
 
   const imageSource = images[getAvatarIcon()]
+  const flareSource = images['image_sun_flare']
+  const dividerSource = images['image_divider']
+
   const imageRef = useRef(null)
 
   const seatRef = useRef<SeatButtonRef>(null)
@@ -89,9 +93,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const balanceValue = useSharedValue(`${balance}`)
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
   const scaleProgress = useSharedValue(0)
+  const flipProgress = useSharedValue(0)
 
-  const badgeValue = useSharedValue(0)
-  const badgeColor = useSharedValue(colors.palette.lighterGrey)
+  const badgeColor = useSharedValue(colors.palette.grey70)
 
   const avatarValueRef = useRef<number>(avatar)
 
@@ -128,6 +132,16 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     }
   })
 
+  const avatarStyle = useAnimatedStyle(() => {
+    const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0])
+    return {
+      transform: [
+        { rotateY: `${rotate}deg` },
+        { perspective: 1000 }
+      ],
+    }
+  })
+
   const usernameProps = useAnimatedProps(() => {
     return {
       text: `${usernameValue.value}`
@@ -142,7 +156,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   const badgeStyle = useAnimatedStyle(() => {
     return {
-      opacity: badgeValue.value,
       borderColor: badgeColor.value,
     }
   })
@@ -178,12 +191,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setAvatar: (avatarId: number) => {
-      // if (avatar === RANDOM) {
-      //   const allAvatars = ALL_AVATARS.filter(item => item !== avatarValueRef.current)
-      //   avatar = allAvatars[Math.round(Math.random() * (allAvatars.length - 1))] as AvatarType
-      // }
-      // const avatarId = `0${avatar}`.slice(-2)
-
       if (imageRef.current && (avatarId !== avatarValueRef.current)) {
 
         const source = images[getAvatarIcon(avatarId, store)]
@@ -211,9 +218,16 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.linear })
     },
 
+    flip: async (animate = true): Promise<void> => {
+      const duration = 250
+
+      flipProgress.value = 0
+
+      await animateTiming(flipProgress, 1, animate && { duration, easing: Easing.linear })
+    },
+
     updateBorder: async (color?: string, animate = true) => {
-      badgeColor.value = color || colors.palette.lighterGrey
-      await animateTiming(badgeValue, color ? 1 : 0, animate && { duration: color ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+      badgeColor.value = color || colors.palette.grey70
     },
 
     getSeat: () => seatRef.current,
@@ -225,7 +239,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   }))
 
   const onPressHandler = useCallback(() => {
-    console.log('here', seatIndex)
     onPress && onPress(seatIndex)
   }, [onPress, seatIndex])
 
@@ -234,13 +247,15 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
         <SeatButton duration={DURATION} ref={seatRef} />
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
-          <CustomFastImage style={styles.Background} source={background} resizeMode={'contain'} />
-          <View style={styles.Avatar}>
+          <Animated.View style={[styles.Avatar, avatarStyle]}>
+            <CustomFastImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
             <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
-          </View>
-          <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>
-          <AnimatedTextInput animatedProps={balanceProps} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null}/>
-          <Animated.View pointerEvents={'none'} style={[styles.Badge, badgeStyle]}/>
+          </Animated.View >
+          <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>
+            <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>
+            <CustomFastImage source={dividerSource} style={styles.Divider} />
+            <AnimatedTextInput animatedProps={balanceProps} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null}/>
+          </Animated.View>
         </Animated.View>
       </AnimatedPress>
       <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION}>

@@ -672,24 +672,31 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           play('playerTurn').then(() => {})
         }
 
-        blocks.timing?.current?.getByIndex().show
-        (
-          shouldAnimate,
-          params.spinnerInfo.turnSeatId,
-          params.spinnerInfo.timerTime * 1000,
-          selfTimer && function(currentTime) {
+        (async () => {
+          try {
+            await blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId).flip(shouldAnimate)
+            await blocks.timing?.current?.getByIndex().show
+            (
+              shouldAnimate,
+              params.spinnerInfo.turnSeatId,
+              params.spinnerInfo.timerTime * 1000,
+              selfTimer && function(currentTime) {
 
-            if (currentTime === 5)
-              play('timeEnding', true).then(() => {})
+                if (currentTime === 5)
+                  play('timeEnding', true).then(() => {})
 
-            if (sharedComponents.tabs.current)
-              sharedComponents.tabs?.current?.setTabTimer(table.tableIndex, currentTime)
+                if (sharedComponents.tabs.current)
+                  sharedComponents.tabs?.current?.setTabTimer(table.tableIndex, currentTime)
 
-            if (params.isExtraTimer)
-              blocks.timeExtra?.current?.tick(currentTime)
+                if (params.isExtraTimer)
+                  blocks.timeExtra?.current?.tick(currentTime)
 
+              }
+            )
+          } catch (err) {
+            onCatch(err)
           }
-        ).catch(onCatch)
+        })()
 
       } else if (event === 'table-spinner-timing-hide') {
         blocks.timing?.current?.getByIndex().hide().catch(onCatch)

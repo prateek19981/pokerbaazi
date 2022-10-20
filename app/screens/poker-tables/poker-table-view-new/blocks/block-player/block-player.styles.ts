@@ -24,28 +24,31 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  Background: {
+  Avatar: {
+    position: 'absolute',
+    overflow: 'hidden',
+    zIndex: Z_INDEX_BLOCKS.PLAYER,
+    width: PLAYER_WIDTH,
+    height: PLAYER_WIDTH,
+    transform: [{ translateY: PLAYER_WIDTH * 0.0125 }],
+    backgroundColor: colors.palette.black1A,
+    borderRadius: PLAYER_WIDTH / 2,
+  },
+
+  Flare: {
     position: 'absolute',
     width: PLAYER_WIDTH,
-    height: PLAYER_HEIGHT,
+    height: PLAYER_WIDTH,
   },
 
   Backer: {
+    marginHorizontal: PLAYER_WIDTH * 0.0375,
+    marginTop: PLAYER_WIDTH * 0.0125,
     width: PLAYER_WIDTH * 0.925,
     height: PLAYER_WIDTH * 0.925,
   },
 
-  Avatar: {
-    position: 'absolute',
-    overflow: 'hidden',
-    width: PLAYER_WIDTH * 0.925,
-    height: PLAYER_WIDTH * 0.88,
-    transform: [{ translateY: PLAYER_WIDTH * 0.0125 }],
-  },
-
   Username: {
-    position: 'absolute',
-    transform: [{ translateY: PLAYER_WIDTH * 0.68 }],
     marginHorizontal: 3 * Device.tableScale,
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -59,8 +62,6 @@ export const styles = StyleSheet.create({
   },
 
   Balance: {
-    position: 'absolute',
-    transform: [{ translateY: PLAYER_WIDTH * 0.978 }],
     color: colors.palette.yellow0B,
     fontFamily: fonts.regular,
     fontSize: 12 * Device.tableScale,
@@ -73,9 +74,10 @@ export const styles = StyleSheet.create({
   },
 
   Badge: {
+    zIndex: Z_INDEX_BLOCKS.PLAYER,
     position: 'absolute',
     top: PLAYER_WIDTH * 0.90,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.black1,
     height: 34 * Device.tableScale,
     width: PLAYER_WIDTH,
     borderRadius: 3 * Device.tableScale,
@@ -83,6 +85,11 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.grey70,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  Divider: {
+    height: 2 * Device.tableScale,
+    width: '80%',
   },
 
 })
