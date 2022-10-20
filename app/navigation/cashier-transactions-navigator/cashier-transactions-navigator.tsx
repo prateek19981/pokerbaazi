@@ -22,7 +22,6 @@ const tabs: TabType[] = [
   { name: 'Bonus', transactionType: 'BONUS' },
   { name: 'Rewards', transactionType: 'REWARDS' },
   { name: 'Tournament Figures', transactionType: 'TOURNEY_WIN_REFUND' },
-  { name: 'RCC', transactionType: 'RCC' }
 ]
 
 export interface CashierTransactionsTopNavigatorProps {
