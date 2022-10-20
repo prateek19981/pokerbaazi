@@ -8,7 +8,7 @@ import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranc
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTapNativeDisplayService, Sentry } from '@services'
+import { CleverTapNativeDisplayService, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
 
@@ -227,10 +227,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       if (store.AppStateStore.showHowToPlayPokerModal) {
         navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
       }
+
+      setLoaded(true)
+
       const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
       store.AppConfigStore.updateUserSegment(response?.custom_kv?.USER_SEGMENT_ID)
 
-      setLoaded(true)
+      const deviceTokenData = await getFirebaseNotificationToken()
+      store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
+
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
