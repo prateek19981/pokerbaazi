@@ -1,12 +1,11 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, PersonalisedTargetsPrizeItem } from '@components'
+import { CustomImage, CustomText, PersonalisedTargetsPrizeItem, PersonalisedTargetsProgressBar } from '@components'
 import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { translate } from '@translate'
 
 import { getMilestoneSvg } from './get-milestone'
-import { ProgressBar } from '../../../../components/personalised-targets-progress-bar'
 
 import { styles } from './milestone.styles'
 
@@ -19,8 +18,8 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
   const { milestoneData = {}, eligibleCoins = 0 } = props
   const { coins = 0, milestoneId, prizes = [] } = milestoneData
 
-  const progress = eligibleCoins < coins ? (100 * eligibleCoins) / coins : 100
-  const leftCoinsToEarn = coins - eligibleCoins
+  const progress = eligibleCoins < coins ? Math.min((100 * eligibleCoins) / coins, 99.99) : 100
+  const leftCoinsToEarn = Math.max(coins - eligibleCoins, 0)
 
   return (
     <View style={styles.InProgressContainer}>
@@ -39,12 +38,14 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
             imageStyle={styles.MoneyIcon}/>
         ))}
         <View style={styles.ProgressContainer}>
-          <ProgressBar progressPercentage={progress} />
+          <PersonalisedTargetsProgressBar progressPercentage={progress} />
           <View style={styles.ProgressContentContainer}>
-            <CustomText style={styles.EarnText}>{`${fixedToDecimal(progress, 2, true)}% completed. Earn`}</CustomText>
-            <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
-            <CustomText style={styles.InProgressMoreCoinText}>
-              {`${convertNumberToCommasKLC(fixedToDecimal(leftCoinsToEarn, 2, true))} more coins to win prize.`}
+            <CustomText style={styles.EarnText}>
+              {`${fixedToDecimal(progress, 2, true)}% completed. Earn ` }
+              <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+              <CustomText style={styles.InProgressMoreCoinText}>
+                {` ${convertNumberToCommasKLC(fixedToDecimal(leftCoinsToEarn, 2, true))} more coins to win prize.`}
+              </CustomText>
             </CustomText>
           </View>
         </View>

@@ -112,7 +112,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 190,
   },
   ProgressContainer: {
-    marginLeft: 26,
+    marginHorizontal: 26,
   },
   ProgressContentContainer: {
     marginTop: 8,

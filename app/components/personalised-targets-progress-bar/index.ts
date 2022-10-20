@@ -1,1 +1,1 @@
-export * from './progress-bar'
+export * from './personalised-targets-progress-bar'
