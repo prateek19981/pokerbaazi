@@ -80,7 +80,7 @@ async function updateAndroidBuildVersionCode(newVersion) {
 
   const versionNameString = await execCommand(`grep -n "project.hasProperty('versionName') ? versionName"  ${buildGradleFile}`)
   const currentVersionName = versionNameString.split(':').reverse()[0].trim()
-  await execCommand(`sed -i '' -e 's/${currentVersionName}/'${newVersion}'/g' ${buildGradleFile}`)
+  await execCommand(`sed -i '' -e 's/${currentVersionName}/"${newVersion}"/g' ${buildGradleFile}`)
 }
 
 function welcomeUser() {

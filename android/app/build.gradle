@@ -162,7 +162,7 @@ def getVersionCode = { ->
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : 2.2.445
+  return project.hasProperty('versionName') ? versionName : "2.2.445"
 }
 
 def isNewArchitectureEnabled() {
