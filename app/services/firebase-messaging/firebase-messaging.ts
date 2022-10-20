@@ -28,7 +28,11 @@ export const getFirebaseNotificationToken = async (onTokenRefresh?: TokenRefresh
 
         Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
       })
-      return token
+
+      const user: any = await getFirebaseUser()
+      const firebaseIdToken = await user.getIdToken()
+
+      return { deviceToken: token, firebaseToken: firebaseIdToken }
     }
   } catch (error) {
     return ''
