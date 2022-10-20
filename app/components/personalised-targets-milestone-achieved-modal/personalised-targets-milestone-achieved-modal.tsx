@@ -31,12 +31,12 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
   }).current
 
   const onClaimPress = useCallback(() => {
-    onCloseModal()
     navigation.navigate('PersonalisedTargetDetails', { targetId: achievedMilestone.targetId })
     trackEventCleverTap(TRACK_EVENTS.MILESTONE_ACHIEVED_POP_UP_CLAIM_CLICKED, store.AuthStore, {
       milestoneId: achievedMilestone.milestoneId || '',
       targetId: achievedMilestone.targetId || ''
     })
+    onCloseModal()
   }, [achievedMilestone])
 
   useEffect(() => {
