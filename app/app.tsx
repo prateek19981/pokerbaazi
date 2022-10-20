@@ -29,7 +29,7 @@ import {
   BIOMETRICS_STATUS,
   handleNotification,
 } from '@utils'
-import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener } from '@services'
+import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener, Sign3 } from '@services'
 import { translate } from '@translate'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
@@ -268,6 +268,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           } else {
             // Initial checks complete
             Shield.initShieldModule()
+            Sign3.init()
             await startApp()
           }
         }

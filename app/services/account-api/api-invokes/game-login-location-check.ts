@@ -6,13 +6,18 @@ import { config } from '@config'
 import { getGameLoginLocationCheckParams } from '@utils'
 import { Sentry } from '../../sentry'
 
+interface USER_SESSION {
+  loginRefNo: string
+  userId: string
+}
+
 export class GameLoginLocationCheck implements BaseApiHandler {
   /**
    * Function to invoke POST API to check if device's location or parameters are allowed to continue
-   * @param loginRefNo
+   * @param userSession
    */
-  async invoke(loginRefNo): Promise<DefaultResult> {
-    const params: BaaziLocationCheck = await getGameLoginLocationCheckParams(loginRefNo)
+  async invoke(userSession: USER_SESSION): Promise<DefaultResult> {
+    const params: BaaziLocationCheck = await getGameLoginLocationCheckParams(userSession)
     const response = await ApiService.getInstance().post(
       `${API_PATH.LOCATION_CHECK}`,
       params,
