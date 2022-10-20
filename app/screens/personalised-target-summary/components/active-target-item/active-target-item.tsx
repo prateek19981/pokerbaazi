@@ -1,12 +1,11 @@
 import React, { useMemo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomText, PersonalisedTargetsPrizeItem } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, PersonalisedTargetsPrizeItem, PersonalisedTargetsProgressBar } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 
-import { ProgressBar } from '../../../../components/personalised-targets-progress-bar'
 import { ActiveTargetDataType } from '../../model'
 
 import { styles } from './active-target-item.styles'
@@ -86,7 +85,7 @@ export const ActiveTargetItem = (props: ActiveTargetProps) => {
             </CustomText>
           </View>
           <View style={styles.ProgressContainer}>
-            <ProgressBar progressPercentage={milestoneProgress} progressBackgroundColor={colors.palette.blue385} />
+            <PersonalisedTargetsProgressBar progressPercentage={milestoneProgress} progressBackgroundColor={colors.palette.blue385} />
             <View style={styles.ProgressContentContainer}>
               <CustomText style={styles.EarnText}>{`${fixedToDecimal(milestoneProgress, 0, true)}% completed.`}</CustomText>
               {milestoneProgress < 100 ? (

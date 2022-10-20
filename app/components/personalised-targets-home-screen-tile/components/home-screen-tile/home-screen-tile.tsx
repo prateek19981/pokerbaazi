@@ -2,11 +2,10 @@ import React, { useMemo } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, PersonalisedTargetsProgressBar } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 
-import { ProgressBar } from '../../../../components/personalised-targets-progress-bar'
 import { HomeScreenTileDataType } from '../../../../screens/personalised-target-summary/model'
 
 import { makeStyles } from './home-screen-tile.styles'
@@ -89,7 +88,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
         </View>
         <View style={styles.ProgressContainer}>
-          <ProgressBar progressPercentage={percentageCompleted || 0} progressBackgroundColor={colors.palette.blue385} />
+          <PersonalisedTargetsProgressBar progressPercentage={percentageCompleted || 0} progressBackgroundColor={colors.palette.blue385} />
           {percentageCompleted < 100 ? (
             <View style={styles.ProgressContentContainer}>
               <CustomText style={styles.EarnText}>{`${fixedToDecimal(percentageCompleted, 2, true)}% completed. Earn`}</CustomText>
