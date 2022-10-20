@@ -98,7 +98,7 @@ export const AppStateModel = types
       if (target) {
         const achievedMilestone = target.milestones?.find((milestone) => milestone.milestoneId === Number(milestoneId))
         if (achievedMilestone) {
-          self.achievedMilestone = { ...achievedMilestone, targetId }
+          self.achievedMilestone = { ...achievedMilestone, targetId, targetName: target.targetName }
         }
       }
     },
