@@ -27,12 +27,16 @@ export const ExpiredTargetsList = () => {
   const [pageNum, setPageNum] = useState(INITIAL_PAGE_NUM)
   const [isLoadingFromBottom, setLoadingFromBottom] = useState(false)
 
-  const handleExpireTargetItemPress = (id: number, expireOn: any) => {
+  const handleExpireTargetItemPress = (item: any) => {
+    const { targetId = 0, expireOn = '', targetName = '', totalCoinsEarned, totalClaimedPrizeAmount } = item
     trackEventCleverTap(TRACK_EVENTS.EXPIRED_TARGET_TILE_CLICKED, store.AuthStore, {
-      targetId: id,
-      targetExpiry: expireOn
+      targetId,
+      targetExpiry: expireOn,
+      targetName,
+      totalCoinsEarned,
+      prizeClaimed: totalClaimedPrizeAmount
     })
-    navigation.navigate('PersonalisedTargetDetails', { targetId: id })
+    navigation.navigate('PersonalisedTargetDetails', { targetId })
   }
 
   const onRefresh = async () => {
@@ -68,7 +72,7 @@ export const ExpiredTargetsList = () => {
     ) : null
 
   const renderExpiredTargetItem = useRef(({ item }) => (
-    <CustomTouchableOpacity onPress={() => handleExpireTargetItemPress(item?.targetId, item?.expireOn)}>
+    <CustomTouchableOpacity onPress={() => handleExpireTargetItemPress(item)}>
       <ExpiredTargetItem expireOn={formatDate(item.expireOn, DATE_FORMAT.Do_MMMM)} totalCoinsEarned={item.totalCoinsEarned} totalPrizeClaimed={item.totalClaimedPrizeAmount} />
     </CustomTouchableOpacity>
   )).current

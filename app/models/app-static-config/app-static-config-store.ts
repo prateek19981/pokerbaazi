@@ -135,6 +135,7 @@ export const AppStaticConfigModel = types
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     newBlocksEnabled: types.optional(types.boolean, true),
+    tableLogsEnabled: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, false),
     logsEnabled: types.optional(types.boolean, false),
     drawerStatus: types.optional(types.string, 'closed'),
@@ -236,6 +237,10 @@ export const AppStaticConfigModel = types
 
     setDrawerStatus: (status: string) => {
       self.drawerStatus = status
+    },
+
+    toggleTableLogsEnabled: () => {
+      self.tableLogsEnabled = !self.tableLogsEnabled
     },
   }))
   .actions((self) => ({

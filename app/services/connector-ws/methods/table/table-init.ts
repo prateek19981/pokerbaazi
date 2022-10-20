@@ -891,6 +891,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   this.gameState.setState(gameState)
   this.gameState.updateGameState('table-update-user-notes', allUserNotes)
+  this.gameState.updateGameState('table-bet-chips', { betChipsInfo: gameChips })
 
   // Animation events
   this.fireAnimationEvent('table-init', gameState)

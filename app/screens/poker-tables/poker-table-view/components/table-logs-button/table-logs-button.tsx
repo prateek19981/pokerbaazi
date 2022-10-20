@@ -5,8 +5,8 @@ import { CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 
 import { styles } from './table-logs-button-styles'
-import { SharedComponentsRef } from 'app/screens/poker-tables/poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { useStores } from '@models'
 
 interface TableLogsButtonProps {
   table: PokerTableView
@@ -15,11 +15,12 @@ interface TableLogsButtonProps {
 
 export const TableLogsButton = observer((props: TableLogsButtonProps) => {
   const { modals } = props
+  const store = useStores()
   const handlePress = useCallback(() => {
     modals.activeTableLogs?.current?.show()
   }, [])
 
-  if (Device.isRelease) {
+  if (Device.isRelease || !store.AppStaticConfigStore.tableLogsEnabled) {
     return null
   }
 
