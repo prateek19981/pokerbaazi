@@ -102,8 +102,10 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
 
   useEffect(() => {
     if (inviteCodeParam === inviteCode && store.isLobbyConnected) {
-      props.route.params.inviteCode = null
-      handleJoinPrivateTable()
+      if (inviteCodeParam) {
+        props.route.params.inviteCode = null
+        handleJoinPrivateTable()
+      }
     }
   }, [inviteCodeParam, store.isLobbyConnected])
 

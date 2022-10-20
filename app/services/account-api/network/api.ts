@@ -123,7 +123,7 @@ import { GetStatesList } from '../api-invokes/get-state-list'
 import { DeleteCard } from '../api-invokes/delete-card'
 import { GetFinishedLeaderboard } from '../api-invokes/get-finished-leaderboard'
 import { GetLeaderboardForTable } from '../api-invokes/get-leaderboard-for-table'
-import { PostUpdateFirebaseDeviceToken } from '../api-invokes/post-update-firebase-device-token'
+import { PutUpdateFirebaseDeviceToken } from '../api-invokes/put-update-firebase-device-token'
 import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
 import { GetWithdrawLimits } from '../api-invokes/get-withdraw-limits'
 import { GetSchoolLearningDetails } from '../api-invokes/get-school-learning-details'
@@ -1107,7 +1107,7 @@ export class Api {
    * update firebase device token
    */
   static async updateFirebaseDeviceToken(payload): Promise<Types.DefaultResult> {
-    return new PostUpdateFirebaseDeviceToken().invoke(payload)
+    return new PutUpdateFirebaseDeviceToken().invoke(payload)
   }
 
   /**

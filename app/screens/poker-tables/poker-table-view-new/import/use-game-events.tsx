@@ -870,7 +870,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
           // console.log('===== table-zoom-players-show / SHIFT-SEATS: ')
           // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-          shiftSeats(true, shiftSeatId)
+          shiftSeats(false, shiftSeatId)
 
           // blocks.player?.current?.hide(null, params.previousUserSeatId)
           // blocks.player?.current?.show(null, currentUserData, gameState.userNotes)

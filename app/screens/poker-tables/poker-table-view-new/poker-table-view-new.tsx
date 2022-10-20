@@ -37,7 +37,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   const prevRoomId = useRef<number>(null)
 
-  const points = useGamePoints(table.roomId, table.numberOfSeats || 6, table.numberOfCards || 2, PERIMETER_POINTS_COUNT)
+  const points = useGamePoints(table.id, table.numberOfSeats || 6, table.numberOfCards || 2, PERIMETER_POINTS_COUNT)
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
   const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
