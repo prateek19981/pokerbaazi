@@ -31,12 +31,13 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
   }).current
 
   const onClaimPress = useCallback(() => {
-    onCloseModal()
     navigation.navigate('PersonalisedTargetDetails', { targetId: achievedMilestone.targetId })
-    trackEventCleverTap(TRACK_EVENTS.MILESTONE_ACHIEVED_POP_UP_CLAIM_CLICKED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.MILESTONE_POP_UP_CLAIM_CLICKED, store.AuthStore, {
       milestoneId: achievedMilestone.milestoneId || '',
-      targetId: achievedMilestone.targetId || ''
+      targetId: achievedMilestone.targetId || '',
+      targetName: achievedMilestone.targetName
     })
+    onCloseModal()
   }, [achievedMilestone])
 
   useEffect(() => {
@@ -46,7 +47,8 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
       lottieViewRef.current?.play()
       trackEventCleverTap(TRACK_EVENTS.MILESTONE_ACHIEVED_POPUP_SHOWN, store.AuthStore, {
         milestoneId: achievedMilestone.milestoneId || '',
-        targetId: achievedMilestone.targetId || ''
+        targetId: achievedMilestone.targetId || '',
+        targetName: achievedMilestone.targetName
       })
     } else {
       clearTimeout(timeoutRef.current)

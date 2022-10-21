@@ -48,7 +48,9 @@ export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
       <View style={styles.ContentContainer}>
         <CustomImage resizeMode={'contain'} source={images.target_icon} style={styles.TargetIcon} />
         <View style={styles.InnerContainer}>
-          <CustomText style={totalWinningAmount > THRESHOLD_WINNING_AMOUNT_TO_MODIFY_TEXT ? styles.TotalWinningAmountSmall : styles.TotalWinningAmount}>{`₹ ${addCommasToNumber(totalWinningAmount)}`}</CustomText>
+          <CustomText style={totalWinningAmount > THRESHOLD_WINNING_AMOUNT_TO_MODIFY_TEXT ? styles.TotalWinningAmountSmall : styles.TotalWinningAmount}>
+            {`₹ ${addCommasToNumber(totalWinningAmount)}`}
+          </CustomText>
           <CustomTouchableOpacity disabled={!totalWinningAmount} onPress={handleWinningPress} style={styles.TotalWinningsButton}>
             <CustomText style={styles.TotalWinningsText}>{translate('personalisedTarget.totalWinnings')}</CustomText>
             {totalWinningAmount ? <Icon name={showStats ? 'table-arrow-up' : 'table-arrow-down'} size={12} color={colors.palette.white} /> : null}

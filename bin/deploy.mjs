@@ -74,13 +74,13 @@ const execCommand = function(command) {
 }
 
 async function updateAndroidBuildVersionCode(newVersion) {
-  const versionCodeString = await execCommand(`grep -n 'versionCode.toInteger()'  ${buildGradleFile}`)
+  const versionCodeString = await execCommand(`grep -n "versionCode.toInteger()"  ${buildGradleFile}`)
   const currentVersionCode = +versionCodeString.split(':').reverse()[0]
   await execCommand(`sed -i '' -e 's/versionCode.toInteger() : ${currentVersionCode}/versionCode.toInteger() : ${currentVersionCode + 1}/g' ${buildGradleFile}`)
 
-  const versionNameString = await execCommand(`grep -n 'project.hasProperty('versionName') ? versionName'  ${buildGradleFile}`)
+  const versionNameString = await execCommand(`grep -n "project.hasProperty('versionName') ? versionName"  ${buildGradleFile}`)
   const currentVersionName = versionNameString.split(':').reverse()[0].trim()
-  await execCommand(`sed -i '' -e 's/${currentVersionName}/'${newVersion}'/g' ${buildGradleFile}`)
+  await execCommand(`sed -i '' -e 's/${currentVersionName}/"${newVersion}"/g' ${buildGradleFile}`)
 }
 
 function welcomeUser() {

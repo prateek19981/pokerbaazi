@@ -4,11 +4,12 @@ import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   ProgressContainer: {
-    marginTop: 5.64,
+    marginTop: 6,
     alignSelf: 'center',
-    width: 267,
+    paddingHorizontal: 20,
     position: 'absolute',
     bottom: 9,
+    width: '100%'
   },
   ProgressContentContainer: {
     marginTop: 8,

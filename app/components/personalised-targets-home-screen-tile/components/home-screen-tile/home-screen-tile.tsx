@@ -2,11 +2,10 @@ import React, { useMemo } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, PersonalisedTargetsProgressBar } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 
-import { ProgressBar } from '../../../../components/personalised-targets-progress-bar'
 import { HomeScreenTileDataType } from '../../../../screens/personalised-target-summary/model'
 
 import { makeStyles } from './home-screen-tile.styles'
@@ -39,11 +38,13 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
 
     const expireTime = getCountDownTime(expireOn)
     const targetExpiry = expireTime.includes('s') ? '1m' : expireTime
-    const progressPercentage = 100 * (totalEligibleCoins / activeMilestone.coins)
+    const progressPercentage = totalEligibleCoins < activeMilestone.coins
+      ? Math.max(Math.min(100 * (totalEligibleCoins / activeMilestone.coins), 99.99), 0)
+      : 100
     const coinsLeftToEarn = activeMilestone.coins - totalEligibleCoins
 
     return [
-      fixedToDecimal(Math.min(Math.max(progressPercentage, 0), 100), 2, true),
+      fixedToDecimal(progressPercentage, 2, true),
       Math.max(coinsLeftToEarn, 0),
       targetExpiry
     ]
@@ -89,7 +90,7 @@ export const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (pro
           </View>
         </View>
         <View style={styles.ProgressContainer}>
-          <ProgressBar progressPercentage={percentageCompleted || 0} progressBackgroundColor={colors.palette.blue385} />
+          <PersonalisedTargetsProgressBar progressPercentage={percentageCompleted || 0} progressBackgroundColor={colors.palette.blue385} />
           {percentageCompleted < 100 ? (
             <View style={styles.ProgressContentContainer}>
               <CustomText style={styles.EarnText}>{`${fixedToDecimal(percentageCompleted, 2, true)}% completed. Earn`}</CustomText>

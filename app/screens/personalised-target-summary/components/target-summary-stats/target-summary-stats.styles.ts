@@ -11,8 +11,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   TargetIcon: {
-    width: 169,
-    height: 124,
+    width: 150,
+    height: 110,
   },
   InnerContainer: {
     marginLeft: 8,
@@ -40,7 +40,6 @@ export const styles = StyleSheet.create({
   CheckCoinsEarnedButton: {
     flexDirection: 'row',
     backgroundColor: colors.palette.green22,
-    height: 24,
     marginTop: 16,
     justifyContent: 'center',
     alignItems: 'center',
