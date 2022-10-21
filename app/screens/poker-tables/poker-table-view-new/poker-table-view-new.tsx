@@ -25,6 +25,7 @@ import { TableLeaderboardButton } from './components/table-leaderboard-button/ta
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from '../poker-table-view/components/table-remove-chips/table-remove-chips'
+import { TableLogsButton } from '../poker-table-view/components/table-logs-button/table-logs-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -37,7 +38,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   const prevRoomId = useRef<number>(null)
 
-  const points = useGamePoints(table.roomId, table.numberOfSeats || 6, table.numberOfCards || 2, PERIMETER_POINTS_COUNT)
+  const points = useGamePoints(table.id, table.numberOfSeats || 6, table.numberOfCards || 2, PERIMETER_POINTS_COUNT)
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
   const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
@@ -356,6 +357,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
+      <TableLogsButton modals={modals} table={table}/>
 
       <View style={styles.TableContainer}>
 

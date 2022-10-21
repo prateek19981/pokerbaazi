@@ -238,7 +238,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       returnKeyType={'done'}
                       inputContainerStyle={styles.InputUnderline}
                       containerStyle={styles.InputContainer}
-                      value={`${Math.ceil(raiseValue) >= values.max && values.max >= Math.floor(userBalance)
+                      value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
                         ? getStatusText()
                         : store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)}`}
                       inputStyle={styles.InputText}
@@ -253,7 +253,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       inActiveColor={colors.palette.grey36}
                       horizontal={false}
                       sliderMin={values.min}
-                      sliderMax={values.max}
+                      sliderMax={values.min + Math.ceil((values.max - values.min) / step.current) * step.current}
                       step={step.current}
                       handleSize={25}
                       barWidth={6}

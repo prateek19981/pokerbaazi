@@ -770,8 +770,8 @@ export class Api {
   /**
    * Game location/device params check
    */
-  static async gameLoginLocationCheck(loginRefNo) {
-    return new GameLoginLocationCheck().invoke(loginRefNo)
+  static async gameLoginLocationCheck(loginRefNo, userId) {
+    return new GameLoginLocationCheck().invoke({ loginRefNo, userId })
   }
 
   /**

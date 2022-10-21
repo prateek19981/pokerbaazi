@@ -255,7 +255,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
             await Promise.all([
               blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
-              blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo),
+              blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
               blocks.userChips?.current?.betChips(true, userChips),
             ])
           }
@@ -581,7 +581,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           // blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId),
           blocks.openCards?.current?.open(false, openCards, theme.frontCardType, theme.backCardType),
           blocks.bankChips?.current?.updateTotalPotAmount(false, totalPotAmount, hideTotalPot),
-          blocks.bankChips?.current?.updatePotsAmounts(false, { pots, potsRit }),
+          blocks.bankChips?.current?.updatePotsAmounts(false, { pots, potsRit }, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
           blocks.userChips?.current?.betChips(false, userChips),
         ]).catch(onCatch)
 
@@ -776,7 +776,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
           return { ...user, stake }
         })
-
         // blocks.player?.current?.init(null, seats, gameState.userNotes)
         Promise.all(
           seats.map(user => {
@@ -793,8 +792,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               statusUpdate(false, user.seatId, user.state),
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
-          }).catch(onCatch)
-        )
+          })
+        ).catch(onCatch)
       } else if (event === 'table-player-init-clear') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
         // console.log('===== table-player-init-clear / SHIFT-SEATS: ')
@@ -870,7 +869,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
           // console.log('===== table-zoom-players-show / SHIFT-SEATS: ')
           // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-          shiftSeats(true, shiftSeatId)
+          shiftSeats(false, shiftSeatId)
 
           // blocks.player?.current?.hide(null, params.previousUserSeatId)
           // blocks.player?.current?.show(null, currentUserData, gameState.userNotes)
@@ -1003,7 +1002,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         blocks.userChips?.current?.betChips(shouldAnimate, userChips).catch(onCatch)
       } else if (event === 'table-move-chips-win-chips') {
-        play('chipDistribution').then(() => {});
         (async () => {
           try {
             await blocks.bankChips?.current?.isWait()
@@ -1012,6 +1010,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
               Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
             ])
+            await play('chipDistribution')
           } catch (err) {
             onCatch(err)
           }
@@ -1459,6 +1458,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // play('zoomFastFold').then(() => {})
       } else if (event === "table-common-message-modal-hide") {
         modals.commonMessage?.current?.hide()
+      } else if (event === 'table-details-show-leaderboard-data') {
+        blocks.details.current?.showLeaderboardData(params)
+      } else if (event === 'table-show-active-table-logs') {
+        modals.activeTableLogs?.current?.showLogs(params)
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)

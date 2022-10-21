@@ -7,6 +7,7 @@ import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
 import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api/network/api-types'
 import { AndroidUtils } from './device-native-utils.android'
+import { Sign3 } from '@services'
 
 interface CommonDeviceParamsInterface {
   device_fingerprint: string
@@ -172,11 +173,14 @@ const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
   }
 }
 
-const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocationCheck> => {
+const getGameLoginLocationCheckParams = async (userSession): Promise<BaaziLocationCheck> => {
   const commonParams = await getCommonParams()
+  Sign3.updateUserSession(userSession.userId, userSession.loginRefNo)
+  const deviceIntelligence = await Sign3.getDeviceIntelligence()
+  console.log(JSON.stringify(deviceIntelligence, null, 2))
   return {
     app_type: commonParams.app_type,
-    login_ref_no: loginRefNo,
+    login_ref_no: userSession.loginRefNo,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),
     installed_apps: await AndroidUtils.getApps()

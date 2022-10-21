@@ -25,4 +25,5 @@ export interface GameTableTournamentHeaderProps {
 }
   isAddOnAvailable: boolean,
   gameLevel: number
+  prizeList
 }

@@ -104,19 +104,18 @@ export const styles = StyleSheet.create({
     paddingVertical: 3
   },
   ProgressContainer: {
-    marginTop: 14
+    marginTop: 14,
   },
   ProgressContentContainer: {
     marginTop: 8,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    width: '100%'
   },
   EarnText: {
     fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 12,
     color: colors.palette.white,
-    marginRight: 2
   },
   InProgressMoneyCoin: {
     width: 12,
@@ -127,7 +126,7 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 12,
     color: colors.palette.white,
-    marginLeft: 2
+    marginLeft: 2,
   },
   InProgressBottomCutView: {
     position: 'absolute',
