@@ -1458,6 +1458,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         // play('zoomFastFold').then(() => {})
       } else if (event === "table-common-message-modal-hide") {
         modals.commonMessage?.current?.hide()
+      } else if (event === 'table-details-show-leaderboard-data') {
+        blocks.details.current?.showLeaderboardData(params)
+      } else if (event === 'table-show-active-table-logs') {
+        modals.activeTableLogs?.current?.showLogs(params)
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)
