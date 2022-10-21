@@ -149,14 +149,14 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current?.setValue(initialBuyIn)
     }
 
-    const setBalance = useRef(async (balance: number) => {
-      const actualBalance = store.PokerTables?.activeTable?.newGameEngine && !balance ? await store.PokerTables.getUserBalance() : balance
-      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(actualBalance)}` })
-      balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(actualBalance)}` })
-    }).current
-
     const hideBalanceContainer = useRef((hide: boolean) => {
       balanceContainerRef.current?.setNativeProps({ display: hide ? 'none' : 'flex' })
+    }).current
+
+    const setBalance = useRef((balance: number) => {
+      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      hideBalanceContainer(!balance)
     }).current
 
     const validateValue = useRef((value) => {
@@ -521,7 +521,6 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     if (userStake || userStake === 0) {
       buyInModalRef.current?.setBalance(userStake)
-      buyInModalRef.current?.hideBalanceContainer(false)
     } else {
       buyInModalRef.current?.hideBalanceContainer(true)
     }
