@@ -1,5 +1,5 @@
 diff --git a/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx b/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx
-index 5b27598..800379b 100644
+index 1282698..10036fe 100644
 --- a/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx
 +++ b/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx
 @@ -47,7 +47,7 @@ export default function MaterialTopTabView({
