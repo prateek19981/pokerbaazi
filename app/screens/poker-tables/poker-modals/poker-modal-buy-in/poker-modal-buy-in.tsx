@@ -154,8 +154,10 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const setBalance = useRef((balance: number) => {
-      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
-      balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      if (balance) {
+        balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+        balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      }
       hideBalanceContainer(!balance)
     }).current
 
