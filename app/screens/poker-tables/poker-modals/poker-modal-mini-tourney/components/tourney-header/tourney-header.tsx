@@ -40,7 +40,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
 
-  const { isAddOnAvailable, gameLevel } = props || { }
+  const { isAddOnAvailable, gameLevel, prizeList } = props || { }
 
   const formattedCurrentLevel = currentLevel
     ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
@@ -67,6 +67,17 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
     : '-'
 
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
+
+  let firstPrize = '-'
+  let nextPrize = '-'
+  prizeList.forEach(prize => {
+    if (prize.rank === '1')
+      firstPrize = prize.amount
+
+    if (rank.split('/').length > 0)
+      if (parseInt(prize.rank) < parseInt(rank.split('/')[0]))
+        nextPrize = prize.amount
+  })
 
   return (
     <View style={styles.Container}>
@@ -162,6 +173,17 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
             <View style={styles.EntrantsContainer}>
               <CustomText style={styles.InnerHeader}>Smallest</CustomText>
               <CustomText style={styles.Contents}>{formattedSmallestStake}</CustomText>
+            </View>
+          </View>
+          <View style={[styles.InnerContainer, styles.PD8]}>
+            <View style={styles.EntrantsContainer}>
+              <CustomText style={styles.InnerHeader}>1st Prize</CustomText>
+              <CustomText style={styles.Contents}>{firstPrize}</CustomText>
+            </View>
+            <View style={styles.EntrantsContainer} />
+            <View style={styles.EntrantsContainer}>
+              <CustomText style={styles.InnerHeader}>Next Prize</CustomText>
+              <CustomText style={styles.Contents}>{nextPrize}</CustomText>
             </View>
           </View>
         </View>
