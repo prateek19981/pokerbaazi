@@ -125,6 +125,13 @@ export async function initStore() {
         config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
       }
 
+      if (dataFromStorage?.PokerTables) {
+        dataFromStorage.PokerTables = {
+          pokerTableSettings: dataFromStorage?.PokerTables.pokerTableSettings,
+          emojiUsed: dataFromStorage?.PokerTables.emojiUsed,
+          recentlyPlayedCashGames: dataFromStorage?.PokerTables.recentlyPlayedCashGames
+        }
+      }
       rootStore = RootStoreModel.create(dataFromStorage, env)
       await env.setup(rootStore)
 
@@ -136,7 +143,7 @@ export async function initStore() {
     storesToBackup.forEach(store => {
       onSnapshot(rootStore[store], (snapshot: any) => {
         let save = snapshot
-        if (snapshot === 'PokerTables') {
+        if (store === 'PokerTables') {
           save = {
             pokerTableSettings: snapshot.pokerTableSettings,
             emojiUsed: snapshot.emojiUsed,
