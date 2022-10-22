@@ -242,7 +242,7 @@ PODS:
   - GoogleUtilities/UserDefaults (7.8.0):
     - GoogleUtilities/Logger
   - GTMSessionFetcher/Core (2.1.0)
-  - hermes-engine (0.70.3)
+  - hermes-engine (0.70.1)
   - HPWebKit (1.1.1):
     - SSZipArchive (~> 2.2)
   - hyper-sdk-react (2.0.19):
@@ -1231,7 +1231,7 @@ SPEC CHECKSUMS:
   GoogleDataTransport: 1c8145da7117bd68bbbed00cf304edb6a24de00f
   GoogleUtilities: 1d20a6ad97ef46f67bbdec158ce00563a671ebb7
   GTMSessionFetcher: ffbb25ec00ebcb5201adab0a56d808f6f1902d9f
-  hermes-engine: bb344d89a0d14c2c91ad357480a79698bb80e186
+  hermes-engine: 9cd393f741bfa14d1d0cd90cc373e3619c0bc7ea
   HPWebKit: 3b79300bd4b2d802e2ce14f82750d22580449e96
   hyper-sdk-react: c38d969706f86e767d81ee5195618cb9bb6d33d8
   HyperSDK: 7ef111bab04ff1bd284c79aac56101ef2cb74e56

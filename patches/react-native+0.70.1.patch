@@ -4,7 +4,7 @@ index 9530e09..f55fced 100644
 +++ b/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
 @@ -105,11 +105,21 @@ class AnimatedValue extends AnimatedWithChildren {
    }
-
+ 
    __detach() {
 -    if (this.__isNative) {
 -      NativeAnimatedAPI.getValue(this.__getNativeTag(), value => {
@@ -36,15 +36,15 @@ index d6c6e48..e1d644f 100644
 @@ -64,9 +64,9 @@ - (void)beginRefreshingProgrammatically
    // Fix for bug #24855
    [self sizeToFit];
-
+ 
 -  if (self.scrollView) {
 +//   if (self.scrollView) {
      // When using begin refreshing we need to adjust the ScrollView content offset manually.
 -    UIScrollView *scrollView = (UIScrollView *)self.scrollView;
 +    UIScrollView *scrollView = (UIScrollView *)self.superview;
-
+ 
      CGPoint offset = {scrollView.contentOffset.x, scrollView.contentOffset.y - self.frame.size.height};
-
+ 
 @@ -84,17 +84,17 @@ - (void)beginRefreshingProgrammatically
              [self setCurrentRefreshingState:super.refreshing];
            }
@@ -58,7 +58,7 @@ index d6c6e48..e1d644f 100644
 +//     [self setCurrentRefreshingState:super.refreshing];
 +//   }
  }
-
+ 
  - (void)endRefreshingProgrammatically
  {
    // The contentOffset of the scrollview MUST be greater than the contentInset before calling
@@ -98,7 +98,7 @@ index f0f6402..14e96ad 100644
 +  //     [self addSubview:_customRefreshControl];
 +  //   }
  }
-
+ 
  - (void)setPinchGestureEnabled:(BOOL)pinchGestureEnabled
 @@ -477,7 +479,7 @@ - (void)layoutSubviews
  #if !TARGET_OS_TV
