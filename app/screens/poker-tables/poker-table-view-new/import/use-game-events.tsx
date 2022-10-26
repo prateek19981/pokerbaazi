@@ -28,16 +28,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
   const chipsRef = useRef([])
   const currentUserSeatedRef = useRef<boolean>(false)
 
-  const play = useCallback(async (sound: SoundType, force = false, delay = 0) => {
+  const play = useCallback(async (sound: SoundType, force = false) => {
     try {
       if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        if (delay) {
-          setTimeout(async () => {
-            await AudioPlayer.playSound(sound, force)
-          }, delay)
-        } else {
-          await AudioPlayer.playSound(sound, force)
-        }
+        await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
       Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
@@ -1027,8 +1021,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             //   blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
             //   Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
             // ])
-            play('chipDistribution', false, 500).then(() => {})
-            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo)
+            // await play('chipDistribution', false)
+            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo, play)
           } catch (err) {
             onCatch(err)
           }

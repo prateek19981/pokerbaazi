@@ -302,7 +302,7 @@ interface Seat {
 }
 
 export interface BlockBankChipsRef {
-  winChips: (animate: boolean, seats: Seat[], isRITWinner?: boolean) => Promise<void>
+  winChips: (animate: boolean, seats: Seat[], play: FunctionType, isRITWinner?: boolean) => Promise<void>
   collectChips: (animate: boolean, seats: { seatId: number}[]) => Promise<void>
   updatePotsAmounts: (
     animate: boolean,
@@ -436,7 +436,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       }
     },
 
-    winChips: async (animate = true, chips = []) => {
+    winChips: async (animate = true, chips = [], play) => {
 
       const duration = DURATION.BANK_CHIPS_WIN / 2
 
@@ -470,8 +470,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         )
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: false, active: true }
         await animateTiming(chip.timeline, 1, animate && { duration })
+        play('chipDistribution')
         chip.timeline.value = 0
       }))
+
     },
 
     updatePotsAmounts: async (animate = true, potsInfo, normalize) => {
