@@ -524,7 +524,10 @@
     "rupee": "₹",
     "removeChipsCheckboxLabel": "Automatically remove chips to buy-in amount",
     "allinOrFold": "All-in or Fold",
-    "currentChips": "Current Chips"
+    "currentChips": "Current Chips",
+    "postBlinds": "Play Next Game",
+    "postBlindsChecked": "You'll wager a big blind irrespective of your position in the next game",
+    "postBlindsUnchecked": "Waiting for blinds"
   },
 
   "privateTable": {

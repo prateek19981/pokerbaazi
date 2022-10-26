@@ -5,6 +5,7 @@ import { CheckboxButtonGlow, CustomText } from '@components'
 
 import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
 import { styles } from './poker-modal-player-post-blinds.styles'
+import { translate } from '@translate'
 
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
   const { table } = props
@@ -59,10 +60,10 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
         <CheckboxButtonGlow
           containerStyle={styles.Button}
           isChecked={isChecked}
-          title={'Post Blinds'}
+          title={translate('pokerTable.postBlinds')}
           onPress={onPostBlindPress}
         />
-        <CustomText style={styles.PostBlindText}>Waiting for blinds</CustomText>
+        <CustomText style={styles.PostBlindText}>{isChecked ? translate('pokerTable.postBlindsChecked') : translate('pokerTable.postBlindsUnchecked')}</CustomText>
       </Animated.View>
     </View>
   )
