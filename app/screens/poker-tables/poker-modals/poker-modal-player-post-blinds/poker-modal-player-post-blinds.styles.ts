@@ -30,5 +30,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 14,
     marginHorizontal: 5,
+    width: 200,
   } as TextStyle
 })
