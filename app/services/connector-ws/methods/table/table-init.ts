@@ -387,8 +387,9 @@ function getGameChipsInfo(this: TableConnector, response: any) {
     for (const user of userInfo) {
       const amount = parseFloat(user.betAmount)
       const seatId = parseInt(user.tableIndex)
+      const balance = parseFloat(user.tempBetBalance)
       if (amount) {
-        result.push({ seatId, amount })
+        result.push({ seatId, amount, balance })
       }
     }
   }
