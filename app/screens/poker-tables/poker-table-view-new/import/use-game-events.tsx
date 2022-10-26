@@ -56,13 +56,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       if (animate) table.setShiftSeats(1)
 
+      await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : null)
+
       await Promise.all([
         blocks.dealCards?.current.hidePercentage(animate),
         ...blocks.emoji?.current?.getAll().map(emoji => emoji.hide(animate)) as any [],
         ...blocks.chatBubble?.current?.getAll().map(bubble => bubble.hide(animate)) as any []
       ])
-
-      await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : null)
 
       if (animate) table.setShiftSeats(2)
 
@@ -443,6 +443,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         chipsRef.current = [...params.gameChips]
 
         if (params.isZoomGame && seats.length > 1) {
+          console.log('table-init', params)
           const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
           if (table.c?.previousUserSeatId !== null) {
@@ -865,6 +866,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           })
         ).catch(onCatch)
       } else if (event === 'table-zoom-players-show') {
+        console.log(params, 'table-zoom-players-show')
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
           return { ...user, stake }
