@@ -28,10 +28,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
   const chipsRef = useRef([])
   const currentUserSeatedRef = useRef<boolean>(false)
 
-  const play = useCallback(async (sound: SoundType, force = false) => {
+  const play = useCallback(async (sound: SoundType, force = false, delay = 0) => {
     try {
       if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound, force)
+        if (delay) {
+          setTimeout(async () => {
+            await AudioPlayer.playSound(sound, force)
+          }, delay)
+        } else {
+          await AudioPlayer.playSound(sound, force)
+        }
       }
     } catch (err) {
       Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
@@ -675,7 +681,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         (async () => {
           try {
-            await blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId).flip(shouldAnimate)
+            if (!params.isExtraTimer) {
+              blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId).flip(shouldAnimate).then(() => {})
+            }
             await blocks.timing?.current?.getByIndex().show
             (
               shouldAnimate,
@@ -1014,12 +1022,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         (async () => {
           try {
             await blocks.bankChips?.current?.isWait()
-            await Promise.all([
-              blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
-              blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
-              Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
-            ])
-            await play('chipDistribution')
+            // await Promise.all([
+            //   blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
+            //   blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
+            //   Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
+            // ])
+            play('chipDistribution', false, 500).then(() => {})
+            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo)
           } catch (err) {
             onCatch(err)
           }
