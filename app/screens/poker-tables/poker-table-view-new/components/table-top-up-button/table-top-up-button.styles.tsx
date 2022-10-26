@@ -1,5 +1,4 @@
-import { ImageStyle, StatusBar, StyleSheet, ViewStyle } from 'react-native'
-import { Device } from '@utils'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 import { colors } from '@theme'
 
