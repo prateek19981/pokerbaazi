@@ -128,10 +128,10 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         userCards = source.playerCards ? this.parseString(source.playerCards) : ''
       }
 
-      const cards = getFormattedCards.call(this, userCards)
-
       const userState = getUserCaption.call(this, user, flopState)
       const state = flopState === 'postFlop' && ['sb', 'bb'].includes(userState) ? 'none' : userState
+
+      const cards = ['fold', 'waitingForBlinds'].includes(userState) || (userState === 'sitOut' && !this.isTourney) ? [] : getFormattedCards.call(this, userCards)
 
       const location = user.state && user.state !== 'none'
         ? this.parseString(user.state)
