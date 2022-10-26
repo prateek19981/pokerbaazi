@@ -101,6 +101,7 @@ export interface BlockBankChipProps {
   position?: StaticPoint
   supportAmount?: boolean,
   style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
+  onPressHandler?: () => void
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
@@ -115,9 +116,9 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     scale = 1.00,
     position = { x: 0, y: 0 },
     type = ChipType.Default,
+    onPressHandler,
   } = props
 
-  const store = useStores()
   const positionX = useSharedValue(position.x)
   const positionY = useSharedValue(position.y)
 
@@ -289,7 +290,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   }))
 
   return (
-    <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={store.PokerTables.formatBalance}>
+    <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
       <AnimatedTextInput animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
       <ReanimatedFastImage /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
     </AnimatedPress>
@@ -345,6 +346,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     duration: DURATION,
   } = props
 
+  const store = useStores()
   const totalPotAmount = useSharedValue<number>(0)
   const totalPotOpacity = useSharedValue<number>(0)
   const collectProgress = useSharedValue<number>(0)
@@ -390,6 +392,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     return { section, sectionIndex, row, column }
   }
 
+  const getAmountFromBB = (amount) => {
+    const table = store.PokerTables.activeTable
+    const gameState = table?.c?.gameState || {}
+    return amount * gameState.gameBigBlind
+  }
+
   const sum = (amounts) => amounts.reduce((total, amount, index) => {
 
     if (!amount) return total
@@ -400,7 +408,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
     if (total[section][column] === undefined) total[section][column] = 0
 
-    total[section][column] += Number(amount)
+    if (!isNumber(amount))
+      total[section][column] += Number(getAmountFromBB(amount?.split('BB')[0]))
+    else
+      total[section][column] += Number(amount)
 
     return total
 
@@ -642,7 +653,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       const key = `block-bet-pot-${index}`
       const type = getChipType(index)
       const { section, sectionIndex, row, column } = getPotInfo(index)
-      const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW)
+      const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW) + 4
 
       return (
         <BlockBankChip
@@ -651,6 +662,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           visibility={false}
           ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex, section, sectionIndex, row, column }) }}
           style={{ zIndex }}
+          onPressHandler={store.PokerTables.formatBalance}
         />
       )
     })
