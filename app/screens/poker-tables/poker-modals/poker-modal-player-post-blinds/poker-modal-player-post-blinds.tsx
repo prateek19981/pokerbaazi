@@ -38,9 +38,12 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
     },
     [opacity],
   )
-  const show = useRef((data) => {
+  const show = useRef(async (data) => {
     setChecked(data?.gamePostBlind)
     start(true)
+    if (data?.forceEnable) {
+      await table.c.setWaitForBigBlindState(!isChecked, gameState?.userSeatId)
+    }
   }).current
 
   const hide = useRef(() => {

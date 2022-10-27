@@ -74,7 +74,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
 }
 
 function getPostBlindInfo(this: TableConnector, response: any) {
-  return { gamePostBlind: false, showPostBlindCheckbox: true, timestamp: null }
+  return { gamePostBlind: true, showPostBlindCheckbox: true, timestamp: null, forceEnable: true }
 }
 
 function processUserJoinGame(this: TableConnector, response: any) {

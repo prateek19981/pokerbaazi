@@ -2,6 +2,25 @@ import { TableConnector } from '@services'
 import { Sentry } from '../../../sentry'
 import _ from 'lodash'
 
+const getRandomInt = (min, max) => {
+  min = Math.ceil(min)
+  max = Math.floor(max)
+  return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
+const handRanksDummy = [
+  "HIGH CARD",
+  "ONE PAIR",
+  "TWO PAIR",
+  "THREE OF A KIND",
+  "STRAIGHT",
+  "FLUSH",
+  "FULL HOUSE",
+  "FOUR OF A KIND",
+  "STRAIGHT FLUSH",
+  "ROYAL FLUSH",
+]
+
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
@@ -55,7 +74,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 }
 
 function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
-  const userInfo: { userId: number, profit: number, tempBetBalance: number, playersCards: string, tableIndex: string|number, isWinTheButton: boolean }[] = winnerInfo.otherDetails || { }
+  const userInfo: { userId: number, profit: number, tempBetBalance: number, playersCards: string, tableIndex: string|number, isWinTheButton: boolean, winType: string, winTypeRIT: string }[] = winnerInfo.otherDetails || { }
   for (const user in userInfo) {
     if (playerId === this.parseInt(userInfo[user].userId)) {
       return {
@@ -63,7 +82,9 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
         balance: this.parseFloat(userInfo[user].tempBetBalance),
         userCards: getFormattedCards.call(this, this.parseString(userInfo[user].playersCards)),
         winnerProfit: this.parseFloat(userInfo[user].profit) > 0 ? this.parseFloat(userInfo[user].profit) : 0,
-        isWinTheButton: this.parseInt(playerId) === this.parseInt(winnerInfo.winTheButtonUserId)
+        isWinTheButton: this.parseInt(playerId) === this.parseInt(winnerInfo.winTheButtonUserId),
+        winType: this.parseString(userInfo[user].winType) || handRanksDummy[getRandomInt(0, 10)],
+        winTypeRIT: winnerInfo.runItTwice ? this.parseString(userInfo[user].winTypeRIT) || handRanksDummy[getRandomInt(0, 10)] : ""
       }
     }
   }
@@ -155,7 +176,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
   const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
 
   winningUserIds.forEach((userId) => {
-    const { seatId, balance, userCards, winnerProfit, isWinTheButton } = getUserInfo.call(this, this.parseInt(userId), source)
+    const { seatId, balance, userCards, winnerProfit, isWinTheButton, winType, winTypeRIT } = getUserInfo.call(this, this.parseInt(userId), source)
 
     result.betChipsInfo.push({ seatId, balance })
 
@@ -164,7 +185,9 @@ function getWinnerInfo(this: TableConnector, response: any) {
       balance,
       userCards,
       winnerProfit,
-      isWinTheButton
+      isWinTheButton,
+      winType,
+      winTypeRIT
     })
   })
 
