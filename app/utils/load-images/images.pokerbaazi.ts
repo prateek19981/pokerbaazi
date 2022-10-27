@@ -568,7 +568,7 @@ export const images = {
   'image_hermes_logo': getSource(require('../../screens/lobby-drawer/assets/hermes-logo.png')),
   'image_ios_logo': getSource(require('../../screens/lobby-drawer/assets/ios-logo.png')),
   'image_android_logo': getSource(require('../../screens/lobby-drawer/assets/android-logo.png')),
-  'image_top_up': getSource(require('../../screens/poker-tables/poker-table-view/components/table-top-up-button/assets/top-up-icon-v2.png')),
+  'image_top_up': getSource(require('../../screens/poker-tables/poker-table-view/components/table-top-up-button/assets/top-up-icon-v2.webp')),
   'image_remove_chips': getSource(require('../../screens/poker-tables/poker-table-view/components/table-remove-chips/assets/remove-chips-icon.png')),
   'image_table_leaderboard_icon': getSource(require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/leaderboard-icon.png')),
   'image_no_internet': getSource(require('../../components/generic-error-lottie/assets/no-internet.webp')),
