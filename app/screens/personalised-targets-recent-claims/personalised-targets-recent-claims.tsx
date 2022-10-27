@@ -8,9 +8,9 @@ import { useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 
-import { ClaimedDetailItem } from './components/claimed-detail-row/claimed-detail-row'
+import { ClaimedDetailItem } from './components/personalised-targets-recent-claims-claimed-detail-row/personalised-targets-recent-claims-claimed-detail-row'
 import { PersonalisedTargetsRecentClaimsFilterModal } from '../personalised-targets-recent-claims-filter-modal'
-import { RecentClaimHeader } from '../personalised-target-summary/components/recent-claims-header/recent-claims-header'
+import { RecentClaimHeader } from '../personalised-target-summary/components/personalised-target-summary-recent-claims-header/personalised-target-summary-recent-claims-header'
 
 import { makeStyles } from './personalised-targets-recent-claims.styles'
 

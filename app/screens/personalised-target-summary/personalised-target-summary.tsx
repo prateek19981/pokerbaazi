@@ -9,10 +9,10 @@ import { useTheme, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
-import { TargetSummaryStats } from './components/target-summary-stats/target-summary-stats'
-import { ActiveTargetItem } from './components/active-target-item/active-target-item'
-import { RecentClaimHeader } from './components/recent-claims-header/recent-claims-header'
-import { ClaimedDetailItem } from '../../screens/personalised-targets-recent-claims/components/claimed-detail-row/claimed-detail-row'
+import { TargetSummaryStats } from './components/personalised-target-summary-stats/personalised-target-summary-stats'
+import { ActiveTargetItem } from './components/personalised-target-summary-active-target-item/personalised-target-summary-active-target-item'
+import { RecentClaimHeader } from './components/personalised-target-summary-recent-claims-header/personalised-target-summary-recent-claims-header'
+import { ClaimedDetailItem } from '../personalised-targets-recent-claims/components/personalised-targets-recent-claims-claimed-detail-row/personalised-targets-recent-claims-claimed-detail-row'
 
 import { makeStyles } from './personalised-target-summary.styles'
 

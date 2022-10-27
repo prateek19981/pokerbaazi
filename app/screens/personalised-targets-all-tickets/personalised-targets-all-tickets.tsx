@@ -8,7 +8,7 @@ import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
-import { TicketStub } from './components/ticket-stub'
+import { TicketStub } from './components/personalised-targets-all-tickets-ticket-stub'
 
 import { makeStyles } from './personalised-targets-all-tickets.styles'
 
