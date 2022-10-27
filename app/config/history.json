@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-10-27T05:55:01.164Z",
+    "version": "2.2.456+staging-prod.soft",
+    "changes": [
+      "New top-up icon & placement",
+      "Pot amount on tabs"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.456.apk"
+  },
+  {
     "time": "2022-10-26T15:55:17.362Z",
     "version": "2.2.455+staging-test.soft",
     "changes": [
