@@ -1,10 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device, toRound } from '@utils'
 
-const CHIP_SIZE = toRound(10 * Device.tableScale, 2)
-const CHIP_HEIGHT = toRound(14 * Device.tableScale, 2)
-const CHIP_WIDTH = toRound(50 * Device.tableScale, 2)
+const CHIP_SIZE = 10
+const CHIP_HEIGHT = 14
+const CHIP_WIDTH = 48
 
 export const styles = StyleSheet.create({
 
@@ -158,13 +157,16 @@ export const styles = StyleSheet.create({
     height: CHIP_HEIGHT,
     width: CHIP_WIDTH,
     padding: (CHIP_HEIGHT - CHIP_SIZE) / 2,
+    borderWidth: 0.25,
+    borderColor: colors.palette.blue31
   },
 
   ChipAmount: {
     position: 'absolute',
     textAlign: 'center',
     color: colors.palette.white,
-    fontSize: CHIP_HEIGHT * 0.6,
+    fontSize: 10,
+    lineHeight: 12,
     fontFamily: fonts.regular,
     paddingLeft: CHIP_SIZE,
     height: CHIP_HEIGHT,
