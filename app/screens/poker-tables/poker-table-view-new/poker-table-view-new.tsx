@@ -353,7 +353,6 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         style={StyleSheet.absoluteFill}
       />
 
-      <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
@@ -371,6 +370,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         {blocks.renderBlocks()}
 
         <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
+        <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
         <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
 
         {tests.renderButtons()}
