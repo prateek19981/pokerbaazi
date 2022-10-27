@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 
 const CHIP_SIZE = 10
 const CHIP_HEIGHT = 14
-const CHIP_WIDTH = 48
+const CHIP_WIDTH = 52
 
 export const styles = StyleSheet.create({
 
@@ -157,8 +157,6 @@ export const styles = StyleSheet.create({
     height: CHIP_HEIGHT,
     width: CHIP_WIDTH,
     padding: (CHIP_HEIGHT - CHIP_SIZE) / 2,
-    borderWidth: 0.25,
-    borderColor: colors.palette.blue31
   },
 
   ChipAmount: {
@@ -172,9 +170,9 @@ export const styles = StyleSheet.create({
     height: CHIP_HEIGHT,
     width: CHIP_WIDTH,
     borderRadius: CHIP_HEIGHT / 2,
-    borderWidth: 1,
-    borderColor: colors.palette.greyDivider,
-    backgroundColor: colors.palette.blackT90,
+    borderWidth: 0.5,
+    borderColor: colors.palette.blue31,
+    backgroundColor: colors.palette.blackT80,
   },
 
   Chip: {

@@ -218,6 +218,8 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const stopSpinner: any = { }
   const hideState: any = { }
 
+  console.log(JSON.stringify(source))
+
   const winnerInfo = getWinnerInfo.call(this, response)
   const muckInfo = getMuckInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
