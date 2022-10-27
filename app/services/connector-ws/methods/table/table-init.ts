@@ -128,10 +128,10 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         userCards = source.playerCards ? this.parseString(source.playerCards) : ''
       }
 
-      const cards = getFormattedCards.call(this, userCards)
-
       const userState = getUserCaption.call(this, user, flopState)
       const state = flopState === 'postFlop' && ['sb', 'bb'].includes(userState) ? 'none' : userState
+
+      const cards = ['fold', 'waitingForBlinds'].includes(userState) || (userState === 'sitOut' && !this.isTourney) ? [] : getFormattedCards.call(this, userCards)
 
       const location = user.state && user.state !== 'none'
         ? this.parseString(user.state)
@@ -387,8 +387,9 @@ function getGameChipsInfo(this: TableConnector, response: any) {
     for (const user of userInfo) {
       const amount = parseFloat(user.betAmount)
       const seatId = parseInt(user.tableIndex)
+      const balance = parseFloat(user.tempBetBalance)
       if (amount) {
-        result.push({ seatId, amount })
+        result.push({ seatId, amount, balance })
       }
     }
   }
