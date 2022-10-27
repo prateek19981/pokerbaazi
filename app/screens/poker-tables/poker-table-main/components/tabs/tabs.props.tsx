@@ -10,6 +10,7 @@ export interface TabsRef {
   showCards: (index: number, cards: string[], duration?: number) => void,
   toggleTurnTimer: (index: number, toValue: number, duration?: number) => void,
   toggleJoinSimilarHighlight: (toValue: number, duration?: number) => void,
+  updateTotalPotAmount: (tableIndex: number, totalPotAmount: number, hidePot?: boolean) => void
 }
 
 export interface TabsProps {

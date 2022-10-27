@@ -7,6 +7,7 @@ interface TableTabsRef {
   hideTabCards: (tableIndex: number, duration?: number) => void
   setTabTimer: (tableIndex: number, time: number) => void,
   updateGameId: (tableIndex: number, gameId: number) => void
+  updateTotalPotAmount: (tableIndex: number, totalPotAmount: number, hidePot?: boolean) => void
 }
 
 export interface TableTabsProps {

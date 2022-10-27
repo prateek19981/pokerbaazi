@@ -1,7 +1,7 @@
 import React, { memo, forwardRef, useImperativeHandle, useRef, useEffect } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import uniq from 'lodash/uniq'
-import { IconCard, CustomLottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput } from '@components'
+import { IconCard, IconChip, CustomLottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
@@ -21,7 +21,10 @@ interface TabsInfoRef {
   gameId: number
   tabTimerRef
   tabTitleRef
-  isZoom: Animated.Value
+  isZoom: Animated.Value,
+  totalPotAmountRef,
+  totalPotAmountOpacity: Animated.Value
+  totalPotAmountOpacityValue: number,
   tabCardsRef
 }
 
@@ -50,7 +53,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     tabTitleRef: null,
     isZoom: new Animated.Value(0),
     tabTimerRef: null,
-    gameId: 0
+    gameId: 0,
+    totalPotAmountRef: null,
+    totalPotAmountOpacityValue: 0,
+    totalPotAmountOpacity: new Animated.Value(0)
   }))).current
 
   const joinSimilarInfo = useRef({
@@ -214,6 +220,29 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     tabsInfo[tableIndex].tabTimerRef.setNativeProps({ text: `${time}` })
   }).current
 
+  const updateTotalPotAmount = useRef((tableIndex, amount, hidePot) => {
+    const isHide = hidePot || (amount === '0' || amount === '0BB')
+    const toValue = isHide ? 0 : 1
+    const text = isHide ? '' : `${amount}`
+    const tabInfo = tabsInfo[tableIndex]
+
+    if (!tabInfo) return
+
+    tabInfo.totalPotAmountRef.setNativeProps({ text })
+
+    if (toValue === tabInfo.totalPotAmountOpacityValue) return
+
+    Animated.timing(tabInfo.totalPotAmountOpacity, {
+      toValue,
+      duration: 150,
+      easing: Easing.linear,
+      useNativeDriver: true
+    }).start(() => {
+      tabInfo.totalPotAmountOpacityValue = toValue
+    })
+
+  }).current
+
   useEffect(() => {
     let cache = []
     function limit(v) {
@@ -264,7 +293,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     showCards,
     hideCards,
     setGameId,
-    setTabTimer
+    setTabTimer,
+    updateTotalPotAmount,
   }))
 
   return (
@@ -336,6 +366,11 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 underlineColorAndroid={null}
                 editable={false}
               />
+            </Animated.View>
+
+            <Animated.View style={[styles.ChipContainer, { opacity: tabInfo.totalPotAmountOpacity, transform: [{ scale: tabInfo.totalPotAmountOpacity }] }]}>
+              <CustomTextInput ref={ref => { tabInfo.totalPotAmountRef = ref }} style={styles.ChipAmount} editable={false} underlineColorAndroid={null}/>
+              <CustomImage source={images.image_chip_default} style={styles.Chip} />
             </Animated.View>
 
           </Animated.View>

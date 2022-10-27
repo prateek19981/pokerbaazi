@@ -252,7 +252,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
             const totalPotAmount = store.PokerTables.getFormattedBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
             const hideTotalPot = gameState?.gameTotalPotAmount === 0
-
+            sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot)
             await Promise.all([
               blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
               blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
@@ -577,6 +577,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             onCatch(err)
           }
         })()
+
+        sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot)
 
         Promise.all([
           // blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId),
@@ -1046,6 +1048,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
         const hideTotalPot = params.gameTotalPotAmount === 0
         blocks.bankChips?.current?.updateTotalPotAmount(shouldAnimate, totalPotAmount, hideTotalPot).catch(onCatch)
+        sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot)
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
         // For Voice
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message

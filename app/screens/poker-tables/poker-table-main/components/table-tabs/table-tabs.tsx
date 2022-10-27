@@ -58,13 +58,18 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
     tabsRef.current.toggleTurnTimer(tableIndex, showTimer ? 1 : 0, duration)
   }).current
 
+  const updateTotalPotAmount = useRef((tableIndex: number, totalPotAmount: number, hidePot?: boolean) => {
+    tabsRef.current.updateTotalPotAmount(tableIndex, totalPotAmount, hidePot)
+  }).current
+
   useImperativeHandle(ref, () => ({
     showTabCards,
     hideTabCards,
     toggleTabTimer,
     onTabPress,
     setTabTimer: tabsRef.current.setTabTimer,
-    updateGameId: tabsRef.current.setGameId
+    updateGameId: tabsRef.current.setGameId,
+    updateTotalPotAmount,
   }))
 
   return (
