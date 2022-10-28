@@ -2,7 +2,7 @@ import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { Icon, useTheme } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -19,6 +19,7 @@ import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
 import { TinyCarouselReanimated } from '../carousel-reanimated'
 import { TourneyListItemNew } from '../tourney-list-item-new'
+import { CustomGradient } from '../custom-gradient'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -29,10 +30,54 @@ enum TITLE {
 }
 
 const titleDetails = [
-  { title: 'Late registration available', icon: 'late-reg-available-icon' },
-  { title: 'Starting in next 2 hours', icon: 'starting-next-hours-icon' },
-  { title: 'Starting later', icon: 'starting-later-icon' },
-  { title: 'Started/Finished', icon: 'started-finished-icon' }
+  {
+    title: 'Late registration available',
+    icon: 'late-reg-available-icon',
+    lightStyle: {
+      background: [colors.palette.green0FT40, colors.palette.green0FT11, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.green0F
+    },
+    darkStyle: {
+      background: [colors.palette.green0FT80, colors.palette.green0FT11, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.greyD3
+    }
+  },
+  {
+    title: 'Starting in next 2 hours',
+    icon: 'starting-next-hours-icon',
+    lightStyle: {
+      background: [colors.palette.blue04T40, colors.palette.blue04T11, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.blue04
+    },
+    darkStyle: {
+      background: [colors.palette.blue04T90, colors.palette.blue04T40, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.greyD3
+    }
+  },
+  {
+    title: 'Starting later',
+    icon: 'starting-later-icon',
+    lightStyle: {
+      background: [colors.palette.blue04T40, colors.palette.blue04T11, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.blue04
+    },
+    darkStyle: {
+      background: [colors.palette.blue04T90, colors.palette.blue04T40, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.greyD3
+    }
+  },
+  {
+    title: 'Started/Finished',
+    icon: 'started-finished-icon',
+    lightStyle: {
+      background: [colors.palette.redAE40, colors.palette.redAE10, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.redAE
+    },
+    darkStyle: {
+      background: [colors.palette.redAE40, colors.palette.redAE10, colors.palette.transparent, colors.palette.transparent],
+      color: colors.palette.greyD3
+    }
+  }
 ]
 
 const SngListComponent = (props: any) => {
@@ -142,10 +187,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const getSectionTitle = (title) => (
     titleDetails[title]
-      ? <View style={styles.Content}>
-        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.tournamentSectionHeaderIconColor}/>
-        <CustomText style={styles.ContentValue}>{titleDetails[title].title}</CustomText>
-      </View>
+      ? <CustomGradient
+          colors={isDark ? titleDetails[title].darkStyle.background : titleDetails[title].lightStyle.background}
+          useAngle={true}
+          angle={90}
+          style={styles.Content}
+        >
+          <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color}/>
+          <CustomText style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}>{titleDetails[title].title}</CustomText>
+        </CustomGradient>
       : null
   )
 
