@@ -95,7 +95,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
   const typesProps = useAnimatedProps(() => {
     return {
-      text: typesValue.value.filter(type => type.length).join('\n'),
+      text: typesValue.value.filter(type => type && type.length).join('\n'),
       opacity: typesValue.value.length ? 1 : 0
     } as any
   }, [])
