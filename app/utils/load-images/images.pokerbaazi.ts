@@ -590,8 +590,8 @@ export const images = {
 
   'image_tournament_icon': getSource(require('../../components/tourney-list-item-new/assets/tournament-default-icon.webp')),
   'image_satellite_icon': getSource(require('../../components/tourney-list-item-new/assets/tournament-ticket-icon.webp')),
-  'image_bounty_icon': getSource(require('../../components/tourney-list-item/assets/bounty-icon.png')),
-  'image_multi_day_icon': getSource(require('../../components/tourney-list-item/assets/multiday-icon.png')),
+  'image_bounty_icon': getSource(require('../../components/tourney-list-item-new/assets/tournament-bounty-icon.webp')),
+  'image_multi_day_icon': getSource(require('../../components/tourney-list-item-new/assets/tournament-multi-day-icon.webp')),
   'image_timer_icon': getSource(require('../../components/tourney-list-item/assets/timer-icon.png')),
   'image_nps_mini_logo': getSource(require('../../components/tourney-list-item/assets/nps-mini-logo.png')),
   'image_ribbon_lower': getSource(require('../../components/tourney-list-item/assets/ribbon-lower.png')),
