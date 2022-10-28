@@ -59,7 +59,7 @@ const leaderboardActions = self => ({
     return null
   },
 
-  fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType) {
+  fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, hideError: boolean) {
     const params = { leaderboard_type: gameType }
     try {
       self.isLoading = true
@@ -95,7 +95,9 @@ const leaderboardActions = self => ({
       self.isLoading = false
     } catch (error) {
       self.isLoading = false
-      self.rootStore.showApiError({ error, defaultError: 'getLeaderboardFailed', sentryLogText: 'getLeaderboard' })
+      if (!hideError) {
+        self.rootStore.showApiError({ error, defaultError: 'getLeaderboardFailed', sentryLogText: 'getLeaderboard' })
+      }
     }
   }),
 
@@ -271,13 +273,13 @@ const leaderboardActions = self => ({
     }
   }),
 
-  fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind) {
+  fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, hideError = false) {
     const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind)
     if (data?.groupId) {
       const { groupId } = data
       const gameType = LeaderboardGameType.CashLeaderboard
 
-      yield self.fetchLeaderboardData(gameType)
+      yield self.fetchLeaderboardData(gameType, hideError)
 
       const cashPromotion = self.cashLeaderboardData.find((promotion) => promotion.leaderboardGroup.find((group) => group.id === groupId))
       if (!cashPromotion) {
