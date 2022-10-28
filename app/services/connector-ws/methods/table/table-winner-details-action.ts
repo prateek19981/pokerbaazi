@@ -1,6 +1,7 @@
 import { TableConnector } from '@services'
 import { Sentry } from '../../../sentry'
 import _ from 'lodash'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const getRandomInt = (min, max) => {
   min = Math.ceil(min)
@@ -20,6 +21,10 @@ const handRanksDummy = [
   "STRAIGHT FLUSH",
   "ROYAL FLUSH",
 ]
+
+function getDummyWinType() {
+  return Device.isProd ? handRanksDummy[getRandomInt(0, 10)] : ""
+}
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -197,6 +202,22 @@ function getWinnerInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getWinTypeInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { winTypeInfo: [], timestamp: 0 }
+  const userInfo: { userId: number, profit: number, tableIndex: string|number, winType: string, winTypeRIT: string }[] = source.otherDetails || { }
+  for (const user in userInfo) {
+    result.winTypeInfo.push({
+      userId: this.parseInt(userInfo[user].userId),
+      seatId: this.parseInt(userInfo[user].tableIndex),
+      winType: this.parseString(userInfo[user].winType) || getDummyWinType(),
+      winTypeRIT: source.runItTwice ? this.parseString(userInfo[user].winTypeRIT) || getDummyWinType() : ""
+    })
+  }
+  result.timestamp = source.timestamp
+  return result
+}
+
 function getMuckInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
@@ -242,6 +263,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const hideState: any = { }
 
   const winnerInfo = getWinnerInfo.call(this, response)
+  const winTypeInfo = getWinTypeInfo.call(this, response)
   const muckInfo = getMuckInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
 
@@ -268,6 +290,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-player-balance', winnerInfo)
   this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
+  this.fireAnimationEvent('table-win-type-show', winTypeInfo)
   this.fireAnimationEvent('table-winner-show', winnerInfo)
 
   muckInfo.forEach(muckData => {

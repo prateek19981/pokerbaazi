@@ -1091,6 +1091,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         })).catch(onCatch)
 
+      } else if (event === 'table-win-type-show') {
+        Promise.all(params.winTypeInfo.map(async (winTypeUser, index) => {
+
+          console.log({ index, winTypeUser })
+
+        })).catch(onCatch)
+
       } else if (event === 'table-deal-cards-open-cards') {
         if (flipCardResp.length !== params.userCards.length) {
           flipCardResp = [...params.userCards]
