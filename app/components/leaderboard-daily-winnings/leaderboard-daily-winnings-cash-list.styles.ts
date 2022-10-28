@@ -62,6 +62,7 @@ export const styles = StyleSheet.create({
   DailyEarningsText: {
     color: colors.palette.blue04,
     fontSize: 13,
+    height: 24,
     lineHeight: 24,
     fontWeight: '500',
     marginLeft: 2,

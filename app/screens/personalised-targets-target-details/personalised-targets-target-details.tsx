@@ -8,7 +8,7 @@ import { translate } from '@translate'
 
 import { styles } from './personalised-targets-target-details.styles'
 import { ExpiredTargetDetails } from '../personalised-targets-expired-targets'
-import { ActiveTargetDetails } from './active-target-details'
+import { ActiveTargetDetails } from './personalised-targets-target-details-active-target-details'
 
 export enum MILESTONE_STATUS {
   COMPLETED = 'completed',

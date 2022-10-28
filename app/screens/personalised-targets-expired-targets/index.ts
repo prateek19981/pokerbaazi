@@ -1,2 +1,2 @@
-export * from './expired-target-list'
-export * from './expired-target-details'
+export * from './personalised-targets-expired-target-list'
+export * from './personalised-targets-expired-target-details'

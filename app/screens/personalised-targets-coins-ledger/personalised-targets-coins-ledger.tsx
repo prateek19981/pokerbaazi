@@ -8,7 +8,7 @@ import { useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 
-import { DetailsItem } from './components/details-item'
+import { DetailsItem } from './components/personalised-targets-coins-ledger-details-item'
 
 import { makeStyles } from './personalised-targets-coins-ledger.styles'
 
