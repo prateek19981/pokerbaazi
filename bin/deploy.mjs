@@ -258,7 +258,7 @@ async function saveChanges() {
     await execCommand(`git add '${historyFile}' '${packageFile}' '${packageLock}' '${deployFile}' '${deployScript}' '${buildGradleFile}'`)
     await execCommand(`git commit --no-verify -m '${COMMIT_MSG.replace('$VERSION$', deployedVersion)}'`)
     if (isRelease) {
-      await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
+      // await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
       await execCommand(`git push origin ${deployedVersion}`)
     }
     await execCommand(`git push --no-verify`)
