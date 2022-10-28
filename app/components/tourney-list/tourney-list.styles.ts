@@ -25,7 +25,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Content: {
     flexDirection: 'row',
     marginTop: 8,
-    height: 25
+    height: 30,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    marginBottom: 8,
   } as ViewStyle,
 
   ContentContainerStyle: {
@@ -40,16 +43,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ContentIcon: {
-    position: 'absolute',
-    top: 1,
-    left: 16,
-    opacity: 0.9,
+    marginLeft: 16,
   },
 
   ContentValue: {
-    paddingVertical: 5,
-    paddingLeft: 45,
-    fontSize: 12,
+    marginLeft: 8,
+    fontSize: 13,
     fontFamily: fonts.regular,
     color: colors.tournamentSectionHeaderTextColor,
   } as TextStyle,
