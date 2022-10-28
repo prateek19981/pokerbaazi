@@ -143,7 +143,7 @@ async function enquireUser() {
     message: 'What will be the deployed app version?',
     default: () => semver.inc(packageJson.version, VERSION_BUMP),
     validate: (value) => {
-      const versionExists = false
+      const versionExists = historyJson.findIndex(item => item.version.replace(/\+.+$/, '') === value) >= 0
       return versionExists ? `Version ${value} has already been deployed!` : true
     }
   }, {
@@ -258,7 +258,7 @@ async function saveChanges() {
     await execCommand(`git add '${historyFile}' '${packageFile}' '${packageLock}' '${deployFile}' '${deployScript}' '${buildGradleFile}'`)
     await execCommand(`git commit --no-verify -m '${COMMIT_MSG.replace('$VERSION$', deployedVersion)}'`)
     if (isRelease) {
-      // await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
+      await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
       await execCommand(`git push origin ${deployedVersion}`)
     }
     await execCommand(`git push --no-verify`)
