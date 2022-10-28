@@ -21,6 +21,7 @@ import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
 import { TinySnapCarousel } from '../tiny-snap-carousel'
 import { TinyCarouselReanimated } from '../carousel-reanimated'
+import { TourneyListItemNew } from '../tourney-list-item-new'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -195,7 +196,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const renderItem = ({ item }) => {
     if (item.itemType === -1) {
-      return <TourneyListItem tourney={item} onPress={onTourneyPress} />
+      return <TourneyListItemNew tourney={item} onPress={onTourneyPress} />
     } else if (item.itemType === -2) {
       return (
         <SngListComponent

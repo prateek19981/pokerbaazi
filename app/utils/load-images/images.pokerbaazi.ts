@@ -588,8 +588,8 @@ export const images = {
   'image_ppl_icon': getSource(require('../../screens/home-tourney/assets/ppl-icon.png')),
   'image_satellites_icon': getSource(require('../../screens/home-tourney/assets/satellites-icon.png')),
 
-  'image_tournament_icon': getSource(require('../../components/tourney-list-item/assets/tournament-icon.png')),
-  'image_satellite_icon': getSource(require('../../components/tourney-list-item/assets/sattelite-icon.png')),
+  'image_tournament_icon': getSource(require('../../components/tourney-list-item-new/assets/tournament-default-icon.webp')),
+  'image_satellite_icon': getSource(require('../../components/tourney-list-item-new/assets/tournament-ticket-icon.webp')),
   'image_bounty_icon': getSource(require('../../components/tourney-list-item/assets/bounty-icon.png')),
   'image_multi_day_icon': getSource(require('../../components/tourney-list-item/assets/multiday-icon.png')),
   'image_timer_icon': getSource(require('../../components/tourney-list-item/assets/timer-icon.png')),
