@@ -6,8 +6,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     marginHorizontal: 16,
     marginVertical: 8,
-    height: 130,
-    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.greyEDF,
+    height: 134,
+    backgroundColor: isDark ? colors.palette.black2EE6 : colors.palette.greyEDF,
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     borderRadius: 16,
@@ -79,7 +79,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 16,
     height: 16,
     marginLeft: 4,
-    marginBottom: 2,
+    marginBottom: 1,
   } as ImageStyle,
 
   TournamentPlayersContainer: {
@@ -192,7 +192,55 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardBottomContainer: {
-    height: 24,
+    height: 28,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
   } as ViewStyle,
+
+  CardBottomFirstPrize: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  FirstPrizeIcon: {
+    width: 12,
+    height: 12,
+    marginRight: 4,
+  } as ImageStyle,
+
+  FirstPrizeTicketIcon: {
+    width: 14,
+    height: 14,
+    marginLeft: 3,
+    marginBottom: 1,
+  } as ImageStyle,
+
+  FirstPrizeText: {
+    fontSize: 13,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+
+  CardBottomEndTime: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TournamentEndText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey50
+  } as TextStyle,
+
+  ToolTipText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: colors.palette.whiteEA,
+  } as TextStyle,
 
 })

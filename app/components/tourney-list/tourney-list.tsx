@@ -8,8 +8,6 @@ import { translate } from '@translate'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
-
-import { TourneyListItem } from '../tourney-list-item'
 import { CustomFlashList } from '../custom-flash-list'
 import { SngListCompact } from '../sng'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
@@ -19,7 +17,6 @@ import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
-import { TinySnapCarousel } from '../tiny-snap-carousel'
 import { TinyCarouselReanimated } from '../carousel-reanimated'
 import { TourneyListItemNew } from '../tourney-list-item-new'
 
@@ -220,7 +217,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
-        estimatedItemSize={87}
+        estimatedItemSize={134}
         renderItem={renderItem}
         isRefreshing={isRefreshing}
         onRefresh={onRefresh}
