@@ -143,7 +143,7 @@ async function enquireUser() {
     message: 'What will be the deployed app version?',
     default: () => semver.inc(packageJson.version, VERSION_BUMP),
     validate: (value) => {
-      const versionExists = historyJson.findIndex(item => item.version.replace(/\+.+$/, '') === value) >= 0
+      const versionExists = false
       return versionExists ? `Version ${value} has already been deployed!` : true
     }
   }, {
