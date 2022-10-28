@@ -47,6 +47,7 @@ const MainTabsScreenOptions = {
   lazy: false,
   headerShown: false,
   swipeEnabled: false,
+  animationEnabled: false,
 }
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
