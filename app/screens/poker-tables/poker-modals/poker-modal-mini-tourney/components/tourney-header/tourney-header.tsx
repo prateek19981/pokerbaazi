@@ -176,14 +176,19 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
             </View>
           </View>
           <View style={[styles.InnerContainer, styles.PD8]}>
-            <View style={styles.EntrantsContainer}>
-              <CustomText style={styles.InnerHeader}>1st Prize</CustomText>
-              <CustomText style={styles.Contents}>{firstPrize}</CustomText>
+            <View style={[styles.EntrantsContainer, styles.EntrantsContainerFlexRow]}>
+              <CustomImage style={styles.CupImagePrize} source={images['image_first_prize']} />
+              <View>
+                <CustomText style={styles.InnerHeader}>1st Prize</CustomText>
+                <CustomText style={styles.Contents}>{`₹${convertNumberToCommasKLC(firstPrize, false, true, true)}`}</CustomText>
+              </View>
             </View>
-            <View style={styles.EntrantsContainer} />
-            <View style={styles.EntrantsContainer}>
-              <CustomText style={styles.InnerHeader}>Next Prize</CustomText>
-              <CustomText style={styles.Contents}>{nextPrize}</CustomText>
+            <View style={[styles.EntrantsContainer, styles.EntrantsContainerFlexRow]}>
+              <CustomImage style={styles.CupImagePrize} source={images['image_next_prize']} />
+              <View>
+                <CustomText style={styles.InnerHeader}>Next Prize</CustomText>
+                <CustomText style={styles.Contents}>{`₹${convertNumberToCommasKLC(nextPrize, false, true, true)}`}</CustomText>
+              </View>
             </View>
           </View>
         </View>

@@ -470,6 +470,8 @@ export const images = {
   'image_cash_games_players_icon': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/cash-games-players-icon.png')),
   'image_money_earned': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/money-earned/money-earned.png')),
   'image_cup': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/cup.png')),
+  'image_first_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/first-prize-icon.webp')),
+  'image_next_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/next-prize-icon.webp')),
   'image_table_switch_active': getSource(require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-active.png')),
   'image_table_switch_normal': getSource(require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-normal.png')),
   'image_sun_flare': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/sun-flare.png')),
