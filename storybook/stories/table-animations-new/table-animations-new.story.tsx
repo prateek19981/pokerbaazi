@@ -216,7 +216,7 @@ export const NewTableAnimationStory = () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
       await blocks.bankChips.current?.isWait()
       await Promise.all([
-        blocks.bankChips.current?.winChips(true, winnerInfo),
+        blocks.bankChips.current?.winChips(true, winnerInfo, () => {}),
         blocks.dealCards.current.bump(true, winnerInfo),
         Promise.all(winnerInfo.map(({ seatId }) => blocks.players.current?.getByIndex(seatId).bump()))
       ])
@@ -895,8 +895,8 @@ export const NewTableAnimationStory = () => {
 
     const playerRandom = () => {
       blocks.players.current.getAll().forEach((player) => {
-        player.setAvatar(true, RANDOM)
-        player.getBountyChip().show(true, random(10, 1000), true)
+        player.setAvatar(1)
+        player.getBountyChip().show(true, random(10, 1000))
         player.setUsername(`User-${Math.round(Math.random() * 25)}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
@@ -994,7 +994,7 @@ export const NewTableAnimationStory = () => {
       try {
         await Promise.all(
           winners.map(index => {
-            return blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton)
+            return blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton, ['THREE OF A KIND', 'TWO PAIR'])
           })
         )
       } catch (err) {
@@ -1150,7 +1150,7 @@ export const NewTableAnimationStory = () => {
   const PlayerHandStrengthUseCase = () => {
 
     const show = () => {
-      blocks.playerHandStrength.current.show('10', true)
+      blocks.playerHandStrength.current.show(true, '10')
     }
 
     const hide = () => {
@@ -1183,7 +1183,7 @@ export const NewTableAnimationStory = () => {
     const show = (animation) => {
       points.seats.forEach((_, seatIndex) => {
         const bountyChip = blocks.chatBubble.current.getByIndex(seatIndex)
-        bountyChip.show('123456789112345678', animation)
+        bountyChip.show(animation, '123456789112345678')
       })
     }
     const hide = (animation) => {
@@ -1296,7 +1296,7 @@ export const NewTableAnimationStory = () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
       await blocks.bankChips.current?.isWait()
       await Promise.all([
-        blocks.bankChips.current?.winChips(true, winnerInfo),
+        blocks.bankChips.current?.winChips(true, winnerInfo, () => {}),
         blocks.dealCards.current.bump(true, winnerInfo),
         Promise.all(winnerInfo.map(({ seatId }) => blocks.players.current?.getByIndex(seatId).bump()))
       ])
@@ -1320,10 +1320,10 @@ export const NewTableAnimationStory = () => {
     const hide = () => {
       Promise.all(
         blocks.players.current.getAll().map((player) => Promise.all([
-          player.setVisibility(false),
+          player.setVisibility(false, false),
           player.getBountyChip().hide(false),
           player.getSeat().setVisibility(false, false),
-          player.getSeat().setVisibility(true),
+          player.getSeat().setVisibility(true, true),
           player.getStatus().hide(),
         ]))
       )
@@ -1365,8 +1365,8 @@ export const NewTableAnimationStory = () => {
 
   const TableBlocks = () => {
     return (
-      <CustomImageBackground source={backgroundSource} style={[styles.Table, { zIndex: -100 }]} imageStyle={{ zIndex: -100 }}>
-        <CustomImage style={[styles.TableBackground, { zIndex: -100 }]} source={imageSource} fadeDuration={0} />
+      <CustomImageBackground source={backgroundSource} style={styles.Table} >
+        <CustomImage style={styles.TableBackground} source={imageSource} fadeDuration={0} />
         <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} />
         <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} />
         <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
@@ -1392,6 +1392,7 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <WinnerUseCase/>
             <PlayerUseCase/>
             <TimingUseCase/>
             <OpenCardsUseCase/>
@@ -1402,7 +1403,6 @@ export const NewTableAnimationStory = () => {
             <StatusesUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerHandStrengthUseCase/>
-            <WinnerUseCase/>
             <RitUseCase/>
             <SeatsSpinUseCase/>
             <EmojiUseCase/>

@@ -1081,7 +1081,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             return null
           }
 
-          blocks.winner?.current?.getByIndex(winnerIndex).show(shouldAnimate, winner.seatId, formattedProfit, winner.isWinTheButton)
+          await blocks.winner?.current?.getByIndex(winnerIndex).show(
+            shouldAnimate,
+            winner.seatId,
+            formattedProfit,
+            winner.isWinTheButton,
+            [winner.winType, winner.winTypeRIT]
+          )
+
         })).catch(onCatch)
 
       } else if (event === 'table-deal-cards-open-cards') {

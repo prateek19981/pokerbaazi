@@ -1,6 +1,6 @@
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps, interpolate } from 'react-native-reanimated'
-import { StyleProp, TextInput, ViewStyle } from 'react-native'
+import { StyleProp, View, TextInput, ViewStyle } from 'react-native'
 import { images } from '@utils'
 import { CustomLottieView } from '@components'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
@@ -21,7 +21,7 @@ export interface BlockWinnerProps {
 }
 
 export interface BlockWinnerRef {
-  show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => Promise<void>
+  show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean, types: string[]) => Promise<void>
   hide: (animate: boolean) => Promise<void>
   jump: (toSeatId: number, showImmediately?: boolean) => void
   reset: (animate?: boolean) => Promise<void>
@@ -40,6 +40,11 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   const visibility = useSharedValue(visible ? 1 : 0)
   const amountValue = useSharedValue(null)
   const theButton = useSharedValue(null)
+  const typesValue = useSharedValue([])
+
+  const dividerSource = images['image_winner_divider']
+  const backgroundSource = images['image_winner_background']
+  const glowSource = images['image_winner_top_glow']
 
   const containerStyle = useAnimatedStyle(() => {
 
@@ -88,6 +93,13 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     } as any
   }, [])
 
+  const typesProps = useAnimatedProps(() => {
+    return {
+      text: typesValue.value.filter(type => type.length).join('\n'),
+      opacity: typesValue.value.length ? 1 : 0
+    } as any
+  }, [])
+
   const resetSpinningState = () => {
     lottieRef.current?.pause()
     lottieRef.current?.reset()
@@ -96,12 +108,13 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    show: async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
+    show: async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean, types: []) => {
 
       // Sync with player bump animate
       const delay = DURATION.WINNER_DELAY
 
       amountValue.value = amount
+      typesValue.value = types
 
       theButton.value = isWinTheButton
 
@@ -144,8 +157,13 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   return (
     <Animated.View animatedProps={containerProps} style={[styles.Container, containerStyle]} pointerEvents={'none'}>
       <AnimatedTextInput style={styles.Amount} animatedProps={amountProps} editable={false} underlineColorAndroid={null}/>
-      <ReanimatedFastImage style={[styles.Backer, backerStyle]} resizeMode={'contain'} source={images['image_winner_top_glow']} />
+      <ReanimatedFastImage style={[styles.Backer, backerStyle]} resizeMode={'contain'} source={glowSource} />
       <ReanimatedLottieView style={[styles.LottieContainer, lottieStyle]} ref={lottieRef} source={undefined} loop={true} />
+      <View style={styles.TypesContainer}>
+        <ReanimatedFastImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
+        <AnimatedTextInput style={styles.Types} animatedProps={typesProps} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
+        <ReanimatedFastImage style={styles.TypesDivider} source={dividerSource} />
+      </View>
     </Animated.View>
   )
 

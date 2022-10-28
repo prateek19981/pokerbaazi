@@ -486,6 +486,9 @@ export const images = {
   'image_leaderboard_background_green': getSource(require('../../components/leaderboard-daily-winnings/assets/leaderboard-bg-green.webp')),
   'image_leaderboard_background_purple': getSource(require('../../components/leaderboard-daily-winnings/assets/leaderboard-bg-purple.webp')),
 
+  'image_winner_divider': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-winner/assets/divider.png')),
+  'image_winner_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-winner/assets/background.png')),
+
   'image_dealer_button': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png')),
   'image_tourney_cup': getSource(require('../../screens/lobby-winners/assets/tourney-icon/tourney-icon.png')),
 
