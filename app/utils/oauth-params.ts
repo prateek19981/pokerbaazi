@@ -86,6 +86,8 @@ const getDeviceModel = (): string => {
 
 const getCommonParams = async (forceRefresh = false) => {
   if (!commonDeviceParams || forceRefresh) {
+    const firebaseData = await getFirebaseNotificationToken()
+
     commonDeviceParams = {
       'device_fingerprint': getDeviceFingerprintId(),
       'app_type': Device.appType,
@@ -98,7 +100,7 @@ const getCommonParams = async (forceRefresh = false) => {
       'device_ad_identifier': await getDeviceAdId(),
       'pack_version': getPackVersion(),
       'build_version': getBuildVersion(),
-      'device_token': await getFirebaseNotificationToken(),
+      'device_token': firebaseData.deviceToken,
       'user_id_game': await Shield.getSessionId(),
     }
   }
