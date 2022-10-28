@@ -130,7 +130,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
     handleLeaderboardData: async (params) => {
       const { fetchLeaderboard, table, bigBlind } = params
       if (fetchLeaderboard) {
-        const data = await store.LeaderboardStore.fetchLeaderBoardData(table, bigBlind)
+        const data = await store.LeaderboardStore.fetchLeaderBoardData(table, bigBlind, true)
         const { paidPlaces, userRank, promotionName } = data
         if (userRank) {
           params = {

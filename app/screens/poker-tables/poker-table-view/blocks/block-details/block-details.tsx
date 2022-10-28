@@ -77,7 +77,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
     try {
       if (!table?.isTourney) {
         const { gameBigBlind } = table?.c?.gameState || {}
-        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind)
+        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, true)
         rankAndPaidPlacesRef.current?.showLeaderboardData(data)
       }
     } catch (err) {
