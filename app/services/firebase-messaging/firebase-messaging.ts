@@ -35,9 +35,9 @@ export const getFirebaseNotificationToken = async (onTokenRefresh?: TokenRefresh
       return { deviceToken: token, firebaseToken: firebaseIdToken }
     }
   } catch (error) {
-    return ''
+    return { deviceToken: '', firebaseToken: '' }
   }
-  return ''
+  return { deviceToken: '', firebaseToken: '' }
 }
 
 const onFirebaseNotificationOpenedApp = async () => {
