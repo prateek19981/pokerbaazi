@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.457+staging-test.soft",
+  "version": "2.2.458+release.soft",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
@@ -15,7 +15,6 @@
     "format:md": "prettier --write '**/*.md'",
     "format:ts": "prettier --write '**/*.ts{,x}'",
     "hack:types-react-native": "rimraf node_modules/@types/react-native/node_modules/@types",
-    "hack:react-native-tab-view": "npm explore react-native-tab-view bob build",
     "jetify": "npx jetify",
     "lint": "eslint app storybook --fix --ext .js,.ts,.tsx",
     "patch": "patch-package",

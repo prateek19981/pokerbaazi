@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -66,9 +66,16 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
+  EntrantsContainerFlexRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
   InnerContainer: {
     flex: 1,
     flexDirection: 'row',
+    backgroundColor: colors.palette.black10
   },
 
   TourneyBreakRowContainer: {
@@ -121,6 +128,14 @@ export const styles = StyleSheet.create({
     width: 29,
     height: 34,
   },
+
+  CupImagePrize: {
+    width: 36,
+    height: 36,
+    marginRight: 6,
+    marginTop: 2,
+    opacity: 0.8,
+  } as ImageStyle,
 
   Separator: {
     height: 8,
