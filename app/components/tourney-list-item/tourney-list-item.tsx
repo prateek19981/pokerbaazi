@@ -1,9 +1,9 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, getDate, getTime, images, CustomSvg } from '@utils'
+import { convertNumberToCommasKLC, getDate, getTime, images } from '@utils'
 import { translate } from '@translate'
-import { TourneyListPresets, TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
 
 import { CustomImage, CustomText } from '../custom-native-components'
@@ -11,6 +11,10 @@ import { CardView } from '../card-view/card-view'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles } from './tourney-list-item.styles'
+import { Tooltip } from '../tooltip'
+import PrizeIcon from './assets/tournament-prize-icon.svg'
+import PlayersIcon from './assets/tournament-players-icon.svg'
+import EntryIcon from './assets/tournament-entry-icon.svg'
 
 const tournamentCardIconUris = {
   1: images['image_tournament_icon'],
@@ -28,6 +32,18 @@ const getTourneyIcon = (tourney) => {
   return 1
 }
 
+const FeaturedIcon = (props:any) => {
+  const { styles } = props
+
+  return (
+    <View style={styles.FeaturedContainer}>
+      <View style={styles.RibbonLower} />
+      <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
+      <CustomText style={styles.FeaturedText}>{translate('tourney.featured')}</CustomText>
+    </View>
+  )
+}
+
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
   const { tourney, onPress } = props
   const {
@@ -42,82 +58,116 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     isEntryTicket,
     isPrizeTicket,
     prizeTicketsCount,
-    isMultiDay
+    isMultiDay,
+    firstRankPrize
   } = tourney
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const date = getDate(startTime)
+  const TourneyPresets = isDark ? TourneyListPresetsDark : TourneyListPresets
+
+  let date = getDate(startTime)
+  if (date === getDate(Date.now())) {
+    date = "Today"
+  }
   const time = getTime(startTime)
 
   const prize = (isMultiDay || !isPrizeTicket)
     ? convertNumberToCommasKLC(winAmount, true, false, true)
     : (prizeTicketsCount || '')
 
-  return (
-    <CardView style={styles.Container} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
-      <View style={styles.SubContainer}>
-        <View style={styles.RibbonIconContainer}>
-          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.RibbonIcon}/>
-        </View>
-        <View style={styles.DetailsContainer}>
-          <View style={styles.MainContent}>
-            <View style={styles.TournamentName}>
-              {showNps && <CustomImage source={images['image_nps_mini_logo']} style={styles.NPSIcon}/>}
-              <CustomText numberOfLines={1} style={styles.TourneyName}>{tourneyName}</CustomText>
-            </View>
-            <View style={styles.ContentContainer}>
-              <View style={styles.PrizeContainer}>
-                <CustomImage source={images['image_small_cup_icon']} style={styles.PrizeCupIcon}/>
-                <CustomText style={styles.PrizeText}>{prize}</CustomText>
-                {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
-              </View>
-              <View style={styles.PlayersContainer}>
-                <CustomImage style={styles.PlayersIcon} source={images['image_cash_games_players_icon']} />
-                <CustomText style={styles.PlayersCount}>{playerCount}</CustomText>
-              </View>
-            </View>
+  const toolTip = (child = () => (<View/>), data) => {
+    const { text, height, width } = data
+    return (
+      <Tooltip
+        skipAndroidStatusBar={true}
+        pointerColor={isDark ? colors.palette.black : colors.palette.black}
+        containerStyle={{}}
+        backgroundColor={isDark ? colors.palette.black : colors.palette.black}
+        overlayColor={colors.palette.transparent}
+        popover={<CustomText style={styles.ToolTipText}>{text}</CustomText>}
+        height={height}
+        width={width}
+        toggleOnPress={true}
+        withOverlay={false}
+      >
+        {child()}
+      </Tooltip>
+    )
+  }
 
-            <View style={styles.BuyInContainer}>
-              <CustomText style={styles.BuyInLabel}>{translate('tourney.buyIn')}:</CustomText>
-              <CustomImage style={styles.BuyInIcon} source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} />
-              <CustomText style={isEntryTicket ? styles.BuyInTicketValue : styles.BuyInValue}>
-                {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(buyIn, true, false, true)}
+  return (
+    <CardView style={styles.CardContainer} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
+      <View style={styles.CardTopContainer}>
+        <View style={styles.CardTopLeftContainer}>
+          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
+        </View>
+        <View style={styles.CardTopRightContainer}>
+          <View style={styles.TournamentNameContainer}>
+            <CustomText numberOfLines={1} style={styles.TournamentNameText}>{tourneyName}</CustomText>
+          </View>
+          <View style={styles.TournamentInfoContainer}>
+            <View style={styles.TournamentPrizeContainer}>
+              <PrizeIcon width={16} height={16} style={styles.TournamentPrizeIcon} />
+              <CustomText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>{(isPrizeTicket && !isMultiDay) ? prize : `₹${prize}`}</CustomText>
+              {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
+            </View>
+            <View style={styles.TournamentPlayersContainer}>
+              <PlayersIcon width={16} height={16} style={styles.TournamentPlayersIcon} />
+              <CustomText style={[styles.TournamentInfoText, styles.TournamentPlayersText]}>{playerCount}</CustomText>
+            </View>
+            <View style={styles.TournamentEntryContainer}>
+              {
+                isEntryTicket
+                  ? <CustomImage style={styles.TournamentEntryIcon} source={images['image_ticket_icon']} />
+                  : <EntryIcon width={16} height={16} style={styles.TournamentEntryIcon} />
+              }
+              <CustomText style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}>
+                {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}
               </CustomText>
             </View>
           </View>
-          <View style={styles.DateTimeContainer}>
-            <CustomText style={styles.DateText}>{date}</CustomText>
-            <CustomSvg.Svg style={styles.TimeGradient} height="20" width="45">
-              <CustomSvg.Defs>
-                <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                  <CustomSvg.Stop offset="0" stopColor={isDark ? colors.palette.black00 : colors.palette.grey8B} stopOpacity="0.3"/>
-                  <CustomSvg.Stop offset="1" stopColor={isDark ? colors.palette.black00 : colors.palette.greyE5} stopOpacity="0.7"/>
-                </CustomSvg.LinearGradient>
-                <CustomText style={styles.TimeText}>{time}</CustomText>
-              </CustomSvg.Defs>
-              <CustomSvg.Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
-            </CustomSvg.Svg>
+          <View style={styles.TournamentTimeStatusContainer}>
+            <View
+              style={[
+                styles.TournamentTimeStatusView,
+                { borderColor: TourneyPresets[status]?.borderColor },
+                { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
+              ]}
+            >
+              <View style={styles.TournamentTimeView}>
+                <CustomText style={styles.TournamentDateText}>{date}</CustomText>
+                <CustomText style={styles.TournamentTimeText}>{time}</CustomText>
+              </View>
+              <View style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
+                <CustomText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
+                <View style={styles.TournamentStatusArrow}/>
+              </View>
+            </View>
           </View>
         </View>
-        <View
-          style={[
-            styles.RegistrationTextContainer,
-            { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
-          ]}
-        >
-          <CustomText style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
-          <View style={styles.Arrow}/>
+      </View>
+      <View style={styles.CardBottomContainer}>
+        {toolTip(() => (
+        <View style={styles.CardBottomFirstPrize}>
+          <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
+          {
+            isPrizeTicket
+              ? <CustomImage source={images['image_ticket_icon']} style={styles.FirstPrizeTicketIcon}/>
+              : <CustomText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
+          }
+        </View>
+        ), {
+          text: isPrizeTicket ? `First Prize = Ticket Worth ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}` : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
+          height: 40,
+          width: 190
+        })}
+        <View style={styles.CardBottomEndTime}>
+          <CustomText style={styles.TournamentEndText}>Takes ~2hrs to complete</CustomText>
         </View>
       </View>
-      {
-        featured && <View style={styles.FeaturedContainer}>
-          <View style={styles.RibbonLower} />
-          <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
-          <CustomText style={styles.FeaturedText}>{translate('tourney.featured')}</CustomText>
-        </View>
-      }
+      {featured ? <FeaturedIcon styles={styles}/> : null}
     </CardView>
   )
 }
