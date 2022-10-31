@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, getDate, getTime, images } from '@utils'
+import { convertNumberToCommasKLC, getDate, getSuperScript, getTime, images, randomNumberGenerator } from '@utils'
 import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
@@ -10,8 +10,7 @@ import { CustomImage, CustomText } from '../custom-native-components'
 import { CardView } from '../card-view/card-view'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
-import { makeStyles } from './tourney-list-item.styles'
-import { Tooltip } from '../tooltip'
+import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
 import PrizeIcon from './assets/tournament-prize-icon.svg'
 import PlayersIcon from './assets/tournament-players-icon.svg'
 import EntryIcon from './assets/tournament-entry-icon.svg'
@@ -44,6 +43,72 @@ const FeaturedIcon = (props:any) => {
   )
 }
 
+const FirstPrizeAmount = (props:any) => {
+  const { styles, firstRankPrize } = props
+  if (!firstRankPrize) {
+    return null
+  }
+  return (
+    <>
+      <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
+      <CustomText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
+    </>
+  )
+}
+
+const FirstPrizeTicket = (props:any) => {
+  const { styles, prize, isMultiDay } = props
+
+  if (isMultiDay) {
+    return null
+  }
+
+  return (
+    <>
+      {
+        prize > 1
+          ? <View style={styles.MultipleTicketsContainer}>
+              <CustomText style={styles.FirstPrizeTicketText}>1</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
+            </View>
+          : <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
+      }
+      <CustomImage source={images['image_ticket_icon']} style={styles.FirstPrizeTicketIcon}/>
+    </>
+  )
+}
+
+const BottomContainerData = (props:any) => {
+  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime } = props
+
+  let completionTimeText = `${completionTime} mins`
+  if (completionTime && completionTime >= 60) {
+    const hrs = Math.round(completionTime / 60)
+    completionTimeText = `${hrs} hr${hrs > 1 ? 's' : ''}`
+  }
+
+  return (
+    <View style={styles.CardBottomContainer}>
+      <View style={styles.CardBottomFirstPrize}>
+        {
+          isPrizeTicket
+            ? <FirstPrizeTicket styles={styles} prize={prize} isMultiDay={isMultiDay} />
+            : <FirstPrizeAmount styles={styles} firstRankPrize={firstRankPrize} />
+        }
+      </View>
+      <View style={styles.CardBottomEndTime}>
+        {
+          completionTime
+            ? <CustomText style={styles.TournamentEndText}>{`Takes ~${completionTimeText} to complete`}</CustomText>
+            : null
+        }
+      </View>
+    </View>
+  )
+}
+
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
   const { tourney, onPress } = props
   const {
@@ -59,7 +124,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     isPrizeTicket,
     prizeTicketsCount,
     isMultiDay,
-    firstRankPrize
+    firstRankPrize,
+    completionTime = randomNumberGenerator(10, 500, 0)
   } = tourney
 
   const { colors, isDark } = useTheme()
@@ -77,28 +143,19 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     ? convertNumberToCommasKLC(winAmount, true, false, true)
     : (prizeTicketsCount || '')
 
-  const toolTip = (child = () => (<View/>), data) => {
-    const { text, height, width } = data
-    return (
-      <Tooltip
-        skipAndroidStatusBar={true}
-        pointerColor={isDark ? colors.palette.black : colors.palette.black}
-        containerStyle={{}}
-        backgroundColor={isDark ? colors.palette.black : colors.palette.black}
-        overlayColor={colors.palette.transparent}
-        popover={<CustomText style={styles.ToolTipText}>{text}</CustomText>}
-        height={height}
-        width={width}
-        toggleOnPress={true}
-        withOverlay={false}
-      >
-        {child()}
-      </Tooltip>
-    )
+  let showBottomContainer = true
+  if (isPrizeTicket) {
+    if (isMultiDay && !completionTime) {
+      showBottomContainer = false
+    }
+  } else {
+    if (!firstRankPrize && !completionTime) {
+      showBottomContainer = false
+    }
   }
 
   return (
-    <CardView style={styles.CardContainer} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
+    <CardView style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
       <View style={styles.CardTopContainer}>
         <View style={styles.CardTopLeftContainer}>
           <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
@@ -148,25 +205,18 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
           </View>
         </View>
       </View>
-      <View style={styles.CardBottomContainer}>
-        {toolTip(() => (
-        <View style={styles.CardBottomFirstPrize}>
-          <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
-          {
-            isPrizeTicket
-              ? <CustomImage source={images['image_ticket_icon']} style={styles.FirstPrizeTicketIcon}/>
-              : <CustomText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
-          }
-        </View>
-        ), {
-          text: isPrizeTicket ? `First Prize = Ticket Worth ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}` : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
-          height: 40,
-          width: 190
-        })}
-        <View style={styles.CardBottomEndTime}>
-          <CustomText style={styles.TournamentEndText}>Takes ~2hrs to complete</CustomText>
-        </View>
-      </View>
+      {
+        showBottomContainer
+          ? <BottomContainerData
+              styles={styles}
+              firstRankPrize={firstRankPrize}
+              isPrizeTicket={isPrizeTicket}
+              prize={prize}
+              isMultiDay={isMultiDay}
+              completionTime={completionTime}
+            />
+          : null
+      }
       {featured ? <FeaturedIcon styles={styles}/> : null}
     </CardView>
   )

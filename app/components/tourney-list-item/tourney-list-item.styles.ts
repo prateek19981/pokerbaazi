@@ -1,12 +1,16 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
+export const TOURNEY_CARD_HEIGHT = 134
+export const TOURNEY_CARD_TOP_HEIGHT = 106
+export const TOURNEY_CARD_BOTTOM_HEIGHT = TOURNEY_CARD_HEIGHT - TOURNEY_CARD_TOP_HEIGHT
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
     flex: 1,
     marginHorizontal: 16,
     marginVertical: 8,
-    height: 134,
+    height: TOURNEY_CARD_HEIGHT,
     backgroundColor: isDark ? colors.palette.black2EE6 : colors.palette.greyEDF,
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
@@ -15,7 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardTopContainer: {
     flex: 1,
-    height: 106,
+    height: TOURNEY_CARD_TOP_HEIGHT,
     backgroundColor: colors.cardViewBackgroundColor,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
@@ -190,7 +194,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardBottomContainer: {
-    height: 28,
+    height: TOURNEY_CARD_BOTTOM_HEIGHT,
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
@@ -221,6 +225,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 13,
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+
+  MultipleTicketsContainer: {
+    flexDirection: 'row',
+    marginRight: 3,
+  } as ViewStyle,
+
+  FirstPrizeTicketText: {
+    fontSize: 12,
+    lineHeight: 12,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey50,
+  } as TextStyle,
+
+  FirstPrizeTicketSuperScriptText: {
+    fontSize: 8,
+    lineHeight: 8,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey50,
   } as TextStyle,
 
   CardBottomEndTime: {
