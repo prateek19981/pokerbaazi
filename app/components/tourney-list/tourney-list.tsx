@@ -18,7 +18,7 @@ import SectionRedirection from '../common-assets/section-redirection.svg'
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
 import { TinyCarouselReanimated } from '../carousel-reanimated'
-import { TourneyListItemNew } from '../tourney-list-item-new'
+import { TourneyListItem } from '../tourney-list-item'
 import { CustomGradient } from '../custom-gradient'
 
 enum TITLE {
@@ -243,7 +243,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const renderItem = ({ item }) => {
     if (item.itemType === -1) {
-      return <TourneyListItemNew tourney={item} onPress={onTourneyPress} />
+      return <TourneyListItem tourney={item} onPress={onTourneyPress} />
     } else if (item.itemType === -2) {
       return (
         <SngListComponent

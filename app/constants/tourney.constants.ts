@@ -125,4 +125,5 @@ export interface TourneyType {
   gameType?: string
   serverId?: number
   serverUrl?: string
+  completionTime?: number
 }
