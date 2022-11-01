@@ -92,4 +92,33 @@ export const styles = StyleSheet.create({
     width: '80%',
   },
 
+  Types: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 7 * Device.tableScale,
+    lineHeight: 7 * Device.tableScale,
+    textAlign: 'center',
+    includeFontPadding: false,
+    paddingTop: 4 * Device.tableScale,
+    paddingBottom: 2 * Device.tableScale,
+  },
+
+  TypesContainer: {
+    flex: 1,
+    zIndex: Z_INDEX_BLOCKS.PLAYER,
+    position: 'absolute',
+    width: PLAYER_WIDTH,
+    top: PLAYER_HEIGHT * 0.75,
+  },
+
+  TypesBackground: {
+    position: 'absolute',
+    height: '100%',
+    width: '100%',
+  },
+
+  TypesDivider: {
+    height: 2 * Device.tableScale,
+    width: '100%',
+  },
 })

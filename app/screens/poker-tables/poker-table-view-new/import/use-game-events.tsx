@@ -621,6 +621,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           Promise.all(blocks.player?.current?.getAll().map(async (player) => {
             const status = player.getStatus()
             await Promise.all([
+              player.handStrength(shouldAnimate, []),
               status.resetSitout(shouldAnimateOnReset),
               status.resetPlayerTurn(shouldAnimateOnReset),
               status.resetBlackout(shouldAnimateOnReset),
@@ -1086,16 +1087,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             winner.seatId,
             formattedProfit,
             winner.isWinTheButton,
-            [winner.winType, winner.winTypeRIT]
           )
 
         })).catch(onCatch)
 
       } else if (event === 'table-win-type-show') {
-        Promise.all(params.winTypeInfo.map(async (winTypeUser, index) => {
-
-          console.log({ index, winTypeUser })
-
+        Promise.all(params.winTypeInfo.map(async (user) => {
+          blocks.player?.current?.getByIndex(user.seatId)?.handStrength(shouldAnimate, [user.winType, user.winTypeRIT])?.catch(onCatch)
         })).catch(onCatch)
 
       } else if (event === 'table-deal-cards-open-cards') {

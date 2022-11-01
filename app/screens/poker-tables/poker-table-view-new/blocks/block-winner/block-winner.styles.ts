@@ -35,36 +35,6 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
   },
 
-  Types: {
-    color: colors.palette.white,
-    fontFamily: fonts.medium,
-    fontSize: 7 * Device.tableScale,
-    lineHeight: 7 * Device.tableScale,
-    textAlign: 'center',
-    includeFontPadding: false,
-    paddingTop: 4 * Device.tableScale,
-    paddingBottom: 2 * Device.tableScale,
-  },
-
-  TypesContainer: {
-    flex: 1,
-    position: 'absolute',
-    top: 122 * Device.tableScale,
-    zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON,
-    width: PLAYER_SIZE,
-  },
-
-  TypesBackground: {
-    position: 'absolute',
-    height: '100%',
-    width: '100%',
-  },
-
-  TypesDivider: {
-    height: 2 * Device.tableScale,
-    width: '100%',
-  },
-
   LottieContainer: {
     position: 'absolute',
   },

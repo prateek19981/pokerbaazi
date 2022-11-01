@@ -905,6 +905,7 @@ export const NewTableAnimationStory = () => {
     const userReset = (animation) => {
       blocks.players.current.getAll().forEach((player) => {
         player.setVisibility(false, false)
+        player.handStrength(animation, [])
       })
     }
 
@@ -917,6 +918,12 @@ export const NewTableAnimationStory = () => {
     const flip = (animation) => {
       blocks.players.current.getAll().forEach((player) => {
         player.flip(true)
+      })
+    }
+
+    const winType = (animation) => {
+      blocks.players.current.getAll().forEach((player) => {
+        player.handStrength(animation, ['THREE OF A KIND', 'TWO PAIR'])
       })
     }
 
@@ -969,6 +976,13 @@ export const NewTableAnimationStory = () => {
           />
         </View>
         <View style={styles.Column}>
+        <Button
+            title="winType"
+            onPress={() => winType(true)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
           <Button
             title="Random"
             onPress={() => update()}
@@ -994,7 +1008,7 @@ export const NewTableAnimationStory = () => {
       try {
         await Promise.all(
           winners.map(index => {
-            return blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton, ['THREE OF A KIND', 'TWO PAIR'])
+            return blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton)
           })
         )
       } catch (err) {
@@ -1392,15 +1406,15 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <WinnerUseCase/>
             <PlayerUseCase/>
+            <StatusesUseCase/>
             <TimingUseCase/>
+            <WinnerUseCase/>
             <OpenCardsUseCase/>
             <BankUseCase/>
             <DealCardsUseCase/>
             <ResetUseCase/>
             <ChipsUseCase/>
-            <StatusesUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerHandStrengthUseCase/>
             <RitUseCase/>

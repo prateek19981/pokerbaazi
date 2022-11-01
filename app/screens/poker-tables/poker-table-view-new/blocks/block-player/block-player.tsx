@@ -8,8 +8,8 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated'
 import { CustomFastImage } from '../../../../../components/custom-fast-image'
-import { avatars, background } from './block-player.assets'
-import { styles } from './block-player.styles'
+import { avatars } from './block-player.assets'
+import { styles, PLAYER_HEIGHT } from './block-player.styles'
 import { TOGGLE, animateTiming } from '../common/common'
 import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -48,6 +48,7 @@ export interface BlockPlayerRef {
   getStatus(): StatusLabelsRef
   getBountyChip(): BountyChipsRef
   updateBorder: (color?: string) => void
+  handStrength: (animate: boolean, types: string[]) => void
 }
 
 export enum BlockPlayerPositionAnimationType {
@@ -82,6 +83,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const imageSource = images[getAvatarIcon()]
   const flareSource = images['image_sun_flare']
   const dividerSource = images['image_divider']
+  const dividerWinnerSource = images['image_winner_divider']
+  const backgroundSource = images['image_winner_background']
 
   const imageRef = useRef(null)
 
@@ -89,16 +92,17 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const statusRef = useRef<StatusLabelsRef>(null)
   const bountyChipRef = useRef<BountyChipsRef>(null)
 
+  const typesValue = useSharedValue([])
   const usernameValue = useSharedValue(username)
   const balanceValue = useSharedValue(`${balance}`)
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
   const scaleProgress = useSharedValue(0)
   const flipProgress = useSharedValue(0)
+  const typesProgress = useSharedValue(0)
 
   const badgeColor = useSharedValue(colors.palette.grey70)
 
   const avatarValueRef = useRef<number>(avatar)
-
   const visibilityValueRef = useRef<boolean>(visibility)
 
   const containerStyle = useAnimatedStyle(() => {
@@ -159,6 +163,22 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       borderColor: badgeColor.value,
     }
   })
+
+  const typesProps = useAnimatedProps(() => {
+    return {
+      text: typesValue.value.join('\n'),
+    } as any
+  }, [])
+
+  const typesStyle = useAnimatedStyle(() => {
+    return {
+      opacity: interpolate(typesProgress.value, [0, 1], [0, 1]),
+      transform: [
+        { scale: interpolate(typesProgress.value, [0, 1], [0, 1]) },
+        { translateY: interpolate(typesProgress.value, [0, 1], [0, PLAYER_HEIGHT * 0.25]) },
+      ],
+    }
+  }, [])
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
@@ -230,6 +250,18 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       badgeColor.value = color || colors.palette.grey70
     },
 
+    handStrength: async (animate, types: []) => {
+      const value = types.filter((type: string) => type && type.length)
+
+      typesValue.value = value
+
+      if (value.length) {
+        await animateTiming(typesProgress, 1, animate && { duration: 250, easing: Easing.linear })
+      } else {
+        await animateTiming(typesProgress, 0, animate && { duration: DURATION.RESET, easing: Easing.linear })
+      }
+    },
+
     getSeat: () => seatRef.current,
 
     getStatus: () => statusRef.current,
@@ -246,6 +278,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     <>
       <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
         <SeatButton duration={DURATION} ref={seatRef} />
+        <Animated.View style={[styles.TypesContainer, typesStyle]}>
+          <CustomFastImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
+          <AnimatedTextInput style={styles.Types} animatedProps={typesProps} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
+          <CustomFastImage style={styles.TypesDivider} source={dividerWinnerSource} />
+        </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
           <Animated.View style={[styles.Avatar, avatarStyle]}>
             <CustomFastImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
