@@ -199,22 +199,19 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const renderListItem = ({ item, index }) => {
     return (
-      <>
-        <CustomTouchableOpacity
-          style={styles.ItemContainer}
-          activeOpacity={1}
-          disabled={item.isDisabled}
-          onPress={() => setValue(index, !settingOptions[index].isSelected) }
-        >
-          <CustomText style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
-          <Switch
-            disabled={true}
-            ref={ref => { switchRefs[index] = ref }}
-            style={styles.SwitchStyle}
-          />
-        </CustomTouchableOpacity>
-        {!!item.desc && <CustomText style={[styles.ItemDesc, item.isDisabled && { color: colors.palette.white86 }]}>{item.desc}</CustomText>}
-      </>
+      <CustomTouchableOpacity
+        style={styles.ItemContainer}
+        activeOpacity={1}
+        disabled={item.isDisabled}
+        onPress={() => setValue(index, !settingOptions[index].isSelected) }
+      >
+        <CustomText style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
+        <Switch
+          disabled={true}
+          ref={ref => { switchRefs[index] = ref }}
+          style={styles.SwitchStyle}
+        />
+      </CustomTouchableOpacity>
     )
   }
 

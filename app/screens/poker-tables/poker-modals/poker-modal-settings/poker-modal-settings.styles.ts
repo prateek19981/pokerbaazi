@@ -118,14 +118,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   },
-  ItemDesc: {
-    flex: 1,
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontStyle: 'italic',
-    fontSize: 10,
-    marginTop: -8,
-  },
   BorderActiveColor: {
     borderColor: colors.palette.blue,
   },

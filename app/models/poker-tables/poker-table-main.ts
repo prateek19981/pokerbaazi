@@ -33,7 +33,8 @@ interface PokerTableChatOptions {
 
 export enum SETTINGS_OPTIONS {
   showHandStrength,
-  showStackInBB,
+  showStackInBBTourney,
+  showStackInBBCashGame,
   muckHand,
   sounds,
   dealerVoice,
@@ -48,7 +49,8 @@ export enum CHAT_OPTIONS {
 
 export const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
-  { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on table', isSelected: false },
+  { title: 'Show Stack in BB(Tournaments)', isSelected: false },
+  { title: 'Show Stack in BB(Cash games)', isSelected: false },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
   { title: 'Dealer Voice', isSelected: true },
@@ -355,9 +357,14 @@ const pokerTableMainViews = (self) => ({
 
   get openTableCount() { return self.openTables.length },
 
-  get isBBSelected() {
+  get isBBTourneySelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].isSelected
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBBTourney].isSelected
+  },
+
+  get isBBCashGameSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBBCashGame].isSelected
   },
 
   get isSoundSelected() {
@@ -394,7 +401,7 @@ const pokerTableMainViews = (self) => ({
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
     if (balance && bigBlind) {
-      if (self.isBBSelected || force) {
+      if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney) || force) {
 
         return convertNumberToCommasKLC(
           (balance / bigBlind) || 0,
@@ -416,7 +423,7 @@ const pokerTableMainViews = (self) => ({
   formatBalance() {
     const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
     if (settingOptions) {
-      const SETTINGS = SETTINGS_OPTIONS.showStackInBB
+      const SETTINGS = self.activeTable?.isTourney ? SETTINGS_OPTIONS.showStackInBBTourney : SETTINGS_OPTIONS.showStackInBBCashGame
       settingOptions[SETTINGS].isSelected = !settingOptions[SETTINGS].isSelected
       self.saveTableSwitchSettings(settingOptions)
     }
