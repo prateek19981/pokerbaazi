@@ -37,9 +37,11 @@ export const styles = StyleSheet.create({
   },
 
   Card: {
+    position: 'absolute',
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     overflow: 'hidden',
+    backfaceVisibility: 'hidden',
   },
 
   Blackout: {

@@ -143,7 +143,8 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
   const cardValueRef = useRef<CardType>('CB')
   const deckValueRef = useRef<DeckType>('classic')
-  const cardImageRef = useRef<any>(null)
+  const cardFrontRef = useRef<any>(null)
+  const cardBeckRef = useRef<any>(null)
   const showCardSelected = useRef(false)
 
   const positionX = useSharedValue(position.x)
@@ -169,13 +170,12 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
     const open = seatOpen.value
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
-    const scale = interpolate(open, [0, 0.5, 1], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
-    const rotate = (open <= 0.5 ? dealAngle : 0)
-    const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
-    const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
+    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+    const rotate = (open <= 0.1 ? dealAngle : 0)
+    const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.1, 0.2], [1, 0, 1], Extrapolate.CLAMP)
+    const offsetPointCard = interpolate(open, [0.1, 0.2], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
     const angleOffset = (CARD_HEIGHT / 2) * scale
     // const badgeY = 25 - (CARD_HEIGHT * scale) / 2
-
     const translateY = -1 * positionY.value * (1 - move) // + (open * badgeY)
     const translateX = -1 * positionX.value * (1 - move) + offsetPointCard
 
@@ -192,8 +192,32 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     }
   })
 
-  const cardStyle = useAnimatedStyle(() => {
-    return { opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]) }
+  const backgroundStyle = useAnimatedStyle(() => {
+    return {
+      backgroundColor: seatBlackout.value ? colors.palette.black00 : 'transparent'
+    }
+  })
+
+  const cardFrontStyle = useAnimatedStyle(() => {
+    const rotateY = interpolate(seatOpen.value, [0, 0.25, 1], [180, 180, 360], Extrapolate.CLAMP)
+    return {
+      opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
+      transform: [
+        { perspective: 1000 },
+        { rotateY: `${rotateY}deg` }
+      ]
+    }
+  })
+
+  const cardBackStyle = useAnimatedStyle(() => {
+    const rotateY = interpolate(seatOpen.value, [0, 0.25, 1], [0, 0, 180], Extrapolate.CLAMP)
+    return {
+      opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
+      transform: [
+        { perspective: 1200 },
+        { rotateY: `${rotateY}deg` },
+      ]
+    }
   })
 
   const ShowCardIconStyle = useAnimatedStyle(() => {
@@ -218,15 +242,15 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     },
 
     setCard: (value = 'CB') => {
-      if (!cardImageRef.current) {
+      if (!cardFrontRef.current) {
         return
       }
-      if (cardImageRef.current && (value !== cardValueRef.current)) {
+      if (cardFrontRef.current && (value !== cardValueRef.current)) {
         if (!cards[deckValueRef.current] || !cards[deckValueRef.current][value]) {
           return
         }
         cardValueRef.current = value
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardFrontRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
       }
     },
 
@@ -235,9 +259,10 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     },
 
     setDeck: (value: DeckType) => {
-      if (cardImageRef.current && value !== deckValueRef.current) {
+      if (cardBeckRef.current && value !== deckValueRef.current) {
         deckValueRef.current = value
-        cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardFrontRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardBeckRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
       }
     },
 
@@ -253,8 +278,9 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   }, [])
 
   return (
-    <AnimatedPress style={[styles.Container, styles.Blackout, styles.Shadow, containerStyle]} onPress={onHandlerPress}>
-      <AnimatedImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
+    <AnimatedPress style={[styles.Container, styles.Shadow, backgroundStyle, containerStyle]} onPress={onHandlerPress}>
+      <AnimatedImage style={[styles.Card, cardBackStyle]} resizeMode={'stretch'} ref={cardBeckRef} source={cardImageSource} />
+      <AnimatedImage style={[styles.Card, cardFrontStyle]} resizeMode={'stretch'} ref={cardFrontRef} source={cardImageSource} />
       <AnimatedImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
     </AnimatedPress>
   )
@@ -327,11 +353,11 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const offsetPointCards = interpolate(
         open.value,
-        [0, 1],
+        [0, 0.2],
         [
           DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
           interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
-        ]
+        ], Extrapolate.CLAMP
       )
 
       const scale = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
@@ -415,7 +441,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
-      const duration = DURATION.DEAL_CARDS_OPEN + DURATION.DEAL_CARDS_OPEN
+      const duration = DURATION.DEAL_CARDS_OPEN
 
       await Promise.all(userSeats.map(async info => {
         const seat = seatValues[info.seatId]
@@ -445,7 +471,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.visible.value = 1
 
         if (animate) {
-          await animateTiming(seat.open, 0.5, { duration }, update)
+          await animateTiming(seat.open, 0.1, { duration }, update)
           await animateTiming(seat.open, 1, { duration })
           return null
         }
