@@ -151,7 +151,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   const positionY = useSharedValue(position.y)
   const showCardIconVisible = useSharedValue(0)
 
-  const cardImageSource = cards[deckValueRef.current][cardValueRef.current]
+  const cardImageSource = cards[deckValueRef.current]['CB']
 
   const dealRotate = 15
   const dealAlpha = (dealRotate * (numberOfCards - 1)) / 2
@@ -182,6 +182,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     return {
       opacity,
       transform: [
+        { perspective: 1000 },
         { translateY },
         { translateX },
         { translateY: +angleOffset },
@@ -203,8 +204,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     return {
       opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
       transform: [
-        { perspective: 1000 },
-        { rotateY: `${rotateY}deg` }
+        { rotateY: `${rotateY}deg` },
       ]
     }
   })
@@ -214,8 +214,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     return {
       opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
       transform: [
-        { perspective: 1200 },
-        { rotateY: `${rotateY}deg` },
+        { rotateY: `${rotateY}deg` }
       ]
     }
   })
@@ -262,7 +261,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
       if (cardBeckRef.current && value !== deckValueRef.current) {
         deckValueRef.current = value
         cardFrontRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
-        cardBeckRef.current?.setNativeProps({ source: cards[deckValueRef.current][cardValueRef.current] })
+        cardBeckRef.current?.setNativeProps({ source: cards[deckValueRef.current]['CB'] })
       }
     },
 
@@ -279,8 +278,12 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
   return (
     <AnimatedPress style={[styles.Container, styles.Shadow, backgroundStyle, containerStyle]} onPress={onHandlerPress}>
-      <AnimatedImage style={[styles.Card, cardBackStyle]} resizeMode={'stretch'} ref={cardBeckRef} source={cardImageSource} />
-      <AnimatedImage style={[styles.Card, cardFrontStyle]} resizeMode={'stretch'} ref={cardFrontRef} source={cardImageSource} />
+      <Animated.View style={[styles.Card, cardFrontStyle]}>
+        <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={cardFrontRef} source={cardImageSource} />
+      </Animated.View>
+      <Animated.View style={[styles.Card, cardBackStyle]}>
+        <CustomFastImage style={styles.Card } resizeMode={'stretch'} ref={ cardBeckRef} source={cardImageSource} />
+      </Animated.View>
       <AnimatedImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
     </AnimatedPress>
   )
@@ -471,7 +474,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.visible.value = 1
 
         if (animate) {
-          await animateTiming(seat.open, 0.1, { duration }, update)
+          await animateTiming(seat.open, 0.2, { duration }, update)
           await animateTiming(seat.open, 1, { duration })
           return null
         }

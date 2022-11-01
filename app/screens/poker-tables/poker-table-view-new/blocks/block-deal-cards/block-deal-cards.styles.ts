@@ -34,14 +34,16 @@ export const styles = StyleSheet.create({
     borderRadius: 2.5 * Device.tableScale,
     margin: 1.75 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
+
   },
 
   Card: {
-    position: 'absolute',
+
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
-    overflow: 'hidden',
     backfaceVisibility: 'hidden',
+    overflow: 'hidden',
+    position: 'absolute',
   },
 
   Blackout: {
