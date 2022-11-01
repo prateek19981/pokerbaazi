@@ -9,10 +9,10 @@ import { useTheme, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
-import { TargetSummaryStats } from './components/personalised-target-summary-stats/personalised-target-summary-stats'
-import { ActiveTargetItem } from './components/personalised-target-summary-active-target-item/personalised-target-summary-active-target-item'
-import { RecentClaimHeader } from './components/personalised-target-summary-recent-claims-header/personalised-target-summary-recent-claims-header'
-import { ClaimedDetailItem } from '../personalised-targets-recent-claims/components/personalised-targets-recent-claims-claimed-detail-row/personalised-targets-recent-claims-claimed-detail-row'
+import { PersonalisedTargetSummaryStats } from './components/personalised-target-summary-stats/personalised-target-summary-stats'
+import { PersonalisedTargetSummaryActiveTargetItem } from './components/personalised-target-summary-active-target-item/personalised-target-summary-active-target-item'
+import { PersonalisedTargetRecentClaimHeader } from './components/personalised-target-summary-recent-claims-header/personalised-target-summary-recent-claims-header'
+import { PersonalisedTargetClaimedDetailItem } from '../personalised-targets-recent-claims/components/personalised-targets-recent-claims-claimed-detail-row/personalised-targets-recent-claims-claimed-detail-row'
 
 import { makeStyles } from './personalised-target-summary.styles'
 
@@ -46,7 +46,7 @@ const ViewExpiredTargets = () => {
 
   const onViewExpiredTargetsPress = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.VIEW_EXPIRED_TARGETS_CLICKED, store.AuthStore)
-    navigation.navigate('ExpiredTargetsList')
+    navigation.navigate('PersonalisedTargetExpiredTargetsList')
   }).current
 
   return (
@@ -82,7 +82,7 @@ const ActiveTargets = ({ activeTargets = [], hasExpiredTargets, styles }) => {
     <>
       {activeTargets?.map((target) => (
         <CustomTouchableOpacity key={`active-target-${target.targetId}`} onPress={() => onActiveTargetPress(target)}>
-          <ActiveTargetItem targetData={target} />
+          <PersonalisedTargetSummaryActiveTargetItem targetData={target} />
         </CustomTouchableOpacity>
       ))}
     </>
@@ -164,7 +164,7 @@ export const PersonalisedTargetSummary: React.FunctionComponent<TargetSummaryScr
   const renderItem = ({ item }) => {
     switch (item.type) {
       case RENDER_ITEM_TYPE.TARGET_SUMMARY_STATS:
-        return <TargetSummaryStats totalWinningAmount={totalWinningAmount} />
+        return <PersonalisedTargetSummaryStats totalWinningAmount={totalWinningAmount} />
       case RENDER_ITEM_TYPE.NO_ACTIVE_TARGETS:
         return <NoActiveTargets styles={styles} hasExpiredTargets={hasExpiredTargets} />
       case RENDER_ITEM_TYPE.ACTIVE_TARGETS:
@@ -172,11 +172,11 @@ export const PersonalisedTargetSummary: React.FunctionComponent<TargetSummaryScr
       case RENDER_ITEM_TYPE.RECENT_CLAIMS_EMPTY_LIST:
         return <EmptyListItem styles={styles} />
       case RENDER_ITEM_TYPE.RECENT_CLAIMS_HEADER:
-        return <RecentClaimHeader />
+        return <PersonalisedTargetRecentClaimHeader />
       case RENDER_ITEM_TYPE.VIEW_ALL_CLAIMS:
         return <ViewAllClaims />
       default:
-        return <ClaimedDetailItem {...item} />
+        return <PersonalisedTargetClaimedDetailItem {...item} />
     }
   }
 

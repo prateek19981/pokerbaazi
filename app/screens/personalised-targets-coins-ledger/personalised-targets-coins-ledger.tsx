@@ -8,7 +8,7 @@ import { useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 
-import { DetailsItem } from './components/personalised-targets-coins-ledger-details-item'
+import { PersonalisedTargetDetailsItem } from './components/personalised-targets-coins-ledger-details-item'
 
 import { makeStyles } from './personalised-targets-coins-ledger.styles'
 
@@ -66,7 +66,7 @@ export const PersonalisedTargetsCoinsLedger: FunctionComponent<ClaimDetailsProps
 
   const renderItem = ({ item, index }) => {
     const isEnd = index === coinsLedger.length - 1
-    return (<DetailsItem {...item} index={index} isEnd={isEnd} />)
+    return (<PersonalisedTargetDetailsItem {...item} index={index} isEnd={isEnd} />)
   }
 
   const listFooter = useRef(() => <View style={styles.ListFooter} />).current

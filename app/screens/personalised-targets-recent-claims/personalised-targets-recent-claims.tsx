@@ -8,9 +8,9 @@ import { useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 
-import { ClaimedDetailItem } from './components/personalised-targets-recent-claims-claimed-detail-row/personalised-targets-recent-claims-claimed-detail-row'
+import { PersonalisedTargetClaimedDetailItem } from './components/personalised-targets-recent-claims-claimed-detail-row/personalised-targets-recent-claims-claimed-detail-row'
 import { PersonalisedTargetsRecentClaimsFilterModal } from '../personalised-targets-recent-claims-filter-modal'
-import { RecentClaimHeader } from '../personalised-target-summary/components/personalised-target-summary-recent-claims-header/personalised-target-summary-recent-claims-header'
+import { PersonalisedTargetRecentClaimHeader } from '../personalised-target-summary/components/personalised-target-summary-recent-claims-header/personalised-target-summary-recent-claims-header'
 
 import { makeStyles } from './personalised-targets-recent-claims.styles'
 
@@ -75,7 +75,7 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
 
   const ListFooterComponent = useRef(() => <View style={styles.ListFooter} />).current
 
-  const renderItem = useCallback(({ item }) => item.isHeader ? <RecentClaimHeader showMainTitle={false} /> : <ClaimedDetailItem {...item} />, [isDark])
+  const renderItem = useCallback(({ item }) => item.isHeader ? <PersonalisedTargetRecentClaimHeader showMainTitle={false} /> : <PersonalisedTargetClaimedDetailItem {...item} />, [isDark])
 
   return (
     <View style={styles.Container}>

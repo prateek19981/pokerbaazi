@@ -10,7 +10,7 @@ import { addCommasToNumber, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { styles } from './personalised-target-summary-overall-stats.styles'
 
-export const OverallStats = observer(() => {
+export const PersonalisedTargetSummaryOverallStats = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 

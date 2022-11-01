@@ -8,7 +8,7 @@ import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
-import { TicketStub } from './components/personalised-targets-all-tickets-ticket-stub'
+import { PersonalisedTargetTicketStub } from './components/personalised-targets-all-tickets-ticket-stub'
 
 import { makeStyles } from './personalised-targets-all-tickets.styles'
 
@@ -60,7 +60,7 @@ export const PersonalisedTargetsAllTickets = () => {
   const renderItem = ({ item }) => {
     const ticketDate = formatDate(item.startDate, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)
     return (
-      <TicketStub ticketHeader={item.name} ticketDate={ticketDate.split(',')[0]} ticketTime={ticketDate.split(',')[1]} />
+      <PersonalisedTargetTicketStub ticketHeader={item.name} ticketDate={ticketDate.split(',')[0]} ticketTime={ticketDate.split(',')[1]} />
     )
   }
 

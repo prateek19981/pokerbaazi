@@ -7,13 +7,13 @@ import { Icon, colors } from '@theme'
 import { styles } from './personalised-targets-expired-target-items.styles'
 import { translate } from '@translate'
 
-type ExpiredTargetProps = {
+type PersonalisedTargetExpiredTargetProps = {
   expireOn: string
   totalCoinsEarned: number
   totalPrizeClaimed: number
 }
 
-export const ExpiredTargetItem = (props: ExpiredTargetProps) => {
+export const PersonalisedTargetExpiredTargetItem = (props: PersonalisedTargetExpiredTargetProps) => {
   const { expireOn = '', totalCoinsEarned = 0, totalPrizeClaimed = 0 } = props
   return (
     <View style={styles.Container}>

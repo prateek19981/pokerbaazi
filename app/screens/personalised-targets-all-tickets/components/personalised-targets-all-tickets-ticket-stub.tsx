@@ -7,13 +7,13 @@ import { images } from '@utils'
 
 import { makeStyles } from './personalised-targets-all-tickets-ticket-stub.styles'
 
-type TicketStubProps = {
+type PersonalisedTargetTicketStubProps = {
   ticketHeader: string,
   ticketDate: string,
   ticketTime: string,
 }
 
-export const TicketStub: React.FunctionComponent<TicketStubProps> = (props) => {
+export const PersonalisedTargetTicketStub: React.FunctionComponent<PersonalisedTargetTicketStubProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { ticketHeader, ticketDate, ticketTime } = props

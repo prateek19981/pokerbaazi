@@ -2,12 +2,12 @@ import React, { useMemo, useRef } from 'react'
 import { LayoutChangeEvent, View } from 'react-native'
 
 import { MILESTONE_STATUS } from '../../personalised-targets-target-details'
-import { MilestoneStatusView } from '../personalised-targets-target-details-milestone-status-view/personalised-targets-target-details-milestone-status-view'
-import { CompletedMilestone, InProgressMilestone, NotStartedMilestone } from '../personalised-targets-target-details-milestone'
+import { PersonalisedTargetMilestoneStatusView } from '../personalised-targets-target-details-milestone-status-view/personalised-targets-target-details-milestone-status-view'
+import { PersonalisedTargetCompletedMilestone, PersonalisedTargetInProgressMilestone, PersonalisedTargetNotStartedMilestone } from '../personalised-targets-target-details-milestone'
 
 import { styles } from './personalised-targets-target-details-target-milestone.styles'
 
-type TargetMilestoneProps = {
+type PersonalisedTargetTargetMilestoneProps = {
   progressBarRef?: any
   status?: MILESTONE_STATUS
   setMilestoneHeight: (height: number) => void
@@ -33,16 +33,16 @@ const MilestoneItem = (props: { status: MILESTONE_STATUS; milestoneData; eligibl
 
   switch (status) {
     case MILESTONE_STATUS.COMPLETED:
-      return <CompletedMilestone milestoneData={milestoneData} onClaimPress={onClaimPress} />
+      return <PersonalisedTargetCompletedMilestone milestoneData={milestoneData} onClaimPress={onClaimPress} />
     case MILESTONE_STATUS.IN_PROGRESS:
-      return <InProgressMilestone milestoneData={milestoneData} eligibleCoins={eligibleCoins} />
+      return <PersonalisedTargetInProgressMilestone milestoneData={milestoneData} eligibleCoins={eligibleCoins} />
     case MILESTONE_STATUS.NOT_STARTED:
-      return <NotStartedMilestone milestoneData={milestoneData} />
+      return <PersonalisedTargetNotStartedMilestone milestoneData={milestoneData} />
   }
   return null
 }
 
-export const TargetMilestone = (props: TargetMilestoneProps) => {
+export const PersonalisedTargetMilestone = (props: PersonalisedTargetTargetMilestoneProps) => {
   const { milestones, eligibleCoins, setMilestoneHeight, setLastMilestoneHeight, onClaimPress, setMilestoneStatusPositions } = props
 
   const milestoneStatusRefs = useRef<View[]>([]).current
@@ -90,7 +90,7 @@ export const TargetMilestone = (props: TargetMilestoneProps) => {
               }}
               collapsable={false}
             >
-              <MilestoneStatusView milestoneStatus={status} />
+              <PersonalisedTargetMilestoneStatusView milestoneStatus={status} />
             </View>
             <MilestoneItem status={status} milestoneData={item} eligibleCoins={eligibleCoins} onClaimPress={onClaimPress} />
           </View>

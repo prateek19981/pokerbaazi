@@ -9,12 +9,12 @@ import { getMilestoneSvg } from './personalised-targets-target-details-get-miles
 
 import { styles } from './personalised-targets-target-details-milestone.styles'
 
-type InProgressMilestoneProps = {
+type PersonalisedTargetInProgressMilestoneProps = {
   milestoneData: any
   eligibleCoins: number
 }
 
-export const InProgressMilestone = (props: InProgressMilestoneProps) => {
+export const PersonalisedTargetInProgressMilestone = (props: PersonalisedTargetInProgressMilestoneProps) => {
   const { milestoneData = {}, eligibleCoins = 0 } = props
   const { coins = 0, milestoneId, prizes = [] } = milestoneData
 

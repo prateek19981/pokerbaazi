@@ -11,7 +11,7 @@ import { useStores } from '@models'
 
 import { makeStyles } from './personalised-targets-recent-claims-claimed-detail-row.styles'
 
-export interface ClaimedDetailRowProps {
+export interface PersonalisedTargetClaimedDetailRowProps {
   claimDate: string
   coins: string
   commission?: number
@@ -52,7 +52,7 @@ const PrizeView = ({ prize, styles, onPress }) => {
   )
 }
 
-const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props) => {
+const PersonalisedTargetClaimedDetailRow: React.FunctionComponent<PersonalisedTargetClaimedDetailRowProps> = (props) => {
   const { claimDate, coins, hands, targetName, prizeList } = props
 
   const { colors, isDark } = useTheme()
@@ -113,4 +113,4 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
   )
 }
 
-export const ClaimedDetailItem = memo(ClaimedDetailRow)
+export const PersonalisedTargetClaimedDetailItem = memo(PersonalisedTargetClaimedDetailRow)

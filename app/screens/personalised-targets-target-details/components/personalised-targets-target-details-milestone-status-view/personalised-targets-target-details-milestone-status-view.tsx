@@ -36,7 +36,7 @@ const CompletedMilestoneStatus = () => (
   </View>
 )
 
-export const MilestoneStatusView = (props: { milestoneStatus: MILESTONE_STATUS }) => {
+export const PersonalisedTargetMilestoneStatusView = (props: { milestoneStatus: MILESTONE_STATUS }) => {
   switch (props.milestoneStatus) {
     case MILESTONE_STATUS.COMPLETED:
       return <CompletedMilestoneStatus />
