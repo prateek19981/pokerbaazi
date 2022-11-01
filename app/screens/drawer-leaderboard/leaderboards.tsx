@@ -23,6 +23,7 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
+      navigation.goBack()
     } else {
       navigation.goBack()
     }

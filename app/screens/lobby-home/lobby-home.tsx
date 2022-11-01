@@ -142,7 +142,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
-      store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+      store.UserNotificationsStore.getNotificationsStatus()
       params.push('personal_info')
     }
     await store.UserStore.getProfileDetails('Home', params)
