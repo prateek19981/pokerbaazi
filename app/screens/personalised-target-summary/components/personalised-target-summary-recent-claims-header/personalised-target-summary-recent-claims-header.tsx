@@ -10,7 +10,7 @@ import Trophy from '../../assets/trophy.svg'
 
 import { makeStyles } from './personalised-target-summary-recent-claims-header.styles'
 
-export const RecentClaimHeader = ({ showMainTitle = true }) => {
+export const PersonalisedTargetRecentClaimHeader = ({ showMainTitle = true }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

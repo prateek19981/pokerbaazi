@@ -17,18 +17,18 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 
-import { TargetProgressBar } from './components/personalised-targets-target-details-target-progress-bar/personalised-targets-target-details-target-progress-bar'
-import { TargetMilestone } from './components/personalised-targets-target-details-target-milestone/personalised-targets-target-details-target-milestone'
-import { TargetClaimConfirmationModal } from './components/personalised-targets-target-details-target-claim-confirmation-modal'
-import { EligibilityCriteriaModal } from './components/personalised-targets-target-details-eligibility-criteria-modal'
+import { PersonalisedTargetProgressBar } from './components/personalised-targets-target-details-target-progress-bar/personalised-targets-target-details-target-progress-bar'
+import { PersonalisedTargetMilestone } from './components/personalised-targets-target-details-target-milestone/personalised-targets-target-details-target-milestone'
+import { PersonalisedTargetClaimConfirmationModal } from './components/personalised-targets-target-details-target-claim-confirmation-modal'
+import { PersonalisedTargetEligibilityCriteriaModal } from './components/personalised-targets-target-details-eligibility-criteria-modal'
 
 import { styles } from './personalised-targets-target-details.styles'
 
-type ActiveTargetDetailsProps = {
+type PersonalisedTargetActiveTargetDetailsProps = {
   targetId: number | string
 }
 
-export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) => {
+export const PersonalisedTargetActiveTargetDetails = observer((props: PersonalisedTargetActiveTargetDetailsProps) => {
   const { targetId = 0 } = props
 
   const navigation = useNavigation()
@@ -156,7 +156,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
         </CustomImageBackground>
         <ScrollView bounces={false} style={styles.ScrollContainer} contentContainerStyle={styles.ContentContainer}>
           <View style={styles.ProgressContainer}>
-            <TargetProgressBar
+            <PersonalisedTargetProgressBar
               progressBarHeight={milestoneHeight}
               lastMilestoneHeight={lastMilestoneHeight}
               milestoneStatusPositions={milestoneStatusPositions}
@@ -164,7 +164,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
               eligibleCoins={eligibleCoins}
             />
             <View style={styles.MilestoneContainer}>
-              <TargetMilestone
+              <PersonalisedTargetMilestone
                 setMilestoneHeight={setMilestoneHeight}
                 setLastMilestoneHeight={setLastMilestoneHeight}
                 setMilestoneStatusPositions={setMilestoneStatusPositions}
@@ -185,7 +185,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
         </CustomTouchableOpacity>
       </CustomImageBackground>
 
-      <TargetClaimConfirmationModal
+      <PersonalisedTargetClaimConfirmationModal
         isVisible={isTargetClaimModalVisible}
         milestoneToClaim={milestoneToClaim}
         onConfirm={onConfirmClaim}
@@ -193,7 +193,7 @@ export const ActiveTargetDetails = observer((props: ActiveTargetDetailsProps) =>
         isClaimInProgress={isClaimInProgress}
       />
 
-      <EligibilityCriteriaModal
+      <PersonalisedTargetEligibilityCriteriaModal
         isVisible={isEligibilityCriteriaVisible}
         targetData={targetDetails}
         onCloseModal={onEligibilityCriteriaModalClose}

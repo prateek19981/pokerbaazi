@@ -11,11 +11,11 @@ import { ActiveTargetDataType } from '../../model'
 import { styles } from './personalised-target-summary-active-target-item.styles'
 import { DOUBLE_PRIZE_TARGET_HOOD_HEIGHT, SINGLE_PRIZE_TARGET_HOOD_HEIGHT } from '@constants'
 
-type ActiveTargetProps = {
+type PersonalisedTargetSummaryActiveTargetProps = {
   targetData: ActiveTargetDataType
 }
 
-export const ActiveTargetItem = (props: ActiveTargetProps) => {
+export const PersonalisedTargetSummaryActiveTargetItem = (props: PersonalisedTargetSummaryActiveTargetProps) => {
   const { targetData } = props
   const { totalCoinsConsumed, totalCoinsEarned, milestones, expireOn } = targetData
 

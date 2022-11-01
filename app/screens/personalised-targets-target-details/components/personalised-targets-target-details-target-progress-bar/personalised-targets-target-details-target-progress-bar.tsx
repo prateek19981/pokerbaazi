@@ -8,7 +8,7 @@ import { images } from '@utils'
 
 import { styles } from './personalised-targets-target-details-target-progress-bar.styles'
 
-type ProgressBarProps = {
+type PersonalisedTargetProgressBarProps = {
   progressBarHeight: number
   lastMilestoneHeight: number
   eligibleCoins: number
@@ -16,7 +16,7 @@ type ProgressBarProps = {
   milestoneStatusPositions: number[]
 }
 
-export const TargetProgressBar = (props: ProgressBarProps) => {
+export const PersonalisedTargetProgressBar = (props: PersonalisedTargetProgressBarProps) => {
   const { progressBarHeight = 0, lastMilestoneHeight = 0, milestoneStatusPositions, milestones, eligibleCoins = 0 } = props
   const lastMilestone = milestones?.[milestones.length - 1] || {}
 

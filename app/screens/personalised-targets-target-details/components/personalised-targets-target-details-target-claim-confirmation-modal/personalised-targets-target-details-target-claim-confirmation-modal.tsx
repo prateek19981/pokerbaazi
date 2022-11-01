@@ -15,7 +15,7 @@ import { colors } from '@theme'
 
 import { styles } from './personalised-targets-target-details-target-claim-confirmation-modal.styles'
 
-type TargetClaimModalProps = {
+type PersonalisedTargetClaimModalProps = {
   isVisible: boolean
   isClaimInProgress: any
   milestoneToClaim: any
@@ -23,7 +23,7 @@ type TargetClaimModalProps = {
   onCloseModal: () => void
 }
 
-export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
+export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTargetClaimModalProps) => {
   const { isVisible, milestoneToClaim, isClaimInProgress, onConfirm, onCloseModal } = props
 
   const { prizes = [], coins = 0 } = milestoneToClaim || {}

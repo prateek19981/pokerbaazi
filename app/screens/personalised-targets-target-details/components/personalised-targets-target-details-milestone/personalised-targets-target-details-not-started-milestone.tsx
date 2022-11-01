@@ -7,11 +7,11 @@ import { getMilestoneSvg } from './personalised-targets-target-details-get-miles
 
 import { styles } from './personalised-targets-target-details-milestone.styles'
 
-type NotStartedMilestoneProps = {
+type PersonalisedTargetNotStartedMilestoneProps = {
   milestoneData: any
 }
 
-export const NotStartedMilestone = (props: NotStartedMilestoneProps) => {
+export const PersonalisedTargetNotStartedMilestone = (props: PersonalisedTargetNotStartedMilestoneProps) => {
   const { milestoneData = {} } = props
   const { prizes = [], milestoneId } = milestoneData
 

@@ -7,8 +7,8 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 
 import { styles } from './personalised-targets-target-details.styles'
-import { ExpiredTargetDetails } from '../personalised-targets-expired-targets'
-import { ActiveTargetDetails } from './personalised-targets-target-details-active-target-details'
+import { PersonalisedTargetExpiredTargetDetails } from '../personalised-targets-expired-targets'
+import { PersonalisedTargetActiveTargetDetails } from './personalised-targets-target-details-active-target-details'
 
 export enum MILESTONE_STATUS {
   COMPLETED = 'completed',
@@ -62,9 +62,9 @@ export const PersonalisedTargetDetails = observer((props: PersonalisedTargetDeta
   return (
     <CustomImageBackground source={images.target_details_bg} style={styles.ImageBackground}>
       <ScreenHeader containerStyle={styles.Header} title={'Target Details'} />
-       {targetDetails ? (
-        <>{targetDetails.isExpired ? <ExpiredTargetDetails targetId={targetId} /> : <ActiveTargetDetails targetId={targetId} />}</>
-       ) : <NoTargetDetailsView/>}
+      {targetDetails ? (
+        <>{targetDetails.isExpired ? <PersonalisedTargetExpiredTargetDetails targetId={targetId} /> : <PersonalisedTargetActiveTargetDetails targetId={targetId} />}</>
+      ) : <NoTargetDetailsView />}
       {isLoading ? <LoadProgress visible={true} absoluteCenter={true} /> : null}
     </CustomImageBackground>
   )

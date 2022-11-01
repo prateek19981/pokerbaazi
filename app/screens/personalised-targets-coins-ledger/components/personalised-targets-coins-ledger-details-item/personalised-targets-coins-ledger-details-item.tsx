@@ -9,7 +9,7 @@ import { CardView, CustomImage, CustomText } from '@components'
 
 import { makeStyles } from './personalised-targets-coins-ledger-details-item.styles'
 
-export interface DetailsItemProps {
+export interface PersonalisedTargetDetailsItemProps {
   isEnd: boolean
   fromDate: string
   toDate: string
@@ -30,7 +30,7 @@ const GameTypeBadge = (props: any) => {
   )
 }
 
-const DetailsItemComponent: React.FunctionComponent<DetailsItemProps> = (props) => {
+const PersonalisedTargetDetailsItemComponent: React.FunctionComponent<PersonalisedTargetDetailsItemProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -84,4 +84,4 @@ const DetailsItemComponent: React.FunctionComponent<DetailsItemProps> = (props) 
   )
 }
 
-export const DetailsItem: React.FunctionComponent<DetailsItemProps> = memo(DetailsItemComponent)
+export const PersonalisedTargetDetailsItem: React.FunctionComponent<PersonalisedTargetDetailsItemProps> = memo(PersonalisedTargetDetailsItemComponent)

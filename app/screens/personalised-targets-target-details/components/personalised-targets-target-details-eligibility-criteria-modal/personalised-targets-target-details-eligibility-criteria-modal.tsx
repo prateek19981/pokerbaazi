@@ -9,7 +9,7 @@ import { GameVariants, TOURNEY_TYPE_LABEL } from '@constants'
 
 import { makeStyles } from './personalised-targets-target-details-eligibility-criteria-modal.styles'
 
-type EligibilityCriteriaModalProps = {
+type PersonalisedTargetEligibilityCriteriaModalProps = {
   isVisible: boolean
   targetData: any
   onCloseModal: () => void
@@ -31,7 +31,7 @@ const Item = ({ title, index }) => {
   return <CustomText style={styles.ListItem}>{`${index + 1}. ${title}`}</CustomText>
 }
 
-export const EligibilityCriteriaModal = (props: EligibilityCriteriaModalProps) => {
+export const PersonalisedTargetEligibilityCriteriaModal = (props: PersonalisedTargetEligibilityCriteriaModalProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

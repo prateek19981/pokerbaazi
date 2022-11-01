@@ -7,17 +7,17 @@ import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, fixedToDecima
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
-import { ExpiredTargetMilestoneList } from './components/personalised-targets-expired-target-milestone-list/personalised-targets-expired-target-milestone-list'
-import { TargetClaimDetail } from './components/personalised-targets-target-claim-detail/personalised-targets-target-claim-detail'
+import { PersonalisedTargetExpiredTargetMilestoneList } from './components/personalised-targets-expired-target-milestone-list/personalised-targets-expired-target-milestone-list'
+import { PersonalisedTargetClaimDetail } from './components/personalised-targets-target-claim-detail/personalised-targets-target-claim-detail'
 
 import { makeStyles } from './personalised-targets-expired-target-details.styles'
 import { translate } from '@translate'
 
-interface ExpiredTargetDetailsProps {
+interface PersonalisedTargetExpiredTargetDetailsProps {
   targetId: number | string
 }
 
-export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsProps> = observer((props) => {
+export const PersonalisedTargetExpiredTargetDetails: React.FunctionComponent<PersonalisedTargetExpiredTargetDetailsProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -28,7 +28,7 @@ export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsP
   const { toDate = '', totalCoinsEarned = 0, totalClaimsCount = 0, totalClaimedPrizeAmount = 0, milestones = [] } = targetDetails
 
   const renderExpiredTargetMilestone = (item) => {
-    return <ExpiredTargetMilestoneList {...item} />
+    return <PersonalisedTargetExpiredTargetMilestoneList {...item} />
   }
 
   const keyExtractor = useRef((item, index) => `expired-target-${item}-${index}`).current
@@ -75,7 +75,7 @@ export const ExpiredTargetDetails: React.FunctionComponent<ExpiredTargetDetailsP
           </View>
           {targetId ? (
             <View style={styles.ClaimDetailView}>
-              <TargetClaimDetail targetId={targetId.toString()} />
+              <PersonalisedTargetClaimDetail targetId={targetId.toString()} />
             </View>
           ) : null}
         </ScrollView>
