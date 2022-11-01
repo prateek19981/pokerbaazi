@@ -267,7 +267,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         } catch (err) {
           console.log('betChips ', err)
         }
-      })(`${store.PokerTables.isBBTourneySelected} ${store.PokerTables.isBBCashGameSelected} ${gameState?.gameBigBlind}`)
+      })(`${store.PokerTables.isBBSelected} ${gameState?.gameBigBlind}`)
     })
 
     const disposer3 = autorun(() => {

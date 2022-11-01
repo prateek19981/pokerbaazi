@@ -64,7 +64,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     blocks.player.current?.balance(usersBalance)
-  }, [store.PokerTables.isBBTourneySelected, store.PokerTables.isBBCashGameSelected, gameState?.gameBigBlind])
+  }, [store.PokerTables.isBBSelected, gameState?.gameBigBlind])
 
   useEffect(() => {
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
