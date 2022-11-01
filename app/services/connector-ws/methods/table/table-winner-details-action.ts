@@ -205,14 +205,20 @@ function getWinnerInfo(this: TableConnector, response: any) {
 function getWinTypeInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { winTypeInfo: [], timestamp: 0 }
+  const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
   const userInfo: { userId: number, profit: number, tableIndex: string|number, winType: string, winTypeRIT: string }[] = source.otherDetails || { }
   for (const user in userInfo) {
-    result.winTypeInfo.push({
-      userId: this.parseInt(userInfo[user].userId),
-      seatId: this.parseInt(userInfo[user].tableIndex),
-      winType: this.parseString(userInfo[user].winType) || getDummyWinType(),
-      winTypeRIT: source.runItTwice ? this.parseString(userInfo[user].winTypeRIT) || getDummyWinType() : ""
-    })
+    if (
+      userInfo[user].winType ||
+      (Device.isProd && source.dealerCards?.split(",")?.length >= 5 && winningUserIds.includes(this.parseString(userInfo[user].userId)))
+    ) {
+      result.winTypeInfo.push({
+        userId: this.parseInt(userInfo[user].userId),
+        seatId: this.parseInt(userInfo[user].tableIndex),
+        winType: this.parseString(userInfo[user].winType) || getDummyWinType(),
+        winTypeRIT: source.runItTwice ? this.parseString(userInfo[user].winTypeRIT) || getDummyWinType() : ""
+      })
+    }
   }
   result.timestamp = source.timestamp
   return result
