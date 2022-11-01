@@ -201,7 +201,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
             await blocks.hideBlocks()
             table.setBlocksVisible(false)
-
+            await blocks.showBlocks()
           } else {
 
             await blocks.showBlocks()
@@ -220,7 +220,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         }
 
-      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}`)
+      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}`)
 
     })
 
