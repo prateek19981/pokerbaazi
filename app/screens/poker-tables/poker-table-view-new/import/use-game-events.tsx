@@ -617,6 +617,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex().reset(shouldAnimateOnReset),
           blocks.handStrength?.current?.reset(shouldAnimateOnReset),
+          sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, 0, true),
           Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset))),
           Promise.all(blocks.player?.current?.getAll().map(async (player) => {
             const status = player.getStatus()
