@@ -667,8 +667,10 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   disconnect(willReconnect = false) {
-    this.willReconnect = willReconnect
-    this.sfs.disconnect()
+    if (this.sfs.isConnected) {
+      this.willReconnect = willReconnect
+      this.sfs.disconnect()
+    }
   }
 
   logout() {
