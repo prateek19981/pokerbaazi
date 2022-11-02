@@ -1102,7 +1102,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       } else if (event === 'table-win-type-show') {
         Promise.all(params.winTypeInfo.map(async (user) => {
-          blocks.player?.current?.getByIndex(user.seatId)?.handStrength(shouldAnimate, [user.winType, user.winTypeRIT])?.catch(onCatch)
+          const player = blocks.player?.current?.getByIndex(user.seatId)
+
+          if (!player?.getVisibility()) {
+            return null
+          }
+
+          player?.handStrength(shouldAnimate, [user.winType, user.winTypeRIT])?.catch(onCatch)
         })).catch(onCatch)
 
       } else if (event === 'table-deal-cards-open-cards') {
