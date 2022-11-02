@@ -866,7 +866,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           seats.map(async user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
             player?.setBalance(user.stake)
-            if (user.state === 'muck') {
+            if (['muck', 'sitOut'].includes(user.state)) {
               await statusUpdate(shouldAnimate, user.seatId, user.state)
             }
           })
