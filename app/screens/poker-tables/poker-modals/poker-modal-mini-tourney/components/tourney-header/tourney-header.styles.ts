@@ -82,6 +82,10 @@ export const styles = StyleSheet.create({
     flex: 1.3
   },
 
+  TourneyBreakRowBiggerContainer: {
+    flex: 1.8
+  },
+
   InnerLevel: {
     paddingTop: 12,
   },

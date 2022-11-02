@@ -131,7 +131,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
                 }
               </View>
             </View>
-            <View style={[styles.InnerContainer, styles.TourneyBreakRowContainer]}>
+            <View style={[styles.InnerContainer, lateRegAvailable ? styles.TourneyBreakRowBiggerContainer : styles.TourneyBreakRowContainer]}>
               <View style={styles.EntrantsContainer}>
                 <CustomText style={styles.InnerHeader}>Paid</CustomText>
                 <CustomText style={styles.Contents}>{paidPlayers || '-'}</CustomText>
