@@ -14,7 +14,7 @@ import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 interface BetOptionValue {numerator:number, denominator:number}
 
 interface PokerTableSettingOptions {
-  settingOptions: Array<{title: string, isSelected: boolean}>
+  settingOptions: Array<{title: string, isSelected?: boolean, desc?: string, values?: string[]}>
   preFlop: Array<{ label: string, value: number, isSelected: boolean }>
   betOptions: Array<{ label: string, value: BetOptionValue, isSelected: boolean }>
 }

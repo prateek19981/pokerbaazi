@@ -89,10 +89,25 @@ function migrateBetOptions(betOptions:Array<{isSelected:boolean, label:string, v
   return betOptions.map(option => ({ ...option, value: data[option.value] }))
 }
 
-function migrateSettingsOptions(settingOptions:Array<{isSelected:boolean, title:string}>) {
+function migrateSettingsOptions(settingOptions:Array<{isSelected?:boolean, title:string, desc?: string, values?: string[]}>) {
   if (settingOptions.length !== initialListSwitchItems.length) {
     settingOptions.splice(5, 0, initialListSwitchItems[5])
   }
+  return settingOptions
+}
+
+function migrateStackBBSettingsOptions(settingOptions:Array<{isSelected?:boolean, title:string, desc?: string, values?: string[]}>) {
+  if (settingOptions.length !== initialListSwitchItems.length) {
+    if (typeof settingOptions[1].values === 'undefined') {
+      if (settingOptions[1].isSelected)
+        initialListSwitchItems[1].values.push('Tourney')
+      if (settingOptions[2].isSelected)
+        initialListSwitchItems[1].values.push('CashGame')
+
+      settingOptions.splice(1, 2, initialListSwitchItems[1])
+    }
+  }
+
   return settingOptions
 }
 
@@ -118,6 +133,7 @@ export async function initStore() {
         dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
         dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
         dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateSettingsOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions)
+        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateStackBBSettingsOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions)
       }
 
       if (dataFromStorage?.AppStaticConfigStore?.uatConfig?.uatEnabled) {
