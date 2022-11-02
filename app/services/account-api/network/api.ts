@@ -798,8 +798,8 @@ export class Api {
   /**
    * Get App Configs
    */
-  static async getAppStaticConfig() {
-    return new GetAppStaticConfig().invoke()
+  static async getAppStaticConfig(baseUrl) {
+    return new GetAppStaticConfig().invoke(baseUrl)
   }
 
   /**

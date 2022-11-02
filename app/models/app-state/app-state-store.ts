@@ -29,6 +29,14 @@ export const AppStateModel = types
   .views((self) => ({
     get isM0M3User() {
       return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.howToPlayPokerTileConfig?.appSessionCount || 3)
+    },
+    get userSessionType() {
+      if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
+        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
+      } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
+        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
+      }
+      return ""
     }
   }))
   .actions((self) => ({
