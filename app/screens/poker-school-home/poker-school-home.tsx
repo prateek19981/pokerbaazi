@@ -108,7 +108,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const onRefresh = async () => {
     setRefreshing(true)
     await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
-    await store.AppConfigStore.fetchAppConfig()
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
   }

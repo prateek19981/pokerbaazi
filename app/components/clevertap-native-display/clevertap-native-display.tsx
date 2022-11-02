@@ -27,7 +27,7 @@ export const ClevertapNativeDisplay = observer(() => {
   }
 
   const onSegmentSelected = useRef((segment) => {
-    store.AppConfigStore.updateUserSegment(segment.segmentKey)
+    store.AppStaticConfigStore.fetchAppStaticConfig(true, segment.segmentKey === 'default' ? "" : segment.segmentKey)
     onModalHide()
   }).current
 

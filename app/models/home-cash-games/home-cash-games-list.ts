@@ -77,7 +77,7 @@ export const HomeCashGamesGroupsListModel = types
           ...item,
           playersCount: item.joinedUserCount,
           gameId: item.miniGameTypeId,
-          listType: item.gameType,
+          listType: item.coinTypeId === 2 ? 'practiceGame' : 'cashGame',
           id: item.roomName + '_' + item.configId,
           serverAddress: address
         }
@@ -134,10 +134,10 @@ export const HomeCashGamesGroupsListModel = types
       }
       return null
     }),
-    fetchZoomList: flow(function* () {
+    fetchZoomList: flow(function* (listType) {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
-          const response = yield Api.getLobbyList({ lobbyId: [11] })
+          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [11, 12] : [11] })
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
           return self.convertZoomList(response?.msg?.list)
         } catch (e) {
@@ -154,7 +154,7 @@ export const HomeCashGamesGroupsListModel = types
 
       const fetchListArr = [yield self.fetchCashGameList(listType)]
 
-      if (listType === GAME_LIST_TYPE.CASH_GAME) fetchListArr.push(yield self.fetchZoomList())
+      fetchListArr.push(yield self.fetchZoomList(listType))
       const result = yield Promise.all(fetchListArr)
 
       const [cashGameList, zoomGameList] = result || []

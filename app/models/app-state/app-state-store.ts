@@ -3,7 +3,7 @@ import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Firestore } from '@services'
 
-const APP_SESSION_DURATION = 1800000
+const APP_SESSION_DURATION = 1
 
 export enum AppLanguage {
   ENGLISH = 'en',
@@ -30,6 +30,14 @@ export const AppStateModel = types
   .views((self) => ({
     get isM0M3User() {
       return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.howToPlayPokerTileConfig?.appSessionCount || 3)
+    },
+    get userSessionType() {
+      if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
+        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
+      } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
+        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
+      }
+      return ""
     }
   }))
   .actions((self) => ({
@@ -55,6 +63,9 @@ export const AppStateModel = types
       } catch (e) {
         console.log(e)
       }
+      console.log('updateAppSessionCount', JSON.stringify({
+        appSessionCount: self.appSessionCount
+      }, null, 2))
     }),
 
     setAppSessionCount: flow(function* (value: number) {
@@ -66,6 +77,9 @@ export const AppStateModel = types
       } catch (e) {
         console.log(e)
       }
+      console.log('setAppSessionCount', JSON.stringify({
+        appSessionCount: self.appSessionCount
+      }, null, 2))
     }),
 
     setSplashVisible: (value: boolean) => {

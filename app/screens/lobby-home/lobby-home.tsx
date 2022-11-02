@@ -8,7 +8,7 @@ import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranc
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTapNativeDisplayService, getFirebaseNotificationToken, Sentry } from '@services'
+import { getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
 
@@ -150,10 +150,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppConfigStore.fetchAppConfig()
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
     getRequiredDetails(false)
+    console.log('--->', store.AppConfigStore.userCurrentSegment)
   }).current
 
   const toggleUpdatePrompt = () => {
@@ -230,9 +230,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         }
 
         setLoaded(true)
-
-        const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
-        store.AppConfigStore.updateUserSegment(response?.custom_kv?.USER_SEGMENT_ID)
 
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
