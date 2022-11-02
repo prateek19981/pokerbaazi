@@ -11,6 +11,7 @@ export function initializeTable(tableId: string, tableConfig: any, paramConfig: 
   if (!global['PointsCache']['seat']) global['PointsCache']['seat'] = {}
   if (!global['PointsCache']['chip']) global['PointsCache']['chip'] = {}
   if (!global['PointsCache']['dealer']) global['PointsCache']['dealer'] = {}
+  if (!global['PointsCache']['status']) global['PointsCache']['status'] = {}
 
   if (global['time'] === undefined) global['time'] = 0
   if (global['count'] === undefined) global['count'] = 0

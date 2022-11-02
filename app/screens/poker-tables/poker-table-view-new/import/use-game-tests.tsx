@@ -89,16 +89,16 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
     const point = props.points[i]
     const label = i
 
-    const coords = getPointCoordinates(
-      point.params.value,
-      point.points.seatShiftActual,
-      point.points.seatShiftTarget,
-      point.points.seatShiftTimeline,
-      point.points.spreadingTimeline,
-    )
-
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
+      const coords = getPointCoordinates(
+        point.params.value,
+        point.points.seatShiftActual,
+        point.points.seatShiftTarget,
+        point.points.seatShiftTimeline,
+        point.points.spreadingTimeline,
+      )
+
       return {
         backgroundColor: props.color,
         transform: [
@@ -166,12 +166,13 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
           <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" />
           <Button buttonStyle={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
         </View>
-        {/* <TestStaticPoints points={pointsNew.seatPoints} color={'red'} /> */}
-        {/* <TestStaticPoints points={pointsNew.dealerPoints} color={'red'} /> */}
+        {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
+        {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}
         {/* <TestMovingPoints points={points.seats} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.chips} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.dealers} color={'#FF0000'} /> */}
         {/* <TestStaticPoints points={points.tableConfig['card'].points} color={'#FFFFFF'} /> */}
+        {/* <TestMovingPoints points={points.status} color={'#FF0000'} /> */}
       </>
     )
   }, [])

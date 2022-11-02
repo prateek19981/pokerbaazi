@@ -282,7 +282,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
         <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={cardFrontRef} source={cardImageSource} />
       </Animated.View>
       <Animated.View style={[styles.Card, cardBackStyle]}>
-        <CustomFastImage style={styles.Card } resizeMode={'stretch'} ref={ cardBeckRef} source={cardImageSource} />
+        <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={ cardBeckRef} source={cardImageSource} />
       </Animated.View>
       <AnimatedImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
     </AnimatedPress>

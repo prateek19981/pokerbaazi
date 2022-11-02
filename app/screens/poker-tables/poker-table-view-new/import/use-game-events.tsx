@@ -108,6 +108,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
     try {
       const player = blocks.player?.current?.getByIndex(seatId)
 
+      const indicatorStatus = blocks.status?.current?.getByIndex(seatId)
+
       if (!player) {
         throw new Error("Not Found Player statusUpdate")
       }
@@ -141,6 +143,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       }
 
       if (playerTurnValue.curren === status && status !== 'none') return
+
+      if (status === 'allin') {
+        indicatorStatus.show(animate)
+      }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy'].includes(status)) {
         await playerStatus.showPlayerTurn(animate, status)
@@ -626,6 +632,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               status.resetPlayerTurn(shouldAnimateOnReset),
               status.resetBlackout(shouldAnimateOnReset),
             ])
+          })),
+          Promise.all(blocks.status?.current?.getAll().map(async (status) => {
+            await status.reset(shouldAnimateOnReset)
           }))
         ]).catch(onCatch)
 
