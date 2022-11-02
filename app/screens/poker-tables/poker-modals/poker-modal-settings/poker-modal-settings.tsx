@@ -36,7 +36,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const store = useStores()
   const tableSettingsRef = useRef(null)
   const raiseActionsDisabledRef = useRef(null)
-  const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current
+  const settingOptions = useRef<Array<{title: string, isSelected?: boolean, values?: string[]}>>(initialListSwitchItems).current
 
   const preFlopList = useRef(initialPreFlops)
   const preFlop = useRef<Array<View>>([]).current
@@ -53,8 +53,19 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const isPLO = useRef(false)
 
   const setValue = (index: number, value: boolean) => {
-    settingOptions[index].isSelected = value
-    switchRefs[index].setValue(value)
+    if (index === 1) {
+      const newValue = store.PokerTables?.activeTable?.isTourney ? 'Tourney' : 'CashGame'
+      if (!settingOptions[index].values.includes(newValue)) {
+        settingOptions[index].values.push(newValue)
+        switchRefs[index].setValue(true)
+      } else {
+        settingOptions[index].values = settingOptions[index].values.filter(value => value !== newValue)
+        switchRefs[index].setValue(false)
+      }
+    } else {
+      settingOptions[index].isSelected = value
+      switchRefs[index].setValue(value)
+    }
   }
 
   const setActiveButton = (index, items, identifier) => {
@@ -114,7 +125,20 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       if (tableSettingsRef.current.settingOptions) {
         tableSettingsRef.current.settingOptions.forEach((ele, index) => {
           settingOptions[index] = ele
-          switchRefs[index].setValue(ele.isSelected, false)
+          if (index === 1) {
+            const isTourney = store.PokerTables?.activeTable?.isTourney
+            let selected = false
+
+            if (typeof isTourney !== 'undefined') {
+              if (isTourney && ele.values.includes('Tourney'))
+                selected = true
+              if (!isTourney && ele.values.includes('CashGame'))
+                selected = true
+            }
+
+            switchRefs[index].setValue(selected, false)
+          } else
+            switchRefs[index].setValue(ele.isSelected, false)
         })
 
         preFlopList.current = tableSettingsRef.current.preFlop
@@ -199,19 +223,22 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const renderListItem = ({ item, index }) => {
     return (
-      <CustomTouchableOpacity
-        style={styles.ItemContainer}
-        activeOpacity={1}
-        disabled={item.isDisabled}
-        onPress={() => setValue(index, !settingOptions[index].isSelected) }
-      >
-        <CustomText style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
-        <Switch
-          disabled={true}
-          ref={ref => { switchRefs[index] = ref }}
-          style={styles.SwitchStyle}
-        />
-      </CustomTouchableOpacity>
+      <>
+        <CustomTouchableOpacity
+          style={styles.ItemContainer}
+          activeOpacity={1}
+          disabled={item.isDisabled}
+          onPress={() => setValue(index, !settingOptions[index].isSelected) }
+        >
+          <CustomText style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
+          <Switch
+            disabled={true}
+            ref={ref => { switchRefs[index] = ref }}
+            style={styles.SwitchStyle}
+          />
+        </CustomTouchableOpacity>
+        {!!item.desc && <CustomText style={[styles.ItemDesc, item.isDisabled && { color: colors.palette.white86 }]}>{item.desc}</CustomText>}
+      </>
     )
   }
 

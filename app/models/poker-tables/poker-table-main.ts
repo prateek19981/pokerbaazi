@@ -33,8 +33,7 @@ interface PokerTableChatOptions {
 
 export enum SETTINGS_OPTIONS {
   showHandStrength,
-  showStackInBBTourney,
-  showStackInBBCashGame,
+  showStackInBB,
   muckHand,
   sounds,
   dealerVoice,
@@ -49,8 +48,7 @@ export enum CHAT_OPTIONS {
 
 export const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
-  { title: 'Show Stack in BB(Tournaments)', isSelected: false },
-  { title: 'Show Stack in BB(Cash games)', isSelected: false },
+  { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on table', values: [] },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
   { title: 'Dealer Voice', isSelected: true },
@@ -359,12 +357,12 @@ const pokerTableMainViews = (self) => ({
 
   get isBBTourneySelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBBTourney].isSelected
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('Tourney')
   },
 
   get isBBCashGameSelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBBCashGame].isSelected
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('CashGame')
   },
 
   get isSoundSelected() {
@@ -423,8 +421,14 @@ const pokerTableMainViews = (self) => ({
   formatBalance() {
     const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
     if (settingOptions) {
-      const SETTINGS = self.activeTable?.isTourney ? SETTINGS_OPTIONS.showStackInBBTourney : SETTINGS_OPTIONS.showStackInBBCashGame
-      settingOptions[SETTINGS].isSelected = !settingOptions[SETTINGS].isSelected
+      const SETTINGS = SETTINGS_OPTIONS.showStackInBB
+      const VALUE = self.activeTable?.isTourney ? 'Tourney' : 'CashGame'
+
+      if (!settingOptions[SETTINGS].values.includes(VALUE))
+        settingOptions[SETTINGS].values.push(VALUE)
+      else
+        settingOptions[SETTINGS].values = settingOptions[SETTINGS].values.filter(value => value !== VALUE)
+
       self.saveTableSwitchSettings(settingOptions)
     }
   },
