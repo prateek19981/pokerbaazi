@@ -1,4 +1,5 @@
 import firestore from '@react-native-firebase/firestore'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export class Firestore {
 
@@ -16,40 +17,31 @@ export class Firestore {
     Firestore.rootStore = rootStore
   }
 
-  static async getUserSessionCount() {
-    console.log('getUserSessionCount')
+  static async getUserData() {
     if (this.rootStore.AuthStore.userId) {
-      this.userId = this.rootStore.AuthStore.userId
-      console.log('getUserSessionCount for userId ', this.userId)
-
-      const userDoc = await firestore().collection('user').doc(this.userId.toString())
+      const userDoc = await firestore().collection('user').doc(this.rootStore.AuthStore.userId.toString())
       if (!userDoc) {
-        console.error('userDoc not found')
+        return null
       }
       const userData = await userDoc.get()
-      console.log(userData)
-      if (userData?.exists && userData?.data() && userData?.data().appSessionCount) {
-        return Number(userData?.data().appSessionCount)
+      if (userData?.exists && userData?.data()) {
+        console.log(userData.data())
+        return userData.data()
+      } else {
+        Logger.error('user data for firestore not found')
       }
     }
-    return 0
+    return null
   }
 
-  static async updateUserSessionCount(appSessionCount: number) {
-    console.log('updateUserSessionCount', { appSessionCount })
+  static async updateUserData(userData, merge = true) {
     if (this.rootStore.AuthStore.userId) {
-      this.userId = this.rootStore.AuthStore.userId
-      console.log('updateUserSessionCount for userId ', this.userId)
-
-      const userDoc = await firestore().collection('user').doc(this.userId.toString())
-      if (!userDoc) {
-        console.error('userDoc not found')
+      const userDoc = await firestore().collection('user').doc(this.rootStore.AuthStore.userId.toString())
+      if (userDoc) {
+        await userDoc.set(userData, { merge })
+      } else {
+        Logger.error('userDoc for firestore not found')
       }
-      await userDoc.set({
-        appSessionCount,
-      }, {
-        merge: true
-      })
     }
   }
 }
