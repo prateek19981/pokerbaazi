@@ -1,8 +1,9 @@
 import { types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Firestore } from '@services'
 
-const APP_SESSION_DURATION = 1800000
+const APP_SESSION_DURATION = 10
 
 export enum AppLanguage {
   ENGLISH = 'en',
@@ -38,14 +39,31 @@ export const AppStateModel = types
         self.showHowToPlayPokerModal = value
       }
     },
-    updateAppSessionCount: () => {
-      const date = Date.now()
-      if (date - self.lastSessionTimeStamp > APP_SESSION_DURATION) {
-        self.lastSessionTimeStamp = date
-        self.appSessionCount += 1
+    updateAppSessionCount: async () => {
+      try {
+        const date = Date.now()
+        const firebaseAppSessionCount = await Firestore.getUserSessionCount()
+        const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
+        console.log(JSON.stringify({ firebaseAppSessionCount, APP_SESSION_DURATION, timeLapsedSinceLastSession, date, lastSessionTimeStamp: self.lastSessionTimeStamp }, null, 2))
+        if (firebaseAppSessionCount > 0) {
+          console.log('UPDATING SESSION COUNT FROM FIREBASE')
+          self.appSessionCount = firebaseAppSessionCount
+        }
+        if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
+          console.log('INCREMENTING SESSION COUNT')
+          console.log('why not here 1')
+          // self.lastSessionTimeStamp = date
+          console.log('why not here 2')
+          self.appSessionCount += 1
+          console.log('why not here 3')
+          await Firestore.updateUserSessionCount(self.appSessionCount)
+        }
+      } catch (e) {
+        console.log(e)
       }
     },
     setAppSessionCount: (value: number) => {
+      Firestore.updateUserSessionCount(value)
       if (self.appSessionCount !== value) {
         self.appSessionCount = value
       }

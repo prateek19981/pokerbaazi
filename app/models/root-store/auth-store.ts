@@ -3,7 +3,7 @@ import includes from 'lodash/includes'
 
 import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { ChatBot, Logger, Sentry, SfsConnector } from '@services'
+import { ChatBot, Firestore, Logger, Sentry, SfsConnector } from '@services'
 import { config } from '@config'
 import { translate } from '@translate'
 
@@ -65,6 +65,7 @@ const authSessionActions = (self) => ({
   init: flow(function* () {
     yield initFirebase()
     ApiService.init(self.rootStore) // Initialize ApiService
+    Firestore.init(self.rootStore) // Initialize FirestoreService
   }),
 
   login: flow(function* () {
