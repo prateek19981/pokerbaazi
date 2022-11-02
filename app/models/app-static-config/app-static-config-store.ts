@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Api, Sentry } from '@services'
+import { Api, CleverTapNativeDisplayService, Sentry } from '@services'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -246,7 +246,7 @@ export const AppStaticConfigModel = types
     },
   }))
   .actions((self) => ({
-    fetchAppStaticConfig: flow(function* () {
+    fetchAppStaticConfig: flow(function* (forceFetchSegment = false, forceFetchSegmentName = "") {
       try {
         const response = yield Api.getAppStaticConfig(config.APP_STATIC_CONFIG.baseUrl)
         const data = response?.msg
@@ -316,12 +316,24 @@ export const AppStaticConfigModel = types
 
           if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
-          const userSessionType = self.rootStore?.AppStateStore?.userSessionType
-          console.log({ userSessionType })
-          if (userSessionType) {
-            self.rootStore.AppConfigStore.updateUserSegment(userSessionType)
+          const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
+          const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+          const cleverTapUserSegment = response?.custom_kv?.USER_SEGMENT_ID || ""
+          const finalUserSegment = forceFetchSegment
+            ? forceFetchSegmentName
+            : cleverTapUserSegment || localUserSegment
+          console.log(JSON.stringify({
+            localUserSegment,
+            cleverTapUserSegment,
+            forceFetchSegment,
+            forceFetchSegmentName,
+            finalUserSegment
+          }, null, 2))
+          self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
+          yield self.rootStore.AppConfigStore.fetchAppConfig()
+
+          if (finalUserSegment) {
             const baseUrl = self.rootStore?.AppConfigStore?.displaySegmentStaticConfigBaseUrl
-            console.log({ displaySegmentStaticConfigBaseUrl: baseUrl })
             const newData = yield Api.getAppStaticConfig(baseUrl)
             if (newData?.msg) {
               Object.keys(AppStaticConfigData).forEach(key => {

@@ -150,10 +150,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppConfigStore.fetchAppConfig()
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
     getRequiredDetails(false)
+    console.log('--->', store.AppConfigStore.userCurrentSegment)
   }).current
 
   const toggleUpdatePrompt = () => {
@@ -230,9 +230,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         }
 
         setLoaded(true)
-
-        const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
-        store.AppConfigStore.updateUserSegment(response?.custom_kv?.USER_SEGMENT_ID)
 
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
