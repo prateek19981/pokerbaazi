@@ -260,6 +260,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             ])
           }
 
+          if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+            modals.playerAction?.current?.updateCallAmountText()
+            modals.raiseAction?.current?.updateStack()
+          }
+
           //  blocks.player?.current?.balance(usersBalance)
           usersBalance.forEach(
             ({ seatId, balance }) => blocks.player?.current && blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
