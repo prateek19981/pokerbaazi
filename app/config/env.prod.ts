@@ -53,18 +53,18 @@ export const coreEnv = {
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
     baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',
     configFileName: 'mSite.json',
-    timeout: 5000,
+    timeout: 15000,
   },
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/v2/',
     configFileName: 'app-static-config.json',
     stagingConfigFileName: 'app-static-config-staging.json',
-    timeout: 5000,
+    timeout: 15000,
   },
   APP_REMOTE_ASSETS_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     configFileName: 'app-assets-config.json',
-    timeout: 5000,
+    timeout: 15000,
     assetsTimestampStorageKey: 'ASSETS_UPDATED_TIMESTAMP',
   },
   APP_REMOTE_BANNERS: {
