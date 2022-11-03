@@ -1,11 +1,10 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { TextInput, TextStyle, StyleProp } from 'react-native'
-import Animated, { useAnimatedStyle, useAnimatedProps, useSharedValue } from 'react-native-reanimated'
+import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-status.styles'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { Statuses, statuses } from './block-status.assets'
 
@@ -22,7 +21,7 @@ export interface BlocStatusProps {
   seatIndex?: number
 }
 
-export const BlocStatus: React.FunctionComponent<BlocStatusProps> = forwardRef((props, ref) => {
+export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef((props, ref) => {
   const { point, duration: DURATION } = props
 
   const imageRef = useRef(null)
@@ -84,7 +83,7 @@ export interface BlocStatusesProps {
   ref?: Ref<BlocStatusesRef>
 }
 
-export const BlocStatuses: React.FunctionComponent<BlocStatusesProps> = forwardRef((props, ref) => {
+export const BlockStatuses: React.FunctionComponent<BlocStatusesProps> = forwardRef((props, ref) => {
   const { points, duration } = props
 
   const statusesRefs = useRef<BlocStatusRef[]>([])
@@ -96,13 +95,15 @@ export const BlocStatuses: React.FunctionComponent<BlocStatusesProps> = forwardR
 
   return (
     <>
-      {points.status?.map((point, seatIndex) => <BlocStatus
-        key={seatIndex}
-        point={point}
-        seatIndex={seatIndex}
-        duration={duration}
-        ref={(ref) => { statusesRefs.current[seatIndex] = ref }} />)
-        }
+      {points.status?.map((point, seatIndex) =>
+        <BlockStatus
+          key={seatIndex}
+          point={point}
+          seatIndex={seatIndex}
+          duration={duration}
+          ref={(ref) => { statusesRefs.current[seatIndex] = ref }}
+        />
+      )}
     </>
   )
 })

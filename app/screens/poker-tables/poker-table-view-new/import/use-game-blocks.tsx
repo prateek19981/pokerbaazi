@@ -17,7 +17,7 @@ import {
   BlockChatsBubble,
   BlockDetails,
   BlockRit,
-  BlocStatuses,
+  BlockStatuses,
   BlockPlayerHandStrength,
 } from '../blocks'
 
@@ -140,7 +140,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         </Animated.View>
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
-        <BlocStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
       </Animated.View>
     )
   }, [])
