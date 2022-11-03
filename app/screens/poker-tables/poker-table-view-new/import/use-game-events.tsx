@@ -108,6 +108,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
     try {
       const player = blocks.player?.current?.getByIndex(seatId)
 
+      const indicatorStatus = blocks.status?.current?.getByIndex(seatId)
+
       if (!player) {
         throw new Error("Not Found Player statusUpdate")
       }
@@ -141,6 +143,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       }
 
       if (playerTurnValue.curren === status && status !== 'none') return
+
+      if (status === 'allin') {
+        indicatorStatus.show(animate)
+      }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy'].includes(status)) {
         await playerStatus.showPlayerTurn(animate, status)
@@ -632,6 +638,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               status.resetPlayerTurn(shouldAnimateOnReset),
               status.resetBlackout(shouldAnimateOnReset),
             ])
+          })),
+          Promise.all(blocks.status?.current?.getAll().map(async (status) => {
+            await status.reset(shouldAnimateOnReset)
           }))
         ]).catch(onCatch)
 
@@ -1099,7 +1108,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       } else if (event === 'table-win-type-show') {
         Promise.all(params.winTypeInfo.map(async (user) => {
-          blocks.player?.current?.getByIndex(user.seatId)?.handStrength(shouldAnimate, [user.winType, user.winTypeRIT])?.catch(onCatch)
+          const player = blocks.player?.current?.getByIndex(user.seatId)
+
+          if (!player?.getVisibility()) {
+            return null
+          }
+
+          player?.handStrength(shouldAnimate, [user.winType, user.winTypeRIT])?.catch(onCatch)
         })).catch(onCatch)
 
       } else if (event === 'table-deal-cards-open-cards') {

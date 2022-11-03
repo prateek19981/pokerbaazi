@@ -282,7 +282,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
         <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={cardFrontRef} source={cardImageSource} />
       </Animated.View>
       <Animated.View style={[styles.Card, cardBackStyle]}>
-        <CustomFastImage style={styles.Card } resizeMode={'stretch'} ref={ cardBeckRef} source={cardImageSource} />
+        <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={ cardBeckRef} source={cardImageSource} />
       </Animated.View>
       <AnimatedImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
     </AnimatedPress>
@@ -317,6 +317,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
   const showCardDetails = useRef({})
+
+  const showCardDetailsValue = useRef(false)
 
   const PLAYER_WIDTH = 62 * Device.tableScale
   const tableWidth = 140 * Device.tableScale
@@ -450,9 +452,18 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         const seat = seatValues[info.seatId]
         const cards = info.cards.filter((card) => (card !== 'CB'))
 
-        if (cards.length <= 0 || seat.open.value) return
+        if (cards.length <= 0) return
 
         if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) seat.isUserCurrent.value = 1
+
+        if (seat.open.value) {
+          if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
+            seat.open.value = 0.2
+            showCardDetailsValue.current = true
+            await animateTiming(seat.open, 1, { duration })
+          }
+          return
+        }
 
         const update = () => info.cards.forEach((card, index) => {
           const cardId = info.seatId + index * points.numberOfSeats

@@ -24,7 +24,8 @@ import {
   BlockChatsBubble, BlockChatsBubbleRef,
   BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
-  BlockTimeExtra, BlockTimeExtraRef
+  BlockTimeExtra, BlockTimeExtraRef,
+  BlocStatuses, BlocStatusesRef,
 } from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
@@ -81,6 +82,7 @@ interface GameBlocks {
   details: React.MutableRefObject<BlockDetailsRef>,
   chatBubble: React.MutableRefObject<BlockChatsBubbleRef>,
   emoji: React.MutableRefObject<BlockEmojisRef>,
+  status: React.MutableRefObject<BlocStatusesRef>,
 }
 
 export const NewTableAnimationStory = () => {
@@ -107,6 +109,7 @@ export const NewTableAnimationStory = () => {
     rit: useRef(null),
     chatBubble: useRef(null),
     emoji: useRef(null),
+    status: useRef(null),
   }
 
   const tests = useGameTests(points, blocks)
@@ -856,6 +859,54 @@ export const NewTableAnimationStory = () => {
     )
   }
 
+  const StatusUseCase = () => {
+    const hide = (animation) => {
+      blocks.status.current.getAll().forEach((status) => {
+        status.hide(animation)
+      })
+    }
+
+    const show = (animation) => {
+      blocks.status.current.getAll().forEach((status) => {
+        status.show(animation)
+      })
+    }
+
+    const reset = (animation) => {
+      blocks.status.current.getAll().forEach((status) => {
+        status.reset(animation)
+      })
+    }
+
+    return (
+      <UseCase text={'Should play player animation'}>
+        <View style={styles.Column}>
+        <Button
+            title="Show"
+            onPress={() => show(true)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            onPress={() => hide(true)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Reset"
+            onPress={() => reset(true)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
   const PlayerUseCase = () => {
 
     // const bountyChipShow = (animation) => {
@@ -1395,6 +1446,7 @@ export const NewTableAnimationStory = () => {
         <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} />
         <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
         <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
+        <BlocStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
         {tests.renderButtons()}
       </CustomImageBackground>
     )
@@ -1406,6 +1458,7 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <StatusUseCase/>
             <DealCardsUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
