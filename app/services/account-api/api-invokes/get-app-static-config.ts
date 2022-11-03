@@ -9,14 +9,16 @@ export class GetAppStaticConfig implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch app config
    */
-  async invoke(baseUrl): Promise<DefaultResult> {
+  async invoke(segmentKey): Promise<DefaultResult> {
+    const currDate = Date.now()
     const staticConfigFileName = Device.isRelease ? config.APP_STATIC_CONFIG.configFileName : config.APP_STATIC_CONFIG.stagingConfigFileName
     console.log('GetAppStaticConfig', JSON.stringify({
-      baseUrl,
-      fileName: staticConfigFileName
+      baseUrl: config.APP_STATIC_CONFIG.baseUrl + segmentKey,
+      fileName: staticConfigFileName,
+      currDate
     }, null, 2))
-    const result = await ApiService.getInstance().get(`${staticConfigFileName}?dt=${Date.now()}`, {
-      baseURL: baseUrl,
+    const result = await ApiService.getInstance().get(`${staticConfigFileName}?dt=${currDate}`, {
+      baseURL: config.APP_STATIC_CONFIG.baseUrl + segmentKey,
       extras: {
         timeout: config.APP_STATIC_CONFIG.timeout
       }

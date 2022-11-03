@@ -8,13 +8,13 @@ export class GetAppConfig implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch app config
    */
-  async invoke(baseUrl): Promise<DefaultResult> {
+  async invoke(segmentKey): Promise<DefaultResult> {
     console.log('GetAppConfig', JSON.stringify({
-      baseUrl,
+      baseUrl: config.APP_REMOTE_CONFIG.baseUrl + segmentKey,
       fileName: config.APP_REMOTE_CONFIG.configFileName
     }, null, 2))
     const result = await ApiService.getInstance().get(`${config.APP_REMOTE_CONFIG.configFileName}`, {
-      baseURL: baseUrl,
+      baseURL: config.APP_REMOTE_CONFIG.baseUrl + segmentKey,
       transformRequest: this.transformRequest,
       extras: {
         timeout: config.APP_REMOTE_CONFIG.timeout

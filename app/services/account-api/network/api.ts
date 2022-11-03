@@ -791,15 +791,15 @@ export class Api {
   /**
    * Get App Configs
    */
-  static async getAppConfig(baseUrl) {
-    return new GetAppConfig().invoke(baseUrl)
+  static async getAppConfig(segmentKey) {
+    return new GetAppConfig().invoke(segmentKey)
   }
 
   /**
    * Get App Configs
    */
-  static async getAppStaticConfig(baseUrl) {
-    return new GetAppStaticConfig().invoke(baseUrl)
+  static async getAppStaticConfig(segmentKey) {
+    return new GetAppStaticConfig().invoke(segmentKey)
   }
 
   /**
