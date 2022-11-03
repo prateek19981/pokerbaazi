@@ -316,36 +316,41 @@ export const AppStaticConfigModel = types
 
           if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
-          const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-          const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
-          const cleverTapUserSegment = response?.custom_kv?.USER_SEGMENT_ID || ""
-          const finalUserSegment = forceFetchSegment
-            ? forceFetchSegmentName
-            : cleverTapUserSegment || localUserSegment
-          console.log(JSON.stringify({
-            localUserSegment,
-            cleverTapUserSegment,
-            forceFetchSegment,
-            forceFetchSegmentName,
-            finalUserSegment
-          }, null, 2))
-          self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
-          yield self.rootStore.AppConfigStore.fetchAppConfig()
+          // user segment specific configs
+          try {
+            const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
+            const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+            const cleverTapUserSegment = response?.custom_kv?.USER_SEGMENT_ID || ""
+            const finalUserSegment = forceFetchSegment
+              ? forceFetchSegmentName
+              : cleverTapUserSegment || localUserSegment
+            console.log(JSON.stringify({
+              localUserSegment,
+              cleverTapUserSegment,
+              forceFetchSegment,
+              forceFetchSegmentName,
+              finalUserSegment
+            }, null, 2))
+            self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
+            yield self.rootStore.AppConfigStore.fetchAppConfig()
 
-          if (finalUserSegment) {
-            const baseUrl = self.rootStore?.AppConfigStore?.displaySegmentStaticConfigBaseUrl
-            const newData = yield Api.getAppStaticConfig(baseUrl)
-            if (newData?.msg) {
-              Object.keys(AppStaticConfigData).forEach(key => {
-                if (newData.msg[key]) {
-                  if (key === 'homeConfig') {
-                    data.homeConfig = newData.msg.homeConfig
-                  } else {
-                    self[key] = newData.msg[key]
+            if (finalUserSegment) {
+              const baseUrl = self.rootStore?.AppConfigStore?.displaySegmentStaticConfigBaseUrl
+              const newData = yield Api.getAppStaticConfig(baseUrl)
+              if (newData?.msg) {
+                Object.keys(AppStaticConfigData).forEach(key => {
+                  if (newData.msg[key]) {
+                    if (key === 'homeConfig') {
+                      data.homeConfig = newData.msg.homeConfig
+                    } else {
+                      self[key] = newData.msg[key]
+                    }
                   }
-                }
-              })
+                })
+              }
             }
+          } catch (e) {
+            console.log("Error in fetching user segment specific configs", e)
           }
 
           const homeConfig = data.homeConfig
