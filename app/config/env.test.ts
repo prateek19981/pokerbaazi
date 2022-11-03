@@ -102,6 +102,9 @@ export const coreEnv = {
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_TEST',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Test',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Test',
+  NOTIFICATION_TOURNEY_CHANNEL_ID: 'POKERBAAZI_TOURNEY_TEST',
+  NOTIFICATION_TOURNEY_CHANNEL_NAME: 'PokerBaazi Tourney Test',
+  NOTIFICATION_TOURNEY_CHANNEL_DESC: 'PokerBaazi Tourney Test',
 
   // Aadhaar Digi-locker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
