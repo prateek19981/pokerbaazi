@@ -25,7 +25,7 @@ import {
   BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra, BlockTimeExtraRef,
-  BlocStatuses, BlocStatusesRef,
+  BlockStatuses, BlocStatusesRef,
 } from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
@@ -702,6 +702,22 @@ export const NewTableAnimationStory = () => {
           <Button
             title="All In"
             onPress={() => onToggleTurn('allin')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Waiting For Rebuy"
+            onPress={() => onToggleTurn('waitingForRebuy')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="Waiting For Blinds"
+            onPress={() => onToggleTurn('waitingForBlinds')}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1446,7 +1462,7 @@ export const NewTableAnimationStory = () => {
         <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} />
         <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
         <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
-        <BlocStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
         {tests.renderButtons()}
       </CustomImageBackground>
     )
@@ -1458,11 +1474,11 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <StatusesUseCase/>
             <BankUseCase/>
             <StatusUseCase/>
             <DealCardsUseCase/>
             <PlayerUseCase/>
-            <StatusesUseCase/>
             <TimingUseCase/>
             <WinnerUseCase/>
             <OpenCardsUseCase/>
