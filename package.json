@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.459+staging-prod.hard",
+  "version": "2.2.461+staging-prod.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
@@ -47,6 +47,7 @@
     "@react-native-firebase/analytics": "16.4.0",
     "@react-native-firebase/app": "16.4.0",
     "@react-native-firebase/auth": "16.4.0",
+    "@react-native-firebase/firestore": "16.4.0",
     "@react-native-firebase/messaging": "16.4.0",
     "@react-native-masked-view/masked-view": "0.2.8",
     "@react-native-picker/picker": "2.4.8",

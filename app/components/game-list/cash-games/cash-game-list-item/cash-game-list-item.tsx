@@ -145,7 +145,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
 
-  const isZoomGame = listType === GAME_LIST_TYPE.ZOOM_GAME
+  const isZoomGame = item.gameType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME

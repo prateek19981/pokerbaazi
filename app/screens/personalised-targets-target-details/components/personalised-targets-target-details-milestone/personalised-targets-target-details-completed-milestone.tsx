@@ -7,12 +7,12 @@ import { getMilestoneSvg } from './personalised-targets-target-details-get-miles
 
 import { styles } from './personalised-targets-target-details-milestone.styles'
 
-type CompletedMilestoneProps = {
+type PersonalisedTargetCompletedMilestoneProps = {
   milestoneData: any
   onClaimPress: (milestone) => void
 }
 
-export const CompletedMilestone = (props: CompletedMilestoneProps) => {
+export const PersonalisedTargetCompletedMilestone = (props: PersonalisedTargetCompletedMilestoneProps) => {
   const { milestoneData = {}, onClaimPress } = props
   const { claimCount = 0, milestoneId = 0, prizes = [] } = milestoneData
 

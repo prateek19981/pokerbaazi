@@ -143,7 +143,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
     addNotificationListener(appNotificationListener)
     appTrackingTransparency()
-    store.AppConfigStore.fetchAppConfig()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
     AppState.addEventListener('change', appStateListener)

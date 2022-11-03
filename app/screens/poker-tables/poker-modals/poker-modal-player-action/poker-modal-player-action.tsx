@@ -24,6 +24,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const commonModalRef = useRef(null)
     const aofAllinButtonRef = useRef(null)
     const aofFoldButtonRef = useRef(null)
+    const [reload, forceReload] = useState<boolean>(false)
+
+    const updateCallAmountText = () => forceReload(!reload)
 
     const setData = useRef(userActions => setActionData(userActions)).current
 
@@ -54,7 +57,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     }).current
 
-    useImperativeHandle(ref, () => ({ show, hide, setData }))
+    useImperativeHandle(ref, () => ({ show, hide, setData, updateCallAmountText }))
 
     const play = useCallback(async (sound: SoundType, force = false) => {
       try {

@@ -803,11 +803,13 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
     }
 
-    if (currentUser && userSeats.seats.length === 1) {
-      this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
-    } else {
-      this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
-      this.clearFindingOpponentTimeout()
+    if (gameState.isZoomGame) {
+      if (currentUser && userSeats.seats.length === 1) {
+        this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+      } else {
+        this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+        this.clearFindingOpponentTimeout()
+      }
     }
 
     if (!params?.seatInfoRsponseData) {

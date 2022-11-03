@@ -121,7 +121,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       store.AuthStore,
       { ...item },
     )
-    if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
+    if (item.gameType === GAME_LIST_TYPE.ZOOM_GAME) {
       handleJoinZoomLobby(item)
     }
     else {

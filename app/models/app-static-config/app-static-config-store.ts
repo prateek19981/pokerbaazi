@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Api, Sentry } from '@services'
+import { Api, CleverTapNativeDisplayService, Sentry } from '@services'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -15,7 +15,7 @@ import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
 import { registerScreenConfig } from './static-auth-config'
 import { socialMedia } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
-import { homeConfigDefault } from './static-home-config'
+import { homeConfig } from './static-home-config'
 import { apiErrorConfig } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
@@ -45,6 +45,7 @@ import { emojiConfig } from './static-emoji-config'
 import { uatConfig } from './static-uat-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
+import { sessionConfig } from './session-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -58,7 +59,7 @@ export const AppStaticConfigData = {
   specialThemeAnthemConfig,
   satelliteDescriptionConfig,
   kycConfig,
-  homeConfigDefault,
+  homeConfig,
   loaderConfig,
   moreConfig,
   moreFreeConfig,
@@ -84,8 +85,8 @@ export const AppStaticConfigData = {
   emojiConfig,
   userAvatarConfig,
   uatConfig,
-  personalisedTargetHomeConfig
-
+  personalisedTargetHomeConfig,
+  sessionConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -117,7 +118,7 @@ export const AppStaticConfigModel = types
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
-    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
+    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
@@ -146,7 +147,8 @@ export const AppStaticConfigModel = types
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     uatConfig: types.frozen(AppStaticConfigData.uatConfig),
-    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig)
+    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
+    sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -244,12 +246,13 @@ export const AppStaticConfigModel = types
     },
   }))
   .actions((self) => ({
-    fetchAppStaticConfig: flow(function* () {
+    fetchAppStaticConfig: flow(function* (forceFetchSegment = false, forceFetchSegmentName = "") {
       try {
-        const response = yield Api.getAppStaticConfig()
+        const response = yield Api.getAppStaticConfig(config.APP_STATIC_CONFIG.baseUrl)
         const data = response?.msg
+
         if (data) {
-          const { chatConfig, cashierConfig, socialLinkConfig, homeConfig } = data
+          const { chatConfig, cashierConfig, socialLinkConfig } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -257,6 +260,7 @@ export const AppStaticConfigModel = types
           self.socialMedia = socialLinkConfig
 
           self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
+          self.sessionConfig = data.sessionConfig || AppStaticConfigData.sessionConfig
 
           if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
 
@@ -312,10 +316,47 @@ export const AppStaticConfigModel = types
 
           if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
+          // user segment specific configs
+          try {
+            const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
+            const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+            const cleverTapUserSegment = response?.custom_kv?.USER_SEGMENT_ID || ""
+            const finalUserSegment = forceFetchSegment
+              ? forceFetchSegmentName
+              : cleverTapUserSegment || localUserSegment
+            console.log(JSON.stringify({
+              localUserSegment,
+              cleverTapUserSegment,
+              forceFetchSegment,
+              forceFetchSegmentName,
+              finalUserSegment
+            }, null, 2))
+            self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
+            yield self.rootStore.AppConfigStore.fetchAppConfig()
+
+            if (finalUserSegment) {
+              const baseUrl = self.rootStore?.AppConfigStore?.displaySegmentStaticConfigBaseUrl
+              const newData = yield Api.getAppStaticConfig(baseUrl)
+              if (newData?.msg) {
+                Object.keys(AppStaticConfigData).forEach(key => {
+                  if (newData.msg[key]) {
+                    if (key === 'homeConfig') {
+                      data.homeConfig = newData.msg.homeConfig
+                    } else {
+                      self[key] = newData.msg[key]
+                    }
+                  }
+                })
+              }
+            }
+          } catch (e) {
+            console.log("Error in fetching user segment specific configs", e)
+          }
+
+          const homeConfig = data.homeConfig
+
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {
-              if (section.newUserOrder && self.rootStore?.AppStateStore?.isM0M3User)
-                section.order = section.newUserOrder
               return section
             })
             if (self.leaderboardConfig.showBannerOnHome) {
@@ -344,6 +385,7 @@ export const AppStaticConfigModel = types
           }
         }
       } catch (err) {
+        console.log('error', err)
         Sentry.log(`Fetch static app config: ${err}`)
       }
     }),

@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
 import { config } from '@config'
-import { fastImagePreload } from '@components'
+import { CustomFastImage } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 
@@ -69,7 +69,7 @@ const appStaticActions = self => ({
         self.rafTestimonial = data.rafTestimonial
         self.cashierBanners = data.cashierBanners
         // Preloading all banner images
-        fastImagePreload(imageUriData)
+        CustomFastImage.preload(imageUriData)
       }
     } catch (err) {
       Sentry.log(`Fetch app config: ${err}`)
@@ -98,10 +98,7 @@ const appStaticActions = self => ({
   }),
 
   updateUserSegment: (userSegment:any) => {
-    if (userSegment) {
-      self.userCurrentSegment = { segmentKey: userSegment }
-      self.fetchAppConfig()
-    }
+    self.userCurrentSegment = { segmentKey: userSegment }
   }
 })
 
@@ -186,6 +183,19 @@ export const AppConfigModel = types
   }))
   .views(self => ({
     get displaySegmentBannerBaseUrl() {
-      return config.APP_REMOTE_CONFIG.baseUrl + (self.userCurrentSegment?.segmentKey ? `${self.userCurrentSegment.segmentKey}` : '')
+      const bannerBaseUrl = config.APP_REMOTE_CONFIG.baseUrl + (
+        self.userCurrentSegment?.segmentKey
+          ? `${self.userCurrentSegment.segmentKey}`
+          : ''
+      )
+      return bannerBaseUrl
+    },
+    get displaySegmentStaticConfigBaseUrl() {
+      const staticConfigBaseUrl = config.APP_STATIC_CONFIG.baseUrl + (
+        self.userCurrentSegment?.segmentKey
+          ? `${self.userCurrentSegment.segmentKey}`
+          : ''
+      )
+      return staticConfigBaseUrl
     }
   }))

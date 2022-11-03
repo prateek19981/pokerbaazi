@@ -4,13 +4,13 @@ import { FlatList } from 'react-native'
 
 import { useStores } from '@models'
 
-import { DetailsItem } from '../../../../personalised-targets-coins-ledger/components/personalised-targets-coins-ledger-details-item'
+import { PersonalisedTargetDetailsItem } from '../../../../personalised-targets-coins-ledger/components/personalised-targets-coins-ledger-details-item'
 
-interface TargetClaimProps {
+interface PersonalisedTargetClaimProps {
   targetId: string
 }
 
-export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((props) => {
+export const PersonalisedTargetClaimDetail: FunctionComponent<PersonalisedTargetClaimProps> = observer((props) => {
   const store = useStores()
   const { targetId = 0 } = props
   const { coinsLedger, isLoadingClaimDetails } = store.PersonalisedTargetStore
@@ -27,7 +27,7 @@ export const TargetClaimDetail: FunctionComponent<TargetClaimProps> = observer((
 
   const renderItem = ({ item, index }) => {
     const isEnd = index === coinsLedger.length - 1
-    return <DetailsItem {...item} index={index} isEnd={isEnd} />
+    return <PersonalisedTargetDetailsItem {...item} index={index} isEnd={isEnd} />
   }
 
   const listKeyExtractor = useRef((item, index) => `${item.targetName}${index}`).current

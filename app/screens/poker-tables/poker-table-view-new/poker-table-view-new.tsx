@@ -165,7 +165,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       (async (_) => {
 
         // Do nothing if minimized
-        if (store.isAppMinimized && !table.newGameEngine) {}
+        if (store.isAppMinimized && table.newGameEngine) {
+          table.connector?.disconnect(true)
+          store.sfsMainLobbyConnector?.disconnect(true)
+        }
 
         // 00 - If isReconnecting is false, do nothing
         else if (table.isReconnecting) {
@@ -220,7 +223,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         }
 
-      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}`)
+      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}, ${store.isAppMinimized}`)
 
     })
 

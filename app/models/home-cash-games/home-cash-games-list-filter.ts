@@ -45,7 +45,7 @@ export const HomeCashGamesListFilterModel = types
   })
   .views(self => ({
     getGameListTypeResult(item) {
-      return self.listType === item.listType || GAME_LIST_TYPE.ZOOM_GAME === item.listType
+      return self.listType === item.listType
     },
 
     get gameTypeCounter () {

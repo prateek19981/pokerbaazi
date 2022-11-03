@@ -266,6 +266,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             ])
           }
 
+          if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+            modals.playerAction?.current?.updateCallAmountText()
+            modals.raiseAction?.current?.updateStack()
+          }
+
           //  blocks.player?.current?.balance(usersBalance)
           usersBalance.forEach(
             ({ seatId, balance }) => blocks.player?.current && blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
@@ -623,6 +628,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex().reset(shouldAnimateOnReset),
           blocks.handStrength?.current?.reset(shouldAnimateOnReset),
+          sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, 0, true),
           Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset))),
           Promise.all(blocks.player?.current?.getAll().map(async (player) => {
             const status = player.getStatus()
@@ -874,7 +880,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           seats.map(async user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
             player?.setBalance(user.stake)
-            if (user.state === 'muck') {
+            if (['muck', 'sitOut'].includes(user.state)) {
               await statusUpdate(shouldAnimate, user.seatId, user.state)
             }
           })
@@ -1458,7 +1464,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const { userId } = store.AuthStore
         if ((userId === params.chatMessage.userId) ||
           (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
-          gameState.setState(table.roomId, { chatMessages: [params.chatMessage, ...gameState.chatMessages].slice(0, 20) })
+          gameState.setState({ chatMessages: [params.chatMessage, ...gameState.chatMessages].slice(0, 20) })
 
           sharedComponents.chat?.current?.addMessage(gameState)
         }

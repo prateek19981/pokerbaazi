@@ -1,8 +1,9 @@
-import { types } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Firestore } from '@services'
 
-const APP_SESSION_DURATION = 1800000
+const APP_SESSION_DURATION = 1
 
 export enum AppLanguage {
   ENGLISH = 'en',
@@ -11,7 +12,7 @@ export enum AppLanguage {
 
 export const AppStateModel = types
   .model('AppStateModel', {
-    appSessionCount: types.optional(types.number, 1000),
+    appSessionCount: types.optional(types.number, 0),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
@@ -29,6 +30,14 @@ export const AppStateModel = types
   .views((self) => ({
     get isM0M3User() {
       return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.howToPlayPokerTileConfig?.appSessionCount || 3)
+    },
+    get userSessionType() {
+      if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
+        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
+      } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
+        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
+      }
+      return ""
     }
   }))
   .actions((self) => ({
@@ -38,18 +47,40 @@ export const AppStateModel = types
         self.showHowToPlayPokerModal = value
       }
     },
-    updateAppSessionCount: () => {
-      const date = Date.now()
-      if (date - self.lastSessionTimeStamp > APP_SESSION_DURATION) {
-        self.lastSessionTimeStamp = date
-        self.appSessionCount += 1
+    updateAppSessionCount: flow(function* () {
+      try {
+        const date = Date.now()
+        const firebaseUserData = yield Firestore.getUserData()
+        if (firebaseUserData?.appSessionCount > 0) {
+          self.appSessionCount = firebaseUserData.appSessionCount
+        }
+        const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
+        if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
+          self.lastSessionTimeStamp = date
+          self.appSessionCount += 1
+          yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
+        }
+      } catch (e) {
+        console.log(e)
       }
-    },
-    setAppSessionCount: (value: number) => {
-      if (self.appSessionCount !== value) {
-        self.appSessionCount = value
+      console.log('updateAppSessionCount', JSON.stringify({
+        appSessionCount: self.appSessionCount
+      }, null, 2))
+    }),
+
+    setAppSessionCount: flow(function* (value: number) {
+      try {
+        if (self.appSessionCount !== value) {
+          self.appSessionCount = value
+        }
+        yield Firestore.updateUserData({ appSessionCount: value })
+      } catch (e) {
+        console.log(e)
       }
-    },
+      console.log('setAppSessionCount', JSON.stringify({
+        appSessionCount: self.appSessionCount
+      }, null, 2))
+    }),
 
     setSplashVisible: (value: boolean) => {
       if (self.isSplashVisible !== value) {

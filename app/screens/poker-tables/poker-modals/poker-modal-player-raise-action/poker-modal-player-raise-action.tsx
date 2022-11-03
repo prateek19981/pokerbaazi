@@ -34,6 +34,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const [raiseValue, setRaiseValue] = useState(0)
     const [callAmount, setCallAmount] = useState(0)
+    const [reload, forceReload] = useState(false)
 
     const raiseRefValue = useRef(0)
     const step = useRef(0.2 * (gameState?.gameBigBlind || 1))
@@ -53,6 +54,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       setRaiseValue(table?.isTourney ? parseInt(value) : value)
       raiseRefValue.current = table?.isTourney ? parseInt(value) : value
     }
+
+    const updateStack = () => forceReload(!reload)
 
     const setData = useRef((data) => {
       Logger.info('raise data', data)
@@ -92,7 +95,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       return isRaiseVisible.current
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisible }))
+    useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisible, updateStack }))
 
     const play = useCallback(async (sound: SoundType) => {
       try {

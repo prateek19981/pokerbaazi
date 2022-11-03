@@ -7,7 +7,7 @@ import { addCommasToNumber, images, trackEventCleverTap, TRACK_EVENTS } from '@u
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 
-import { OverallStats } from './personalised-target-summary-overall-stats'
+import { PersonalisedTargetSummaryOverallStats } from './personalised-target-summary-overall-stats'
 
 import { styles } from './personalised-target-summary-stats.styles'
 import { useStores } from '@models'
@@ -17,7 +17,7 @@ type TargetSummaryStatsProps = {
   totalWinningAmount: number
 }
 
-export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
+export const PersonalisedTargetSummaryStats = (props: TargetSummaryStatsProps) => {
   const { totalWinningAmount = 0 } = props
 
   const navigation = useNavigation()
@@ -67,7 +67,7 @@ export const TargetSummaryStats = (props: TargetSummaryStatsProps) => {
           </CustomTouchableOpacity>
         </View>
       </View>
-      {showStats && <OverallStats />}
+      {showStats && <PersonalisedTargetSummaryOverallStats />}
     </View>
   )
 }

@@ -9,11 +9,11 @@ import { useTheme } from '@theme'
 import { INITIAL_PAGE_NUM, RECORD_LIMIT } from '@constants'
 import { translate } from '@translate'
 
-import { ExpiredTargetItem } from './components/personalised-targets-expired-target-item/personalised-targets-expired-targets-item'
+import { PersonalisedTargetExpiredTargetItem } from './components/personalised-targets-expired-target-item/personalised-targets-expired-targets-item'
 
 import { makeStyles } from './personalised-targets-expired-targets-list.styles'
 
-export const ExpiredTargetsList = () => {
+export const PersonalisedTargetExpiredTargetsList = () => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -67,7 +67,7 @@ export const ExpiredTargetsList = () => {
 
   const renderExpiredTargetItem = useRef(({ item }) => (
     <CustomTouchableOpacity onPress={() => handleExpireTargetItemPress(item)}>
-      <ExpiredTargetItem
+      <PersonalisedTargetExpiredTargetItem
         expireOn={formatDate(item.expireOn, DATE_FORMAT.Do_MMMM)}
         totalCoinsEarned={item.totalCoinsEarned}
         totalPrizeClaimed={item.totalClaimedPrizeAmount}

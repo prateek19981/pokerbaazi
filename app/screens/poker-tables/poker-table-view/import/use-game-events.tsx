@@ -63,6 +63,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.moveChips.current.betChips(null, userChips)
     }
 
+    if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+      modals.playerAction?.current?.updateCallAmountText()
+      modals.raiseAction?.current?.updateStack()
+    }
+
     blocks.player.current?.balance(usersBalance)
   }, [store.PokerTables.isBBTourneySelected, store.PokerTables.isBBCashGameSelected, gameState?.gameBigBlind])
 
