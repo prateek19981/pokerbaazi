@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback, useRef, memo } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { autorun } from 'mobx'
 
@@ -26,6 +26,7 @@ import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from '../poker-table-view/components/table-remove-chips/table-remove-chips'
 import { TableLogsButton } from '../poker-table-view/components/table-logs-button/table-logs-button'
+import { CONNECT_STATUS } from '@constants'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -43,6 +44,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
   const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
   const tests = useGameTests(points, blocks, table)
+  const appStateRef = useRef(AppState.currentState)
 
   const trackTableOpened = useCallback(() => {
 
@@ -150,7 +152,18 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     })
   }, []))
 
+  const appStateListener = async (nextAppState: AppStateStatus) => {
+    const appState = appStateRef.current
+    if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
+      table.room.initRequest()
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
+      table.setInitialized(false)
+    }
+    appStateRef.current = nextAppState
+  }
+
   useEffect(() => {
+    !table.isZoom && AppState.addEventListener('change', appStateListener)
 
     prevRoomId.current = table?.roomId
 
@@ -164,14 +177,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
       (async (_) => {
 
-        // Do nothing if minimized
-        if (store.isAppMinimized && table.newGameEngine) {
-          table.connector?.disconnect(true)
-          store.sfsMainLobbyConnector?.disconnect(true)
-        }
-
         // 00 - If isReconnecting is false, do nothing
-        else if (table.isReconnecting) {
+        if (table.isReconnecting) {
           // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
 
           Logger.log(`PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
@@ -223,7 +230,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         }
 
-      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}, ${store.isAppMinimized}`)
+      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}`)
 
     })
 
@@ -301,6 +308,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
+      AppState.removeEventListener('change', appStateListener)
 
       // Dispose autorun listeners
       disposer1()
