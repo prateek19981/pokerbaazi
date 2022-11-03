@@ -385,7 +385,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   useImperativeHandle(ref, () => ({
 
     dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
-
+      showCardDetailsValue.current = false
       // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
       const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
@@ -543,7 +543,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     reset: async (animate = true) => {
 
       // console.log('  reset/animate: ', animate)
-
+      showCardDetailsValue.current = false
       const duration = DURATION.RESET
       await Promise.all(
         seatValues.map(async (seat) => {
