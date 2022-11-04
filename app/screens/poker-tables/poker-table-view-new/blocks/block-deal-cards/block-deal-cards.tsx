@@ -386,7 +386,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
       showCardDetailsValue.current = false
-      console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
+      // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
       const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
 
