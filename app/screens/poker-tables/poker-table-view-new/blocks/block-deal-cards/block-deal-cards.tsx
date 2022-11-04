@@ -386,7 +386,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
       showCardDetailsValue.current = false
-      // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
+      console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
       const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
 
@@ -541,13 +541,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     reset: async (animate = true) => {
-
       // console.log('  reset/animate: ', animate)
+      let cancel = false
       showCardDetailsValue.current = false
       const duration = DURATION.RESET
       await Promise.all(
         seatValues.map(async (seat) => {
-          const end = () => {
+          const end = (finished: boolean) => {
+            if (!finished) cancel = true
             seat.open.value = 0
             seat.visible.value = 0
             seat.blackout.value = 0
@@ -555,11 +556,12 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             return null
           }
           if (animate) {
-            await animateTiming(seat.visible, 0, { duration }, end)
-          } else {
-            seat.visible.value = 0
-            end()
+            return animateTiming(seat.visible, 0, { duration }, end)
           }
+
+          seat.visible.value = 0
+          end(true)
+          return true
         }).concat(
           handStrengthRefs.current.map((percentage) => percentage.reset(animate))
         )
@@ -573,6 +575,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         card.setShowCardIcon(0)
       })
 
+      if (cancel) return null
       dealing.value = 0
     },
 
