@@ -545,23 +545,28 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       let cancel = false
       showCardDetailsValue.current = false
       const duration = DURATION.RESET
+
       await Promise.all(
         seatValues.map(async (seat) => {
           const end = (finished: boolean) => {
-            if (!finished) cancel = true
+            if (!finished) {
+              cancel = true
+              return null
+            }
+
             seat.open.value = 0
             seat.visible.value = 0
             seat.blackout.value = 0
             seat.isUserCurrent.value = 0
-            return null
           }
+
           if (animate) {
             return animateTiming(seat.visible, 0, { duration }, end)
           }
 
           seat.visible.value = 0
           end(true)
-          return true
+
         }).concat(
           handStrengthRefs.current.map((percentage) => percentage.reset(animate))
         )
