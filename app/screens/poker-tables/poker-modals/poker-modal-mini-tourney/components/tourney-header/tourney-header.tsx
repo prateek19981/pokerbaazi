@@ -74,7 +74,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
     if (prize.rank === '1')
       firstPrize = prize.amount
 
-    if (remainingPlayers > 0 && parseInt(prize.rank) < remainingPlayers)
+    if (remainingPlayers > 0 && parseInt(prize.rank) <= remainingPlayers)
       nextPrize = prize.amount
   })
 
