@@ -610,7 +610,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           )
 
         default:
-          if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
+          if (section.itemsKey && store.AppConfigStore[section.itemsKey]?.length) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}

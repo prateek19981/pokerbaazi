@@ -158,7 +158,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         if (
           (!Device.isFull || isM0M3User) &&
           section.itemsKey &&
-          bannerStore[section.itemsKey]
+          bannerStore[section.itemsKey]?.length
         ) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
@@ -212,7 +212,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         return null
 
       default:
-        if (section.itemsKey && bannerStore[section.itemsKey]) {
+        if (section.itemsKey && bannerStore[section.itemsKey]?.length) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
               <HomeScreenSectionHeader
