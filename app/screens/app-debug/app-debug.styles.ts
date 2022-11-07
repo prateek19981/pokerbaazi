@@ -4,15 +4,14 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 128,
-    paddingVertical: 64,
-    backgroundColor: colors.screenBackgroundColorHigh
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorHigh,
   },
 
-  Header: {
-    marginBottom: 30,
+  ContentContainer: {
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 64,
   },
 
   Logo: {
@@ -25,11 +24,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
     fontSize: 24,
-    lineHeight: 32,
   },
 
   LogoTextSuper: {
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
     fontSize: 8,
   },
@@ -37,11 +35,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Version: {
     flexDirection: 'column',
     alignItems: 'center',
+    marginBottom: 20,
   },
 
   VersionBug: {
-    marginTop: 24,
-    marginBottom: 16,
+    marginTop: 12,
+    marginBottom: 8,
     height: 48,
     width: 48,
   },
@@ -61,11 +60,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Card: {
     flexDirection: 'row',
-    borderRadius: 8,
     width: '100%',
-    height: 70,
-    margin: 10,
-    padding: 20,
+    margin: 5,
+    padding: 10,
   },
 
   CardImage: {

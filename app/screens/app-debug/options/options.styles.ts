@@ -23,33 +23,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Toggle: {
     width: '100%',
-    height: 51,
     marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    // backgroundColor: 'red'
   },
 
   ToggleLine: {
-    position: 'absolute',
-    top: 26,
-    right: 0,
-    left: '62%',
+    flex: 1,
     height: 1,
     backgroundColor: colors.palette.lightGrey,
+    marginHorizontal: 5
   },
 
   ToggleText: {
-    position: 'absolute',
-    top: 18,
-    right: 0,
-    left: 32,
     fontSize: 14,
     fontFamily: fonts.semibold,
     color: colors.palette.lightGrey,
+    marginRight: 5
   },
 
   ToggleArrowWrap: {
-    position: 'absolute',
-    top: 22,
-    left: 4,
     width: 14,
     height: 7,
     overflow: 'hidden',

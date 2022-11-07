@@ -1,11 +1,11 @@
 import { ForwardedRef } from 'react'
-import { Animated } from 'react-native'
+import Animated from 'react-native-reanimated'
 
 export interface TabsRef {
   setTabTimer: (tableIndex: number, time: number) => void,
-  insertButton: (duration?: number) => void,
+  insertTab: (duration?: number) => void,
   setGameId: (index: number, gameId: number, isZoom: boolean) => void,
-  removeButton: (index: number, duration?: number) => void,
+  removeTab: (index: number, duration?: number) => void,
   hideCards: (index: number, duration?: number) => void,
   showCards: (index: number, cards: string[], duration?: number) => void,
   toggleTurnTimer: (index: number, toValue: number, duration?: number) => void,
@@ -18,7 +18,7 @@ export interface TabsProps {
   maximumTabs? : number
   animationDuration? : number
   openTables? : any
-  position? : Animated.Value
+  position? : Animated.DerivedValue<number>
   onTabPress? : (index) => void
   onJoinSimilarPress? : () => void
   onActiveScreenChange?: (activeScreens: number[]) => void

@@ -49,22 +49,21 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent={true}/>
 
       <ScrollView
-        contentContainerStyle={styles.Container}
+        style={styles.Container}
+        contentContainerStyle={styles.ContentContainer}
         accessible={true}
         accessibilityLabel={testID}
         testID={testID}
       >
 
-        <View style={styles.Header}>
-          <View style={styles.Logo}>
-            <CustomText style={styles.LogoText}>PokerBaazi.com</CustomText>
-            <CustomText style={styles.LogoTextSuper}>TM</CustomText>
-          </View>
-          <View style={styles.Version}>
-            <CustomImage style={styles.VersionBug} source={images['image_bug']} />
-            <CustomText style={styles.VersionLabel}>Debug Version</CustomText>
-            <CustomText style={styles.VersionValue}>{version}</CustomText>
-          </View>
+        <View style={styles.Logo}>
+          <CustomText style={styles.LogoText}>PokerBaazi.com</CustomText>
+          <CustomText style={styles.LogoTextSuper}>TM</CustomText>
+        </View>
+        <View style={styles.Version}>
+          <CustomImage style={styles.VersionBug} source={images['image_bug']} />
+          <CustomText style={styles.VersionLabel}>Debug Version</CustomText>
+          <CustomText style={styles.VersionValue}>{version}</CustomText>
         </View>
 
         {startLinks.map((item, index) => item.enabled && (

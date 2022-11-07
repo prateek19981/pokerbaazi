@@ -1,7 +1,12 @@
 import { StyleSheet, ViewStyle } from 'react-native'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ScenesContainer: {
     height: '100%',
-  } as ViewStyle
+  } as ViewStyle,
+
+  EmptyView: {
+    width: Device.screenWidth
+  }
 })
