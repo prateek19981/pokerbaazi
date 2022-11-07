@@ -15,6 +15,14 @@ export const CleverTap: any = {
       true,
       'generic.mp3'
     )
+    CleverTapService.createNotificationChannelWithSound(
+      config.NOTIFICATION_TOURNEY_CHANNEL_ID,
+      config.NOTIFICATION_TOURNEY_CHANNEL_NAME,
+      config.NOTIFICATION_TOURNEY_CHANNEL_DESC,
+      3,
+      true,
+      'goat.wav'
+    )
   },
 
   addNotificationClickedListener: (listener) => {
