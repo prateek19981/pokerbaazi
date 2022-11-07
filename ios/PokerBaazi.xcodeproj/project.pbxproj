@@ -897,7 +897,6 @@
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -1026,7 +1025,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
 			name = DebugProdSchool;
@@ -1244,7 +1242,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
 			name = DebugTestSchool;
@@ -1456,7 +1453,6 @@
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
@@ -1624,7 +1620,6 @@
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -1791,7 +1786,6 @@
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -2266,7 +2260,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
 			name = DebugProd;
@@ -2331,7 +2324,6 @@
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
@@ -2404,7 +2396,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
 			name = DebugTest;
@@ -2531,7 +2522,6 @@
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
 				PRODUCT_NAME = PokerBaazi;
-				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
