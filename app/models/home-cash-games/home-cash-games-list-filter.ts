@@ -119,7 +119,7 @@ export const HomeCashGamesListFilterModel = types
           if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
           if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
           if (isAllowed) isAllowed = self.getVipFilteredResult(item)
-          if (isAllowed) isAllowed = !self.flash || item.listType === GAME_LIST_TYPE.ZOOM_GAME
+          if (isAllowed) isAllowed = !self.flash || item.gameType === GAME_LIST_TYPE.ZOOM_GAME
         }
         return isAllowed
       })
