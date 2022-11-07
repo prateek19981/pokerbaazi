@@ -574,9 +574,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         )
       )
 
-      Array(points.numberOfCards).fill(0).forEach((_, index) => {
-        showCardDetails.current[formatCardNo(index)] = 0
-      })
+      showCardDetails.current = {}
 
       cardRefs.current.forEach((card) => {
         card.setShowCardIcon(0)
