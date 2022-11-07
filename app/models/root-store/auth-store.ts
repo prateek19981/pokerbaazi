@@ -852,6 +852,14 @@ const authSignUpInOTP = (self) => ({
               }, { translate: false, priority: ToasterPriority.HIGH })
               return error
             }
+            case ERROR_CODES.OTP_INCORRECT:
+            case ERROR_CODES.OTP_REQUEST_LIMIT_EXCEED: {
+              self.rootStore.ToasterStore.showSnackbar({
+                status: SNACKBAR_STATUS.ERROR,
+                error: error.errMessage,
+              }, { translate: false, priority: ToasterPriority.HIGH })
+              return error
+            }
             default: {
               self.handleError(error, 'signInSendOtp')
               return error
