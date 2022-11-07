@@ -382,9 +382,15 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     return { open, visible, blackout, isUserCurrent, scaleProgress, style }
   })
 
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
+
   useImperativeHandle(ref, () => ({
 
     dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
+      await isWait()
+
       showCardDetailsValue.current = false
       // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
@@ -542,18 +548,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     reset: async (animate = true) => {
       // console.log('  reset/animate: ', animate)
-      let cancel = false
+      isLock.current = true
       showCardDetailsValue.current = false
+
       const duration = DURATION.RESET
 
       await Promise.all(
         seatValues.map(async (seat) => {
           const end = (finished: boolean) => {
-            if (!finished) {
-              cancel = true
-              return null
-            }
-
             seat.open.value = 0
             seat.visible.value = 0
             seat.blackout.value = 0
@@ -580,8 +582,13 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         card.setShowCardIcon(0)
       })
 
-      if (cancel) return null
       dealing.value = 0
+
+      isLock.current = false
+
+      queueRef.current.forEach(resolve => resolve(true))
+
+      queueRef.current = []
     },
 
     dimCards: async (animate = true, seatId) => {

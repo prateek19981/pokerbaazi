@@ -43,6 +43,10 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   const finishing = useSharedValue(0)
   const visibility = useSharedValue(visible ? 1 : 0)
 
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
+
   const updateCallback = useCallback((value) => {
     tickCallback.current && tickCallback.current(value)
   }, [])
@@ -104,6 +108,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   useImperativeHandle(ref, () => ({
 
     show: async (animate: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => {
+      await isWait()
 
       point.seatId = seatId
 
@@ -138,6 +143,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     hide: async (animate = true) => {
       if (!visibility.value) return
 
+      isLock.current = true
       finishing.value = 0
       lottieRef.current?.pause()
 
@@ -147,11 +153,18 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
         lottieRef.current?.reset()
         tickCallback.current = null
       }
+
+      isLock.current = false
+
+      queueRef.current.forEach(resolve => resolve(true))
+
+      queueRef.current = []
     },
 
     reset: async (animate = true) => {
       if (!visibility.value) return
 
+      isLock.current = true
       finishing.value = 0
       lottieRef.current?.pause()
 
@@ -161,6 +174,12 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
         lottieRef.current?.reset()
         tickCallback.current = null
       }
+
+      isLock.current = false
+
+      queueRef.current.forEach(resolve => resolve(true))
+
+      queueRef.current = []
     },
 
   }))
