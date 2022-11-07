@@ -160,7 +160,10 @@ async function enquireUser() {
     type: 'list',
     name: 'mode',
     message: 'How would you like to deploy?',
-    choices: [
+    choices: (currentBranch === 'master') ? [
+      { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
+      { value: 'both', name: 'Soft - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
+    ] : [
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
       { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
       { value: 'both', name: 'Both - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
