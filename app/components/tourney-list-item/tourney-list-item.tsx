@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, getDate, getSuperScript, getTime, images, randomNumberGenerator } from '@utils'
+import { convertNumberToCommasKLC, getDate, getSuperScript, getTime, images, randomNumberGenerator, getDateDiffInMilliseconds } from '@utils'
 import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
@@ -21,6 +21,14 @@ const tournamentCardIconUris = {
   3: images['image_bounty_icon'],
   4: images['image_multi_day_icon'],
   5: images['image_timer_icon'],
+}
+
+const appendTextForSingular = (value: number, appendText: string, appendSingularText: string) => {
+  if (value <= 1) {
+    return `${value} ${appendText}`
+  } else {
+    return `${value} ${appendText}${appendSingularText}`
+  }
 }
 
 const getTourneyIcon = (tourney) => {
@@ -83,10 +91,13 @@ const FirstPrizeTicket = (props:any) => {
 const BottomContainerData = (props:any) => {
   const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime } = props
 
-  let completionTimeText = `${completionTime} mins`
-  if (completionTime && completionTime >= 60) {
-    const hrs = Math.round(completionTime / 60)
-    completionTimeText = `${hrs} hr${hrs > 1 ? 's' : ''}`
+  let completionTimeText = ''
+  if (completionTime) {
+    completionTimeText = appendTextForSingular(completionTime, 'min', 's')
+    if (completionTime >= 60) {
+      const hrs = Math.round(completionTime / 60)
+      completionTimeText = appendTextForSingular(hrs, 'hr', 's')
+    }
   }
 
   return (
@@ -125,7 +136,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     prizeTicketsCount,
     isMultiDay,
     firstRankPrize,
-    completionTime = randomNumberGenerator(10, 500, 0)
+    completionTime = randomNumberGenerator(10, 500, 0),
+    lateRegEndTime = randomNumberGenerator(0, 180, 0)
   } = tourney
 
   const { colors, isDark } = useTheme()
@@ -137,7 +149,28 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   if (date === getDate(Date.now())) {
     date = "Today"
   }
-  const time = getTime(startTime)
+  let time = getTime(startTime)
+
+  if (Number(status) === TOURNEY_LIST_STATUS.REGISTERING) {
+    const timeDiffInMinutes = Math.ceil(getDateDiffInMilliseconds(Date.now(), startTime) / 60000)
+    if (timeDiffInMinutes >= 0 && timeDiffInMinutes <= 30) {
+      date = 'Starts in'
+      time = appendTextForSingular(timeDiffInMinutes || 1, 'min', 's')
+    }
+  } else if (Number(status) === TOURNEY_LIST_STATUS.LATE_REG && lateRegEndTime) {
+    let lateRegEndTimeText = appendTextForSingular(lateRegEndTime, 'min', 's')
+    if (lateRegEndTime >= 60) {
+      const hrs = Math.floor(lateRegEndTime / 60)
+      lateRegEndTimeText = appendTextForSingular(hrs, 'hr', 's')
+      const mins = Math.floor(lateRegEndTime % 60)
+      if (mins) {
+        lateRegEndTimeText += ` ${appendTextForSingular(mins, 'min', 's')}`
+      }
+    }
+
+    date = 'Ends in'
+    time = lateRegEndTimeText
+  }
 
   const prize = (isMultiDay || !isPrizeTicket)
     ? convertNumberToCommasKLC(winAmount, true, false, true)
