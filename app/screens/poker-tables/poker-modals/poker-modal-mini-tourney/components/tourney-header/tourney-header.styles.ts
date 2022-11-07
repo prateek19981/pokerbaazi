@@ -61,6 +61,10 @@ export const styles = StyleSheet.create({
     flex: 5,
   },
 
+  ContentFirstRowBiggerContainer: {
+    flex: 8,
+  },
+
   EntrantsContainer: {
     alignItems: 'center',
     flex: 1,
