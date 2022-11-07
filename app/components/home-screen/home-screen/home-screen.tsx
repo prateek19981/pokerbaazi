@@ -30,7 +30,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible } = props
 
-  const { homeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { homeConfig, ftdHomeTileConfig, isFetchingHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
   const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
@@ -121,7 +121,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         onScroll={onScrollListener}
       >
         {
-          isRefreshing
+          isRefreshing || isFetchingHomeConfig
             ? <HomeScreenLoader />
             : <View style={styles.SectionParentContainer}>{homeConfig.sections.map(renderSection)}</View>
         }

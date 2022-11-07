@@ -29,7 +29,7 @@ export const AppStateModel = types
   .extend(withRootStore)
   .views((self) => ({
     get isM0M3User() {
-      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.howToPlayPokerTileConfig?.appSessionCount || 3)
+      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)
     },
     get userSessionType() {
       if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {

@@ -213,6 +213,7 @@ const staticConfigActions = (self) => ({
   }),
 
   fetchAppStaticConfig: flow(function* (forceFetchSegmentKey = "") {
+    self.isFetchingHomeConfig = true
     yield Promise.all([
       self.fetchConfig(DEFAULT_SEGMENT_KEY),
       self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY)
@@ -237,6 +238,7 @@ const staticConfigActions = (self) => ({
         ])
       }
     }
+    self.isFetchingHomeConfig = false
   }),
 
   getErrorText: function (error, defaultErrorMessage = '') {
@@ -308,6 +310,9 @@ export const AppStaticConfigModel = types
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
   })
+  .volatile(() => ({
+    isFetchingHomeConfig: false,
+  }))
   .extend(withRootStore)
   .actions(staticConfigActions)
   .views((self) => ({
