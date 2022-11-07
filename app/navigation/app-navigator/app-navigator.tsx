@@ -57,6 +57,7 @@ const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
+const DebugStack = !Device.isRelease ? createNativeStackNavigator() : null
 // const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
@@ -610,6 +611,15 @@ const GuestStackNavigator = observer((props) => {
   )
 })
 
+const DebugStackNavigator = Device.isRelease ? null : (props) => {
+  return (
+    <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <DebugStack.Screen name={'AppDebug'} component={Screens.AppDebug}/>
+      <DebugStack.Screen name={'Storybook'} component={Storybook}/>
+    </DebugStack.Navigator>
+  )
+}
+
 const MainStackNavigator = observer((props) => {
   const store = useStores()
   const { colors } = useTheme()
@@ -652,12 +662,7 @@ const MainStackNavigator = observer((props) => {
       sceneContainerStyle={SceneContainerStyle}
       {...props}
     >
-      {!Device.isRelease && (
-        <>
-          <MainTabs.Screen name='AppDebug' component={Screens.AppDebug} />
-          <MainTabs.Screen name='Storybook' component={Storybook} />
-        </>
-      )}
+      {!Device.isRelease && (<MainTabs.Screen name='DebugStackNavigator' component={DebugStackNavigator} />)}
       <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
       <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
     </MainTabs.Navigator>

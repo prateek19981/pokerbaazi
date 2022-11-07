@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { View } from 'react-native'
 
 import { CustomButton } from '@components'
 import { GameVariants, GameVariantsCards } from '@constants'
@@ -8,6 +8,7 @@ import { Story, UseCase } from '../../views'
 
 import { Tabs } from '../../../app/screens/poker-tables/poker-table-main/components/tabs/tabs'
 import { styles } from './table-tabs.styles'
+import { useSharedValue } from 'react-native-reanimated'
 
 export const TableTabsStory = () => {
   const tabs = useRef(null)
@@ -16,14 +17,14 @@ export const TableTabsStory = () => {
   const userCards = useRef([false, false, false]).current
   const gameIds = useRef([1, 1, 1]).current
 
-  const position = useRef(new Animated.Value(0)).current
+  const position = useSharedValue(0)
 
   const joinSimilar = useRef({ loader: false, highlight: false }).current
   const buttons = Array(3).fill(0)
 
-  const insertButton = useCallback(() => { tabs.current.insertButton('Tab') }, [])
+  const insertTab = useCallback(() => { tabs.current.insertTab() }, [])
 
-  const removeButton = useCallback((index) => { tabs.current.removeButton(index) }, [])
+  const removeTab = useCallback((index) => { tabs.current.removeTab(index) }, [])
 
   const setGameId = useCallback((index, gameId) => {
     tabs.current.setGameId(index, gameId)
@@ -41,12 +42,12 @@ export const TableTabsStory = () => {
 
   const toggleJoinSimilarHighlight = useCallback(() => {
     joinSimilar.loader = !joinSimilar.loader
-    tabs.current.toggleJoinSimilarHighlight(joinSimilar.loader)
+    tabs.current.toggleJoinSimilarHighlight(joinSimilar.loader ? 1 : 0)
   }, [])
 
   const toggleJoinSimilarLoader = useCallback(() => {
     joinSimilar.highlight = !joinSimilar.highlight
-    tabs.current.toggleJoinSimilarLoader(joinSimilar.highlight)
+    tabs.current.toggleJoinSimilarLoader(joinSimilar.highlight ? 1 : 0)
   }, [])
 
   const toggleUserTurn = useCallback((index) => {
@@ -55,7 +56,7 @@ export const TableTabsStory = () => {
     tabs.current.setTabTimer(index, userTurn[index] ? 15 : 0)
   }, [])
 
-  const onTabPress = useRef((index) => position.setValue(index)).current
+  const onTabPress = useRef((index) => { position.value = index }).current
 
   return (
     <View style={styles.Container}>
@@ -64,7 +65,7 @@ export const TableTabsStory = () => {
         <Tabs
           ref={tabs}
           onTabPress={onTabPress}
-          onJoinSimilarPress={insertButton}
+          onJoinSimilarPress={insertTab}
           position={position}
         />
         </View>
@@ -74,7 +75,7 @@ export const TableTabsStory = () => {
           <CustomButton
             type={'solid'}
             title={'Insert Tab'}
-            onPress={insertButton}
+            onPress={insertTab}
             titleStyle={styles.ButtonTitle}
             containerStyle={styles.ButtonContainer}
           />
@@ -85,7 +86,7 @@ export const TableTabsStory = () => {
             <CustomButton
               key={`remove-${index}`}
               title={`${index}`}
-              onPress={() => removeButton(index)}
+              onPress={() => removeTab(index)}
               titleStyle={styles.ButtonTitle}
               containerStyle={styles.ButtonContainer}
             />)}
