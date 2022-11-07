@@ -25,7 +25,7 @@ import {
   BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra, BlockTimeExtraRef,
-  BlocStatuses, BlocStatusesRef,
+  BlockStatuses, BlocStatusesRef,
 } from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
@@ -709,6 +709,22 @@ export const NewTableAnimationStory = () => {
         </View>
         <View style={styles.Column}>
           <Button
+            title="Waiting For Rebuy"
+            onPress={() => onToggleTurn('waitingForRebuy')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="Waiting For Blinds"
+            onPress={() => onToggleTurn('waitingForBlinds')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
             title="SB"
             onPress={() => onToggleTurn('sb')}
             titleStyle={styles.TableButtonTitle}
@@ -1111,7 +1127,12 @@ export const NewTableAnimationStory = () => {
 
     const timing = (userPositionId = Math.round(Math.random() * 7)) => async () => {
       const seconds = 10000
+
+      // setTimeout(() => {
+      //   blocks.timing.current?.getByIndex().hide(true)
+      // }, 1000)
       await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds, () => {})
+
     }
 
     const timingExtra = () => async () => {
@@ -1446,7 +1467,7 @@ export const NewTableAnimationStory = () => {
         <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} />
         <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
         <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
-        <BlocStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
         {tests.renderButtons()}
       </CustomImageBackground>
     )
@@ -1458,13 +1479,13 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <TimingUseCase/>
+            <StatusesUseCase/>
+            <BankUseCase/>
             <StatusUseCase/>
             <DealCardsUseCase/>
             <PlayerUseCase/>
-            <StatusesUseCase/>
-            <TimingUseCase/>
             <WinnerUseCase/>
-            <BankUseCase/>
             <OpenCardsUseCase/>
             <ResetUseCase/>
             <ChipsUseCase/>

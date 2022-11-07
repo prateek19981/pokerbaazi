@@ -382,10 +382,16 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     return { open, visible, blackout, isUserCurrent, scaleProgress, style }
   })
 
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
+
   useImperativeHandle(ref, () => ({
 
     dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
+      await isWait()
 
+      showCardDetailsValue.current = false
       // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
       const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
@@ -541,25 +547,28 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     reset: async (animate = true) => {
-
       // console.log('  reset/animate: ', animate)
+      isLock.current = true
+      showCardDetailsValue.current = false
 
       const duration = DURATION.RESET
+
       await Promise.all(
         seatValues.map(async (seat) => {
-          const end = () => {
+          const end = (finished: boolean) => {
             seat.open.value = 0
             seat.visible.value = 0
             seat.blackout.value = 0
             seat.isUserCurrent.value = 0
-            return null
           }
+
           if (animate) {
-            await animateTiming(seat.visible, 0, { duration }, end)
-          } else {
-            seat.visible.value = 0
-            end()
+            return animateTiming(seat.visible, 0, { duration }, end)
           }
+
+          seat.visible.value = 0
+          end(true)
+
         }).concat(
           handStrengthRefs.current.map((percentage) => percentage.reset(animate))
         )
@@ -574,6 +583,12 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       })
 
       dealing.value = 0
+
+      isLock.current = false
+
+      queueRef.current.forEach(resolve => resolve(true))
+
+      queueRef.current = []
     },
 
     dimCards: async (animate = true, seatId) => {

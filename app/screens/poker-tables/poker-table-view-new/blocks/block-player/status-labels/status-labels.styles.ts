@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
   },
 
   FontSmall: {
-    fontSize: 7 * Device.tableScale,
+    fontSize: 6.5 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
     paddingVertical: 2.5 * Device.tableScale,
     lineHeight: 8 * Device.tableScale,

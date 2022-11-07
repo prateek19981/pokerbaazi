@@ -252,13 +252,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             })
 
             const potsInfo = {
-              pots: [...potsRef.current].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney)),
-              potsRit: [...potsRitRef.current].map(potRit => store.PokerTables.getFormattedBalance(potRit, gameState?.gameBigBlind, gameState?.isTourney))
+              pots: [...potsRef.current],
+              potsRit: [...potsRitRef.current]
             }
 
             const totalPotAmount = store.PokerTables.getFormattedBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
             const hideTotalPot = gameState?.gameTotalPotAmount === 0
             sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
+
             await Promise.all([
               blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
               blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
@@ -417,8 +418,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         })
 
         // Formatting pots amount
-        const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney))
-        const potsRit = [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState?.gameBigBlind, gameState?.isTourney))
+        const pots = [...params.gamePots]
+        const potsRit = [...params.gamePotsRit]
 
         // Formatting chips amount
         const userChips = params.gameChips.map(user => {
@@ -619,6 +620,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
 
         // blocks.openCards?.current?.reset(shouldAnimate)
+
+        potsRef.current = []
+        potsRitRef.current = []
+        chipsRef.current = []
 
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
@@ -1058,7 +1063,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const pots = params.gamePots ? [...params.gamePots] : []
         const potsRit = params.gamePotsRit ? [...params.gamePotsRit] : []
 
-        blocks.bankChips?.current?.updatePotsAmounts(shouldAnimate, { pots, potsRit }, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)).catch(onCatch)
+        blocks.bankChips?.current?.updatePotsAmounts(
+          shouldAnimate,
+          { pots, potsRit },
+          (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)
+        ).catch(onCatch)
 
       } else if (event === 'table-move-chips-update-total-pot-amount') {
         const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
