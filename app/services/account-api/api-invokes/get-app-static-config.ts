@@ -4,6 +4,7 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 import { API_OK } from '../network/api-constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
+import { Logger } from '@services'
 
 export class GetAppStaticConfig implements BaseApiHandler {
   /**
@@ -12,7 +13,7 @@ export class GetAppStaticConfig implements BaseApiHandler {
   async invoke(segmentKey): Promise<DefaultResult> {
     const currDate = Date.now()
     const staticConfigFileName = Device.isRelease ? config.APP_STATIC_CONFIG.configFileName : config.APP_STATIC_CONFIG.stagingConfigFileName
-    console.log('GetAppStaticConfig', JSON.stringify({
+    Logger.info('GetAppStaticConfig', JSON.stringify({
       baseUrl: config.APP_STATIC_CONFIG.baseUrl + segmentKey,
       fileName: staticConfigFileName,
       currDate

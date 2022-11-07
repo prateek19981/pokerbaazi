@@ -74,7 +74,6 @@ const appStaticActions = self => ({
         CustomFastImage.preload(imageUriData)
       }
     } catch (err) {
-      console.error('Mini Banner FAILED', segmentKey, err)
       Sentry.log(`Fetch app config: ${err}`)
     }
   }),

@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Api, CleverTapNativeDisplayService, Sentry } from '@services'
+import { Api, CleverTapNativeDisplayService, Logger, Sentry } from '@services'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -207,7 +207,6 @@ const staticConfigActions = (self) => ({
         }
       }
     } catch (err) {
-      console.error('Static config FAILED', segmentKey, err)
       Sentry.log(`Fetch static app config: ${err}`)
     }
   }),
@@ -225,7 +224,7 @@ const staticConfigActions = (self) => ({
         ? self.rootStore.AppConfigStore.userCurrentSegment
         : response?.custom_kv?.USER_SEGMENT_ID || ""
       const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment
-      console.log(JSON.stringify({
+      Logger.info(JSON.stringify({
         localUserSegment,
         cleverTapUserSegment,
         finalUserSegment
