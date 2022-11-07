@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Api, CleverTapNativeDisplayService, Sentry } from '@services'
+import { Api, CleverTapNativeDisplayService, Logger, Sentry } from '@services'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -46,6 +46,7 @@ import { uatConfig } from './static-uat-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 import { sessionConfig } from './session-config'
+import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -102,6 +103,164 @@ export enum AppTheme {
   DARK = 'dark',
 }
 
+const staticConfigActions = (self) => ({
+
+  fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
+    try {
+      const response = yield Api.getAppStaticConfig(segmentKey)
+      const data = response?.msg
+
+      if (data) {
+        const { chatConfig, cashierConfig, socialLinkConfig } = data
+        self.chatPhrases = chatConfig?.chatPhrases
+        self.voiceMaxDuration = chatConfig?.voiceMaxDuration
+        self.bannedState = cashierConfig?.bannedStates
+        self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
+        self.socialMedia = socialLinkConfig
+
+        self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
+        self.sessionConfig = data.sessionConfig || AppStaticConfigData.sessionConfig
+
+        if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
+
+        if (data.kycConfig) self.kycConfig = data.kycConfig
+
+        if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
+
+        if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
+
+        if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
+
+        if (data.howToPlayPokerTileConfig) self.howToPlayPokerTileConfig = data.howToPlayPokerTileConfig
+
+        if (data.freeAppConfig) self.freeAppConfig = data.freeAppConfig
+
+        if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
+
+        if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
+
+        if (data.loaderConfig) self.loaderConfig = data.loaderConfig
+
+        if (data.zoomGameConfig) self.zoomGameConfig = data.zoomGameConfig
+
+        if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
+
+        if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
+
+        if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
+
+        if (data.sitAndGoConfig) self.sitAndGoConfig = data.sitAndGoConfig
+
+        if (data.cashGameConfig) self.cashGameConfig = data.cashGameConfig
+
+        if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
+
+        if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
+
+        if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
+
+        if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
+
+        if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
+
+        if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
+
+        if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
+
+        if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
+
+        if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
+
+        if (data.emojiConfig) self.emojiConfig = data.emojiConfig
+
+        if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
+
+        const homeConfig = data.homeConfig
+
+        if (homeConfig) {
+          const sections = [...homeConfig.sections].map((section) => {
+            return section
+          })
+          if (self.leaderboardConfig.showBannerOnHome) {
+            sections.push({
+              order: self.leaderboardConfig.homeBannerOrder,
+              key: self.leaderboardConfig.key,
+            })
+          }
+          if (self.ftdHomeTileConfig.showBannerOnHome) {
+            sections.push({
+              order: self.ftdHomeTileConfig.homeBannerOrder,
+              key: self.ftdHomeTileConfig.key,
+            })
+          }
+          if (self.updateUsernameConfig.showBannerOnHome) {
+            sections.push({ order: self.updateUsernameConfig.homeBannerOrder, key: self.updateUsernameConfig.key })
+          }
+          if (self.howToPlayPokerTileConfig.showBannerOnHome) {
+            sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
+          }
+          if (self.personalisedTargetHomeConfig) {
+            sections.push({ order: self.personalisedTargetHomeConfig.homeBannerOrder, key: self.personalisedTargetHomeConfig.key })
+          }
+          sections.sort((a, b) => a.order - b.order)
+          self.homeConfig = { ...homeConfig, sections }
+        }
+      }
+    } catch (err) {
+      Sentry.log(`Fetch static app config: ${err}`)
+    }
+  }),
+
+  fetchAppStaticConfig: flow(function* (forceFetchSegmentKey = "") {
+    self.isFetchingHomeConfig = true
+    yield Promise.all([
+      self.fetchConfig(DEFAULT_SEGMENT_KEY),
+      self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY)
+    ])
+    if (Device.isFull) {
+      const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
+      const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+      const cleverTapUserSegment = response?.error
+        ? self.rootStore.AppConfigStore.userCurrentSegment
+        : response?.custom_kv?.USER_SEGMENT_ID || ""
+      const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment
+      Logger.info(JSON.stringify({
+        localUserSegment,
+        cleverTapUserSegment,
+        finalUserSegment
+      }, null, 2))
+      self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
+      if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
+        yield Promise.all([
+          self.fetchConfig(finalUserSegment),
+          self.rootStore.AppConfigStore.fetchConfig(finalUserSegment)
+        ])
+      }
+    }
+    self.isFetchingHomeConfig = false
+  }),
+
+  getErrorText: function (error, defaultErrorMessage = '') {
+    const errorMessage = (error?.message?.split('.') || [])[0] || defaultErrorMessage
+    const errorCode = error?.code + ''
+    const message = camelCase(errorMessage)
+    const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
+    const errorJson = isCodeExistInJson
+      ? self.apiErrorMessages[errorCode]
+      : self.apiErrorMessages['defaultErrorMessages']
+    return (
+      isCodeExistInJson
+        ? errorJson?.[message] || errorJson?.['fallbackMessage'] || ''
+        : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || ''
+    ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
+  },
+
+  getMoreOptions: function () {
+    self.moreConfig = Device.isFull ? moreConfig : moreFreeConfig
+    return self.moreConfig
+  },
+})
+
 export const AppStaticConfigModel = types
   .model('AppStaticConfig', {
     chatPhrases: types.frozen<string[]>(AppStaticConfigData.chatPhrases),
@@ -150,7 +309,11 @@ export const AppStaticConfigModel = types
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
   })
+  .volatile(() => ({
+    isFetchingHomeConfig: false,
+  }))
   .extend(withRootStore)
+  .actions(staticConfigActions)
   .views((self) => ({
     get cashGameListTags() {
       let tableTags = {}
@@ -243,170 +406,5 @@ export const AppStaticConfigModel = types
 
     toggleTableLogsEnabled: () => {
       self.tableLogsEnabled = !self.tableLogsEnabled
-    },
-  }))
-  .actions((self) => ({
-    fetchAppStaticConfig: flow(function* (forceFetchSegment = false, forceFetchSegmentName = "") {
-      try {
-        const response = yield Api.getAppStaticConfig(config.APP_STATIC_CONFIG.baseUrl)
-        const data = response?.msg
-
-        if (data) {
-          const { chatConfig, cashierConfig, socialLinkConfig } = data
-          self.chatPhrases = chatConfig?.chatPhrases
-          self.voiceMaxDuration = chatConfig?.voiceMaxDuration
-          self.bannedState = cashierConfig?.bannedStates
-          self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
-          self.socialMedia = socialLinkConfig
-
-          self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
-          self.sessionConfig = data.sessionConfig || AppStaticConfigData.sessionConfig
-
-          if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
-
-          if (data.kycConfig) self.kycConfig = data.kycConfig
-
-          if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
-
-          if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
-
-          if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
-
-          if (data.howToPlayPokerTileConfig) self.howToPlayPokerTileConfig = data.howToPlayPokerTileConfig
-
-          if (data.freeAppConfig) self.freeAppConfig = data.freeAppConfig
-
-          if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
-
-          if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
-
-          if (data.loaderConfig) self.loaderConfig = data.loaderConfig
-
-          if (data.zoomGameConfig) self.zoomGameConfig = data.zoomGameConfig
-
-          if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
-
-          if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
-
-          if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
-
-          if (data.sitAndGoConfig) self.sitAndGoConfig = data.sitAndGoConfig
-
-          if (data.cashGameConfig) self.cashGameConfig = data.cashGameConfig
-
-          if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
-
-          if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
-
-          if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
-
-          if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
-
-          if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
-
-          if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
-
-          if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
-
-          if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
-
-          if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
-
-          if (data.emojiConfig) self.emojiConfig = data.emojiConfig
-
-          if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
-
-          // user segment specific configs
-          try {
-            const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-            const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
-            const cleverTapUserSegment = response?.custom_kv?.USER_SEGMENT_ID || ""
-            const finalUserSegment = forceFetchSegment
-              ? forceFetchSegmentName
-              : cleverTapUserSegment || localUserSegment
-            console.log(JSON.stringify({
-              localUserSegment,
-              cleverTapUserSegment,
-              forceFetchSegment,
-              forceFetchSegmentName,
-              finalUserSegment
-            }, null, 2))
-            self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
-            yield self.rootStore.AppConfigStore.fetchAppConfig()
-
-            if (finalUserSegment) {
-              const baseUrl = self.rootStore?.AppConfigStore?.displaySegmentStaticConfigBaseUrl
-              const newData = yield Api.getAppStaticConfig(baseUrl)
-              if (newData?.msg) {
-                Object.keys(AppStaticConfigData).forEach(key => {
-                  if (newData.msg[key]) {
-                    if (key === 'homeConfig') {
-                      data.homeConfig = newData.msg.homeConfig
-                    } else {
-                      self[key] = newData.msg[key]
-                    }
-                  }
-                })
-              }
-            }
-          } catch (e) {
-            console.log("Error in fetching user segment specific configs", e)
-          }
-
-          const homeConfig = data.homeConfig
-
-          if (homeConfig) {
-            const sections = [...homeConfig.sections].map((section) => {
-              return section
-            })
-            if (self.leaderboardConfig.showBannerOnHome) {
-              sections.push({
-                order: self.leaderboardConfig.homeBannerOrder,
-                key: self.leaderboardConfig.key,
-              })
-            }
-            if (self.ftdHomeTileConfig.showBannerOnHome) {
-              sections.push({
-                order: self.ftdHomeTileConfig.homeBannerOrder,
-                key: self.ftdHomeTileConfig.key,
-              })
-            }
-            if (self.updateUsernameConfig.showBannerOnHome) {
-              sections.push({ order: self.updateUsernameConfig.homeBannerOrder, key: self.updateUsernameConfig.key })
-            }
-            if (self.howToPlayPokerTileConfig.showBannerOnHome) {
-              sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
-            }
-            if (self.personalisedTargetHomeConfig) {
-              sections.push({ order: self.personalisedTargetHomeConfig.homeBannerOrder, key: self.personalisedTargetHomeConfig.key })
-            }
-            sections.sort((a, b) => a.order - b.order)
-            self.homeConfig = { ...homeConfig, sections }
-          }
-        }
-      } catch (err) {
-        console.log('error', err)
-        Sentry.log(`Fetch static app config: ${err}`)
-      }
-    }),
-
-    getErrorText: function (error, defaultErrorMessage = '') {
-      const errorMessage = (error?.message?.split('.') || [])[0] || defaultErrorMessage
-      const errorCode = error?.code + ''
-      const message = camelCase(errorMessage)
-      const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
-      const errorJson = isCodeExistInJson
-        ? self.apiErrorMessages[errorCode]
-        : self.apiErrorMessages['defaultErrorMessages']
-      return (
-        isCodeExistInJson
-          ? errorJson?.[message] || errorJson?.['fallbackMessage'] || ''
-          : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || ''
-      ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
-    },
-
-    getMoreOptions: function () {
-      self.moreConfig = Device.isFull ? moreConfig : moreFreeConfig
-      return self.moreConfig
     },
   }))

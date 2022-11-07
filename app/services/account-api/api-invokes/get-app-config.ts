@@ -3,18 +3,19 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_OK } from '../network/api-constants'
 import { config } from '@config'
+import { Logger } from '@services'
 
 export class GetAppConfig implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch app config
    */
-  async invoke(baseUrl): Promise<DefaultResult> {
-    console.log('GetAppConfig', JSON.stringify({
-      baseUrl,
+  async invoke(segmentKey): Promise<DefaultResult> {
+    Logger.info('GetAppConfig', JSON.stringify({
+      baseUrl: config.APP_REMOTE_CONFIG.baseUrl + segmentKey,
       fileName: config.APP_REMOTE_CONFIG.configFileName
     }, null, 2))
     const result = await ApiService.getInstance().get(`${config.APP_REMOTE_CONFIG.configFileName}`, {
-      baseURL: baseUrl,
+      baseURL: config.APP_REMOTE_CONFIG.baseUrl + segmentKey,
       transformRequest: this.transformRequest,
       extras: {
         timeout: config.APP_REMOTE_CONFIG.timeout

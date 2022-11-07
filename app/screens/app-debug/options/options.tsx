@@ -31,7 +31,7 @@ export const Options = observer(() => {
   const toggleStyle = useAnimatedStyle(() => {
     return {
       transform: [
-        { translateY: optionsOpenState.value ? -11 : 0 },
+        { translateY: optionsOpenState.value ? 0 : -11 },
         { rotate: '45deg' },
       ]
     }
@@ -128,10 +128,11 @@ export const Options = observer(() => {
     <>
 
       <CustomTouchableOpacity style={styles.Toggle} onPress={onToggleOptions}>
+        <View style={styles.ToggleLine}/>
+        <CustomText style={styles.ToggleText}>Developer & Tester Options</CustomText>
         <View style={styles.ToggleArrowWrap}>
           <Animated.View style={[styles.ToggleArrow, toggleStyle]}/>
         </View>
-        <CustomText style={styles.ToggleText}>Developer & Tester Options</CustomText>
         <View style={styles.ToggleLine}/>
       </CustomTouchableOpacity>
 

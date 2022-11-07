@@ -16,13 +16,17 @@ import {
   TableTabsStory,
   TruecallerAuthStory,
   NewTableAnimationStory,
+  CircularTabsStory,
 } from './stories'
 
 export const Stories = [
   { name: 'All Components', component: AllComponentsStory },
-  { name: 'Notifications', component: Notifications },
-  { name: 'Audio Recorder Player', component: AudioRecorderPlayerStory },
+  { name: 'Circular Tabs Story', component: CircularTabsStory },
+  { name: 'Table Tabs', component: TableTabsStory },
+  { name: 'New Table Animations', component: NewTableAnimationStory },
+  { name: 'Table Animations', component: TableAnimationsStory },
   { name: 'Card Icon Decks', component: CardIconDecksStory },
+  { name: 'Audio Recorder Player', component: AudioRecorderPlayerStory },
   { name: 'Check Services', component: CheckServicesStory },
   { name: 'Cylindrical Progress Bar', component: CylindricalProgressBarStory },
   { name: 'Cylindrical Progress Bar Wrapper', component: CylindricalProgressBarWrapperStory },
@@ -30,10 +34,8 @@ export const Stories = [
   { name: 'Get Installed Apps', component: GetInstalledAppsStory },
   { name: 'Pie Chart', component: PieChartStory },
   { name: 'Swipe Modals', component: SwipeModalsStory },
-  { name: 'Table Animations', component: TableAnimationsStory },
-  { name: 'New Table Animations', component: NewTableAnimationStory },
-  { name: 'Table Tabs', component: TableTabsStory },
   { name: 'Truecaller Auth', component: TruecallerAuthStory },
   { name: 'Reminder', component: ReminderStory },
   { name: 'Animated Number', component: AnimatedNumberStory },
+  { name: 'Notifications', component: Notifications },
 ]

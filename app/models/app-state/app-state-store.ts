@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { Firestore } from '@services'
+import { Firestore, Logger, Sentry } from '@services'
 
 const APP_SESSION_DURATION = 1
 
@@ -29,7 +29,7 @@ export const AppStateModel = types
   .extend(withRootStore)
   .views((self) => ({
     get isM0M3User() {
-      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.howToPlayPokerTileConfig?.appSessionCount || 3)
+      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)
     },
     get userSessionType() {
       if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
@@ -61,9 +61,9 @@ export const AppStateModel = types
           yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
         }
       } catch (e) {
-        console.log(e)
+        Sentry.log(`updateAppSessionCount ERROR ${e}`)
       }
-      console.log('updateAppSessionCount', JSON.stringify({
+      Logger.info('updateAppSessionCount', JSON.stringify({
         appSessionCount: self.appSessionCount
       }, null, 2))
     }),

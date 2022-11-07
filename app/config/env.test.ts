@@ -50,14 +50,14 @@ export const coreEnv = {
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/',
     configFileName: 'miniBanner.json',
-    timeout: 5000,
+    timeout: 15000,
   },
 
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     configFileName: 'app-static-config.json',
     stagingConfigFileName: 'app-static-config.json',
-    timeout: 5000,
+    timeout: 15000,
   },
   APP_REMOTE_ASSETS_CONFIG: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
@@ -89,7 +89,7 @@ export const coreEnv = {
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
     baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/',
     configFileName: 'mSite.json',
-    timeout: 5000,
+    timeout: 15000,
   },
 
   FIREBASE_CONFIG: {

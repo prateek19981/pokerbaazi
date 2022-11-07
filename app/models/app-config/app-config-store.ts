@@ -1,15 +1,17 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { config } from '@config'
 import { CustomFastImage } from '@components'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
+// TODO: remove Device.isProd check when BO code moves to prod
+export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? '' : 'default') : ''
 
 const appStaticActions = self => ({
-  fetchAppConfig: flow(function* () {
+  fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
-      const response = yield Api.getAppConfig(self.displaySegmentBannerBaseUrl)
+      const response = yield Api.getAppConfig(segmentKey)
       const data = response.msg
 
       if (data) {
@@ -33,41 +35,41 @@ const appStaticActions = self => ({
           }
         })
 
-        self.tournamentList = data.tournamentList
-        self.sitAndGoList = data.sitAndGoList
-        self.freeRollList = data.freerollList
-        self.privateTablesList = data.privateTablesList
-        self.cashGamesList = data.cashGamesList
-        self.allinOrFoldList = data.allinOrFoldList
-        self.leaderboardTournamentList = data.leaderboardTournamentList
-        self.leaderboardCashList = data.leaderboardCashList
-        self.tinyCarousel = data.tinyCarousel
-        self.tournamentTabs = data.tournamentTabs
-        self.cashSmashBanners = data.cashSmash
-        self.licBanners = data.lic
-        self.homeLobbyBanners = data.homeLobbyBanners
+        self.tournamentList = data.tournamentList || []
+        self.sitAndGoList = data.sitAndGoList || []
+        self.freeRollList = data.freerollList || []
+        self.privateTablesList = data.privateTablesList || []
+        self.cashGamesList = data.cashGamesList || []
+        self.allinOrFoldList = data.allinOrFoldList || []
+        self.leaderboardTournamentList = data.leaderboardTournamentList || []
+        self.leaderboardCashList = data.leaderboardCashList || []
+        self.tinyCarousel = data.tinyCarousel || []
+        self.tournamentTabs = data.tournamentTabs || {}
+        self.cashSmashBanners = data.cashSmash || []
+        self.licBanners = data.lic || []
+        self.homeLobbyBanners = data.homeLobbyBanners || []
         self.tinyCarouselNew = formattedTinyCarousel
-        self.homePopularFormats = data.homePopularFormats
-        self.homeFreeGameFormats = data.homeFreeGameFormats
-        self.homeFunFormats = data.homeFunFormats
-        self.homeSpecialHighlight = data.homeSpecialHighlight
-        self.homeFeatured = data.homeFeatured
-        self.homeOffers = data.homeOffers
-        self.homeAllGames = data.homeAllGames
-        self.homeFooterImage = data.homeFooterImage
-        self.homeSocialIcons = data.homeSocialIcons
-        self.homeBaaziStore = data.homeBaaziStore
-        self.homeTinyCarousel = data.homeTinyCarousel
-        self.homeVideos = data.homeVideos
-        self.homeLearnVideos = data.homeLearnVideos
-        self.homeHowToPlay = data.homeHowToPlay
-        self.homeSpecialHighlight2 = data.homeSpecialHighlight2
-        self.homeSpecialHighlight3 = data.homeSpecialHighlight3
+        self.homePopularFormats = data.homePopularFormats || []
+        self.homeFreeGameFormats = data.homeFreeGameFormats || []
+        self.homeFunFormats = data.homeFunFormats || []
+        self.homeSpecialHighlight = data.homeSpecialHighlight || []
+        self.homeFeatured = data.homeFeatured || []
+        self.homeOffers = data.homeOffers || []
+        self.homeAllGames = data.homeAllGames || []
+        self.homeFooterImage = data.homeFooterImage || []
+        self.homeSocialIcons = data.homeSocialIcons || []
+        self.homeBaaziStore = data.homeBaaziStore || []
+        self.homeTinyCarousel = data.homeTinyCarousel || []
+        self.homeVideos = data.homeVideos || []
+        self.homeLearnVideos = data.homeLearnVideos || []
+        self.homeHowToPlay = data.homeHowToPlay || []
+        self.homeSpecialHighlight2 = data.homeSpecialHighlight2 || []
+        self.homeSpecialHighlight3 = data.homeSpecialHighlight3 || []
         self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
         self.referFriendBannerHowItWorks =
           (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
-        self.rafTestimonial = data.rafTestimonial
-        self.cashierBanners = data.cashierBanners
+        self.rafTestimonial = data.rafTestimonial || []
+        self.cashierBanners = data.cashierBanners || []
         // Preloading all banner images
         CustomFastImage.preload(imageUriData)
       }
@@ -98,7 +100,7 @@ const appStaticActions = self => ({
   }),
 
   updateUserSegment: (userSegment:any) => {
-    self.userCurrentSegment = { segmentKey: userSegment }
+    self.userCurrentSegment = { segmentKey: userSegment || DEFAULT_SEGMENT_KEY }
   }
 })
 
@@ -175,27 +177,9 @@ export const AppConfigModel = types
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
-    userCurrentSegment: types.maybe(types.frozen())
+    userCurrentSegment: types.maybe(types.frozen({ segmentKey: DEFAULT_SEGMENT_KEY }))
   })
   .actions(appStaticActions)
   .volatile(() => ({
     displaySegments: [],
-  }))
-  .views(self => ({
-    get displaySegmentBannerBaseUrl() {
-      const bannerBaseUrl = config.APP_REMOTE_CONFIG.baseUrl + (
-        self.userCurrentSegment?.segmentKey
-          ? `${self.userCurrentSegment.segmentKey}`
-          : ''
-      )
-      return bannerBaseUrl
-    },
-    get displaySegmentStaticConfigBaseUrl() {
-      const staticConfigBaseUrl = config.APP_STATIC_CONFIG.baseUrl + (
-        self.userCurrentSegment?.segmentKey
-          ? `${self.userCurrentSegment.segmentKey}`
-          : ''
-      )
-      return staticConfigBaseUrl
-    }
   }))

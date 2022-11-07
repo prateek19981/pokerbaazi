@@ -50,11 +50,20 @@ export const styles = StyleSheet.create({
     height: 34,
   },
 
-  PokerTableTabsButtonTitle: {
+  PokerTableTabsButtonTitleContainer: {
     color: colors.palette.whiteFF,
     fontSize: 14,
     includeFontPadding: false,
     position: 'absolute',
+    width: '100%',
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+  },
+
+  PokerTableTabsButtonTitle: {
+    color: colors.palette.whiteFF,
+    fontSize: 14,
+    includeFontPadding: false,
     width: '100%',
     textAlign: 'center',
     fontFamily: fonts.regular,

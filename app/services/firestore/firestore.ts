@@ -13,7 +13,7 @@ export class Firestore {
   static userId
 
   static init = (rootStore) => {
-    console.log('Initialising root store for Firestore')
+    Logger.info('Initialising root store for Firestore')
     Firestore.rootStore = rootStore
   }
 

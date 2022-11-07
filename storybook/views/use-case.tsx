@@ -66,6 +66,8 @@ export interface UseCaseProps {
 
   style?: ViewStyle
 
+  containerStyle?: ViewStyle
+
   noPad?: boolean
 
   noBackground?: boolean
@@ -82,7 +84,7 @@ export function UseCase(props: UseCaseProps) {
   } as ViewStyle
 
   return (
-    <View style={Root}>
+    <View style={[Root, props.containerStyle]}>
       {props.text ? (
         <View style={Header}>
           <View style={UseCaseWrapper}>

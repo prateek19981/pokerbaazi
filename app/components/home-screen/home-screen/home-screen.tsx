@@ -11,6 +11,7 @@ import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-but
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { makeStyles } from './home-screen.styles'
+import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -29,7 +30,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible } = props
 
-  const { homeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { homeConfig, ftdHomeTileConfig, isFetchingHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
   const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
@@ -119,7 +120,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         scrollEventThrottle={16}
         onScroll={onScrollListener}
       >
-        <View style={styles.SectionParentContainer}>{homeConfig.sections.map(renderSection)}</View>
+        {
+          isRefreshing || isFetchingHomeConfig
+            ? <HomeScreenLoader />
+            : <View style={styles.SectionParentContainer}>{homeConfig.sections.map(renderSection)}</View>
+        }
       </ScrollView>
       <ScrollToTopButton
         ref={scrollButtonRef}
