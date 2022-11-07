@@ -173,6 +173,7 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
         {/* <TestMovingPoints points={points.dealers} color={'#FF0000'} /> */}
         {/* <TestStaticPoints points={points.tableConfig['card'].points} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.status} color={'#FF0000'} /> */}
+        {/* <TestMovingPoints points={points.dealers} color={'#FFFFFF'} /> */}
       </>
     )
   }, [])
