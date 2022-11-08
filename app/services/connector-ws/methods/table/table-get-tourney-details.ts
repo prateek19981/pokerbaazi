@@ -15,15 +15,15 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
 
   if (source.tournamentWinnerList) {
     data.prizeList = source.tournamentWinnerList.map(winner => {
-      const prizeAmount = this.parseFloat(winner.value?.split(' ')[0])
+      const prizeAmount = this.parseFloat(winner.prizeDetails?.split(' ')[0])
       return ({
-        amount: prizeAmount,
         rank: this.parseInt(winner.rank),
         userName: this.parseString(winner.userName),
         userId: this.parseInt(winner.userId),
+        amount: prizeAmount,
         dealDone: this.parseBool(winner.dealMakingAccepted),
-        isPrizeTicket: prizeAmount === 0 || (source.parentTourneyDetails?.length && prizeAmount === 1),
-        winPercent: this.parseFloat((prizeAmount / source.details.tournmentPrize) * 100)
+        isPrizeTicket: prizeAmount === 0 || (source.parentTournamentDetails && prizeAmount === 1),
+        winPercent: this.parseFloat((prizeAmount / this.parseFloat(source?.details?.tournmentPrize)) * 100)
       })
     })
   } else if (source.tournamentPriceList) {
@@ -45,7 +45,8 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
       walletAmount: this.parseFloat(ele.walletAmount),
       userName: this.parseString(ele.userName),
       bountyAmount: parseFloat(ele.bountyAmount),
-      status: parseInt(ele.status)
+      status: parseInt(ele.status),
+      userId: this.parseInt(ele.userId),
     }))
   }
 
@@ -102,6 +103,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
       tourneyId: this.parseInt(el.tournamentId),
       tableId: this.parseInt(el.tableId),
       tableName: this.parseString(el.tableName),
+      tournamentUsers: Object.values(el.tournamentUsers),
     }))
   }
 

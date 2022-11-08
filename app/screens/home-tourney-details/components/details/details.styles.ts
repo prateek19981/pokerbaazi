@@ -157,7 +157,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TextTicketHeadline: {
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 

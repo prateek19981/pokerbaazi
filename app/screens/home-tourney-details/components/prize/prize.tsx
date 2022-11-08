@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { TourneyType } from '@constants'
 
 import { ITEM_HEIGHT, ITEM_WIDTH, makeStyles } from './prize.styles'
+import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 
 const ITEMS_HEIGHT = 59
 
@@ -24,7 +25,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { prizeList, prizeAmount } = store.HomeTourneysDetails
+  const { prizeList, prizeAmount, playerEntriesList } = store.HomeTourneysDetails
   const currentUser = prizeList?.find(item => item.userId === store.AuthStore.userId)
 
   const onItemPress = useRef(item => {
@@ -39,6 +40,15 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   )
 
   const renderItem = useCallback(({ item }) => {
+    let username = item.userName
+    if (!username) {
+      const currentRank = playerEntriesList?.find((playerEntry) => {
+        return Number(playerEntry.status) === 0 && Number(playerEntry.rank) === Number(item.rank)
+      })
+      if (currentRank) {
+        username = currentRank.userName
+      }
+    }
     return (
       <View style={styles.ItemContainer}>
         <CardView
@@ -54,7 +64,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             )}
           </View>
           <View style={styles.SecondItemRowContent}>
-            <CustomText style={styles.TextPrimary}>{item.userName || '-'}</CustomText>
+            <CustomText style={styles.TextPrimary}>{username || '-'}</CustomText>
           </View>
 
           <View style={styles.DealDone} >
@@ -82,7 +92,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
               )
             : (
                 <View style={styles.ThirdItemRowContent}>
-                  <CustomImage source={images['image_money']} style={styles.MoneyIconStyle} />
+                  <EntryIcon width={16} height={16} style={styles.MoneyIconStyle} />
                   <CustomText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
                     +item.amount,
                     true,
@@ -167,7 +177,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
               )
             : (
               <View style={styles.ThirdItemRowContent}>
-                <CustomImage source={images['image_money']} style={styles.MoneyIconStyle} />
+                <EntryIcon width={16} height={16} style={styles.MoneyIconStyle} />
                 <CustomText style={styles.LinearGradientText}>{`${convertNumberToCommasKLC(
                   +currentUser.amount,
                   true,

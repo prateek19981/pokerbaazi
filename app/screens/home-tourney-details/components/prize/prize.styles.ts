@@ -40,7 +40,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 6,
+    borderRadius: 12,
     marginBottom: 20,
     paddingVertical: 20,
     paddingHorizontal: 10,

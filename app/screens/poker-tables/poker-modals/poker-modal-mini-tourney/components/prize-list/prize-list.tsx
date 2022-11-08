@@ -14,6 +14,7 @@ const ListHeader = () => {
   return (
     <View style={[styles.HeaderContainer, styles.H30]}>
       <CustomText style={styles.TableDetails}>Rank</CustomText>
+      <CustomText style={styles.TableDetails}>Username</CustomText>
       <CustomText style={styles.TableDetails}>Prize</CustomText>
     </View>
   )
@@ -25,12 +26,22 @@ const EmptyList = () => {
   )
 }
 
-export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ prizeList }) => {
+export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ prizeList, playerEntriesList }) => {
   const renderItems = ({ item }) => {
-    const { rank, amount, winPercent, isPrizeTicket } = item
+    const { rank, amount, winPercent, isPrizeTicket, userName = '' } = item
+    let username = userName
+    if (!username) {
+      const currentRank = playerEntriesList?.find((playerEntry) => {
+        return Number(playerEntry.status) === 0 && Number(playerEntry.rank) === Number(item.rank)
+      })
+      if (currentRank) {
+        username = currentRank.userName
+      }
+    }
     return (
       <CustomTouchableOpacity activeOpacity={1} style={styles.CardWrapper}>
         <CustomText style={styles.TableDetails}>{rank}</CustomText>
+        <CustomText style={styles.TableDetails}>{username || '-'}</CustomText>
         <CustomText style={styles.TableDetails}>
           {
             isPrizeTicket

@@ -4,6 +4,11 @@ export interface RankingListProps {
    *  bounty = true for having bounty in ranking-list
    */
   isBounty: boolean
-
   playerEntriesList?: any
+  lateRegAvailable?: boolean
+  prizeList?: any
+  remainingPlayers?: number
+  status?: number
+  onTablePress
+  tableList
 }

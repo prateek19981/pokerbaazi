@@ -19,6 +19,7 @@ import { Icon, useTheme } from '@theme'
 import { TourneyType } from '@constants'
 
 import { makeStyles } from './details.styles'
+import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -283,7 +284,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   onPress={toggleBuyInToolTip}
                   disabled={isEntryTicket}>
                   <View style={styles.RowContainerCentered}>
-                    <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
+                    {
+                      isEntryTicket
+                        ? <CustomImage source={images['image_ticket_icon']} style={styles.IconStyle} />
+                        : <EntryIcon width={16} height={16} style={styles.IconStyle} />
+                    }
                     <CustomText style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
                       {
                         isEntryTicket

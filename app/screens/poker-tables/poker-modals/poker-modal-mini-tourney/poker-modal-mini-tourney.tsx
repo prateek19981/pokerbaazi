@@ -94,8 +94,26 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
                 ],
               }}
               tabs={[
-                { Tab: RankingList, props: { isBounty: tourneyDetails?.isBounty, playerEntriesList } },
-                { Tab: PrizeList, props: { prizeList } },
+                {
+                  Tab: RankingList,
+                  props: {
+                    isBounty: tourneyDetails?.isBounty,
+                    playerEntriesList,
+                    lateRegAvailable: tourneyDetails?.lateRegAvailable,
+                    prizeList,
+                    remainingPlayers: tourneyDetails?.remainingPlayers,
+                    status: tourneyDetails?.status,
+                    tableList,
+                    onTablePress
+                  }
+                },
+                {
+                  Tab: PrizeList,
+                  props: {
+                    prizeList,
+                    playerEntriesList
+                  }
+                },
                 { Tab: TableList, props: { tableList, onTablePress } },
                 { Tab: BlindList, props: { stakeDetails, currentLevel: tourneyDetails?.currentLevel } },
               ]}
