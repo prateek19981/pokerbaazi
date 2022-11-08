@@ -48,7 +48,7 @@ export enum CHAT_OPTIONS {
 
 export const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
-  { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on table', values: [] },
+  { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack.', values: [] },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
   { title: 'Dealer Voice', isSelected: true },

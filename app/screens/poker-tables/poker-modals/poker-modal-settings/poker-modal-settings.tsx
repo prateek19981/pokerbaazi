@@ -237,7 +237,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
             style={styles.SwitchStyle}
           />
         </CustomTouchableOpacity>
-        {!!item.desc && <CustomText style={[styles.ItemDesc, item.isDisabled && { color: colors.palette.white86 }]}>{item.desc}</CustomText>}
+        {!!item.desc && <CustomText style={[styles.ItemDesc, item.isDisabled]}>{item.desc}</CustomText>}
       </>
     )
   }

@@ -691,17 +691,20 @@ dependencies {
   implementation project(':react-native-branch')
   implementation project(':react-native-fs')
   implementation fileTree(dir: "libs", include: ["*.jar"])
-  implementation "io.branch.sdk.android:library:5.2.0"
   //noinspection GradleDynamicVersion
   implementation "com.facebook.react:react-native:+"  // From node_modules
   implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
   implementation 'androidx.multidex:multidex:2.0.1'
-  implementation "io.branch.sdk.android:library:5.2.0"
+  implementation "io.branch.sdk.android:library:5.2.5"
   implementation 'com.facebook.android:facebook-share:9.0.0'
+
+  // Clevertap dependencies
   implementation 'com.clevertap.android:push-templates:1.0.2'
-  implementation 'com.clevertap.android:clevertap-android-sdk:4.6.0'
+  implementation 'com.clevertap.android:clevertap-android-sdk:4.6.6'
+  implementation 'com.clevertap.android:clevertap-xiaomi-sdk:1.5.0'// Required for Xiaomi Push notifications
+
   implementation 'com.google.android.gms:play-services-base:18.1.0'
-  implementation 'com.google.firebase:firebase-messaging:23.0.8'// No version!
+  implementation 'com.google.firebase:firebase-messaging:23.1.0'// No version!
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   //noinspection GradleDynamicVersion
@@ -711,67 +714,82 @@ dependencies {
   implementation 'com.truecaller.android.sdk:truecaller-sdk:2.6.0'
   // Required for animated webp support
   implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
-  // Required for Xiomi Push notifications
-  implementation 'com.clevertap.android:clevertap-xiaomi-sdk:1.5.0'
   implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
   // Required for PayU payment gateway
   implementation 'in.payu:payu-checkout-pro:1.8.2'
   // sign3 SDK
   // Not needed
   // implementation fileTree(dir: "libs", include: ["*.aar"])
-  implementation 'androidx.core:core-ktx:1.5.0'
+  implementation 'androidx.core:core-ktx:1.9.0'
   implementation 'com.squareup.retrofit2:retrofit:2.9.0'
   implementation 'com.squareup.retrofit2:converter-scalars:2.9.0'
   implementation 'com.google.code.gson:gson:2.9.0'
-  implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.1'
-  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.1"
+  implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.4"
   implementation "com.mixpanel.android:mixpanel-android:6.2.1"
   implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
-  implementation 'com.google.android.gms:play-services-location:19.0.1'
+  implementation 'com.google.android.gms:play-services-location:21.0.0'
   implementation "com.google.android.gms:play-services-safetynet:18.0.1"
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!
   api("com.squareup.okhttp3:logging-interceptor")
 
-  debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
-    exclude group:'com.facebook.fbjni'
-  }
 
-  debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
+  // Flipper setup - Debug Test
+  debugTestImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
+  debugTestImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
+  debugTestImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
     exclude group:'com.facebook.flipper'
     exclude group:'com.squareup.okhttp3', module:'okhttp'
   }
 
-  debugImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {
+  // Flipper setup - Debug Test Free
+  debugTestFreeImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
+  debugTestFreeImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
+  debugTestFreeImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
     exclude group:'com.facebook.flipper'
+    exclude group:'com.squareup.okhttp3', module:'okhttp'
   }
+
+  // Flipper setup - Debug Test School
+  debugTestSchoolImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
+  debugTestSchoolImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
+  debugTestSchoolImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
+    exclude group:'com.facebook.flipper'
+    exclude group:'com.squareup.okhttp3', module:'okhttp'
+  }
+
+  // Flipper setup - Debug Prod
+  debugProdImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
+  debugProdImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
+  debugProdImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
+    exclude group:'com.facebook.flipper'
+    exclude group:'com.squareup.okhttp3', module:'okhttp'
+  }
+
+  // Flipper setup - Debug Prod Free
+  debugProdFreeImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
+  debugProdFreeImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
+  debugProdFreeImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
+    exclude group:'com.facebook.flipper'
+    exclude group:'com.squareup.okhttp3', module:'okhttp'
+  }
+
+  // Flipper setup - Debug Prod School
+  debugProdSchoolImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {exclude group:'com.facebook.fbjni' }
+  debugProdSchoolImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}") {exclude group:'com.facebook.flipper' }
+  debugProdSchoolImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
+    exclude group:'com.facebook.flipper'
+    exclude group:'com.squareup.okhttp3', module:'okhttp'
+  }
+
+
 
   if (enableHermes) {
     implementation("com.facebook.react:hermes-engine:+") { // From node_modules
       exclude group:'com.facebook.fbjni'
     }
-//     def hermesPath = "../../node_modules/hermes-engine/android/"
-//     debugImplementation files(hermesPath + "hermes-debug.aar")
-//     debugProdImplementation files(hermesPath + "hermes-debug.aar")
-//     debugTestImplementation files(hermesPath + "hermes-debug.aar")
-//
-//     stagingProdImplementation files(hermesPath + "hermes-release.aar")
-//     stagingTestImplementation files(hermesPath + "hermes-release.aar")
-//     releaseImplementation files(hermesPath + "hermes-release.aar")
-//
-//     debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
-//     debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
-//     stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
-//     stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
-//     releaseFreeImplementation files(hermesPath + "hermes-release.aar")
-//
-//     debugProdSchoolImplementation files(hermesPath + "hermes-debug.aar")
-//     debugTestSchoolImplementation files(hermesPath + "hermes-debug.aar")
-//     stagingProdSchoolImplementation files(hermesPath + "hermes-release.aar")
-//     stagingTestSchoolImplementation files(hermesPath + "hermes-release.aar")
-//     releaseSchoolImplementation files(hermesPath + "hermes-release.aar")
-
   } else {
     implementation jscFlavor
   }
