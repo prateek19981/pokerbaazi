@@ -1,11 +1,12 @@
 import React, { useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem } from '@components'
+import { CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, CustomImage } from '@components'
 import { translate } from '@translate'
 import { getMilestoneSvg } from './get-milestone'
 
 import { styles } from './milestone.styles'
+import { images } from '@utils'
 
 type CompletedMilestoneProps = {
   milestoneData: any
@@ -15,7 +16,7 @@ type CompletedMilestoneProps = {
 export const CompletedMilestone = (props: CompletedMilestoneProps) => {
 
   const { milestoneData = {}, onClaimPress } = props
-  const { claimCount = 0, milestoneId = 0, prizes = [] } = milestoneData
+  const { claimCount = 0, milestoneId = 0, prizes = [], isClaimable = false } = milestoneData
 
   const handleTargetClaimPress = useRef(() => onClaimPress(milestoneData)).current
 
@@ -38,11 +39,22 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
           ))}
         </View>
         <View style={styles.ClaimContainer}>
-          <CustomText style={styles.ClaimedText}>{`CLAIMED: ${claimCount || 0}`}</CustomText>
-          <CustomTouchableOpacity onPress={handleTargetClaimPress} style={styles.ClaimButton}>
-            <View style={styles.ClaimCutView} />
-            <CustomText style={styles.ClaimText}>CLAIM</CustomText>
-          </CustomTouchableOpacity>
+          {
+            !isClaimable
+              ? (<View style={styles.ClaimedMilestoneContainer}>
+                <CustomText style={styles.ClaimedText}>{`CLAIMED`}</CustomText>
+                <CustomImage source={images['image_claimed_milestone_icon']} style={styles.ClaimedMilestoneIcon} resizeMode={'cover'} />
+              </View>)
+              : (
+                <>
+                  <CustomText style={styles.ClaimedText}>{`CLAIMED: ${claimCount || 0}`}</CustomText>
+                  <CustomTouchableOpacity disabled={!isClaimable} onPress={handleTargetClaimPress} style={styles.ClaimButton}>
+                    <View style={styles.ClaimCutView} />
+                    <CustomText style={styles.ClaimText}>CLAIM</CustomText>
+                  </CustomTouchableOpacity>
+                </>
+                )
+          }
         </View>
       </View>
       <View style={styles.CompletedBottomCutView} />

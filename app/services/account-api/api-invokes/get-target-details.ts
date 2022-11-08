@@ -38,6 +38,8 @@ export class GetTargetDetails implements BaseApiHandler {
           totalClaimedPrizeAmount: milestoneItem.total_claimed_prize_amount || 0,
           totalCoinsSpent: milestoneItem.total_coins_spent || 0,
           claimCount: milestoneItem.claim_count || 0,
+          isMultiClaimAllowed: milestoneItem.is_multi_claim_allowed,
+          isClaimable: milestoneItem.is_claimable,
           prizes: [],
         }
         milestoneItem.prizes?.forEach((prize) => {
