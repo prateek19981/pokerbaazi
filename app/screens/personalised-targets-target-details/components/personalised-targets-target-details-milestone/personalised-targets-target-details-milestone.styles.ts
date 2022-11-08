@@ -228,6 +228,14 @@ export const styles = StyleSheet.create({
   },
   MilestoneStyle: {
     marginLeft: -9,
-    marginTop: -8,
+    marginTop: -8
   },
+  ClaimedMilestoneContainer: {
+    margin: 5
+  },
+  ClaimedMilestoneIcon: {
+    height: 24,
+    width: 24,
+    alignSelf: 'center'
+  }
 })
