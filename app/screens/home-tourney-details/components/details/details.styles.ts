@@ -1,9 +1,13 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+
+const BADGE_WIDTH = 120
+const BADGE_HEIGHT = 24
+const BORDER_RADIUS = 16
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimeContainer: {
-    borderRadius: 6,
+    borderRadius: BORDER_RADIUS,
     marginBottom: 20,
     padding: 20,
     backgroundColor: colors.cardViewBackgroundColor,
@@ -26,6 +30,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RowContainerCentered: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   RowContainerSpaced: {
@@ -111,7 +116,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   ContentContainer: {
@@ -134,7 +139,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FirstCardContainer: {
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 6,
+    borderRadius: BORDER_RADIUS,
     marginBottom: 20,
     padding: 20,
     zIndex: 100,
@@ -142,7 +147,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SecondCardContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 6,
+    borderRadius: BORDER_RADIUS,
     marginBottom: 20,
     padding: 20,
   } as ViewStyle,
@@ -197,12 +202,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 24,
   },
 
-  LinkText: {
-    fontSize: 12,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey50,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
   LinkTextSmall: {
     fontSize: 11
   } as TextStyle,
@@ -217,11 +216,42 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
-  SecondBottomButtonContentContainer: {
+  BlindStructureContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
+    alignContent: 'center',
+    position: 'absolute',
+    width: BADGE_WIDTH,
+    height: BADGE_HEIGHT,
+    top: 0,
+    right: 0,
+    backgroundColor: colors.palette.blue04,
+    borderBottomLeftRadius: BORDER_RADIUS,
+    borderTopRightRadius: BORDER_RADIUS,
   } as ViewStyle,
+
+  LinkText: {
+    fontSize: 11,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  IconBack: {
+    height: 16,
+    width: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    transform: [{ rotate: '180deg' }],
+  } as ViewStyle,
+
+  IconBackHitSlop: {
+    top: 44,
+    bottom: 44,
+    left: 44,
+    right: 44
+  } as Insets,
 
   InfoIcon: {
     width: 12,
@@ -294,11 +324,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
   } as ViewStyle,
 
+  DealBadgeImage: {
+    height: 14,
+    width: 14,
+  } as ImageStyle,
+
   DealBadgeText: {
     marginLeft: 7,
-    fontSize: 10,
+    fontSize: 11,
     textAlign: 'center',
-    lineHeight: 15,
     color: colors.palette.white,
   } as TextStyle,
 
@@ -323,13 +357,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DealBadgeIconContainer: {
-    height: 20,
     flexDirection: 'row',
-    backgroundColor: colors.palette.redEB,
     alignItems: 'center',
-    borderBottomRightRadius: 6,
-    borderTopLeftRadius: 6,
-    paddingHorizontal: 5
+    justifyContent: 'center',
+    alignContent: 'center',
+    position: 'absolute',
+    width: BADGE_WIDTH,
+    height: BADGE_HEIGHT,
+    backgroundColor: colors.palette.green04,
+    borderBottomRightRadius: BORDER_RADIUS,
+    borderTopLeftRadius: BORDER_RADIUS,
   } as ViewStyle,
 
   ProgressContainer: {

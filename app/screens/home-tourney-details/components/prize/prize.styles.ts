@@ -1,26 +1,9 @@
-import { ImageStyle, PixelRatio, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
-const screenWidth = Device.screenWidth
-const screenHeight = Device.screenHeight
-
-export const widthPercentageToDP = (widthPercentAndroid, widthPercentIos) => {
-  if (Device.isAndroid) {
-    return PixelRatio.roundToNearestPixel((screenWidth * widthPercentAndroid) / 100)
-  }
-  return PixelRatio.roundToNearestPixel((screenWidth * widthPercentIos) / 100)
-}
-
-export const heightPercentageToDP = (heightPercentAndroid, heightPercentIos) => {
-  if (Device.isAndroid) {
-    return PixelRatio.roundToNearestPixel((screenHeight * heightPercentAndroid) / 100)
-  }
-  return PixelRatio.roundToNearestPixel((screenHeight * heightPercentIos) / 100)
-}
-
-export const ITEM_WIDTH = screenWidth - 40
-export const ITEM_HEIGHT = heightPercentageToDP(9, 9)
+export const ITEM_WIDTH = Device.screenWidth - 40
+export const ITEM_HEIGHT = 62
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -29,7 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlatListContentContainer: {
-    paddingBottom: ITEM_HEIGHT,
+    paddingBottom: 100,
   } as ViewStyle,
 
   ItemContainer: {
@@ -41,24 +24,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
-    marginBottom: 20,
-    paddingVertical: 20,
     paddingHorizontal: 10,
+    marginVertical: 6,
+    height: ITEM_HEIGHT,
+    alignItems: 'center'
   } as ViewStyle,
 
   FistItemRowContent: {
-    width: 40,
+    width: '10%',
     alignItems: 'center',
   } as ViewStyle,
 
   SecondItemRowContent: {
-    flex: 1,
+    width: '50%',
     justifyContent: 'center',
   } as ViewStyle,
 
   ThirdItemRowContent: {
+    width: '40%',
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'flex-start',
   } as ViewStyle,
 
   EmptyList: {

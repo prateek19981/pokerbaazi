@@ -107,9 +107,12 @@ const ThirdItemRowContent = (props: any) => {
 }
 
 const FourthItemRowContent = (props: any) => {
-  const { styles, userPrize, isBusted, isCurrentUser, walletAmount } = props
+  const { styles, userPrize, isBusted, isCurrentUser, walletAmount, showTableIcon } = props
   return (
-    <View style={styles.FourthItemRowContent}>
+    <View style={[
+      styles.FourthItemRowContent,
+      !showTableIcon && styles.FourthItemRowContentMoreWidth,
+    ]}>
       {
         userPrize
           ? <PrizeContainer userPrize={userPrize} isCurrentUser={isCurrentUser} styles={styles}/>
@@ -125,8 +128,8 @@ const RowContent = (props: any) => {
     <>
       <FirstItemRowContent styles={styles} isCurrentUser={isCurrentUser} rank={rank} />
       <SecondItemRowContent styles={styles} isCurrentUser={isCurrentUser} rank={rank} userName={userName} />
-      <ThirdItemRowContent styles={styles} showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} />
-      <FourthItemRowContent styles={styles} userPrize={userPrize} isBusted={isBusted} isCurrentUser={isCurrentUser} walletAmount={walletAmount}/>
+      {showTableIcon ? <ThirdItemRowContent styles={styles} showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} /> : null}
+      <FourthItemRowContent styles={styles} userPrize={userPrize} isBusted={isBusted} isCurrentUser={isCurrentUser} walletAmount={walletAmount} showTableIcon={showTableIcon} />
     </>
   )
 }

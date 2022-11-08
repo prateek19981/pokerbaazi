@@ -14,12 +14,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemContainer: {
     paddingHorizontal: 20,
+    borderRadius: 12,
   } as ViewStyle,
 
   ItemContentContainer: {
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 6,
+    borderRadius: 12,
     marginBottom: 20,
     padding: 20,
 
@@ -62,6 +63,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SecondItemOfRowIcon: {
     width: 16,
     height: 16,
+    marginRight: 4,
   },
 
   TextPrimary: {

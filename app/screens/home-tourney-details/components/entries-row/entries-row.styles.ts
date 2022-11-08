@@ -2,18 +2,18 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const ITEM_HEIGHT = 59
+export const ITEM_HEIGHT = 62
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
-    paddingVertical: 20,
     paddingHorizontal: 14,
     justifyContent: 'center',
     marginVertical: 6,
     marginHorizontal: 16,
+    height: ITEM_HEIGHT,
   } as ViewStyle,
 
   Badge: {
@@ -67,10 +67,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FourthItemRowContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-start',
     width: '25%',
+    paddingLeft: 10,
     // borderWidth: 1,
     // borderColor: 'red',
+  } as ViewStyle,
+
+  FourthItemRowContentMoreWidth: {
+    width: '35%',
+    paddingLeft: 10,
   } as ViewStyle,
 
   TableImageStyle: {

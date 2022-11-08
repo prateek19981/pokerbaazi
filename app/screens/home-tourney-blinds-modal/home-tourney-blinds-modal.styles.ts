@@ -7,18 +7,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
     justifyContent: 'flex-start',
-    margin: 0,
-  } as ViewStyle,
-
-  HeaderContainer: {
-    backgroundColor: colors.headerColor,
-    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-    height: Device.isAndroid ? (50 + Device.insetTop) : 60
+    // margin: 0,
   } as ViewStyle,
 
   ModalContainer: {
-    height: '100%',
-    backgroundColor: colors.screenBackgroundColorHigh,
+    // height: '100%',
+    // backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   BlindStructure: {

@@ -10,6 +10,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './entries.styles'
 import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
+import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -125,6 +126,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
       <CustomFlashList
         data={playerEntriesList}
         renderItem={renderItem}
+        estimatedItemSize={ITEM_HEIGHT}
         ListEmptyComponent={() => (
           <View style={styles.EmptyList}>
             <CustomText style={styles.TextPrimaryBlack}>No participants yet</CustomText>
