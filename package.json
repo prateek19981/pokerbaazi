@@ -26,6 +26,7 @@
     "reset": "./bin/reset.sh",
     "resize": "./assets/resize.sh",
     "clean": "./bin/clean.sh",
+    "deps-check": "./bin/deps-check.sh",
     "deploy": "node ./bin/deploy.mjs",
     "splash": "node ./bin/splash.mjs",
     "images": "node ./bin/images.mjs",
