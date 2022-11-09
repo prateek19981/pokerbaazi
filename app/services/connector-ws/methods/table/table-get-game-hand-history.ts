@@ -112,6 +112,17 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
     const hands: any = Object.values(source.data.hands)
 
     for (const hand of hands) {
+      const roundDetails = getRoundDetails.call(this, hand.roundDetails)
+
+      let smallBlind = ''
+      let bigBlind = ''
+      roundDetails?.preFlop.forEach(user => {
+        if (user.userAction === 'SB')
+          smallBlind = user.amount
+        if (user.userAction === 'BB')
+          bigBlind = user.amount
+      })
+
       result.handHistory.push({
         handId: this.parseInt(hand.handId),
         numberOfPlayers: this.parseInt(hand.playerCount),
@@ -120,9 +131,10 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
         communityCards: getFormattedCards.call(this, this.parseString(hand.communityCards?.join() || '')),
         communityCardsRIT: getFormattedCards.call(this, this.parseString(hand.communityCardsRIT?.join() || '')),
         playerDetails: getPlayerDetails.call(this, hand.playerDetails),
-        roundDetails: getRoundDetails.call(this, hand.roundDetails),
+        roundDetails,
         totalPot: this.parseFloat(hand.totalPot),
-        bigBlind: this.parseFloat(hand.bigBlind)
+        bigBlind,
+        smallBlind
       })
     }
   }
