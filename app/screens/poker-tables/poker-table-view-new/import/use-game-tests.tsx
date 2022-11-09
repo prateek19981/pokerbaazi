@@ -119,7 +119,7 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
 
 }
 
-export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableView | PokerTableViewNew) => {
+export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableView | PokerTableViewNew) => {
 
   const seatId = useRef(0)
 
@@ -155,6 +155,11 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
   }, [table])
 
   const handleTestShiftSeats = useCallback((type?: SeatShiftAnimationType) => () => shiftSeats(type), [])
+
+  // const showHandStrength = (string) => {
+  //   modals.handStrengthMeter?.current?.update(string)
+  //   modals.handStrengthMeter?.current?.show(string)
+  // }
 
   const cachedButtons = useMemo(() => {
     return (

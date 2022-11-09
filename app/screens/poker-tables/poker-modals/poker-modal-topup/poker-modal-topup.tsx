@@ -349,7 +349,7 @@ const PokerModalTopupComponent = memo(
               <CustomTouchableOpacity style={[styles.TopUpButton, styles.ButtonWidth]} onPress={overrideTopUp}>
                 <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={[styles.TopUpButton, styles.ButtonWidth]} onPress={() => closeModal()} >
+              <CustomTouchableOpacity style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton]} onPress={() => closeModal()} >
                 <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
               </CustomTouchableOpacity>
             </View>

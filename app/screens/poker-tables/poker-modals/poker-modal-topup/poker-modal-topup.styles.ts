@@ -125,14 +125,16 @@ export const styles = StyleSheet.create({
     width: 120,
   },
   TopUpButton: {
-    height: 41,
-    width: 176,
-    backgroundColor: colors.palette.blue4A,
-    borderRadius: 5,
-    borderWidth: 1,
-    borderColor: colors.palette.blue06,
+    height: 54,
+    width: 340,
+    backgroundColor: colors.palette.green04,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  CancelButton: {
+    backgroundColor: colors.palette.redAE3,
   },
 
   AddCashErrorButton: {
@@ -235,6 +237,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   ButtonWidth: {
-    width: 150,
+    width: 160,
   },
 })

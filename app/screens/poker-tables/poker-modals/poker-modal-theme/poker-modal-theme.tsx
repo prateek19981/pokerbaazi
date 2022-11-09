@@ -269,7 +269,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const Footer = () => (
     <View style={styles.Bottom}>
       <View ref={footerButtonRef} style={styles.FooterButton}>
-        <CustomTouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]} onPress={resetThemes}>
+        <CustomTouchableOpacity style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
           <CustomText style={styles.ButtonText}>Reset</CustomText>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
