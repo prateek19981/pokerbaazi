@@ -662,6 +662,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         if (event === 'table-closed') {
           // blocks.player?.current?.init(null, [], [], true)
+          if (
+            currentUserSeatedRef.current ||
+            gameState?.isTourney ||
+            gameState?.isZoomGame
+          ) {
+            setPlayerSeatEmpty(true)
+          } else {
+            setPlayerSeatEmpty(false)
+          }
+
           Promise.all(
             points.seats.map(async (_, seatId) => {
               const player = blocks.player?.current?.getByIndex(seatId)
@@ -674,6 +684,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               ])
             })
           ).catch(onCatch)
+
           table?.setTableClosed(true)
           modals.tourneyMessage?.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
           sharedComponents.tabs?.current?.hideTabCards(table.tableIndex, null)
@@ -810,6 +821,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           return { ...user, stake }
         })
         // blocks.player?.current?.init(null, seats, gameState.userNotes)
+
+        if (
+          currentUserSeatedRef.current ||
+          gameState?.isTourney ||
+          gameState?.isZoomGame
+        ) {
+          setPlayerSeatEmpty(true)
+        } else {
+          setPlayerSeatEmpty(false)
+        }
+
         Promise.all(
           seats.map(user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
@@ -839,6 +861,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         })
 
         // blocks.player?.current?.init(null, seats, gameState.userNotes, true)
+
+        if (
+          currentUserSeatedRef.current ||
+          gameState?.isTourney ||
+          gameState?.isZoomGame
+        ) {
+          setPlayerSeatEmpty(true)
+        } else {
+          setPlayerSeatEmpty(false)
+        }
+
         Promise.all(
           points.seats.map(async (_, seatId) => {
             if (!seats.find(user => user.seatId === seatId)) {
