@@ -152,7 +152,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     })
   }, []))
 
-  const appStateListener = async (nextAppState: AppStateStatus) => {
+  const appStateHandler = async (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
       table.room.initRequest()
@@ -163,7 +163,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   }
 
   useEffect(() => {
-    table.newGameEngine && !table.isZoom && AppState.addEventListener('change', appStateListener)
+    let appStateListener
+    if (table.newGameEngine && !table.isZoom) {
+      appStateListener = AppState.addEventListener('change', appStateHandler)
+    }
 
     prevRoomId.current = table?.roomId
 
@@ -177,8 +180,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
       (async (_) => {
 
+        if (store.isAppMinimized) {}
+
         // 00 - If isReconnecting is false, do nothing
-        if (table.isReconnecting) {
+        else if (table.isReconnecting) {
           // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
 
           Logger.log(`PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
@@ -230,7 +235,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         }
 
-      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}`)
+      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}, ${store.isAppMinimized}`)
 
     })
 
@@ -308,7 +313,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
-      AppState?.removeEventListener?.('change', appStateListener)
+      appStateListener?.remove('change', appStateListener)
 
       // Dispose autorun listeners
       disposer1()
