@@ -26,6 +26,7 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
 
   const imageRef = useRef(null)
   const visibility = useSharedValue(0)
+  const rotate = useSharedValue(-90)
 
   const source = statuses[Statuses.All_In]
 
@@ -42,6 +43,8 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
+        { rotate: `${rotate.value}deg` },
+        { scale: visibility.value },
       ],
     }
   })
@@ -49,15 +52,24 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
   useImperativeHandle(ref, () => ({
 
     show: async (animate = true) => {
-      await animateTiming(visibility, 1, animate && { duration: DURATION.PLAYER_HAND_STRENGTH_SHOW })
+      await Promise.all([
+        animateTiming(visibility, 1, animate && { duration: DURATION.PLAYER_STATUS_SHOW }),
+        animateTiming(rotate, 360, animate && { duration: DURATION.PLAYER_STATUS_SHOW })
+      ])
     },
 
     hide: async (animate = true) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.PLAYER_HAND_STRENGTH_SHOW })
+      await Promise.all([
+        animateTiming(visibility, 0, animate && { duration: DURATION.PLAYER_STATUS_HIDE }),
+        animateTiming(rotate, -90, animate && { duration: DURATION.PLAYER_STATUS_HIDE })
+      ])
     },
 
     reset: async (animate = true) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
+      await Promise.all([
+        animateTiming(visibility, 0, animate && { duration: DURATION.RESET }),
+        animateTiming(rotate, -90, animate && { duration: DURATION.RESET })
+      ])
     },
 
   }))
