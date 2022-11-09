@@ -122,7 +122,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   }, [selectedKey])
 
   const setData = useRef(actionData => {
-    const { advanceBet, userTurnOptions = {} } = actionData
+    const { advanceBet, userTurnOptions = {}, selectedAdvanceAction = null } = actionData
     const buttons = []
     if (table?.isTableAllInFold) {
       const userAdvanceOptions = Object.keys(userTurnOptions)
@@ -146,6 +146,9 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
         hideZoomAction()
       }
       buttons.push(advanceOptions.CALL_ANY)
+    }
+    if (selectedAdvanceAction) {
+      setSelectedKey(selectedAdvanceAction)
     }
     setButtonsData(buttons)
   }).current

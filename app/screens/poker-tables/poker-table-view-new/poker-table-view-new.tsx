@@ -164,8 +164,9 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   useEffect(() => {
     let appStateListener
-    if (table.newGameEngine && !table.isZoom)
+    if (table.newGameEngine && !table.isZoom) {
       appStateListener = AppState.addEventListener('change', appStateHandler)
+    }
 
     prevRoomId.current = table?.roomId
 

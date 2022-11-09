@@ -275,11 +275,19 @@ function getTimerName(this: RoomHandler, response: any) {
   }
 }
 
+function getCurrentUserSeatId(this:RoomHandler) {
+  const user = this.userList.find(_user => _user.username === sfsLoginDetails.username)
+  return user.seatId
+}
+
 function getAdvanceTurnInfo(this: RoomHandler, params: any) {
   if (params.advanceActionResponseData) {
+    const seatId = getCurrentUserSeatId.call(this)
     const advanceBet = this.parseFloat(params.advanceActionResponseData[ACTION_ID["Call"]])
+    const userTurnOptions = params.advanceActionResponseData.userTurnOptions
     const timeStamp = params.timestamp
-    return { advanceBet, timeStamp }
+    const selectedAdvanceAction = params.advanceActionResponseData.advanceActionId
+    return { advanceBet, timeStamp, userTurnOptions, seatId, selectedAdvanceAction }
   }
   return null
 }
