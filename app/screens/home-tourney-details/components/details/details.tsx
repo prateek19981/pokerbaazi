@@ -232,7 +232,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           <View style={styles.DealBadgeIconContainer}>
             <CustomImage source={images['image_deal_icon']} style={styles.DealBadgeImage} />
             <CustomText style={styles.DealBadgeText}>
-              {translate(!dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
+              {translate(dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
             </CustomText>
           </View>
         </Tooltip>
