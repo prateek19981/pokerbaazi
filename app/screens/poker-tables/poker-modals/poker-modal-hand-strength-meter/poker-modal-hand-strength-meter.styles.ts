@@ -10,17 +10,18 @@ export const styles = StyleSheet.create({
   Container: {
     flexDirection: 'column-reverse',
     display: 'none',
-    bottom: ((Device.screenHeight - Device.tableHeight) / 2) + 46,
+    bottom: ((Device.screenHeight - Device.tableHeight) / 2) - 30,
     position: 'relative',
-    left: 2 * Device.tableScale,
+    left: Device.screenWidth / 2 + 62 * Device.tableScale - 8 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
+    transform: [{ rotate: '90deg' }]
   } as ViewStyle,
 
   ModalContainer: {
     display: 'none',
-    top: Device.tableHeight / 2 + 36 * Device.tableScale,
+    top: Device.tableHeight / 2 + 60 * Device.tableScale,
     position: 'relative',
-    left: 24 * Device.tableScale,
+    right: 20 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
     height: 304 * Device.tableScale,
     width: 172 * Device.tableScale,
