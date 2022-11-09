@@ -3,22 +3,26 @@ import { InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, IconHeader, LinearGradientProgress, Nudge, Tooltip } from '@components'
 import {
-  CardView,
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  LinearGradientProgress,
-  Nudge,
-  Tooltip,
-} from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMilliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  Device,
+  getDateDiffInMilliseconds,
+  getMillis,
+  getSplitDateTime,
+  getTimeInHMS,
+  images,
+} from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { TourneyType } from '@constants'
 
 import { makeStyles } from './details.styles'
+import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
+import PrizeIcon from '../../../../components/common-assets/tournament-prize-icon.svg'
+import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -42,6 +46,23 @@ const getTimeHeading = (status) => {
     return 'Cancelled'
   }
   return ''
+}
+
+const BlindStructureView = (props: any) => {
+  const { styles, onPress } = props
+  return (
+    <CustomTouchableOpacity onPress={onPress} style={styles.BlindStructureContainer}>
+      <CustomText style={styles.LinkText}>Blind Structure</CustomText>
+      <IconHeader
+        onPress={null}
+        icon={'header-back'}
+        size={16}
+        color={colors.palette.white}
+        style={styles.IconBack}
+        hitSlop={styles.IconBackHitSlop}
+      />
+    </CustomTouchableOpacity>
+  )
 }
 
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() => {
@@ -192,6 +213,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     return ''
   }
 
+  const onBlindStructurePress = useRef(() => {
+    navigation.navigate('HomeTourneyBlindsModal', { stakeDetails: store.HomeTourneysDetails.stakeDetails })
+  }).current
+
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
       {dealMakingBadgeVisible && <View style={styles.DealBadgeContainer}>
@@ -205,9 +230,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           height={customProps.dropDownHeight}
           width={customProps.dropDownWidth}>
           <View style={styles.DealBadgeIconContainer}>
-            <CustomImage source={images['image_deal_icon']} height={16} width={16} />
+            <CustomImage source={images['image_deal_icon']} style={styles.DealBadgeImage} />
             <CustomText style={styles.DealBadgeText}>
-              {translate(dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
+              {translate(!dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
             </CustomText>
           </View>
         </Tooltip>
@@ -264,6 +289,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           <CustomText style={styles.TextParagraph}>{lateRegValue}</CustomText>
         </View>
       </View>
+      <BlindStructureView styles={styles} onPress={onBlindStructurePress} />
     </CardView>
   )
 
@@ -283,7 +309,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   onPress={toggleBuyInToolTip}
                   disabled={isEntryTicket}>
                   <View style={styles.RowContainerCentered}>
-                    <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
+                    {
+                      isEntryTicket
+                        ? <CustomImage source={images['image_ticket_icon']} style={styles.IconStyle} />
+                        : <EntryIcon width={16} height={16} style={styles.IconStyle} />
+                    }
                     <CustomText style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
                       {
                         isEntryTicket
@@ -306,14 +336,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
                 <View style={styles.ContainerItemsCenter}>
                   <View style={styles.RowContainerCentered}>
-                    <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
+                    <PrizeIcon width={16} height={16} style={styles.IconStyle} />
                     <CustomText style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</CustomText>
                   </View>
                   <CustomText style={styles.TextMinion}>{translate('tourney.prize')}</CustomText>
                 </View>
                 <View style={styles.ContainerItemsFlexEnd}>
                   <View style={styles.RowContainerCentered}>
-                    <CustomImage source={images['image_user']} style={styles.IconStyle} />
+                    <PlayersIcon width={16} height={16} style={styles.IconStyle} />
                     <CustomText style={styles.TextHeadline}>{entrants}</CustomText>
                   </View>
                   <CustomText style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</CustomText>
@@ -390,12 +420,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   </View>
                 </CustomTouchableOpacity>
               ))}
-              <CustomTouchableOpacity onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
-                <View style={styles.SecondBottomButtonContentContainer}>
-                  <CustomText style={styles.LinkText}> Blind Structure </CustomText>
-                  <Icon name={'healp'} size={19} color={colors.palette.lightblue} />
-                </View>
-              </CustomTouchableOpacity>
             </View>
           </ScrollView>
         )}

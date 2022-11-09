@@ -39,7 +39,10 @@ target 'PokerBaazi' do
     :fabric_enabled => false,
     # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/..",
-    :flipper_configuration => FlipperConfiguration.enabled(['DebugTest','DebugProd','DebugTestSchool','DebugProdSchool'])
+    :flipper_configuration => FlipperConfiguration.enabled(
+      ['DebugTest','DebugProd','DebugTestSchool','DebugProdSchool'],
+      { 'Flipper' => '0.173.0' }
+    )
   )
 
   target 'CleverTapNotification' do

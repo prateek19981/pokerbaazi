@@ -6,14 +6,16 @@ import { useTheme } from '@theme'
 import { CustomImage } from '@components'
 import { images } from '@utils'
 import { TourneyType } from '@constants'
+import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
+import PrizeIcon from '../../components/common-assets/tournament-prize-icon.svg'
 
 const Tab = createMaterialTopTabNavigator()
 
 const tabs = [
-  { name: 'Details', icon: images['image_game_cards'], component: Details },
-  { name: 'Entries', icon: images['image_user'], component: Entries },
-  { name: 'Prize', icon: images['image_goblet'], component: Prize },
-  { name: 'Tables', icon: images['image_tables'], component: Tables },
+  { name: 'Details', isSvg: false, icon: images['image_game_cards'], component: Details },
+  { name: 'Entries', isSvg: true, icon: <PlayersIcon width={20} height={20} />, component: Entries },
+  { name: 'Prize', isSvg: true, icon: <PrizeIcon width={20} height={20} />, component: Prize },
+  { name: 'Tables', isSvg: false, icon: images['image_tables'], component: Tables },
 ]
 
 export interface HomeTourneyDetailsTopNavigatorProps {
@@ -30,7 +32,9 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const renderIcon = source => <CustomImage source={source} style={styles.LargeIcon} />
+  const renderIcon = (source, isSvg) => isSvg
+    ? source
+    : <CustomImage source={source} style={styles.LargeIcon} />
 
   return (
     <Tab.Navigator
@@ -47,8 +51,8 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
         tabBarPressColor: colors.palette.transparent,
       }}
     >
-      {tabs.map(({ icon, name, component: Screen }) => (
-        <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
+      {tabs.map(({ icon, isSvg, name, component: Screen }) => (
+        <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon, isSvg) }}>
           {props => <Screen {...props} tourney={tourney} />}
         </Tab.Screen>
       ))}

@@ -1,107 +1,132 @@
 import React, { useCallback, useRef } from 'react'
-import { View } from 'react-native'
+import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView, CustomTouchableOpacity, CustomFlashList, CustomText } from '@components'
-import { convertNumberToCommasKLC, images, CustomSvg } from '@utils'
+import { CustomFlashList, CustomText, Nudge } from '@components'
 import { useStores } from '@models'
-import { TourneyType } from '@constants'
+import { GameVariants, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
-
-import { ITEM_WIDTH } from '../prize/prize.styles'
 import { makeStyles } from './entries.styles'
+import { translate } from '@translate'
+import { EntriesRow } from '../entries-row/entries-row'
+import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 
-const ITEM_HEIGHT = 59
 export interface EntriesScreenProps {
   tourney: TourneyType
 }
 
-export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
+export interface ITournamentUsers {
+  avatarNumber: string
+  blind: number
+  city: string
+  externalWallet: number
+  playerStatus: number
+  state: string
+  tableIndex: number
+  tournamentId: number
+  userId: number
+  userName: string
+  walletAmount: number
+}
+
+export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((props: EntriesScreenProps) => {
   const store = useStores()
   const navigation = useNavigation()
+  const { tourney } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerEntriesList } = store.HomeTourneysDetails
+  const { playerEntriesList, tableList, lateRegAvailable, prizeList, remainingPlayers, status } = store.HomeTourneysDetails
+  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const currentUser = playerEntriesList?.find(item => item.userId === store.AuthStore.userId)
+  const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
 
-  const onItemPress = useRef(item => {
+  const navigateToTableNavigator = (item?) => {
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [item && {
+        id: item.id,
+        roomId: item.roomId,
+        serverId: item.serverId,
+        tourneyId: item.tourneyId,
+        gameType: item.gameId,
+        lobbyId: item.lobbyId,
+        serverUrl: item.serverUrl,
+        gameId: item.gameId,
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
+        numberOfSeats: item.maxPlayers,
+      }],
+      disableAnimation: true
+    })
+  }
+
+  const openTable = useCallback(async (userId) => {
+    const userTableInfo = tableList.find((tableInfo) =>
+      tableInfo.tournamentUsers.find((userInfo: ITournamentUsers) => userInfo.userId === userId),
+    )
+
+    if (userTableInfo) {
+      const tableInfo = await store.HomeTourneysDetails.observeTable(userTableInfo.tableId, store.AuthStore.userNickname)
+      const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
+
+      if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
+        navigateToTableNavigator(tableInfo)
+      } else {
+        Alert.alert(
+          translate('commonMessages.maximumTableOpened'),
+          translate('commonMessages.3TablesAllowed'),
+          [
+            { text: translate('commonMessages.gotoMyTables'), onPress: () => { navigateToTableNavigator() } },
+            { text: translate('commonMessages.continue'), onPress: () => { } },
+          ],
+        )
+      }
+    }
+
+  }, [tourney.tourneyId])
+
+  const openCareerProfile = useRef((userId, userName) => {
     navigation.navigate('DrawerMyCareer', {
-      userId: item.userId,
-      userName: item.userName,
+      userId,
+      userName,
     })
   }).current
 
   const renderItem = useRef(({ item }) => {
+    let userPrize = null
+    if (showPrize) {
+      if (status === TOURNEY_LIST_STATUS.FINISHED) {
+        userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
+      } else if (Number(item.status === 0)) {
+        userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
+      }
+    }
+    const isBusted = item.status === 0 && item.walletAmount === 0
+    const showTableIcon = !userPrize && !isBusted
     return (
-      <CardView isTouchable={!!item.userId} style={styles.CardContainer} onPress={() => onItemPress(item)}>
-        <View style={styles.FistItemRowContent}>
-          <CustomText style={styles.TextParagraph}>{item.rank || '-'}</CustomText>
-        </View>
-        <View style={styles.SecondItemRowContent}>
-          <CustomText style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </CustomText>
-        </View>
-        <View style={styles.ThirdItemRowContent}>
-          <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
-          <CustomText style={styles.TextPrimaryBlack}>
-            {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
-          </CustomText>
-        </View>
-      </CardView>
+      <EntriesRow
+        userPrize={userPrize}
+        isCurrentUser={item.userId === currentUser?.userId}
+        item={item}
+        openTable={openTable}
+        openCareerProfile={openCareerProfile}
+        showTableIcon={showTableIcon}
+        isBusted={isBusted}
+      />
     )
   }).current
 
-  const RenderHeader = useRef(() => {
-    return (
-      <View style={styles.HeaderContainer}>
-        <View style={styles.HeaderContentContainer}>
-          <View style={styles.RankContainer}>
-            <CustomText style={styles.TextCaption}>Rank</CustomText>
-          </View>
-          <View style={styles.ChipsContainer}>
-            <CustomText style={styles.TextCaption}>Chips</CustomText>
-          </View>
-        </View>
-      </View>
-    )
-  }).current
-
-  const renderFooter = useCallback(() => (
-    <CustomTouchableOpacity style={styles.ListFooterContainer} onPress={() => onItemPress(currentUser)}>
-      <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
-        <CustomSvg.Defs>
-          <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-            <CustomSvg.Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
-            <CustomSvg.Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
-          </CustomSvg.LinearGradient>
-        </CustomSvg.Defs>
-        <CustomSvg.Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
-      </CustomSvg.Svg>
-      <View style={styles.LinearGradientContainer}>
-        <View style={styles.FistItemRowContent}>
-          <CustomText style={styles.LinearGradientText}>{currentUser.rank}</CustomText>
-        </View>
-        <View style={styles.SecondItemRowContent}>
-          <CustomText style={styles.LinearGradientText}>{currentUser.userName}</CustomText>
-        </View>
-        <View style={styles.ThirdItemRowContent}>
-          <CustomImage source={images['image_games_chip']} style={styles.GamesChipIconStyle} />
-          <CustomText style={styles.LinearGradientText}>
-            {convertNumberToCommasKLC(currentUser.walletAmount, false, false, true) || ' - '}
-          </CustomText>
-        </View>
-      </View>
-    </CustomTouchableOpacity>
-  ), [currentUser])
+  const RenderFooter = useCallback(() => {
+    return renderItem({ item: currentUser })
+  }, [currentUser])
 
   return (
     <View style={styles.Container}>
-      <RenderHeader />
       <CustomFlashList
         data={playerEntriesList}
         renderItem={renderItem}
+        estimatedItemSize={ITEM_HEIGHT}
         ListEmptyComponent={() => (
           <View style={styles.EmptyList}>
             <CustomText style={styles.TextPrimaryBlack}>No participants yet</CustomText>
@@ -109,7 +134,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         )}
         contentContainerStyle={styles.FlatListContentContainer}
       />
-      {currentUser && renderFooter()}
+      {currentUser ? <RenderFooter /> : null}
     </View>
   )
 })

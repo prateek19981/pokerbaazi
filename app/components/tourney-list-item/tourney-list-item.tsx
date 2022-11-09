@@ -11,9 +11,9 @@ import { CardView } from '../card-view/card-view'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
-import PrizeIcon from './assets/tournament-prize-icon.svg'
-import PlayersIcon from './assets/tournament-players-icon.svg'
-import EntryIcon from './assets/tournament-entry-icon.svg'
+import PrizeIcon from '../common-assets/tournament-prize-icon.svg'
+import PlayersIcon from '../common-assets/tournament-players-icon.svg'
+import EntryIcon from '../common-assets/tournament-entry-icon.svg'
 
 const tournamentCardIconUris = {
   1: images['image_tournament_icon'],

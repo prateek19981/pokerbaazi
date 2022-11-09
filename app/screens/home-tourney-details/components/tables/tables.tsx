@@ -10,7 +10,7 @@ import { GameVariants, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
 import TableNumberIcon from '../../assets/icon/table-number-icon.svg'
-
+import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { makeStyles } from './tables.styles'
 
 const ITEM_HEIGHT = 59
@@ -85,7 +85,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
             <CustomText style={styles.FirstItemOfRowText}>No. {tableNumber}</CustomText>
           </View>
           <View style={styles.SecondItemOfRow}>
-            <CustomImage source={images['image_user']} style={styles.SecondItemOfRowIcon} />
+            <PlayersIcon width={14} height={14} style={styles.SecondItemOfRowIcon}/>
             <CustomText style={styles.TextPrimary}>{item.playerCount}</CustomText>
           </View>
           <View style={styles.ThirdItemOfRow}>

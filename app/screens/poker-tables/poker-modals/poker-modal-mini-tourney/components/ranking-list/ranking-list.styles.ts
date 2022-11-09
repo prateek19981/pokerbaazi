@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -75,6 +75,24 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
+  TableLabel: {
+    flex: 0.1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TableLabelHitSlop: {
+    top: 10,
+    left: 10,
+    bottom: 10,
+    right: 10,
+  },
+
+  TableImageStyle: {
+    width: 30,
+    height: 30,
+  } as ImageStyle,
+
   HighlightText: {
     color: colors.palette.yellow85
   } as TextStyle,
@@ -88,7 +106,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   UsernameLabel: {
-    flex: 0.55,
+    flex: 0.45,
     fontSize: 12,
     paddingLeft: 10,
     fontFamily: fonts.regular,

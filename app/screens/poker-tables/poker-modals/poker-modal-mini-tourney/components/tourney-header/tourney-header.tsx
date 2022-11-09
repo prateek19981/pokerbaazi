@@ -54,7 +54,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
     : '-'
 
   const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
-  const lateRegValue = lateRegAvailable ? `Late registration ends in ${lateRegEndTime}m` : 'Late registration closed'
+  const lateRegValue = lateRegAvailable ? `Ends in ${lateRegEndTime}m` : 'Registration closed'
 
   const formattedLargestStake = largestStake
     ? store.PokerTables.getFormattedBalance(largestStake, gameState?.gameBigBlind, gameState?.isTourney)
