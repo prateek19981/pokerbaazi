@@ -14,8 +14,6 @@ import { styles } from './poker-modal-hand-history-style'
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
   const {
     handHistory = [],
-    smallBlind,
-    bigBlind,
     gameId,
     renderContent,
     onHide,
@@ -27,6 +25,8 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const store = useStores()
 
   const handHistoryRef = useRef([])
+  const headerStakesTextRef = useRef(null)
+  const bigBlindValueRef = useRef(0)
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
   const currentHandIndex = useRef(0)
@@ -41,8 +41,10 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const rightArrowRef = useRef<any>(null)
 
   const updateNewRecord = (newIndex: number) => {
+    bigBlindValueRef.current = handHistory[newIndex]?.bigBlind
     tabsRef[activeTabIndex.current] && tabsRef[activeTabIndex.current].updateHandIndex(newIndex)
     headerHandIdTextRef.current && headerHandIdTextRef.current.setNativeProps({ text: `${handHistory[newIndex]?.handId || ''}` })
+    headerStakesTextRef.current && headerStakesTextRef.current.setNativeProps({ text: `${handHistory[newIndex]?.smallBlind}/${handHistory[newIndex]?.bigBlind} ${gameId ? GameVariants[gameId].toUpperCase() : ''}` })
     footerRecordIndexRef.current && footerRecordIndexRef.current.setNativeProps({ text: `${handHistory.length - newIndex} / ${handHistory.length}` })
     footerRecordHelperIndexRef.current && footerRecordHelperIndexRef.current.setNativeProps({ text: `Showing last ${handHistory.length} hands` })
   }
@@ -157,9 +159,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
           <View style={styles.HeaderInfoContainer}>
             <View style={styles.StakeContainer}>
               <CustomText style={styles.StakeText}>Stakes</CustomText>
-              <CustomText style={styles.IdText}>
-                ({smallBlind}/{bigBlind} {gameId ? GameVariants[gameId].toUpperCase() : ''})
-              </CustomText>
+              <CustomTextInput ref={headerStakesTextRef} editable={false} style={styles.IdText} underlineColorAndroid={null} />
             </View>
             <View style={styles.IdContainer}>
               <CustomText style={styles.StakeText}>Hand ID</CustomText>
@@ -173,8 +173,8 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             onTabPress={onTabPress}
             state={{ routes: [{ name: 'Summary' }, { name: 'Details' }] }}
             tabs={[
-              { Tab: HandSummary, props: { ref: (ref) => { tabsRef[0] = ref }, handHistoryRef, bigBlind } },
-              { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handHistoryRef, bigBlind } },
+              { Tab: HandSummary, props: { ref: (ref) => { tabsRef[0] = ref }, handHistoryRef, bigBlind: bigBlindValueRef.current } },
+              { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handHistoryRef, bigBlind: bigBlindValueRef.current } },
             ]}
           />
         </View>
@@ -273,8 +273,6 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
   return (
     <PokerModalHandHistoryComponent
       ref={handHistoryRef}
-      smallBlind={data.gameSmallBlind}
-      bigBlind={data.gameBigBlind}
       handHistory={data.handHistory}
       gameId={data.gameId}
       renderContent={data.loaded}

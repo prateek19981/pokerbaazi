@@ -23,19 +23,6 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const { gameState, table } = props
 
-  const fetchLeaderBoardData = async () => {
-    const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, gameState?.gameBigBlind)
-    const { paidPlaces, userRank, promotionName } = data || {}
-    if (userRank) {
-      table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
-        paidPlaces,
-        userRank,
-        promotionName,
-      })
-    }
-    return data
-  }
-
   const handleOpenLeaderboard = useCallback(async() => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
@@ -50,19 +37,27 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       },
     )
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    const leaderboardData = await fetchLeaderBoardData()
+    const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
     if (leaderboardData?.leaderboardId) {
-      const { leaderboardId } = leaderboardData
+      const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName } = leaderboardData || {}
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',
         isIntervalActive: true,
         isAfterStartTime: true,
         leaderBoardFinished: false,
+        goBackRoute: 'PokerTableMain',
+        groupId,
+        promotionType,
         overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
-        goBackRoute: 'PokerTableMain'
       })
-
+      if (userRank) {
+        table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
+          paidPlaces,
+          userRank,
+          promotionName,
+        })
+      }
     } else {
       navigation.navigate('Leaderboards', {
         screen: 'Cash',
