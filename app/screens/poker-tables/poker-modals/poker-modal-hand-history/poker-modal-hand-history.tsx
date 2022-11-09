@@ -14,7 +14,6 @@ import { styles } from './poker-modal-hand-history-style'
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
   const {
     handHistory = [],
-    bigBlind,
     gameId,
     renderContent,
     onHide,
@@ -274,7 +273,6 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
   return (
     <PokerModalHandHistoryComponent
       ref={handHistoryRef}
-      bigBlind={data.gameBigBlind}
       handHistory={data.handHistory}
       gameId={data.gameId}
       renderContent={data.loaded}
