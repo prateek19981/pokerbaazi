@@ -15,7 +15,7 @@ const tabs = [
   { name: 'Details', isSvg: false, icon: images['image_game_cards'], component: Details },
   { name: 'Entries', isSvg: true, icon: <PlayersIcon width={20} height={20} />, component: Entries },
   { name: 'Prize', isSvg: true, icon: <PrizeIcon width={20} height={20} />, component: Prize },
-  { name: 'Tables', isSvg: false, icon: images['image_tables'], component: Tables },
+  { name: 'Tables', isSvg: false, icon: images['image_table_link'], component: Tables },
 ]
 
 export interface HomeTourneyDetailsTopNavigatorProps {
@@ -32,9 +32,9 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const renderIcon = (source, isSvg) => isSvg
+  const renderIcon = (source, isSvg, name) => isSvg
     ? source
-    : <CustomImage source={source} style={styles.LargeIcon} />
+    : <CustomImage source={source} style={[styles.LargeIcon, name === 'Tables' && styles.LargeIconTables]} resizeMode={'contain'}/>
 
   return (
     <Tab.Navigator
@@ -52,7 +52,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
       }}
     >
       {tabs.map(({ icon, isSvg, name, component: Screen }) => (
-        <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon, isSvg) }}>
+        <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon, isSvg, name) }}>
           {props => <Screen {...props} tourney={tourney} />}
         </Tab.Screen>
       ))}

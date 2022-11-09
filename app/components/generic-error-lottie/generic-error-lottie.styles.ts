@@ -8,7 +8,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.genericErrorComponentInfoColor,
     textAlign: 'center',
     paddingHorizontal: 20,
-    marginTop: 6,
+    marginTop: 16,
     justifyContent: 'center',
   } as TextStyle,
 

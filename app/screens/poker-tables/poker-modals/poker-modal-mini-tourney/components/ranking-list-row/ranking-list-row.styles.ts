@@ -25,9 +25,20 @@ export const styles = StyleSheet.create({
   },
 
   TableImageStyle: {
-    width: 20,
-    height: 20,
+    width: 30,
+    height: 15,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ImageStyle,
+
+  IconBack: {
+    height: 12,
+    width: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    transform: [{ rotate: '180deg' }],
+  } as ViewStyle,
 
   HighlightText: {
     color: colors.palette.yellow85

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, IconHeader } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, fixedToDecimal, images } from '@utils'
 import { colors, Icon, useTheme } from '@theme'
 import { makeStyles, ITEM_HEIGHT } from './entries-row.styles'
@@ -99,7 +99,9 @@ const ThirdItemRowContent = (props: any) => {
       style={styles.ThirdItemRowContent}>
       {
         showTableIcon
-          ? <CustomImage source={images['image_tables']} style={styles.TableImageStyle} />
+          ? <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
+              <IconHeader onPress={null} icon={'header-back'} size={20} color={colors.palette.green22} style={styles.IconBack} />
+            </CustomImageBackground>
           : null
       }
     </CustomPressable>

@@ -80,9 +80,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TableImageStyle: {
-    width: 30,
-    height: 30,
+    width: 50,
+    height: 25,
+    marginRight: 20,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ImageStyle,
+
+  IconBack: {
+    height: 20,
+    width: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    transform: [{ rotate: '180deg' }],
+  } as ViewStyle,
 
   TextParagraph: {
     fontSize: 14,
@@ -115,7 +127,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   GamesChipIconStyle: {
     width: 16,
     height: 16,
-    marginRight: 6,
+    marginRight: 4,
   } as ImageStyle,
 
   MoneyIconStyle: {

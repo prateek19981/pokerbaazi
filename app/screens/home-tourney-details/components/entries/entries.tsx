@@ -3,7 +3,7 @@ import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFlashList, CustomText, Nudge } from '@components'
+import { CustomFlashList, GenericErrorLottie } from '@components'
 import { useStores } from '@models'
 import { GameVariants, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
@@ -11,6 +11,7 @@ import { makeStyles } from './entries.styles'
 import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
+import { images } from '@utils'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -128,9 +129,14 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
         renderItem={renderItem}
         estimatedItemSize={ITEM_HEIGHT}
         ListEmptyComponent={() => (
-          <View style={styles.EmptyList}>
-            <CustomText style={styles.TextPrimaryBlack}>No participants yet</CustomText>
-          </View>
+          <GenericErrorLottie
+            detail={'No participants yet'}
+            lottieSource={images['image_no_results']}
+            actionText={''}
+            onPress={null}
+            isLottie={false}
+            isImage={true}
+          />
         )}
         contentContainerStyle={styles.FlatListContentContainer}
       />

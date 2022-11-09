@@ -1,5 +1,4 @@
 import { ImageStyle, StyleSheet } from 'react-native'
-import { colors } from '@theme'
 import { Device } from '@utils'
 
 const width = Device.screenWidth
@@ -44,8 +43,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   LargeIcon: {
+    resizeMode: 'contain',
     width: 24,
     height: 24,
+  } as ImageStyle,
+
+  LargeIconTables: {
+    width: 30,
   } as ImageStyle,
 
 })

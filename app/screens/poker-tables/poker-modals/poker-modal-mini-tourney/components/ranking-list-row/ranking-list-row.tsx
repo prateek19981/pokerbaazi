@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo } from 'react'
-import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImageBackground, CustomPressable, CustomText, IconHeader } from '@components'
 import { styles } from './ranking-list-row.styles'
 import { RankingListRowProps } from './ranking-list-row.props'
 import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
@@ -91,7 +91,9 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
                 }
               }}
             >
-              <CustomImage source={images['image_tables']} style={styles.TableImageStyle} />
+            <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle}>
+              <IconHeader onPress={null} icon={'header-back'} size={12} color={colors.palette.green22} style={styles.IconBack} />
+            </CustomImageBackground>
             </CustomPressable>
           : null
       }
