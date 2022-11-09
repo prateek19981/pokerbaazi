@@ -37,8 +37,7 @@ export const styles = StyleSheet.create({
 
   SpinnerLottie: {
     position: 'absolute',
-    top: SPINNER_TOP_LEFT,
-    left: SPINNER_TOP_LEFT,
+    top: -9 * Device.tableScale,
     width: SPINNER_WIDTH_HEIGHT,
     height: SPINNER_WIDTH_HEIGHT,
   },

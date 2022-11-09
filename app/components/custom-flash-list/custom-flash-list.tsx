@@ -56,15 +56,9 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     }
   }
 
-  const renderFooterComponent = () => {
-    if (ListFooterComponent) {
-      return <ListFooterComponent />
-    } else {
-      return (
-        <View style={styles.FlashListFooterView} />
-      )
-    }
-  }
+  const DefaultFooterComponent = () => (
+    <View style={styles.FlashListFooterView} />
+  )
 
   const LoaderComponent = () => (
     loaderComponent || <LoadProgress absoluteCenter={true} visible />
@@ -81,7 +75,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
           estimatedItemSize={estimatedItemSize}
           ListEmptyComponent={isLoading ? null : renderEmptyComponent}
           keyExtractor={keyExtractor}
-          ListFooterComponent={renderFooterComponent}
+          ListFooterComponent={ListFooterComponent || DefaultFooterComponent}
           ListHeaderComponent={ListHeaderComponent}
           ItemSeparatorComponent={ItemSeparatorComponent}
           contentContainerStyle={contentContainerStyle}
