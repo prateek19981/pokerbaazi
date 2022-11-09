@@ -2,19 +2,22 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { PLAYER_WIDTH } from '../../poker-table-view-new/blocks/block-player/block-player.styles'
 
-const barWidth = 20
+const barWidth = Math.ceil(3.5 * Device.tableScale)
+const barHeight = Math.ceil(17.5 * Device.tableScale)
+const barRadius = Math.ceil(3.5 * Device.tableScale)
+const barMargin = Math.ceil(0.9 * Device.tableScale)
 
 export const styles = StyleSheet.create({
 
   Container: {
-    flexDirection: 'column-reverse',
+    flexDirection: 'row',
     display: 'none',
-    bottom: ((Device.screenHeight - Device.tableHeight) / 2) - 30,
+    top: Device.tableHeight + Device.tableShift - barHeight - (4 * Device.tableScale),
     position: 'relative',
-    left: Device.screenWidth / 2 + 62 * Device.tableScale - 8 * Device.tableScale,
+    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2) + (2 * Device.tableScale),
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
-    transform: [{ rotate: '90deg' }]
   } as ViewStyle,
 
   ModalContainer: {
@@ -34,9 +37,9 @@ export const styles = StyleSheet.create({
 
   Bars: {
     width: barWidth,
-    height: 4,
-    borderRadius: 4,
-    marginBottom: 1,
+    height: barHeight,
+    borderRadius: barRadius,
+    marginRight: barMargin,
     backgroundColor: colors.palette.grey557
   } as ViewStyle,
 
