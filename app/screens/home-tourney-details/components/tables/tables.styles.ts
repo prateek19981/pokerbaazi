@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -14,12 +14,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemContainer: {
     paddingHorizontal: 20,
+    borderRadius: 12,
   } as ViewStyle,
 
   ItemContentContainer: {
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 6,
+    borderRadius: 12,
     marginBottom: 20,
     padding: 20,
 
@@ -44,6 +45,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
   },
 
+  TableImageStyle: {
+    width: 40,
+    height: 20,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ImageStyle,
+
   FirstItemOfRowText: {
     color: colors.palette.white,
     fontSize: 10,
@@ -62,6 +70,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SecondItemOfRowIcon: {
     width: 16,
     height: 16,
+    marginRight: 4,
   },
 
   TextPrimary: {
@@ -80,7 +89,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ThirdItemOfRowIcon: {
     width: 16,
     height: 16,
-    marginRight: 10,
+    marginRight: 6,
   },
 
   ThirdItemOfRowText: {

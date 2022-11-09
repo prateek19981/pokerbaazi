@@ -164,6 +164,8 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     reset: async (animate = true) => {
       if (!visibility.value) return
 
+      await isWait()
+
       isLock.current = true
       finishing.value = 0
       lottieRef.current?.pause()

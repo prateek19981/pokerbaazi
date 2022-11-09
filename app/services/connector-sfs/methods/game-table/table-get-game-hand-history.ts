@@ -113,16 +113,29 @@ function processGameHandHistoryDetails(this: SfsConnector, response: any) {
         communityCardsRIT.unshift(...communityCards.slice(0, 5 - communityCardsRIT.length))
       }
 
+      const roundDetails = getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData)
+
+      let smallBlind = ''
+      let bigBlind = ''
+      roundDetails?.preFlop.forEach(user => {
+        if (user.userAction === 'SB')
+          smallBlind = user.amount
+        if (user.userAction === 'BB')
+          bigBlind = user.amount
+      })
+
       result.handHistory.push({
         handId: this.parseInt(hand.handId),
         numberOfPlayers: this.parseInt(hand.numberOfPlayers),
         hasRit: this.parseBool(hand.hasRit),
         numberOfHoleCards: this.parseInt(hand.numberOfHoleCards),
         playerDetails: getPlayerDetails.call(this, hand.playerDetailsData, hand.numberOfHoleCards),
-        roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData),
+        roundDetails,
         totalPot: this.parseFloat(hand.totalPot),
         communityCards,
-        communityCardsRIT
+        communityCardsRIT,
+        bigBlind,
+        smallBlind
       })
     }
   }

@@ -31,6 +31,7 @@ const initialState = {
   rebuyEndLevel: 0,
   addonAvailable: false,
   lateRegAvailable: false,
+  remainingPlayers: 0,
   nextLevelIn: 0,
   tourneyStatus: null,
   tourneyName: '',

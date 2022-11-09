@@ -126,4 +126,6 @@ export interface TourneyType {
   serverId?: number
   serverUrl?: string
   completionTime?: number
+  lateRegEndTime?: number
+  remainingPlayers?: number
 }

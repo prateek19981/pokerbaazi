@@ -54,7 +54,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
     : '-'
 
   const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
-  const lateRegValue = lateRegAvailable ? `Late registration ends in ${lateRegEndTime}m` : 'Late registration closed'
+  const lateRegValue = lateRegAvailable ? `Ends in ${lateRegEndTime}m` : 'Registration closed'
 
   const formattedLargestStake = largestStake
     ? store.PokerTables.getFormattedBalance(largestStake, gameState?.gameBigBlind, gameState?.isTourney)
@@ -86,7 +86,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
       <View style={styles.ContentContainer}>
         <View style={styles.ContentHeader} />
         <View style={styles.Flex}>
-          <View style={styles.ContentFirstRowContainer}>
+          <View style={lateRegAvailable && isTourneyOnBreak ? styles.ContentFirstRowBiggerContainer : styles.ContentFirstRowContainer}>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
               <View style={styles.LevelContainer}>
                 <CustomText style={styles.InnerHeader}>Level {gameLevel}</CustomText>
@@ -131,7 +131,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
                 }
               </View>
             </View>
-            <View style={[styles.InnerContainer, lateRegAvailable ? styles.TourneyBreakRowBiggerContainer : styles.TourneyBreakRowContainer]}>
+            <View style={[styles.InnerContainer, lateRegAvailable && isTourneyOnBreak ? styles.TourneyBreakRowBiggerContainer : styles.TourneyBreakRowContainer]}>
               <View style={styles.EntrantsContainer}>
                 <CustomText style={styles.InnerHeader}>Paid</CustomText>
                 <CustomText style={styles.Contents}>{paidPlayers || '-'}</CustomText>

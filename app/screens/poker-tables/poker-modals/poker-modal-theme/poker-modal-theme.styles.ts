@@ -1,6 +1,11 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { Device } from '@utils'
+
+const FOOTER_PADDING_BOTTOM = Device.insetBottom || 14
+const FOOTER_PADDING_TOP = 10
+const FOOTER_HEIGHT = 46
 
 export const styles = StyleSheet.create({
   AddCashBalanceContainer: {
@@ -41,31 +46,29 @@ export const styles = StyleSheet.create({
   },
   Bottom: {
     justifyContent: 'center',
-    bottom: 20,
-    position: 'absolute',
-    width: '100%',
+    height: FOOTER_HEIGHT + FOOTER_PADDING_TOP + FOOTER_PADDING_BOTTOM,
+    paddingTop: FOOTER_PADDING_TOP,
+    paddingBottom: FOOTER_PADDING_BOTTOM,
   },
   ButtonContainer: {
-    height: 35,
-    width: 115,
+    height: FOOTER_HEIGHT,
+    width: 160,
     alignItems: 'center',
-    borderRadius: 4,
+    borderRadius: 8,
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  ButtonOrange: {
-    backgroundColor: colors.palette.green4E,
-  },
   ButtonGreen: {
-    backgroundColor: colors.palette.orange15,
+    backgroundColor: colors.palette.green4E,
     marginLeft: 23,
+  },
+  ButtonRed: {
+    backgroundColor: colors.palette.redAE3,
   },
   ButtonText: {
     color: colors.palette.white,
     fontSize: 14,
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
   },
   BuyInLabelContainer: {
     flexDirection: 'row',
@@ -189,7 +192,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black38,
   },
   TabComponentContainer: {
-    height: 200,
+    height: 140,
     marginTop: 8,
     alignItems: 'center',
   },

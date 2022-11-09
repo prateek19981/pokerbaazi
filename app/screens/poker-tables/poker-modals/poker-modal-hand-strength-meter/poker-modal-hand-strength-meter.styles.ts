@@ -2,28 +2,35 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { PLAYER_WIDTH } from '../../poker-table-view-new/blocks/block-player/block-player.styles'
 
-const barWidth = 20
+const barWidth = Math.ceil(2.5 * Device.tableScale)
+const barHeight = Math.ceil(12 * Device.tableScale)
+const barRadius = Math.ceil(3 * Device.tableScale)
+const barMargin = 0.8 * Device.tableScale
+const MODAL_HEIGHT = 304 * Device.tableScale
+const MODAL_WIDTH = 172 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
   Container: {
-    flexDirection: 'column-reverse',
+    flexDirection: 'row',
     display: 'none',
-    bottom: ((Device.screenHeight - Device.tableHeight) / 2) + 46,
+    top: Device.tableHeight + Device.tableShift - barHeight - (4 * Device.tableScale),
     position: 'relative',
-    left: 2 * Device.tableScale,
+    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2),
+    marginLeft: 4 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
   } as ViewStyle,
 
   ModalContainer: {
     display: 'none',
-    top: Device.tableHeight / 2 + 36 * Device.tableScale,
+    top: Device.tableHeight + Device.tableShift - MODAL_HEIGHT - (4 * Device.tableScale),
     position: 'relative',
-    left: 24 * Device.tableScale,
+    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2) - MODAL_WIDTH,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
-    height: 304 * Device.tableScale,
-    width: 172 * Device.tableScale,
+    height: MODAL_HEIGHT,
+    width: MODAL_WIDTH,
     backgroundColor: colors.palette.black1C,
     paddingVertical: Device.tableScale,
     // Need to set elevation here,
@@ -33,9 +40,9 @@ export const styles = StyleSheet.create({
 
   Bars: {
     width: barWidth,
-    height: 4,
-    borderRadius: 4,
-    marginBottom: 1,
+    height: barHeight,
+    borderRadius: barRadius,
+    marginRight: barMargin,
     backgroundColor: colors.palette.grey557
   } as ViewStyle,
 
@@ -50,10 +57,12 @@ export const styles = StyleSheet.create({
   Selection: {
     display: 'none',
     position: 'relative',
-    left: 24 * Device.tableScale,
+    top: Device.tableHeight + Device.tableShift - MODAL_HEIGHT - (4 * Device.tableScale),
+    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2) - MODAL_WIDTH - (2 * Device.tableScale),
+    marginLeft: 4 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
     height: 30 * Device.tableScale,
-    width: 172 * Device.tableScale,
+    width: MODAL_WIDTH,
     backgroundColor: colors.transparent,
     paddingVertical: Device.tableScale,
     borderWidth: Device.tableScale,

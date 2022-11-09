@@ -120,10 +120,10 @@ export const styles = StyleSheet.create({
   },
   ItemDesc: {
     flex: 1,
-    color: colors.palette.white,
+    color: colors.palette.grey,
     fontFamily: fonts.regular,
     fontStyle: 'italic',
-    fontSize: 10,
+    fontSize: 9,
     marginTop: -8,
   },
   BorderActiveColor: {

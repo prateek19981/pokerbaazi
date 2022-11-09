@@ -2,15 +2,14 @@ import React, { useCallback } from 'react'
 import { FlatList, View, Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, IconHighlightActiveTable } from '@components'
+import { CardView, CustomImage, CustomImageBackground, CustomText, GenericErrorLottie, IconHighlightActiveTable } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { GameVariants, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
-import TableNumberIcon from '../../assets/icon/table-number-icon.svg'
-
+import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { makeStyles } from './tables.styles'
 
 const ITEM_HEIGHT = 59
@@ -81,11 +80,12 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
           onPress={() => onTablePress(item)}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
           <View style={styles.FirstItemOfRow}>
-            <TableNumberIcon style={styles.FirstItemOfRowIcon} />
-            <CustomText style={styles.FirstItemOfRowText}>No. {tableNumber}</CustomText>
+            <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
+              <CustomText style={styles.FirstItemOfRowText}># {tableNumber}</CustomText>
+            </CustomImageBackground>
           </View>
           <View style={styles.SecondItemOfRow}>
-            <CustomImage source={images['image_user']} style={styles.SecondItemOfRowIcon} />
+            <PlayersIcon width={14} height={14} style={styles.SecondItemOfRowIcon}/>
             <CustomText style={styles.TextPrimary}>{item.playerCount}</CustomText>
           </View>
           <View style={styles.ThirdItemOfRow}>
@@ -134,11 +134,16 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         renderItem={({ item }) => renderItem(item)}
         keyExtractor={item => String(item.tableName)}
         contentContainerStyle={styles.FlatListContentContainer}
-        ListEmptyComponent={
-          <View style={styles.EmptyList}>
-            <CustomText style={styles.TextCaption}>There are no tables available.</CustomText>
-          </View>
-        }
+        ListEmptyComponent={() => (
+          <GenericErrorLottie
+            detail={'There are no tables available yet'}
+            lottieSource={images['image_no_results']}
+            actionText={''}
+            onPress={null}
+            isLottie={false}
+            isImage={true}
+          />
+        )}
       />
     </View>
   )

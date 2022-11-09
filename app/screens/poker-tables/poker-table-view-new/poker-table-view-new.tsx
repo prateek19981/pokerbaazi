@@ -43,7 +43,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
   const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
-  const tests = useGameTests(points, blocks, table)
+  const tests = useGameTests(points, blocks, modals, table)
   const appStateRef = useRef(AppState.currentState)
 
   const trackTableOpened = useCallback(() => {
@@ -163,7 +163,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   }
 
   useEffect(() => {
-    !table.isZoom && AppState.addEventListener('change', appStateListener)
+    table.newGameEngine && !table.isZoom && AppState.addEventListener('change', appStateListener)
 
     prevRoomId.current = table?.roomId
 
@@ -308,7 +308,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
-      AppState.removeEventListener('change', appStateListener)
+      AppState?.removeEventListener?.('change', appStateListener)
 
       // Dispose autorun listeners
       disposer1()
@@ -384,7 +384,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
         <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
 
-        {tests.renderButtons()}
+        {Device.isDebug ? tests.renderButtons() : null}
 
       </View>
 

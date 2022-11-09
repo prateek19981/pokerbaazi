@@ -64,6 +64,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.prizeTicketsCount = this.parseBool(this.parseInt(mainTourneyDetails.gtdTickets))
     data.tournamentMinPlayers = this.parseInt(mainTourneyDetails.tournamentMinPlayers)
     data.isBonusChipsAllowed = this.parseBool(mainTourneyDetails.promoBalanceAllowed)
+    data.remainingPlayers = source.tournamentPlayerList.filter(entry => (parseInt(entry.status) === 1))?.length || 0
 
     data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
     data.buyInDetails = getBuyInBreakUp.call(
@@ -92,7 +93,8 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     minStake: this.parseInt(table.smallestStake),
     tourneyId: this.parseInt(table.tournamentId),
     tableId: this.parseInt(table.tableId),
-    tableName: this.parseString(table.tableName)
+    tableName: this.parseString(table.tableName),
+    tournamentUsers: Object.values(table.tournamentUsers),
   })))
 
   if (source.childTournamentDetails) {
