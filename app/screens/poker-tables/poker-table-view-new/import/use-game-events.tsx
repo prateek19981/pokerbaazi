@@ -104,7 +104,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
     }
   }
 
-  const statusUpdate = async (animate = true, seatId, status = '') => {
+  const statusUpdate = async (animate = true, seatId, status = '', isSitOut = false) => {
     try {
       const player = blocks.player?.current?.getByIndex(seatId)
 
@@ -121,7 +121,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       if (playerTurnValue.current === 'fold' && (status === 'rejoin' || status === 'inuse')) return
 
-      if (playerTurnValue.current === 'sitOut' && status === 'rejoin') {
+      if ((playerTurnValue.current === 'sitOut' || !isSitOut) && status === 'rejoin') {
         status = 'none'
       }
 
@@ -132,11 +132,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         playerSeat.setType(animate, status)
 
         await playerSeat.setVisibility(animate, true)
-
-        return
       }
 
-      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status)) {
+      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status) || isSitOut) {
         player.getVisibility() && await playerStatus.showBlackout(animate, true)
       } else {
         await playerStatus.showBlackout(animate, false)
@@ -160,7 +158,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
         await playerStatus.showSitout(animate, false)
       }
-      if (['sitOut'].includes(status) && player.getVisibility()) {
+      if ((['sitOut'].includes(status) || isSitOut) && player.getVisibility()) {
         await playerStatus.showSitout(animate, true)
       }
     } catch (error) {
@@ -391,13 +389,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               if (!player) {
                 throw new Error("Not Found Player")
               }
+
               player.setUsername(user.username)
               player.setBalance(user.stake)
               player.setAvatar(user.avatarId)
               return Promise.all([
                 player.getSeat().setVisibility(false, true),
                 player.setVisibility(false, true),
-                statusUpdate(false, user.seatId, user.state),
+                statusUpdate(false, user.seatId, user.state, user.isSitOut),
               ])
             })
           ]).catch(onCatch)
@@ -491,7 +490,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
                 updateBorder(false, currentUserData.seatId, gameState.userNotes, currentUserData.username, currentUserData.userId),
                 player.getSeat().setVisibility(false, false),
                 player.setVisibility(false, true),
-                statusUpdate(false, currentUserData.seatId, currentUserData.state),
+                statusUpdate(false, currentUserData.seatId, currentUserData.state, currentUserData.isSitOut),
               ]).catch(onCatch)
             }
           }
@@ -516,7 +515,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
               player.getSeat().setVisibility(false, true),
               player.setVisibility(false, true),
-              statusUpdate(false, user.seatId, user.state),
+              statusUpdate(false, user.seatId, user.state, user.isSitOut),
             ])
           })).catch(onCatch)
 
@@ -570,7 +569,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
                 updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
                 player.getSeat().setVisibility(false, false),
                 player.setVisibility(false, true),
-                statusUpdate(false, user.seatId, user.state),
+                statusUpdate(false, user.seatId, user.state, user.isSitOut),
               ])
             })
           ).catch(onCatch)
@@ -775,13 +774,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           Promise.all([
             updateBorder(false, joinSeat.seatId, gameState.userNotes, joinSeat.username, joinSeat.userId),
             player.setVisibility(shouldAnimate, true),
-            statusUpdate(shouldAnimate, joinSeat.seatId, joinSeat.state),
+            statusUpdate(shouldAnimate, joinSeat.seatId, joinSeat.state, joinSeat.isSitOut),
           ])
         }).catch(onCatch)
         table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
-        statusUpdate(shouldAnimate, params.seatId, params.status)
+        statusUpdate(shouldAnimate, params.seatId, params.status, params.isSitOut)
 
       } else if (event === 'table-player-hide') {
 
@@ -812,6 +811,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           player.getStatus().hide(shouldAnimate),
           player.setVisibility(shouldAnimate, false),
           player.getSeat().setVisibility(shouldAnimate, true),
+          player.handStrength(shouldAnimate, []),
           winnerIndex !== -1 && blocks.winner?.current?.getByIndex(winnerIndex).hide(shouldAnimate)
         ]).catch(onCatch)
 
@@ -843,8 +843,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setAvatar(user.avatarId)
             return Promise.all([
               player.getSeat().setVisibility(false, false),
-              player.setVisibility(false, true),
-              statusUpdate(false, user.seatId, user.state),
+              statusUpdate(false, user.seatId, user.state, user.isSitOut),
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
           })
@@ -899,9 +898,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
             return Promise.all([
-              statusUpdate(false, user.seatId, user.state),
+              statusUpdate(false, user.seatId, user.state, user.isSitOut),
               player.getSeat().setVisibility(false, false),
               player.setVisibility(false, true),
+              player.handStrength(false, []),
               updateBorder(false, user.seatId, gameState.userNotes, user.username, user.userId),
             ])
           })
@@ -918,8 +918,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           seats.map(async user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
             player?.setBalance(user.stake)
-            if (['muck', 'sitOut'].includes(user.state)) {
-              await statusUpdate(shouldAnimate, user.seatId, user.state)
+            if (['muck', 'sitOut'].includes(user.state) || user.isSitOu) {
+              await statusUpdate(shouldAnimate, user.seatId, user.state, user.isSitOut)
             }
           })
         ).catch(onCatch)
@@ -960,7 +960,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           Promise.all([
             player.getSeat().setVisibility(false, true),
             player.setVisibility(false, true),
-            statusUpdate(false, currentUserData.seatId, currentUserData.state),
+            statusUpdate(false, currentUserData.seatId, currentUserData.state, currentUserData.isSitOut),
             updateBorder(false, currentUserData.seatId, gameState.userNotes, currentUserData.username, currentUserData.userId),
           ]).catch(onCatch)
         }
@@ -984,7 +984,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             player.setAvatar(user.avatarId)
             player.getSeat().setVisibility(shouldAnimate, false).then(() => Promise.all([
               updateBorder(shouldAnimate, user.seatId, gameState.userNotes, user.username, user.userId),
-              statusUpdate(shouldAnimate, user.seatId, user.state),
+              statusUpdate(shouldAnimate, user.seatId, user.state, currentUserData.isSitOut),
               player.setVisibility(shouldAnimate, true),
             ]))
           })
