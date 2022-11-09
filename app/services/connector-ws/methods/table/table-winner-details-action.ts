@@ -1,30 +1,6 @@
 import { TableConnector } from '@services'
 import { Sentry } from '../../../sentry'
 import _ from 'lodash'
-import { Device } from '@baazi-games/rn-utils-device'
-
-const getRandomInt = (min, max) => {
-  min = Math.ceil(min)
-  max = Math.floor(max)
-  return Math.floor(Math.random() * (max - min + 1)) + min
-}
-
-const handRanksDummy = [
-  "HIGH CARD",
-  "ONE PAIR",
-  "TWO PAIR",
-  "THREE OF A KIND",
-  "STRAIGHT",
-  "FLUSH",
-  "FULL HOUSE",
-  "FOUR OF A KIND",
-  "STRAIGHT FLUSH",
-  "ROYAL FLUSH",
-]
-
-function getDummyWinType() {
-  return Device.isProd ? handRanksDummy[getRandomInt(0, 10)] : ""
-}
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -78,8 +54,12 @@ function getFormattedCards(this: TableConnector, cards: any) {
   return result
 }
 
+function formatHandRank(this: TableConnector, handRank: string) {
+  return handRank?.split("_").join(" ")
+}
+
 function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
-  const userInfo: { userId: number, profit: number, tempBetBalance: number, playersCards: string, tableIndex: string|number, isWinTheButton: boolean, winType: string, winTypeRIT: string }[] = winnerInfo.otherDetails || { }
+  const userInfo: { userId: number, profit: number, tempBetBalance: number, playersCards: string, tableIndex: string|number, isWinTheButton: boolean }[] = winnerInfo.otherDetails || { }
   for (const user in userInfo) {
     if (playerId === this.parseInt(userInfo[user].userId)) {
       return {
@@ -88,8 +68,6 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
         userCards: getFormattedCards.call(this, this.parseString(userInfo[user].playersCards)),
         winnerProfit: this.parseFloat(userInfo[user].profit) > 0 ? this.parseFloat(userInfo[user].profit) : 0,
         isWinTheButton: this.parseInt(playerId) === this.parseInt(winnerInfo.winTheButtonUserId),
-        winType: this.parseString(userInfo[user].winType) || handRanksDummy[getRandomInt(0, 10)],
-        winTypeRIT: winnerInfo.runItTwice ? this.parseString(userInfo[user].winTypeRIT) || handRanksDummy[getRandomInt(0, 10)] : ""
       }
     }
   }
@@ -181,7 +159,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
   const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
 
   winningUserIds.forEach((userId) => {
-    const { seatId, balance, userCards, winnerProfit, isWinTheButton, winType, winTypeRIT } = getUserInfo.call(this, this.parseInt(userId), source)
+    const { seatId, balance, userCards, winnerProfit, isWinTheButton } = getUserInfo.call(this, this.parseInt(userId), source)
 
     result.betChipsInfo.push({ seatId, balance })
 
@@ -191,8 +169,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
       userCards,
       winnerProfit,
       isWinTheButton,
-      winType,
-      winTypeRIT
     })
   })
 
@@ -205,18 +181,14 @@ function getWinnerInfo(this: TableConnector, response: any) {
 function getWinTypeInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { winTypeInfo: [], timestamp: 0 }
-  const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
   const userInfo: { userId: number, profit: number, tableIndex: string|number, winType: string, winTypeRIT: string }[] = source.otherDetails || { }
   for (const user in userInfo) {
-    if (
-      userInfo[user].winType ||
-      (Device.isProd && source.dealerCards?.split(",")?.length >= 5 && winningUserIds.includes(this.parseString(userInfo[user].userId)))
-    ) {
+    if (userInfo[user].winType) {
       result.winTypeInfo.push({
         userId: this.parseInt(userInfo[user].userId),
         seatId: this.parseInt(userInfo[user].tableIndex),
-        winType: this.parseString(userInfo[user].winType) || getDummyWinType(),
-        winTypeRIT: source.runItTwice ? this.parseString(userInfo[user].winTypeRIT) || getDummyWinType() : ""
+        winType: formatHandRank.call(this, this.parseString(userInfo[user].winType)),
+        winTypeRIT: source.runItTwice ? formatHandRank.call(this, this.parseString(userInfo[user].winTypeRIT)) : ""
       })
     }
   }
