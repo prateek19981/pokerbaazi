@@ -2,27 +2,46 @@ import React from 'react'
 import { View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
-import { CustomImage, CustomText } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
 
 import TicketIcon from '../assets/tab-satellite.svg'
 
 import { makeStyles } from './ticket.styles'
+import { useNavigation } from '@react-navigation/native'
 
 interface TicketProps {
   name: string
   time: string
+  serverId: string
+  serverUrl:string
+  tourneyId: any
 }
 
 export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { name, time } = props
+  const { name, time, serverId, serverUrl, tourneyId } = props
+  const navigation = useNavigation()
   const date = new Date(time)
   const gradient = [colors.palette.lighterGrey, colors.palette.offWhite]
 
+  const onTicketPressNavigate = () => {
+    if (serverUrl && serverId && name && tourneyId) {
+      navigation.navigate('HomeTourneyDetails', {
+        tourney: {
+          tourneyId,
+          serverId,
+          serverUrl,
+          tourneyName: name,
+        },
+      })
+    }
+  }
+
   return (
+    <CustomTouchableOpacity onPress={onTicketPressNavigate}>
     <View style={styles.TicketContainer}>
       <View style={styles.Rectangle}>
         <LinearGradient
@@ -64,5 +83,6 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
         <CustomText style={styles.BottomText}>Registered for Tournament</CustomText>
       </View>
     </View>
+    </CustomTouchableOpacity>
   )
 }

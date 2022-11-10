@@ -97,6 +97,7 @@ export const CashierPaymentStatus = observer(() => {
     })
   }
 
+
   useEffect(() => {
     store.PaymentStore.getPaymentStatus()
   }, [])
@@ -180,7 +181,7 @@ export const CashierPaymentStatus = observer(() => {
                       : 'Your ticket has been applied and you have been automatically registered for tournament'}
                   </CustomText>
                   {tickets.map((ticket) => {
-                    return <Ticket key={ticket.name} name={ticket.name} time={ticket.startDate} />
+                    return <Ticket key={ticket.name} serverUrl={ticket.serverUrl} serverId={ticket.serverId} tourneyId={ticket.tourneyId} name={ticket.name} time={ticket.startDate} />
                   })}
                 </View>
               )}
