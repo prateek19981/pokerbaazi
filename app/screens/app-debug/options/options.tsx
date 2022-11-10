@@ -2,7 +2,7 @@ import { View } from 'react-native'
 import React, { useCallback, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { Switch, CustomImage, CustomTouchableOpacity, CustomText } from '@components'
+import { Switch, CustomImage, CustomTouchableOpacity, CustomText, ClevertapNativeDisplay } from '@components'
 import { useStores } from '@models'
 import { codePush, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
@@ -126,7 +126,6 @@ export const Options = observer(() => {
 
   return (
     <>
-
       <CustomTouchableOpacity style={styles.Toggle} onPress={onToggleOptions}>
         <View style={styles.ToggleLine}/>
         <CustomText style={styles.ToggleText}>Developer & Tester Options</CustomText>
@@ -137,6 +136,8 @@ export const Options = observer(() => {
       </CustomTouchableOpacity>
 
       <Animated.View style={[styles.Container, optionStyle]}>
+
+        <ClevertapNativeDisplay />
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleLogsEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />

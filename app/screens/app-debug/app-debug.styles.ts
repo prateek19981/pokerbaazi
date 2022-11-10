@@ -62,7 +62,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     margin: 5,
-    padding: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 24,
+    borderRadius: 12,
   },
 
   CardImage: {
