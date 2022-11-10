@@ -47,6 +47,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
     if (winnerDetails.isChildTournament || winnerDetails.isSattyTicketRefund) {
       winnerDetails.ticketTournamentName = source.tournamentName
       winnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
+      winnerDetails.serverUrl = source.serverUrl
+      winnerDetails.serverId = source.serverId
+      winnerDetails.tournamentId = source.tournamentId
     }
     gameState.showTourneyWinner = true
     gameState.gameTourneyWinnerDetails = winnerDetails
