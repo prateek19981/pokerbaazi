@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { Extrapolate, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-status.styles'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -21,6 +21,9 @@ export interface BlocStatusProps {
   seatIndex?: number
 }
 
+const INITIAL_ROTATE_DEGREE = -360
+const FINAL_ROTATE_DEGREE = 0
+
 export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef((props, ref) => {
   const { point, duration: DURATION } = props
 
@@ -38,13 +41,14 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
       point.points.seatShiftTimeline,
       point.points.spreadingTimeline,
     )
+    const translateX = interpolate(rotate.value, [INITIAL_ROTATE_DEGREE, FINAL_ROTATE_DEGREE], [0, coords.translateX], Extrapolate.CLAMP)
+    const translateY = interpolate(rotate.value, [INITIAL_ROTATE_DEGREE, FINAL_ROTATE_DEGREE], [0, coords.translateY], Extrapolate.CLAMP)
     return {
       opacity: visibility.value,
       transform: [
-        { translateX: coords.translateX },
-        { translateY: coords.translateY },
+        { translateX },
+        { translateY },
         { rotate: `${rotate.value}deg` },
-        { scale: visibility.value },
       ],
     }
   })
@@ -54,22 +58,18 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
     show: async (animate = true) => {
       await Promise.all([
         animateTiming(visibility, 1, animate && { duration: DURATION.PLAYER_STATUS_SHOW }),
-        animateTiming(rotate, 360, animate && { duration: DURATION.PLAYER_STATUS_SHOW })
+        animateTiming(rotate, FINAL_ROTATE_DEGREE, animate && { duration: DURATION.PLAYER_STATUS_SHOW }),
       ])
     },
 
     hide: async (animate = true) => {
-      await Promise.all([
-        animateTiming(visibility, 0, animate && { duration: DURATION.PLAYER_STATUS_HIDE }),
-        animateTiming(rotate, -90, animate && { duration: DURATION.PLAYER_STATUS_HIDE })
-      ])
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
+      rotate.value = INITIAL_ROTATE_DEGREE
     },
 
     reset: async (animate = true) => {
-      await Promise.all([
-        animateTiming(visibility, 0, animate && { duration: DURATION.RESET }),
-        animateTiming(rotate, -90, animate && { duration: DURATION.RESET })
-      ])
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
+      rotate.value = INITIAL_ROTATE_DEGREE
     },
 
   }))

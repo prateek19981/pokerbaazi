@@ -30,7 +30,7 @@ import {
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
-const NUMBER_OF_SEATS = 8
+const NUMBER_OF_SEATS = 6
 const NUMBER_OF_CARDS = 6
 const PERIMETER_POINTS_COUNT = 100
 
@@ -1479,8 +1479,8 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <TimingUseCase/>
             <StatusUseCase/>
+            <TimingUseCase/>
             <BankUseCase/>
             <ChipsUseCase/>
             <StatusesUseCase/>
