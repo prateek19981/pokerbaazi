@@ -105,10 +105,10 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
       </Animated.View>
       <AnimatedFastImage
         resizeMode={'cover'}
-        source={myCareerConfig?.headerImageUri ? { uri: myCareerConfig?.headerImageUri } : images['my_career_header_bg_image']}
+        source={myCareerConfig?.headerImageUri ? { uri: myCareerConfig?.headerImageUri } : images['image_background_1']}
         style={[
           styles.BgImage,
-          { height: Animated.subtract(HEADER_MAX_HEIGHT + 66, Animated.multiply(offset, 1)), zIndex: -1 },
+          { height: Animated.subtract(HEADER_MAX_HEIGHT + 66, Animated.multiply(offset, 1)) },
           { opacity: imageOpacity, transform: [{ translateY: imageTranslate }] },
           { maxHeight: HEADER_MAX_HEIGHT + 66 }
         ]}
