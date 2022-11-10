@@ -20,6 +20,7 @@ export class GetAppStaticConfig implements BaseApiHandler {
     }, null, 2))
     const result = await ApiService.getInstance().get(`${staticConfigFileName}?dt=${currDate}`, {
       baseURL: config.APP_STATIC_CONFIG.baseUrl + segmentKey,
+      transformRequest: this.transformRequest,
       extras: {
         timeout: config.APP_STATIC_CONFIG.timeout
       }
@@ -32,5 +33,13 @@ export class GetAppStaticConfig implements BaseApiHandler {
     } else {
       throw new Error(result)
     }
+  }
+
+  transformRequest = (data, headers) => {
+    // No need to pass authorization headers app static config fetch api
+    headers.common.Authorization && delete headers.common.Authorization
+    headers.Authorization && delete headers.Authorization
+    headers['Cache-Control'] = 'no-cache'
+    return data
   }
 }
