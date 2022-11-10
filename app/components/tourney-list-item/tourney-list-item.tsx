@@ -160,7 +160,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       }
     }
 
-    date = 'Ends in'
+    date = 'Reg Ends In'
     time = lateRegEndTimeText
   }
 
