@@ -105,6 +105,8 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     }
     const isBusted = item.status === 0 && item.walletAmount === 0
     const showTableIcon = !userPrize && !isBusted
+
+    const isFadeOut = showTableIcon ? false : status !== TOURNEY_LIST_STATUS.FINISHED
     return (
       <EntriesRow
         userPrize={userPrize}
@@ -114,6 +116,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
         openCareerProfile={openCareerProfile}
         showTableIcon={showTableIcon}
         isBusted={isBusted}
+        isFadeOut={isFadeOut}
       />
     )
   }).current

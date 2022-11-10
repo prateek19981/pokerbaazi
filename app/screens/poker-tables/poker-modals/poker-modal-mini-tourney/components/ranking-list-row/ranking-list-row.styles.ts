@@ -25,15 +25,15 @@ export const styles = StyleSheet.create({
   },
 
   TableImageStyle: {
-    width: 30,
-    height: 15,
+    width: 45,
+    height: 23,
     alignItems: 'center',
     justifyContent: 'center'
   } as ImageStyle,
 
   IconBack: {
-    height: 12,
-    width: 12,
+    height: 16,
+    width: 16,
     alignItems: 'center',
     justifyContent: 'center',
     alignContent: 'center',
@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    height: 40,
+    height: 46,
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.black45,
     backgroundColor: colors.palette.black2F,

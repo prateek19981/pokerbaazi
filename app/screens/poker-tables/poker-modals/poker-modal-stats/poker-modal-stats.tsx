@@ -41,21 +41,15 @@ const ChartSection = (props) => {
     </View>
     <View style={styles.Session}>
       <View style={styles.PieChartContainer}>
-
         <PieChart
           type={'advance'}
-          radius={40}
-          strokeWidth={15}
-          zoomFactor={10}
+          radius={36}
+          strokeWidth={14}
+          zoomFactor={1}
           segmentPercents={chartData.map(item => item.valueInPercent)}
           segmentColors={chartData.map(item => item.color)}
         />
-
-        <CustomImage
-          style = {styles.OuterRingImage}
-          source={images['image_stats_outer_ring']}
-        />
-
+        <CustomImage style = {styles.OuterRingImage} source={images['image_stats_outer_ring']} />
       </View>
 
       <View style={styles.CheckBox}>
@@ -304,13 +298,14 @@ const PokerModalStatsComponent = memo(
               <>
                 {!isZoom &&
                   <ChartSection
-                    headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}%`)}
+                    headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}% (${flopSeen})`)}
                     chartData={flopSeenData}
                     numberOfPlayedHands={numberOfPlayedHands}
+                    newType={true}
                   />
                 }
                 <ChartSection
-                  headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', `${getPercent(wonHands, numberOfPlayedHands, 0)}%`)}
+                  headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', `${getPercent(wonHands, numberOfPlayedHands, 0)}% (${wonHands})`)}
                   chartData={handsWonData}
                   numberOfPlayedHands={numberOfPlayedHands}
                 />

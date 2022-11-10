@@ -211,7 +211,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CheckBox: {
-    marginLeft: 10,
+    marginLeft: 20,
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -252,8 +252,8 @@ export const styles = StyleSheet.create({
   SessionStatsContainer: {},
 
   PieChartContainer: {
-    width: 150,
-    height: 150,
+    width: 110,
+    height: 110,
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -261,6 +261,7 @@ export const styles = StyleSheet.create({
   OuterRingImage: {
     width: '100%',
     height: '100%',
-    position: 'absolute'
+    position: 'absolute',
+    resizeMode: 'contain'
   }
 })
