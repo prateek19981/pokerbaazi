@@ -9,7 +9,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FlatList: {
-    flexGrow: 1,
     paddingBottom: Device.tabBarHeight + 10,
   } as ViewStyle,
 

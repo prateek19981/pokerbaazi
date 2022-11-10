@@ -4,7 +4,7 @@ import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 
 export const STATUS_WIDTH = 25 * Device.tableScale
-export const STATUS_HEIGHT = 25 * Device.tableScale
+export const STATUS_HEIGHT = 21 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {

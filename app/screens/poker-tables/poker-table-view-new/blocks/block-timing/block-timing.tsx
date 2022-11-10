@@ -1,14 +1,12 @@
-import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref, ComponentClass, useCallback } from 'react'
-import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue, interpolate, runOnJS, Easing } from 'react-native-reanimated'
-import { TextInput, TextInputProps, StyleProp, ViewStyle } from 'react-native'
-import { images } from '@utils'
-import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
-import { styles, TIMING_HEIGHT, TIMING_CUTOFF } from './block-timing.styles'
+import React, { ComponentClass, ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
+import Animated, { Easing, interpolate, runOnJS, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
+import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { CustomImage, CustomLottieView } from '@components'
+import { CustomLottieView } from '@components'
 import timerLottie from './assets/timer-lottie.json'
 
 export interface BlockTimingProps {
@@ -121,9 +119,10 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       lottieRef.current?.pause()
       lottieRef.current?.reset()
       lottieRef.current?.setNativeProps({
+        sourceJson: JSON.stringify(timerLottie),
         speed: TIMER_LOTTIE_SPEED / milliseconds
       })
-      lottieRef.current?.play()
+      lottieRef.current?.play(TIMER_LOTTIE_FRAMES, 0)
 
       await Promise.all([
         animateTiming(spinning, 1000 - (animate ? DURATION.TIMING_HIDE : 0), {
@@ -151,6 +150,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       if (finished) {
         lottieRef.current?.reset()
+        lottieRef.current?.setNativeProps({ sourceJson: null })
         tickCallback.current = null
       }
 
@@ -174,6 +174,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       if (finished) {
         lottieRef.current?.reset()
+        lottieRef.current?.setNativeProps({ sourceJson: null })
         tickCallback.current = null
       }
 
@@ -188,13 +189,10 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
   return (
     <>
-      {/* <ReanimatedFastImage style={[styles.GlowImage, tickerContainerStyle]} resizeMode={'contain'} source={images['image_winner_top_glow']} /> */}
       <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
         <Animated.View style={[styles.Overflow, cutoffStyle]}>
-          {/* <ReanimatedFastImage style={[styles.Spinner, spinnerStyle]} resizeMode={'contain'} source={images['image_progress']} /> */}
           <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textLabelProps} editable={false} underlineColorAndroid={null}/>
-          <CustomLottieView style={styles.SpinnerLottie} ref={lottieRef} source={timerLottie} loop={false} autoPlay={false} resizeMode={'contain'}/>
-          {/* <CustomImage style={styles.SpinnerFrame} resizeMode={'contain'} source={images['image_timer_frame']} /> */}
+          <CustomLottieView style={styles.SpinnerLottie} ref={lottieRef} source={undefined} loop={false} autoPlay={false} resizeMode={'contain'}/>
         </Animated.View>
       </Animated.View>
     </>

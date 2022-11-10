@@ -43,7 +43,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
   const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
-  const tests = useGameTests(points, blocks, table)
+  const tests = useGameTests(points, blocks, modals, table)
   const appStateRef = useRef(AppState.currentState)
 
   const trackTableOpened = useCallback(() => {
@@ -152,7 +152,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     })
   }, []))
 
-  const appStateListener = async (nextAppState: AppStateStatus) => {
+  const appStateHandler = async (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
       table.room.initRequest()
@@ -163,7 +163,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   }
 
   useEffect(() => {
-    table.newGameEngine && !table.isZoom && AppState.addEventListener('change', appStateListener)
+    let appStateListener
+    if (table.newGameEngine && !table.isZoom) {
+      appStateListener = AppState.addEventListener('change', appStateHandler)
+    }
 
     prevRoomId.current = table?.roomId
 
@@ -177,8 +180,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
       (async (_) => {
 
+        if (store.isAppMinimized) {}
+
         // 00 - If isReconnecting is false, do nothing
-        if (table.isReconnecting) {
+        else if (table.isReconnecting) {
           // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
 
           Logger.log(`PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
@@ -230,7 +235,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         }
 
-      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}`)
+      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}, ${store.isAppMinimized}`)
 
     })
 
@@ -308,7 +313,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
-      AppState.removeEventListener('change', appStateListener)
+      appStateListener?.remove('change', appStateListener)
 
       // Dispose autorun listeners
       disposer1()
@@ -384,7 +389,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
         <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
 
-        {tests.renderButtons()}
+        {Device.isDebug ? tests.renderButtons() : null}
 
       </View>
 

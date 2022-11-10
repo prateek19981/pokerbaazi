@@ -7,8 +7,6 @@ export interface PokerModalHandHistoryComponentProps {
   handHistory: PokerTableHandHistoryItemModel[]
   onHide: () => void
   renderContent: boolean
-  smallBlind: number
-  bigBlind: number
   gameId: number
   setModalOpen: () => void
   loaderContainerRef: MutableRefObject<View>

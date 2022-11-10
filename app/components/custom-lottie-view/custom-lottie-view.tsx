@@ -1,5 +1,15 @@
 import React, { ComponentClass } from 'react'
-import { Animated, findNodeHandle, UIManager, Platform, StyleSheet, requireNativeComponent, NativeModules, processColor } from 'react-native'
+import {
+  Animated,
+  findNodeHandle,
+  UIManager,
+  Platform,
+  StyleSheet,
+  requireNativeComponent,
+  NativeModules,
+  processColor,
+  View,
+} from 'react-native'
 import Reanimated from 'react-native-reanimated'
 import { CustomLottieViewProps, AnimationObject, NativeLottieViewProps } from './custom-lottie-view.props'
 
@@ -150,18 +160,20 @@ class CustomLottieView extends React.PureComponent<CustomLottieViewProps> {
       : undefined
 
     return (
-      <NativeLottieView
-        ref={this.refRoot}
-        {...rest}
-        colorFilters={colorFilters}
-        speed={speed}
-        style={[aspectRatioStyle, sizeStyle, style]}
-        sourceName={sourceName}
-        sourceJson={sourceJson}
-        sourceURL={sourceURL}
-        onAnimationFinish={this.onAnimationFinish}
-        onLayout={this.onLayout}
-      />
+      <View style={[aspectRatioStyle, sizeStyle, style]}>
+        <NativeLottieView
+          ref={this.refRoot}
+          {...rest}
+          colorFilters={colorFilters}
+          speed={speed}
+          style={[aspectRatioStyle, sizeStyle, style]}
+          sourceName={sourceName}
+          sourceJson={sourceJson}
+          sourceURL={sourceURL}
+          onAnimationFinish={this.onAnimationFinish}
+          onLayout={this.onLayout}
+        />
+      </View>
     )
   }
 }

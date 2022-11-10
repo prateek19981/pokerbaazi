@@ -57,7 +57,10 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const translateY = useRef(new Animated.Value(0)).current
 
     const updateHandStrengthSelection = (index) => {
-      translateY.setValue((Device.tableHeight + 32 * Device.tableScale) - (index * 30 * Device.tableScale))
+      translateY.setValue(
+        ((9 - index) * 30 * Device.tableScale) +
+        (2 * Device.tableScale)
+      )
     }
 
     const update = useRef((rank: string, forceShowSelection = true) => {

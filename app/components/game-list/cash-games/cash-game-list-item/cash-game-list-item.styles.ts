@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-const CARD_HEIGHT = 84
+export const CARD_HEIGHT = 84
 const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 12
 

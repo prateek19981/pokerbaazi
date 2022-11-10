@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { FlatList, View } from 'react-native'
+import { View } from 'react-native'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -15,6 +15,8 @@ import { FlashGameListCompact } from '../../flash'
 import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
+import { CustomFlashList } from '../../../custom-flash-list'
+import { CARD_HEIGHT } from '../cash-game-list-item/cash-game-list-item.styles'
 
 export interface GameListProps {
   isLoading: boolean
@@ -23,7 +25,6 @@ export interface GameListProps {
   onRefresh
   onItemPress
   showEmptyFooter: boolean
-  flatListStyle?,
   gameListType?: GAME_LIST_TYPE,
   keyExtractor?
   openTablesConfigIds?
@@ -48,7 +49,7 @@ const EmptyComponent = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
   const renderListItem = useCallback(
     ({ item }) => {
       const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
@@ -88,7 +89,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         count={7}
         style={styles.ShimmerPlaceholder}
         containerStyle={styles.ShimmerPlaceholderContainer}
-        incrementalDelay={75}
+        incrementalDelay={0}
         duration={1500}
       />
       : <LoadProgress visible={true} />
@@ -99,17 +100,18 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       {
         (isLoading && !isRefreshing)
           ? <LoadingView />
-          : <FlatList
+          : <CustomFlashList
               data={list}
               renderItem={renderListItem}
-              refreshing={isRefreshing}
+              isRefreshing={isRefreshing}
               onRefresh={onRefresh}
               bounces={true}
               ListEmptyComponent={EmptyComponent}
-              ListHeaderComponent={HeaderComponent}
-              ListFooterComponent={FooterComponent}
+              ListHeaderComponent={HeaderComponent as any}
+              ListFooterComponent={FooterComponent as any}
               scrollEventThrottle={16}
-              contentContainerStyle={[styles.FlatList, flatListStyle]}
+              contentContainerStyle={styles.FlatList}
+              estimatedItemSize={CARD_HEIGHT}
             />
       }
     </View>
