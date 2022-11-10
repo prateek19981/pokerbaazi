@@ -13,6 +13,7 @@ function processSpectateTable(this: TableConnector, response: any) {
     serverUrl: this.parseString(source.serverURL),
     gameId: this.parseInt(source.gameId),
     maxPlayers: this.parseInt(source.maxPlayers),
+    numberOfSeats: this.parseInt(source.maxPlayers),
     success: true,
   }
 
