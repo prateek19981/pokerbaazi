@@ -403,6 +403,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   NudgeContainer: {
-    backgroundColor: colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.palette.black212 : colors.palette.blue2SK,
   } as ViewStyle
 })
