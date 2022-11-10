@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, getDate, getSuperScript, getTime, images, randomNumberGenerator, getDateDiffInMilliseconds } from '@utils'
+import { convertNumberToCommasKLC, getDate, getSuperScript, getTime, images, randomNumberGenerator, getDateDiffInMilliseconds, appendTextForSingular } from '@utils'
 import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
@@ -21,14 +21,6 @@ const tournamentCardIconUris = {
   3: images['image_bounty_icon'],
   4: images['image_multi_day_icon'],
   5: images['image_timer_icon'],
-}
-
-const appendTextForSingular = (value: number, appendText: string, appendSingularText: string) => {
-  if (value <= 1) {
-    return `${value} ${appendText}`
-  } else {
-    return `${value} ${appendText}${appendSingularText}`
-  }
 }
 
 const getTourneyIcon = (tourney) => {

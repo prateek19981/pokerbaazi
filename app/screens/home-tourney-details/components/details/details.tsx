@@ -51,15 +51,14 @@ const getTimeHeading = (status) => {
 const BlindStructureView = (props: any) => {
   const { styles, onPress } = props
   return (
-    <CustomTouchableOpacity onPress={onPress} style={styles.BlindStructureContainer}>
-      <CustomText style={styles.LinkText}>Blind Structure</CustomText>
+    <CustomTouchableOpacity onPress={onPress} style={styles.BlindStructureContainer} hitSlop={styles.IconBackHitSlop}>
+      <CustomText style={styles.BlindLinkText}>Blind Structure</CustomText>
       <IconHeader
-        onPress={null}
+        onPress={onPress}
         icon={'header-back'}
         size={16}
         color={colors.palette.white}
         style={styles.IconBack}
-        hitSlop={styles.IconBackHitSlop}
       />
     </CustomTouchableOpacity>
   )
@@ -410,10 +409,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   style={styles.FirstBottomButton}
                 >
                   <View style={styles.FirstBottomButtonContentContainer}>
-                    <CustomText
-                      numberOfLines={1}
-                      style={[styles.LinkText, tourney.tourneyName?.length > 30 && styles.LinkTextSmall]}
-                    >
+                    <CustomText numberOfLines={1} style={[styles.LinkText, tourney.tourneyName?.length > 30 && styles.LinkTextSmall]}>
                       Satellite to {tourney.tourneyName}
                     </CustomText>
                     <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
@@ -423,12 +419,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             </View>
           </ScrollView>
         )}
-      {!isLoading && isMount && satelliteNudgeStatus && (
+      {!isLoading && isMount && !satelliteNudgeStatus && (
         <Nudge
           icon={'light_bulb'}
           title={'What are Satellites & Flights?'}
           description={'Know how to win more for less'}
           actionText={'VIEW MORE'}
+          containerStyle={styles.NudgeContainer}
           onAction={openSatelliteExplanation}
           onClose={() => {
             setSatelliteNudgeStatus(false)

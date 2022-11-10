@@ -82,83 +82,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 12,
   } as ViewStyle,
 
-  // ------- footer -------- //
-
-  Footer: {
-    paddingBottom: 20,
-    paddingTop: 10,
-    backgroundColor: colors.cardViewBackgroundColor,
-    shadowColor: colors.palette.shadowColor,
-  } as ViewStyle,
-
-  FooterContentContainer: {
-    // flex: 1,
-    paddingLeft: 20,
-    paddingRight: 20,
-  } as ViewStyle,
-
-  RowView: {
-    flexDirection: 'row'
-  } as ViewStyle,
-
-  SatellitesButton: {
-    flex: 1,
-    alignSelf: 'flex-start',
-  } as ViewStyle,
-
-  SatellitesContainer: {
-    height: 35,
-    flexDirection: 'row',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  SatellitesIconStyle: {
-    height: 16,
-    width: 16,
-    marginRight: 5,
-  } as ImageStyle,
-
-  SatellitesText: {
-    fontSize: 12,
-    color: isDark ? colors.palette.greyCC : colors.palette.grey9D,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  ButtonTriggerTableContainer: {
-    backgroundColor: colors.palette.redD5,
-    height: 35,
-    paddingHorizontal: 10
-  } as ViewStyle,
-
-  ButtonTriggerTable: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  ButtonTriggerTableText: {
-    fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-  } as TextStyle,
-
-  TicketAvailableContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-  } as TextStyle,
-
-  TicketAvailable: {
-    color: colors.palette.white,
-    fontSize: 9,
-    lineHeight: 12,
-    paddingHorizontal: 2,
-    textAlign: 'center',
-  } as ViewStyle,
-
   // ----- main-content ------//
 
   Container: {
@@ -232,13 +155,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-
-  BonusNotAllowedText: {
-    textAlign: 'center',
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    marginTop: 4,
-    color: colors.palette.red06
-  } as TextStyle,
 
 })

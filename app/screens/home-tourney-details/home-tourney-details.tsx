@@ -3,9 +3,9 @@ import { Alert, InteractionManager, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableButton, CustomTouchableOpacity, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import { CustomText, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType } from '@constants'
@@ -15,6 +15,7 @@ import { PokerModalCommon } from '../poker-tables/poker-modals/poker-modal-commo
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 import { makeStyles } from './home-tourney-details.styles'
+import { Footer } from './components/footer/footer'
 
 const customProps = {
   dropDownHeight: 112,
@@ -160,6 +161,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [tourneyStatus])
 
+  const onSatellitePress = useRef(() => {
+    navigation.navigate('TourneySatelliteListing')
+  }).current
+
   const getTourneyDetails = async () => {
     unsubscribeTourney.current = await store.HomeTourneysDetails.getTourneyDetails(tourney)
   }
@@ -177,50 +182,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       taskRef.current && taskRef.current.cancel()
     }
   }, [])
-
-  const renderFooter = () => {
-    return (
-      <CardView style={styles.Footer}>
-        <View style={styles.FooterContentContainer}>
-          <View style={styles.RowView}>
-            <CustomTouchableOpacity
-              style={styles.SatellitesButton}
-              disabled={!satelliteTourneyCount}
-              onPress={() => navigation.navigate('TourneySatelliteListing')}
-            >
-              {satelliteTourneyCount > 0 && (
-                <View style={styles.SatellitesContainer}>
-                  <CustomImage source={images['image_satellites']} style={styles.SatellitesIconStyle} />
-                  <CustomText style={styles.SatellitesText}>{satelliteTourneyCount} satellites</CustomText>
-                </View>
-              )}
-            </CustomTouchableOpacity>
-            {buttonDetails && (
-              <View>
-                <CustomTouchableButton
-                  viewStyle={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}
-                  onPress={onButtonPress}
-                  disabled={buttonDisabled}
-                >
-                  {shouldShowTicketAvailability && (
-                    <View style={styles.TicketAvailableContainer}>
-                      <Icon name={'my-tickets'} size={18} color={colors.palette.white} />
-                      <CustomText style={styles.TicketAvailable}>Ticket{'\n'}Available</CustomText>
-                    </View>
-                  )}
-                  <CustomText style={styles.ButtonTriggerTableText}>{buttonDetails.label}</CustomText>
-                  {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
-                </CustomTouchableButton>
-                {canUserRegister && !isBonusChipsAllowed && (
-                  <CustomText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomText>
-                )}
-              </View>
-            )}
-          </View>
-        </View>
-      </CardView>
-    )
-  }
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -279,7 +240,16 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                   <View style={styles.NavigatorContainer}>
                     <HomeTourneyDetailsTopNavigator {...props}/>
                   </View>
-                  {renderFooter()}
+                  <Footer
+                    satelliteTourneyCount={satelliteTourneyCount}
+                    onSatellitePress={onSatellitePress}
+                    shouldShowTicketAvailability={shouldShowTicketAvailability}
+                    buttonDetails={buttonDetails}
+                    onButtonPress={onButtonPress}
+                    buttonDisabled={buttonDisabled}
+                    canUserRegister={canUserRegister}
+                    isBonusChipsAllowed={isBonusChipsAllowed}
+                  />
                 </>
                   )
                 : <LoadProgress />

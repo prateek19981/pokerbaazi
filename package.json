@@ -34,7 +34,7 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@baazi-games/js-common-utils": "0.2.8",
+    "@baazi-games/js-common-utils": "0.2.9",
     "@baazi-games/rn-services-logger": "0.1.4",
     "@baazi-games/rn-utils-biometrics": "0.1.9",
     "@baazi-games/rn-utils-device": "0.1.16",

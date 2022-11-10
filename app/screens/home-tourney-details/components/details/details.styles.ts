@@ -231,9 +231,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopRightRadius: BORDER_RADIUS,
   } as ViewStyle,
 
-  LinkText: {
+  BlindLinkText: {
     fontSize: 11,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  LinkText: {
+    fontSize: 11,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -247,10 +253,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   IconBackHitSlop: {
-    top: 44,
-    bottom: 44,
-    left: 44,
-    right: 44
+    top: 10,
+    bottom: 10,
+    left: 10,
+    right: 10
   } as Insets,
 
   InfoIcon: {
@@ -395,4 +401,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RedText: {
     color: colors.palette.red104
   } as TextStyle,
+
+  NudgeContainer: {
+    backgroundColor: colors.palette.blue2SK,
+  } as ViewStyle
 })
