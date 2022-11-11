@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-11T12:09:11.078Z",
+    "version": "2.2.476+staging-prod.soft",
+    "changes": [
+      "Personalized target build update"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.476.apk"
+  },
+  {
     "time": "2022-11-10T13:41:43.476Z",
     "version": "2.2.475+staging-prod.hard",
     "changes": [
