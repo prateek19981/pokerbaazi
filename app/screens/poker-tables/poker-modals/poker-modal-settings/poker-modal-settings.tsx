@@ -138,7 +138,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
             switchRefs[index].setValue(selected, false)
           } else
-            switchRefs[index].setValue(ele.isSelected, false)
+            switchRefs[index]?.setValue(ele.isSelected, false)
         })
 
         preFlopList.current = tableSettingsRef.current.preFlop
