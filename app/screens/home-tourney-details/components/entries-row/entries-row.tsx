@@ -22,6 +22,7 @@ export interface EntriesScreenRowProps {
   userPrize: any
   showTableIcon: boolean
   isBusted: boolean
+  isFadeOut: boolean
 }
 
 const ChipStackContainer = (props: any) => {
@@ -141,7 +142,7 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, openTable, openCareerProfile, isCurrentUser = false, userPrize, showTableIcon = false, isBusted = false } = props
+  const { item, openTable, openCareerProfile, isCurrentUser = false, userPrize, showTableIcon = false, isBusted = false, isFadeOut = false } = props
 
   const onTablePress = useRef(() => {
     openTable(item.userId)
@@ -188,7 +189,7 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
   return (
     <CardView
       isTouchable={!!item.userId}
-      style={styles.CardContainer}
+      style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout]}
       onLongPress={showTableIcon ? onTablePress : onRowPress}
       onPress={onRowPress}
     >

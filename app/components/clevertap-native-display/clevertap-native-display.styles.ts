@@ -8,6 +8,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     margin: 10
   } as TextStyle,
 
+  SwipeModalContainer: {
+    justifyContent: 'flex-start'
+  } as ViewStyle,
+
   ModalContainer: {
     backgroundColor: colors.inverseWhiteBlackColor,
     marginHorizontal: 20,

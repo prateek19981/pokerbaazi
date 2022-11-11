@@ -92,7 +92,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
               }}
             >
             <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle}>
-              <IconHeader onPress={null} icon={'header-back'} size={12} color={colors.palette.green22} style={styles.IconBack} />
+              <IconHeader onPress={null} icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
             </CustomImageBackground>
             </CustomPressable>
           : null

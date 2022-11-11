@@ -16,6 +16,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: ITEM_HEIGHT,
   } as ViewStyle,
 
+  CardContainerFadeout: {
+    opacity: 0.8
+  } as ViewStyle,
+
   Badge: {
     position: 'absolute',
     width: 8,

@@ -27,7 +27,8 @@ export const coreEnv = {
   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
 
   // Remote Assets URL
-  REMOTE_ASSETS_URL: 'https://mobile.pokerbaazi.com/config',
+  REMOTE_ASSETS_URL: 'https://mobile.pokerbaazi.com/config/assets',
+  REMOTE_ASSETS_URL_STAGING: 'https://mobile.pokerbaazi.com/config/assets-staging',
 
   // Sentry configuration
   SENTRY_CONFIG: {
@@ -64,6 +65,7 @@ export const coreEnv = {
   APP_REMOTE_ASSETS_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     configFileName: 'app-assets-config.json',
+    stagingConfigFileName: 'app-assets-config-staging.json',
     timeout: 15000,
     assetsTimestampStorageKey: 'ASSETS_UPDATED_TIMESTAMP',
   },

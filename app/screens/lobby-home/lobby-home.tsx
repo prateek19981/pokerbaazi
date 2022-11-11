@@ -3,7 +3,7 @@ import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, ClevertapNativeDisplay } from '@components'
+import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -268,20 +268,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       />
     )
   }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
+
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         {
           <>
-
             {HeaderComponent}
-            {!Device.isRelease && <ClevertapNativeDisplay />}
             {HomeScreenComponent}
-
             {Device.isFull ? <PaymentFailedNudge /> : null}
-
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
-
           </>
         }
       </CustomImageBackground>
