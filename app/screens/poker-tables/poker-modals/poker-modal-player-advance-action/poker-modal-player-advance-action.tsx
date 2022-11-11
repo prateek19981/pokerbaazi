@@ -1,16 +1,16 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { View } from 'react-native'
 
-import { Button, CheckboxButtonGlow, CustomImage, CustomTouchableOpacity } from '@components'
+import { CheckboxButtonGlow, CustomImage, CustomPressable } from '@components'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '../../../../services/connector-sfs/constants'
-import { GAME_TYPES } from '@constants'
 import { AudioPlayer, images, SoundType } from '@utils'
 import { config } from '@config'
 import { Sentry } from '@services'
+import { ActionButton } from '../poker-modal-player-action/components'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -35,9 +35,7 @@ const NEW_SERVER_ADVANCE_OPTIONS = {
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
   const { table } = props
   const store = useStores()
-  const gameState = table?.c?.gameState || {}
-  const zoomButtonOpacity = useRef(new Animated.Value(0)).current
-  const opacity = useRef(new Animated.Value(0)).current
+  const gameState = table?.c?.gameState || {} as any
   const containerRef = useRef(null)
   const advanceOptions = useRef(table.newGameEngine ? NEW_SERVER_ADVANCE_OPTIONS : ADVANCE_OPTIONS).current
   const isVisible = useRef(false)
@@ -56,54 +54,33 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     }
   }, [table])
 
-  const hideAdvanceButton = useCallback(
-    (show: boolean) => {
-
-      if (isZoomButtonVisible.current !== show) {
-        isZoomButtonVisible.current = show
-        Animated.timing(zoomButtonOpacity, {
-          toValue: isZoomButtonVisible.current ? 1 : 0,
-          duration: 50,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          if (!isZoomButtonVisible.current) {
-            setZoomGameActions([])
-          }
-        })
+  const hideAdvanceButton = useCallback((show: boolean) => {
+    if (isZoomButtonVisible.current !== show) {
+      isZoomButtonVisible.current = show
+      if (!isZoomButtonVisible.current) {
+        setZoomGameActions([])
       }
-    },
-    [zoomButtonOpacity],
-  )
+    }
+  }, [])
 
   const hideZoomAction = useRef(() => { hideAdvanceButton(false) }).current
 
-  const start = useCallback(
-    (show: boolean) => {
-
-      if (isVisible.current !== show) {
-        isVisible.current = show
-        if (isVisible.current) {
-          containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
-        }
-        hideZoomAction()
-
-        Animated.timing(opacity, {
-          toValue: isVisible.current ? 1 : 0,
-          duration: 50,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          if (!isVisible.current) {
-            containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
-            setButtonsData([])
-            setSelectedKey(-1)
-          }
-        })
+  const start = useCallback((show: boolean) => {
+    if (isVisible.current !== show) {
+      isVisible.current = show
+      if (isVisible.current) {
+        containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
       }
-    },
-    [opacity],
-  )
+
+      hideZoomAction()
+
+      if (!isVisible.current) {
+        containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
+        setButtonsData([])
+        setSelectedKey(-1)
+      }
+    }
+  }, [])
 
   const advanceActionRequest = useCallback(action => {
     const requestedKey = action.key === selectedKey ? -1 : action.key
@@ -181,63 +158,51 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameActions, hideZoomAction }))
 
   const AoFAdvanceActionButtons = () => (
-    <Animated.View ref={containerRef} style={[styles.AofContainer, { opacity }]}>
-      <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofFoldPress}>
+    <View ref={containerRef} style={styles.AofContainer}>
+      <CustomPressable animated={false} style={styles.AofSubContainer} onPress={onAofFoldPress}>
         <CustomImage
           resizeMode={'contain'}
           source={selectedKey === advanceOptions.FOLD.key ? images['image_aof_fold_button_pressed'] : images['image_aof_fold_button']}
           style={[styles.ButtonCommonAof, styles.ButtonAofFold]}
         />
-      </CustomTouchableOpacity>
-      <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAofAllinPress}>
+      </CustomPressable>
+      <CustomPressable animated={false} style={styles.AofSubContainer} onPress={onAofAllinPress}>
         <CustomImage
           resizeMode={'contain'}
           source={selectedKey === advanceOptions.ALL_IN.key ? images['image_aof_allin_button_pressed'] : images['image_aof_allin_button']}
           style={[styles.ButtonCommonAof, styles.ButtonAofAllin]}
         />
-      </CustomTouchableOpacity>
-    </Animated.View>
+      </CustomPressable>
+    </View>
   )
+
+  const getCheckboxTitle = (title, amount) => {
+    const amountText = amount
+      ? ` ${store.PokerTables.getFormattedBalance(amount, gameState?.gameBigBlind, gameState?.isTourney)}`
+      : ''
+    return `${title}${amountText}`
+  }
 
   if (!buttonsData.length && !zoomGameActions?.includes(1)) return null
   if (table?.isTableAllInFold) {
     return <AoFAdvanceActionButtons />
   }
+
   return (
     <View ref={containerRef} style={styles.Container}>
-      <Animated.View style={[styles.ButtonContainer, { opacity }]}>
+      <View style={styles.ButtonContainer}>
         {zoomGameActions?.includes(1) ? (
-          <Button
-            title={`Fast Fold`}
-            containerStyle={styles.ButtonCommon}
-            buttonStyle={styles.ButtonFastFold}
-            titleStyle={styles.TableButtonTitle}
-            onPress={onFastFoldPress}
-          />
+          <ActionButton title={`Fast Fold`} onPress={onFastFoldPress} customStyle={styles.ButtonFastFold} />
         ) : null}
         {buttonsData.map((button) => (
           <CheckboxButtonGlow
             key={button.key}
             isChecked={button.key === selectedKey}
-            title={
-              button.title +
-              `${
-                button.amount
-                  ? ' ' +
-                    store.PokerTables.getFormattedBalance(
-                      button.amount,
-                      gameState?.gameBigBlind,
-                      gameState?.isTourney,
-                    )
-                  : ''
-              }`
-            }
-            onPress={() => {
-              advanceActionRequest(button)
-            }}
+            title={getCheckboxTitle(button.title, button.amount)}
+            onPress={() => advanceActionRequest(button)}
           />
         ))}
-      </Animated.View>
+      </View>
     </View>
   )
 }),

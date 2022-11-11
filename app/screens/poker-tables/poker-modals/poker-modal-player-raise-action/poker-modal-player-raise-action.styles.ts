@@ -32,12 +32,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  ButtonCommon: {
-    flex: 1,
-    marginEnd: 10,
-    borderRadius: 4
-  } as ViewStyle,
-
   RaiseContainer: {
     alignItems: 'center',
     position: 'absolute',
@@ -72,22 +66,13 @@ export const styles = StyleSheet.create({
   ButtonRaise: {
     backgroundColor: colors.palette.orange15,
     borderRadius: 4,
-  } as ViewStyle,
-
-  ButtonRaiseContainer: {
     flex: 0.915,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
-  ButtonRaiseCommon: {
-    backgroundColor: colors.palette.green4E,
-    borderRadius: 4,
-  } as ViewStyle,
-
-  ButtonRaiseCommonDisabled: {
-    display: 'none',
-  } as ViewStyle,
-
-  TableButtonTitle: {
+  RaiseButtonTitle: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 14,
@@ -106,25 +91,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AddButtonContainer: {
-    borderRadius: 0,
     borderTopStartRadius: 5,
   } as ViewStyle,
 
   SubtractButtonContainer: {
-    borderRadius: 0,
     borderBottomStartRadius: 5,
   } as ViewStyle,
-
-  SliderButton: {
-    borderRadius: 0,
-    backgroundColor: colors.palette.black1AD8,
-    width: 60,
-  } as ViewStyle,
-
-  SliderButtonText: {
-    fontSize: 30,
-    fontFamily: fonts.bold,
-  } as TextStyle,
 
   ModalContainer: {
     justifyContent: 'flex-end',

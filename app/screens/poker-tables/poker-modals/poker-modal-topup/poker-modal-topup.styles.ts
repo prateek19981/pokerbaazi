@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors, commonStyles, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
 
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   AddCashButton: {
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     borderRadius: 4,
     justifyContent: 'center',
@@ -125,13 +125,13 @@ export const styles = StyleSheet.create({
     width: 120,
   },
   TopUpButton: {
-    height: 54,
-    width: 340,
-    backgroundColor: colors.palette.green04,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+    ...{
+      backgroundColor: colors.palette.green04,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    ...commonStyles.BigButton
+  } as ViewStyle,
 
   CancelButton: {
     backgroundColor: colors.palette.redAE3,
@@ -141,7 +141,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 10,
     width: 150,
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green04,
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',

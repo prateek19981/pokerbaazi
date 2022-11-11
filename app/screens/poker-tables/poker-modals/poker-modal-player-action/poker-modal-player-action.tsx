@@ -1,7 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, View } from 'react-native'
-
-import { Button, CustomImage, CustomTouchableOpacity } from '@components'
+import { View } from 'react-native'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
@@ -12,13 +10,13 @@ import { AudioPlayer, images, SoundType } from '@utils'
 import { LOBBY_ID } from '@constants'
 import { config } from '@config'
 import { Sentry } from '@services'
+import { ActionButton, ActionButtonAof } from './components'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
     const { table, onRaisePress } = props
     const store = useStores()
     const gameState = table?.c?.gameState || {}
-    const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
     const actionsContainerRef = useRef<View>(null)
     const commonModalRef = useRef(null)
@@ -32,11 +30,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     const hide = useRef(() => {
       commonModalRef.current?.hide()
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: 0,
-        useNativeDriver: true
-      }).start()
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
     }).current
 
@@ -48,12 +41,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
         aofFoldButtonRef?.current?.setNativeProps({ source: images['image_aof_fold_button'] })
       }
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
-
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: 0,
-        useNativeDriver: true
-      }).start()
 
     }).current
 
@@ -124,24 +111,24 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const onPressOutFold = useRef(() => { onPressInOut("FOLD", false) }).current
 
     const AoFActionButtons = () => (
-      <Animated.View ref={actionsContainerRef} style={[styles.AofContainer, { opacity }]}>
-        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={onPressInFold} onPressOut={onPressOutFold}>
-          <CustomImage
-            ref={aofFoldButtonRef}
-            resizeMode={'contain'}
-            source={images['image_aof_fold_button']}
-            style={[styles.ButtonCommonAof, styles.ButtonAofFold]}
-          />
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={onPressInAllin} onPressOut={onPressOutAllin}>
-          <CustomImage
-            ref={aofAllinButtonRef}
-            resizeMode={'contain'}
-            source={images['image_aof_allin_button']}
-            style={[styles.ButtonCommonAof, styles.ButtonAofAllin]}
-          />
-        </CustomTouchableOpacity>
-      </Animated.View>
+      <View ref={actionsContainerRef} style={styles.AofContainer}>
+        <ActionButtonAof
+          customRef={aofFoldButtonRef}
+          onPress={onFoldPress}
+          onPressIn={onPressInFold}
+          onPressOut={onPressOutFold}
+          imageSource={images['image_aof_fold_button']}
+          customStyle={styles.ButtonAofFold}
+        />
+        <ActionButtonAof
+          customRef={aofAllinButtonRef}
+          onPress={onAllIn}
+          onPressIn={onPressInAllin}
+          onPressOut={onPressOutAllin}
+          imageSource={images['image_aof_allin_button']}
+          customStyle={styles.ButtonAofAllin}
+        />
+      </View>
     )
 
     if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
@@ -151,58 +138,23 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     return (
       <>
         <PokerModalCommon ref={commonModalRef} />
-        <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
+        <View ref={actionsContainerRef} style={styles.Container}>
           {actionData?.fold ? (
-            <Button
-              title={'Fold'}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonFold}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onFoldPress}
-            />
+            <ActionButton title={'Fold'} onPress={onFoldPress} customStyle={styles.ButtonFold} />
           ) : null}
           {actionData?.callAmount ? (
-            <Button
-              title={`Call ${store.PokerTables.getFormattedBalance(
-                actionData.callAmount,
-                gameState?.gameBigBlind,
-                gameState?.isTourney,
-              )}`}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onCallPress}
-            />
+            <ActionButton onPress={onCallPress} customStyle={styles.ButtonCall} title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState?.gameBigBlind, gameState?.isTourney)}`} />
           ) : null}
           {actionData?.check ? (
-            <Button
-              title={'Check'}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onCheckPress}
-            />
+            <ActionButton title={'Check'} onPress={onCheckPress} customStyle={styles.ButtonCall} />
           ) : null}
           {actionData?.allIn ? (
-            <Button
-              title={'All In'}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onAllIn}
-            />
+            <ActionButton title={'All In'} onPress={onAllIn} customStyle={styles.ButtonCall} />
           ) : null}
-
           {actionData?.raise ? (
-            <Button
-              title={'Raise'}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonRaise}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onRaisePress}
-            />
+            <ActionButton title={'Raise'} onPress={onRaisePress} customStyle={styles.ButtonRaise} />
           ) : null}
-        </Animated.View>
+        </View>
       </>
     )
   }),

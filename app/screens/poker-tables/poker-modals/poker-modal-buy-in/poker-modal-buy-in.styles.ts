@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors, commonStyles, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
 
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AddCashButton: {
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     borderRadius: 4,
     justifyContent: 'center',
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AddCashButtonError: {
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     alignSelf: 'flex-end',
     borderRadius: 4,
@@ -242,7 +242,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 10,
     width: 150,
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green04,
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
@@ -273,15 +273,15 @@ export const styles = StyleSheet.create({
   },
 
   BuyInButton: {
-    height: 54,
-    width: 340,
-    backgroundColor: colors.palette.green04,
-    borderRadius: 8,
-    alignItems: 'center',
-    alignSelf: 'center',
-    justifyContent: 'center',
-    marginTop: 20,
-    marginBottom: 15,
+    ...{
+      backgroundColor: colors.palette.green04,
+      alignItems: 'center',
+      alignSelf: 'center',
+      justifyContent: 'center',
+      marginTop: 20,
+      marginBottom: 15,
+    },
+    ...commonStyles.BigButton
   } as ViewStyle,
 
   ErrorButton: {

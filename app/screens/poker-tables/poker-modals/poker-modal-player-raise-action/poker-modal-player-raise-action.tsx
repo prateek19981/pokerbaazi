@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import { TouchableWithoutFeedback, View } from 'react-native'
 
-import { RangeSlider, Button, Input, CustomTouchableOpacity } from '@components'
+import { CustomPressable, CustomText, Input, RangeSlider } from '@components'
 import { AudioPlayer, SoundType } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -10,6 +10,7 @@ import { Logger } from '@services'
 
 import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
 import { styles } from './poker-modal-player-raise-action.styles'
+import { PresetButton, SliderButton } from './components'
 
 const ALL_IN_LABEL = `All-in`
 const POT_LABEL = `Pot`
@@ -207,30 +208,25 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       return presetLabels
     }
 
+    const PresetLabels = () => {
+      return getRaisePresetLabels().map(({ label, value, disabled }, index) => (
+        <PresetButton
+          key={label + index} title={label} disabled={disabled}
+          onPress={() => {
+            updateRaiseValue(value)
+            play('raiseBar').then(() => {})
+          }}
+        />
+      ))
+    }
+
     return (
       <View ref={raiseActionRef} style={styles.Container}>
-        <CustomTouchableOpacity onPress={onCloseModal} activeOpacity={1}>
+        <CustomPressable animated={false} onPress={onCloseModal}>
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
               <View style={styles.RaiseMultipleContainer}>
-                { getRaisePresetLabels().map(({ label, value, disabled }, index) => {
-                  return (
-                    <Button
-                      key={label + index}
-                      title={label}
-                      containerStyle={styles.ButtonCommon}
-                      buttonStyle={styles.ButtonRaiseCommon}
-                      titleStyle={styles.TableButtonTitle}
-                      onPress={() => {
-                        updateRaiseValue(value)
-                        play('raiseBar').then(() => {})
-                      }}
-                      disabled={disabled}
-                      disabledStyle={styles.ButtonRaiseCommonDisabled}
-                    />
-                  )
-                })
-                }
+                <PresetLabels />
               </View>
               <TouchableWithoutFeedback>
                 <View style={styles.RaiseContainer}>
@@ -269,37 +265,17 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                   </View>
                 </View>
               </TouchableWithoutFeedback>
-              <Button
-                title="Raise"
-                containerStyle={styles.ButtonRaiseContainer}
-                buttonStyle={styles.ButtonRaise}
-                titleStyle={styles.TableButtonTitle}
-                onPress={onRaiseRequest}
-              />
+              <CustomPressable animated={true} onPress={onRaiseRequest} style={styles.ButtonRaise}>
+                <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
+              </CustomPressable>
             </View>
             <View style={styles.SliderButtonContainer}>
-              <Button
-                activeOpacity={1}
-                TouchableComponent={TouchableOpacity}
-                title="+"
-                containerStyle={styles.AddButtonContainer}
-                buttonStyle={styles.SliderButton}
-                titleStyle={styles.SliderButtonText}
-                onPress={onSliderIncrease}
-              />
+              <SliderButton title={"+"} onPress={onSliderIncrease} customStyle={styles.AddButtonContainer} />
               <View style={styles.DividerContainer} />
-              <Button
-                activeOpacity={1}
-                TouchableComponent={TouchableOpacity}
-                title="-"
-                containerStyle={styles.SubtractButtonContainer}
-                buttonStyle={styles.SliderButton}
-                titleStyle={styles.SliderButtonText}
-                onPress={onSliderDecrease}
-              />
+              <SliderButton title={"-"} onPress={onSliderDecrease} customStyle={styles.SubtractButtonContainer} />
             </View>
           </View>
-        </CustomTouchableOpacity>
+        </CustomPressable>
       </View>
     )
   })

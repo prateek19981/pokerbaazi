@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { Device, convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
@@ -254,7 +254,7 @@ const PokerModalTopupComponent = memo(
         keyboardVerticalOffset={-100}
         enableSwipe={false}
       >
-        <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
+        <CustomPressable animated={false} style={styles.Container} onPress={() => { Keyboard.dismiss() }}>
           <View style={styles.Header}>
             <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
@@ -277,9 +277,9 @@ const PokerModalTopupComponent = memo(
               />
             </View>
             <View style={styles.AddCashContainer}>
-              <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
+              <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                 <CustomText style={styles.SmallText}>{Device.isFull ? 'ADD CASH' : 'CLAIM FREE CHIPS'}</CustomText>
-              </CustomTouchableOpacity>
+              </CustomPressable>
             </View>
           </View>
           <View ref={errorFalseRef}>
@@ -318,7 +318,8 @@ const PokerModalTopupComponent = memo(
               </View>
 
               <View style={styles.TopUpButtonContainer}>
-                <CustomTouchableOpacity
+                <CustomPressable
+                  animated={true}
                   style={styles.TopUpButton}
                   onPress={() => {
                     validateTopUpAmount()
@@ -326,7 +327,7 @@ const PokerModalTopupComponent = memo(
                   }
                 >
                   <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
-                </CustomTouchableOpacity>
+                </CustomPressable>
                 <CustomTextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
               </View>
             </View>
@@ -346,24 +347,24 @@ const PokerModalTopupComponent = memo(
               />
             </View>
             <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
-              <CustomTouchableOpacity style={[styles.TopUpButton, styles.ButtonWidth]} onPress={overrideTopUp}>
+              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth]} onPress={overrideTopUp}>
                 <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton]} onPress={() => closeModal()} >
+              </CustomPressable>
+              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton]} onPress={() => closeModal()} >
                 <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
-              </CustomTouchableOpacity>
+              </CustomPressable>
             </View>
             <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
-              <CustomTouchableOpacity style={styles.AddCashErrorButton} onPress={goToAddCash}>
+              <CustomPressable animated={true} style={styles.AddCashErrorButton} onPress={goToAddCash}>
                 <CustomText style={styles.TopUpButtonText}>ADD CASH</CustomText>
-              </CustomTouchableOpacity>
+              </CustomPressable>
             </View>
             <CustomTextInput ref={promoBalanceTextErrorCase} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null}/>
           </View>
           <View ref={loaderContainerRef} style={styles.LoaderContainer}>
             <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} />
           </View>
-        </CustomTouchableOpacity>
+        </CustomPressable>
       </SwipeModal>
     )
   })

@@ -2,7 +2,15 @@ import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, u
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CircularProgress, CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import {
+  CircularProgress,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  RangeSlider,
+  SwipeModal,
+} from '@components'
 import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -277,7 +285,7 @@ const PokerModalBuyInComponent = memo(
         keyboardVerticalOffset={-140}
         enableSwipe={false}
       >
-        <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+        <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <ActivityIndicator
             ref={loaderRef}
             style={styles.LoaderContainer}
@@ -308,11 +316,11 @@ const PokerModalBuyInComponent = memo(
                       underlineColorAndroid={null}
                     />
                   </View>
-                  <CustomTouchableOpacity style={styles.AddCashButton} onPress={onPressAddCashError}>
+                  <CustomPressable animated={true} style={styles.AddCashButton} onPress={onPressAddCashError}>
                     <CustomText style={styles.SmallText}>
                       {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
                     </CustomText>
-                  </CustomTouchableOpacity>
+                  </CustomPressable>
                 </View>
                 <View style={styles.H40}>
                   <CircularProgress
@@ -320,7 +328,7 @@ const PokerModalBuyInComponent = memo(
                     size={20}
                     width={2}
                     value={100}
-                    tintColor={colors.palette.blue06}
+                    tintColor={colors.palette.yellow42}
                     backgroundColor={colors.palette.black}
                   />
                   <CustomTextInput
@@ -353,7 +361,7 @@ const PokerModalBuyInComponent = memo(
                   horizontal={true}
                   type={'value'}
                   step={gameBigBlind || 1}
-                  handleSize={20}
+                  handleSize={24}
                   barWidth={10}
                   snapping={true}
                   activeColor={colors.palette.black27}
@@ -365,9 +373,9 @@ const PokerModalBuyInComponent = memo(
                   sliderMax={buyInData.maxBuyIn}
                 />
               </View>
-              <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
+              <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
-              </CustomTouchableOpacity>
+              </CustomPressable>
               <CustomTextInput
                 ref={promoBalanceText}
                 style={styles.PromoBalanceText}
@@ -397,11 +405,11 @@ const PokerModalBuyInComponent = memo(
             <View style={styles.ErrorButtonContainer}>
               <View ref={addCashButtonRef}>
                 <View style={styles.AddCashButtonContainer}>
-                  <CustomTouchableOpacity style={styles.AddCashErrorButton} onPress={onPressAddCash}>
+                  <CustomPressable animated={true} style={styles.AddCashErrorButton} onPress={onPressAddCash}>
                     <CustomText style={styles.AddCashButtonText}>
                       {!Device.isFull ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>
-                  </CustomTouchableOpacity>
+                  </CustomPressable>
                   {Device.isFull && (
                     <CustomTextInput
                       ref={promoBalanceTextErrorCase}
@@ -413,13 +421,13 @@ const PokerModalBuyInComponent = memo(
                 </View>
               </View>
               <View ref={closeButtonRef}>
-                <CustomTouchableOpacity style={styles.CloseErrorButton} onPress={hide}>
+                <CustomPressable animated={true} style={styles.CloseErrorButton} onPress={hide}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.close')}</CustomText>
-                </CustomTouchableOpacity>
+                </CustomPressable>
               </View>
             </View>
           </View>
-        </CustomTouchableOpacity>
+        </CustomPressable>
       </SwipeModal>
     )
   }),

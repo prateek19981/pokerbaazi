@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, Logger, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -186,7 +186,7 @@ const ZoomModalBuyInComponent = memo(
         loaderRef={modalLoaderRef}
         loaderContainerRef={modalLoaderContainerRef}
       >
-        <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+        <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
             <View style={styles.Nodge} />
             <View style={styles.TitleContainer}>
@@ -209,11 +209,11 @@ const ZoomModalBuyInComponent = memo(
                     underlineColorAndroid={null}
                   />
                 </View>
-                <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
+                <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                   <CustomText style={styles.SmallText}>
                     {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                   </CustomText>
-                </CustomTouchableOpacity>
+                </CustomPressable>
               </View>
               <View ref={errorFalseRef}>
                 <CustomText style={styles.BuyInText}>{translate('pokerTable.buyIn')}</CustomText>
@@ -260,12 +260,12 @@ const ZoomModalBuyInComponent = memo(
                     containerStyle={styles.SliderStyle}
                   />
                 </View>
-                <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
+                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
                   <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
                     <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>
                   </View>
-                </CustomTouchableOpacity>
+                </CustomPressable>
               </View>
               <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
                 <CustomTextInput
@@ -279,7 +279,7 @@ const ZoomModalBuyInComponent = memo(
               </View>
             </View>
           </View>
-        </CustomTouchableOpacity>
+        </CustomPressable>
       </SwipeModal>
     )
   }),
@@ -406,6 +406,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     try { // No need to join lobby again in case of join similar
 
       // FIXME - Join room request resolved value issue
+      // eslint-disable-next-line no-async-promise-executor
       const joinZoomLobby = new Promise(async resolve => {
         const backupJoinZoomLobby = setTimeout(_ => {
           resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress))

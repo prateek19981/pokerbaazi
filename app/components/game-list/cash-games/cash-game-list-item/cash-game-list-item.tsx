@@ -11,6 +11,7 @@ import { PulsatingDot } from '../../../pulsating-dot'
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+import { Layout, SlideInLeft, SlideInRight } from 'react-native-reanimated'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
@@ -193,6 +194,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   return (
       <CustomPressable
+        entering={SlideInRight}
+        exiting={SlideInLeft}
+        layout={Layout.springify()}
         unstable_pressDelay={150}
         animated={true}
         cardView={true}

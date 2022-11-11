@@ -16,6 +16,7 @@ export interface HomeCashGamesItemInterface {
   imageWidth?: number
   imageHeight?: number
   isActiveLeaderBoard?: boolean
+  gameType?:string
 }
 
 export interface ListItemProps {

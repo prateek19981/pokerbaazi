@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { colors, Icon } from '@theme'
 
-import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomPressable, CustomText } from '../custom-native-components'
 
 import { CheckboxButtonGlowProps } from './checkbox-button-glow.props'
 import { styles } from './checkbox-button-glow.styles'
@@ -37,12 +37,12 @@ const CheckButton = forwardRef((props: CheckboxButtonGlowProps, ref) => {
   useImperativeHandle(ref, () => ({ toggleCheck }))
 
   return (
-    <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress}>
+    <CustomPressable animated={true} style={[styles.Container, containerStyle]} onPress={onPress}>
       <View ref={checkContainerRef} style={[styles.CheckedButtonCommon, isChecked ? styles.CheckedButton : styles.UncheckedButton]}>
         <Icon ref={checkIconRef} name={'tick'} size={16} color={isChecked ? colors.palette.blue2F : colors.palette.grey57} />
         <CustomText style={[styles.ButtonLabel, titleStyle]} ellipsizeMode={'tail'}>{title}</CustomText>
       </View>
-    </CustomTouchableOpacity>
+    </CustomPressable>
   )
 })
 
