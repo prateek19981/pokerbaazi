@@ -1,8 +1,14 @@
 import React, { ForwardedRef, forwardRef, useRef } from 'react'
 import { Animated, GestureResponderEvent, Pressable, PressableProps } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { useTheme } from '@theme'
+import { commonStyles, useTheme } from '@theme'
 import { makeStyles } from './custom-pressable.styles'
+
+export enum ButtonType {
+  DEFAULT = 'default',
+  SMALL = 'small',
+  LARGE = 'large'
+}
 
 export interface CustomPressableProps extends PressableProps {
   debounceDelay?: number
@@ -16,6 +22,7 @@ export interface CustomPressableProps extends PressableProps {
   entering?: any
   exiting?: any
   layout?: any
+  buttonType?: ButtonType
 }
 
 const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable)
@@ -32,6 +39,7 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
     onPressIn,
     onPressOut,
     cardView = false,
+    buttonType = ButtonType.DEFAULT,
     ...rest
   } = props
 
@@ -75,6 +83,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     pressOutScale = 1,
     cardView = false,
     style,
+    buttonType = ButtonType.DEFAULT,
     ...rest
   } = props
 
@@ -91,6 +100,11 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     previousPressedTimestamp.current = buttonPressedTimestamp
   }
 
+  let customStyle = {}
+  if (buttonType === ButtonType.LARGE) {
+    customStyle = commonStyles.BigButton
+  }
+
   if (animated) {
     return (
       <ReanimatedCustomPressable
@@ -99,14 +113,22 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
         pressInDuration={pressInDuration}
         pressOutDuration={pressOutDuration}
         cardView={cardView}
-        style={[styles.Container, cardView && styles.ContainerWithShadow, style]}
+        style={[style, customStyle]}
+        ref={ref}
+        onPress={onPress && onPressDebounce}
+        buttonType={buttonType}
+        {...rest}
+      />
+    )
+  } else {
+    return (
+      <Pressable
+        style={[styles.Container, cardView && styles.ContainerWithShadow, style, customStyle]}
         ref={ref}
         onPress={onPress && onPressDebounce}
         {...rest}
       />
     )
-  } else {
-    return (<Pressable style={[styles.Container, cardView && styles.ContainerWithShadow, style]} ref={ref} onPress={onPress && onPressDebounce} {...rest}/>)
   }
 })
 

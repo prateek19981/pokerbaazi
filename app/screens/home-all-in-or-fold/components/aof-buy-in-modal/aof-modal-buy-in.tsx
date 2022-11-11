@@ -2,15 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CustomImage,
-  CustomImageBackground,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  IconHeader,
-  SwipeModal,
-} from '@components'
+import { ButtonType, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -115,7 +107,7 @@ const AOFModalBuyInComponent = memo(
 
     return (
       <SwipeModal
-        tag={'ZoomGameBuyIn'}
+        tag={'AofGameBuyIn'}
         ref={buyInRef}
         onBackdropPress={closeModal}
         // onModalHide={closeModal}
@@ -129,13 +121,14 @@ const AOFModalBuyInComponent = memo(
         enableSwipe={false}
         loaderRef={modalLoaderRef}
         loaderContainerRef={modalLoaderContainerRef}
+        backdropColor={colors.palette.black35}
       >
         <CustomImageBackground
           source={images['image_aof_buyin_bg']}
           resizeMode={'contain'}
           style={styles.ContainerImage}
         >
-        <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+        <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <View style={styles.Nodge} />
           <View style={styles.Header}>
             <View style={styles.TitleContainer}>
@@ -155,17 +148,17 @@ const AOFModalBuyInComponent = memo(
                   underlineColorAndroid={null}
                 />
               </View>
-              <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
+              <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                 <CustomText style={styles.SmallText}>
                   {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                 </CustomText>
-              </CustomTouchableOpacity>
+              </CustomPressable>
             </View>
           </View>
           <View style={styles.ContentContainer}>
               <View ref={errorFalseRef}>
-                <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
-                  <CustomText style={styles.BuyInButtonText}>Buy-in: ₹</CustomText>
+                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
+                  <CustomText style={styles.BuyInButtonText}>Buy-in For ₹</CustomText>
                   <CustomTextInput
                     ref={inputRef}
                     style={styles.BuyInInput}
@@ -175,11 +168,11 @@ const AOFModalBuyInComponent = memo(
                     underlineColorAndroid={null}
                     editable={false}
                   />
-                  <IconHeader icon={'header-back'} size={26} color={colors.palette.white} style={styles.IconBack} />
+                  {/* <IconHeader icon={'header-back'} size={26} color={colors.palette.white} style={styles.IconBack} /> */}
                   <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
                     <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>
                   </View>
-                </CustomTouchableOpacity>
+                </CustomPressable>
               </View>
               <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
                 <CustomTextInput
@@ -192,7 +185,7 @@ const AOFModalBuyInComponent = memo(
                 />
               </View>
             </View>
-        </CustomTouchableOpacity>
+        </CustomPressable>
         </CustomImageBackground>
       </SwipeModal>
     )

@@ -60,6 +60,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     backgroundColor: colors.screenBackgroundColorLow,
     paddingBottom: 30,
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Title: {
@@ -79,12 +81,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   Button: {
-    borderRadius: 5,
-    backgroundColor: colors.palette.blue04,
-    height: 50,
+    backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 30,
   } as ViewStyle,
 
   BalanceView: {

@@ -2,9 +2,9 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
+import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { Device, convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { GameVariants, SnackbarStatus } from '@constants'
@@ -320,6 +320,7 @@ const PokerModalTopupComponent = memo(
               <View style={styles.TopUpButtonContainer}>
                 <CustomPressable
                   animated={true}
+                  buttonType={ButtonType.LARGE}
                   style={styles.TopUpButton}
                   onPress={() => {
                     validateTopUpAmount()
@@ -347,10 +348,10 @@ const PokerModalTopupComponent = memo(
               />
             </View>
             <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
-              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth]} onPress={overrideTopUp}>
+              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth]} onPress={overrideTopUp} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
               </CustomPressable>
-              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton]} onPress={() => closeModal()} >
+              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton]} onPress={() => closeModal()} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
               </CustomPressable>
             </View>

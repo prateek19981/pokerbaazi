@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { commonStyles, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-table-view.config'
 
@@ -121,16 +121,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BuyInButton: {
-    ...{
-      flexDirection: 'row',
-      backgroundColor: colors.palette.green04,
-      alignItems: 'center',
-      alignSelf: 'center',
-      justifyContent: 'center',
-      marginTop: 20,
-      marginBottom: 15,
-    },
-    ...commonStyles.BigButton
+    flexDirection: 'row',
+    backgroundColor: colors.palette.green04,
+    alignItems: 'center',
+    alignSelf: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    marginBottom: 15,
   } as ViewStyle,
 
   BuyInButtonText: {

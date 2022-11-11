@@ -1,10 +1,10 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { CustomLottieView } from '@components'
-import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { styles } from './block-emoji.styles'
 import { animateTiming } from '../common/common'
-import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
+import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
 

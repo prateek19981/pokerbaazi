@@ -21,7 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AddCashButton: {
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     borderRadius: 8,
     justifyContent: 'center',
@@ -58,7 +58,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     flex: 1,
-    height: (MODAL_HEIGHT - 6) * 0.55,
+    height: (MODAL_HEIGHT - 6) * 0.45,
     backgroundColor: colors.palette.black75,
     justifyContent: 'center',
   } as ViewStyle,
@@ -67,7 +67,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: (MODAL_HEIGHT - 6) * 0.45,
+    height: (MODAL_HEIGHT - 6) * 0.55,
     paddingHorizontal: 16,
   } as ViewStyle,
 
@@ -121,10 +121,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BuyInButton: {
     flexDirection: 'row',
-    height: 50,
-    width: 180,
-    backgroundColor: colors.palette.green4E,
-    borderRadius: 10,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',
@@ -164,7 +161,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ModalContainer: {
-    backgroundColor: colors.palette.black50,
     justifyContent: 'flex-end',
     alignItems: 'center',
   } as ViewStyle,

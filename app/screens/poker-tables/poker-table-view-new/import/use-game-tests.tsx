@@ -10,6 +10,7 @@ import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-v
 import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, FloatingPoint } from './use-game-points'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { getPointCoordinates } from './use-game-points-native'
+import { LayoutType } from './use-game-points-layout'
 
 const styles = StyleSheet.create({
 
@@ -46,6 +47,12 @@ const styles = StyleSheet.create({
     marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.red,
     alignItems: 'center',
+  },
+
+  Perimeter: {
+    position: 'absolute',
+    height: 4,
+    width: 4,
   },
 
   PointLabel: {
@@ -119,6 +126,24 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
 
 }
 
+export const TestPerimeter = (props: { points, layoutType: LayoutType, color: string }) => {
+
+  return props.points.tableConfig[props.layoutType].points.map((point, index) => (
+    <Animated.View
+      key={`${index}`}
+      style={[
+        styles.Perimeter,
+        {
+          backgroundColor: props.color,
+          transform: [
+            { translateX: point.x },
+            { translateY: point.y }
+          ]
+        }]}
+    />
+  ))
+}
+
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableView | PokerTableViewNew) => {
 
   const seatId = useRef(0)
@@ -179,6 +204,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
         {/* <TestStaticPoints points={points.tableConfig['card'].points} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.status} color={'#FF0000'} /> */}
         {/* <TestMovingPoints points={points.dealers} color={'#FFFFFF'} /> */}
+        {/* <TestPerimeter points={points} layoutType={LayoutType.Status} color={'red'} /> */}
       </>
     )
   }, [])

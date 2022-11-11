@@ -1,5 +1,4 @@
-import { StyleSheet, TextStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 

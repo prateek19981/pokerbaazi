@@ -1,8 +1,8 @@
 import React, { memo, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomText } from '@components'
-import { COIN_TYPE, GameVariants, GameVariantColorPresets } from '@constants'
+import { CustomImage, CustomPressable, CustomText } from '@components'
+import { COIN_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 
@@ -10,7 +10,7 @@ import AofBg from './assets/aof-bg.svg'
 import AofDarkBg from './assets/aof-dark-bg.svg'
 
 import { AofListItemProps } from './aof-game-list-item.props'
-import { makeStyles, AOF_SVG_HEIGHT, AOF_SVG_WIDTH } from './aof-game-list-item.styles'
+import { AOF_SVG_HEIGHT, AOF_SVG_WIDTH, makeStyles } from './aof-game-list-item.styles'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -124,26 +124,23 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   ]
 
   return (
-    <View style={styles.Container}>
-      <CardView isTouchable={true} shadowRatio={0.1} onPress={onItemPress} onLongPress={onItemLongPress} style={styles.CardView}>
-        {!Device.isRelease ? <CustomText style={styles.TestLabel}>Config Id: {configId}</CustomText> : null}
-        { isDark
-          ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
-          : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
-        }
-        <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
-        <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
-        <View style={styles.Row}>
-          <View style={styles.ContentContainer}>
-            {dataItems.map((dataItem) => (
-              <DataItem key={dataItem.key} {...dataItem} styles={styles} />
-            ))}
-          </View>
+    <CustomPressable animated={true} style={[styles.Container, styles.CardView]} onPress={onItemPress} onLongPress={onItemLongPress}>
+      {!Device.isRelease ? <CustomText style={styles.TestLabel}>Config Id: {configId}</CustomText> : null}
+      { isDark
+        ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
+        : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
+      }
+      <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
+      <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
+      <View style={styles.Row}>
+        <View style={styles.ContentContainer}>
+          {dataItems.map((dataItem) => (
+            <DataItem key={dataItem.key} {...dataItem} styles={styles} />
+          ))}
         </View>
-      </CardView>
-
+      </View>
       <GameTypeBadge gameId={gameId} styles={styles} />
-    </View>
+    </CustomPressable>
   )
 }
 

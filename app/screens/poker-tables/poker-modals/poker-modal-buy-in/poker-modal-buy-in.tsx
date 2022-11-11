@@ -3,6 +3,7 @@ import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import {
+  ButtonType,
   CircularProgress,
   CustomImage,
   CustomPressable,
@@ -373,7 +374,7 @@ const PokerModalBuyInComponent = memo(
                   sliderMax={buyInData.maxBuyIn}
                 />
               </View>
-              <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
+              <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
               </CustomPressable>
               <CustomTextInput

@@ -1,7 +1,7 @@
-import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
+import { ButtonType, CustomImage, CustomPressable, CustomText, SwipeModal } from '@components'
 import {
   convertNumberToCommasKLC,
   images,
@@ -153,17 +153,19 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
             {showPromoBalanceText && (
               <CustomText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomText>
             )}
-            <CustomTouchableOpacity
+            <CustomPressable
+              animated={true}
               onPress={canRegisterOrUnregister ? register : hide}
               disabled={isLoading || buttonDisabled}
               style={styles.Button}
+              buttonType={ButtonType.LARGE}
             >
               {
                 !isLoading
                   ? <CustomText style={styles.ButtonText}>{buttonText}</CustomText>
                   : <ActivityIndicator color={'white'} />
               }
-            </CustomTouchableOpacity>
+            </CustomPressable>
           </View>
         </View>
       </View>

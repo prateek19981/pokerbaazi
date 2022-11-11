@@ -332,7 +332,7 @@
     "somethingWentWrong": "Something went wrong. Please try again",
     "noInternetAvailable": "Something went wrong. Please check your network connection and try again",
     "noGamesAvailable": "No tables match your filter criteria. Please change filters and try again",
-    "noAllinFoldAvailableHeading": "No All-in or Fold available",
+    "noAllinFoldAvailableHeading": "No games available",
     "noAllinFoldAvailableText": "Please change filters",
     "noPrivateTablesHeading": "You haven't created/joined any private table",
     "noPrivateTablesAvailable": "You can create your own private table and invite your friends to play with you",

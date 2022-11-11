@@ -30,7 +30,7 @@ import {
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
-const NUMBER_OF_SEATS = 6
+const NUMBER_OF_SEATS = 3
 const NUMBER_OF_CARDS = 6
 const PERIMETER_POINTS_COUNT = 100
 
@@ -1480,14 +1480,15 @@ export const NewTableAnimationStory = () => {
         <View style={styles.Buttons}>
           <ScrollView>
             <StatusUseCase/>
+            <DealerUseCase/>
+            <ChipsUseCase/>
+            <DealCardsUseCase/>
+            <OpenCardsUseCase/>
+            <WinnerUseCase/>
             <TimingUseCase/>
             <BankUseCase/>
-            <ChipsUseCase/>
             <StatusesUseCase/>
-            <DealCardsUseCase/>
             <PlayerUseCase/>
-            <WinnerUseCase/>
-            <OpenCardsUseCase/>
             <ResetUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerHandStrengthUseCase/>
@@ -1496,7 +1497,6 @@ export const NewTableAnimationStory = () => {
             <EmojiUseCase/>
             <ChatsBubbleUseCase/>
             <ThrowObjectUseCase/>
-            <DealerUseCase/>
           </ScrollView>
         </View>
       </View>
