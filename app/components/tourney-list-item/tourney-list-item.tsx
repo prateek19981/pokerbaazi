@@ -1,13 +1,21 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, getDate, getSuperScript, getTime, images, randomNumberGenerator, getDateDiffInMilliseconds, appendTextForSingular } from '@utils'
+import {
+  appendTextForSingular,
+  convertNumberToCommasKLC,
+  getDate,
+  getDateDiffInMilliseconds,
+  getSuperScript,
+  getTime,
+  images,
+  randomNumberGenerator,
+} from '@utils'
 import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomText } from '../custom-native-components'
-import { CardView } from '../card-view/card-view'
+import { CustomImage, CustomPressable, CustomText } from '../custom-native-components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
@@ -180,7 +188,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   }
 
   return (
-    <CardView style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
+    <CustomPressable animated={true} cardView={true} style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]} onPress={() => onPress(tourney)} unstable_pressDelay={150}>
       <View style={styles.CardTopContainer}>
         <View style={styles.CardTopLeftContainer}>
           <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
@@ -243,7 +251,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
           : null
       }
       {featured ? <FeaturedIcon styles={styles}/> : null}
-    </CardView>
+    </CustomPressable>
   )
 }
 

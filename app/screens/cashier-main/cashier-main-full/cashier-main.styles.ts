@@ -27,7 +27,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
-    paddingBottom: 20
+    paddingBottom: 20,
+    borderRadius: 12,
   } as ViewStyle,
 
   BonusCardView: {
@@ -36,7 +37,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     paddingBottom: 20,
-    marginVertical: 8
+    marginVertical: 8,
+    borderRadius: 12,
   } as ViewStyle,
 
   ContentText: {
@@ -99,6 +101,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
+    borderRadius: 12,
   },
 
   CardViewCommission: {
@@ -109,6 +112,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     alignItems: 'center',
+    borderRadius: 12,
   } as ViewStyle,
 
   CardViewContentContainer: {
@@ -284,14 +288,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Button: {
     flex: 2,
-    height: 40,
-    borderRadius: 4,
+    height: 46,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   LeftButton: {
-    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green04,
     marginRight: 10,
   },
 

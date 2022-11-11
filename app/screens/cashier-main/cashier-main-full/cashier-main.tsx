@@ -3,7 +3,7 @@ import { Animated, RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -338,13 +338,13 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           </View>
           <View style={styles.TableTopButtons}>
 
-            <CustomTouchableOpacity onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
+            <CustomPressable animated={true} onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
               <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
-            </CustomTouchableOpacity>
+            </CustomPressable>
 
-            <CustomTouchableOpacity onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
+            <CustomPressable animated={true} onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
               <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
-            </CustomTouchableOpacity>
+            </CustomPressable>
 
           </View>
 
@@ -517,7 +517,10 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
        {isLoading && !isRefreshing
          ? <Loader />
          : (
-           <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
+           <ScrollView
+             refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+             showsVerticalScrollIndicator={false}
+           >
              <CashBalanceSection/>
              <Animated.View style={ftdAnimatedStyle}>
                <FTDBonusTileView />

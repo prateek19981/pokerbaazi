@@ -5,8 +5,7 @@ import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { GameVariants } from '@constants'
 
-import { CardView } from '../../card-view'
-import { CustomImage, CustomText } from '../../custom-native-components'
+import { CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
 import { LinearGradientProgress } from '../../linear-gradient-progress'
 import { Tooltip } from '../../tooltip'
 import Presets from './sng-list-compact-item.presets'
@@ -69,7 +68,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
   }
 
   return (
-    <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
+    <CustomPressable style={styles.ShadowWrapper} cardView={true} animated={true} onPress={() => onPress(tourney)} unstable_pressDelay={150}>
       <View style={styles.UserInfoContainer}>
         <View style={styles.CenterSpacedRow}>
           <CustomText numberOfLines={1} style={styles.EntryTitle}>Prize Pool</CustomText>
@@ -135,7 +134,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
           <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId] : GameVariants[0]}</CustomText>
         </View>
       </View>
-    </CardView>
+    </CustomPressable>
   )
 }
 

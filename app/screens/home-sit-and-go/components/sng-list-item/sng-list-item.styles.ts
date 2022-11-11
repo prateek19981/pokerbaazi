@@ -22,8 +22,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Footer: {
-    backgroundColor: colors.screenBackgroundColorLow,
-    borderBottomLeftRadius: 6
+    backgroundColor: isDark ? colors.palette.black2EE6 : colors.palette.greyEDF,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
   } as ViewStyle,
 
   FooterInfoContainer: {
@@ -60,6 +61,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginVertical: 8,
     height: 127,
     backgroundColor: colors.cardViewBackgroundColor,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderRadius: 16,
   } as ViewStyle,
 
   ContentPadding: {
@@ -296,8 +300,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   RegistrationTextContainer: {
-    borderTopLeftRadius: 8,
-    borderBottomRightRadius: 6,
+    borderTopLeftRadius: 16,
+    borderBottomRightRadius: 16,
     paddingHorizontal: 10,
     paddingVertical: 4,
     width: 111,

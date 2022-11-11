@@ -1,10 +1,10 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomText, LinearGradientProgress, Tooltip } from '@components'
-import { Device, convertNumberToCommasKLC, images, getSplitDateTime } from '@utils'
+import { CustomImage, CustomPressable, CustomText, LinearGradientProgress, Tooltip } from '@components'
+import { convertNumberToCommasKLC, Device, getSplitDateTime, images } from '@utils'
 import { useTheme } from '@theme'
-import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets, GAME_ID, GameVariantColorPresets } from '@constants'
+import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
 import { SngListItemProps } from './sng-list-item.props'
 import { makeStyles } from './sng-list-item.styles'
@@ -78,7 +78,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   }
 
   return (
-    <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
+    <CustomPressable style={styles.ShadowWrapper} animated={true} cardView={true} onPress={() => onPress(tourney)} unstable_pressDelay={150}>
       {[GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId) && (
         <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
           <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
@@ -148,21 +148,6 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
               width: 190
             })}
           </View>
-          {/* <View style={[styles.IconRowWrapper, styles.Flex]}> */}
-          {/*  {toolTip(() => ( */}
-          {/*    <View style={styles.Row}> */}
-          {/*      <CustomImage */}
-          {/*        style={styles.PlayerIcon} */}
-          {/*        source={images['image_player']} */}
-          {/*      /> */}
-          {/*      <CustomText style={styles.FooterValueText}>{`${maxPlayers}-Max`}</CustomText> */}
-          {/*    </View> */}
-          {/*  ), { */}
-          {/*    text: `${maxPlayers} Maximum player per table`, */}
-          {/*    height: 40, */}
-          {/*    width: 170 */}
-          {/*  })} */}
-          {/* </View> */}
           <View style={[styles.IconRowWrapper, styles.Flex]}>
             {toolTip(() => {
               return (<View style={styles.Row}>
@@ -198,7 +183,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
           </View>
         </View>
       </View>
-    </CardView>
+    </CustomPressable>
   )
 }
 

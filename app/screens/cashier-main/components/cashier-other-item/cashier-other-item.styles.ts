@@ -11,7 +11,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     marginHorizontal: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: colors.cardViewBackgroundColor
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 12,
   } as ViewStyle,
 
   Row: {
@@ -61,7 +62,5 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     borderLeftWidth: 0,
     transform: [{ rotate: '-45deg' }],
   } as ViewStyle,
-
-  TimerText: { color: 'red' }
 
 })

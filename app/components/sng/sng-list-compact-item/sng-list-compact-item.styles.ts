@@ -23,7 +23,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Footer: {
     backgroundColor: isDark ? colors.palette.black11 : colors.palette.blue2SK,
-    borderBottomLeftRadius: 6,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
     height: 30,
     paddingHorizontal: 9
   } as ViewStyle,
@@ -63,6 +64,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 200,
     backgroundColor: colors.cardViewBackgroundColor,
     marginBottom: 16,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   ContentPadding: {
