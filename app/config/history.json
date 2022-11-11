@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-11T14:01:28.660Z",
+    "version": "2.2.474+staging-prod.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.474.apk"
+  },
+  {
     "time": "2022-11-10T10:36:56.520Z",
     "version": "2.2.473+staging-prod.soft",
     "changes": [
