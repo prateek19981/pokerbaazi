@@ -11,13 +11,10 @@ import { config } from '@config'
 import { colors, Icon } from '@theme'
 import { BlurView } from '@react-native-community/blur'
 
-const signUpVideo = require('./assets/guest-video.mp4')
-
 export interface GuestWelcomeProps { }
 
 export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   const navigation = useNavigation()
-  const videoRef = useRef(null)
   const isFocused = useIsFocused()
 
   const CustomBlurView = Device.isIOS ? BlurView : View
@@ -34,24 +31,25 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   }).current
 
   const BackgroundComponent = useCallback(() => {
-    return isFocused ? (
-      <Video
-        source={signUpVideo}
-        ref={videoRef}
-        style={styles.VideoStyle}
-        paused={false}
-        muted={true}
-        repeat={true}
-        resizeMode={'cover'}
-        controls={false}
-      />
-    ) : null
+    return isFocused
+      ? <>
+          <Video
+            source={require('./assets/guest-video.mp4')}
+            style={styles.VideoStyle}
+            paused={false}
+            muted={true}
+            repeat={true}
+            resizeMode={'cover'}
+            controls={false}
+          />
+          <View style={styles.VideoOverlay} />
+        </>
+      : null
   }, [isFocused])
 
   return (
     <View style={styles.Wrapper}>
       <BackgroundComponent />
-      <View style={styles.VideoOverlay} />
       <View style={styles.LogoContainer}>
         <View style={styles.MainLogo}>
           <CustomImage source={images['logo_pb']} style={styles.LogoImage} />
@@ -63,16 +61,10 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
         <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onStartPlaying}>
           <CustomText style={styles.NextText}>Start Playing Now</CustomText>
         </CustomTouchableOpacity>
-        <View style={styles.BottomActionContainer}>
-          <CustomTouchableOpacity style={styles.LeftActionContainer} onPress={goToContactUs}>
-            <CustomText style={[styles.ContactTextOne, styles.LeftAlign]}>{translate('auth.needHelp')}</CustomText>
-            <CustomText style={[styles.ContactTextTwo, styles.LeftAlign]}>{translate("auth.contactUs")}</CustomText>
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.RightActionContainer} onPress={() => navigation.navigate('GuestLoginCredentials')}>
-            <CustomText style={[styles.ContactTextOne, styles.RightAlign]}>{translate("auth.loginUsing")}</CustomText>
-            <CustomText style={[styles.ContactTextTwo, styles.RightAlign]}>{translate("auth.password")}</CustomText>
-          </CustomTouchableOpacity>
-        </View>
+        <CustomTouchableOpacity style={styles.BottomActionContainer} onPress={goToContactUs}>
+          <CustomText style={styles.ContactTextOne}>{translate('auth.needHelp')}</CustomText>
+          <CustomText style={styles.ContactTextTwo}>{translate("auth.contactUs")}</CustomText>
+        </CustomTouchableOpacity>
       </CustomBlurView>
     </View>
   )
