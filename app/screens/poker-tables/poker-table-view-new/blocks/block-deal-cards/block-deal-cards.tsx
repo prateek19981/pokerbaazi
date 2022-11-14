@@ -485,7 +485,9 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           )
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
           cardRef.setCard(card)
-          cardRef.setDeck(frontDeckType)
+          if (card && card !== 'CB') {
+            cardRef.setDeck(frontDeckType)
+          }
         })
 
         seat.visible.value = 1

@@ -26,6 +26,7 @@ import {
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra, BlockTimeExtraRef,
   BlockStatuses, BlocStatusesRef,
+  DeckType,
 } from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
@@ -451,6 +452,14 @@ export const NewTableAnimationStory = () => {
       await blocks.dealCards.current.dealCards(animation, user, 0, 'classic')
       await blocks.dealCards.current.openCards(animation, user, 0, 'classic')
     }
+    const updateCards = () => {
+      const types: DeckType[] = ['classic', 'bigFoot', 'fourColor', 'fullColor']
+
+      const frontDeckType = types[Math.round(Math.random() * (types.length - 1))]
+      const backDeckType = types[Math.round(Math.random() * (types.length - 1))]
+
+      blocks.dealCards.current.updateCards(frontDeckType, backDeckType)
+    }
     return (
       <UseCase text="Should play deal cards animation">
          <View style={styles.Column}>
@@ -525,7 +534,7 @@ export const NewTableAnimationStory = () => {
                   ...user,
                   cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
                 })),
-                0, 'classic'
+                0, 'bigFoot'
               )
             }}
             buttonStyle={styles.Button}
@@ -576,6 +585,15 @@ export const NewTableAnimationStory = () => {
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.removeCards(false, 3)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title={'updateCards'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={updateCards}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -1479,10 +1497,10 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <DealCardsUseCase/>
             <StatusUseCase/>
             <DealerUseCase/>
             <ChipsUseCase/>
-            <DealCardsUseCase/>
             <OpenCardsUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>
