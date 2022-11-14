@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-14T07:34:15.137Z",
+    "version": "2.2.476+staging-test.soft",
+    "changes": [
+      "Sign3 init fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.476.apk"
+  },
+  {
     "time": "2022-11-14T06:35:42.722Z",
     "version": "2.2.475+staging-test.hard",
     "changes": [
