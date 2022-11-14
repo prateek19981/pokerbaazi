@@ -35,9 +35,13 @@ export const styles = StyleSheet.create({
     height: TIMING_WIDTH * 1.77,
   },
 
-  SpinnerLottie: {
+  ContainerSpinnerLottie: {
     position: 'absolute',
-    top: -9 * Device.tableScale,
+    top: SPINNER_TOP_LEFT,
+    left: SPINNER_TOP_LEFT,
+  },
+
+  SpinnerLottie: {
     width: SPINNER_WIDTH_HEIGHT,
     height: SPINNER_WIDTH_HEIGHT,
   },

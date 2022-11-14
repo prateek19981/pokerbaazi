@@ -192,7 +192,15 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
         <Animated.View style={[styles.Overflow, cutoffStyle]}>
           <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textLabelProps} editable={false} underlineColorAndroid={null}/>
-          <CustomLottieView style={styles.SpinnerLottie} ref={lottieRef} source={undefined} loop={false} autoPlay={false} resizeMode={'contain'}/>
+          <CustomLottieView
+              style={styles.SpinnerLottie}
+              containerStyle={styles.ContainerSpinnerLottie}
+              ref={lottieRef}
+              source={undefined}
+              loop={false}
+              autoPlay={false}
+              resizeMode={'contain'}
+            />
         </Animated.View>
       </Animated.View>
     </>

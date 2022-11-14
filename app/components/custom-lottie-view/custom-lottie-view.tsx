@@ -131,7 +131,7 @@ class CustomLottieView extends React.PureComponent<CustomLottieViewProps> {
   }
 
   render() {
-    const { style, source, autoSize, ...rest } = this.props
+    const { style, source, autoSize, containerStyle, ...rest } = this.props
 
     const sourceName = typeof source === 'string' ? source : undefined
     const sourceJson = typeof source === 'object' && !source['uri'] ? JSON.stringify(source) : undefined
@@ -160,7 +160,7 @@ class CustomLottieView extends React.PureComponent<CustomLottieViewProps> {
       : undefined
 
     return (
-      <View style={[aspectRatioStyle, sizeStyle, style]}>
+      <View style={[aspectRatioStyle, sizeStyle, style, containerStyle]}>
         <NativeLottieView
           ref={this.refRoot}
           {...rest}

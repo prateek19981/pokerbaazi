@@ -41,6 +41,7 @@ export interface CustomLottieViewProps {
   duration?: number
   loop?: boolean
   style?: StyleProp<ViewStyle>
+  containerStyle?: StyleProp<ViewStyle>
   imageAssetsFolder?: string
   hardwareAccelerationAndroid?: boolean
   resizeMode?: "cover" | "contain" | "center"
