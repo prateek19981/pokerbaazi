@@ -5,20 +5,22 @@ import { Sentry } from '../sentry'
 const Sign3Module = NativeModules.Sign3Module
 
 export const Sign3 = {
+  initialized: false,
 
-  init: () => {
+  init() {
     try {
-      if (Device.isAndroid) {
+      if (Device.isAndroid && !this.initialized) {
         Sign3Module.initSign3()
+        this.initialized = true
       }
     } catch (err) {
       Sentry.log(`Sign3Module Error init: ${err}`)
     }
   },
 
-  updateUserSession: async (userId, sessionId) => {
+  async updateUserSession(userId, sessionId) {
     try {
-      if (Device.isAndroid) {
+      if (Device.isAndroid && this.initialized) {
         Sign3Module.updateOptions(userId.toString(), sessionId.toString())
       }
     } catch (err) {
@@ -26,9 +28,9 @@ export const Sign3 = {
     }
   },
 
-  getDeviceIntelligence: async () => {
+  async getDeviceIntelligence() {
     try {
-      if (Device.isAndroid) {
+      if (Device.isAndroid && this.initialized) {
         return await Sign3Module.fetchDeviceIntelligence()
       }
     } catch (err) {
