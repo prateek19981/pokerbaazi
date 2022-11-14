@@ -16,6 +16,7 @@ import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 import { makeStyles } from './home-tourney-details.styles'
 import { Footer } from './components/footer/footer'
+import { Loader } from './components/loader/loader'
 
 const customProps = {
   dropDownHeight: 112,
@@ -252,7 +253,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                   />
                 </>
                   )
-                : <LoadProgress />
+                : <Loader />
             : (
               <GenericErrorLottie
                 title={translate(`pokerTable.miniTourneyFailed`)}

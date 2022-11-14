@@ -1,15 +1,17 @@
 import { ImageStyle, StyleSheet } from 'react-native'
 import { Device } from '@utils'
+import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from '../navigator-styles'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   InitialLayout: {
     width: Device.screenWidth,
-    height: 100,
+    height: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
   },
 
   TabBarStyle: {
     backgroundColor: colors.tabBarBackgroundColor,
+    height: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
   },
 
   IndicatorStyle: {
@@ -23,19 +25,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   NavigatorIconStyle: {
-    height: 24,
+    height: 20,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   LargeIcon: {
     resizeMode: 'contain',
-    width: 24,
-    height: 24,
+    width: 20,
+    height: 20,
   } as ImageStyle,
 
   LargeIconTables: {
-    width: 30,
+    width: 22,
   } as ImageStyle,
 
 })
