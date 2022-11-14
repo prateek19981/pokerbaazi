@@ -6,7 +6,7 @@ import { countryCode, Device, validate } from '@utils'
 import { config } from '@config'
 import { useStores } from '@models'
 
-import { useActivateLegacyUserHook } from '../guest-activate-legacy-user/guest-activate-legacy-user-hook'
+import { useActivateLegacyUserHook } from '../guest-screens/guest-activate-legacy-user/guest-activate-legacy-user-hook'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 import { styles } from './poker-school-guest-activate-legacy-user.styles'

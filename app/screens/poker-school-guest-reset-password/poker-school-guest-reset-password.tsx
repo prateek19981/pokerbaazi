@@ -8,7 +8,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
 
-import { useResetPassword } from '../guest-reset-password/guest-reset-password-hook'
+import { useResetPassword } from '../guest-screens/guest-reset-password/guest-reset-password-hook'
 
 import { makeStyles } from './poker-school-guest-reset-password.styles'
 

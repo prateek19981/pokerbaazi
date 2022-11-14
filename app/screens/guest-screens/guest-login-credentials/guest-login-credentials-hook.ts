@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { addLoginEvent, FlowType, getSignInParams, isEmail, MfaType, Biometrics, SignInMethods } from '@utils'
-import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { ActivateLegacy } from '../../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 export const useLoginCredentials = () => {
   const [isLoading, setLoading] = useState<boolean>(false)

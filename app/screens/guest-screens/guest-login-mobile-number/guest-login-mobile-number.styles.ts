@@ -4,8 +4,8 @@ import { Device } from '@utils'
 
 const PADDING_TOP = 10
 const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
-const BORDER_RADIUS = 6
-const BUTTON_HEIGHT = 48
+const BORDER_RADIUS = 12
+const BUTTON_HEIGHT = 50
 
 export const styles = StyleSheet.create({
   BackgroundImageContainer: {
@@ -22,11 +22,19 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  ScreenHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    zIndex: 9999,
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
   StartButtonContainer: {
     marginTop: 18,
     borderRadius: BORDER_RADIUS,
     height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.green2E,
+    backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
@@ -51,6 +59,7 @@ export const styles = StyleSheet.create({
   NextText: {
     color: colors.palette.white,
     fontSize: 16,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   SubmitIcon: { width: 16, height: 16, marginRight: 10 },
@@ -153,7 +162,7 @@ export const styles = StyleSheet.create({
     minHeight: Device.isIOS ? 200 : 200,
     borderTopRightRadius: 40,
     borderTopLeftRadius: 40,
-    backgroundColor: colors.palette.white15,
+    backgroundColor: colors.palette.black2EE6,
     paddingHorizontal: 30,
     paddingTop: PADDING_TOP,
     paddingBottom: PADDING_BOTTOM,

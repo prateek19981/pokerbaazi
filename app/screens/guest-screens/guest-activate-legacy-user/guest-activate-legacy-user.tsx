@@ -7,7 +7,7 @@ import { config } from '@config'
 import { useStores } from '@models'
 
 import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
-import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
+import { ActivateLegacy } from '../../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 import { styles } from './guest-activate-legacy-user.styles'
 

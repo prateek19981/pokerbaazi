@@ -6,7 +6,7 @@ import { colors } from '@theme'
 import { images, validate } from '@utils'
 
 import { PasswordProgress } from './components/password-progress'
-import { useUpdateExpiredPassword } from '../guest-password-expired/guest-password-expired-hook'
+import { useUpdateExpiredPassword } from '../guest-screens/guest-password-expired/guest-password-expired-hook'
 
 import { styles } from './poker-school-guest-password-expired.styles'
 

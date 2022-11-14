@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { addRegisterEvent, countryCode, FlowType, getSignUpParams, MfaType, SignInMethods } from '@utils'
 import { useStores } from '@models'
 
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 export function useIsMounted() {
   const isMounted = useRef(false)

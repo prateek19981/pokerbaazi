@@ -7,7 +7,7 @@ import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
-import { useLoginCredentials } from '../guest-login-credentials/guest-login-credentials-hook'
+import { useLoginCredentials } from '../guest-screens/guest-login-credentials/guest-login-credentials-hook'
 
 import { makeStyles } from './poker-school-guest-login-credentials.styles'
 

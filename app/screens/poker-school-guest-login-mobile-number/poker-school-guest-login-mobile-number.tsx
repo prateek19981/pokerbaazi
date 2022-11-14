@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
 
-import { useLoginMobile } from '../guest-login-mobile-number/guest-login-mobile-number-hook'
+import { useLoginMobile } from '../guest-screens/guest-login-mobile-number/guest-login-mobile-number-hook'
 
 import { styles } from './poker-school-guest-login-mobile-number.styles'
 

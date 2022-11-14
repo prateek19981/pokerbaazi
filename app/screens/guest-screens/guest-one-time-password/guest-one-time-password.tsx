@@ -9,7 +9,7 @@ import { FlowType, images, MfaType, Device } from '@utils'
 import { useStores } from '@models'
 
 import { useGuestOTPHook } from './guest-one-time-password-hook'
-import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
+import { ActivateLegacyReponse } from '../../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 import { makeStyles } from './guest-one-time-password.styles'
 
