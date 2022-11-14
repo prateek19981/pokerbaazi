@@ -32,7 +32,7 @@ export const images = {
   'image_Intermediate_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/intermediate-bazigar.png')),
   'image_Expert_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/expert-bazigar.png')),
 
-  'image_welcome_background': getSource(require('../../screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
+  'image_welcome_background': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
   'signup_brand_logo': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/school-mobile-login.webp')),
 
   'logo_with_title': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-logo.png')),

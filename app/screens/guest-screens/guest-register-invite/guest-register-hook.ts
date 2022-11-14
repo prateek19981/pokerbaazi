@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { addRegisterEvent, countryCode, Device, FlowType, getSignUpParams, MfaType, SignInMethods } from '@utils'
 import { useStores } from '@models'
 
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 export function useIsMounted() {
   const isMounted = useRef(false)
@@ -71,7 +71,7 @@ export const useRegisterHook = () => {
   const submitSignUpDetails = async (phoneNumber, username, inviteCode, screenId) => {
     const signUpParams = await getSignUpParams(inviteCode)
     handleSignUpOtp({
-      'username': username,
+      username,
       'phno': { 'number': Number(phoneNumber), 'country_code': countryCode },
       'extras': { ...signUpParams },
     }, screenId)

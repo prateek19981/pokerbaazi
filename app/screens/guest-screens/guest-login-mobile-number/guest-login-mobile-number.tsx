@@ -2,7 +2,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, TruecallerAuth } from '@components'
+import {
+  AnimatedFastImage, CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity,
+  ScreenHeader, TruecallerAuth
+} from '@components'
 import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -185,6 +188,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <KeyboardAvoidingView style={styles.KeyboardContainer} behavior={Device.isIOS ? 'padding' : 'padding'}>
+        <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
             <AnimatedFastImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
@@ -233,10 +237,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                       {
                         isLoading
                           ? <ActivityIndicator color={colors.palette.white} />
-                          : <>
-                              <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
-                              <CustomText style={styles.NextText}>{translate("auth.startPlayingSecurely")}</CustomText>
-                            </>
+                          : <CustomText style={styles.NextText}>{translate("auth.startPlayingSecurely")}</CustomText>
                       }
                     </CustomTouchableOpacity>
 

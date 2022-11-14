@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { countryCode, FlowType, getMessage, MfaType } from '@utils'
-import { ActivateSendOtp } from '../../services/firebase-oauth/types/legacy-user/activate-send-otp'
-import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
-import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from '../../services/firebase-oauth/config'
+import { ActivateSendOtp } from '../../../services/firebase-oauth/types/legacy-user/activate-send-otp'
+import { ActivateLegacyReponse } from '../../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
+import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from '../../../services/firebase-oauth/config'
 
 export const useActivateLegacyUserHook = (creds) => {
   const [mobile, setMobile] = useState('')

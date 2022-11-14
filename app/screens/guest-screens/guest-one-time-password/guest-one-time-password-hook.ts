@@ -16,8 +16,8 @@ import {
   SignInMethods,
 } from '@utils'
 
-import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { MfaHelper } from '../../../services/firebase-oauth/types/others/mfa-helper'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 export function useIsMounted() {
   const isMounted = useRef(false)

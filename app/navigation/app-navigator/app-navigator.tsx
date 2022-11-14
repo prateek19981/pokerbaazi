@@ -37,7 +37,7 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 
-const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
+const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
 const lightBlurType = Device.isIOS ? "xlight" : "light"
@@ -595,6 +595,7 @@ const GuestStackNavigator = observer((props) => {
       {store.AuthStore.autoLogout && (
         <GuestStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
       )}
+      <GuestStack.Screen name='GuestWelcome' component={Screens.GuestWelcome} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
