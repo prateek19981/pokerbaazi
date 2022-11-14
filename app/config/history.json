@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-14T07:07:24.605Z",
+    "version": "2.2.478+staging-prod.hard",
+    "changes": [
+      "New Welcome Screen"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.478.apk"
+  },
+  {
     "time": "2022-11-11T12:21:22.749Z",
     "version": "2.2.477+staging-test.soft",
     "changes": [
