@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { BetterInput, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -90,6 +90,8 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     errorMsgForPassword.length && setErrorMsgForPassword('')
   }
 
+  const disabled = !emailUsername || !password || isLoading
+
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
       <ScreenHeader title={'Log In'} containerStyle={styles.ScreenHeaderContainer} />
@@ -136,19 +138,17 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
               <CustomText style={styles.ContactTextTwo}>RESET</CustomText>
             </CustomTouchableOpacity>
             <View style={styles.LoginButtonWrapperContainer}>
-              <Button
-                title="Log In Securely"
-                type="solid"
-                raised={true}
-                disabled={!emailUsername || !password || isLoading}
-                buttonStyle={styles.NextButtonContainer}
-                disabledStyle={styles.NextButtonContainerDisabled}
-                titleStyle={styles.NextText}
+              <CustomTouchableOpacity
+                style={[styles.NextButtonContainer, disabled && styles.NextButtonContainerDisabled]}
+                disabled={disabled}
                 onPress={onSubmit}
-                loading={isLoading}
-                disabledTitleStyle={styles.DisabledTitleStyle}
-                icon={ <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} /> }
-              />
+              >
+                {
+                  isLoading
+                    ? <ActivityIndicator color={colors.palette.white} />
+                    : <CustomText style={styles.NextText}>Log In Securely</CustomText>
+                }
+              </CustomTouchableOpacity>
             </View>
           </View>
           <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>

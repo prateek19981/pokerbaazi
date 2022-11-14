@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-const BORDER_RADIUS = 6
-const BUTTON_HEIGHT = 48
+const BORDER_RADIUS = 12
+const BUTTON_HEIGHT = 50
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
@@ -135,11 +135,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NextButtonContainer: {
-    borderRadius: 5,
-    height: 50,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
+    flexDirection: 'row',
   } as ViewStyle,
 
   NextButtonContainerDisabled: {

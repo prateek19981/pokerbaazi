@@ -2,9 +2,9 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
-const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
+const PADDING_BOTTOM = Device.insetBottom || 14
 const BORDER_RADIUS = 12
-const BUTTON_HEIGHT = 50
+const BUTTON_HEIGHT = 54
 const PADDING_HORIZONTAL = 16
 
 export const styles = StyleSheet.create({
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-    backgroundColor: colors.palette.black42
+    backgroundColor: colors.palette.black50
   } as ViewStyle,
 
   LogoContainer: {
@@ -94,41 +94,25 @@ export const styles = StyleSheet.create({
   },
 
   BottomActionContainer: {
-    marginTop: 30,
+    marginTop: 20,
     width: '100%',
     flexDirection: 'row',
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  LeftActionContainer: {
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    alignSelf: 'center',
-  } as ViewStyle,
-
-  RightActionContainer: {
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    alignSelf: 'center',
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ContactTextOne: {
     fontSize: 12,
+    lineHeight: 14,
     color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   ContactTextTwo: {
     fontSize: 15,
+    lineHeight: 16,
     color: colors.palette.white,
     fontFamily: fonts.medium,
-  } as TextStyle,
-
-  LeftAlign: {
-    textAlign: 'left',
-  } as TextStyle,
-
-  RightAlign: {
-    textAlign: 'right',
+    marginLeft: 6,
   } as TextStyle,
 })
