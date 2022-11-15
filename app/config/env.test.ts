@@ -119,7 +119,7 @@ export const coreEnv = {
   SFS_SERVER: {
     SFS_ADDRESS_QA: 'pokermainlobby.alphabetabox.com:443',
     SFS_ADDRESS_UAT: 'zoomain.alphabetabox.com:8080',
-    SFS_ADDRESS_VALUE: '3.6.194.29:8080',
+    SFS_ADDRESS_VALUE: 'pokermainlobby.alphabetabox.com:443',
     get address () { return this.SFS_ADDRESS_VALUE },
     set address (val) { this.SFS_ADDRESS_VALUE = val },
     useSSL: false,
