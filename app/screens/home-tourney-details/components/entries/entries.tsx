@@ -12,6 +12,7 @@ import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { images } from '@utils'
+import { Loader } from '../loader/loader'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -39,7 +40,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerEntriesList, tableList, lateRegAvailable, prizeList, remainingPlayers, status } = store.HomeTourneysDetails
+  const { playerEntriesList, tableList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading } = store.HomeTourneysDetails
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const currentUser = playerEntriesList?.find(item => item.userId === store.AuthStore.userId)
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
@@ -125,7 +126,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     return renderItem({ item: currentUser })
   }, [currentUser])
 
-  return (
+  return isLoading ? <Loader /> : (
     <View style={styles.Container}>
       <CustomFlashList
         data={playerEntriesList}

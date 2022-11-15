@@ -235,8 +235,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         <ScreenHeader title={tourney.tourneyName} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
         {
           success
-            ? !isLoading
-                ? (
+            ? (
                 <>
                   <View style={styles.NavigatorContainer}>
                     <HomeTourneyDetailsTopNavigator {...props}/>
@@ -252,8 +251,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                     isBonusChipsAllowed={isBonusChipsAllowed}
                   />
                 </>
-                  )
-                : <Loader />
+              )
             : (
               <GenericErrorLottie
                 title={translate(`pokerTable.miniTourneyFailed`)}

@@ -1,6 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
+export const ITEM_HEIGHT = 70
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
@@ -9,7 +11,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FlatListContentContainer: {
     paddingBottom: 20,
-    flexGrow: 1
   } as ViewStyle,
 
   ItemContainer: {
@@ -21,17 +22,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
-    marginBottom: 20,
+    marginBottom: 16,
     padding: 20,
-
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
+    height: ITEM_HEIGHT,
   } as ViewStyle,
 
   FirstItemOfRow: {

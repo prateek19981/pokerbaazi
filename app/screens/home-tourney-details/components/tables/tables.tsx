@@ -1,8 +1,16 @@
 import React, { useCallback } from 'react'
-import { FlatList, View, Alert } from 'react-native'
+import { Alert, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomImageBackground, CustomText, GenericErrorLottie, IconHighlightActiveTable } from '@components'
+import {
+  CardView,
+  CustomFlashList,
+  CustomImage,
+  CustomImageBackground,
+  CustomText,
+  GenericErrorLottie,
+  IconHighlightActiveTable,
+} from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -10,9 +18,8 @@ import { GameVariants, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
-import { makeStyles } from './tables.styles'
-
-const ITEM_HEIGHT = 59
+import { makeStyles, ITEM_HEIGHT } from './tables.styles'
+import { Loader } from '../loader/loader'
 
 export interface TablesScreenProps {
   tourney: TourneyType,
@@ -27,6 +34,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const { tourney, navigation } = props
   const HomeTourneysDetails = store.HomeTourneysDetails
   const tableList = HomeTourneysDetails.tableList
+  const isLoading = HomeTourneysDetails.isLoading
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const navigateToTableNavigator = (item?) => {
@@ -65,7 +73,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     }
   }, [tourney.tourneyId])
 
-  const renderItem = useCallback(item => {
+  const renderItem = useCallback(({ item }) => {
     const tableNumber = item.tableName?.split('#')[1] || 0
     const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
@@ -121,18 +129,13 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     )
   }
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
-  return (
+  return isLoading ? <Loader /> : (
     <View style={styles.Container}>
-      <FlatList
+      <CustomFlashList
         data={tableList?.slice() || []}
-        getItemLayout={getItemLayout}
         ListHeaderComponent={renderHeader}
-        renderItem={({ item }) => renderItem(item)}
-        keyExtractor={item => String(item.tableName)}
+        renderItem={renderItem}
+        estimatedItemSize={ITEM_HEIGHT}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={() => (
           <GenericErrorLottie

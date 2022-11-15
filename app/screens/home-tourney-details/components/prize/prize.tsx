@@ -13,6 +13,7 @@ import { ITEM_HEIGHT, ITEM_WIDTH, makeStyles } from './prize.styles'
 import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 import PrizeIcon from '../../../../components/common-assets/tournament-prize-icon.svg'
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
+import { Loader } from '../loader/loader'
 
 export interface PrizeScreenProps {
   tourney: TourneyType
@@ -63,7 +64,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { prizeList, prizeAmount, playerEntriesList } = store.HomeTourneysDetails
+  const { prizeList, prizeAmount, playerEntriesList, isLoading } = store.HomeTourneysDetails
   const currentUser = prizeList?.find(item => item.userId === store.AuthStore.userId)
 
   const onItemPress = useRef(item => {
@@ -194,16 +195,13 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
     )
   }
 
-  const keyExtractor = useRef((item, index) => String(item.rank) + index).current
-
-  return (
+  return isLoading ? <Loader /> : (
     <View style={styles.Container}>
       <CustomFlashList
         data={prizeList}
         ListHeaderComponent={() => <RenderHeader styles={styles} prizeAmount={prizeAmount} placesPaid={prizeList?.length || 0} />}
         estimatedItemSize={ITEM_HEIGHT}
         renderItem={renderItem}
-        keyExtractor={keyExtractor}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={() => (
           <View style={styles.EmptyList}>
@@ -211,7 +209,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
           </View>
         )}
       />
-      {currentUser && renderListFooter()}
+      {currentUser ? renderListFooter() : null}
     </View>
   )
 })
