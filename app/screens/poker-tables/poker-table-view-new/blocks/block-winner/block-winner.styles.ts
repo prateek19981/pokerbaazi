@@ -37,6 +37,7 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     position: 'absolute',
+    transform: [{ scale: 1 }],
   },
 
 })

@@ -142,7 +142,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false } = props
+  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
 
@@ -195,7 +195,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   return (
       <CustomPressable
         entering={SlideInRight}
-        exiting={SlideInLeft}
+        exiting={isRecentlyPlayed ? null : SlideInLeft}
         layout={Layout.springify()}
         unstable_pressDelay={150}
         animated={true}

@@ -27,4 +27,5 @@ export interface ListItemProps {
   isPlaceholder: boolean
   gameListType?: GAME_LIST_TYPE
   activeTableCount?: number
+  isRecentlyPlayed?: boolean
 }

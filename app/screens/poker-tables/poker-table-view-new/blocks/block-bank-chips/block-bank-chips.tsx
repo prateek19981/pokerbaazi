@@ -449,7 +449,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
     winChips: async (animate = true, chips = [], play) => {
 
-      const duration = DURATION.BANK_CHIPS_WIN / 2
+      const mergeDuration = DURATION.BANK_CHIPS_WIN_MERGE
+      const distributeDuration = DURATION.BANK_CHIPS_WIN_DISTRIBUTE
 
       await Promise.all(
         potChips.map(async (chip) => {
@@ -461,8 +462,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           await Promise.all([
             chip.setVisibility(1, false),
-            chip.setPosition(position, animate && { duration }),
-            chip.setVisibility(false, animate && { duration }, BlockBankChipVisibilityAnimationType.Move),
+            chip.setPosition(position, animate && { duration: mergeDuration }),
+            chip.setVisibility(false, animate && { duration: mergeDuration }, BlockBankChipVisibilityAnimationType.Move),
           ])
 
           chip.reset()
@@ -480,8 +481,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           point.points.spreadingTimeline,
         )
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: false, active: true }
-        await animateTiming(chip.timeline, 1, animate && { duration })
         play('chipDistribution')
+        await animateTiming(chip.timeline, 1, animate && { duration: distributeDuration })
         chip.timeline.value = 0
       }))
 
