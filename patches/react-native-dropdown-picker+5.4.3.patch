@@ -8,13 +8,13 @@ index 9beba11..037a1ca 100644
      extendableBadgeContainer?: boolean;
 +    ScrollComponent?: any;
    }
- 
+
    interface DropDownPickerSingleProps<T> {
 diff --git a/node_modules/react-native-dropdown-picker/src/components/Picker.js b/node_modules/react-native-dropdown-picker/src/components/Picker.js
-index 9bbacc7..8073a7b 100644
+index 0b06940..c7fcfaf 100644
 --- a/node_modules/react-native-dropdown-picker/src/components/Picker.js
 +++ b/node_modules/react-native-dropdown-picker/src/components/Picker.js
-@@ -159,8 +159,10 @@ function Picker({
+@@ -160,8 +160,10 @@ function Picker({
      testID,
      closeOnBackPressed = false,
      extendableBadgeContainer = false,
@@ -26,7 +26,7 @@ index 9bbacc7..8073a7b 100644
      const [necessaryItems, setNecessaryItems] = useState([]);
      const [searchText, setSearchText] = useState('');
      const [pickerHeight, setPickerHeight] = useState(0);
-@@ -1695,22 +1697,26 @@ function Picker({
+@@ -1698,22 +1700,26 @@ function Picker({
       * The dropdown flatlist component.
       * @returns {JSX.Element}
       */
@@ -68,7 +68,7 @@ index 9bbacc7..8073a7b 100644
          _items,
          _value,
          __renderListItem,
-@@ -1726,8 +1732,9 @@ function Picker({
+@@ -1729,8 +1735,9 @@ function Picker({
       * @returns {JSX.Element}
       */
      const DropDownScrollViewComponent = useMemo(() => {
@@ -79,7 +79,7 @@ index 9bbacc7..8073a7b 100644
                  {_items.map((item, index) => {
                      return (
                          <Fragment key={item[_itemKey]}>
-@@ -1737,7 +1744,7 @@ function Picker({
+@@ -1740,7 +1747,7 @@ function Picker({
                      );
                  })}
                  {_items.length === 0 && _ListEmptyComponent()}
@@ -87,4 +87,4 @@ index 9bbacc7..8073a7b 100644
 +            </FinalScrollView>
          );
      }, [__renderListItem, _itemKey, scrollViewProps, _ListEmptyComponent]);
- 
+
