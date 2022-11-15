@@ -3,7 +3,6 @@ import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { useTheme } from '@theme'
 import { useStores } from '@models'
 import {
   AppHaptics,
@@ -18,7 +17,7 @@ import {
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
-import { makeStyles } from './home-screen.styles'
+import { styles } from './home-screen.styles'
 import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
 import { CustomFlashList } from '../../custom-flash-list'
 
@@ -48,9 +47,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { ftdBonus } = store.UserStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
-
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
 
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)
