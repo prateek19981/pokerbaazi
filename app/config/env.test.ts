@@ -113,7 +113,7 @@ export const coreEnv = {
 
   POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv1-uat',
   POKER_NEW_GAME_BASE_URL_QA: 'https://nxtgenapiqa.alphabetabox.com/ngv1-ci',
-  POKER_NEW_GAME_BASE_URL_VALUE: 'https://nxtgenapiqa.alphabetabox.com/ngv1',
+  POKER_NEW_GAME_BASE_URL_VALUE: 'https://nxtgenapiqa.alphabetabox.com/ngv1-ci',
   get POKER_NEW_GAME_BASE_URL() { return this.POKER_NEW_GAME_BASE_URL_VALUE },
   set POKER_NEW_GAME_BASE_URL(val) { this.POKER_NEW_GAME_BASE_URL_VALUE = val },
 
@@ -123,7 +123,7 @@ export const coreEnv = {
     SFS_ADDRESS_VALUE: 'pokermainlobby.alphabetabox.com:443',
     get address () { return this.SFS_ADDRESS_VALUE },
     set address (val) { this.SFS_ADDRESS_VALUE = val },
-    useSSL: false,
+    useSSL: true,
     zone: 'PokerGame'
   },
 
