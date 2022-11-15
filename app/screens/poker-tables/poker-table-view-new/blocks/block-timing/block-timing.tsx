@@ -1,5 +1,5 @@
 import React, { ComponentClass, ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
-import Animated, { Easing, interpolate, runOnJS, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
@@ -71,31 +71,6 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       ],
       opacity: visibility.value
     }
-  })
-
-  const spinnerStyle = useAnimatedStyle(() => {
-
-    const currentTime = Math.floor(Math.max(0, spinning.value) / 1000)
-
-    if (spinningText.value !== currentTime) {
-      if (currentTime === 0) finishing.value = 1
-      spinningText.value = currentTime
-      runOnJS(updateCallback)(currentTime)
-    }
-
-    const spinningAngle = 180 + interpolate(
-      spinning.value % 1000,
-      [-250, 0, 1000],
-      [90, 0, -360],
-      'clamp'
-    )
-
-    return {
-      transform: [
-        { rotateZ: `${spinningAngle}deg` }
-      ]
-    }
-
   })
 
   const cutoffStyle = useAnimatedStyle(() => ({
