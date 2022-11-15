@@ -1,9 +1,9 @@
 import React, { FunctionComponent, memo, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { View } from 'react-native'
 
 import { useTheme } from '@theme'
 
-import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomPressable, CustomText } from '../../custom-native-components'
 import { LangToggle } from '../../lang-toggle'
 
 import SectionRedirection from '../../common-assets/section-redirection.svg'
@@ -20,9 +20,6 @@ export interface HomeScreenSectionHeaderProps {
   navigateTo: FunctionType
 }
 
-const TimingInConfig = { duration: 100 }
-const TimingOutConfig = { duration: 300 }
-
 const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeaderProps> = (props) => {
   const {
     section,
@@ -37,8 +34,6 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedButtonScale = useRef(new Animated.Value(1)).current
-
   const customHeaderMainTitleStyle = section.mainTitleStyle
     ? { ...customMainTitleStyle, ...section.mainTitleStyle }
     : customMainTitleStyle
@@ -51,26 +46,6 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
 
   const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }).current
 
-  const onPressIn = useRef(() => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 0.95,
-      useNativeDriver: true,
-      duration: TimingInConfig.duration,
-    }).start()
-  }).current
-
-  const onPressOut = useRef(() => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 1,
-      useNativeDriver: true,
-      duration: TimingOutConfig.duration,
-    }).start()
-  }).current
-
-  const animatedScaleStyle = {
-    transform: [{ scale: animatedButtonScale }],
-  }
-
   return (
     <>
       <View style={styles.SectionHeader}>
@@ -79,14 +54,12 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
           {!(section.subTitle === '') && <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>}
         </View>
         {section.sectionRedirection?.redirectionAvailable ? (
-          <CustomTouchableOpacity
-            onPressIn={onPressIn}
-            onPressOut={onPressOut}
+          <CustomPressable
+            animated={true}
             onPress={onItemPress}
           >
-            <Animated.View
+            <View
               style={[
-                animatedScaleStyle,
                 styles.SectionHeaderRedirectionContainer,
                 section.sectionRedirection.redirectionContainerStyle
                   ? section.sectionRedirection.redirectionContainerStyle
@@ -109,8 +82,8 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
                 fill={customRedirectionIconStyle?.fill || '#000'}
                 width={customRedirectionIconStyle?.width || 20}
               />
-            </Animated.View>
-          </CustomTouchableOpacity>
+            </View>
+          </CustomPressable>
         ) : section.key === 'LEARN_VIDEOS' ? (
           <LangToggle />
         ) : null}

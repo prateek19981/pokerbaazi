@@ -1,10 +1,21 @@
-import React, { useCallback, useEffect, useState, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
+import {
+  BetterInput,
+  ButtonType,
+  CardView,
+  CustomHorizontalList,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTouchableOpacity,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { SNACKBAR_STATUS } from '@constants'
@@ -185,9 +196,9 @@ const AddCashCardView = observer(({ amount }: any) => {
         })}
       </View>
 
-      <CustomTouchableOpacity style={styles.AddCashButton} onPress={onAddCash}>
+      <CustomPressable animated={true} style={styles.AddCashButton} onPress={onAddCash}>
         <CustomText style={styles.AddCashText}>ADD CASH</CustomText>
-      </CustomTouchableOpacity>
+      </CustomPressable>
 
       <CustomText style={styles.DescriptiveText}>
         By clicking on Add Cash you agree that you are 18+ years of age, will play responsibly and abide by PokerBaazi’s

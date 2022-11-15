@@ -1,5 +1,6 @@
 import React, { Ref } from 'react'
 import { RefreshControlProps, ViewStyle, StyleProp } from 'react-native'
+import { FlashList } from '@shopify/flash-list'
 
 export interface CustomFlashListRef {
   show?: () => void
@@ -7,6 +8,7 @@ export interface CustomFlashListRef {
 }
 export interface CustomFlashListProps {
   ref?: Ref<CustomFlashListRef>
+  forwardedRef?: Ref<FlashList<any>>
 
   isLoading?: boolean
 
@@ -47,5 +49,8 @@ export interface CustomFlashListProps {
   onLoad?: (info: { elapsedTimeInMs: number }) => void;
   style?: StyleProp<ViewStyle> | undefined;
   ListHeaderComponentStyle?: StyleProp<ViewStyle> | undefined;
+  onScroll?: any
+  showsVerticalScrollIndicator?: boolean
+  showsHorizontalScrollIndicator?: boolean
 
 }

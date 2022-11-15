@@ -3,6 +3,7 @@ import { Animated, GestureResponderEvent, Pressable, PressableProps } from 'reac
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { commonStyles, useTheme } from '@theme'
 import { makeStyles } from './custom-pressable.styles'
+import { config } from '@config'
 
 export enum ButtonType {
   DEFAULT = 'default',
@@ -10,10 +11,17 @@ export enum ButtonType {
   LARGE = 'large'
 }
 
+export enum AnimationType {
+  PRESS = 'press',
+  OPACITY = 'opacity',
+}
+
 export interface CustomPressableProps extends PressableProps {
   debounceDelay?: number
   style?:any
   animated?: boolean
+  animationType?: AnimationType
+  activeOpacity?: number
   pressInDuration?: number
   pressOutDuration?: number
   pressInScale?: number
@@ -40,6 +48,8 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
     onPressOut,
     cardView = false,
     buttonType = ButtonType.DEFAULT,
+    animationType = AnimationType.PRESS,
+    activeOpacity = config.BUTTON_ACTIVE_OPACITY,
     ...rest
   } = props
 
@@ -51,12 +61,25 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
 
   const animatedButtonScale = useSharedValue(1)
 
-  const onCustomPressIn = useRef(() => { animatedButtonScale.value = withTiming(pressInScale, TimingInConfig) }).current
-  const onCustomPressOut = useRef(() => { animatedButtonScale.value = withTiming(pressOutScale, TimingOutConfig) }).current
+  const onCustomPressIn = useRef(() => {
+    animatedButtonScale.value =
+      animationType === AnimationType.OPACITY
+        ? activeOpacity
+        : withTiming(pressInScale, TimingInConfig)
+  }).current
+  const onCustomPressOut = useRef(() => {
+    animatedButtonScale.value =
+      animationType === AnimationType.OPACITY
+        ? 1
+        : animatedButtonScale.value = withTiming(pressOutScale, TimingOutConfig)
+  }).current
 
   const animatedScaleStyle = useAnimatedStyle(() => {
-    const scale = animatedButtonScale.value
-    return { transform: [{ scale }] }
+    if (animationType === AnimationType.OPACITY) {
+      return { opacity: animatedButtonScale.value }
+    } else {
+      return { transform: [{ scale: animatedButtonScale.value }] }
+    }
   })
 
   return (
@@ -76,7 +99,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
   const {
     onPress,
     debounceDelay = 500,
-    animated = false,
+    animated = true,
     pressInDuration = 200,
     pressOutDuration = 200,
     pressInScale = 0.92,
@@ -84,6 +107,8 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     cardView = false,
     style,
     buttonType = ButtonType.DEFAULT,
+    animationType = AnimationType.PRESS,
+    activeOpacity = config.BUTTON_ACTIVE_OPACITY,
     ...rest
   } = props
 
@@ -117,6 +142,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
         ref={ref}
         onPress={onPress && onPressDebounce}
         buttonType={buttonType}
+        animationType={animationType}
         {...rest}
       />
     )

@@ -9,6 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     marginTop: 8,
+    borderRadius: 16,
   } as ViewStyle,
 
   GameTypeBadge: {
