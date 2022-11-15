@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-15T09:09:19.863Z",
+    "version": "2.2.483+staging-test.hard",
+    "changes": [
+      "Build for Tock release testing"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.483.apk"
+  },
+  {
     "time": "2022-11-15T08:12:58.950Z",
     "version": "2.2.482+staging-test.soft",
     "changes": [
