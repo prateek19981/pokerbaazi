@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+import { ITEM_WIDTH } from '../prize/prize.styles'
 
 export const ITEM_HEIGHT = 62
 
@@ -142,16 +143,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ListFooterContainer: {
     position: 'absolute',
-    bottom: 10,
-    paddingHorizontal: 20,
+    bottom: 0,
+    marginHorizontal: 20,
     right: 0,
     left: 0,
+    borderRadius: 12,
+    height: ITEM_HEIGHT,
+    width: ITEM_WIDTH,
+    paddingVertical: 0,
+    paddingHorizontal: 0,
   } as ViewStyle,
 
   LinearGradientContainer: {
     position: 'absolute',
     top: 0,
-    left: 20,
     right: 0,
     bottom: 0,
     width: Device.screenWidth - 40,
@@ -159,7 +164,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     borderRadius: 12,
     paddingVertical: 20,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   LinearGradientText: {

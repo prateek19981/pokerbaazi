@@ -3,10 +3,10 @@ import { Alert, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CardView,
   CustomFlashList,
   CustomImage,
   CustomImageBackground,
+  CustomPressable,
   CustomText,
   GenericErrorLottie,
   IconHighlightActiveTable,
@@ -18,7 +18,7 @@ import { GameVariants, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
-import { makeStyles, ITEM_HEIGHT } from './tables.styles'
+import { ITEM_HEIGHT, makeStyles } from './tables.styles'
 import { Loader } from '../loader/loader'
 
 export interface TablesScreenProps {
@@ -79,11 +79,14 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
     const isEmptyTable = item.status === 0
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
-    const opacity = isEmptyTable ? 0.4 : 1
+    const opacity = isEmptyTable ? 0.5 : 1
 
     return (
       <View style={styles.ItemContainer}>
-        <CardView isTouchable={!isEmptyTable}
+        <CustomPressable
+          disabled={isEmptyTable}
+          animated={true}
+          cardView={true}
           style={[styles.ItemContentContainer, { opacity }]}
           onPress={() => onTablePress(item)}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
@@ -102,7 +105,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
               {minStake}/{maxStake}
             </CustomText>
           </View>
-        </CardView>
+        </CustomPressable>
       </View>
     )
   }, [])

@@ -1,10 +1,10 @@
 import React, { useRef } from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, IconHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText, IconHeader } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, fixedToDecimal, images } from '@utils'
 import { colors, Icon, useTheme } from '@theme'
-import { makeStyles, ITEM_HEIGHT } from './entries-row.styles'
+import { ITEM_HEIGHT, makeStyles } from './entries-row.styles'
 import { ITEM_WIDTH } from '../prize/prize.styles'
 import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 
@@ -154,7 +154,9 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
 
   if (isCurrentUser) {
     return (
-      <CustomTouchableOpacity
+      <CustomPressable
+        animated={true}
+        cardView={true}
         style={styles.ListFooterContainer}
         onLongPress={showTableIcon ? onTablePress : onRowPress}
         onPress={onRowPress}
@@ -166,10 +168,10 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
               <CustomSvg.Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
             </CustomSvg.LinearGradient>
           </CustomSvg.Defs>
-          <CustomSvg.Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
+           <CustomSvg.Rect rx={12} ry={12} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
         </CustomSvg.Svg>
         <View style={styles.LinearGradientContainer}>
-          <RowContent
+           <RowContent
             styles={styles}
             isCurrentUser={isCurrentUser}
             showTableIcon={showTableIcon}
@@ -180,15 +182,16 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
             walletAmount={item.walletAmount || 0}
             rank={item.rank || ''}
             userName={item.userName || ''}
-          />
+           />
         </View>
-      </CustomTouchableOpacity>
+      </CustomPressable>
     )
   }
 
   return (
-    <CardView
-      isTouchable={!!item.userId}
+    <CustomPressable
+      animated={true}
+      cardView={true}
       style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout]}
       onLongPress={showTableIcon ? onTablePress : onRowPress}
       onPress={onRowPress}
@@ -206,6 +209,6 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
         userName={item.userName || ''}
       />
       {!showTableIcon ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
-    </CardView>
+    </CustomPressable>
   )
 }

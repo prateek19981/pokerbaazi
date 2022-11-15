@@ -3,7 +3,7 @@ import { Alert, InteractionManager, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { images } from '@utils'
@@ -16,7 +16,6 @@ import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 import { makeStyles } from './home-tourney-details.styles'
 import { Footer } from './components/footer/footer'
-import { Loader } from './components/loader/loader'
 
 const customProps = {
   dropDownHeight: 112,
@@ -48,7 +47,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const {
     tourneyStatus,
     buyIn,
-    isLoading,
     isUserRegistered,
     description,
     satelliteTourneyCount,
@@ -118,7 +116,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         lobbyId: table.lobbyId,
         serverUrl: table.serverUrl,
         gameId: table.gameId,
-        gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : ''
+        gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
+        numberOfSeats: table.numberOfSeats
       }],
       disableAnimation: true
     })
