@@ -95,6 +95,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       key={'player-percentage'}
       animatedProps={percentageProps}
       style={[styles.Percentage, percentageStyle]}
+      pointerEvents={'none'}
     />
   )
 })
@@ -669,7 +670,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       />
     ])
 
-    return (<Animated.View key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
+    return (<Animated.View pointerEvents={'box-none'} key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
   })
 
   return (<>{components}</>)
