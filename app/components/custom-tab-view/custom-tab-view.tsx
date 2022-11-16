@@ -77,10 +77,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   const setActiveTabIndex = useRef((index, animated = true) => {
 
-    tabPositionData.activeIndex = index
-    activeIndex.value = index
-
     if (index !== tabPositionData.activeIndex) {
+      tabPositionData.activeIndex = index
+      activeIndex.value = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
     if (!gestureActive.value && tabPositionData.isCircularRequired) {
