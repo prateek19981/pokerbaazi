@@ -377,4 +377,6 @@ export interface PokerTableState {
   isAllInFold: boolean
 
   removeChips: boolean
+
+  isTutorial: boolean
 }

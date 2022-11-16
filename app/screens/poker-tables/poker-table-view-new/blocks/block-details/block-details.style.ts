@@ -24,4 +24,10 @@ export const styles = StyleSheet.create({
     opacity: 0.35
   } as TextStyle,
 
+  YourSeatImage: {
+    position: 'relative',
+    height: Device.screenWidth / 3.5,
+    width: Device.screenWidth / 3.5,
+    top: 70 * Device.tableScale
+  }
 })

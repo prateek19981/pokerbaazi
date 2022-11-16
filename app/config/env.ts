@@ -80,6 +80,7 @@ export default {
   ENABLED_MODALS: {
     // Table Specific Modals
     userActionMain: enableViewModals && true,
+    userTutorialAction: enableViewModals && true,
     userActionRaise: enableViewModals && true,
     userActionAdvance: enableViewModals && true,
     userPostBlinds: enableViewModals && true,
@@ -99,6 +100,9 @@ export default {
     handId: enableViewModals && true,
     removeChips: enableViewModals && true,
     activeTableLogs: enableViewModals && true,
+    narratorText: enableViewModals && true,
+    reviewHandRanking: enableViewModals && true,
+    closeTutorial: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,

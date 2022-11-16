@@ -43,4 +43,5 @@ export const avatars: AvatarMap = {
   '29': images['image_avatar_29'],
   '30': images['image_avatar_30'],
   '31': images['image_avatar_31'],
+  '32': images['image_avatar_32'],
 }

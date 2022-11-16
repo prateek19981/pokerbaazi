@@ -18,6 +18,7 @@ import { DebugItems } from './components/debug-items'
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
+import { LOBBY_ID } from '@constants'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -39,6 +40,28 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   const closeDrawer = useRef(() => {
     navigation.dispatch(DrawerActions.closeDrawer())
+  }).current
+
+  const openTutorial = useRef(() => {
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [
+        {
+          id: 'Tutorial',
+          roomId: 'Tutorial',
+          serverAddress: '',
+          lobbyId: LOBBY_ID.TUTORIAL,
+          gameId: 1,
+          uniquePlayerId: 100,
+          zoomConfigId: 1,
+          numberOfSeats: 3,
+          isSitOutDummyTable: false,
+          isDummy: true,
+          showTutorial: true,
+        },
+      ],
+      disableAnimation: true,
+    })
+    closeDrawer()
   }).current
 
   const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
@@ -231,6 +254,12 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
           <CustomText style={styles.MenuItemText}>Logout</CustomText>
         </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.Button} onPress={openTutorial}>
+          <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
+          <CustomText style={styles.MenuItemText}>Open Interactive Tutorial</CustomText>
+        </CustomTouchableOpacity>
+
       </ScrollView>
 
       <SocialMediaIcons/>

@@ -187,6 +187,9 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   // }
 
   const cachedButtons = useMemo(() => {
+    if (table?.isTutorial) {
+      return <></>
+    }
     return (
       <>
         <View style={styles.TestContainer}>

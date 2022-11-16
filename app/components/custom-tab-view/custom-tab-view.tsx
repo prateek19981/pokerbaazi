@@ -5,6 +5,8 @@ import Animated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useDeriv
 import { Device } from '@utils'
 
 import { styles } from './custom-tab-view.styles'
+import { useStores } from '@models'
+import { LOBBY_ID } from '@constants'
 
 const width = Device.screenWidth
 
@@ -65,6 +67,8 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const circularRequired = useSharedValue(false)
 
   const position = useDerivedValue(() => scrollX.value / width)
+
+  const store = useStores()
 
   const tabPositionData = useRef({
     activeIndex: 0,
@@ -173,13 +177,17 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   }, [tabsData.length])
 
+  const isTutorial = () => {
+    return tabsData.find((table) => table.lobbyId === LOBBY_ID.TUTORIAL)?.isTutorial
+  }
+
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
   return useMemo(() => {
 
     return (
       <>
-        {renderTabs({ position })}
+        {isTutorial() ? null : renderTabs({ position })}
 
         <Animated.ScrollView
           ref={sceneViewContainerRef}

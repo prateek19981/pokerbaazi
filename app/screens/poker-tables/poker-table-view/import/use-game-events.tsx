@@ -80,12 +80,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const { frontCardType, backCardType } = currentTheme
       let { backgroundType } = currentTheme
       let deskType = backgroundType
-      if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      if (table.isZoom) {
         backgroundType = 'tourneyBackgroundZoom'
         deskType = 'tourneyDeskZoom'
-      } else if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+      } else if (table.isTableAllInFold) {
         backgroundType = 'tourneyBackgroundAof'
         deskType = 'tourneyDeskAof'
+      } else if (table.isTutorial) {
+        backgroundType = 'tutorialBackground0'
+        deskType = 'tutorialDesk0'
       }
       if (!isFinalGame && !tableThemeId) {
         // Updating Desk image
@@ -401,7 +404,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-clean') {
         blocks.player.current?.clean(true, false, false)
       } else if (event === 'table-player-extra-timer-show') {
-        blocks.timing.current?.showExtraTimer(params.availableExtraTime)
+        if (!table.isTutorial) {
+          blocks.timing.current?.showExtraTimer(params.availableExtraTime)
+        }
       } else if (event === 'table-player-extra-timer-hide') {
         blocks.timing.current?.hideExtraTimer()
       } else if (event === 'table-player-update-balance') {
@@ -602,6 +607,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           modals.playerAction.current?.show(params)
           modals.raiseAction.current?.setData(params)
         }
+      } else if (event === 'table-player-tutorial-action-show') {
+        if (params.userStatus === 'none') {
+          modals.raiseAction?.current?.hide()
+        }
+        if (modals.raiseAction.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+          modals.playerTutorialAction?.current?.show(params)
+          modals.raiseAction?.current?.setData(params)
+        }
       } else if (event === 'table-zoom-game-user-action') {
         if (!params.actionIdList || (params.actionIdList.length === 1 && params.actionIdList.includes(3))) {
           modals.advanceAction.current?.hideZoomAction()
@@ -612,6 +625,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       } else if (event === 'table-player-action-hide') {
         modals.playerAction.current?.hide()
+        modals.playerTutorialAction.current?.hide()
         modals.raiseAction.current?.hide()
       } else if (event === 'table-player-advance-action-show') {
         const stake = gameState.userSeats.find(user => user.seatId === gameState.userSeatId)?.stake || 0
@@ -800,6 +814,32 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
       else if (event === 'table-show-active-table-logs') {
         modals.activeTableLogs?.current?.showLogs(params)
+      }
+      else if (event === 'table-show-narrator-modal') {
+        modals.narratorText?.current?.show()
+      }
+      else if (event === 'table-show-change-narrator-text') {
+        if (params.text) {
+          modals.narratorText?.current?.updateText(params)
+        }
+      }
+      else if (event === 'table-show-hand-rank') {
+        modals.handStrengthMeter?.current?.handleShowHandRankModal(params)
+      }
+      else if (event === 'table-show-review-hand-ranking') {
+        modals.reviewHandRanking?.current?.show()
+      }
+      else if (event === 'table-hide-review-hand-ranking') {
+        modals.reviewHandRanking?.current?.hide()
+      }
+      else if (event === 'table-player-change-raise-amount') {
+        store.PokerTables?.activeTable?.setRaisedAmount?.(params)
+      }
+      else if (event === 'table-show-your-seat-image') {
+        blocks.details.current?.toggleYourSeatImage(params)
+      }
+      else if (event === 'table-close-tutorial') {
+        modals.closeTutorial?.current?.closeTutorial()
       }
     } catch (e) {
       console.error(e)

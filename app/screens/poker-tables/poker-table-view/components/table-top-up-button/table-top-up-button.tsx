@@ -51,7 +51,8 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
     table.isTableClosed ||
     gameState?.isTourney ||
     !table?.userSeated ||
-    table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+    table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD ||
+    table.isTutorial
   ) {
     return null
   } else {

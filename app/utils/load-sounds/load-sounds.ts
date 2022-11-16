@@ -30,6 +30,9 @@ export const sounds = {
   specialThemeAnthem: { file: require('./sounds/goat-theme.mp3'), title: 'GOAT', icon: 'image_nps_music_icon', count: 1 },
 }
 
+export const tutorialSounds = {
+}
+
 export type SoundType = keyof typeof sounds
 
 class Sound {
@@ -210,6 +213,11 @@ export const releaseSounds = async () => {
   })
 }
 
+export const stopAudio = (id: SoundType) => {
+  const sound = assets[id] as Sound
+  sound.stop()
+}
+
 export const AudioPlayer = {
   initSounds,
   playSound,
@@ -217,4 +225,5 @@ export const AudioPlayer = {
   playSoundNew,
   getAudioManager,
   releaseSounds,
+  stopAudio
 }

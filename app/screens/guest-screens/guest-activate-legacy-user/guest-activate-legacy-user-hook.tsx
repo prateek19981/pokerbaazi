@@ -32,6 +32,7 @@ export const useActivateLegacyUserHook = (creds) => {
     if (apiStatus && apiStatus === 45444) {
       // Transaction timed out, initiating transaction again
       setInitFailed(true)
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
       init(initCreds)
     } else if (apiStatus && typeof apiStatus === 'object') {
       if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {

@@ -181,6 +181,7 @@ const pokerTableModelHooks = (self) => ({
     gameState.gameSmallBlind = zoomLobbyProperties.smallBlind
     gameState.isZoomGame = true
     gameState.isDummyTable = true
+    gameState.isTutorial = false
 
     self.room.gameState.setState(gameState)
     self.room.fireAnimationEvent('table-init', gameState)
@@ -1003,7 +1004,11 @@ const pokerTableViews = (self) => ({
 
   get configId() {
     return self.room?.roomProperties?.configId
-  }
+  },
+
+  get isTutorial() {
+    return LOBBY_ID.TUTORIAL === self.lobbyId
+  },
 })
 
 export const PokerTableViewNewModel = types

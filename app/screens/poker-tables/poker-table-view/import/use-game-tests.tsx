@@ -226,7 +226,7 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
   }, [])
 
   const renderButtons = useCallback(() => {
-    return !Device.isRelease ? (
+    return !Device.isRelease && !table?.isTutorial ? (
       <View style={styles.TestButtonsContainer}>
         {Device.isDebug ? (<Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>) : (<></>)}
         <CustomText style={styles.TestRoomId}>{table?.zoomConfigId ? table?.zoomConfigId : ''} {table.roomId}</CustomText>

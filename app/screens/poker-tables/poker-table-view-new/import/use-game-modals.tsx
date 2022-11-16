@@ -8,6 +8,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 
 import {
   PokerModalPlayerAction,
+  PokerModalPlayerActionTutorial,
   PokerModalPlayerRaiseAction,
   PokerModalPlayerAdvanceAction,
   PokerModalCommon,
@@ -27,7 +28,10 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalHandId,
-  ActiveTableLogs
+  ActiveTableLogs,
+  PokerModalNarratorText,
+  PokerModalReviewHandRanking,
+  PokerModalCloseTutorial
 } from '../../poker-modals'
 import { ZoomModalBuyIn } from '../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { Device } from '@baazi-games/rn-utils-device'
@@ -63,16 +67,22 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     zoomBuyIn: useRef(null),
     findingOpponents: useRef<Blocks>(null),
     handId: useRef(null),
-    activeTableLogs: useRef(null)
+    activeTableLogs: useRef(null),
+    playerTutorialAction: useRef(null),
+    narratorText: useRef(null),
+    reviewHandRanking: useRef(null),
+    closeTutorial: useRef(null)
   }
 
   const showRaiseActions = useRef(() => {
     modals.raiseAction?.current?.show()
     modals.playerAction?.current?.hide()
+    modals.playerTutorialAction?.current?.hide()
   }).current
 
   const showMainActions = useRef(() => {
     modals.playerAction?.current?.show()
+    modals.playerTutorialAction?.current?.show()
     modals.raiseAction?.current?.hide()
     Keyboard.dismiss()
   }).current
@@ -85,11 +95,13 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     modals.advanceAction?.current?.hide()
     modals.playerAction?.current?.hide()
     modals.raiseAction?.current?.hide()
+    modals.playerTutorialAction?.current?.hide()
   }).current
 
   const cachedModals = useMemo(() => (
     <>
       {config.ENABLED_MODALS.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
+      {config.ENABLED_MODALS.userTutorialAction && table?.isTutorial && <PokerModalPlayerActionTutorial ref={modals.playerTutorialAction} table={table} onRaisePress={showRaiseActions} />}
       {config.ENABLED_MODALS.userActionRaise && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
       {config.ENABLED_MODALS.userActionAdvance && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} />}
@@ -110,9 +122,12 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.reBuyModal && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {config.ENABLED_MODALS.tourneyAddOnAction && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {config.ENABLED_MODALS.tourneyMessageModal && (table.isTourney || table.isZoom) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
-      {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter ref={modals.handStrengthMeter}/>}
+      {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
       {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
       {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.AppStaticConfigStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>}
+      {config.ENABLED_MODALS.narratorText && table?.isTutorial && <PokerModalNarratorText ref={modals.narratorText}/>}
+      {config.ENABLED_MODALS.reviewHandRanking && table?.isTutorial && <PokerModalReviewHandRanking ref={modals.reviewHandRanking}/>}
+      {config.ENABLED_MODALS.closeTutorial && table?.isTutorial && <PokerModalCloseTutorial ref={modals.closeTutorial}/>}
     </>
   ), [])
 

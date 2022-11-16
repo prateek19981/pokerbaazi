@@ -334,20 +334,29 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   }, [store.PokerTables.openTables.length, store.PokerTables.openTablesInProgress])
 
+  const isTutorial = () => {
+    const table = store.PokerTables.activeTable
+    return table?.isTutorial
+  }
+
   return (
     <View style={styles.Container}>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={true} />
 
       {tables}
 
-      <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
-      </CustomTouchableOpacity>
+      {!isTutorial() ? (
+        <>
+          <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+            <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+          </CustomTouchableOpacity>
 
-      {store.PokerTables.openTables.length ? (
-        <CustomTouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
-          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-        </CustomTouchableOpacity>
+          {store.PokerTables.openTables.length ? (
+            <CustomTouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+              <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+            </CustomTouchableOpacity>
+          ) : null}
+        </>
       ) : null}
 
       {sharedComponents.modals}

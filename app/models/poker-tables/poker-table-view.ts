@@ -410,6 +410,10 @@ const pokerTableViews = (self) => ({
   get isTableAllInFold() {
     return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
   },
+
+  get isTutorial() {
+    return LOBBY_ID.TUTORIAL === self.lobbyId
+  },
 })
 
 export const PokerTableViewModel = types

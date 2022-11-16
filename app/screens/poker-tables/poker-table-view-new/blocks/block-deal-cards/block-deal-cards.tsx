@@ -579,7 +579,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       showCardDetails.current = {}
 
       cardRefs.current.forEach((card) => {
-        card.setShowCardIcon(0)
+        card?.setShowCardIcon(0)
       })
 
       dealing.value = 0

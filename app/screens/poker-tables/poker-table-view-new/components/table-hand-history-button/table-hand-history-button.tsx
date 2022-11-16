@@ -39,7 +39,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
     sharedComponents.handHistory.current && sharedComponents.handHistory.current.show(gameState)
   }, [])
 
-  if (table.isTableClosed) {
+  if (table.isTableClosed || table.isTutorial) {
     return null
   } else {
     return (

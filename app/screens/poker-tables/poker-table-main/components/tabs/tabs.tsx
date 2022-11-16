@@ -13,6 +13,7 @@ import loader from './assets/table-tab-loader.json'
 
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
+import { useStores } from '@models'
 
 interface TabsInfoRef {
   active: boolean
@@ -264,6 +265,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const loaderOpacity = useSharedValue(0)
 
   const loaderRef = useRef(null)
+  const store = useStores()
 
   const insertTab = useRef((duration = animationDuration) => {
     if (activeTabsCount.value < maximumTabs) {
@@ -311,7 +313,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const toggleJoinSimilarLoader = useRef((toValue: number, duration = animationDuration) => {
-    loaderRef.current.play()
+    loaderRef?.current?.play()
     if (duration) {
       loaderOpacity.value = withTiming(toValue, { duration }, () => !toValue && runOnJS(resetLoader)())
     } else {
@@ -412,6 +414,15 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     updateTotalPotAmount,
     toggleJoinSimilarLoader
   }))
+
+  const isTutorial = () => {
+    const table = store.PokerTables.activeTable
+    return table?.isTutorial
+  }
+
+  if (isTutorial()) {
+    return null
+  }
 
   console.log('TABS RE-RENDERED')
   return (

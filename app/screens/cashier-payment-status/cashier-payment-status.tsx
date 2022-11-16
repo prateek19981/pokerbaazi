@@ -97,7 +97,6 @@ export const CashierPaymentStatus = observer(() => {
     })
   }
 
-
   useEffect(() => {
     store.PaymentStore.getPaymentStatus()
   }, [])

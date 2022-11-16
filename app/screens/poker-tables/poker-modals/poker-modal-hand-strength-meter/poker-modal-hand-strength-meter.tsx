@@ -11,41 +11,49 @@ import { styles } from './poker-modal-hand-strength-meter.styles'
 export const handStrengthDetails = [
   {
     rank: 'High card',
-    color: colors.palette.orange05
-  }, {
+    color: colors.palette.orange05,
+  },
+  {
     rank: 'One pair',
-    color: colors.palette.orange805
-  }, {
+    color: colors.palette.orange805,
+  },
+  {
     rank: 'Two pair',
-    color: colors.palette.orange505
-  }, {
+    color: colors.palette.orange505,
+  },
+  {
     rank: 'Three of a kind',
-    color: colors.palette.orange205
-  }, {
+    color: colors.palette.orange205,
+  },
+  {
     rank: 'Straight',
-    color: colors.palette.orange10
-  }, {
+    color: colors.palette.orange10,
+  },
+  {
     rank: 'Flush',
-    color: colors.palette.greenF00
-  }, {
+    color: colors.palette.greenF00,
+  },
+  {
     rank: 'Full house',
-    color: colors.palette.green600
-  }, {
+    color: colors.palette.green600,
+  },
+  {
     rank: 'Four of a kind',
-    color: colors.palette.green337
-  }, {
+    color: colors.palette.green337,
+  },
+  {
     rank: 'Straight flush',
-    color: colors.palette.green2A
-  }, {
+    color: colors.palette.green2A,
+  },
+  {
     rank: 'Royal flush',
-    color: colors.palette.green2A
+    color: colors.palette.green2A,
   },
 ]
 
 export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
   forwardRef((props: ModalHandStrengthMeterProps, ref: Ref<ModalHandStrengthMeterRef>) => {
-
-    const barColorRefs = useRef(handStrengthDetails.map(_ => ({ current: null }))).current
+    const barColorRefs = useRef(handStrengthDetails.map((_) => ({ current: null }))).current
 
     const modalContainerRef = useRef<View>(null)
     const selectionRef = useRef<View>(null)
@@ -55,6 +63,8 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const prvRankIndex = useRef(null)
 
     const translateY = useRef(new Animated.Value(0)).current
+
+    const { table, modals } = props
 
     const updateHandStrengthSelection = (index) => {
       translateY.setValue(
@@ -76,14 +86,16 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
             // Updating bar color
             barColorRefs[index].current && barColorRefs[index].current.setNativeProps({ style: { backgroundColor: handStrength.color } })
           } else {
-            barColorRefs[index].current && barColorRefs[index].current.setNativeProps({ style: { backgroundColor: colors.palette.grey557 } })
+            barColorRefs[index].current &&
+              barColorRefs[index].current.setNativeProps({ style: { backgroundColor: colors.palette.grey557 } })
           }
         })
 
         if (handIndex >= 0) {
           updateHandStrengthSelection(handIndex)
           if (forceShowSelection && selectionRef.current && isRankModalOpen.current) {
-            selectionRef.current && selectionRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } })
+            selectionRef.current &&
+              selectionRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } })
           }
           prvRankIndex.current = handIndex
         }
@@ -91,7 +103,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     }).current
 
     const reset = useRef(() => {
-      barColorRefs.forEach(colorRef => {
+      barColorRefs.forEach((colorRef) => {
         colorRef.current && colorRef.current.setNativeProps({ style: { backgroundColor: colors.palette.grey557 } })
       })
 
@@ -113,7 +125,29 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       update(rank, false)
     }).current
 
+    const handleShowHandRankModal = useRef((params) => {
+      if ((params.show && isRankModalOpen.current) || (!params.show && !isRankModalOpen.current)) {
+        return
+      }
+      if (!isRankModalOpen.current) {
+        modals.reviewHandRanking?.current?.hide()
+      }
+      const styling = params.show
+        ? { display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } }
+        : { display: 'none', style: { position: 'relative', borderWidth: 0 } }
+
+      modalContainerRef.current && modalContainerRef.current.setNativeProps(styling)
+      overlayRef.current && overlayRef.current.setNativeProps(styling)
+      if (prvRankIndex.current || prvRankIndex.current === 0) {
+        selectionRef.current.setNativeProps(styling)
+      }
+      isRankModalOpen.current = !isRankModalOpen.current
+    }).current
+
     const toggleRankModal = () => {
+      if (table?.isTutorial) {
+        return handleShowHandRankModal({ show: !isRankModalOpen.current })
+      }
       const display = isRankModalOpen.current ? 'none' : 'flex'
       const position = isRankModalOpen.current ? 'relative' : 'absolute'
       const borderWidth = isRankModalOpen.current ? 0 : Device.tableScale
@@ -128,12 +162,12 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       isRankModalOpen.current = !isRankModalOpen.current
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, update, reset }))
+    useImperativeHandle(ref, () => ({ show, hide, update, reset, toggleRankModal, handleShowHandRankModal }))
 
     return (
       <>
         <CustomTouchableOpacity ref={barContainerRef} style={styles.Container} onPress={toggleRankModal}>
-          {
+        {
             handStrengthDetails.map((handStrength, index) =>
               <View
                 key={handStrength.rank}

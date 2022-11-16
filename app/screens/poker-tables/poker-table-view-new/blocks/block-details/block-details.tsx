@@ -2,13 +2,16 @@ import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { TextInput, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { styles } from './block-details.style'
 import { GameVariants } from '@constants'
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { useStores } from '@models'
 import { animateTiming } from '../common/common'
+import { CustomImage } from '@components'
+import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
+import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 
 export interface BlockDetailsRef {
   setData: (data: ObjectType, animate?: boolean) => Promise<void>
@@ -18,12 +21,13 @@ export interface BlockDetailsRef {
 export interface BlockDetailsProps {
   duration: DURATION_TYPE
   ref?: Ref<BlockDetailsRef>
+  table: PokerTableView | PokerTableViewNew
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
-  const { duration: DURATION } = props
+  const { duration: DURATION, table } = props
 
   const store = useStores()
 
@@ -33,6 +37,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   const gameInfoValue = useSharedValue<string>(null)
   const timerInfoValue = useSharedValue<string>(null)
 
+  const yourSeatImageRef = useRef(null)
   const rankAndPaidPlacesRef = useRef(null)
   const details = useRef({
     gameName: '',
@@ -72,6 +77,10 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       text: `${timerInfoValue.value}`
     } as any
   }, [])
+
+  const toggleYourSeatImage = useRef((params) => {
+    yourSeatImageRef?.current?.setNativeProps({ display: params.show ? 'flex' : 'none' })
+  }).current
 
   useImperativeHandle(ref, () => ({
     setData: async (data, animate = true) => {
@@ -142,7 +151,8 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
         }
       }
       rankAndPaidPlacesRef?.current?.setLeaderboardData(params)
-    }
+    },
+    toggleYourSeatImage
   }))
 
   return (
@@ -154,18 +164,21 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
         style={styles.TableName}
       />
       <AnimatedTextInput
-      animatedProps={gameInfoProps}
+        animatedProps={gameInfoProps}
         editable={false}
         underlineColorAndroid={colors.palette.transparent}
         style={[styles.TableName, gameInfoStyle]}
       />
-      <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef}/>
+      <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} />
       <AnimatedTextInput
         animatedProps={timerInfoProps}
         editable={false}
         underlineColorAndroid={colors.palette.transparent}
         style={[styles.TableName, timerInfoStyle]}
       />
+      {table?.isTutorial ? (
+        <CustomImage ref={yourSeatImageRef} source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
+      ) : null}
     </View>
   )
 })
