@@ -29,7 +29,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 200
   } as ViewStyle,
 
-  RefernceCard: {
+  ReferenceCard: {
     justifyContent: 'center',
     alignItems: 'center',
     // alignSelf: 'center',

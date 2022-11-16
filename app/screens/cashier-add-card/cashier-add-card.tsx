@@ -34,7 +34,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const juspay = Juspay.getInstance()
 
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
@@ -102,7 +101,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       }
       store.PaymentStore.updateSelectedPaymentMethod('card')
       await onDeposit(async (clientAuthToken, orderId) => {
-        return await juspay.newCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
+        return await Juspay.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
       })
     }
   }
