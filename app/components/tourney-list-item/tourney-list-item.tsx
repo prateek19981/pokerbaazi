@@ -22,6 +22,7 @@ import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
 import PrizeIcon from '../common-assets/tournament-prize-icon.svg'
 import PlayersIcon from '../common-assets/tournament-players-icon.svg'
 import EntryIcon from '../common-assets/tournament-entry-icon.svg'
+import { Layout, SlideInLeft, SlideInRight } from 'react-native-reanimated'
 
 const tournamentCardIconUris = {
   1: images['image_tournament_icon'],
@@ -188,7 +189,15 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   }
 
   return (
-    <CustomPressable animated={true} cardView={true} style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]} onPress={() => onPress(tourney)} unstable_pressDelay={150}>
+    <CustomPressable
+      animated={true}
+      cardView={true}
+      entering={SlideInRight}
+      layout={Layout.springify()}
+      style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
+      onPress={() => onPress(tourney)}
+      unstable_pressDelay={150}
+    >
       <View style={styles.CardTopContainer}>
         <View style={styles.CardTopLeftContainer}>
           <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>

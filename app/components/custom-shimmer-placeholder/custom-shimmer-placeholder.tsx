@@ -32,7 +32,7 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
     containerStyle,
     isInteraction = false,
     delay = 0,
-    incrementalDelay = 100,
+    incrementalDelay = 0,
     duration = 1000,
   } = props
 

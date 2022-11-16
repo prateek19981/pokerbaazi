@@ -64,7 +64,7 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
           inactiveSlideScale={-100}
           onSnapToItem={onSnapToItem}
           loop={true}
-          enableSnap={false}
+          enableSnap={true}
           activeSlideAlignment='start'
           vertical={false}
         />

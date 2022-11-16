@@ -8,6 +8,7 @@ import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, To
 
 import { SngListItemProps } from './sng-list-item.props'
 import { makeStyles } from './sng-list-item.styles'
+import { Layout, SlideInRight } from 'react-native-reanimated'
 
 const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   const { tourney, onViewTapped, onPress, } = props
@@ -78,7 +79,15 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   }
 
   return (
-    <CustomPressable style={styles.ShadowWrapper} animated={true} cardView={true} onPress={() => onPress(tourney)} unstable_pressDelay={150}>
+    <CustomPressable
+      style={styles.ShadowWrapper}
+      animated={true}
+      cardView={true}
+      entering={SlideInRight}
+      layout={Layout.springify()}
+      onPress={() => onPress(tourney)}
+      unstable_pressDelay={150}
+    >
       {[GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId) && (
         <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
           <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
