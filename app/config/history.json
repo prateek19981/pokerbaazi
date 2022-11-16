@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-16T06:46:56.985Z",
+    "version": "2.2.480+staging-prod.hard",
+    "changes": [
+      "New animation build"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.480.apk"
+  },
+  {
     "time": "2022-11-14T10:10:51.271Z",
     "version": "2.2.479+staging-prod.hard",
     "changes": [
