@@ -9,7 +9,7 @@ import { CustomText } from '../custom-native-components'
 import { SwipeModalProps } from './swipe-modal.props'
 import { styles } from './swipe-modal.styles'
 
-export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
+export const SwipeModalOld = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
     enableSwipe = true,
     inOutAnimation = 'slide',
