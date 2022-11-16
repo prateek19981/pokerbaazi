@@ -8,7 +8,7 @@ import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranc
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTapNativeDisplayService, getFirebaseNotificationToken, Sentry } from '@services'
+import { CleverTap, CleverTapNativeDisplayService, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
 
@@ -200,6 +200,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
       trackScreenView('Home')
       branchUnsubscribe.current = await initBranch(navigation, store)
+
+      // To resume clevertap in-app notifications once the app has initialised
+      CleverTap.resumeInAppNotification()
+
       if (pendingDeeplink.navigationData) {
         deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
         pendingDeeplink.navigationData = null

@@ -290,6 +290,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey.data, false)
       }
 
+      // To delay showing clevertap In-App messages until after app launch
+      CleverTap.suspendInAppNotifications()
+
     })()
 
     return () => {
