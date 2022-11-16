@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-16T12:31:14.270Z",
+    "version": "2.2.481+staging-prod.soft",
+    "changes": [
+      "Reanimated Swipe Modal"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.481.apk"
+  },
+  {
     "time": "2022-11-16T06:46:56.985Z",
     "version": "2.2.480+staging-prod.hard",
     "changes": [
