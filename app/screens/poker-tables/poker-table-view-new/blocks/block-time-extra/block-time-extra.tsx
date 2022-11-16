@@ -33,7 +33,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   }
 
   const textLabelProps = useAnimatedProps(() => {
-    return { text: `${spinning.value}` } as any
+    return { text: `${spinning.value}` || `00` } as any
   })
 
   useImperativeHandle(ref, () => ({
