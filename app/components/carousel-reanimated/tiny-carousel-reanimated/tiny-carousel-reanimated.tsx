@@ -1,4 +1,4 @@
-import React, { memo, useRef, useState } from 'react'
+import React, { memo, useRef } from 'react'
 import { View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -9,8 +9,9 @@ import { CustomImage, CustomPressable } from '../../custom-native-components'
 import { LeaderboardDailyWinningsCashList } from '../../leaderboard-daily-winnings'
 
 import { makeStyles } from './tiny-carousel-reanimated.styles'
-import { RNSnapCarousel } from '../../rn-snap-carousel'
 import { ReanimatedCarousel } from '../carousel-reanimated'
+import { useSharedValue } from 'react-native-reanimated'
+import Pagination from './pagination/pagination/pagination'
 
 export interface TinyCarouselReanimatedComponentProps {
   tournamentBanners?: any
@@ -55,7 +56,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const [activeSlide, setActiveSlide] = useState(0)
+  const progressValue = useSharedValue<number>(0)
 
   const {
     tournamentBanners,
@@ -115,22 +116,23 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
           autoPlay={autoplay}
           data={banners}
           scrollAnimationDuration={scrollAnimationDuration}
-          onSnapToItem={(index) => setActiveSlide(index) }
           renderItem={renderTinyItem}
+          onProgressChange={(_, absoluteProgress) =>
+            (progressValue.value = absoluteProgress)
+          }
         />
-        {
-          showPaginationDots
-            ? <RNSnapCarousel.Pagination
-                activeDotIndex={activeSlide}
-                dotsLength={banners?.length}
-                containerStyle={styles.PaginationContainerStyle}
-                dotStyle={styles.Dot}
-                inactiveDotStyle={styles.Dot}
-                inactiveDotOpacity={0.2}
-                inactiveDotScale={0.9}
-              />
-            : null
-        }
+        {(showPaginationDots && banners.length && progressValue) ? (
+          <Pagination
+            length={banners.length}
+            progressValue={progressValue}
+            inactiveColor={colors.paginationDotsColor}
+            activeColor={colors.paginationDotsColor}
+            activeScaleSize={1}
+            inactiveScaleSize={0.9}
+            activeOpacity={1}
+            inactiveOpacity={0.2}
+          />
+        ) : null}
       </>
     )
   } else {
