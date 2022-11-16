@@ -12,7 +12,6 @@ import Presets from './sng-list-compact-item.presets'
 
 import { SngListCompactItemProps } from './sng-list-compact-item.props'
 import { makeStyles } from './sng-list-compact-item.styles'
-import { Layout, SlideInRight } from 'react-native-reanimated'
 
 const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = (props) => {
   const { tourney, onPress } = props
@@ -73,8 +72,6 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
       style={styles.ShadowWrapper}
       cardView={true}
       animated={true}
-      entering={SlideInRight}
-      layout={Layout.springify()}
       onPress={() => onPress(tourney)}
       unstable_pressDelay={150}
     >

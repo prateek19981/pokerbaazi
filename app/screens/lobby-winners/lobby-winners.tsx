@@ -20,7 +20,6 @@ import { useTheme } from '@theme'
 import { config } from '@config'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'
-import { Layout, SlideInRight } from 'react-native-reanimated'
 
 export interface LobbyWinnersInterface {}
 
@@ -97,8 +96,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
     return (
       <CustomPressable
         style={[styles.Margin, styles.CardViewContainer]}
-        entering={SlideInRight}
-        layout={Layout.springify()}
         cardView={true}
         animated={true}
         onPress={() => {}}

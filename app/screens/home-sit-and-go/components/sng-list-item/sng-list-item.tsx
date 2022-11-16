@@ -8,7 +8,6 @@ import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, To
 
 import { SngListItemProps } from './sng-list-item.props'
 import { makeStyles } from './sng-list-item.styles'
-import { Layout, SlideInRight } from 'react-native-reanimated'
 
 const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   const { tourney, onViewTapped, onPress, } = props
@@ -83,8 +82,6 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
       style={styles.ShadowWrapper}
       animated={true}
       cardView={true}
-      entering={SlideInRight}
-      layout={Layout.springify()}
       onPress={() => onPress(tourney)}
       unstable_pressDelay={150}
     >
