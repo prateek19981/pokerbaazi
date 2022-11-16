@@ -1038,7 +1038,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-player-extra-timer-show') {
         // blocks.timing?.current?.showExtraTimer(params.availableExtraTime)
         if (!table.isTutorial) {
-          blocks.timing.current?.showExtraTimer(shouldAnimate, params.availableExtraTime).catch(onCatch)
+          blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime).catch(onCatch)
         }
       } else if (event === 'table-player-extra-timer-hide') {
         // blocks.timing?.current?.hideExtraTimer()
