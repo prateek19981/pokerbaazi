@@ -49,6 +49,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     loaderSize = 'large',
     loaderColor = colors.palette.grey99,
     headerContainerStyle,
+    tag = "UNKNOWN_MODAL"
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -192,6 +193,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   })
 
   const show = useCallback(async () => {
+    console.log(tag, 'show')
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -200,11 +202,12 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-in animation.
       // requestAnimationFrame(() => {
       if (inOutAnimation === 'none') {
+        console.log(tag, 'show none')
         // animatedValue.setValue(1)
         animatedValue.value = 1
         onModalShow && onModalShow()
       } else if (isSlide) {
-        console.log('isSlide', { horizontal, animationInDuration, animationDurationRef: animationDurationRef.current })
+        console.log(tag, 'show isSlide')
         await animateSpring(horizontal ? gestureX : gestureY, 0, {
           stiffness: 1000,
           damping: 500,
@@ -227,7 +230,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         //   onModalShow && onModalShow()
         // })
       } else if (isSpring) {
-        console.log('isSpring')
+        console.log(tag, 'show isSpring')
         await animateSpring(animatedValue, 1, {})
         onModalShow && onModalShow()
         // Animated.spring(animatedValue, {
@@ -238,6 +241,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         //   onModalShow && onModalShow()
         // })
       } else {
+        console.log(tag, 'show else')
         await animateTiming(animatedValue, 1, {
           duration: animationInDuration || animationDurationRef.current
         })
@@ -256,16 +260,14 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
   const hide = useCallback(async () => {
-    console.log('hide', 1)
+    console.log(tag, 'hide')
     if (_isVisible.current) {
       _isVisible.current = false
       onModalClosing && onModalClosing()
-      console.log('hide', 2)
 
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-out animation.
       // requestAnimationFrame(() => {
       if (inOutAnimation === 'none') {
-        console.log('hide', 3)
         // animatedValue.setValue(0)
         animatedValue.value = 0
         if (!isSameReference) {
@@ -274,12 +276,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         backdropPressed.current = false
         containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
       } else {
-        console.log('hide', 4, JSON.stringify({
-          isSlide,
-          horizontal,
-          maxGestureAnimationValue,
-          swipeDuration
-        }, null, 2))
         let toValue
         let duration
 
@@ -292,8 +288,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
           toValue = 0
           duration = animationOutDuration || animationDurationRef.current
         }
-
-        console.log('hide', 4.1, { toValue, duration })
 
         await animateTiming(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, toValue, { duration })
         if (!isSameReference || !backdropPressed.current) {
@@ -334,7 +328,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const handleGestureStateChange = ({
     nativeEvent: { oldState, translationX, translationY, velocityX, velocityY },
   }) => {
-    console.log('handleGestureStateChange', { oldState, translationX, translationY, velocityX, velocityY })
     swipeDuration.x = Math.abs(velocityX ? (maxGestureAnimationValue - translationX) / velocityX : 0) * 1000
     swipeDuration.y = Math.abs(velocityY ? (maxGestureAnimationValue - translationY) / velocityY : 0) * 1000
 
@@ -375,6 +368,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
+  console.log(tag, 'RE-RENDER')
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>

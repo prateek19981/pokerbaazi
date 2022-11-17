@@ -275,6 +275,7 @@ export const HomeCashGamesFilterModal = observer((props:HomeCashGamesFilterModal
       onModalHide={onModalClose}
       showHeader={false}
       containerStyle={styles.Container}
+      tag={'CashGamesFilterModal'}
     >
       <View style={styles.ContentContainer}>
         <ScreenHeader

@@ -816,12 +816,9 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   return (
       <SwipeModal
         ref={playerInfoModalRef}
-        animationDuration={400}
         onBackdropPress={hideModal}
         showHeader={false}
-        inOutAnimation={'fade'}
-        animationInDuration={75}
-        animationOutDuration={75}
+        inOutAnimation={'none'}
         tag={'PokerModalPlayerDetails PlayerInfo'}
       >
         <View style={styles.Container}>

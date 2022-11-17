@@ -14,7 +14,9 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black1A,
     width: POPUP_WIDTH - 60,
     marginHorizontal: (Device.screenWidth - (POPUP_WIDTH - 60)) / 2,
-    borderRadius: 4,
+    borderRadius: 12,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
   } as ViewStyle,
 
   HeaderText: {
@@ -40,6 +42,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black46,
     width: 80,
     height: 40,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,

@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react'
-import { View, ActivityIndicator } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, RangeSlider, Header, CustomTouchableOpacity, CustomText } from '@components'
+import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Header, RangeSlider } from '@components'
 import { images, ScrollView, TextInput } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -211,13 +211,18 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
               })
             }
           </View>
-          <CustomTouchableOpacity disabled={isCreateTableLoading} onPress={handleCreatePrivateTable} style={styles.JoinButton}>
+          <CustomPressable
+            disabled={isCreateTableLoading}
+            onPress={handleCreatePrivateTable}
+            style={styles.JoinButton}
+            animated={true}
+          >
             {
               isCreateTableLoading
                 ? <ActivityIndicator color={colors.palette.white} />
                 : <CustomText style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</CustomText>
             }
-          </CustomTouchableOpacity>
+          </CustomPressable>
           <CustomText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomText>
           <CustomText style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</CustomText>
         </CardView>
