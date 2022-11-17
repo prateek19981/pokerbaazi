@@ -219,7 +219,9 @@ const staticConfigActions = (self) => ({
     ])
     if (Device.isFull) {
       const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-      const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+      // TODO: TO BE FIXED
+      // const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+      const response = {}
       const cleverTapUserSegment = response?.error
         ? self.rootStore.AppConfigStore.userCurrentSegment
         : response?.custom_kv?.USER_SEGMENT_ID || ""

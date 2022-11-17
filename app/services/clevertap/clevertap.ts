@@ -1,4 +1,3 @@
-import { NativeModules } from 'react-native'
 import CleverTapService from 'clevertap-react-native'
 import { config } from '@config'
 
