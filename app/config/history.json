@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-11-17T06:19:39.208Z",
+    "version": "2.2.484+staging-prod.hard",
+    "changes": [
+      "Circular tab bug fixes",
+      "Juspay SDK updated"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.484.apk"
+  },
+  {
     "time": "2022-11-16T12:31:14.270Z",
     "version": "2.2.481+staging-prod.soft",
     "changes": [
