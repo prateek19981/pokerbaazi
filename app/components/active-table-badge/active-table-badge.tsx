@@ -40,6 +40,8 @@ const NormalScreens = [
   HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, // Hand History
   'DrawerMyInfo',
   'CashLeaderboardListing',
+  'PersonalisedTargetCoinsLedger', 'PersonalisedTargetsRecentClaims', 'PersonalisedTargetsRecentClaimsFilterModal',
+  'PersonalisedTargetsAllTickets', 'PersonalisedTargetExpiredTargetsList', 'PersonalisedTargetSummary', 'PersonalisedTargetDetails',
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
