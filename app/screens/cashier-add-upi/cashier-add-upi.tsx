@@ -29,7 +29,6 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
   const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
-  const juspay = Juspay.getInstance()
 
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
@@ -63,7 +62,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      return await juspay.upiIntent(orderId, clientAuthToken, app.packageName)
+      return await Juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 

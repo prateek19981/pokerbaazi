@@ -9,7 +9,6 @@ import androidx.multidex.MultiDexApplication;
 
 import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
 import com.baazigames.pokerbaazi.nativemodules.config.BuildConfigPackage;
-import com.baazigames.pokerbaazi.nativemodules.ctnativedisplay.CTNativeDisplayPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPackage;
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification;
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage;
@@ -72,7 +71,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
         packages.add(new Sign3Package());
         packages.add(new TruecallerAuthPackage());
         packages.add(new HaptikChatBotPackage());
-        packages.add(new CTNativeDisplayPackage());
         packages.add(new AppUtilPackage());
 
         return packages;

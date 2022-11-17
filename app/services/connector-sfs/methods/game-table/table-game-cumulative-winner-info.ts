@@ -1,6 +1,7 @@
 import { RoomHandler } from '../../connector'
 import { CUMULATIVE_WINNER_INFO } from '../sfs-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { TableConnector } from '@services'
 
 function getUserInfo(this:RoomHandler, username:string) {
   const user = this.userList.find(_user => _user.username === username)
@@ -34,6 +35,21 @@ function getWinnerInfo(this:RoomHandler, response:any) {
 
 }
 
+function getWinTypeInfo(this: TableConnector, response: any) {
+  const result = { winTypeInfo: [], timestamp: 0 }
+  response.winnersData.forEach(winner => {
+    const { seatId } = getUserInfo.call(this, this.parseString(winner.userName))
+    result.winTypeInfo.push({
+      seatId,
+      winType: this.parseString(winner.winType),
+      winTypeRIT: this.parseString(winner.winTypeRit)
+    })
+  })
+
+  result.timestamp = response.timestamp
+  return result
+}
+
 async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
   try {
     const gameState: any = {}
@@ -41,6 +57,7 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
     const stopSpinner: any = {}
     const hideState: any = {}
 
+    const winTypeInfo = getWinTypeInfo.call(this, response)
     const winnerInfo = getWinnerInfo.call(this, response)
 
     gameState.currentBetAmount = 0
@@ -64,6 +81,7 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
 
     this.fireAnimationEvent('table-player-balance', winnerInfo)
     this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
+    this.fireAnimationEvent('table-win-type-show', winTypeInfo)
     this.fireAnimationEvent('table-winner-show', winnerInfo)
 
     this.fireAnimationEvent('table-player-tab-timer-hide', hideState)

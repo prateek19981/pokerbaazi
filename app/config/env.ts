@@ -152,6 +152,9 @@ export default {
   TERMS_OF_USE_SCHOOL: 'https://pokerschool.co.in/terms-conditions/',
   REWARDS_TERMS_CONDITIONS: 'https://www.pokerbaazi.com/terms-of-use?type=app',
 
+  // Payment return url
+  PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
+
   // APP DEEP-LINKS
   HOW_TO_PLAY_SNG: 'https://pokerbaazi.app.link/e/sit-go-mobile',
 
