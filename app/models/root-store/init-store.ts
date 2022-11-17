@@ -97,15 +97,13 @@ function migrateSettingsOptions(settingOptions:Array<{isSelected?:boolean, title
 }
 
 function migrateStackBBSettingsOptions(settingOptions:Array<{isSelected?:boolean, title:string, desc?: string, values?: string[]}>) {
-  if (settingOptions.length !== initialListSwitchItems.length || settingOptions[1]?.desc?.length <= 80) {
-    if (typeof settingOptions[1].values === 'undefined') {
-      if (settingOptions[1].isSelected)
-        initialListSwitchItems[1].values.push('Tourney')
-      if (settingOptions[2].isSelected)
-        initialListSwitchItems[1].values.push('CashGame')
+  if (settingOptions.length !== initialListSwitchItems.length || settingOptions[1]?.desc !== initialListSwitchItems[1]?.desc) {
+    if (settingOptions[1].isSelected)
+      initialListSwitchItems[1].values.push('Tourney')
+    if (settingOptions[2].isSelected)
+      initialListSwitchItems[1].values.push('CashGame')
 
-      settingOptions.splice(1, 2, initialListSwitchItems[1])
-    }
+    settingOptions.splice(1, 2, initialListSwitchItems[1])
   }
 
   return settingOptions

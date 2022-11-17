@@ -13,7 +13,6 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		37E334872586364A00268BED /* generate-bridging-header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E334862586364A00268BED /* generate-bridging-header.swift */; };
 		5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5426A1A0285B866D00645145 /* HaptikChatBotModule.m */; };
-		5463E11E28E2C22800295A1E /* CTNativeDisplayModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5463E11D28E2C22700295A1E /* CTNativeDisplayModule.m */; };
 		546903F0E6C0687BAD092545 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6EAB59BD2D87851137D221 /* ExpoModulesProvider.swift */; };
 		54914A6828D1CF4800DBBC4C /* hermes.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 54914A6728D1CF4800DBBC4C /* hermes.xcframework */; };
 		54914A6928D1D39A00DBBC4C /* hermes.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 54914A6728D1CF4800DBBC4C /* hermes.xcframework */; };
@@ -87,8 +86,6 @@
 		5426A1A0285B866D00645145 /* HaptikChatBotModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HaptikChatBotModule.m; sourceTree = "<group>"; };
 		542E207D26DF2F7D00DDF014 /* NewPokerSchoolSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = NewPokerSchoolSplash.storyboard; path = PokerBaazi/NewPokerSchoolSplash.storyboard; sourceTree = "<group>"; };
 		5460B73A288C8D070072C627 /* noop-file.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "PokerBaazi/noop-file.swift"; sourceTree = "<group>"; };
-		5463E11C28E2C22700295A1E /* CTNativeDisplayModule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CTNativeDisplayModule.h; sourceTree = "<group>"; };
-		5463E11D28E2C22700295A1E /* CTNativeDisplayModule.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CTNativeDisplayModule.m; sourceTree = "<group>"; };
 		54914A6728D1CF4800DBBC4C /* hermes.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = hermes.xcframework; path = "Pods/hermes-engine/destroot/Library/Frameworks/universal/hermes.xcframework"; sourceTree = "<group>"; };
 		5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CleverTapNotification.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5494BAEE26B198ED00A262D5 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -202,8 +199,6 @@
 		5426A19E285B856600645145 /* NativeModules */ = {
 			isa = PBXGroup;
 			children = (
-				5463E11C28E2C22700295A1E /* CTNativeDisplayModule.h */,
-				5463E11D28E2C22700295A1E /* CTNativeDisplayModule.m */,
 				54D1E33A2866EDDC00C22200 /* IOSUtils.h */,
 				54D1E3392866EDDC00C22200 /* IOSUtils.m */,
 				BB3BE2A2282B80B800853717 /* ShieldModule.m */,
@@ -667,7 +662,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */,
-				5463E11E28E2C22800295A1E /* CTNativeDisplayModule.m in Sources */,
 				5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */,
 				B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */,
 				84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */,
