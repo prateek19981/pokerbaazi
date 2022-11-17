@@ -193,7 +193,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   })
 
   const show = useCallback(async () => {
-    console.log(tag, 'show')
+    console.log(tag, 'show', inOutAnimation)
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -202,20 +202,21 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       // NOTE: requestAnimationFrame call is required to eliminate janky fade-in animation.
       // requestAnimationFrame(() => {
       if (inOutAnimation === 'none') {
-        console.log(tag, 'show none')
         // animatedValue.setValue(1)
         animatedValue.value = 1
         onModalShow && onModalShow()
       } else if (isSlide) {
-        console.log(tag, 'show isSlide')
-        await animateSpring(horizontal ? gestureX : gestureY, 0, {
-          stiffness: 1000,
-          damping: 500,
-          mass: 3,
-          overshootClamping: true,
-          restDisplacementThreshold: 0.01,
-          restSpeedThreshold: 0.01
+        await animateTiming(horizontal ? gestureX : gestureY, 0, {
+          duration: animationInDuration || animationDurationRef.current
         })
+        // await animateSpring(horizontal ? gestureX : gestureY, 0, {
+        //   stiffness: 1000,
+        //   damping: 500,
+        //   mass: 3,
+        //   overshootClamping: true,
+        //   restDisplacementThreshold: 0.01,
+        //   restSpeedThreshold: 0.01
+        // })
         onModalShow && onModalShow()
         // Animated.spring(horizontal ? gestureX : gestureY, {
         //   toValue: 0,
@@ -230,7 +231,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         //   onModalShow && onModalShow()
         // })
       } else if (isSpring) {
-        console.log(tag, 'show isSpring')
         await animateSpring(animatedValue, 1, {})
         onModalShow && onModalShow()
         // Animated.spring(animatedValue, {
@@ -241,7 +241,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         //   onModalShow && onModalShow()
         // })
       } else {
-        console.log(tag, 'show else')
         await animateTiming(animatedValue, 1, {
           duration: animationInDuration || animationDurationRef.current
         })
@@ -368,7 +367,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
-  console.log(tag, 'RE-RENDER')
+  console.log(tag, 'RE-RENDER', { renderContent })
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>

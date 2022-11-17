@@ -24,9 +24,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const setEnvAndProceed = useRef(async () => {
-    store.AuthStore.isLoggedIn
-      ? navigation.navigate('HomeNavigator')
-      : navigation.navigate('GuestStack')
+    navigation.navigate('HomeNavigator')
   }).current
 
   const startLinks = [{

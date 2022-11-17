@@ -19,7 +19,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     onHide,
     loaderContainerRef,
     loaderRef,
-    setModalOpen
+    onShow
   } = props
 
   const store = useStores()
@@ -117,13 +117,13 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   const hide = useRef(() => {
     swipeModalRef.current?.hide()
-    currentHandIndex.current = -1
-    activeTabIndex.current = 0
   }).current
 
   const onModalHide = useRef(() => {
-    hide()
+    currentHandIndex.current = -1
+    activeTabIndex.current = 0
     tabsRef.forEach(tab => { tab && tab.updateHandIndex(currentHandIndex.current) })
+    console.log("RESETTING TABS")
     onHide()
   }).current
 
@@ -137,15 +137,17 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
       loaderContainerRef={loaderContainerRef}
       onBackdropPress={hide}
       horizontal={true}
-      onModalHide={() => { onModalHide() }}
+      onModalHide={onModalHide}
       animationOffset={-150}
+      animationInDuration={150}
+      animationOutDuration={150}
       slideDirection={'left'}
       showHeader={false}
       animatedContainerStyle={styles.ModalContainer}
       contentContainerStyle={styles.ModalContainer}
       lazy={true}
       renderContent={renderContent}
-      onModalShow={() => { setModalOpen() }}
+      onModalShow={onShow}
     >
       <View
         ref={mainContainerRef}
@@ -198,68 +200,80 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   )
 }))
 
+const initialState = { loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null }
+
 export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryProps, ref) => {
 
   const store = useStores()
   const handHistoryRef = useRef(null)
-
-  const [data, setData] = useState({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
+  const [data, setData] = useState(initialState)
 
   const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const isModalOpen = useRef(false)
-  const isDataReceived = useRef(false)
+  const handHistoryData = useRef(null)
 
-  const loaderHide = () => {
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-  }
+  const loaderHide = useRef(() => {
+    console.log("HIDING LOADER")
+    loaderContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderRef?.current?.setNativeProps({ animating: false })
+  }).current
 
-  const setModalOpen = () => {
-    if (isDataReceived.current) {
+  const loaderShow = useRef(() => {
+    console.log("SHOWING LOADER")
+    loaderContainerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderRef?.current?.setNativeProps({ animating: true })
+  }).current
+
+  const putData = useRef(() => {
+    if (isModalOpen.current && handHistoryData.current) {
+      console.log("FINAL PUTTING DATA")
+      setData(handHistoryData.current)
       loaderHide()
     }
-    isModalOpen.current = true
-  }
+  }).current
 
-  const loaderShow = () => {
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
-  }
-
-  const getGameHandHistory = useRef(async (gameState) => {
+  const getGameHandHistory = useRef(async () => {
     const table = store.PokerTables.activeTable
+    const gameState = store.PokerTables.activeTable.c.gameState
     const { gameSmallBlind, gameBigBlind, gameId } = gameState
     const _table = table.newGameEngine ? table : table.c
     const data = await _table.getGameHandHistory()
+    console.log("SETTING DATA")
     if (data.success) {
-      setData({
+      handHistoryData.current = {
         loaded: true,
         handHistory: data.handHistory,
         gameSmallBlind,
         gameBigBlind,
         gameId,
         roomId: table.roomId,
-      })
-
-      isDataReceived.current = true
+      }
     } else {
-      setData({ loaded: true, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
+      handHistoryData.current = { ...initialState, loaded: true }
     }
-    if (isModalOpen) {
-      loaderHide()
-    }
+    putData()
   }).current
 
-  const onHide = () => {
-    setData({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
-  }
+  const onShow = useRef(async () => {
+    isModalOpen.current = true
+    putData()
+  }).current
 
-  const show = async (gameState) => {
+  const onHide = useRef(() => {
+    console.log("CLEARING DATA")
+    isModalOpen.current = false
+    handHistoryData.current = null
+    loaderHide()
+    setData(initialState)
+    console.log("FINAL PUTTING DATA")
+  }).current
+
+  const show = async () => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
       handHistoryRef.current?.show()
-      await getGameHandHistory(gameState)
+      await getGameHandHistory()
     }
   }
 
@@ -279,7 +293,7 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
       onHide={onHide}
       loaderContainerRef={loaderContainerRef}
       loaderRef={loaderRef}
-      setModalOpen={setModalOpen}
+      onShow={onShow}
     />
   )
 })

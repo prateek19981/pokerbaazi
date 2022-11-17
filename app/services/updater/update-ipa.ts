@@ -1,5 +1,6 @@
 import { Linking } from 'react-native'
-import { UpdateInfo, Version, Options } from './types'
+import { UpdateInfo, Options } from './types'
+import { SemVer } from 'semver'
 
 export class UpdaterIpa {
   public info: UpdateInfo
@@ -12,7 +13,7 @@ export class UpdaterIpa {
     this.info = info
   }
 
-  async checkForUpdate (remoteVersion: Version) {
+  async checkForUpdate (remoteVersion: SemVer) {
     return true
   }
 
