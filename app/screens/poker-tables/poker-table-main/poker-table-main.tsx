@@ -145,8 +145,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           }
           store.PokerTables.setJoinSimilarInProgress(false)
           store.PokerTables.setActiveTable(table)
-          const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === table.id)
-          tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
         }
       }
       trackCustomEventFirebase(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
@@ -195,11 +193,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const openTablePromises = openTableIds.map((tableId) => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
-          const activeTable = store.PokerTables.activeTable
-          if (activeTable) {
-            const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === activeTable.id)
-            tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
-          }
         }
         store.PokerTables.setOpenTablesInProgress(false)
       })
@@ -210,20 +203,23 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [props?.route?.params?.openTableIds]),
   )
 
-  useEffect(() => {
-    if (store.PokerTables.openTables.length) {
-      const tableIndex = store.PokerTables.openTables.findIndex((table) => table === store.PokerTables.activeTable)
-      tableTabViewRef.current?.setActiveTabIndex(tableIndex > 0 ? tableIndex : 0, false)
-    } else {
-      navigation.navigate('HomeNavigator')
-    }
-  }, [
-    store.PokerTables.isReady,
-    store.PokerTables.openTables.length,
-    store.PokerTables.isJoiningSimilarTable,
-    store.PokerTables.activeTable,
-    store.PokerTables.openTablesInProgress
-  ])
+  // Commented by Bhupendra Joshi to fix the highlight tab issue
+  // WE can remove this code after testing
+  //
+  // useEffect(() => {
+  //   if (store.PokerTables.openTables.length) {
+  //     const tableIndex = store.PokerTables.openTables.findIndex((table) => table === store.PokerTables.activeTable)
+  //     tableTabViewRef.current?.setActiveTabIndex(tableIndex > 0 ? tableIndex : 0, false)
+  //   } else {
+  //     navigation.navigate('HomeNavigator')
+  //   }
+  // }, [
+  //   store.PokerTables.isReady,
+  //   store.PokerTables.openTables.length,
+  //   store.PokerTables.isJoiningSimilarTable,
+  //   store.PokerTables.activeTable,
+  //   store.PokerTables.openTablesInProgress
+  // ])
 
   useEffect(() => {
     Logger.log(`PokerTableMain - MOUNT`)
@@ -312,7 +308,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const tables = useMemo(() => {
-    return !store.PokerTables.openTables.length && !store.PokerTables.openTablesInProgress ? (
+    // Commented by Bhupendra Joshi to fix the rendering on tab view without screens
+    // Why this commented check is required?
+    // We can remove this after testing
+    return !store.PokerTables.openTables.length /* && !store.PokerTables.openTablesInProgress */ ? (
       <TableStub />
     ) : (
       <CustomTabView
