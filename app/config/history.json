@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-18T10:01:02.148Z",
+    "version": "2.2.486+staging-prod.hard",
+    "changes": [
+      "Testing Rive Animations"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.486.apk"
+  },
+  {
     "time": "2022-11-17T12:25:16.280Z",
     "version": "2.2.485+staging-prod.hard",
     "changes": [
