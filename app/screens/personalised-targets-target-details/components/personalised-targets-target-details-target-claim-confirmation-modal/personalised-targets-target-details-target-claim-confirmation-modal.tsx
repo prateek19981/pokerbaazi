@@ -30,12 +30,12 @@ export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTarg
 
   return (
     <SwipeModal
+      tag={'PersonalisedTargetClaimConfirmationModal'}
       onBackdropPress={onCloseModal}
       onModalHide={onCloseModal}
       showHeader={false}
       animationOffset={-350}
       isVisible={isVisible}
-      inOutAnimation={'slide'}
       slideDirection={'top'}
     >
       <CustomImageBackground

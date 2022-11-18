@@ -31,13 +31,13 @@ export const WithdrawBreakupModal = (props: WithdrawBreakupModalProps) => {
 
   return (
     <SwipeModal
+      tag={'CashierWithdrawFundsBreakupModal'}
       onBackdropPress={closeModal}
       onModalHide={closeModal}
       showHeader={false}
       animationOffset={-350}
       isVisible={isVisible}
       onModalShow={showModal}
-      inOutAnimation={'slide'}
       slideDirection={'top'}
     >
       <View>

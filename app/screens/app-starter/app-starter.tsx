@@ -193,8 +193,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const maintenanceModal = useMemo(() => {
     return (
       <SwipeModal
+        tag={'MaintenanceModal'}
         isVisible={hasMaintenance && showMaintenanceModal}
-        inOutAnimation={'slide'}
         enableSwipe={false}
         showHeader={false}
         containerStyle={styles.SwipeContentStyle}

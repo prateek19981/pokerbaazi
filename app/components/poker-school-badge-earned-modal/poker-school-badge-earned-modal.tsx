@@ -46,9 +46,10 @@ export const BadgeEarnedModal: React.FunctionComponent<PokerSchoolBadgeEarnedMod
       onModalHide={onHideModal}
       animationOffset={-500}
       showHeader={false}
+      tag={'PokerSchoolBadgeEarnedModal'}
     >
        <View style={styles.Container}>
-         <CustomTouchableOpacity isAnimated={true} style={styles.CloseButton} onPress={onHideModal}>
+         <CustomTouchableOpacity style={styles.CloseButton} onPress={onHideModal}>
            <Icon name={'header-cross'} size={20} color={colors.palette.greyA2} />
          </CustomTouchableOpacity>
         <CustomImage source={images['image_' + modalIcon[0] + '_complete']}

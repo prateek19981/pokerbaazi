@@ -659,6 +659,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   return (
     <SwipeModal
+      tag={'PokerModalMainMenu'}
       ref={gameMenuModalRef}
       onBackdropPress={hide}
       slideDirection={'left'}

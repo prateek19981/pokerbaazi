@@ -72,6 +72,7 @@ const IOSPicker = (props: CustomPickerProps) => {
         isVisible={isVisible}
         modalStyle={styles.ModalStyle}
         containerStyle={styles.ModalContainer}
+        tag={'CustomPicker'}
       >
         <View style={styles.IOSWrapper}>
           <CustomText style={styles.IOSPromptText}>

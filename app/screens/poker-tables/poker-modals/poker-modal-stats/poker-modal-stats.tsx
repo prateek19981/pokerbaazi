@@ -216,7 +216,7 @@ const PokerModalStatsComponent = memo(
     return (
       <SwipeModal
         ref={gameStatsModalRef}
-        tag={'PokerModalGameTableStats'}
+        tag={'PokerModalStats'}
         onBackdropPress={hide}
         onModalHide={onModalHide}
         showHeader={false}

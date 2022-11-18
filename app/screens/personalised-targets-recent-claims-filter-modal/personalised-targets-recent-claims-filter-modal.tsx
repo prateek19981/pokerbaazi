@@ -156,6 +156,7 @@ const RecentClaimsFilterModalComponent = observer((props: RecentClaimFilterProps
 
   return (
     <SwipeModal
+      tag={'RecentClaimsFilterModalComponent'}
       isVisible={isVisible}
       onBackdropPress={onModalClose}
       onModalHide={onModalClose}
