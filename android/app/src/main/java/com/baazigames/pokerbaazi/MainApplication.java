@@ -139,6 +139,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
     CleverTapAPI.enableXiaomiPushOn(PushConstants.ALL_DEVICES);
+    CleverTapAPI.getDefaultInstance(this).suspendInAppNotifications();
     CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
     RNBranchModule.setRequestMetadata("$clevertap_attribution_id", CleverTapAPI.getDefaultInstance(this).getCleverTapID());
     RNBranchModule.getAutoInstance(this);

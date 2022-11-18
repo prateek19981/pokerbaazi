@@ -211,8 +211,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       }
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
-      Device.isAndroid && Device.getAndroidVersion() >= 33 && checkPermission(PERMISSIONS.ANDROID.POST_NOTIFICATIONS)
-
       if (Device.isAndroid) {
         NativeModules.CTNotification.readOnceAsync((data) => {
           if (data?.data) {

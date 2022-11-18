@@ -81,6 +81,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   //   [RNBranch useTestInstance];
   [[Branch getInstance] setRequestMetadataKey:@"$clevertap_attribution_id" value:[[CleverTap sharedInstance] profileGetCleverTapAttributionIdentifier]];
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
+  [[CleverTap sharedInstance] suspendInAppNotifications];
   [CleverTap autoIntegrate];
   [CleverTap setDebugLevel:CleverTapLogDebug];
   [super application:application didFinishLaunchingWithOptions:launchOptions];

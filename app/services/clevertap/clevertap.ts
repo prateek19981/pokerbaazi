@@ -1,5 +1,5 @@
 import { NativeModules } from 'react-native'
-import CleverTapService, { resumeInAppNotifications, suspendInAppNotifications } from 'clevertap-react-native'
+import CleverTapService, { resumeInAppNotifications } from 'clevertap-react-native'
 import { config } from '@config'
 
 export const CleverTap: any = {
@@ -25,12 +25,12 @@ export const CleverTap: any = {
     CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
   },
 
-  suspendInAppNotifications: () => {
-    suspendInAppNotifications()
-  },
-
   resumeInAppNotification: () => {
     resumeInAppNotifications()
+  },
+
+  onInAppNotificationClick: (listener) => {
+    CleverTap.addListener(CleverTap.CleverTapInAppNotificationButtonTapped, listener)
   }
 }
 

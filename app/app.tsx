@@ -28,6 +28,7 @@ import {
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS,
   handleNotification,
+  pushNotificationPermission,
 } from '@utils'
 import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener } from '@services'
 import { translate } from '@translate'
@@ -137,6 +138,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
     addNotificationListener(appNotificationListener)
     appTrackingTransparency()
+    pushNotificationPermission()
     store.AppConfigStore.fetchAppConfig()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
@@ -144,6 +146,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.createNotificationChannel()
     CleverTap.registerForPush()
     CleverTap.addNotificationClickedListener(onNotificationClickedListener)
+    CleverTap.onInAppNotificationClick(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
 
@@ -289,9 +292,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
         await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey.data, false)
       }
-
-      // To delay showing clevertap In-App messages until after app launch
-      CleverTap.suspendInAppNotifications()
 
     })()
 
