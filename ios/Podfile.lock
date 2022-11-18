@@ -1337,6 +1337,10 @@ PODS:
     - React-jsi (= 0.70.5)
     - React-logger (= 0.70.5)
     - React-perflogger (= 0.70.5)
+  - rive-react-native (3.0.41):
+    - React-Core
+    - RiveRuntime (= 2.0.12)
+  - RiveRuntime (2.0.12)
   - rn-update-apk (5.0.0):
     - React-Core
   - RNAudioRecorderPlayer (3.5.1):
@@ -1566,6 +1570,7 @@ DEPENDENCIES:
   - React-RCTVibration (from `../node_modules/react-native/Libraries/Vibration`)
   - React-runtimeexecutor (from `../node_modules/react-native/ReactCommon/runtimeexecutor`)
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
+  - rive-react-native (from `../node_modules/rive-react-native`)
   - rn-update-apk (from `../node_modules/rn-update-apk`)
   - RNAudioRecorderPlayer (from `../node_modules/react-native-audio-recorder-player`)
   - RNBootSplash (from `../node_modules/react-native-bootsplash`)
@@ -1669,6 +1674,7 @@ SPEC REPOS:
     - PayUIndia-PG-SDK
     - PayUIndia-UPICore
     - PromisesObjC
+    - RiveRuntime
     - Salvator
     - SDWebImage
     - SDWebImageWebPCoder
@@ -1806,6 +1812,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/runtimeexecutor"
   ReactCommon:
     :path: "../node_modules/react-native/ReactCommon"
+  rive-react-native:
+    :path: "../node_modules/rive-react-native"
   rn-update-apk:
     :path: "../node_modules/rn-update-apk"
   RNAudioRecorderPlayer:
@@ -2003,6 +2011,8 @@ SPEC CHECKSUMS:
   React-RCTVibration: 8e5c8c5d17af641f306d7380d8d0fe9b3c142c48
   React-runtimeexecutor: 7401c4a40f8728fd89df4a56104541b760876117
   ReactCommon: c9246996e73bf75a2c6c3ff15f1e16707cdc2da9
+  rive-react-native: c87587ed13ad58b8d6c57d1e4500a429128865cd
+  RiveRuntime: 00c431bf347aaad3a3d0ed381241cf945b537e1a
   rn-update-apk: aae84919e4a72fc9517cf72a50c48db563c3e321
   RNAudioRecorderPlayer: 308940de4f9d1448a064874fd9d83479ae47c7a7
   RNBootSplash: a9544ba7f1a68b561e61e9efc68e2b3eec05dcef
@@ -2047,6 +2057,6 @@ SPEC CHECKSUMS:
   Yoga: eca980a5771bf114c41a754098cd85e6e0d90ed7
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: a37a480bb5c57b817678c89d8de3d200499bdb61
+PODFILE CHECKSUM: 4456fdd937facd714538cd5675296c13d019d723
 
 COCOAPODS: 1.11.3
