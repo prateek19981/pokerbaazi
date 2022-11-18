@@ -21,7 +21,7 @@ export const Options = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations } = store.AppStaticConfigStore
   const { isM0M3User, isBottom } = store.AppStateStore
 
   Logger.logsEnabled = logsEnabled
@@ -149,6 +149,12 @@ export const Options = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>New Poker Animations</CustomText>
           <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleRiveAnimations}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Rive Animations</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={riveAnimations} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={toggleUAT}>

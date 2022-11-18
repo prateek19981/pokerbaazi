@@ -12,9 +12,9 @@ import lottieWinNormal from '../../../poker-table-view/blocks/block-winner/asset
 import lottieWinButton from '../../../poker-table-view/blocks/block-winner/assets/win-the-button-lottie.json'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import Rive, { Alignment, Fit, RiveRef } from 'rive-react-native'
+import { useStores } from '@models'
 
 const RIVE_WINNER_URL = "https://mobile.alphabetabox.com/config/assets/animations/rive/winner-animation-stars-v2.riv"
-const IS_RIVE = true
 
 export interface BlockWinnerProps {
   point: FloatingPoint
@@ -35,11 +35,13 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
   const { point, visible = false, duration: DURATION } = props
+  const store = useStores()
 
   const lottieRef = useRef(null)
   const glowRef = useRef(null)
   const containerRef = useRef(null)
   const riveRef = useRef<RiveRef>(null)
+  const IS_RIVE = store.AppStaticConfigStore.riveAnimations
   const winnerAnimationRef = IS_RIVE ? riveRef : lottieRef
 
   const visibility = useSharedValue(visible ? 1 : 0)

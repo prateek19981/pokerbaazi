@@ -1,11 +1,9 @@
 import React, { useRef } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
 
-import { CardView, StatusBar, CustomImage, CustomText } from '@components'
+import { CardView, CustomImage, CustomText, StatusBar } from '@components'
 import { Device, getVersion, images } from '@utils'
-import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 
 import { AppDebugProps } from './app-debug.props'
@@ -14,10 +12,9 @@ import { Options } from './options'
 
 const testID = 'StartScreen'
 
-export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
+export const AppDebug: React.FunctionComponent<AppDebugProps> = () => {
 
   const navigation = useNavigation()
-  const store = useStores()
   const version = getVersion()
 
   const { colors, isDark } = useTheme()
@@ -81,4 +78,4 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
 
     </>
   )
-})
+}
