@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-18T12:29:35.357Z",
+    "version": "2.2.488+staging-prod.soft",
+    "changes": [
+      "Enable/Disable Rive Animations From Debug Screen"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.488.apk"
+  },
+  {
     "time": "2022-11-18T12:09:59.876Z",
     "version": "2.2.487+staging-prod.hard",
     "changes": [
