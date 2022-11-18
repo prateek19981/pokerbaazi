@@ -1,4 +1,5 @@
 #import "AppDelegate.h"
+#import <CleverTap+InAppNotifications.h>
 
 static NSString *const kRNConcurrentRoot = @"concurrentRoot";
 
