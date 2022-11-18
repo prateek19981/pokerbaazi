@@ -1403,7 +1403,7 @@ PODS:
     - React
   - RNPermissions (3.6.1):
     - React-Core
-  - RNReanimated (2.12.0):
+  - RNReanimated (3.0.0-rc.6):
     - DoubleConversion
     - FBLazyVector
     - FBReactNativeSpec
@@ -2037,7 +2037,7 @@ SPEC CHECKSUMS:
   RNKeychain: ff836453cba46938e0e9e4c22e43d43fa2c90333
   RNPDF: 8526c7210ff375c29d2461c51945e2f5480f7b60
   RNPermissions: dcdb7b99796bbeda6975a6e79ad519c41b251b1c
-  RNReanimated: 2a91e85fcd343f8af3c58d3425b99fdd285590a5
+  RNReanimated: 069f3aff5df4cbefaf81589c0622370073a89f1d
   RNScreens: 34cc502acf1b916c582c60003dc3089fa01dc66d
   RNSentry: 35d1debe8bc2c6c3d838ed74194302f63e2171f8
   RNShare: 36aa3e6958373a0ad1c95a1c960adef589da3794
