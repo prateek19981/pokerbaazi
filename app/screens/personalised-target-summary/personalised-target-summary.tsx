@@ -182,7 +182,7 @@ export const PersonalisedTargetSummary: React.FunctionComponent<TargetSummaryScr
 
   return (
     <CustomImageBackground style={styles.Container} source={images.target_summary_bg}>
-      <ScreenHeader title={'Your Targets'} containerStyle={styles.HeaderStyle} />
+      <ScreenHeader title={'My Missions'} containerStyle={styles.HeaderStyle} />
       <CustomFlashList
         keyExtractor={listKeyExtractor}
         stickyHeaderIndices={[2]}

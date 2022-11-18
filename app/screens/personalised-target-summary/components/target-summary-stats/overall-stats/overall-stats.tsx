@@ -20,7 +20,7 @@ export const OverallStats = observer(() => {
     { key: 'tickets', title: 'Tickets', amount: totalTicketsAmount },
     { key: 'rcc', title: 'RCC', amount: totalRccAmount },
     { key: 'rcb', title: 'RCB', amount: totalRcbAmount },
-    { key: 'cash', title: 'Cash', amount: totalCashAmount },
+    { key: 'cash', title: 'Commission', amount: totalCashAmount },
   ]
 
   const handleTicketsOnPress = useRef(() => {

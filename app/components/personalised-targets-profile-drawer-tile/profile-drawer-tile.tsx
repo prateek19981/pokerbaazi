@@ -7,6 +7,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './profile-drawer-tile.styles'
+import { translate } from '@translate'
 
 export const ProfileDrawerTile = ({ onPress }) => {
   const { colors, isDark } = useTheme()
@@ -22,8 +23,8 @@ export const ProfileDrawerTile = ({ onPress }) => {
           <CustomImage source={images['image_target_icon']} resizeMode={'contain'} style={styles.TargetIcon} />
         </View>
         <View>
-          <CustomText style={styles.HeaderText}>CHECK ALL YOUR TARGETS</CustomText>
-          <CustomText style={styles.DescriptionText}>Earn Coins and Win Prize</CustomText>
+          <CustomText style={styles.HeaderText}>{translate(`personalisedTarget.profileTileHeader`)}</CustomText>
+          <CustomText style={styles.DescriptionText}>{translate(`personalisedTarget.profileTileSubText`)}</CustomText>
         </View>
         <CustomImage source={images['image_right_arrow_icon']} style={styles.RightArrowIcon} />
       </CustomImageBackground>
