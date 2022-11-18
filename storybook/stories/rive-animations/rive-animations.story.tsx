@@ -32,7 +32,7 @@ export const RiveAnimationsStory = () => {
             fit={Fit.ScaleDown}
             alignment={Alignment.Center}
             style={styles.RiveUrl}
-            url='https://public.rive.app/community/runtime-files/53-94-progressbar.riv'
+            url='https://mobile.alphabetabox.com/config/assets/animations/rive/winner-animation-v1.riv'
             // stateMachineName={'Jellyfish'}
             autoplay={false}
           />
