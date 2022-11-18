@@ -48,7 +48,7 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
                     {item.label}
                   </CustomText>
                   <CustomText style={styles.SubLabelText}>
-                    {item.subLabel?.replace('__TOURNAMENT__', transaction.tournament || 'Tournament') || ''}
+                    {item.subLabel?.replace('__TOURNAMENT__', transaction.tournament || 'Tournament').replace('__SOURCE__', transaction.ticketSource || 'Source') || ''}
                   </CustomText>
                 </View>
               </View>
