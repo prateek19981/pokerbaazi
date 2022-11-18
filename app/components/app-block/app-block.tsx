@@ -81,6 +81,7 @@ export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observ
       showHeader={false}
       animationOffset={-500}
       enableSwipe={false}
+      tag={'AppBlock'}
     >
       { !isDeviceParamsAllowed
         ? <DeviceParamsBlockedModal onExit={onExit} />

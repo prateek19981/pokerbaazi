@@ -1022,6 +1022,7 @@ const PokerModalChatComponent = memo(
           </View>
         </View>
         <SwipeModal
+          tag={'PokerModalChatActionSheet'}
           ref={actionSheetRef}
           animationOffset={-500}
           onBackdropPress={closeActionSheet}
@@ -1042,6 +1043,7 @@ const PokerModalChatComponent = memo(
           />
         </SwipeModal>
         <SwipeModal
+          tag={'PokerModalChatOptions'}
           ref={optionSheetRef}
           animationOffset={-500}
           onBackdropPress={closeOptionSheet}
@@ -1062,6 +1064,7 @@ const PokerModalChatComponent = memo(
           />
         </SwipeModal>
         <SwipeModal
+          tag={'PokerModalChatUserSheet'}
           ref={userSheetRef}
           animationOffset={-500}
           onBackdropPress={closeUserSheet}

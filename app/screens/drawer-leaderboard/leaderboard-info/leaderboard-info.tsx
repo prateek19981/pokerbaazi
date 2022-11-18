@@ -456,6 +456,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             />
           )}
           <SwipeModal
+            tag={'LeaderboardInfo'}
             ref={infoRef}
             onBackdropPress={onModalHide}
             slideDirection={'top'}

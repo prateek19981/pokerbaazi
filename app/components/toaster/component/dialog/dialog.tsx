@@ -107,6 +107,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
 
   return (
     <SwipeModal
+      tag={'ToasterDialog'}
       isVisible={isVisible}
       onBackdropPress={onModalHide}
       slideDirection={'top'}

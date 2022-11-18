@@ -1,6 +1,13 @@
 import { ActivityIndicator, View, ViewStyle } from 'react-native'
 import { MutableRefObject, ReactNode, ReactNodeArray } from 'react'
 
+export enum ModalAnimation {
+  SLIDE = 'slide',
+  FADE = 'fade',
+  SPRING = 'spring',
+  NONE = 'none'
+}
+
 export interface SwipeModalProps {
   /**
    * Enable/disable swipe of modal.
@@ -10,7 +17,7 @@ export interface SwipeModalProps {
   /**
    * In out animation of modal.
    */
-  inOutAnimation?: 'slide' | 'fade' | 'spring' | 'none'
+  inOutAnimation?: ModalAnimation
 
   /**
    * Slide direction of modal.
@@ -130,7 +137,7 @@ export interface SwipeModalProps {
   /**
    * Swipe modal tag.
    */
-  tag?: string
+  tag: string
 
   /**
    * Move the modal up if the keyboard is open.

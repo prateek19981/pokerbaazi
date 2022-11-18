@@ -135,6 +135,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
   return (
     <SwipeModal
+      tag={'PokerModalRebuy'}
       ref={reBuyRef}
       onBackdropPress={cancelRebuy}
       onModalHide={cancelRebuy}

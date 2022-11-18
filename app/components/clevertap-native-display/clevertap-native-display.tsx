@@ -69,6 +69,7 @@ export const ClevertapNativeDisplay = observer(() => {
         onModalHide={onModalHide}
         onBackdropPress={onModalHide}
         containerStyle={styles.SwipeModalContainer}
+        tag={'CleverTapNativeDisplay'}
       >
         <View style={styles.ModalContainer}>
           <CustomText style={styles.SegmentHeader}>{'Select segment'}</CustomText>

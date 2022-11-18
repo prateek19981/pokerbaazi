@@ -84,6 +84,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
 
   return (
     <SwipeModal
+      tag={'ShareScreenshot'}
       ref={shareScreenshotModalRef}
       isVisible={false}
       onBackdropPress={hide}

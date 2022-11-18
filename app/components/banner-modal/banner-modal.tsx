@@ -11,6 +11,7 @@ import { SwipeModal } from '../swipe-modal'
 
 import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
 import { Device } from '@baazi-games/rn-utils-device'
+import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
 
 export const BannerModal: FunctionComponent = observer(() => {
 
@@ -58,8 +59,9 @@ export const BannerModal: FunctionComponent = observer(() => {
       containerStyle={styles.ParentContainer}
       isVisible={isVisible && imageLoaded}
       onModalShow={onModalShow}
-      inOutAnimation={'slide'}
+      inOutAnimation={ModalAnimation.SLIDE}
       slideDirection={'right'}
+      tag={"BannerModal"}
       modalStyle={!isMinimised ? styles.Modal : styles.ModalMini}
     >
       <CustomTouchableOpacity activeOpacity={0.9} style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>

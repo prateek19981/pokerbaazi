@@ -96,6 +96,7 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
       onModalClosing={onModalClose}
       avoidKeyboard={true}
       keyboardVerticalOffset={64}
+      tag={'OTPModal'}
     >
       <View style={styles.Container}>
         <View style={styles.ContainerLock}>

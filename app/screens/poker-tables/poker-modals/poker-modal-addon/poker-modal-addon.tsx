@@ -51,6 +51,7 @@ export const PokerModalAddon = memo(
 
     return (
       <SwipeModal
+        tag={'PokerModalAddon'}
         ref={addOnModalRef}
         onBackdropPress={hide}
         onModalHide={hide}
