@@ -147,7 +147,11 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     <Animated.View animatedProps={containerProps} style={[styles.Container, containerStyle]} pointerEvents={'none'}>
       <AnimatedTextInput style={styles.Amount} animatedProps={amountProps} editable={false} underlineColorAndroid={null}/>
       <ReanimatedFastImage style={[styles.Backer, backerStyle]} resizeMode={'contain'} source={glowSource} />
-      <ReanimatedLottieView style={[styles.LottieContainer, lottieStyle]} ref={lottieRef} source={undefined} loop={true} />
+      <ReanimatedLottieView
+        style={[styles.LottieContainer, lottieStyle]}
+        ref={lottieRef} source={undefined} loop={true}
+        onAnimationFinish={() => console.log('BlockWinner: Lottie-Finish')}
+      />
     </Animated.View>
   )
 

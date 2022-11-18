@@ -42,6 +42,7 @@ export const styles = StyleSheet.create({
   },
 
   SpinnerLottie: {
+    position: 'absolute',
     width: SPINNER_WIDTH_HEIGHT,
     height: SPINNER_WIDTH_HEIGHT,
   },
