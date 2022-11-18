@@ -26,6 +26,7 @@ import { PlayerPoints } from './use-game-points'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { Logger } from '@services'
+import { useStores } from '@models'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
@@ -49,6 +50,7 @@ const styles = StyleSheet.create({
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
   const blocksVisibility = useSharedValue(0)
+  const store = useStores()
 
   const blocks = {
     dealCards: useRef(null),
@@ -124,23 +126,23 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const cachedBlocks = useMemo(() => {
     return (
       <Animated.View ref={blocksRef} style={[styles.Container, containerStyle]} onLayout={onBlocksLayout}>
-        {config.ENABLED_BLOCKS.timeExtra && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.handStrength && <BlockPlayerHandStrength ref={blocks.handStrength} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}
+        {store.AppStaticConfigStore.blockTimeExtraEnabled && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />}
+        {store.AppStaticConfigStore.blockHandStrengthEnabled && <BlockPlayerHandStrength ref={blocks.handStrength} duration={DURATION_BLOCKS}/>}
+        {store.AppStaticConfigStore.blockDetailsEnabled && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />}
+        {store.AppStaticConfigStore.blockRitEnabled && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
+        {store.AppStaticConfigStore.blockBankChipsEnabled && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
+        {store.AppStaticConfigStore.blockOpenCardsEnabled && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}
         <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
-          {config.ENABLED_BLOCKS.dealer && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
-          {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress}/>}
-          {config.ENABLED_BLOCKS.moveChips && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS}/>}
-          {config.ENABLED_BLOCKS.player && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress}/>}
-          {config.ENABLED_BLOCKS.timing && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
-          {config.ENABLED_BLOCKS.winner && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
+          {store.AppStaticConfigStore.blockDealersEnabled && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
+          {store.AppStaticConfigStore.blockDealCardsEnabled && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress}/>}
+          {store.AppStaticConfigStore.blockUserChipsEnabled && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS}/>}
+          {store.AppStaticConfigStore.blockPlayersEnabled && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress}/>}
+          {store.AppStaticConfigStore.blockTimingsEnabled && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
+          {store.AppStaticConfigStore.blockWinnersEnabled && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
         </Animated.View>
-        {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
-        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        {store.AppStaticConfigStore.blockChatsBubbleEnabled && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
+        {store.AppStaticConfigStore.blockEmojisEnabled && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
+        {store.AppStaticConfigStore.bockStatusesEnabled && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />}
       </Animated.View>
     )
   }, [])

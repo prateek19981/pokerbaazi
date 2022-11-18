@@ -75,6 +75,7 @@ export default {
     rit: enableBlocks && true,
     handStrengthMeter: enableBlocks && true,
     throwingObjects: enableBlocks && true,
+    statuses: enableBlocks && true,
   },
 
   ENABLED_MODALS: {

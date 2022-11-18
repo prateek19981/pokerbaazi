@@ -151,6 +151,100 @@ export const Options = observer(() => {
           <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
+        { newBlocksEnabled && (<>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockTimeExtraEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Time Extra</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockTimeExtraEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockHandStrengthEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Hand Strength</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockHandStrengthEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockDetailsEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Details</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockDetailsEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockRitEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Rit</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockRitEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockBankChipsEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Bank Chips </CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockBankChipsEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockOpenCardsEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Open Cards </CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockOpenCardsEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockDealersEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Dealers </CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockDealersEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockDealCardsEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Deal Cards</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockDealCardsEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockUserChipsEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block User Chips</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockUserChipsEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockPlayersEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Players</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockPlayersEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockTimingsEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Timings</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockTimingsEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockWinnersEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Winners</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockWinnersEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockChatsBubbleEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Chats Bubble</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockChatsBubbleEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockEmojisEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Emojis</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockEmojisEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBlockStatusesEnabled}>
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>Block Statuses</CustomText>
+            <Switch style={styles.MenuItemSwitch} value={store.AppStaticConfigStore.blockStatusesEnabled} disabled={true} />
+          </CustomTouchableOpacity>
+
+        </>)}
+
         <CustomTouchableOpacity style={styles.MenuItem} onPress={toggleUAT}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Enable UAT</CustomText>
