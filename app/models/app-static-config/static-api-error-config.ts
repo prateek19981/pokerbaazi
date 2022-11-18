@@ -157,8 +157,15 @@ export const apiErrorConfig = {
     'yourGivenEmailIsInvalid': 'Your given email is not valid',
     'userNotExist': 'User Not Exists With Given Email Id.'
   },
+  '422033': {
+    'fallbackMessage': 'The date range selected is invalid.',
+  },
+  '422034': {
+    'fallbackMessage': 'The date range selected is invalid.',
+  },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
+    'dateValidationError': 'The date range selected is invalid.',
   },
   '422063': {
     'fallbackMessage': 'Date must be greater than today',
@@ -243,17 +250,35 @@ export const apiErrorConfig = {
   '422202': {
     'fallbackMessage': 'User request is already in pending',
   },
+  '422206': {
+    'fallbackMessage': 'Uh Oh! We are facing some issues in loading your missions. Error Code: 206',
+  },
   '422208': {
-    'fallbackMessage': 'This target is expired now. Please contact player relations for more details',
+    "fallbackMessage": 'Oops! Looks like your mission has expired. Eligible winnings have been credited automatically.'
   },
   '422209': {
-    'fallbackMessage': 'This target is no more available. Please contact player relations for more details',
+    'fallbackMessage': 'Uh Oh! We are facing some issues in loading your missions. Error Code: 209',
+  },
+  '422210': {
+    "fallbackMessage": 'Something went wrong.'
+  },
+  '422212': {
+    'fallbackMessage': 'Uh Oh! We are facing some issues in loading your missions. Error Code: 212',
+  },
+  '422213': {
+    'fallbackMessage': 'Uh Oh! We are facing some issues in loading your missions. Error Code: 213',
+  },
+  '422214': {
+    "fallbackMessage": 'You are short of coins to claim this target'
+  },
+  '422215': {
+    'fallbackMessage': 'Uh Oh! We are facing some issues in crediting your ticket. Error Code: 215',
   },
   '422216': {
     'fallbackMessage': 'Prize claim request is not valid. Please contact player relations for more details',
   },
   '422218': {
-    'fallbackMessage': 'Multiple claims of milestone not allowed'
+    "fallbackMessage": 'This milestone can only be claimed once'
   },
   '422301': {
     'fallbackMessage': 'Oops! Looks like the Government Servers are unresponsive. Please try again in Sometime',
