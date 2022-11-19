@@ -61,10 +61,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     const table = store.PokerTables.activeTable
     const gameState = table?.c?.gameState
     if (gameState?.isTourney) {
-      sharedComponents?.componentsRef?.miniTourney?.current &&
-      sharedComponents.componentsRef.miniTourney.current.show(gameState)
+      sharedComponents?.componentsRef?.miniTourney?.current?.show()
     } else {
-      sharedComponents?.componentsRef?.stats?.current && sharedComponents.componentsRef.stats.current.show(gameState)
+      sharedComponents?.componentsRef?.stats?.current?.show(gameState)
     }
     trackCustomEventFirebase(TRACK_EVENTS.GAME_STATS_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,

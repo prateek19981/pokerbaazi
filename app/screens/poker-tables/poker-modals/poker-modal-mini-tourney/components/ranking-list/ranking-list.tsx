@@ -1,17 +1,14 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
-import { FlatList } from 'react-native-gesture-handler'
 
-import { CustomText } from '@components'
+import { CustomFlashList, CustomText } from '@components'
 import { useStores } from '@models'
 
 import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
 import { RankingListRow } from '../ranking-list-row/ranking-list-row'
 import { TOURNEY_LIST_STATUS } from '@constants'
-
-const ITEM_HEIGHT = 40
-// const ITEM_WIDTH = Device.screenWidth * 0.8
+import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, onTablePress, tableList } = props
@@ -33,7 +30,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     )
   }
 
-  const renderItems = ({ item }) => {
+  const renderItem = ({ item }) => {
     const indexOfReentry = item.userName.indexOf("(")
     const isHighlight = (
       (item.userName.toLowerCase() === store.AuthStore.userNickname.toLowerCase()) ||
@@ -76,48 +73,19 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     )
   }
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
   return (
     <>
       <ListHeader/>
-      <FlatList
+      <CustomFlashList
         data={playerEntriesList}
+        renderItem={renderItem}
+        estimatedItemSize={ITEM_HEIGHT}
         keyExtractor={(item, index) => item.userName + index}
-        renderItem={renderItems}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
-        initialNumToRender={8}
-        style={styles.ListContainer}
-        getItemLayout={getItemLayout}
+        containerStyle={styles.ListContainer}
         showsVerticalScrollIndicator={false}
-        ListFooterComponent={<View style={styles.ListFooter}/>}
+        contentContainerStyle={styles.FlatListContentContainer}
       />
     </>
   )
-
-  // const layoutProvider = useMemo(() => new LayoutProvider(
-  //   (index) => index,
-  //   (type, dim) => {
-  //     dim.width = ITEM_WIDTH
-  //     dim.height = ITEM_HEIGHT
-  //   }), [playerEntriesList])
-
-  // return (
-  //   <>
-  //     <ListHeader/>
-  //      <RecyclerView
-  //       data={playerEntriesList}
-  //       renderItem={renderItems}
-  //       layoutProvider={layoutProvider}
-  //       ListEmptyComponent={() =>
-  //         <View style={styles.ListContainer}>
-  //           <CustomText style={styles.EmptyList}>No records available !</CustomText>
-  //         </View>
-  //       }
-  //       containerStyle={styles.ListContainer}
-  //      />
-  //   </>
-  // )
 })

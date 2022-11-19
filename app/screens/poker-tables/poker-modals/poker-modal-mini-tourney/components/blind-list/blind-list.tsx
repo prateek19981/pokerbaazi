@@ -1,18 +1,25 @@
 import React, { FunctionComponent } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, FlatList } from '@utils'
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { convertNumberToCommasKLC } from '@utils'
+import { CustomFlashList, CustomText, CustomTouchableOpacity } from '@components'
 
 import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
-import { styles } from './blind-list.styles'
+import { ITEM_HEIGHT, styles } from './blind-list.styles'
 
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[],
   currentLevel: string
 }
 
-const ITEM_HEIGHT = 40
+const ListHeader = () => (
+  <View style={styles.ListHeader}>
+    <CustomText style={[styles.LevelHeader, styles.HeaderText]}>Level</CustomText>
+    <CustomText style={[styles.BlindsHeader, styles.HeaderText]}>Blinds</CustomText>
+    <CustomText style={[styles.AnteHeader, styles.HeaderText]}>Ante</CustomText>
+    <CustomText style={[styles.MinsHeader, styles.HeaderText]}>Mins</CustomText>
+  </View>
+)
 
 export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => {
   const { stakeDetails, currentLevel = '' } = props
@@ -21,18 +28,7 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
     (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
   )
 
-  const ListHeader = () => {
-    return (
-      <View style={styles.ListHeader}>
-        <CustomText style={[styles.LevelHeader, styles.HeaderText]}>Level</CustomText>
-        <CustomText style={[styles.BlindsHeader, styles.HeaderText]}>Blinds</CustomText>
-        <CustomText style={[styles.AnteHeader, styles.HeaderText]}>Ante</CustomText>
-        <CustomText style={[styles.MinsHeader, styles.HeaderText]}>Mins</CustomText>
-      </View>
-    )
-  }
-
-  const renderItems = ({ item }: {item: PokerTableStakeDetails}) => {
+  const renderItem = ({ item }: {item: PokerTableStakeDetails}) => {
     let isHighlight
     if (currentLevels.length > 1) {
       isHighlight = (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
@@ -51,22 +47,19 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
     )
   }
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
   return (
-    <FlatList
-      initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
-      data={stakeDetails}
-      renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader/>}
-      keyExtractor={item => item.level.toString()}
-      ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
-      stickyHeaderIndices={[0]}
-      initialNumToRender={8}
-      style={styles.ListContainer}
-      getItemLayout={getItemLayout}
-    />
+    <>
+      <ListHeader/>
+      <CustomFlashList
+        initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
+        data={stakeDetails}
+        estimatedItemSize={ITEM_HEIGHT}
+        renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item.level.toString()}
+        ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No blind structure available</CustomText>}
+        containerStyle={styles.ListContainer}
+      />
+    </>
   )
 }

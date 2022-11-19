@@ -1,5 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { MODAL_WIDTH } from '../../../constants'
+
+export const ITEM_HEIGHT = 40
 
 export const styles = StyleSheet.create({
   ListHeader: {
@@ -8,6 +11,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    width: MODAL_WIDTH,
   } as ViewStyle,
 
   HeaderText: {
@@ -91,11 +95,12 @@ export const styles = StyleSheet.create({
 
   SubContainer: {
     flexDirection: 'row',
-    height: 40,
+    height: ITEM_HEIGHT,
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.black45,
     justifyContent: 'center',
     alignItems: 'center',
+    width: MODAL_WIDTH,
   } as ViewStyle,
 
   PB35: {

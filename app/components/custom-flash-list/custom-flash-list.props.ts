@@ -27,6 +27,8 @@ export interface CustomFlashListProps {
   estimatedItemSize?: number
   keyExtractor?: (item: any, index: any) => string
 
+  initialScrollIndex?: number
+
   emptyListTitle?: string
   emptyListMessage?: string
 
@@ -38,6 +40,7 @@ export interface CustomFlashListProps {
   loaderComponent?: any
 
   contentContainerStyle?: ViewStyle
+  containerStyle?: ViewStyle
 
   onEndReached?: () => void
   onEndReachedThreshold?: number
