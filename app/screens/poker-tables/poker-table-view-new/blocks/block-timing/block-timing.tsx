@@ -107,7 +107,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
         sourceJson: JSON.stringify(timerLottie),
         speed: TIMER_LOTTIE_SPEED / milliseconds
       })
-      lottieRef.current?.play(TIMER_LOTTIE_FRAMES, 0)
+      lottieRef.current?.play()
 
       await Promise.all([
         animateTiming(spinning, 1000 - (animate ? DURATION.TIMING_HIDE : 0), {

@@ -1500,16 +1500,16 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <StatusUseCase/>
+            <StatusesUseCase/>
+            <BankUseCase/>
+            <ChipsUseCase/>
+            <BankUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>
-            <BankUseCase/>
             <DealCardsUseCase/>
-            <StatusUseCase/>
             <DealerUseCase/>
-            <ChipsUseCase/>
             <OpenCardsUseCase/>
-            <BankUseCase/>
-            <StatusesUseCase/>
             <PlayerUseCase/>
             <ResetUseCase/>
             <CardsHandStrengthUseCase/>
