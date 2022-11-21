@@ -10,6 +10,10 @@ import { RankingListRow } from '../ranking-list-row/ranking-list-row'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 
+const EmptyList = () => (
+  <CustomText style={styles.EmptyList}>No records available</CustomText>
+)
+
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, onTablePress, tableList } = props
   const store = useStores()
@@ -75,15 +79,14 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
 
   return (
     <>
-      <ListHeader/>
+      <ListHeader />
       <CustomFlashList
-        data={playerEntriesList}
+        data={playerEntriesList || []}
         renderItem={renderItem}
         estimatedItemSize={ITEM_HEIGHT}
         keyExtractor={(item, index) => item.userName + index}
-        ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
+        ListEmptyComponent={EmptyList}
         containerStyle={styles.ListContainer}
-        showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.FlatListContentContainer}
       />
     </>

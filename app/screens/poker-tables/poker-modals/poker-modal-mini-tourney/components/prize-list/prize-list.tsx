@@ -54,10 +54,10 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ prizeLis
         data={prizeList || []}
         renderItem={renderItem}
         estimatedItemSize={ITEM_HEIGHT}
-        showsVerticalScrollIndicator={false}
         keyExtractor={item => String(item.rank || item.label)}
-        ListEmptyComponent={() => <EmptyList/>}
-        style={styles.ListContainer}
+        ListEmptyComponent={EmptyList}
+        containerStyle={styles.ListContainer}
+        contentContainerStyle={styles.FlatListContentContainer}
       />
     </>
   )

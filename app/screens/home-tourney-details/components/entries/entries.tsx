@@ -106,13 +106,13 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
       }
     }
     const isBusted = item.status === 0 && item.walletAmount === 0
-    const showTableIcon = !userPrize && !isBusted
-
+    const showTableIcon = !userPrize && !isBusted && [TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED].includes(status)
     const isFadeOut = showTableIcon ? false : status !== TOURNEY_LIST_STATUS.FINISHED
+
     return (
       <EntriesRow
         userPrize={userPrize}
-        isCurrentUser={Number(item.userId) === Number(currentUser?.userId)}
+        isCurrentUser={item.isFooter && Number(item.userId) === Number(currentUser?.userId)}
         item={item}
         openTable={openTable}
         openCareerProfile={openCareerProfile}
@@ -124,7 +124,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   }, [currentUser])
 
   const RenderFooter = useCallback(() => {
-    return renderItem({ item: currentUser })
+    return renderItem({ item: { ...currentUser, isFooter: true } })
   }, [currentUser])
 
   return isLoading ? <Loader /> : (
