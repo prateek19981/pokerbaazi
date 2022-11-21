@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { ActivityIndicator, View } from 'react-native'
+import { ActivityIndicator, KeyboardAvoidingView, View } from 'react-native'
 import { colors } from '@theme'
 import { CustomPressable, CustomText } from '../custom-native-components'
 import { SwipeModalProps } from './swipe-modal.props'
@@ -22,6 +22,8 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
     onModalShow,
     onModalHide,
     onBackdropPress,
+    avoidKeyboard = false,
+    keyboardVerticalOffset = 0,
     visibleInitially = false,
     lazy = false,
     renderContent = true,
@@ -32,7 +34,9 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
     headerContainerStyle,
     tag = "UNKNOWN_MODAL"
   } = props
+
   const isSameReference = onModalHide === onBackdropPress
+  const SubContainer = avoidKeyboard ? KeyboardAvoidingView : View
 
   const _isVisible = useRef<boolean>(false)
   const backdropPressed = useRef<boolean>(false)
@@ -85,7 +89,7 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <CustomPressable animated={false} ref={backdropRef} style={[styles.ModalBackground, { backgroundColor: backdropColor }]} onPress={(onBackdropPress && handleOnBackdropPress) || null} />
-      <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
+      <SubContainer behavior={'padding'} style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'} keyboardVerticalOffset={keyboardVerticalOffset}>
         {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
         <View
           style={[
@@ -103,7 +107,7 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
             <ActivityIndicator ref={loaderRef} style={loaderStyle} size={loaderSize} color={loaderColor} animating={false}/>
           </View>
         </View>
-      </View>
+      </SubContainer>
     </View>
   )
 }))

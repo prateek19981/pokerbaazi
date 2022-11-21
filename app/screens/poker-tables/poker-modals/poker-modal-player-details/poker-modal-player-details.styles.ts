@@ -541,9 +541,13 @@ export const styles = StyleSheet.create({
     marginTop: 12,
   } as TextStyle,
 
-  SaveContainer: {
-    marginLeft: 23,
-  },
+  CancelSaveButton: {
+    height: 35,
+    width: 115,
+    borderRadius: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 
   ButtonContainer: {
     flexDirection: 'row',
@@ -552,19 +556,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CancelButton: {
-    height: 35,
-    width: 115,
     backgroundColor: colors.palette.orange15,
-    justifyContent: 'center',
-    alignItems: 'center',
   } as ViewStyle,
 
   SaveButton: {
-    height: 35,
-    width: 115,
     backgroundColor: colors.palette.green4E,
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginLeft: 23,
   } as ViewStyle,
 
   ButtonText: {
