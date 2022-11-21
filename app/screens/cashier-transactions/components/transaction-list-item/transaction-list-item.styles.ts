@@ -170,5 +170,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     paddingVertical: 12,
-  } as ViewStyle
+  } as ViewStyle,
+  SubLabelText: {
+    fontSize: 12,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyFC,
+    paddingHorizontal: 15,
+    marginTop: 10
+  }
 })

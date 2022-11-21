@@ -137,7 +137,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
             <DepositCode depositCode={transaction.depositCode}/>
             <DropDownArrow
               label={statusConfig.dropDownLabel}
-              isVisible={statusConfig.showDropDown || showBreakup}
+              isVisible={statusConfig.showDropDown || showBreakup || (transaction.subType === 'Deposit' && transaction.status === 'Failed' && transaction.gatewayId)}
               isStatusDetailVisible={isStatusDetailVisible}
               onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
             />
@@ -159,6 +159,11 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
         {
           isStatusDetailVisible && (transaction.tournament || transaction.isFraud || statusConfig.showDropDown)
             ? <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
+            : null
+        }
+        {
+          isStatusDetailVisible && (transaction.subType === 'Deposit' && transaction.gatewayId)
+            ? <CustomText style={styles.SubLabelText}>{`Transaction ID: ${transaction.gatewayId}`}</CustomText>
             : null
         }
       </View>

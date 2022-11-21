@@ -23,7 +23,8 @@ const getTransformedData = (list = []) => {
       feeDeducted: item.fee_deducted > 0 ? item.fee_deducted : 0,
       tdsDeducted: item.tds_deducted > 0 ? item.tds_deducted : 0,
       creditedAmount: item.credited_amount > 0 ? item.credited_amount : 0,
-      ticketSource: item.ticket_source || ''
+      ticketSource: item.ticket_source || '',
+      gatewayId: item.gateway_id
     })
   })
   return dataList
