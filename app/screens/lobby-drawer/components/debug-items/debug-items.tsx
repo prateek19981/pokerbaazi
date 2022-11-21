@@ -37,7 +37,7 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
           gameId: 1,
           uniquePlayerId: 100,
           zoomConfigId: 1,
-          numberOfSeats: 4,
+          numberOfSeats: 3,
           isSitOutDummyTable: false,
           isDummy: true,
           showTutorial: true,

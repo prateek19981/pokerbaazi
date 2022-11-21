@@ -38,7 +38,7 @@ export const PokerModalReviewHandRanking = observer(
         enableSwipe={false}
         backdropColor={colors.transparent}
         containerStyle={styles.Container}
-        slideDirection={'left'}
+        slideDirection={'bottom'}
       >
       <CustomImageBackground source={images['image_review_hand_ranking']} resizeMode={"contain"} style={styles.TextContainer}>
         <Text style={styles.HandRankingText}>{translate('pokerTable.reviewHandRanking')}</Text>

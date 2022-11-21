@@ -414,7 +414,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
 
     setFlip: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig, animationType: BlockCardFlipAnimationType = BlockCardFlipAnimationType.Right): Promise<void> => {
       if (!supportFlip) {
-        return Promise.reject(new Error('Card component doesn\'t support flip animation. Please set `supportFlip` prop to true.'))
+        return Promise.reject(new Error("Card component doesn't support flip animation. Please set `supportFlip` prop to true."))
       }
 
       if (value === flipValueRef.current && value !== TOGGLE) {

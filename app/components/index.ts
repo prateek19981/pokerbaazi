@@ -104,6 +104,11 @@ export * from './personalised-targets-home-screen-tile'
 export * from './personalised-targets-prize-item'
 export * from './personalised-targets-milestone-achieved-modal'
 export * from './personalised-targets-progress-bar'
+export * from './custom-animated-button-with-lottie'
+export * from './congratulations-modal'
+export * from './start-tutorial-modal'
+export * from './head-to-practice-table-modal'
+export * from './custom-audio-player-component'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

@@ -201,5 +201,12 @@ export const TRACK_EVENTS = {
   MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
   MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked',
 
+  // Interactive Tutorial events
+  HOW_TO_PLAY_STARTED_IT: 'how_to_play_started_it',
+  HOW_TO_PLAY__SKIPPED_STARTED: 'how_to_play_skipped_started_it',
+  HOW_TO_PLAY_SKIPPED_COMPLETED: 'how_to_play_skipped_completed_it',
+  HOW_TO_PLAY_COMPLETED_IT: 'how_to_play_completed_it',
+  HOW_TO_PLAY_PRACTICE_CLICKED: 'how_to_play_practice_clicked_it',
+
   ...TRACK_EVENTS_SCHOOL
 }

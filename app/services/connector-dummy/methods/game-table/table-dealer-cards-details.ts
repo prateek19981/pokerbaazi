@@ -17,6 +17,7 @@ function getCardRank(rank: string) {
   else if (rank === 'queen') return 'Q'
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
+  else if (rank === 'shadow') return 'S'
   else {
     Sentry.log(`Not found rank in DealerCardsDetail: ${JSON.stringify({ rank })}`)
     return null
@@ -28,6 +29,7 @@ function getCardSuit(this: DummyRoomHandler, suit: string) {
   else if (suit === 'spades') return 'S'
   else if (suit === 'clubs') return 'C'
   else if (suit === 'diamonds') return 'D'
+  else if (suit === 'none') return 'N'
   else {
     Sentry.log(`Not found suit in DealerCardsDetail: ${JSON.stringify({ suit })}`)
     return null
@@ -64,11 +66,14 @@ function getRitCards(this:DummyRoomHandler, cards) {
 }
 
 function getOpenCardsInfo(this: DummyRoomHandler, response: any) {
-  const result = { openCards: [], timestamp: 0, handStrength: null }
+  const result = { openCards: [], timestamp: 0, handStrength: null, highlights: [] }
 
   const nonRitCardsArr = Object.values(response.dealerCards).flat()
   const ritCards = getRitCards.call(this, response.dealerCardsRit)
   const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
+  if (response.highlights) {
+    result.highlights.push(...response.highlights)
+  }
 
   if (nonRitCards) {
     result.openCards.push(...nonRitCards)

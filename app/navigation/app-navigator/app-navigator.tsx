@@ -28,6 +28,9 @@ import {
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
+  HeadToPracticeTableModal,
+  StartTutorialModal,
+  CongratulationsModal,
 } from '@components'
 
 import { Storybook } from '../../../storybook'
@@ -422,6 +425,9 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
+      <HeadToPracticeTableModal />
+      <StartTutorialModal />
+      <CongratulationsModal />
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
@@ -492,6 +498,9 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <AppBlockModal />
       <BannerModal />
       <UsernameUpdateModal />
+      <HeadToPracticeTableModal />
+      <StartTutorialModal />
+      <CongratulationsModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />

@@ -232,6 +232,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
+        if (store.PokerTables.openTables.length === 0 && store?.AppStateStore?.appSessionCount < 3) {
+          store.UserStore.setIsStartTutorialVisible(true)
+        }
 
       } catch (err) {
         console.log('ERROR', err)

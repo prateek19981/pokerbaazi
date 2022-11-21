@@ -11,6 +11,10 @@ export const styles = StyleSheet.create({
     justifyContent: "flex-start"
   },
 
+  Flex: {
+    flex: 1
+  },
+
   TextContainer: {
     width: Device.screenWidth - 65,
     flexDirection: 'row',
@@ -30,11 +34,15 @@ export const styles = StyleSheet.create({
   },
 
   NarrationText: {
-    flex: 1,
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
     marginTop: 5,
+  },
+
+  ProgressStyle: {
+    position: 'absolute',
+    marginLeft: 10,
   },
 
   NarratorImage: {
@@ -45,7 +53,9 @@ export const styles = StyleSheet.create({
   },
 
   ColoredText: {
-    color: colors.palette.greenFF6
+    color: colors.palette.greenFF6,
+    fontSize: 13,
+    fontFamily: fonts.regular,
   },
 
   ChipsIcon: {

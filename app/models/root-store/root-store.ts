@@ -55,6 +55,7 @@ import { AppStateModel } from '../app-state'
 import { AppUpdateModel } from '../app-update'
 import { HomeAllInOrFoldModel, HomeAOFTablesListModel } from '../home-all-in-or-fold'
 import { PersonalisedTargetModel } from '../personalised-targets/personalised-targets-store'
+import { CustomAudioPlayerModel } from '../custom-audio-player'
 
 const rootStoreProps = {
 
@@ -69,6 +70,7 @@ const rootStoreProps = {
   AppAssetsConfigStore: types.optional(AppAssetsConfigModel, AppAssetsConfigData),
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
+  CustomAudioPlayerStore: types.optional(CustomAudioPlayerModel, {}),
   BiometricsStore: types.optional(BiometricsModel, {}),
   InstalledAppsStore: types.optional(InstalledAppsModel, {}),
 

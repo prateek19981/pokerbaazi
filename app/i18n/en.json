@@ -878,6 +878,19 @@
     "couldNotStartZoom":"You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby."
   },
 
+  "tutorial": {
+   "chipsAutoCredited": "Practice Chips Auto-Credited to wallet",
+   "headToPracticeTable": "Head over to Practice tables",
+   "5LacChipsCredited": "*5 Lac Practice Chips Auto-Credited to your wallet",
+   "benefitedMoreThan": "Benefited more than",
+   "totalPlayes": "2K players",
+   "startTutorial": "Start Tutorial",
+   "iamPro": "I am a Pro, take me to the games",
+   "startPlaying": "Start Playing",
+   "alreadyJoined": "Table Already Joined",
+   "alreadyActiveTable": "You already have an active table. Please close all tables before continuing"
+  },
+
   "responsibleGaming": {
     "depositLimitChangeHeader": "Confirm Limit changes",
     "depositLimitChangeMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same.",

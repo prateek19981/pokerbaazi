@@ -1220,7 +1220,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           }
         }
         const openCards = params.openCards.map(normalizeCard)
-        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength).catch(onCatch)
+        blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights).catch(onCatch)
 
       } else if (event === 'table-shift-seats') {
         const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
@@ -1582,10 +1582,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         store.PokerTables?.activeTable?.setRaisedAmount?.(params)
       } else if (event === 'table-show-your-seat-image') {
         blocks.details.current?.toggleYourSeatImage(params)
+        blocks.details.current?.rotate()
       } else if (event === 'table-show-hand-strength-meter') {
         modals.handStrengthMeter?.current?.show()
       } else if (event === 'table-close-tutorial') {
-        modals.closeTutorial?.current?.closeTutorial()
+        modals.closeTutorial?.current?.closeTutorial({ openModal: true })
+      } else if (event === 'table-highlight-user-cards-update') {
+        blocks.dealCards?.current?.highlightCards(params.highlights)
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)

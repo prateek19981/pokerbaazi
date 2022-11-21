@@ -75,27 +75,6 @@ export const Options = observer(() => {
     codePush.default.restartApp(false)
   }
 
-  const openTutorial = useRef(() => {
-    navigation.navigate('PokerTableMain', {
-      openTableIds: [
-        {
-          id: 'Tutorial',
-          roomId: 'Tutorial',
-          serverAddress: '',
-          lobbyId: LOBBY_ID.TUTORIAL,
-          gameId: 1,
-          uniquePlayerId: 100,
-          zoomConfigId: 1,
-          numberOfSeats: 4,
-          isSitOutDummyTable: false,
-          isDummy: true,
-          showTutorial: true,
-        },
-      ],
-      disableAnimation: true,
-    })
-  }).current
-
   const handleResetAsyncStorage = useCallback(async () => {
     try {
       await Storage.clear()
@@ -214,12 +193,6 @@ export const Options = observer(() => {
         <CustomTouchableOpacity style={styles.MenuItem} onPress={openPokerSchoolIntro}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Open Poker School Introduction</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={openTutorial}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Open Interactive Tutorial</CustomText>
           <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
         </CustomTouchableOpacity>
 

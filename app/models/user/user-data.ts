@@ -164,7 +164,11 @@ export const userInitialData = {
     ...defaultFilterValues
   },
   coinsFetched: false,
-  personalisedModalTargetIdToBeSeen: 0
+  personalisedModalTargetIdToBeSeen: 0,
+  isStartTutorialVisible: false,
+  isCongratulationsModalVisible: false,
+  headToPracticeGamesModalVisible: false,
+  tutorialScreenNo: 0
 }
 
 export const KycStep = {

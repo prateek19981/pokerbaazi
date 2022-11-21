@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Linking, ScrollView, View } from 'react-native'
+import { Alert, Linking, ScrollView, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -19,6 +19,7 @@ import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
 import { LOBBY_ID } from '@constants'
+import { translate } from '@translate'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -43,25 +44,34 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   }).current
 
   const openTutorial = useRef(() => {
-    navigation.navigate('PokerTableMain', {
-      openTableIds: [
-        {
-          id: 'Tutorial',
-          roomId: 'Tutorial',
-          serverAddress: '',
-          lobbyId: LOBBY_ID.TUTORIAL,
-          gameId: 1,
-          uniquePlayerId: 100,
-          zoomConfigId: 1,
-          numberOfSeats: 3,
-          isSitOutDummyTable: false,
-          isDummy: true,
-          showTutorial: true,
-        },
-      ],
-      disableAnimation: true,
-    })
     closeDrawer()
+    if (store.PokerTables.openTables.length === 0) {
+      navigation.navigate('PokerTableMain', {
+        openTableIds: [
+          {
+            id: 'Tutorial',
+            roomId: 'Tutorial',
+            serverAddress: '',
+            lobbyId: LOBBY_ID.TUTORIAL,
+            gameId: 1,
+            uniquePlayerId: 100,
+            zoomConfigId: 1,
+            numberOfSeats: 3,
+            isSitOutDummyTable: false,
+            isDummy: true,
+            showTutorial: true,
+          },
+        ],
+        disableAnimation: true,
+      })
+    }
+    Alert.alert(
+      translate(`tutorial.alreadyJoined`),
+      translate(`tutorial.alreadyActiveTable`),
+      [
+        { text: translate(`commonMessages.continue`), onPress: () => { } }
+      ]
+    )
   }).current
 
   const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
