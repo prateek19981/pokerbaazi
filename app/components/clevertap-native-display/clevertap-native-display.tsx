@@ -42,7 +42,14 @@ export const ClevertapNativeDisplay = observer(() => {
         if (Device.isIOS) {
           setNativeKV(StyleSheet.flatten(response))
         } else {
-          setNativeKV(JSON.parse(response))
+          try {
+            const res = JSON.parse(response)
+            if (res) {
+              setNativeKV(res)
+            }
+          } catch (err) {
+            console.log('getNativeDisplayData', err)
+          }
         }
       }
     })

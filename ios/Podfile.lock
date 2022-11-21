@@ -1930,7 +1930,7 @@ SPEC CHECKSUMS:
   Flipper-RSocket: d9d9ade67cbecf6ac10730304bf5607266dd2541
   FlipperKit: 180dbb249cff246596a88840fd99a157ce66ea58
   fmt: ff9d55029c625d3757ed641535fd4a75fedc7ce9
-  glog: 04b94705f318337d7ead9e6d17c019bd9b1f6b1b
+  glog: 3d02b25ca00c2d456734d0bcff864cbc62f6ae1a
   GoogleAppMeasurement: e490e248af3da95afe8fa8e7baac232dc8d020b7
   GoogleDataTransport: 1c8145da7117bd68bbbed00cf304edb6a24de00f
   GoogleUtilities: bad72cb363809015b1f7f19beb1f1cd23c589f95
@@ -2059,4 +2059,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 4456fdd937facd714538cd5675296c13d019d723
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.11.2
