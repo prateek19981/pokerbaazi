@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomTextInput, SwipeModal, Timer, ModalAnimation } from '@components'
+import { CustomTextInput, SwipeModalNonAnimated, Timer } from '@components'
 import { colors, Icon } from '@theme'
 
 import { styles } from './poker-modal-tourney-break.styles'
@@ -45,12 +45,10 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
 
   return (
     <View ref={modalContainerRef} style={styles.ModalContainer} pointerEvents={'box-none'}>
-      <SwipeModal
+      <SwipeModalNonAnimated
         tag={'PokerModalTourneyBreak'}
         ref={breakModalRef}
         showHeader={false}
-        inOutAnimation={ModalAnimation.FADE}
-        animationDuration={75}
         backdropColor={colors.transparent}
         modalStyle={styles.ModalBackdropContainer}
         containerStyle={styles.Modal}
@@ -64,7 +62,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
             <Timer ref={timerRef} onTimeFinish={hide}/>
           </View>
         </View>
-      </SwipeModal>
+      </SwipeModalNonAnimated>
     </View>
   )
 }),

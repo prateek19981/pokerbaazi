@@ -9,8 +9,7 @@ import {
   CustomText,
   CustomTextInput,
   CustomTouchableOpacity,
-  SwipeModal,
-  ModalAnimation,
+  SwipeModalNonAnimated,
 } from '@components'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -253,15 +252,11 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   useImperativeHandle(ref, () => ({ show, hide, updateData }))
 
   return (
-    <SwipeModal
+    <SwipeModalNonAnimated
       ref={swipeModalRef}
-      animationDuration={400}
       onBackdropPress={onBackdropPress}
       showHeader={false}
-      inOutAnimation={ModalAnimation.FADE}
       modalStyle={styles.Modal}
-      animationInDuration={75}
-      animationOutDuration={75}
       tag={'PokerModalDealMaking'}
     >
       <View style={styles.Container}>
@@ -318,6 +313,6 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           </View>
         </View>
       </View>
-    </SwipeModal>
+    </SwipeModalNonAnimated>
   )
 }))

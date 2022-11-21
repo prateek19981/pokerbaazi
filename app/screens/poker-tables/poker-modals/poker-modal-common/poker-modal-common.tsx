@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomPressable, CustomText, CustomTextInput, SwipeModal, ModalAnimation } from '@components'
+import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -74,14 +74,12 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <SwipeModal
+    <SwipeModalNonAnimated
       ref={commonModalRef}
       tag={'PokerModalCommon'}
       onBackdropPress={hide}
       onModalHide={hide}
       showHeader={false}
-      inOutAnimation={ModalAnimation.FADE}
-      animationDuration={75}
       contentContainerStyle={styles.Container}
       modalStyle={styles.Modal}
     >
@@ -114,7 +112,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         )) : null}
       </View>
 
-    </SwipeModal>
+    </SwipeModalNonAnimated>
   )
 }),
 () => true
