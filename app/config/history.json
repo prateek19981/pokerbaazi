@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-21T09:57:46.927Z",
+    "version": "2.2.491+staging-prod.soft",
+    "changes": [
+      "webp Cards"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.491.apk"
+  },
+  {
     "time": "2022-11-21T06:48:04.014Z",
     "version": "2.2.490+staging-prod.soft",
     "changes": [
