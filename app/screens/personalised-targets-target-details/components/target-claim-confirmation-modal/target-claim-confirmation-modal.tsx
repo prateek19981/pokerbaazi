@@ -78,9 +78,9 @@ export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
           ) : null }
         </View>
         <View style={styles.FooterContainer}>
-          <View style={styles.ClaimableTextContainer}>
+          <CustomImageBackground source={images['image_prize_hint']} resizeMode={'stretch'} style={styles.ClaimableTextContainer}>
             <CustomText style={styles.CanBeClaimedText}>{isClaimable && isMultiClaimAllowed ? translate(`personalisedTarget.multiClaimText`) : translate(`personalisedTarget.singleClaimText`)}</CustomText>
-          </View>
+          </CustomImageBackground>
           <CustomText style={styles.ClaimAlertText}>{translate('personalisedTarget.claimAlert')}</CustomText>
           <View style={styles.FooterButtonContainer}>
             <CustomTouchableOpacity onPress={onCloseModal} style={styles.CancelButton}>

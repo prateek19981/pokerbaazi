@@ -873,5 +873,6 @@ export const images = {
   'td_arc_bg': getSource(require('../../screens/personalised-targets-target-details/assets/td-arc-bg.webp')),
   'target_details_header_bg': getSource(require('../../screens/personalised-targets-target-details/assets/target-details-header-bg.webp')),
   'expired_target_header_bg': getSource(require('../../screens/personalised-targets-expired-targets/assets/expired-target-header-bg.webp')),
-  'image_claimed_milestone_icon': getSource(require('../../screens/personalised-targets-target-details/assets/completed-icon.webp'))
+  'image_claimed_milestone_icon': getSource(require('../../screens/personalised-targets-target-details/assets/completed-icon.webp')),
+  'image_prize_hint': getSource(require('../../screens/personalised-targets-target-details/assets/claim-hint.webp'))
 }

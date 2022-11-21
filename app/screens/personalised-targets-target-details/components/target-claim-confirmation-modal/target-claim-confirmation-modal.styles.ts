@@ -145,17 +145,16 @@ export const styles = StyleSheet.create({
   } as TextStyle,
   ClaimableTextContainer: {
     height: 30,
-    borderWidth: 1,
     borderColor: colors.palette.yellowFFD5,
     marginBottom: 10,
     alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 5
+    borderRadius: 5,
   },
   CanBeClaimedText: {
     color: colors.palette.yellowFFD5,
     fontFamily: fonts.regular,
     fontSize: 12,
+    marginTop: 12
   },
   PrizeHintContainer: {
     height: 40,
