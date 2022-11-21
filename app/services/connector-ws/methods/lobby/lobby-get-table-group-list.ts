@@ -131,6 +131,8 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             firstRankPrize: this.parseInt(tourney.firstPrizeAmount),
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
             prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
+            completionTime: this.parseInt(tourney.approximateRuntime),
+            lateRegEndTime: this.parseInt(tourney.lateRegistrationEndTime),
           })
         }
       })

@@ -9,7 +9,6 @@ import {
   getSuperScript,
   getTime,
   images,
-  randomNumberGenerator,
 } from '@utils'
 import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
@@ -130,14 +129,13 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     buyIn = 0,
     startTime,
     status = 0,
-    showNps,
     isEntryTicket,
     isPrizeTicket,
     prizeTicketsCount,
     isMultiDay,
     firstRankPrize,
-    completionTime = randomNumberGenerator(10, 500, 0),
-    lateRegEndTime = randomNumberGenerator(0, 180, 0)
+    completionTime,
+    lateRegEndTime
   } = tourney
 
   const { colors, isDark } = useTheme()
