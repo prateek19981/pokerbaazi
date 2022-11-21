@@ -36,8 +36,9 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
     for (const coinType of Object.keys(data)) {
       for (const gameId of Object.keys(data[coinType])) {
         for (const bigBlind of Object.keys(data[coinType][gameId])) {
-          const id = this.getId('card', `${coinType}-${gameId}-${bigBlind}`)
           const tableInfo = data[coinType][gameId][bigBlind]
+          const minBuyIn = this.parseInt(tableInfo.minBuyIn)
+          const id = `old-cash-${coinType}-${gameId}-${bigBlind}-${minBuyIn}`
 
           const gameVariant = this.parseInt(coinType) === 1 ? 'cashGame' : 'practiceGame'
 
@@ -48,7 +49,7 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
             bigBlind: this.parseFloat(bigBlind),
             smallBlind: this.parseFloat(tableInfo.smallBlind),
             playersCount: this.parseInt(tableInfo.playersCount),
-            minBuyIn: this.parseInt(tableInfo.minBuyIn),
+            minBuyIn,
             // TODO - Please uncomment next line when api are updated by game server team
             // cashGameTags: this.parseInt(tableInfo.cashGameTags),
             listType: gameVariant

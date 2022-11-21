@@ -13,8 +13,8 @@ const Tab = createMaterialTopTabNavigator()
 
 const tabs = [
   { name: 'Details', isSvg: false, icon: images['image_game_cards'], component: Details },
-  { name: 'Entries', isSvg: true, icon: <PlayersIcon width={20} height={20} />, component: Entries },
-  { name: 'Prize', isSvg: true, icon: <PrizeIcon width={20} height={20} />, component: Prize },
+  { name: 'Entries', isSvg: true, icon: <PlayersIcon width={16} height={16} />, component: Entries },
+  { name: 'Prize', isSvg: true, icon: <PrizeIcon width={16} height={16} />, component: Prize },
   { name: 'Tables', isSvg: false, icon: images['image_table_link'], component: Tables },
 ]
 

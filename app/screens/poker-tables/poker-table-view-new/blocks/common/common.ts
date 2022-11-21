@@ -9,6 +9,7 @@ import {
   // withDelay,
   withRepeat,
   withTiming,
+  withSpring,
 } from 'react-native-reanimated'
 
 export const TOGGLE = undefined
@@ -80,9 +81,9 @@ export const animateTiming = async (variable: SharedValue<any>, value: any, conf
   return animate(withTiming, variable, value, config, callback)
 }
 
-// export const animateSpring = async (variable: SharedValue<any>, value: any, config?: SpringConfig, callback?: (finished: boolean) => void) => {
-//   return animate(withSpring, variable, value, config, callback)
-// }
+export const animateSpring = async (variable: SharedValue<any>, value: any, config?: SpringConfig, callback?: (finished: boolean) => void) => {
+  return animate(withSpring, variable, value, config, callback)
+}
 
 // export const animateDecay = async (variable: SharedValue<any>, value: any, config?: DecayConfig, callback?: (finished: boolean) => void) => {
 //   return animate(withDecay, variable, value, config, callback)

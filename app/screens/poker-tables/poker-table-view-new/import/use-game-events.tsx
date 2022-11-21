@@ -206,12 +206,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             let { backgroundType } = currentTheme
             let deskType = backgroundType
 
-            if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
+            if (table.isZoom) {
               backgroundType = 'tourneyBackgroundZoom'
               deskType = 'tourneyDeskZoom'
-            } else if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+            } else if (table.isTableAllInFold) {
               backgroundType = 'tourneyBackgroundAof'
               deskType = 'tourneyDeskAof'
+            } else if (table.isTutorial) {
+              backgroundType = 'tutorialBackground0'
+              deskType = 'tutorialDesk0'
             }
 
             if (!isFinalGame && !tableThemeId) {
@@ -305,7 +308,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
   let flipCardResp = []
 
   const handleMain = useCallback((event: string, params: any) => {
-
     // console.log(`[${table.roomId}] ${table.isActive} ${table.forceActive} \n`)
 
     // const ttt = Date.now()
@@ -1003,7 +1005,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         statusClean(false, true, false)
       } else if (event === 'table-player-extra-timer-show') {
         // blocks.timing?.current?.showExtraTimer(params.availableExtraTime)
-        blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime)?.catch(onCatch)
+        if (!table.isTutorial) {
+          blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime)?.catch(onCatch)
+        }
       } else if (event === 'table-player-extra-timer-hide') {
         // blocks.timing?.current?.hideExtraTimer()
         blocks.timeExtra?.current?.hide(shouldAnimate)?.catch(onCatch)
@@ -1312,6 +1316,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           modals.playerAction?.current?.show(params)
           modals.raiseAction?.current?.setData(params)
         }
+      } else if (event === 'table-player-tutorial-action-show') {
+        if (params.userStatus === 'none') {
+          modals.raiseAction?.current?.hide()
+        }
+        if (modals.raiseAction.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+          modals.playerTutorialAction?.current?.show(params)
+          modals.raiseAction?.current?.setData(params)
+        }
       } else if (event === 'table-zoom-game-user-action') {
         if (!params.actionIdList || (params.actionIdList.length === 1 && params.actionIdList.includes(3))) {
           modals.advanceAction?.current?.hideZoomAction()
@@ -1322,6 +1334,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
       } else if (event === 'table-player-action-hide') {
         modals.playerAction?.current?.hide()
+        modals.playerTutorialAction.current?.hide()
         modals.raiseAction?.current?.hide()
       } else if (event === 'table-player-advance-action-show') {
         const stake = gameState.userSeats.find(user => user.seatId === gameState.userSeatId)?.stake || 0
@@ -1521,6 +1534,27 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         blocks.details.current?.showLeaderboardData(params)
       } else if (event === 'table-show-active-table-logs') {
         modals.activeTableLogs?.current?.showLogs(params)
+      } else if (event === 'table-show-narrator-modal') {
+        modals.narratorText?.current?.show()
+      }
+      else if (event === 'table-show-change-narrator-text') {
+        if (params.text) {
+          modals.narratorText?.current?.updateText(params)
+        }
+      } else if (event === 'table-show-hand-rank') {
+        modals.handStrengthMeter?.current?.handleShowHandRankModal(params)
+      } else if (event === 'table-show-review-hand-ranking') {
+        modals.reviewHandRanking?.current?.show()
+      } else if (event === 'table-hide-review-hand-ranking') {
+        modals.reviewHandRanking?.current?.hide()
+      } else if (event === 'table-player-change-raise-amount') {
+        store.PokerTables?.activeTable?.setRaisedAmount?.(params)
+      } else if (event === 'table-show-your-seat-image') {
+        blocks.details.current?.toggleYourSeatImage(params)
+      } else if (event === 'table-show-hand-strength-meter') {
+        modals.handStrengthMeter?.current?.show()
+      } else if (event === 'table-close-tutorial') {
+        modals.closeTutorial?.current?.closeTutorial()
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)

@@ -40,6 +40,7 @@ export const PersonalisedTargetEligibilityCriteriaModal = (props: PersonalisedTa
 
   return (
     <SwipeModal
+      tag={'PersonalisedTargetEligibilityCriteriaModal'}
       onModalHide={onCloseModal}
       onBackdropPress={onCloseModal}
       showHeader={false}

@@ -18,6 +18,7 @@ import { TableLeaderboardButton } from './components/table-leaderboard-button/ta
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { TableLogsButton } from './components/table-logs-button/table-logs-button'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
+import { TableCloseButton } from './components/table-close-button/table-close-button'
 
 import { tableBackgrounds, tableDesks } from './assets'
 import { PokerTableViewProps } from './poker-table-view.props'
@@ -304,7 +305,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
-      <TableLogsButton modals={modals} table={table}/>
+      <TableLogsButton modals={modals} table={table} gameState={gameState}/>
+      <TableCloseButton modals={modals} table={table} gameState={gameState}/>
 
       <View style={styles.TableContainer}>
         <CustomImage

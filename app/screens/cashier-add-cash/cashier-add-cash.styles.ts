@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { BIG_BUTTON_BORDER_RADIUS, BIG_BUTTON_HEIGHT, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -117,6 +117,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     marginBottom: 20,
+    borderRadius: 16,
   } as ViewStyle,
 
   LimitsCardView: {
@@ -127,6 +128,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 15,
     marginBottom: 16,
     marginTop: 16,
+    borderRadius: 16,
   } as ViewStyle,
 
   InternalCardView: {
@@ -170,6 +172,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 20,
     marginHorizontal: 15,
+    borderRadius: 16,
     backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
@@ -272,7 +275,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     height: 32,
     width: Device.horizontalScale(96),
-    borderRadius: 2,
+    borderRadius: 6,
     borderColor: isDark ? colors.palette.white : colors.palette.blue04,
     borderWidth: 1,
     marginBottom: 10,
@@ -293,9 +296,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AddCashButton: {
-    height: 50,
-    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
-    borderRadius: 5,
+    height: BIG_BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green04,
+    borderRadius: BIG_BUTTON_BORDER_RADIUS,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 10,

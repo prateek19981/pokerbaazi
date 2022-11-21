@@ -36,7 +36,8 @@ function getTurnInfo(this: DummyRoomHandler, response: any) {
       check: false,
       raise: {},
       timestamp: null,
-      allIn: null
+      allIn: null,
+      actionButton: null
     }
 
     // TODO: just for testing purpose, passed hardcoded value
@@ -47,6 +48,7 @@ function getTurnInfo(this: DummyRoomHandler, response: any) {
     result.fold = actionList[ACTION_ID['Fold']] === null
     result.check = actionList[ACTION_ID['Check']] === null
     result.allIn = actionList[ACTION_ID['AllIn']] === null
+    result.actionButton = actionList.actionButton
 
     if (actionList[ACTION_ID['Raise']]) {
       const raiseAmount = actionList[ACTION_ID['Raise']]
@@ -130,7 +132,7 @@ async function processUserTurn(this: DummyRoomHandler, response: any) {
     if (userTurnOptions) {
       userTurnOptions.userStatus = userStatus.status
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
-      this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+      this.fireAnimationEvent('table-player-tutorial-action-show', userTurnOptions)
       this.fireAnimationEvent('table-player-tab-timer-show', hideState)
     } else {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideState)

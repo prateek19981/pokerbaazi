@@ -81,6 +81,7 @@ export default {
   ENABLED_MODALS: {
     // Table Specific Modals
     userActionMain: enableViewModals && true,
+    userTutorialAction: enableViewModals && true,
     userActionRaise: enableViewModals && true,
     userActionAdvance: enableViewModals && true,
     userPostBlinds: enableViewModals && true,
@@ -100,6 +101,9 @@ export default {
     handId: enableViewModals && true,
     removeChips: enableViewModals && true,
     activeTableLogs: enableViewModals && true,
+    narratorText: enableViewModals && true,
+    reviewHandRanking: enableViewModals && true,
+    closeTutorial: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,
@@ -148,6 +152,9 @@ export default {
   POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
   TERMS_OF_USE_SCHOOL: 'https://pokerschool.co.in/terms-conditions/',
   REWARDS_TERMS_CONDITIONS: 'https://www.pokerbaazi.com/terms-of-use?type=app',
+
+  // Payment return url
+  PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
 
   // APP DEEP-LINKS
   HOW_TO_PLAY_SNG: 'https://pokerbaazi.app.link/e/sit-go-mobile',

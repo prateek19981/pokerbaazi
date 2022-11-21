@@ -151,7 +151,9 @@ export const Z_INDEX_BLOCKS = {
 
   SHOW_CARD_EYE_ICON: 15,
 
-  TABLE_LOGS: 2
+  TABLE_LOGS: 2,
+
+  CLOSE_BUTTON: 15
 
 }
 

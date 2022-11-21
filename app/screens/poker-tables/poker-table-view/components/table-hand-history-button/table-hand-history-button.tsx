@@ -10,6 +10,7 @@ import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-s
 
 import { styles } from './table-hand-history-button.styles'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+import { LOBBY_ID } from '@constants'
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef
@@ -36,10 +37,10 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
         isTournament: gameState?.isTourney
       },
     )
-    sharedComponents.handHistory.current && sharedComponents.handHistory.current.show(gameState)
+    sharedComponents.handHistory.current && sharedComponents.handHistory.current.show()
   }, [])
 
-  if (table.isTableClosed) {
+  if (table.isTableClosed || table.isTutorial) {
     return null
   } else {
     return (

@@ -51,6 +51,7 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
 
   return (
     <SwipeModal
+      tag={'CashierWithdrawFundsTDSDialog'}
       isVisible={isVisible}
       onBackdropPress={close}
       slideDirection={'top'}

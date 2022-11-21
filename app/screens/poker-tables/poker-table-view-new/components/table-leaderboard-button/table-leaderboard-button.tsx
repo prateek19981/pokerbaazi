@@ -67,7 +67,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   }, [table])
 
-  if (!Device.isFull || table.isTourney || table.isTableClosed) {
+  if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial) {
     return null
   } else {
     return (

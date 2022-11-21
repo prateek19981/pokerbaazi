@@ -22,6 +22,8 @@ export const tableDesks = {
   tourneyDesk12: images['image_desk_tourney_12'],
   tourneyDeskZoom: images['image_desk_tourney_zoom'],
   tourneyDeskAof: images['image_desk_tourney_aof'],
+  tutorialDesk0: images['image_desk_tutorial_0'],
+
 }
 export const tableBackgrounds = {
   classic: images['image_background_1'],
@@ -30,6 +32,7 @@ export const tableBackgrounds = {
   retro: images['image_background_4'],
   theme5: images['image_background_5'],
   theme6: images['image_background_6'],
+  tutorialBackground0: images['image_background_tutorial_0'],
   tourneyBackground0: images['image_background_tourney_0'],
   tourneyBackground1: images['image_background_tourney_1'],
   tourneyBackground2: images['image_background_tourney_2'],

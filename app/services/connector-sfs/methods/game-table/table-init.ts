@@ -627,7 +627,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       anteAmount,
       gameHandId,
       gameMaxBuyIn,
-      gameMinBuyIn
+      gameMinBuyIn,
+      isTutorial
     } = getGameStateInfo.call(this, params)
 
     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -677,6 +678,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isPracticeGame = isPracticeGame
     gameState.isCashGame = isCashGame
     gameState.isZoomGame = isZoomGame
+    gameState.isTutorial = isTutorial
     gameState.isAllInFold = isAllInFold
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty

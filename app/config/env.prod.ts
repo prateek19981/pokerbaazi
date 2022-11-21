@@ -39,12 +39,9 @@ export const coreEnv = {
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',
-    apiKey: '672A262D8124E19AE47E9B575E3AE7',
+    // apiKey: '672A262D8124E19AE47E9B575E3AE7',
     merchantId: 'pokerbaazi'
   },
-
-  // Payment return url
-  PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
 
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',

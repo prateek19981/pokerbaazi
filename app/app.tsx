@@ -47,7 +47,7 @@ Logger.logsEnabled = false
 // `new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.
 // react-native-appearance, react-native-sound, hyper-sdk-react, TruecallerAuthPackage
 // https://stackoverflow.com/questions/69538962/new-nativeeventemitter-was-called-with-a-non-null-argument-without-the-requir
-LogBox.ignoreLogs(['new NativeEventEmitter', 'Module CTNativeDisplay'])
+LogBox.ignoreLogs(['new NativeEventEmitter'])
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   // After suspense mode stable release, we should update to it.

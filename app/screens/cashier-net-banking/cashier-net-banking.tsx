@@ -20,10 +20,9 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const juspay = Juspay.getInstance()
 
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption, appliedDepositCode } = store.PaymentStore
+  const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
@@ -35,7 +34,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
     })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
+    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
     }
@@ -43,8 +42,8 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   }
 
   const onNetBankingPress = async (bank) => {
-    if (isPayU) updateSelectedNetBankingOption({ ...bank, code: bank.value })
-    updateSelectedPaymentMethod('netbanking')
+    if (isPayU) store.PaymentStore.updateSelectedNetBankingOption({ ...bank, code: bank.value })
+    store.PaymentStore.updateSelectedPaymentMethod('netbanking')
     trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: bank.label,
@@ -55,7 +54,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      return await juspay.netBanking(orderId, clientAuthToken, bank.value)
+      return await Juspay.netBanking(orderId, clientAuthToken, bank.value)
     })
   }
 

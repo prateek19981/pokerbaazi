@@ -86,10 +86,6 @@ export const styles = StyleSheet.create({
     flex: 1.3
   },
 
-  TourneyBreakRowBiggerContainer: {
-    flex: 1.8
-  },
-
   InnerLevel: {
     paddingTop: 12,
   },
@@ -191,6 +187,10 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.black28,
+  } as ViewStyle,
+
+  BiggerContainer: {
+    flex: 1.2,
   } as ViewStyle,
 
   TourneyNameHeader: {

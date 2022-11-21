@@ -219,11 +219,14 @@ export const NewTableAnimationStory = () => {
     const onWin = async () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
       await blocks.bankChips.current?.isWait()
-      await Promise.all([
-        blocks.bankChips.current?.winChips(true, winnerInfo, () => {}),
-        blocks.dealCards.current.bump(true, winnerInfo),
-        Promise.all(winnerInfo.map(({ seatId }) => blocks.players.current?.getByIndex(seatId).bump()))
-      ])
+      blocks.bankChips.current?.winChips(true, winnerInfo, () => {})
+      const winners = Array(3).fill(0).map((v, k) => k)
+      await blocks.bankChips?.current?.isWait()
+      await Promise.all(
+        winners.map(index => {
+          return blocks.winner.current.getByIndex(index).show(true, index, '1024L', false)
+        })
+      )
     }
 
     const onStacks = (animation = true, multiplier = 1) => {
@@ -1497,15 +1500,16 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <DealCardsUseCase/>
             <StatusUseCase/>
-            <DealerUseCase/>
+            <StatusesUseCase/>
+            <BankUseCase/>
             <ChipsUseCase/>
-            <OpenCardsUseCase/>
+            <BankUseCase/>
             <WinnerUseCase/>
             <TimingUseCase/>
-            <BankUseCase/>
-            <StatusesUseCase/>
+            <DealCardsUseCase/>
+            <DealerUseCase/>
+            <OpenCardsUseCase/>
             <PlayerUseCase/>
             <ResetUseCase/>
             <CardsHandStrengthUseCase/>

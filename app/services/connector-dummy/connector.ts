@@ -33,6 +33,7 @@ import tableGetWinningPercentage from './methods/game-table/table-get-winning-pe
 import tableDealerChat from './methods/game-table/table-dealer-chat'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
+import { processGameRaiseAction } from './methods/game-table/table-game-raise'
 
 export abstract class DummyBaseConnector extends EventEmitter.EventEmitter {
 
@@ -145,6 +146,7 @@ export class DummyRoomHandler extends DummyBaseConnector {
   protected currentUser = null
   protected gameState = new GameState()
 
+  handleRaiseAmount = processGameRaiseAction
   get roomProperties(): any {
     return this._roomProperties
   }
@@ -223,7 +225,12 @@ export class DummyRoomHandler extends DummyBaseConnector {
     this.emit('userClicked')
   }
 
-  gameRaiseAction(raiseAmount) {
+  gameRaiseAction(raisedAmount) {
+    this.handleRaiseAmount(raisedAmount)
+    this.emit('userClicked')
+  }
+
+  gameFoldAction() {
     this.emit('userClicked')
   }
 

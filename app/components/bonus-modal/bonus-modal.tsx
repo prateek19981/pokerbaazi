@@ -69,6 +69,7 @@ export const BonusModal: FunctionComponent = observer(() => {
       animationOffset={-350}
       containerStyle={styles.Modal}
       isVisible={showBonusModal}
+      tag={'BonusModal'}
     >
       <View style={styles.Container}>
         <View style={styles.DragButton}/>

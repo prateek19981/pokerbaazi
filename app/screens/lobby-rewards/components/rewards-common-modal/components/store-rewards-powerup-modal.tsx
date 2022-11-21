@@ -83,6 +83,7 @@ export const StoreRewardPowerUpModalUI: React.FunctionComponent<StoreRewardModal
       animationDuration={150}
       onBackdropPress={closeModal}
       onModalClosing={closeModal}
+      tag={'StoreRewardPowerUpModalUI'}
     >
       <View style={SwipeModalStyles.Container}>
         {renderPowerUpContent()}

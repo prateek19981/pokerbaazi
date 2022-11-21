@@ -4,7 +4,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { codePush, Device, FlatList, getPackVersion, formatDate, DATE_FORMAT } from '@utils'
+import { codePush, DATE_FORMAT, Device, FlatList, formatDate, getPackVersion } from '@utils'
 import { config } from '@config'
 import { Sentry, Updater } from '@services'
 import { useStores } from '@models'
@@ -18,6 +18,7 @@ import { LoadProgress } from '../load-progress'
 import LottieUpdate from './assets/lottie-update.json'
 
 import { makeStyles } from './app-updater.style'
+import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
 
 interface UpdateChangeLogProps {
   type: 'modal' | 'screen'
@@ -274,11 +275,12 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
     return (
       <SwipeModal
         isVisible={updateInfo && !updateInfo.silentUpdate && enabled}
-        inOutAnimation={'slide'}
+        inOutAnimation={ModalAnimation.SLIDE}
         enableSwipe={false}
         showHeader={false}
         containerStyle={styles.SwipeContentStyle}
         animatedContainerStyle={styles.AnimatedContainerStyle}
+        tag={'AppUpdater'}
       >
         <AppUpdaterView type={type} onLaterPress={props.onUpdateLaterPress} />
       </SwipeModal>

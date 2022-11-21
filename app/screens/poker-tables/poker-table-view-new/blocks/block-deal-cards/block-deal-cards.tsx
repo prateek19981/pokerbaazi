@@ -95,6 +95,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       key={'player-percentage'}
       animatedProps={percentageProps}
       style={[styles.Percentage, percentageStyle]}
+      pointerEvents={'none'}
     />
   )
 })
@@ -579,7 +580,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       showCardDetails.current = {}
 
       cardRefs.current.forEach((card) => {
-        card.setShowCardIcon(0)
+        card?.setShowCardIcon(0)
       })
 
       dealing.value = 0
@@ -669,7 +670,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       />
     ])
 
-    return (<Animated.View key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
+    return (<Animated.View pointerEvents={'box-none'} key={key} style={[styles.Wrapper, values.style]}>{cards}</Animated.View>)
   })
 
   return (<>{components}</>)

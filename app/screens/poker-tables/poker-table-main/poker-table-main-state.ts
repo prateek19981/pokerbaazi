@@ -138,6 +138,8 @@ export class GameState {
 
   removeChips = true
 
+  isTutorial = false
+
   setGameState = this.setState
 
   updatePlayerUserNotes(params) {
@@ -195,7 +197,7 @@ export class GameState {
       const userPosition = this.userSeats.findIndex((user) => user.seatId === params.seatId)
       userPosition >= 0 && this.userSeats.splice(userPosition, 1)
     } else if (event === 'table-reset') {
-      const userSeatIndex = this.userInGame ? this.userSeats.findIndex((user) => user.seatId === this.userSeatId) : -1
+      const userSeatIndex = this.userInGame ? this.userSeats?.findIndex((user) => user.seatId === this.userSeatId) : -1
 
       if (userSeatIndex >= 0) {
         this.userSeats[userSeatIndex].cards = []

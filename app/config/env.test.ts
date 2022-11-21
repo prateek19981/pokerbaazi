@@ -41,12 +41,9 @@ export const coreEnv = {
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',
-    apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
+    // apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
     merchantId: 'pokerbaazi'
   },
-
-  // Payment return url
-  PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
 
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/',
@@ -113,17 +110,17 @@ export const coreEnv = {
 
   POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv1-uat',
   POKER_NEW_GAME_BASE_URL_QA: 'https://nxtgenapiqa.alphabetabox.com/ngv1-ci',
-  POKER_NEW_GAME_BASE_URL_VALUE: 'https://nxtgenapiqa.alphabetabox.com/ngv1',
+  POKER_NEW_GAME_BASE_URL_VALUE: 'https://nxtgenapiqa.alphabetabox.com/ngv1-ci',
   get POKER_NEW_GAME_BASE_URL() { return this.POKER_NEW_GAME_BASE_URL_VALUE },
   set POKER_NEW_GAME_BASE_URL(val) { this.POKER_NEW_GAME_BASE_URL_VALUE = val },
 
   SFS_SERVER: {
     SFS_ADDRESS_QA: 'pokermainlobby.alphabetabox.com:443',
     SFS_ADDRESS_UAT: 'zoomain.alphabetabox.com:8080',
-    SFS_ADDRESS_VALUE: '3.6.194.29:8080',
+    SFS_ADDRESS_VALUE: 'pokermainlobby.alphabetabox.com:443',
     get address () { return this.SFS_ADDRESS_VALUE },
     set address (val) { this.SFS_ADDRESS_VALUE = val },
-    useSSL: false,
+    useSSL: true,
     zone: 'PokerGame'
   },
 

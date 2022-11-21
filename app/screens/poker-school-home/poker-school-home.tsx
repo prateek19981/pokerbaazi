@@ -655,6 +655,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           : renderHomeScreen()
       }
       <SwipeModal
+        tag={'PokerSchoolHome'}
         isVisible={[DialogStatus.NONE, DialogStatus.SUCCESS, DialogStatus.FAILURE, DialogStatus.UPDATED, DialogStatus.REQUESTED].includes(modalStatus?.result)}
         onBackdropPress={() => { setModalStatus(null) }}
         slideDirection={'top'}

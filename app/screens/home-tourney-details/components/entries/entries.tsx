@@ -12,6 +12,7 @@ import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { images } from '@utils'
+import { Loader } from '../loader/loader'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -39,9 +40,9 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerEntriesList, tableList, lateRegAvailable, prizeList, remainingPlayers, status } = store.HomeTourneysDetails
+  const { playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading } = store.HomeTourneysDetails
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-  const currentUser = playerEntriesList?.find(item => item.userId === store.AuthStore.userId)
+  const currentUser = playerEntriesList?.find(item => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
 
   const navigateToTableNavigator = (item?) => {
@@ -63,8 +64,9 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   }
 
   const openTable = useCallback(async (userId) => {
+    const tableList = store.HomeTourneysDetails.tableList
     const userTableInfo = tableList.find((tableInfo) =>
-      tableInfo.tournamentUsers.find((userInfo: ITournamentUsers) => userInfo.userId === userId),
+      tableInfo.tournamentUsers.find((userInfo: ITournamentUsers) => Number(userInfo.userId) === Number(userId)),
     )
 
     if (userTableInfo) {
@@ -94,7 +96,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     })
   }).current
 
-  const renderItem = useRef(({ item }) => {
+  const renderItem = useCallback(({ item }) => {
     let userPrize = null
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
@@ -110,7 +112,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     return (
       <EntriesRow
         userPrize={userPrize}
-        isCurrentUser={item.userId === currentUser?.userId}
+        isCurrentUser={Number(item.userId) === Number(currentUser?.userId)}
         item={item}
         openTable={openTable}
         openCareerProfile={openCareerProfile}
@@ -119,13 +121,13 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
         isFadeOut={isFadeOut}
       />
     )
-  }).current
+  }, [currentUser])
 
   const RenderFooter = useCallback(() => {
     return renderItem({ item: currentUser })
   }, [currentUser])
 
-  return (
+  return isLoading ? <Loader /> : (
     <View style={styles.Container}>
       <CustomFlashList
         data={playerEntriesList}

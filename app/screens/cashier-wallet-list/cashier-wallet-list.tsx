@@ -26,8 +26,6 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
 
-  const juspay = Juspay.getInstance()
-
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
@@ -56,7 +54,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      return await juspay.wallet(orderId, clientAuthToken, wallet.code)
+      return await Juspay.wallet(orderId, clientAuthToken, wallet.code)
     })
   }
 

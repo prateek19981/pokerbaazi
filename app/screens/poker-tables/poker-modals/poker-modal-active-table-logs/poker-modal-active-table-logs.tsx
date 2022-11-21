@@ -64,7 +64,7 @@ export const ActiveTableLogs = forwardRef((props: ActiveTableLogsProps, ref) => 
 
   return (
     <SwipeModal
-      tag={'PokerModalRemoveChips'}
+      tag={'ActiveTableLogs'}
       ref={activeTableLogsRef}
       onBackdropPress={hide}
       onModalHide={hide}

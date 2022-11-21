@@ -8,7 +8,7 @@ export const ITEM_HEIGHT = 62
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   FlatListContentContainer: {

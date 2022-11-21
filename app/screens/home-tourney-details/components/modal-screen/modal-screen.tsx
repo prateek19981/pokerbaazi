@@ -106,6 +106,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
 
   return (
     <SwipeModal
+      tag={'TourneyDetailsModal'}
       ref={modalRef}
       onBackdropPress={hide}
       onModalHide={hide}

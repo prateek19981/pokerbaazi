@@ -1,16 +1,107 @@
 [
   {
-    "time": "2022-11-14T07:34:15.137Z",
-    "version": "2.2.476+staging-test.soft",
+    "time": "2022-11-21T06:48:04.014Z",
+    "version": "2.2.490+staging-prod.soft",
     "changes": [
-      "Sign3 init fix"
+      "Non Animated Popups"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.476.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.490.apk"
   },
   {
-    "time": "2022-11-14T06:35:42.722Z",
-    "version": "2.2.475+staging-test.hard",
+    "time": "2022-11-19T12:31:13.816Z",
+    "version": "2.2.489+staging-prod.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.489.apk"
+  },
+  {
+    "time": "2022-11-18T12:29:35.357Z",
+    "version": "2.2.488+staging-prod.soft",
+    "changes": [
+      "Enable/Disable Rive Animations From Debug Screen"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.488.apk"
+  },
+  {
+    "time": "2022-11-18T12:09:59.876Z",
+    "version": "2.2.487+staging-prod.hard",
+    "changes": [
+      "Reanimated v3"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.487.apk"
+  },
+  {
+    "time": "2022-11-18T10:01:02.148Z",
+    "version": "2.2.486+staging-prod.hard",
+    "changes": [
+      "Testing Rive Animations"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.486.apk"
+  },
+  {
+    "time": "2022-11-17T12:25:16.280Z",
+    "version": "2.2.485+staging-prod.hard",
+    "changes": [
+      "Hot Fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.485.apk"
+  },
+  {
+    "time": "2022-11-17T06:19:39.208Z",
+    "version": "2.2.484+staging-prod.hard",
+    "changes": [
+      "Circular tab bug fixes",
+      "Juspay SDK updated"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.484.apk"
+  },
+  {
+    "time": "2022-11-16T12:31:14.270Z",
+    "version": "2.2.481+staging-prod.soft",
+    "changes": [
+      "Reanimated Swipe Modal"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.481.apk"
+  },
+  {
+    "time": "2022-11-16T06:46:56.985Z",
+    "version": "2.2.480+staging-prod.hard",
+    "changes": [
+      "New animation build"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.480.apk"
+  },
+  {
+    "time": "2022-11-14T10:10:51.271Z",
+    "version": "2.2.479+staging-prod.hard",
+    "changes": [
+      "New animation build re-deployed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.479.apk"
+  },
+  {
+    "time": "2022-11-14T07:07:24.605Z",
+    "version": "2.2.478+staging-prod.hard",
+    "changes": [
+      "New Welcome Screen"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.478.apk"
+  },
+  {
+    "time": "2022-11-11T12:21:22.749Z",
+    "version": "2.2.477+staging-test.soft",
     "changes": [
       "New Infra Changes and fixes for new animation"
     ],

@@ -527,7 +527,11 @@
     "currentChips": "Current Chips",
     "postBlinds": "Play Next Game",
     "postBlindsChecked": "You'll wager a big blind irrespective of your position in the next game",
-    "postBlindsUnchecked": "Waiting for blinds"
+    "postBlindsUnchecked": "Waiting for blinds",
+    "reviewHandRanking": "Click here to review hand rankings.",
+    "wantToQuit": "Do you really want to quit?",
+    "learnFaster": "Watch tips by pro players to learn faster",
+    "continueLater": "Yes, I’ll continue later"
   },
 
   "privateTable": {
@@ -610,7 +614,7 @@
     "signUpAndEarnBonus": "Sign Up and Claim Your Bonus",
     "claimYourBonusOnRegistration": "Claim your bonus on registration",
     "youWillReceiveOtp": "You’ll receive an OTP",
-    "startPlayingSecurely": "Start Playing Securely",
+    "startPlayingSecurely": "SIGN-UP/LOGIN",
     "cancelInviteCodeHeader": "Remove invite code?",
     "cancelInviteCodeMessage": "You can always add your invite code later on the cashier page",
     "loginUsing": "Login Using",
@@ -878,7 +882,7 @@
     "depositLimitChangeHeader": "Confirm Limit changes",
     "depositLimitChangeMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same.",
     "depositLimitChangeRequestedHeader": "Request submitted",
-    "depositLimitChangeRequestedMessage": "Your request to increase daily limit had been successfull, we’ll update you soon regarding the same via email.",
+    "depositLimitChangeRequestedMessage": "We would like to inform you that your request to increase the daily limit has been successfully submitted. You will be notified via email within 3 business hours (Monday to Saturday, 11:00 a.m. to 8:00 p.m).",
     "responsibleGamingDeclaration": {
       "depositLimit": "I declare & affirm that I have appropriate financial standing to play on PokerBaazi with such an increased deposit limit and doing so will not have any negative impact on my personal life and relations.\nI understand the financial and other risks that may be involved in playing poker as a ‘games of skill’ with such an increased deposit limit on PokerBaazi. I affirm that I will not hold PokerBaazi/ Baazi Networks Private Limited responsible in any manner for any financial loss(es) and any other loss(es)that I might incur while playing with such an increased deposit limit onPokerBaazi.\n\nI further declare and affirm that I am well-versed and updated with the Responsible Gaming guidelines read with Terms & Conditions (Terms of Use), Privacy Policy and all other rules, regulations that are uploaded on PokerBaazi.\n\nI, thereby, knowingly, unequivocally and voluntarily affirm that I am giving this Declaration without any pressure or coercion from PokerBaazi/Baazi Networks Private Limited and the contents of this Declaration shall be considered to be final & binding upon emailing this Declaration."
     },
@@ -928,7 +932,7 @@
     "eligibleGameTypes": "Eligible Game Types",
     "eligibleStakes": "Eligible Stakes",
     "duration": "Duration",
-    "allStakesEligible": "All Stacks Are Eligible",
+    "allStakesEligible": "All Stakes Are Eligible",
     "targetIsNoMoreAvailable": "This target is no more available. Please contact player relations for more details",
     "prize": "Prize",
     "claimNow": "Claim Now",

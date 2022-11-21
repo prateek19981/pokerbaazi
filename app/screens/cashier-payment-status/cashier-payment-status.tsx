@@ -141,11 +141,11 @@ export const CashierPaymentStatus = observer(() => {
                   ) : null
                 }
               </View>
-              <CustomLottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true} />
+              <CustomLottieView style={styles.CustomLottieView} source={lottieSource} loop={true} autoPlay={true} />
             </View>
           ) : (
             <View style={styles.Container}>
-              <CardView style={styles.RefernceCard}>
+              <CardView style={styles.ReferenceCard}>
                 <PaymentReceipt />
                 <CustomText style={styles.IdText}>{`Reference ID - ${paymentParameters.txnid}`}</CustomText>
                 {![PAYMENT_STATUS.SUCCESS, PAYMENT_STATUS.FAILED].includes(paymentStatus) && (
@@ -180,7 +180,7 @@ export const CashierPaymentStatus = observer(() => {
                       : 'Your ticket has been applied and you have been automatically registered for tournament'}
                   </CustomText>
                   {tickets.map((ticket) => {
-                    return <Ticket key={ticket.name} name={ticket.name} time={ticket.startDate} />
+                    return <Ticket key={ticket.name} serverUrl={ticket.serverUrl} serverId={ticket.serverId} tourneyId={ticket.tourneyId} name={ticket.name} time={ticket.startDate} />
                   })}
                 </View>
               )}

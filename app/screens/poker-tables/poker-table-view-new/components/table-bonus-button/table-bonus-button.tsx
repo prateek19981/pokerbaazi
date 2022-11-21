@@ -31,7 +31,7 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
 
   const isAllowedGameType = !gameState?.isTourney && !gameState?.isSng && !gameState?.isPracticeGame && !gameState?.isFreeRollTourney
 
-  if (!Device.isFull || !ftdBonusAmount || !isAllowedGameType || table.isTableClosed) {
+  if (!Device.isFull || !ftdBonusAmount || !isAllowedGameType || table.isTableClosed || table.isTutorial) {
     return null
   } else {
     return (

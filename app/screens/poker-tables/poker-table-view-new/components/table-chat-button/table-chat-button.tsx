@@ -22,8 +22,6 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
 
   const { sharedComponents, gameState, table } = props
 
-  const isZoomGame = table?.lobbyId && table?.lobbyId === 11
-
   const handleChatSidebar = useRef(() => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
       {
@@ -40,7 +38,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
     sharedComponents?.chat.current && sharedComponents?.chat.current.show(gameState)
   }).current
 
-  if (isZoomGame) {
+  if (table.isZoom || table.isTutorial) {
     return null
   } else {
     return (

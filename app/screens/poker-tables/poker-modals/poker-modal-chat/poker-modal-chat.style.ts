@@ -275,10 +275,8 @@ export const styles = StyleSheet.create({
   },
 
   ReplySection: {
-    // position: 'absolute',
-    // bottom: 0,
-    display: 'none'
-  },
+    display: 'flex'
+  } as ViewStyle,
 
   ChatBlock: {
     height: 84,

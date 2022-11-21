@@ -245,6 +245,7 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
   }
   return (
     <SwipeModal
+      tag={'TourneyFilterModal'}
       isVisible={isVisible}
       onBackdropPress={onModalClose}
       onModalHide={onModalClose}

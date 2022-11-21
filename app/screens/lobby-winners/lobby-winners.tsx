@@ -4,11 +4,10 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CardView,
   CustomImage,
+  CustomPressable,
   CustomShimmerPlaceholder,
   CustomText,
-  CustomTouchableOpacity,
   HeaderAddCashButton,
   IconAvatar,
   LoadProgress,
@@ -95,7 +94,14 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
 
   const tourneyWinners = useCallback(({ item }) => {
     return (
-      <CardView style={[styles.Margin, styles.CardViewContainer]}>
+      <CustomPressable
+        style={[styles.Margin, styles.CardViewContainer]}
+        cardView={true}
+        animated={true}
+        onPress={() => {}}
+        onPressIn={() => {}}
+        onPressOut={() => {}}
+      >
         <View>
           <View style={styles.TourneyDetailContainer}>
             <CustomText style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</CustomText>
@@ -112,7 +118,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
               showsHorizontalScrollIndicator={false}>
               {item.winners.map((item, i) => {
                 return (
-                  <CustomTouchableOpacity key={i}
+                  <CustomPressable
+                    key={i}
+                    animated={true}
                     style={styles.InnerCard}
                     onPress={() => {
                       if (Device.isFull) {
@@ -161,13 +169,13 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                       </CustomText>
                     </View>
 
-                  </CustomTouchableOpacity>
+                  </CustomPressable>
                 )
               },
               )}
             </ScrollView>
         </View>
-      </CardView>
+      </CustomPressable>
     )
   }, [isDark])
 

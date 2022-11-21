@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomTextInput } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { CustomImage, CustomTextInput } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { GameVariants } from '@constants'
 import { useStores } from '@models'
@@ -22,6 +22,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
   const gameInfoRef = useRef(null)
   const timerInfo = useRef(null)
   const rankAndPaidPlacesRef = useRef(null)
+  const yourSeatImageRef = useRef(null)
 
   const details = useRef({
     gameName: '',
@@ -85,7 +86,11 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ setData, showLeaderboardData }))
+  const toggleYourSeatImage = useRef((params) => {
+    yourSeatImageRef?.current?.setNativeProps({ display: params.show ? 'flex' : 'none' })
+  }).current
+
+  useImperativeHandle(ref, () => ({ setData, showLeaderboardData, toggleYourSeatImage }))
 
   return (
       <View style={styles.Container}>
@@ -108,6 +113,9 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}
         />
+        {table?.isTutorial ? (
+        <CustomImage ref={yourSeatImageRef} source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
+        ) : null}
       </View>
   )
 }

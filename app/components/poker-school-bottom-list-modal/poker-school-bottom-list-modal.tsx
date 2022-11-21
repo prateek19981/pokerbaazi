@@ -90,6 +90,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       isVisible={visible}
       onBackdropPress={onModalHide}
       slideDirection={'bottom'}
+      tag={'PokerSchoolBottomListModal'}
       onModalHide={onModalHide}
       animationOffset={-500}
       showHeader={false}

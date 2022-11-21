@@ -1,14 +1,16 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { View } from 'react-native'
 import { BlurView } from '@react-native-community/blur'
 
 import { useTheme } from '@theme'
 import { Device } from '@utils'
 
 import { IconHeader } from '../icon-header'
-import { CustomTouchableOpacity } from '../custom-native-components'
+import { CustomPressable } from '../custom-native-components'
 
 import { makeStyles } from './scroll-to-top-button.styles'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 
 export interface ScrollToTopButtonRef {
   hide: () => void
@@ -30,7 +32,7 @@ export const ScrollToTopButton = forwardRef((props:ScrollToTopButtonProps, ref: 
   const { containerStyle, useBlurViewForIOS = true, onPress } = props
 
   const scrollRef = useRef(null)
-  const animatedScrollScale = useRef(new Animated.Value(0)).current
+  const animatedScrollScale = useSharedValue(0)
 
   const ScrollButton = Device.isIOS && useBlurViewForIOS ? BlurView : View
 
@@ -40,22 +42,16 @@ export const ScrollToTopButton = forwardRef((props:ScrollToTopButtonProps, ref: 
     containerStyle,
   ]
 
-  const animatedScrollStyle = useRef({ transform: [{ scale: animatedScrollScale }] }).current
+  const animatedScrollStyle = useAnimatedStyle(() => {
+    return { transform: [{ scale: animatedScrollScale.value }] }
+  })
 
   const show = useRef(() => {
-    Animated.timing(animatedScrollScale, {
-      toValue: 1,
-      duration: TimingConfig.duration,
-      useNativeDriver: true
-    }).start()
+    animateTiming(animatedScrollScale, 1, TimingConfig)
   }).current
 
   const hide = useRef(() => {
-    Animated.timing(animatedScrollScale, {
-      toValue: 0,
-      duration: TimingConfig.duration,
-      useNativeDriver: true
-    }).start()
+    animateTiming(animatedScrollScale, 0, TimingConfig)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -63,9 +59,9 @@ export const ScrollToTopButton = forwardRef((props:ScrollToTopButtonProps, ref: 
   return (
     <Animated.View style={animatedScrollStyle}>
       <ScrollButton ref={scrollRef} style={scrollStyle} blurAmount={80} blurType={!isDark ? 'extraDark' : 'xlight'}>
-        <CustomTouchableOpacity onPress={onPress}>
+        <CustomPressable animated={true} onPress={onPress}>
           <IconHeader icon={'header-back'} size={34} color={colors.inverseWhiteBlackColor} style={styles.IconBack} />
-        </CustomTouchableOpacity>
+        </CustomPressable>
       </ScrollButton>
     </Animated.View>
   )

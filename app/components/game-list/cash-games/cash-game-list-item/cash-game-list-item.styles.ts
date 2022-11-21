@@ -9,6 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     borderRadius: 8,
+    height: CARD_HEIGHT,
   } as ViewStyle,
 
   PlaceholderGameTypeBadge: {
@@ -64,7 +65,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   DetailsContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    height: CARD_HEIGHT,
   } as ViewStyle,
 
   ContentContainer: {
@@ -302,6 +304,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: '100%',
     borderWidth: 1,
     borderColor: colors.palette.yellowC5,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.blueE8,
   } as ViewStyle,
 
   VipTagView: {

@@ -8,8 +8,7 @@ export const TIMING_HEIGHT = 68 * Device.tableScale
 export const TIMING_CUTOFF = 60 * Device.tableScale
 
 export const SPINNER_WIDTH_HEIGHT = 124 * Device.tableScale
-export const SPINNER_TOP_LEFT = (Device.isIOS ? -14 : -27) * Device.tableScale
-export const SPINNER_FRAME_WIDTH_HEIGHT = 63 * Device.tableScale
+export const SPINNER_TOP_LEFT = -27 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
@@ -28,13 +27,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
 
-  Spinner: {
-    position: 'absolute',
-    top: (TIMING_WIDTH - (TIMING_WIDTH * 1.77)) / 2,
-    width: TIMING_WIDTH * 1.77,
-    height: TIMING_WIDTH * 1.77,
-  },
-
   ContainerSpinnerLottie: {
     position: 'absolute',
     top: SPINNER_TOP_LEFT,
@@ -45,20 +37,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: SPINNER_WIDTH_HEIGHT,
     height: SPINNER_WIDTH_HEIGHT,
-  },
-
-  SpinnerFrame: {
-    position: 'absolute',
-    top: 3 * Device.tableScale,
-    left: 2 * Device.tableScale,
-    width: SPINNER_FRAME_WIDTH_HEIGHT,
-    height: SPINNER_FRAME_WIDTH_HEIGHT,
-  },
-
-  GlowImage: {
-    position: 'absolute',
-    width: TIMING_WIDTH * 1.9,
-    height: TIMING_WIDTH * 1.9,
   },
 
   AmountTextInput: {

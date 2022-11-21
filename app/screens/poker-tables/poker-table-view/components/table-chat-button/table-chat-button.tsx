@@ -10,6 +10,7 @@ import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-s
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 import { styles } from './table-chat-button.styles'
+import { LOBBY_ID } from '@constants'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
@@ -22,7 +23,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
 
   const { sharedComponents, gameState, table } = props
 
-  const isZoomGame = table?.lobbyId && table?.lobbyId === 11
+  const isZoomGame = table?.lobbyId && table?.lobbyId === LOBBY_ID.ZOOM_GAME
 
   const handleChatSidebar = useRef(() => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
@@ -40,7 +41,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
     sharedComponents?.chat.current && sharedComponents?.chat.current.show(gameState)
   }).current
 
-  if (isZoomGame) {
+  if (isZoomGame || table.isTutorial) {
     return null
   } else {
     return (

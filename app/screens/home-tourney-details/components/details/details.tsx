@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, View } from 'react-native'
+import React, { useRef, useState } from 'react'
+import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -23,6 +23,7 @@ import { makeStyles } from './details.styles'
 import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 import PrizeIcon from '../../../../components/common-assets/tournament-prize-icon.svg'
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
+import { Loader } from '../loader/loader'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -69,7 +70,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const [isMount, setMount] = useState(false)
 
   const {
     rebuyInCount,
@@ -131,14 +131,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
 
   const dealMakingBadgeVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
-
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      setMount(true)
-    })
-
-    return () => task.cancel()
-  }, [])
 
   const toggleBuyInToolTip = () => {
     setBuyInToolTipVisible(!isBuyInToolTipVisible)
@@ -298,7 +290,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   return (
     <View style={styles.Container}>
-        {!isLoading && isMount && (
+        {isLoading ? <Loader /> : (
           <ScrollView showsVerticalScrollIndicator={false}>
             <View style={styles.ContentContainer}>
               {renderTime()}
@@ -419,7 +411,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             </View>
           </ScrollView>
         )}
-      {!isLoading && isMount && !satelliteNudgeStatus && (
+      {(!isLoading && satelliteNudgeStatus) ? (
         <Nudge
           icon={'light_bulb'}
           title={'What are Satellites & Flights?'}
@@ -432,7 +424,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             setShowStatusSatelliteNudge(false)
           }}
         />
-      )}
+      ) : null}
     </View>
   )
 })

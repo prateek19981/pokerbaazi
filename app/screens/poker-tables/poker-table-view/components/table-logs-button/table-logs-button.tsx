@@ -11,16 +11,17 @@ import { useStores } from '@models'
 interface TableLogsButtonProps {
   table: PokerTableView
   modals: any
+  gameState: any
 }
 
 export const TableLogsButton = observer((props: TableLogsButtonProps) => {
-  const { modals } = props
+  const { modals, table } = props
   const store = useStores()
   const handlePress = useCallback(() => {
     modals.activeTableLogs?.current?.show()
   }, [])
 
-  if (Device.isRelease || !store.AppStaticConfigStore.tableLogsEnabled) {
+  if (Device.isRelease || !store.AppStaticConfigStore.tableLogsEnabled || table.isTutorial) {
     return null
   }
 

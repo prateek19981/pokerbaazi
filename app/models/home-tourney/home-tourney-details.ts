@@ -189,7 +189,7 @@ export const HomeTourneyDetailsModel = types
         if (tableInfo.success) {
           const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
           if (maxPlayers && maxPlayers <= 8) {
-            return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
+            return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers, }
           } else {
             Logger.warn('Current app does not support 9-player tables!')
           }

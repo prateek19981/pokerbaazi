@@ -10,6 +10,7 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 
 import { styles } from './table-bonus-button-styles'
 import { Device } from '@baazi-games/rn-utils-device'
+import { LOBBY_ID } from '@constants'
 
 interface TableFTDBonusButtonProps {
   table: PokerTableView
@@ -31,7 +32,7 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
 
   const isAllowedGameType = !gameState?.isTourney && !gameState?.isSng && !gameState?.isPracticeGame && !gameState?.isFreeRollTourney
 
-  if (!Device.isFull || !ftdBonusAmount || !isAllowedGameType || table.isTableClosed) {
+  if (!Device.isFull || !ftdBonusAmount || !isAllowedGameType || table.isTableClosed || table.isTutorial) {
     return null
   } else {
     return (

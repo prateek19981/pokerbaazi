@@ -19,6 +19,7 @@ const EarnMoreModal = observer(forwardRef((props: EarnMoreModalProps, ref) => {
 
   return (
       <SwipeModal
+        tag={'RAFEarnMoreModal'}
         ref={ref}
         onBackdropPress={hideEarnMoreModal}
         onModalHide={hideEarnMoreModal}

@@ -5,6 +5,7 @@ import Animated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useDeriv
 import { Device } from '@utils'
 
 import { styles } from './custom-tab-view.styles'
+import { LOBBY_ID } from '@constants'
 
 const width = Device.screenWidth
 
@@ -73,10 +74,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   const setActiveTabIndex = useRef((index, animated = true) => {
 
-    tabPositionData.activeIndex = index
-    activeIndex.value = index
-
     if (index !== tabPositionData.activeIndex) {
+      tabPositionData.activeIndex = index
+      activeIndex.value = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
     if (!gestureActive.value && tabPositionData.isCircularRequired) {
@@ -92,17 +92,15 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const resetValues = () => {
     requestAnimationFrame(() => {
 
-      if (!gestureActive.value) {
+      swipeActive.value = 0
+      sceneViewContainerRef.current?.scrollTo({
+        x: initialScrollOffset.value + (activeIndex.value * width),
+        animated: false
+      })
 
-        lastTab.value = 0
-        firstTab.value = 0
+      lastTab.value = 0
+      firstTab.value = 0
 
-        swipeActive.value = 0
-        sceneViewContainerRef.current?.scrollTo({
-          x: initialScrollOffset.value + (activeIndex.value * width),
-          animated: false
-        })
-      }
     })
   }
 
@@ -117,7 +115,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     onBeginDrag: (event) => {
       swipeActive.value = 1
       const startX = Math.round(event.contentOffset.x / width) * width
-      scrollStartOffset.value = startX - initialScrollOffset.value
+      scrollStartOffset.value = Math.min(Math.max(startX - initialScrollOffset.value, 0), width * currentTabsLength.value)
       gestureActive.value = true
     },
 
@@ -131,7 +129,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
       if (circularRequired.value) {
 
-        if (Math.ceil(scrollX.value) % Math.ceil(width) === 0) {
+        if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
 
           runOnJS(resetValues)()
 
@@ -164,14 +162,22 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   useEffect(() => {
 
-    currentTabsLength.value = tabsData.length
-
     tabPositionData.isCircularRequired = isCircular && tabsData.length > 1
     circularRequired.value = tabPositionData.isCircularRequired
     initialScrollOffset.value = tabPositionData.isCircularRequired ? width : 0
-    setActiveTabIndex(Math.min(tabPositionData.activeIndex, tabsData.length - 1), false)
+
+    if (currentTabsLength.value > tabsData.length) {
+      setActiveTabIndex(Math.min(tabPositionData.activeIndex, tabsData.length - 1), false)
+    } else {
+      setActiveTabIndex(tabsData.length - 1, false)
+    }
+    currentTabsLength.value = tabsData.length
 
   }, [tabsData.length])
+
+  const isTutorial = () => {
+    return tabsData.find((table) => table.lobbyId === LOBBY_ID.TUTORIAL)?.isTutorial
+  }
 
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
@@ -179,7 +185,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
     return (
       <>
-        {renderTabs({ position })}
+        {isTutorial() ? null : renderTabs({ position })}
 
         <Animated.ScrollView
           ref={sceneViewContainerRef}

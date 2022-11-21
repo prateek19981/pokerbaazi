@@ -41,6 +41,7 @@ export const PokerModalWinner = memo(
     const refundAmountTextRef = useRef(null)
     const ticketRefundTitleRef = useRef(null)
     const refundButtonsRef = useRef(null)
+    const tourneyNavigationRef = useRef(null)
 
     const setData = data => {
       if (data.isBounty) {
@@ -87,7 +88,14 @@ export const PokerModalWinner = memo(
           ticketNameTextRef.current.setNativeProps({ text: data.ticketTournamentName })
           ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDateTime}` })
           ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
-
+          if (data.serverId && data.serverUrl && data.ticketTournamentName && data.tournamentId) {
+            tourneyNavigationRef.current = ({
+              serverId: data.serverId,
+              serverUrl: data.serverUrl,
+              tourneyName: data.ticketTournamentName,
+              tourneyId: data.tournamentId
+            })
+          }
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
           refundButtonsRef.current.setNativeProps({ display: 'none' })
@@ -183,8 +191,14 @@ export const PokerModalWinner = memo(
       })
     }).current
 
+    const onTicketPressNavigate = () => {
+      if (tourneyNavigationRef.current)
+        navigation.navigate('HomeTourneyDetails', { tourney: { ...tourneyNavigationRef.current } })
+    }
+
     return (
       <SwipeModal
+        tag={'PokerModalTourneyWinner'}
         ref={bountyModalRef}
         onBackdropPress={hide}
         onModalHide={hide}
@@ -242,27 +256,30 @@ export const PokerModalWinner = memo(
               numberOfLines={3}
               textAlignVertical={'top'}
             />
-            <View ref={ticketDetailsContainerRef} style={styles.WinnerTicketContainer}>
-              <CustomImageBackground style={styles.WinnerTicketImage} source={images['image_winner_ticket']}>
-                <CustomText style={styles.TicketDetailsLabel}>{translate('pokerTable.tournamentName')}</CustomText>
-                <CustomTextInput
-                  ref={ticketNameTextRef}
-                  style={styles.TicketTourneyName}
-                  editable={false}
-                  underlineColorAndroid={null}
-                  numberOfLines={2}
-                  multiline={true}
-                  textAlignVertical={'top'}
-                />
-                <CustomText style={styles.TicketDetailsLabel}>{translate('pokerTable.time')}</CustomText>
-                <CustomTextInput
-                  ref={ticketTimeTextRef}
-                  style={styles.TicketTourneyTime}
-                  editable={false}
-                  underlineColorAndroid={null}
-                />
-              </CustomImageBackground>
-            </View>
+            <CustomTouchableOpacity onPress = {onTicketPressNavigate}>
+              <View ref={ticketDetailsContainerRef} style={styles.WinnerTicketContainer}>
+                <CustomImageBackground style={styles.WinnerTicketImage} source={images['image_winner_ticket']}>
+                  <CustomText style={styles.TicketDetailsLabel}>{translate('pokerTable.tournamentName')}</CustomText>
+                  <CustomTextInput
+                    ref={ticketNameTextRef}
+                    style={styles.TicketTourneyName}
+                    editable={false}
+                    underlineColorAndroid={null}
+                    numberOfLines={2}
+                    multiline={true}
+                    textAlignVertical={'top'}
+                  />
+                  <CustomText style={styles.TicketDetailsLabel}>{translate('pokerTable.time')}</CustomText>
+                  <CustomTextInput
+                    ref={ticketTimeTextRef}
+                    style={styles.TicketTourneyTime}
+                    editable={false}
+                    underlineColorAndroid={null}
+                  />
+                </CustomImageBackground>
+              </View>
+            </CustomTouchableOpacity>
+
             <View ref={refundDetailsContainerRef} style={styles.RefundContainer}>
               <CustomImageBackground style={styles.RefundBackgroundImage} source={images.image_refund_background}>
                 <View style={styles.RefundAmountContainer}>
@@ -311,7 +328,6 @@ export const PokerModalWinner = memo(
             </CustomTouchableOpacity>
           </View>
         </View>
-
       </SwipeModal>
     )
   }),

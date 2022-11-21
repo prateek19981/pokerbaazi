@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomFlashList, CustomImage, CustomText, CustomTouchableOpacity, Tooltip } from '@components'
+import { CustomFlashList, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Tooltip } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, fixedToDecimal, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -13,6 +13,7 @@ import { ITEM_HEIGHT, ITEM_WIDTH, makeStyles } from './prize.styles'
 import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 import PrizeIcon from '../../../../components/common-assets/tournament-prize-icon.svg'
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
+import { Loader } from '../loader/loader'
 
 export interface PrizeScreenProps {
   tourney: TourneyType
@@ -63,14 +64,12 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { prizeList, prizeAmount, playerEntriesList } = store.HomeTourneysDetails
+  const { prizeList, prizeAmount, playerEntriesList, isLoading } = store.HomeTourneysDetails
   const currentUser = prizeList?.find(item => item.userId === store.AuthStore.userId)
 
-  const onItemPress = useRef(item => {
-    navigation.navigate('DrawerMyCareer', {
-      userId: item.userId,
-      userName: item.userName,
-    })
+  const onItemPress = useRef((userId, userName) => {
+    console.log({ userId, userName })
+    navigation.navigate('DrawerMyCareer', { userId, userName })
   }).current
 
   const renderPopover = () => (
@@ -79,20 +78,24 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
   const renderItem = useCallback(({ item }) => {
     let username = item.userName
+    let userId = Number(item.userId)
     if (!username) {
       const currentRank = playerEntriesList?.find((playerEntry) => {
         return Number(playerEntry.status) === 0 && Number(playerEntry.rank) === Number(item.rank)
       })
       if (currentRank) {
         username = currentRank.userName
+        userId = Number(currentRank.userId)
       }
     }
     return (
       <View style={styles.ItemContainer}>
-        <CardView
+        <CustomPressable
+          cardView={true}
+          animated={!!userId}
+          disabled={!userId}
           style={styles.CardContainer}
-          isTouchable={!!item.userId}
-          onPress={() => onItemPress(item)}
+          onPress={() => onItemPress(userId, username)}
         >
           <View style={styles.FistItemRowContent}>
             {(item.label === 1 && <CustomImage source={images['image_goblet_gold']} style={styles.IconLarge} />) ||
@@ -141,14 +144,14 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 </View>
               )
           }
-        </CardView>
+        </CustomPressable>
       </View>
     )
   }, [prizeAmount])
 
   const renderListFooter = () => {
     return (
-      <CustomTouchableOpacity style={styles.ListFooterContainer} onPress={() => onItemPress(currentUser)}>
+      <CustomTouchableOpacity style={styles.ListFooterContainer} onPress={() => onItemPress(currentUser.userId, currentUser.userName)}>
         <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
           <CustomSvg.Defs>
             <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
@@ -194,16 +197,13 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
     )
   }
 
-  const keyExtractor = useRef((item, index) => String(item.rank) + index).current
-
-  return (
+  return isLoading ? <Loader /> : (
     <View style={styles.Container}>
       <CustomFlashList
         data={prizeList}
         ListHeaderComponent={() => <RenderHeader styles={styles} prizeAmount={prizeAmount} placesPaid={prizeList?.length || 0} />}
         estimatedItemSize={ITEM_HEIGHT}
         renderItem={renderItem}
-        keyExtractor={keyExtractor}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={() => (
           <View style={styles.EmptyList}>
@@ -211,7 +211,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
           </View>
         )}
       />
-      {currentUser && renderListFooter()}
+      {currentUser ? renderListFooter() : null}
     </View>
   )
 })

@@ -219,7 +219,9 @@ const staticConfigActions = (self) => ({
     ])
     if (Device.isFull) {
       const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-      const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+      // TODO: TO BE FIXED
+      // const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
+      const response = {}
       const cleverTapUserSegment = response?.error
         ? self.rootStore.AppConfigStore.userCurrentSegment
         : response?.custom_kv?.USER_SEGMENT_ID || ""
@@ -295,6 +297,7 @@ export const AppStaticConfigModel = types
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     newBlocksEnabled: types.optional(types.boolean, true),
+    riveAnimations: types.optional(types.boolean, false),
     tableLogsEnabled: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
     logsEnabled: types.optional(types.boolean, false),
@@ -408,6 +411,9 @@ export const AppStaticConfigModel = types
     },
     toggleNewBlocksEnabled: () => {
       self.newBlocksEnabled = !self.newBlocksEnabled
+    },
+    toggleRiveAnimations: () => {
+      self.riveAnimations = !self.riveAnimations
     },
     toggleOptionsOpen: () => {
       self.optionsOpen = !self.optionsOpen

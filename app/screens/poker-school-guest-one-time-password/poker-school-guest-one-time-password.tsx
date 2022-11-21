@@ -8,7 +8,7 @@ import { useTheme } from '@theme'
 import { FlowType, images, MfaType, Device } from '@utils'
 import { useStores } from '@models'
 
-import { useGuestOTPHook } from '../guest-one-time-password/guest-one-time-password-hook'
+import { useGuestOTPHook } from '../guest-screens/guest-one-time-password/guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 import { makeStyles } from './poker-school-guest-one-time-password.styles'

@@ -153,7 +153,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
     getRequiredDetails(false)
-    console.log('--->', store.AppConfigStore.userCurrentSegment)
   }).current
 
   const toggleUpdatePrompt = () => {

@@ -1,9 +1,7 @@
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { KeyboardAvoidingView, StatusBar, View } from 'react-native'
-
-import { CardView, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } from '@components'
 import { colors } from '@theme'
-
 import { styles } from './poker-modal-player-details.styles'
 
 interface NotesInputProps {
@@ -39,28 +37,32 @@ export const NotesInput = memo(
 
     useImperativeHandle(ref, () => ({ show, hide, setUserName }))
 
-    const closeModal = () => {
+    const closeModal = useRef(() => {
       playerNoteRef.current.blur()
       showPlayerInfo()
-    }
+    }).current
+
+    const onModalShow = useRef(() => {
+      playerNoteRef?.current?.focus()
+    }).current
+
+    const onSavePress = useRef(() => {
+      playerNoteRef?.current?.blur()
+      playerNotesHandler()
+    }).current
 
     return (
-      <SwipeModal
+      <SwipeModalNonAnimated
         ref={notesInputModalRef}
         onBackdropPress={closeModal}
-        onModalShow={() => playerNoteRef.current.focus()}
+        onModalShow={onModalShow}
         showHeader={false}
-        enableSwipe={false}
-        inOutAnimation={'fade'}
-        animationInDuration={75}
-        animationOutDuration={75}
         tag={'PokerModalPlayerDetails NotesInput'}
         avoidKeyboard={true}
         contentContainerStyle={styles.Flex}
-        animatedContainerStyle={styles.Flex}
       >
         <KeyboardAvoidingView style={styles.Flex} >
-          <CustomTouchableOpacity style={styles.Flex} activeOpacity={1} onPress={closeModal}>
+          <CustomPressable animated={false} style={styles.Flex} onPress={closeModal}>
             <View style={styles.NotesInputContainer}>
               <View style={styles.NotesHeader}>
                 <CustomTextInput
@@ -72,7 +74,7 @@ export const NotesInput = memo(
                 />
               </View>
 
-              <CustomTouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
+              <CustomPressable animated={false} style={styles.NotesTextInput}>
                 <CustomTextInput
                   ref={playerNoteRef}
                   multiline={true}
@@ -83,32 +85,22 @@ export const NotesInput = memo(
                   onChangeText={setPlayerNote}
                   underlineColorAndroid={null}
                 />
-              </CustomTouchableOpacity>
+              </CustomPressable>
 
               <CustomText style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</CustomText>
 
               <View style={styles.ButtonContainer}>
-                <CustomTouchableOpacity onPress={closeModal}>
-                  <CardView style={styles.CancelButton}>
-                    <CustomText style={styles.ButtonText}>Cancel</CustomText>
-                  </CardView>
-                </CustomTouchableOpacity>
-
-                <CustomTouchableOpacity
-                  style={styles.SaveContainer}
-                  onPress={() => {
-                    playerNoteRef.current.blur()
-                    playerNotesHandler()
-                  }}>
-                  <CardView style={styles.SaveButton}>
-                    <CustomText style={styles.ButtonText}>Save</CustomText>
-                  </CardView>
-                </CustomTouchableOpacity>
+                <CustomPressable onPress={closeModal} style={[styles.CancelButton, styles.CancelSaveButton]}>
+                  <CustomText style={styles.ButtonText}>Cancel</CustomText>
+                </CustomPressable>
+                <CustomPressable onPress={onSavePress} style={[styles.SaveButton, styles.CancelSaveButton]}>
+                  <CustomText style={styles.ButtonText}>Save</CustomText>
+                </CustomPressable>
               </View>
             </View>
-          </CustomTouchableOpacity>
+          </CustomPressable>
         </KeyboardAvoidingView>
-      </SwipeModal>
+      </SwipeModalNonAnimated>
     )
   }),
 )

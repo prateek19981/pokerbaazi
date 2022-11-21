@@ -155,16 +155,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentDateText: {
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
-    fontSize: 12,
-    lineHeight: 19,
-    marginRight: 6,
+    fontSize: 11,
+    lineHeight: 13,
+    marginRight: 5,
   } as TextStyle,
 
   TournamentTimeText: {
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
-    fontSize: 16,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 15,
   } as TextStyle,
 
   TournamentStatusView: {

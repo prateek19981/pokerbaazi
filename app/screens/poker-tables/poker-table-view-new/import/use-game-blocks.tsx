@@ -128,7 +128,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       <Animated.View ref={blocksRef} style={[styles.Container, containerStyle]} onLayout={onBlocksLayout}>
         {store.AppStaticConfigStore.blockTimeExtraEnabled && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />}
         {store.AppStaticConfigStore.blockHandStrengthEnabled && <BlockPlayerHandStrength ref={blocks.handStrength} duration={DURATION_BLOCKS}/>}
-        {store.AppStaticConfigStore.blockDetailsEnabled && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />}
+        {store.AppStaticConfigStore.blockDetailsEnabled && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table}/>}
         {store.AppStaticConfigStore.blockRitEnabled && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
         {store.AppStaticConfigStore.blockBankChipsEnabled && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
         {store.AppStaticConfigStore.blockOpenCardsEnabled && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}

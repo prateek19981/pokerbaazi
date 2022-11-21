@@ -6,6 +6,7 @@ import { Device } from '@utils'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { UpdateInfo, Options, Version } from './types'
+import { SemVer } from 'semver'
 
 const RNUpdateAPK = NativeModules.RNUpdateAPK
 
@@ -38,7 +39,7 @@ export class UpdaterApk {
 
   }
 
-  async checkForUpdate (remoteVersion: Version) {
+  async checkForUpdate (remoteVersion: SemVer) {
     return true
   }
 

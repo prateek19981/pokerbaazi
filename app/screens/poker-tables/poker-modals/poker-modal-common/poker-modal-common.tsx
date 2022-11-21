@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -74,14 +74,12 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <SwipeModal
+    <SwipeModalNonAnimated
       ref={commonModalRef}
       tag={'PokerModalCommon'}
       onBackdropPress={hide}
       onModalHide={hide}
       showHeader={false}
-      inOutAnimation={'fade'}
-      animationDuration={75}
       contentContainerStyle={styles.Container}
       modalStyle={styles.Modal}
     >
@@ -103,13 +101,18 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
       <View style={styles.ContentContainer}>
         {buttons.length ? buttons.map((item, index) => (
-          <CustomTouchableOpacity key={index} style={styles.ButtonContainer} onPress={item.handler}>
+          <CustomPressable
+            key={index}
+            style={styles.ButtonContainer}
+            onPress={item.handler}
+            animated={true}
+          >
             <CustomText style={styles.ButtonText}>{item.label}</CustomText>
-          </CustomTouchableOpacity>
+          </CustomPressable>
         )) : null}
       </View>
 
-    </SwipeModal>
+    </SwipeModalNonAnimated>
   )
 }),
 () => true

@@ -50,8 +50,9 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
   if (
     table.isTableClosed ||
     gameState?.isTourney ||
+    table.isTutorial ||
     !table?.userSeated ||
-    table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+    table.isTableAllInFold
   ) {
     return null
   } else {

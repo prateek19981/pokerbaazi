@@ -4,14 +4,11 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
-import { CustomGradient } from '../../../custom-gradient/custom-gradient'
 import { CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
-import { PulsatingDot } from '../../../pulsating-dot'
 
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
-import { Layout, SlideInLeft, SlideInRight } from 'react-native-reanimated'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
@@ -77,22 +74,22 @@ const GameTypeBadge = (props:any) => {
   )
 }
 
-const LeaderBoardActiveBadge = (props:any) => {
-  const { styles } = props
-  const gradient = [colors.palette.green44A, colors.palette.green2FC]
-  return (
-    <CustomGradient
-      colors={gradient}
-      useAngle={true}
-      angle={120}
-      style={styles.ActiveBadge}
-      locations={[0.1, 1]}
-    >
-      <PulsatingDot />
-      <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
-    </CustomGradient>
-  )
-}
+// const LeaderBoardActiveBadge = (props:any) => {
+//   const { styles } = props
+//   const gradient = [colors.palette.green44A, colors.palette.green2FC]
+//   return (
+//     <CustomGradient
+//       colors={gradient}
+//       useAngle={true}
+//       angle={120}
+//       style={styles.ActiveBadge}
+//       locations={[0.1, 1]}
+//     >
+//       <PulsatingDot />
+//       <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
+//     </CustomGradient>
+//   )
+// }
 
 const PracticeGameBadge = (props:any) => {
   const { styles } = props
@@ -123,17 +120,13 @@ const ZoomBadge = (props:any) => {
 }
 
 const VipBadge = (props:any) => {
-  const { isDark = false, styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
-  let gradient = [colors.palette.grey56, colors.palette.black00]
-  if (!isDark) {
-    gradient = [colors.palette.blueE8, colors.palette.blueE8]
-  }
+  const { styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
   return (
-    <CustomGradient colors={gradient} style={styles.CardViewGradient} >
+    <View style={styles.CardViewGradient} >
       <View style={styles.VipTagView}>
         <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
       </View>
-    </CustomGradient>
+    </View>
   )
 }
 
@@ -142,9 +135,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false } = props
+  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
 
   const isZoomGame = item.gameType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
@@ -194,16 +187,13 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   return (
       <CustomPressable
-        entering={SlideInRight}
-        exiting={SlideInLeft}
-        layout={Layout.springify()}
         unstable_pressDelay={150}
         animated={true}
         cardView={true}
         onPress={onItemPress}
         style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >
-        { imageUrl ? <VipBadge isDark={isDark} styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
+        { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
@@ -219,7 +209,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         </View>
 
-        {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null}
+        {/* {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null} */}
 
         { isZoomGame ? <ZoomBadge isRit={isRit} styles={styles}/> : null}
 

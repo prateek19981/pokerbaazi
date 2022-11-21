@@ -1,5 +1,5 @@
 import React, { ComponentClass, ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
-import Animated, { Easing, interpolate, runOnJS, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { Easing, runOnJS, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
@@ -50,7 +50,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   }, [])
 
   const textLabelProps = useAnimatedProps(() => {
-    return { text: `0${spinningText.value}`.slice(-2) } as TextInputProps
+    return { text: `0${spinningText.value}`.slice(-2) || `00` } as TextInputProps
   })
 
   const tickerContainerStyle = useAnimatedStyle(() => {
@@ -74,28 +74,13 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   })
 
   const spinnerStyle = useAnimatedStyle(() => {
-
     const currentTime = Math.floor(Math.max(0, spinning.value) / 1000)
-
     if (spinningText.value !== currentTime) {
       if (currentTime === 0) finishing.value = 1
       spinningText.value = currentTime
       runOnJS(updateCallback)(currentTime)
     }
-
-    const spinningAngle = 180 + interpolate(
-      spinning.value % 1000,
-      [-250, 0, 1000],
-      [90, 0, -360],
-      'clamp'
-    )
-
-    return {
-      transform: [
-        { rotateZ: `${spinningAngle}deg` }
-      ]
-    }
-
+    return {}
   })
 
   const cutoffStyle = useAnimatedStyle(() => ({
@@ -122,7 +107,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
         sourceJson: JSON.stringify(timerLottie),
         speed: TIMER_LOTTIE_SPEED / milliseconds
       })
-      lottieRef.current?.play(TIMER_LOTTIE_FRAMES, 0)
+      lottieRef.current?.play()
 
       await Promise.all([
         animateTiming(spinning, 1000 - (animate ? DURATION.TIMING_HIDE : 0), {

@@ -68,7 +68,13 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
   }
 
   return (
-    <CustomPressable style={styles.ShadowWrapper} cardView={true} animated={true} onPress={() => onPress(tourney)} unstable_pressDelay={150}>
+    <CustomPressable
+      style={styles.ShadowWrapper}
+      cardView={true}
+      animated={true}
+      onPress={() => onPress(tourney)}
+      unstable_pressDelay={150}
+    >
       <View style={styles.UserInfoContainer}>
         <View style={styles.CenterSpacedRow}>
           <CustomText numberOfLines={1} style={styles.EntryTitle}>Prize Pool</CustomText>

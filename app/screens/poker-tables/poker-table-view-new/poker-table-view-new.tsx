@@ -26,7 +26,7 @@ import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from '../poker-table-view/components/table-remove-chips/table-remove-chips'
 import { TableLogsButton } from '../poker-table-view/components/table-logs-button/table-logs-button'
-import { CONNECT_STATUS } from '@constants'
+import { TableCloseButton } from '../poker-table-view-new/components/table-close-button/table-close-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -372,7 +372,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
-      <TableLogsButton modals={modals} table={table}/>
+      <TableLogsButton modals={modals} table={table} gameState={gameState}/>
+      <TableCloseButton modals={modals} table={table} gameState={gameState}/>
 
       <View style={styles.TableContainer}>
 

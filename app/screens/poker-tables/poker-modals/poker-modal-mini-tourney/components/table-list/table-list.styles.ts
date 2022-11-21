@@ -1,12 +1,16 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { MODAL_WIDTH } from '../../../constants'
+
+export const ITEM_HEIGHT = 40
 
 export const styles = StyleSheet.create({
   CardWrapper: {
     borderBottomWidth: 0.5,
     borderColor: colors.palette.black45,
     flexDirection: 'row',
-    height: 40,
+    height: ITEM_HEIGHT,
+    width: MODAL_WIDTH,
     opacity: 1
   } as ViewStyle,
 
@@ -14,8 +18,9 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 0.5,
     borderColor: colors.palette.black45,
     flexDirection: 'row',
-    height: 40,
+    height: ITEM_HEIGHT,
     opacity: 0.5,
+    width: MODAL_WIDTH,
   } as ViewStyle,
 
   CardContainer: {
@@ -25,10 +30,11 @@ export const styles = StyleSheet.create({
 
   HeaderContainer: {
     flexDirection: 'row',
-    height: 40,
+    height: ITEM_HEIGHT,
     backgroundColor: colors.palette.black46,
     justifyContent: 'center',
     alignItems: 'center',
+    width: MODAL_WIDTH,
   } as ViewStyle,
 
   ContentContainer: {

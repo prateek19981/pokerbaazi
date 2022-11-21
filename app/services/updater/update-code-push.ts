@@ -2,6 +2,7 @@ import { codePush } from '@utils'
 import { UpdateInfo, Version, Options } from './types'
 import semverParse from 'semver/functions/parse'
 import satisfies from 'semver/functions/satisfies'
+import { SemVer } from 'semver'
 
 export class UpdaterCodePush {
   private static instance: UpdaterCodePush
@@ -23,7 +24,7 @@ export class UpdaterCodePush {
     return this.instance
   }
 
-  async checkForUpdate (remoteVersion: Version) {
+  async checkForUpdate (remoteVersion: SemVer) {
     const remotePackage:codePush.RemotePackage = await codePush.default.checkForUpdate()
     if (remotePackage?.downloadUrl) {
       const codePushVersion = semverParse(remotePackage.description)

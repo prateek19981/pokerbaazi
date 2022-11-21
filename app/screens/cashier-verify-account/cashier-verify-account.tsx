@@ -38,6 +38,7 @@ export const ConfirmationModal: FunctionComponent<ConfirmationModalProps> = (pro
 
   return (
     <SwipeModal
+      tag={'CashierVerifyAccountModal'}
       isVisible={visible}
       showHeader={false}
       contentContainerStyle={styles.SwipeContentStyle}

@@ -5,6 +5,8 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 
 export const WINNER_SIZE = 120 * Device.tableScale
 export const PLAYER_SIZE = 62 * Device.tableScale
+export const RIVE_SIZE = PLAYER_SIZE * 2
+export const RIVE_TOP = 0 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
@@ -37,6 +39,16 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     position: 'absolute',
+    transform: [{ scale: 1 }],
+  },
+
+  RiveUrl: {
+    position: 'absolute',
+    top: RIVE_TOP,
+    left: RIVE_TOP,
+    width: RIVE_SIZE,
+    height: RIVE_SIZE,
+    borderRadius: 100,
   },
 
 })

@@ -158,9 +158,9 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
 
           if (currentAmount && currentAmount !== amount) {
             await animateTiming(chipRef.betProgress, 2, animate && { duration: duration.USER_CHIPS_BUMP })
+            chipRef.betProgress.value = 1
             return
           }
-
           const durationBet = duration.USER_CHIPS_BET
           await animateTiming(chipRef.betProgress, 1, animate && { duration: durationBet })
         })

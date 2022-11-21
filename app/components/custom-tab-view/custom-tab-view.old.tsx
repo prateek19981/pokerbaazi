@@ -4,6 +4,7 @@ import { Animated, View } from 'react-native'
 import { Device } from '@utils'
 
 import { styles } from './custom-tab-view.styles'
+import { useStores } from '@models'
 
 const fixedToDecimal = (number) => +String(number).split('.')[0]
 
@@ -25,6 +26,8 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const sceneViewContainerRef = useRef(null)
   const scrollX = useRef(new Animated.Value(0)).current
   const swipeActive = useRef(new Animated.Value(0)).current
+
+  const store = useStores()
 
   const animatedTranslation = useMemo(() => {
     return {
@@ -160,13 +163,17 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     }
   }
 
+  const isTutorial = () => {
+    const table = store.PokerTables.activeTable
+    return table?.isTutorial
+  }
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
   console.log('TAB VIEW RENDERED')
 
   return (
     <>
-      {renderTabs({ position: tabPositionData.position })}
+      {isTutorial() ? null : renderTabs({ position: tabPositionData.position })}
 
       <Animated.ScrollView
         ref={sceneViewContainerRef}
