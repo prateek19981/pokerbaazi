@@ -372,6 +372,7 @@ const PokerModalBuyInComponent = memo(
                   debounceDelay={0}
                   containerStyle={styles.SliderStyle}
                   sliderMax={buyInData.maxBuyIn}
+                  sliderMin={buyInData.minBuyIn}
                 />
               </View>
               <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
