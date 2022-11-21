@@ -157,12 +157,6 @@ export const apiErrorConfig = {
     'yourGivenEmailIsInvalid': 'Your given email is not valid',
     'userNotExist': 'User Not Exists With Given Email Id.'
   },
-  '422033': {
-    'fallbackMessage': 'The date range selected is invalid.',
-  },
-  '422034': {
-    'fallbackMessage': 'The date range selected is invalid.',
-  },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
     'dateValidationError': 'The date range selected is invalid.',

@@ -932,6 +932,9 @@
     "expiredOn": "Expired on",
     "capPrizeClaimed": "PRIZE CLAIMED",
     "profileTileHeader": "CHECK ALL YOUR MISSIONS",
-    "profileTileSubText": "Earn Coins and Win Prize"
+    "profileTileSubText": "Earn Coins and Win Prize",
+    "singleClaimText": "This milestone can be claimed single time.",
+    "multiClaimText": "This milestone can be claimed multiple times.",
+    "prizeHint": "Since you already have a ticket to __TOURNAMENT__. We will refund __PRIZES__ in your wallet."
   }
 }

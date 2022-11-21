@@ -17,9 +17,21 @@ type TargetClaimModalProps = {
 }
 
 export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
+
+  const prizeTypes = {
+    RCC: 'Real Cash',
+    RCB: 'Bonus',
+    Commission: 'Commission'
+  }
   const { isVisible, milestoneToClaim, isClaimInProgress, onConfirm, onCloseModal } = props
 
-  const { prizes = [], coins = 0 } = milestoneToClaim || {}
+  const { prizes = [], coins = 0, isClaimable = false, isMultiClaimAllowed = false } = milestoneToClaim || {}
+
+  const prizeHint = prizes.filter((prize: { refundType: any }) => prize.refundType) || []
+
+  const tourneyNames = prizeHint?.map((prize: { tournamentName: any }) => prize.tournamentName).join(' and ') || ''
+
+  const prizeValues = prizeHint?.map((prize: { value: string; refundType: string }) => prize.value + ' ' + prizeTypes[prize.refundType]).join(' and ') || ''
 
   return (
     <SwipeModal
@@ -48,7 +60,7 @@ export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
           </View>
           <View style={styles.Divider} />
           <CustomText style={[styles.CoinsText, styles.PrizeToClaimText]}>{translate('personalisedTarget.prizeToBeClaimed')}</CustomText>
-          {prizes.map((prize, index) => (
+          {prizes.map((prize: any, index: any) => (
             <PersonalisedTargetsPrizeItem
               key={`prize-${index}`}
               prize={prize}
@@ -56,10 +68,19 @@ export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
               textStyle={styles.PrizeText}
               imageStyle={styles.MoneyIcon}
               numberOfLines={3}
+              showFullTitle={true}
             />
           ))}
+          { prizeHint.length ? (
+            <View style={styles.PrizeHintContainer}>
+            <CustomText style={styles.PrizeHintText}>{translate(`personalisedTarget.prizeHint`).replace('__TOURNAMENT__', tourneyNames).replace('__PRIZES__', prizeValues)}</CustomText>
+          </View>
+          ) : null }
         </View>
         <View style={styles.FooterContainer}>
+          <View style={styles.ClaimableTextContainer}>
+            <CustomText style={styles.CanBeClaimedText}>{isClaimable && isMultiClaimAllowed ? translate(`personalisedTarget.multiClaimText`) : translate(`personalisedTarget.singleClaimText`)}</CustomText>
+          </View>
           <CustomText style={styles.ClaimAlertText}>{translate('personalisedTarget.claimAlert')}</CustomText>
           <View style={styles.FooterButtonContainer}>
             <CustomTouchableOpacity onPress={onCloseModal} style={styles.CancelButton}>
