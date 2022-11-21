@@ -17,7 +17,7 @@ interface ActiveTableBadgeProps {}
 const BottomTabScreens = [
   'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', 'Referral', // Lobby Screens
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
-  'LeaderboardInfo', 'LeaderboardUserStats',
+  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
 ]
 
 if (Device.isSchool) {
@@ -40,8 +40,8 @@ const NormalScreens = [
   HAND_HISTORY_TABS.cashGames.name, HAND_HISTORY_TABS.tournaments.name, // Hand History
   'DrawerMyInfo',
   'CashLeaderboardListing',
-  'PersonalisedTargetCoinsLedger', 'PersonalisedTargetsRecentClaims', 'PersonalisedTargetsRecentClaimsFilterModal',
-  'PersonalisedTargetsAllTickets', 'PersonalisedTargetExpiredTargetsList', 'PersonalisedTargetSummary', 'PersonalisedTargetDetails',
+  'PersonalisedTargetCoinsLedger', 'PersonalisedTargetsRecentClaims', 'PersonalisedTargetsAllTickets',
+  'PersonalisedTargetExpiredTargetsList', 'PersonalisedTargetDetails',
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
@@ -66,7 +66,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
   const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)
-  const isFiltersVisible = store.HomeCashGamesGroupsStore.isFilterModalVisible || store.HomeTourneysListStore.isFilterModalVisible
+  const isFiltersVisible = store.HomeCashGamesGroupsStore.isFilterModalVisible || store.HomeTourneysListStore.isFilterModalVisible || store.PersonalisedTargetStore.isFilterModalVisible
   const isVisible = !isFiltersVisible && isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen && !isAofBuyInOpen
 
   const openGameTables = useCallback(() => {
