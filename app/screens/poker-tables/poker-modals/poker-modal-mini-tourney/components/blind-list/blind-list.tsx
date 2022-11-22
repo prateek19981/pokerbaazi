@@ -1,11 +1,11 @@
 import React, { FunctionComponent } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC } from '@utils'
-import { CustomFlashList, CustomText, CustomTouchableOpacity } from '@components'
+import { convertNumberToCommasKLC, FlatList } from '@utils'
+import { CustomText, CustomTouchableOpacity } from '@components'
 
 import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
-import { ITEM_HEIGHT, styles } from './blind-list.styles'
+import { styles } from './blind-list.styles'
 
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[],
@@ -50,15 +50,14 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
   return (
     <>
       <ListHeader/>
-      <CustomFlashList
+      <FlatList
         initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
         data={stakeDetails}
-        estimatedItemSize={ITEM_HEIGHT}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.level.toString()}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No blind structure available</CustomText>}
-        containerStyle={styles.ListContainer}
+        style={styles.ListContainer}
       />
     </>
   )
