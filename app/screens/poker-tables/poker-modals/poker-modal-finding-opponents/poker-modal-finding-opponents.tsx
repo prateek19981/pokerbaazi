@@ -36,9 +36,9 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
     }
 
     useEffect(() => {
-      AppState.addEventListener('change', _handleAppStateChange)
+      const appStateListener = AppState.addEventListener('change', _handleAppStateChange)
       return () => {
-        AppState.removeEventListener('change', _handleAppStateChange)
+        appStateListener.remove()
       }
     }, [])
 
