@@ -16,6 +16,7 @@ export interface GuestWelcomeProps { }
 export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
+  const videoRef = useRef(null)
 
   const CustomBlurView = Device.isIOS ? BlurView : View
 
@@ -34,6 +35,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
     return isFocused
       ? <>
           <Video
+            ref={videoRef}
             source={require('./assets/guest-video.mp4')}
             style={styles.VideoStyle}
             paused={false}
@@ -41,6 +43,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
             repeat={true}
             resizeMode={'cover'}
             controls={false}
+            playInBackground={true}
           />
           <View style={styles.VideoOverlay} />
         </>
