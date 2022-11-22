@@ -133,6 +133,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
             completionTime: this.parseInt(tourney.approximateRuntime),
             lateRegEndTime: this.parseInt(tourney.lateRegistrationEndTime),
+            tourneyShortName: this.parseString(tourney.lobbyName),
           })
         }
       })

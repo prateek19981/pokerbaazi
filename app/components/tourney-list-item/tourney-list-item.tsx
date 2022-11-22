@@ -135,7 +135,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     isMultiDay,
     firstRankPrize,
     completionTime,
-    lateRegEndTime
+    lateRegEndTime,
+    tourneyShortName,
   } = tourney
 
   const { colors, isDark } = useTheme()
@@ -199,7 +200,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
         </View>
         <View style={styles.CardTopRightContainer}>
           <View style={styles.TournamentNameContainer}>
-            <CustomText numberOfLines={1} style={styles.TournamentNameText}>{tourneyName}</CustomText>
+            <CustomText numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
           </View>
           <View style={styles.TournamentInfoContainer}>
             <View style={styles.TournamentPrizeContainer}>
