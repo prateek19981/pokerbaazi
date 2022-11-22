@@ -1,5 +1,7 @@
 import CleverTapService from 'clevertap-react-native'
 import { config } from '@config'
+import { Device } from '@baazi-games/rn-utils-device'
+import { StyleSheet } from 'react-native'
 
 export const CleverTap: any = {
 
@@ -30,5 +32,21 @@ export const CleverTap: any = {
 
   removeNotificationClickedListener: () => {
     CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
+  },
+
+  getCTUserSegment: () => {
+    return new Promise((resolve) => {
+      CleverTap.getAllDisplayUnits((error, response) => {
+        if (response) {
+          if (Device.isIOS) {
+            resolve(StyleSheet.flatten(response)?.custom_kv?.USER_SEGMENT_ID)
+          } else {
+            resolve(response.length ? (JSON.parse(response)?.custom_kv?.USER_SEGMENT_ID) : (''))
+          }
+        } else {
+          resolve(error)
+        }
+      })
+    })
   }
 }

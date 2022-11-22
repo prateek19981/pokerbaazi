@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Api, CleverTapNativeDisplayService, Logger, Sentry } from '@services'
+import { Api, CleverTap, Logger, Sentry } from '@services'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -219,12 +219,8 @@ const staticConfigActions = (self) => ({
     ])
     if (Device.isFull) {
       const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-      // TODO: TO BE FIXED
-      // const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
-      const response = {}
-      const cleverTapUserSegment = response?.error
-        ? self.rootStore.AppConfigStore.userCurrentSegment
-        : response?.custom_kv?.USER_SEGMENT_ID || ""
+      const response = yield CleverTap.getCTUserSegment()
+      const cleverTapUserSegment = response || self.rootStore.AppConfigStore.userCurrentSegment
       const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment
       Logger.info(JSON.stringify({
         localUserSegment,
