@@ -5,9 +5,6 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 import { PLAYER_WIDTH } from '../block-player/block-player.styles'
 
 const CONTAINERS_HEIGHT = 14 * Device.tableScale
-let left = (Device.screenWidth / 2) + (PLAYER_WIDTH / 2)
-if (Device.model === 'iPhone 7')
-  left -= 16
 
 export const styles = StyleSheet.create({
 
@@ -22,7 +19,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 20 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.HAND_STRENGTH,
-    left,
+    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2) - Device.tableShiftHorizontal,
     marginLeft: 4 * Device.tableScale,
     paddingHorizontal: 8 * Device.tableScale,
     borderRadius: 100,
