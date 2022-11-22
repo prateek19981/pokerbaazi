@@ -6,6 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 10,
     marginBottom: 16,
     overflow: 'hidden',
+    marginHorizontal: 10
   },
   TicketStub: {
     height: 88,
