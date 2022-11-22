@@ -43,9 +43,15 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.white,
     marginVertical: 30,
+    width: MODAL_WIDTH,
   } as TextStyle,
 
   ListContainer: {
+    flex: 1,
     backgroundColor: colors.palette.black2F,
+  } as ViewStyle,
+
+  FlatListContentContainer: {
+    paddingBottom: 100,
   } as ViewStyle,
 })

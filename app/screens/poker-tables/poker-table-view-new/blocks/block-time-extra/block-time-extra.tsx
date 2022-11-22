@@ -1,5 +1,5 @@
-import React, { forwardRef, useImperativeHandle, Ref } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps } from 'react-native-reanimated'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import Animated, { Extrapolation, interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { TextInput } from 'react-native'
 import { images } from '@utils'
 import { CustomFastImage } from '../../../../../components/custom-fast-image'
@@ -25,8 +25,19 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
 
   const visibility = useSharedValue(0)
   const spinning = useSharedValue('00')
+  const bump = useSharedValue(0)
 
-  const style = useAnimatedStyle(() => ({ opacity: visibility.value }))
+  const style = useAnimatedStyle(() => {
+    const scale = interpolate(bump.value, [0, 0.5, 1], [1, 1.1, 1], Extrapolation.CLAMP)
+    const rotate = interpolate(bump.value, [0, 0.25, 0.5, 0.75, 1], [0, -15, 0, 15, 0], Extrapolation.CLAMP)
+    return {
+      opacity: visibility.value,
+      transform: [
+        { scale },
+        { rotate: `${rotate}deg` }
+      ]
+    }
+  })
 
   const updateTextAmount = (time: number) => {
     spinning.value = `0${time}`.slice(-2)
@@ -47,8 +58,11 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
       await animateTiming(visibility, 0, animate && { duration: DURATION.TIME_EXTRA_HIDE })
     },
 
-    tick: (time: number) => {
+    tick: async (time: number) => {
       updateTextAmount(time)
+      bump.value = 0
+      await animateTiming(bump, 1, { duration: 500 })
+      bump.value = 0
     },
 
   }))

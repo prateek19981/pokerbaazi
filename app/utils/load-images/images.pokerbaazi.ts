@@ -237,7 +237,7 @@ export const images = {
   'image_winner_divider': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-winner/assets/divider.png')),
   'image_winner_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-winner/assets/background.png')),
 
-  'image_status_all_in': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-status/assets/all-in-triangle.png')),
+  'image_status_all_in': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-status/assets/all-in-triangle.webp')),
 
   'image_dealer_button': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png')),
   'image_tourney_cup': getSource(require('../../screens/lobby-winners/assets/tourney-icon/tourney-icon.png')),

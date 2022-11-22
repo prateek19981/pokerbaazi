@@ -208,7 +208,7 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
         rank={item.rank || ''}
         userName={item.userName || ''}
       />
-      {!showTableIcon ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
+      {!showTableIcon ? <View style={[styles.Badge, (!userPrize && isBusted) && styles.BustedBadge]} /> : null}
     </CustomPressable>
   )
 }

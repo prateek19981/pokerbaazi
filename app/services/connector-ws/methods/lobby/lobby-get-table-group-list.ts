@@ -131,6 +131,9 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             firstRankPrize: this.parseInt(tourney.firstPrizeAmount),
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
             prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
+            completionTime: this.parseInt(tourney.approximateRuntime),
+            lateRegEndTime: this.parseInt(tourney.lateRegistrationEndTime),
+            tourneyShortName: this.parseString(tourney.lobbyName),
           })
         }
       })
@@ -225,6 +228,13 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
   }
 
   result.list.sort((a, b) => {
+    if (a.featured) {
+      return -1
+    }
+    if (b.featured) {
+      return 1
+    }
+
     if (a.status === b.status) {
       if ([0, 1].includes(+b.status)) {
         const remainingPlayersCountA = a.playerCount - a.tournamentMinPlayers
@@ -259,7 +269,6 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
       return -1
     }
   })
-
   return result
 }
 
