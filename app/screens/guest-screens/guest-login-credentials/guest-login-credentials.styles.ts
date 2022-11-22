@@ -144,8 +144,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NextButtonContainerDisabled: {
-    borderRadius: 4,
-    height: 48,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
     justifyContent: 'center',
     alignItems: 'center',
     opacity: 0.7,
