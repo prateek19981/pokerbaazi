@@ -5,7 +5,7 @@ import { Device, CaptureShot, RNShare } from '@utils'
 import { Sentry, RNFbsdk } from '@services'
 
 import { CustomTouchableOpacity, CustomImage, CustomText } from '../custom-native-components'
-import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { SwipeModal } from '../swipe-modal'
 
 import Facebook from './assets/facebook-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
