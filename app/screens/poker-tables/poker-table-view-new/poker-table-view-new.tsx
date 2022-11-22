@@ -313,7 +313,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
-      appStateListener?.remove('change', appStateListener)
+      appStateListener?.remove()
 
       // Dispose autorun listeners
       disposer1()
