@@ -379,7 +379,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
   result.timestamp = params.timestamp
 
-  gameState.userSeatId = currentUser?.seatId - 1
+  gameState.userSeatId = currentUser ? currentUser.seatId - 1 : null
   gameState.userSeats = result.seats
 
   this.gameState.setState(gameState)
