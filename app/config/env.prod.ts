@@ -106,10 +106,10 @@ export const coreEnv = {
 
   POKER_GAME_LOBBY_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/pbmnlby',
 
-  POKER_NEW_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/ngv2',
+  POKER_NEW_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/ngv2-ci',
 
   SFS_SERVER: {
-    address: 'pokermainlobby.pokerbaazi.com:8443',
+    address: 'pm.pokerbaazi.com:443',
     useSSL: true,
     zone: 'PokerGame'
   },
