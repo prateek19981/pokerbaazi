@@ -19,7 +19,7 @@ import { useTheme } from '@theme'
 
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { ITEM_HEIGHT, makeStyles } from './tables.styles'
-import { Loader } from '../loader/loader'
+import { ListLoader } from '../loader/loader'
 
 export interface TablesScreenProps {
   tourney: TourneyType,
@@ -132,25 +132,29 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     )
   }
 
-  return isLoading ? <Loader /> : (
+  return (
     <View style={styles.Container}>
-      <CustomFlashList
-        data={tableList?.slice() || []}
-        ListHeaderComponent={renderHeader}
-        renderItem={renderItem}
-        estimatedItemSize={ITEM_HEIGHT}
-        contentContainerStyle={styles.FlatListContentContainer}
-        ListEmptyComponent={() => (
-          <GenericErrorLottie
-            detail={'There are no tables available yet'}
-            lottieSource={images['image_no_results']}
-            actionText={''}
-            onPress={null}
-            isLottie={false}
-            isImage={true}
-          />
-        )}
-      />
+      {
+        isLoading
+          ? <ListLoader />
+          : <CustomFlashList
+              data={tableList?.slice() || []}
+              ListHeaderComponent={renderHeader}
+              renderItem={renderItem}
+              estimatedItemSize={ITEM_HEIGHT}
+              contentContainerStyle={styles.FlatListContentContainer}
+              ListEmptyComponent={() => (
+                <GenericErrorLottie
+                  detail={'There are no tables available yet'}
+                  lottieSource={images['image_no_results']}
+                  actionText={''}
+                  onPress={null}
+                  isLottie={false}
+                  isImage={true}
+                />
+              )}
+            />
+      }
     </View>
   )
 })

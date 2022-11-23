@@ -12,7 +12,7 @@ import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { images } from '@utils'
-import { Loader } from '../loader/loader'
+import { ListLoader } from '../loader/loader'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -127,25 +127,31 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     return renderItem({ item: { ...currentUser, isFooter: true } })
   }, [currentUser])
 
-  return isLoading ? <Loader /> : (
+  return (
     <View style={styles.Container}>
-      <CustomFlashList
-        data={playerEntriesList}
-        renderItem={renderItem}
-        estimatedItemSize={ITEM_HEIGHT}
-        ListEmptyComponent={() => (
-          <GenericErrorLottie
-            detail={'No participants yet'}
-            lottieSource={images['image_no_results']}
-            actionText={''}
-            onPress={null}
-            isLottie={false}
-            isImage={true}
-          />
-        )}
-        contentContainerStyle={styles.FlatListContentContainer}
-      />
-      {currentUser ? <RenderFooter /> : null}
+      {
+        isLoading
+          ? <ListLoader />
+          : <>
+              <CustomFlashList
+                data={playerEntriesList}
+                renderItem={renderItem}
+                estimatedItemSize={ITEM_HEIGHT}
+                ListEmptyComponent={() => (
+                  <GenericErrorLottie
+                    detail={'No participants yet'}
+                    lottieSource={images['image_no_results']}
+                    actionText={''}
+                    onPress={null}
+                    isLottie={false}
+                    isImage={true}
+                  />
+                )}
+                contentContainerStyle={styles.FlatListContentContainer}
+              />
+              {currentUser ? <RenderFooter /> : null}
+            </>
+      }
     </View>
   )
 })
