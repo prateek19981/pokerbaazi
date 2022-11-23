@@ -348,10 +348,10 @@ const PokerModalTopupComponent = memo(
               />
             </View>
             <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
-              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth]} onPress={overrideTopUp} buttonType={ButtonType.LARGE}>
+              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.TopUpButtonOverride]} onPress={overrideTopUp} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
               </CustomPressable>
-              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton]} onPress={() => closeModal()} buttonType={ButtonType.LARGE}>
+              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton, styles.TopUpButtonOverride]} onPress={() => closeModal()} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
               </CustomPressable>
             </View>
