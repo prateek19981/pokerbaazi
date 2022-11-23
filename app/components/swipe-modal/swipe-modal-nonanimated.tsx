@@ -4,6 +4,7 @@ import { colors } from '@theme'
 import { CustomPressable, CustomText } from '../custom-native-components'
 import { SwipeModalProps } from './swipe-modal.props'
 import { styles } from './swipe-modal.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
@@ -44,7 +45,7 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
   const backdropRef = useRef<View>(null)
 
   const show = useCallback(async () => {
-    console.log(tag, 'show NON_ANIMATED')
+    Logger.info(tag, 'show NON_ANIMATED')
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -55,7 +56,7 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
   }, [onModalShow, onModalOpening])
 
   const hide = useCallback(async () => {
-    console.log(tag, 'hide NON_ANIMATED')
+    Logger.info(tag, 'hide NON_ANIMATED')
     if (_isVisible.current) {
       _isVisible.current = false
       onModalClosing && onModalClosing()
@@ -79,13 +80,13 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
 
   useEffect(() => {
     return () => {
-      console.log(tag, 'DESTROYED')
+      Logger.info(tag, 'DESTROYED')
     }
   }, [])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  console.log(tag, 'RE-RENDER', { renderContent })
+  Logger.info(tag, 'RE-RENDER', { renderContent })
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <CustomPressable animated={false} ref={backdropRef} style={[styles.ModalBackground, { backgroundColor: backdropColor }]} onPress={(onBackdropPress && handleOnBackdropPress) || null} />

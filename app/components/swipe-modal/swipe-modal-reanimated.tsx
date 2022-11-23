@@ -10,6 +10,7 @@ import { ModalAnimation, SwipeModalProps } from './swipe-modal.props'
 import { styles } from './swipe-modal.styles'
 import Reanimated, { Extrapolate, interpolate, useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateSpring, animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const AnimatedView = Reanimated.createAnimatedComponent(View)
 
@@ -142,7 +143,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   })
 
   const show = useCallback(async () => {
-    console.log(tag, 'show', inOutAnimation)
+    Logger.info(tag, 'show', inOutAnimation)
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -166,7 +167,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
   const hide = useCallback(async () => {
-    console.log(tag, 'hide', inOutAnimation)
+    Logger.info(tag, 'hide', inOutAnimation)
     if (_isVisible.current) {
       _isVisible.current = false
       onModalClosing && onModalClosing()
@@ -256,13 +257,13 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   useEffect(() => {
     return () => {
-      console.log(tag, 'DESTROYED')
+      Logger.info(tag, 'DESTROYED')
     }
   }, [])
 
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
-  console.log(tag, 'RE-RENDER', { renderContent })
+  Logger.info(tag, 'RENDER', { renderContent })
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>

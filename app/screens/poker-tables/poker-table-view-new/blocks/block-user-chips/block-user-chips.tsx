@@ -42,7 +42,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
       point.points.spreadingTimeline,
     )
 
-    const opacity = interpolate(betProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
+    const opacity = interpolate(betProgress.value - collectProgress.value, [0, 0.75, 1], [0, 0, 1], Extrapolate.CLAMP)
     const scale = interpolate(betProgress.value, [1, 1.5, 2], [1, 1.1, 1], Extrapolate.CLAMP)
     const offset = collectProgress.value * (BET_CHIP_AMOUNT_WIDTH / 2)
     const translateX = coords.translateX

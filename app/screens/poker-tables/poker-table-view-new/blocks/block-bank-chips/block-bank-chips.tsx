@@ -86,6 +86,7 @@ export interface BlockBankChipRef {
   setVisibility?: (value: number | boolean, animationConfig?: AnimationConfig, animationType?: BlockBankChipVisibilityAnimationType) => Promise<void>
   getScale?: () => number
   setScale?: (value: number, animationConfig?: AnimationConfig) => Promise<void>
+  bumpChip?: (animationConfig?: AnimationConfig) => Promise<void>
   getType: () => ChipType,
   setType: (chip: ChipType | typeof RANDOM) => void,
   getAmount: () => number
@@ -285,6 +286,11 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       scaleValueRef.current = value
       //  animationConfig = { duration: SCALE_DURATION }
       await animateTiming(scaleProgress, value, animationConfig)
+    },
+
+    bumpChip: async (animationConfig?: AnimationConfig): Promise<void> => {
+      await animateTiming(scaleProgress, 1.2, animationConfig)
+      await animateTiming(scaleProgress, 1, animationConfig)
     },
 
   }))
@@ -558,11 +564,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
             await chip.setVisibility(false, animate && { duration: DURATION.BANK_CHIPS_SHOW / 2 })
           }
 
-          Promise.all([
-            chip.setScale(1, animationConfig),
+          await Promise.all([
             chip.setPosition(position, animationConfig),
             visibility(),
           ])
+
+          await chip.bumpChip(animationConfig)
 
           return
         }
@@ -572,17 +579,14 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           const animationConfig = animate && { duration: DURATION.BANK_CHIPS_UPDATE }
 
-          await chip.setScale(1.20, animationConfig)
-
           chip.setType(type)
           chip.setAmount(amount)
 
           await Promise.all([
-            chip.setScale(1, animationConfig),
+            chip.bumpChip(animationConfig),
             chip.setPosition(position, animationConfig)
           ])
 
-          await chip.setPosition(position, animationConfig)
         }
       }))
     },
@@ -612,8 +616,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
       })
 
-      await animateTiming(collectProgress, 1, animate && { delay: duration * 0.95, duration })
-
+      await animateTiming(collectProgress, 1, animate && { delay: duration * 0.5, duration })
       collectProgress.value = 0
       winChips.forEach(chip => {
         chip.timeline.value = 0
