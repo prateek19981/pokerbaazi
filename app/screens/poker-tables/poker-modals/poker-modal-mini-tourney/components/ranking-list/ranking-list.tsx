@@ -1,14 +1,14 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomFlashList, CustomText } from '@components'
+import { CustomText } from '@components'
 import { useStores } from '@models'
+import { FlatList } from '@utils'
 
 import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
 import { RankingListRow } from '../ranking-list-row/ranking-list-row'
 import { TOURNEY_LIST_STATUS } from '@constants'
-import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 
 const EmptyList = () => (
   <CustomText style={styles.EmptyList}>No records available</CustomText>
@@ -80,13 +80,12 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   return (
     <>
       <ListHeader />
-      <CustomFlashList
+      <FlatList
         data={playerEntriesList || []}
         renderItem={renderItem}
-        estimatedItemSize={ITEM_HEIGHT}
         keyExtractor={(item, index) => item.userName + index}
         ListEmptyComponent={EmptyList}
-        containerStyle={styles.ListContainer}
+        style={styles.ListContainer}
         contentContainerStyle={styles.FlatListContentContainer}
       />
     </>

@@ -1,13 +1,13 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomFlashList, CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { images } from '@utils'
+import { FlatList, images } from '@utils'
 
 import { TableListProps } from './table-list.props'
-import { ITEM_HEIGHT, styles } from './table-list.styles'
+import { styles } from './table-list.styles'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
@@ -65,14 +65,13 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
   return (
     <>
       <ListHeader />
-      <CustomFlashList
+      <FlatList
         data={tableList}
-        estimatedItemSize={ITEM_HEIGHT}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.tableId.toString()}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
-        containerStyle={styles.ListContainer}
+        style={styles.ListContainer}
       />
     </>
   )
