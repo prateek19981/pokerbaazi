@@ -29,7 +29,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   StarImage: {
     alignItems: 'center',
-    paddingBottom: 20
+    paddingBottom: 20,
+    maxHeight: 278
   },
 
   StarImageContainer: {
@@ -110,4 +111,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textTransform: 'uppercase',
     fontSize: 14,
   } as TextStyle,
+  TournamentContainer: {
+    backgroundColor: colors.palette.purple512,
+    borderColor: colors.palette.pinkFFA,
+    paddingVertical: 5,
+    flexDirection: 'row',
+  } as ViewStyle
 })

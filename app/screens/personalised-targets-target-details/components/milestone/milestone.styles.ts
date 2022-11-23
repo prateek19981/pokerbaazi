@@ -237,5 +237,8 @@ export const styles = StyleSheet.create({
     height: 24,
     width: 24,
     alignSelf: 'center'
+  },
+  CoinIconContainer: {
+    height: 10
   }
 })

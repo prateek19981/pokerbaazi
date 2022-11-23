@@ -42,7 +42,9 @@ export const InProgressMilestone = (props: InProgressMilestoneProps) => {
           <View style={styles.ProgressContentContainer}>
             <CustomText style={styles.EarnText}>
               {`${fixedToDecimal(progress, 2, true)}% completed. Earn ` }
-              <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+              <View style={styles.CoinIconContainer}>
+                <CustomImage resizeMode={'contain'} source={images['money_coin']} style={styles.InProgressMoneyCoin} />
+              </View>
               <CustomText style={styles.InProgressMoreCoinText}>
                 {` ${convertNumberToCommasKLC(fixedToDecimal(leftCoinsToEarn, 2, true))} more coins to win prize.`}
               </CustomText>
