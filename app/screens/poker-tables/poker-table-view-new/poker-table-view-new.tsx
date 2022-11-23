@@ -390,7 +390,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
         <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
 
-        {Device.isDebug ? tests.renderButtons() : null}
+        {/* {Device.isDebug ? tests.renderButtons() : null} */}
 
       </View>
 

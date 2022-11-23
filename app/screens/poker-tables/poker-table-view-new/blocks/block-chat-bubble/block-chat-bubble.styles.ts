@@ -8,7 +8,8 @@ export const styles = StyleSheet.create({
   Message: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.CHAT_BUBBLE,
-    height: 22 * Device.tableScale,
+    minHeight: 22 * Device.tableScale,
+    maxHeight: 46 * Device.tableScale,
     width: 100 * Device.tableScale,
     backgroundColor: colors.palette.black75,
     borderRadius: 4 * Device.tableScale,
@@ -18,6 +19,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 5 * Device.tableScale,
     includeFontPadding: false,
     textAlignVertical: 'center',
+    paddingVertical: 5 * Device.tableScale,
   },
 
 })

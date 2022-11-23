@@ -20,6 +20,7 @@ export interface BlockChatBubbleProps {
   visible?: boolean
 }
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+const MAX_MESSAGE_LENGTH = 46
 
 export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props, ref) => {
   const { point, visible = false, duration: DURATION } = props
@@ -60,9 +61,8 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
         point.points.seatShiftTimeline,
         point.points.spreadingTimeline,
       )
-
-      if (message.length > 15) {
-        message = message.substring(0, message.length - 3).replace(/\s*$/, '') + '...'
+      if (message.length > MAX_MESSAGE_LENGTH) {
+        message = message.substring(0, MAX_MESSAGE_LENGTH - 3).replace(/\s*$/, '') + '...'
       }
       messageValue.value = message
 
