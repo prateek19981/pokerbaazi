@@ -159,6 +159,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ContentIcon: {
+    width: 14,
+    height: 14,
+  } as ImageStyle,
+
+  ContentIconSvg: {
+    right: 2,
+    width: 14,
+    height: 14,
+  } as ImageStyle,
+
+  ContentIconSvgRow: {
+    right: 5,
+    top: 1,
     width: 16,
     height: 16,
   } as ImageStyle,
@@ -272,6 +285,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 8,
     marginVertical: 6,
     backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 12,
   } as ViewStyle,
 
   CardContainer: {

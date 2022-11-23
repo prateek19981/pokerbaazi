@@ -9,6 +9,8 @@ import { CustomImage, CustomPressable, CustomText } from '../../../custom-native
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+import PlayersIcon from '../../../common-assets/tournament-players-icon.svg'
+import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
@@ -24,7 +26,7 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false } = props
+  const { type, ImageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false, iconType = 'image' } = props
   const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
   const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
   const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
@@ -40,7 +42,13 @@ const DataItem = (props:any) => {
   } else {
     return (
       <View style={containerStyle}>
-        <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
+        <View style={styles.ContentIconContainer}>
+          {
+            iconType === 'image'
+              ? <CustomImage style={styles.ContentIcon} source={ImageSource} />
+              : <ImageSource width={14} height={14} style={styles.ContentIconSvg} />
+          }
+        </View>
         <View style={styles.PlayingCountContainer}>
           {
             !isDataLoading
@@ -152,7 +160,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     {
       key: 'blinds',
       type: 'default',
-      imageSource: images['image_cash_games_blinds_icon'],
+      iconType: 'image',
+      ImageSource: images['image_games_chip'],
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
@@ -161,7 +170,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     {
       key: 'playing',
       type: 'default',
-      imageSource: images['image_cash_games_players_icon'],
+      iconType: 'svg',
+      ImageSource: PlayersIcon,
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
@@ -177,7 +187,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     } : {
       key: 'min-buy-in',
       type: 'default',
-      imageSource: images['image_cash_games_buy_in_icon'],
+      iconType: 'svg',
+      ImageSource: EntryIcon,
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Min Buy-in',
       containerStyle: styles.BottomContent,

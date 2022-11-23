@@ -3,7 +3,15 @@ import { ActivityIndicator, Alert, Animated, FlatList, View } from 'react-native
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomAnimatedText, CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable, ScreenHeader, } from '@components'
+import {
+  CustomAnimatedText,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTouchableOpacity,
+  IconHighlightActiveTable,
+  ScreenHeader,
+} from '@components'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -12,6 +20,8 @@ import { GameVariants } from '@constants'
 
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { makeStyles } from './home-cash-games-item-modal.styles'
+import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
+import EntryIcon from '../../components/common-assets/tournament-entry-icon.svg'
 
 const arrFilters = [
   // { title: 'Heads Up', key: 'headsUp' },
@@ -164,26 +174,29 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const isAnonymous = item.isAnonymous
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
 
+    const onPress = async () => {
+      if (store.PokerTables.canJoinTables || isOpenTable) {
+        if (Device.isFree) {
+          trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
+        }
+        navigateToTableNavigator(item)
+      } else {
+        Alert.alert(
+          translate(`commonMessages.maximumTableOpened`),
+          translate(`commonMessages.3TablesAllowed`),
+          [
+            { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
+            { text: translate(`commonMessages.continue`), onPress: () => { } }
+          ]
+        )
+      }
+    }
+
     return (
-      <CardView
-        isTouchable={true}
-        onPress={async () => {
-          if (store.PokerTables.canJoinTables || isOpenTable) {
-            if (Device.isFree) {
-              trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
-            }
-            navigateToTableNavigator(item)
-          } else {
-            Alert.alert(
-              translate(`commonMessages.maximumTableOpened`),
-              translate(`commonMessages.3TablesAllowed`),
-              [
-                { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
-                { text: translate(`commonMessages.continue`), onPress: () => { } }
-              ]
-            )
-          }
-        }}
+      <CustomPressable
+        animated={true}
+        cardView={true}
+        onPress={onPress}
         style={styles.CardContainerWrapper}
       >
         <View style={styles.CardContainer}>
@@ -207,7 +220,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.MinBuyinContainer}>
-              <CustomImage style={styles.MinBuyinIcon} source={images['stakes_icon']} height={18} width={18} />
+              <EntryIcon width={16} height={16} style={styles.ContentIconSvgRow}/>
               <CustomText style={styles.TableDetails}>{item?.minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomText>
             </View>
             <CustomText style={styles.TableDetailsValues}>Min Buy-in</CustomText>
@@ -223,7 +236,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <GameTagBg styles={styles} item={item} />
         </View>
-      </CardView>
+      </CustomPressable>
     )
   }
 
@@ -343,7 +356,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ModalHeaderContainer}>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={images['blinds_icon']} height={18} width={18}/>
+                <CustomImage source={images['image_games_chip']} height={14} width={14} style={styles.ContentIconSvg}/>
                 <CustomText style={styles.ContentValue}>
                   {item && convertNumberToCommasKLC(item.smallBlind, true, false, false, false)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, false, false)}
                 </CustomText>
@@ -352,7 +365,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={images['player_logo_icon']} height={18} width={18} />
+                <PlayersIcon width={14} height={14} style={styles.ContentIconSvg} />
                 <CustomText style={styles.ContentValue}>
                   {item?.playersCount || 0}
                 </CustomText>
@@ -361,7 +374,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={images['stakes_icon']} height={18} width={18} />
+                <EntryIcon width={14} height={14} style={styles.ContentIconSvg} />
                 <CustomText style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</CustomText>
               </View>
               <CustomText style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</CustomText>
