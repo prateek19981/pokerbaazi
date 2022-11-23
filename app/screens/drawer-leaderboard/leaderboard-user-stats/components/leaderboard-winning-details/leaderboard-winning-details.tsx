@@ -3,7 +3,7 @@ import { View, Animated, Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomText, CustomTouchableOpacity, LottieView } from '@components'
-import { addCommasToNumber, DATE_FORMAT, images, transformDateTime } from '@utils'
+import { addCommasToNumber, checkDateInBetween, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
@@ -118,7 +118,9 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   }
 
   const onPressLeaderboardGroupItem = (promotionType) => {
-    navigation.navigate('CashLeaderboardListing', { title: title(promotionType)?.promotionName, promotionType })
+    // In case of multiple leaderboard group presents with same promotion type, but there will be always one active at a time
+    const selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
+    navigation.navigate('CashLeaderboardListing', { title: title(promotionType)?.promotionName, promotionType, selectedPromotionIndex })
   }
 
   return (

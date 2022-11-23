@@ -121,7 +121,7 @@ const getLeaderboardDetails = (item, isDark) => {
   }
 }
 
-export const LeaderboardListItem = React.memo(({ item, listType, promotionType }:any) => {
+export const LeaderboardListItem = React.memo(({ item, listType, promotionType, selectedPromotionIndex }:any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -174,6 +174,7 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
     navigation.navigate('LeaderboardInfo', {
       gameType: listType,
       promotionType,
+      selectedPromotionIndex,
       groupId: item.id,
       startingIn: text,
       isIntervalActive,
@@ -262,7 +263,7 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
   )
 }, (prevProps, nextProps) => prevProps.item !== nextProps.item)
 
-export const LeaderboardList = ({ listData, listType, promotionType }) => {
+export const LeaderboardList = ({ listData, listType, promotionType, selectedPromotionIndex }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -288,7 +289,7 @@ export const LeaderboardList = ({ listData, listType, promotionType }) => {
   )
 
   const renderItem = useRef(({ item }) => {
-    return <LeaderboardListItem item={item} listType={listType} promotionType={promotionType} />
+    return <LeaderboardListItem item={item} listType={listType} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex} />
   }).current
 
   return (

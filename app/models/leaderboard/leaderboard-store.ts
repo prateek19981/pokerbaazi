@@ -32,12 +32,12 @@ const leaderboardActions = self => ({
     self.isDummyList = false
   },
 
-  getLeaderboardTypeDetails: (gameType, promotionType, groupId, isFinished) => {
+  getLeaderboardTypeDetails: (gameType, selectedPromotionIndex, groupId, isFinished) => {
     const gameListData =
       isFinished
         ? self.finishedLeaderboards
         : gameType === 'cash'
-          ? self.cashLeaderboardData.find(promotion => promotion.promotionType === promotionType)?.leaderboardGroup
+          ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
           : self.tournamentLeaderboardData
 
     const game = gameListData?.find((game) => game.id === groupId)
@@ -228,12 +228,12 @@ const leaderboardActions = self => ({
         return {}
     }
   },
-  fetchLeaderboardUserLists: flow(function* (gameType: string, promotionType:string, groupId:string, filter?: any, overrideParams?: any) {
+  fetchLeaderboardUserLists: flow(function* (gameType: string, selectedPromotionIndex:number, groupId:string, filter?: any, overrideParams?: any) {
     try {
       let params: any
 
       if (gameType === 'cash') {
-        const cashListData = self.cashLeaderboardData.find(promotion => promotion.promotionType === promotionType)?.leaderboardGroup
+        const cashListData = self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
         const cashGame = cashListData.find((game) => String(game.id) === String(groupId))
         params = self.getFilterUserParams(cashGame || {}, filter)
       } else {
@@ -279,7 +279,8 @@ const leaderboardActions = self => ({
 
       yield self.fetchLeaderboardData(gameType)
 
-      const cashPromotion = self.cashLeaderboardData.find((promotion) => promotion.leaderboardGroup.find((group) => group.id === groupId))
+      const cashPromotionIndex = self.cashLeaderboardData.findIndex((promotion) => promotion.leaderboardGroup.find((group) => group.id === groupId))
+      const cashPromotion = self.cashLeaderboardData[cashPromotionIndex]
       if (!cashPromotion) {
         return
       }
@@ -290,6 +291,7 @@ const leaderboardActions = self => ({
       data.userRank = userData?.rank
       data.promotionName = cashPromotion.promotionName || ''
       data.promotionType = cashPromotion.promotionType || ''
+      data.selectedPromotionIndex = cashPromotionIndex || 0
     }
     return data
   }),
