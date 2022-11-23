@@ -87,6 +87,8 @@
 	<string>$(FACEBOOK_APP_ID)</string>
 	<key>FacebookDisplayName</key>
 	<string>PokerBaazi</string>
+	<key>FirebaseAutomaticScreenReportingEnabled</key>
+	<false/>
 	<key>HaptikLib</key>
 	<dict>
 		<key>baseUrl</key>
