@@ -5,7 +5,7 @@ import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { Device } from '@utils'
 import { styles } from './block-chat-bubble.styles'
 import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
-import { animateTiming } from '../common/common'
+import { animateSpring, animateTiming } from '../common/common'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 
 export interface BlockChatBubbleRef {
@@ -28,13 +28,14 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
   const visibility = useSharedValue(visible ? 1 : 0)
 
   const messageValue = useSharedValue<string>(null)
-  const position = useSharedValue({ x: 0, y: 0 })
+  const positionX = useSharedValue(0)
+  const positionY = useSharedValue(0)
   const tableWidth = (Device.tableWidth / 2) * Device.tableScale
 
   const containerStyle = useAnimatedStyle(() => {
     const opacity = visibility.value
-    const translateY = position.value.y
-    const translateX = position.value.x
+    const translateY = positionY.value
+    const translateX = positionX.value
     return {
       transform: [
         { translateX },
@@ -68,14 +69,25 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
 
       const x = coords.translateX - interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [-28 * Device.tableScale, -28 * Device.tableScale, 40 * Device.tableScale])
       const y = coords.translateY - (60 * Device.tableScale)
-      position.value = { x, y }
-      await animateTiming(visibility, 1, animate && { duration: DURATION.CHAT_BUBBLE_SHOW })
-      await animateTiming(visibility, 0, { delay: DURATION.CHAT_BUBBLE_DELAY, duration: DURATION.CHAT_BUBBLE_HIDE })
+      positionX.value = x - 5
+      positionY.value = y + 20
+
+      const animateVisibility = async () => {
+        await animateTiming(visibility, 1, animate && { duration: DURATION.CHAT_BUBBLE_SHOW })
+        await animateTiming(visibility, 0, { delay: DURATION.CHAT_BUBBLE_DELAY, duration: DURATION.CHAT_BUBBLE_HIDE })
+      }
+
+      await Promise.all([
+        animateVisibility(),
+        animateSpring(positionX, x),
+        animateSpring(positionY, y)
+      ])
+      positionX.value = x - 5
+      positionY.value = y + 20
     },
 
     hide: async (animate = true) => {
       await animateTiming(visibility, 0, animate && { duration: DURATION.CHAT_BUBBLE_HIDE })
-      position.value = { x: 0, y: 0 }
     },
   }))
 
