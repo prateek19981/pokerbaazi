@@ -274,6 +274,7 @@ export const styles = StyleSheet.create({
 
   BuyInButton: {
     backgroundColor: colors.palette.green04,
+    flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',
