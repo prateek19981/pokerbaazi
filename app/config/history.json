@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-23T10:01:20.440Z",
+    "version": "2.2.498+staging-prod.hard",
+    "changes": [
+      "Changes for Prod Tock environment"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.498.apk"
+  },
+  {
     "time": "2022-11-21T15:22:14.497Z",
     "version": "2.2.487+staging-test.hard.force",
     "changes": [
