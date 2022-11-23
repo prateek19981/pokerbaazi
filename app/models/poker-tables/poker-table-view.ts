@@ -182,6 +182,8 @@ const pokerTableModelHooks = (self) => ({
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
       if (exitTableIndex >= 0) {
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
+        // reset chat before shifting table
+        exitTable?.c?.gameState?.setState({ chatMessages: [] })
         yield self.rootStore.PokerTables.exitTable(exitTable, false)
       }
       self.destroyConnector()
