@@ -31,7 +31,7 @@ export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
 
   const tourneyNames = prizeHint?.map((prize: { tournamentName: any }) => prize.tournamentName).join(' and ') || ''
 
-  const prizeValues = prizeHint?.map((prize: { value: string; refundType: string }) => prize.value + ' ' + prizeTypes[prize.refundType]).join(' and ') || ''
+  const prizeValues = prizeHint?.map((prize: { value: string; refundType: string }) => `₹${prize.value} ` + prizeTypes[prize.refundType]).join(' and ') || ''
 
   return (
     <SwipeModal
