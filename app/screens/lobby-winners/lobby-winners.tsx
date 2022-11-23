@@ -217,6 +217,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}
               showsVerticalScrollIndicator={false}
+              onScrollToIndexFailed={() => console.log('Scroll To Index has failed')}
             />
             )
         }
