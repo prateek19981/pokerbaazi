@@ -1,12 +1,10 @@
 import React from 'react'
 import { Animated, View } from 'react-native'
 
-import { CardView, CustomAnimatedText, CustomImage, CustomTouchableOpacity } from '@components'
-import { Device, images } from '@utils'
+import { CardView, CustomAnimatedText, CustomImage, CustomTouchableOpacity, FilterButtonsNew } from '@components'
+import { Device, images, TOURNEY_FILTERS, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-
-import { FilterButtons } from '../filter-buttons/filter-buttons'
 
 import { makeStyles } from './tabs.styles'
 
@@ -159,12 +157,17 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
             >
               {getTournamentTabIcon(index)}
               <CustomAnimatedText style={[styles.TextStyle, { opacity }]}>{getTournamentTabLabel(index)}</CustomAnimatedText>
-              <Animated.View style={[{ opacity: index ? 0 : 1, transform: [{ translateX }] }, styles.IndicatorStyle]} />
+              <Animated.View style={[{ transform: [{ translateX }] }, styles.IndicatorStyle, index && styles.IndicatorStyleHidden]} />
             </CustomTouchableOpacity>
           )
         })}
       </CardView>
-      <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} onViewAllFiltersPress={onViewAllFiltersPress}/>
+      <FilterButtonsNew
+        filterDetails={store.HomeTourneysListStore.filterDetails}
+        onViewAllFiltersPress={onViewAllFiltersPress}
+        filters={TOURNEY_FILTERS}
+        eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
+      />
     </View>
   )
 }

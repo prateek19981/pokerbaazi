@@ -90,7 +90,6 @@ export * from './home-private-games/home-private-games'
 export * from './home-private-games/components/join-table/join-table'
 export * from './home-private-games/components/create-table/create-table'
 export * from './home-private-games/components/share-table/share-table'
-export * from './poker-special-series/poker-special-series'
 export * from './poker-special-series/leaderboard/leaderboard-details/leaderboard-details'
 export * from './cashier-tds-certificate-preview-modal/cashier-tds-certificate-preview-modal'
 

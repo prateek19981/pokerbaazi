@@ -1,0 +1,18 @@
+export const CASH_GAME_FILTERS = [
+  { title: 'Texas', key: 'gameTypeTexas', enabled: true },
+  { title: 'PLO', key: 'gameTypePlo', enabled: true },
+  { title: '⚡FLASH', key: 'flash', enabled: false },
+  { title: 'Low', key: 'blindsLow', enabled: true },
+  { title: 'Mid', key: 'blindsMid', enabled: true },
+  { title: 'High', key: 'blindsHigh', enabled: true },
+  { title: '⭐ VIP Games', key: 'vip', enabled: false },
+]
+
+export const TOURNEY_FILTERS = [
+  { title: 'My Tourneys', key: 'categoryMyTourneys', enabled: true },
+  { title: 'Featured', key: 'categoryFeatured', enabled: true },
+  { title: 'Upcoming', key: 'categoryUpcoming', enabled: true },
+  { title: 'Hide Satellites', key: 'categoryHideSatellites', enabled: true },
+  { title: 'Started', key: 'categoryStarted', enabled: true },
+  { title: 'Finished', key: 'categoryFinished', enabled: true },
+]

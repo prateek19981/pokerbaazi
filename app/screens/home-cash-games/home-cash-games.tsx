@@ -3,15 +3,24 @@ import { Alert, View } from 'react-native'
 import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, CashGameList, CustomText } from '@components'
+import {
+  CashGameList,
+  CustomImageBackground,
+  CustomText,
+  CustomTouchableOpacity,
+  FilterButtonsNew,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  IconHeader,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { CASH_GAME_FILTERS, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
-
-import { FilterButtons } from './components'
+import { COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
@@ -247,10 +256,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 showTitleDropDown
                 onBackButtonPress={onBackButtonPress}
               />
-              <FilterButtons
+              <FilterButtonsNew
+                filters={CASH_GAME_FILTERS}
                 filterDetails={filterDetails}
                 onPress={store.isNewServerFull ? showServerFullDialog : null}
                 onViewAllFiltersPress={onViewAllFiltersPress}
+                eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
               />
             </>
           ) : null
