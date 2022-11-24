@@ -61,7 +61,9 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
   }
 
   const stopAudio = async () => {
-    await audioManager?.stop(audioAdapter)
+    if (audioManager && audioAdapter) {
+      await audioManager?.stop(audioAdapter)
+    }
   }
 
   const loadAudio = async () => {
