@@ -260,7 +260,9 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       const handStrengthMeterState: any = {}
 
       const joinSeatDetails = getJoinSeatInfo.call(this, user)
-      joinSeatDetails.userSeated = this.parseString(user.userName) === sfsLoginDetails.username
+      if (this.parseString(user.userName) === sfsLoginDetails.username) {
+        joinSeatDetails.userSeated = true
+      }
       joinSeatDetails.joinSeat.state = 'waitingForBlinds'
       // const userNotes = getUserNotes.call(this, response)
 
