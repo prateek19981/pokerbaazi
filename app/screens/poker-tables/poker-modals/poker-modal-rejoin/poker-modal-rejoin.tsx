@@ -1,7 +1,6 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
 
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomPressable, CustomText } from '@components'
 
 import { PokerModalRejoinProps } from './poker-modal-rejoin.props'
 import { styles } from './poker-modal-rejoin.styles'
@@ -11,7 +10,6 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     const { table } = props
 
     const [isAutoSitout, setAutoSitOut] = useState(false)
-    const opacity = useRef(new Animated.Value(0)).current
     const containerRef = useRef(null)
 
     const gameState = table?.c?.gameState
@@ -28,24 +26,14 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
       }
     }).current
 
-    const start = useCallback(
-      (show: boolean) => {
-        if (show) {
-          setVisible(true)
-        }
-        Animated.timing(opacity, {
-          toValue: show ? 1 : 0,
-          duration: 50,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          if (!show) {
-            setVisible(false)
-          }
-        })
-      },
-      [opacity],
-    )
+    const start = useCallback((show: boolean) => {
+      if (show) {
+        setVisible(true)
+      }
+      if (!show) {
+        setVisible(false)
+      }
+    }, [])
 
     const setData = useRef((isAutoSitout: boolean) => setAutoSitOut(isAutoSitout)).current
 
@@ -75,9 +63,9 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     }
 
     return (
-      <CustomTouchableOpacity ref={containerRef} style={styles.Container} onPress={onReJoinPress}>
+      <CustomPressable ref={containerRef} style={styles.Container} onPress={onReJoinPress}>
         <CustomText style={styles.ReJoinButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</CustomText>
-      </CustomTouchableOpacity>
+      </CustomPressable>
     )
   }),
 )
