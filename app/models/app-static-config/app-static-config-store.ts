@@ -294,6 +294,7 @@ export const AppStaticConfigModel = types
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     newBlocksEnabled: types.optional(types.boolean, true),
     riveAnimations: types.optional(types.boolean, false),
+    showAllInTriangle: types.optional(types.boolean, false),
     tableLogsEnabled: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
     logsEnabled: types.optional(types.boolean, false),
@@ -408,5 +409,9 @@ export const AppStaticConfigModel = types
 
     toggleTableLogsEnabled: () => {
       self.tableLogsEnabled = !self.tableLogsEnabled
+    },
+
+    toggleShowAllInTriangle: () => {
+      self.showAllInTriangle = !self.showAllInTriangle
     },
   }))
