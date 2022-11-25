@@ -946,6 +946,9 @@
     "startedTourneyClaimText2": "__TOURNAMENT_1__ and __TOURNAMENT_2__ have already started. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
     "startedCancelledTourneyClaimText": "__TOURNAMENT_1__ has already started and __TOURNAMENT_2__ got cancelled. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
     "cancelledMultipleTourneyClaimText": "__TOURNAMENT_1__ got cancelled and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
-    "startedMultipleTourneyClaimText": "__TOURNAMENT_1__ has already started and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively."
+    "startedMultipleTourneyClaimText": "__TOURNAMENT_1__ has already started and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "recentClaimsTourneyStarted": "__TOURNAMENT_1__ has already started. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
+    "recentClaimsTourneyCancelled": "__TOURNAMENT_1__ got cancelled. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
+    "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet",
   }
 }

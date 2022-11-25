@@ -6,7 +6,7 @@ import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUT
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
-import { DIALOG_STATE, REFUND_REASONS_NOTATION, MESSAGE_COMBINATIONS, REFUND_MESSAGE_TYPE } from '@constants'
+import { DIALOG_STATE, REFUND_REASONS_NOTATION, RECENT_CLAIMS_MESSAGE_COMBINATIONS, REFUND_MESSAGE_TYPE } from '@constants'
 import { useStores } from '@models'
 
 import { makeStyles } from './claimed-detail-row.styles'
@@ -83,7 +83,7 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
       refundType && refundReason
         ? (
         <View style={styles.PrizeHintContainer}>
-          <CustomText style={styles.PrizeHintText}>{translate(`personalisedTarget.${MESSAGE_COMBINATIONS[REFUND_REASONS_NOTATION[refundReason]]}`)
+          <CustomText style={styles.PrizeHintText}>{translate(`personalisedTarget.${RECENT_CLAIMS_MESSAGE_COMBINATIONS[REFUND_REASONS_NOTATION[refundReason]]}`)
             .replace('__TOURNAMENT_1__', tournament)
             .replace('__PRIZE_1__', `₹${value}`)
             .replace('__PRIZE_TYPE_1__', REFUND_MESSAGE_TYPE[refundType])}</CustomText>

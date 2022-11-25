@@ -35,6 +35,12 @@ export enum MESSAGE_COMBINATIONS {
   C = 'cancelledTourneyClaimText'
 }
 
+export enum RECENT_CLAIMS_MESSAGE_COMBINATIONS {
+  S = 'recentClaimsTourneyStarted',
+  M = 'recentClaimsMultipleTourney',
+  C = 'recentClaimsTourneyCancelled'
+}
+
 export enum REFUND_MESSAGE_TYPE {
   RCC = 'Real Cash',
   RCB = 'Bonus',
