@@ -157,17 +157,16 @@ export const styles = StyleSheet.create({
     marginTop: 12
   },
   PrizeHintContainer: {
-    height: 40,
-    marginTop: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 5
+    borderRadius: 5,
+    width: '80%',
   },
   PrizeHintText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 10,
-    paddingHorizontal: 5,
+    paddingTop: 10,
     textAlign: 'center'
   }
 })

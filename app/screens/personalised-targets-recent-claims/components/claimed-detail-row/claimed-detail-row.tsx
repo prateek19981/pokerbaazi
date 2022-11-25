@@ -6,10 +6,11 @@ import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUT
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, REFUND_REASONS_NOTATION, MESSAGE_COMBINATIONS, REFUND_MESSAGE_TYPE } from '@constants'
 import { useStores } from '@models'
 
 import { makeStyles } from './claimed-detail-row.styles'
+import { translate } from '@translate'
 
 export interface ClaimedDetailRowProps {
   claimDate: string
@@ -39,10 +40,10 @@ const getPrizeString = (type, value) => {
 }
 
 const PrizeView = ({ prize, styles, onPress }) => {
-  const { type, value, tournamentName, tournamentStartDate } = prize
+  const { type, value, tournamentName, tournamentStartDate, refundType, refundReason } = prize
 
   const isTournament = type === 'tournament'
-  const onPressTournament = useRef(isTournament ? () => onPress(tournamentStartDate, tournamentName) : null).current
+  const onPressTournament = useRef(isTournament ? () => onPress(tournamentStartDate, tournamentName, refundType, refundReason, value) : null).current
 
   return (
     <CustomTouchableOpacity style={styles.PrizeViewContainer} onPress={onPressTournament} disabled={!isTournament}>
@@ -65,7 +66,8 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
   if (coins) targetSubheading.push(`${convertNumberToCommasKLC(coins)} coins`)
   if (hands) targetSubheading.push(`${hands} Hands`)
 
-  const RenderPopup = ({ tournamentStartDate, tournament }) => (
+  const RenderPopup = ({ tournamentStartDate, tournament, refundType, refundReason, value }) => (
+    <View>
     <View style={styles.PopUpContainer}>
       <CustomText style={styles.TourneyName}>{tournament}</CustomText>
       <View style={styles.DateContainer}>
@@ -77,18 +79,35 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
         </LinearGradient>
       </View>
     </View>
+    {
+      refundType && refundReason
+        ? (
+        <View style={styles.PrizeHintContainer}>
+          <CustomText style={styles.PrizeHintText}>{translate(`personalisedTarget.${MESSAGE_COMBINATIONS[REFUND_REASONS_NOTATION[refundReason]]}`)
+            .replace('__TOURNAMENT_1__', tournament)
+            .replace('__PRIZE_1__', `₹${value}`)
+            .replace('__PRIZE_TYPE_1__', REFUND_MESSAGE_TYPE[refundType])}</CustomText>
+      </View>
+          ) : null
+    }
+    </View>
+
   )
 
-  const onPress = useRef((tournamentStartDate, tournament) => {
+  const onPress = useRef((tournamentStartDate, tournament, refundType, refundReason, value) => {
     trackEventCleverTap(TRACK_EVENTS.TICKET_CLAIMS_CLICKED, store.AuthStore, {
       tournamentName: tournament,
-      tournamentStartDate
+      tournamentStartDate,
+      refundType,
+      refundReason,
+      value
     })
+
     store.ToasterStore.showDialogWithView({
       status: DIALOG_STATE.TICKET,
       header: 'accountApi.TournamentPopupHeader',
       buttons: [{ actionText: 'OKAY' }],
-      renderCustomView: () => <RenderPopup tournamentStartDate={tournamentStartDate} tournament={tournament} />,
+      renderCustomView: () => <RenderPopup tournamentStartDate={tournamentStartDate} tournament={tournament} refundType={refundType} refundReason={refundReason} value={value} />,
     })
   }).current
 
@@ -102,9 +121,9 @@ const ClaimedDetailRow: React.FunctionComponent<ClaimedDetailRowProps> = (props)
           <CustomText style={styles.Date}>{formatDate(claimDate, DATE_FORMAT.Do_MMM + ' ' + DATE_FORMAT.YYYY)}</CustomText>
         </View>
         <View style={styles.RightContainer}>
-          {prizeList.map((prize) => (
+          {prizeList.map((prize, index) => (
             <PrizeView
-              key={`prize-view-${prize.type}-${prize.value}`}
+              key={`prize-view-${prize.type}-${index}`}
               prize={prize} styles={styles}
               onPress={onPress}
             />

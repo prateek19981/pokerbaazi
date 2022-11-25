@@ -935,6 +935,17 @@
     "profileTileSubText": "Earn Coins and Win Prize",
     "singleClaimText": "This milestone can be claimed single time.",
     "multiClaimText": "This milestone can be claimed multiple times.",
-    "prizeHint": "Since you already have a ticket to __TOURNAMENT__. We will refund __PRIZES__ in your wallet."
+    "cancelledTourneyClaimText": "__TOURNAMENT_1__ got cancelled. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ will be credited to your wallet.",
+    "startedTourneyClaimText": "__TOURNAMENT_1__ has already started. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ will be credited to your wallet.",
+    "multipleTourneyClaimText": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ will be credited to your wallet",
+    "multipleTourneyClaimText2": "You already have tickets to __TOURNAMENT_1__ and __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "multipleCancelledTourneyClaimText": "You already have a ticket to __TOURNAMENT_1__ and __TOURNAMENT_2__ got cancelled. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "multipleStartedTourneyClaimText": "You already have a ticket to __TOURNAMENT_1__ and __TOURNAMENT_2__ has already started. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "cancelledStartedTourneyClaimText": "__TOURNAMENT_1__ got cancelled and __TOURNAMENT_2__ has already started. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "cancelledTourneyClaimText2": "__TOURNAMENT_1__ and __TOURNAMENT_2__ got cancelled. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "startedTourneyClaimText2": "__TOURNAMENT_1__ and __TOURNAMENT_2__ have already started. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "startedCancelledTourneyClaimText": "__TOURNAMENT_1__ has already started and __TOURNAMENT_2__ got cancelled. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "cancelledMultipleTourneyClaimText": "__TOURNAMENT_1__ got cancelled and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "startedMultipleTourneyClaimText": "__TOURNAMENT_1__ has already started and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively."
   }
 }

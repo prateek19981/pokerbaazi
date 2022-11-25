@@ -12,3 +12,31 @@ export enum PRIZE_TYPES {
   RCB = "rcb",
   COMMISSION = "commission"
 }
+
+export enum REFUND_REASONS_NOTATION {
+  'ticket already exists' = 'M',
+  'tournament cancelled' = 'C',
+  'tournament expired' = 'S',
+  'Unused ticket' = 'S'
+}
+
+export enum MESSAGE_COMBINATIONS {
+  MM = 'multipleTourneyClaimText2',
+  CC = 'cancelledTourneyClaimText2',
+  SS = 'startedTourneyClaimText2',
+  MC = 'multipleCancelledTourneyClaimText',
+  CM = 'cancelledMultipleTourneyClaimText',
+  MS = 'multipleStartedTourneyClaimText',
+  SM = 'startedMultipleTourneyClaimText',
+  CS = 'cancelledStartedTourneyClaimText',
+  SC = 'startedCancelledTourneyClaimText',
+  S = 'startedTourneyClaimText',
+  M = 'multipleTourneyClaimText',
+  C = 'cancelledTourneyClaimText'
+}
+
+export enum REFUND_MESSAGE_TYPE {
+  RCC = 'Real Cash',
+  RCB = 'Bonus',
+  Commission = 'Commission'
+}
