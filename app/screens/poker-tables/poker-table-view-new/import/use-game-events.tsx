@@ -263,7 +263,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
             await Promise.all([
               blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
-              blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
+              !gameState.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
               blocks.userChips?.current?.betChips(true, userChips),
             ])
           }

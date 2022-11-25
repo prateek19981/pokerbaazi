@@ -59,7 +59,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const hideTotalPot = gameState?.gameTotalPotAmount === 0
 
       blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
-      blocks.moveChips.current.updatePotsAmounts(null, potsInfo)
+      !gameState.isHandFinished && blocks.moveChips.current.updatePotsAmounts(null, potsInfo)
       blocks.moveChips.current.betChips(null, userChips)
     }
 
