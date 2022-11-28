@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-28T14:07:07.517Z",
+    "version": "2.2.504+staging-prod.soft",
+    "changes": [
+      "Practice Games in New Game Engine"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.504.apk"
+  },
+  {
     "time": "2022-11-28T10:40:14.486Z",
     "version": "2.2.503+staging-prod.hard",
     "changes": [
