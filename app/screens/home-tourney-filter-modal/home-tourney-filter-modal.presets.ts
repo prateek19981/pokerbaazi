@@ -30,4 +30,11 @@ export const sortByValues = [
   { label: 'Buy-in: High to Low', value: SortByEnum.BUY_IN_HIGH_TO_LOW },
   { label: 'Prize: High to Low', value: SortByEnum.PRIZE_HIGH_TO_LOW },
 ]
-export const filterOptions = ['Sort By', 'Format', 'Game Type', /* 'Buy In', */ 'Category']
+
+export const buyInFilterValues = [
+  { key: 'buyInLow', title: 'Low' },
+  { key: 'buyInMid', title: 'Mid' },
+  { key: 'buyInHigh', title: 'High' },
+]
+
+export const filterOptions = ['Sort By', 'Format', 'Game Type', 'Category', 'Buy In',]

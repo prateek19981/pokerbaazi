@@ -455,7 +455,8 @@
     "canNotOpenEmptyTable": "Can not open empty table!",
     "doesNotSupportNinePlayer": "Current app does not support 9-player tables!",
     "nonEmptyTableNotFound": "Could not pick a non-empty random table!",
-    "promoBalanceNotAllowed": "Cash Bonus buy-ins not allowed"
+    "promoBalanceNotAllowed": "Cash Bonus buy-ins not allowed",
+    "searchInputPlaceholder": "Tournament Name..."
   },
 
   "pokerTable": {
