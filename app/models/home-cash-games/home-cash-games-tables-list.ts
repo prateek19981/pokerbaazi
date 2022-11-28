@@ -81,10 +81,10 @@ export const HomeCashGamesTablesListModel = types
       self.isLoading = false
     }),
 
-    getTableList: flow(function*(configId) {
+    getTableList: flow(function*(configId, lobbyId) {
       self.isLoading = true
       try {
-        const response = yield Api.getTableList({ lobbyId: LOBBY_ID.CASH_GAME, configId })
+        const response = yield Api.getTableList({ lobbyId, configId })
         const list = response?.msg?.list.map((item) => {
           const [address] = item.serverAddress.split(';')
           return {

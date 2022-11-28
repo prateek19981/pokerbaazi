@@ -4,6 +4,7 @@ export interface HomeCashGamesItemInterface {
   coinTypeId: COIN_TYPE
   newGameEngine?: boolean
   configId?: number
+  lobbyId?: number
   roomName?: string
   isRit?: boolean
   id?: number,

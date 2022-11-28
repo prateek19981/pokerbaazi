@@ -65,7 +65,7 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
   }
 
   const onLongPress = (item) => {
-    navigation.navigate('HomeAofGamesItemModal', { item })
+    navigation.navigate('HomeCashGamesItemModal', { item })
   }
 
   const onBackButtonPress = async () => {

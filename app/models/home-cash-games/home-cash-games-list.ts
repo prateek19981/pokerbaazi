@@ -138,7 +138,7 @@ export const HomeCashGamesGroupsListModel = types
     fetchZoomList: flow(function* (listType) {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
-          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.CASH_GAME] : [LOBBY_ID.ZOOM_GAME] })
+          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.RING_GAME] : [LOBBY_ID.ZOOM_GAME] })
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
           return self.convertZoomList(response?.msg?.list)
         } catch (e) {

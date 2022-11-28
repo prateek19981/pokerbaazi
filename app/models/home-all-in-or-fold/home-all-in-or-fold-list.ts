@@ -50,7 +50,8 @@ export const HomeAllInOrFoldModel = types
             gameId: item.miniGameTypeId,
             listType: item.gameType,
             id: item.roomName + '_' + item.configId,
-            serverAddress: address
+            serverAddress: address,
+            newGameEngine: true,
           } })
         self.setList(list)
         self.filterDetails.setListType(listType)
