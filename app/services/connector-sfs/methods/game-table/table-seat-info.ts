@@ -244,6 +244,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
   }
 
   if (currentUser?.caption === 'Sitout') {
+    reJoinState.isAutoSitout = currentUser.stake === 0
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
     this.fireAnimationEvent('table-rejoin-show', reJoinState)
   } else {
