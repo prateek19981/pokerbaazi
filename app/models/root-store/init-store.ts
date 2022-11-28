@@ -137,6 +137,7 @@ export async function initStore() {
       if (dataFromStorage?.AppStaticConfigStore?.uatConfig?.uatEnabled) {
         config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
         config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+        config.SFS_SERVER.useSSL = true
       }
 
       if (dataFromStorage?.PokerTables) {
