@@ -247,6 +247,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   gameState.currentBetAmount = 0
   gameState.timestamp = null
+  gameState.isHandFinished = true
 
   hideState.gameHandId = this.parseInt(source.playGroupId)
   hideState.timestamp = null

@@ -271,6 +271,8 @@ export interface PokerTableState {
 
   currentBetAmount: number,
 
+  isHandFinished: boolean,
+
   userNotes: PokerTableUserNoteModel[],
 
   gameTotalPotAmount: number | null,
