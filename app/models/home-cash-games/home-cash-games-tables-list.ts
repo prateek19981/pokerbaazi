@@ -1,6 +1,8 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 import { withEnvironment } from '../extensions/with-environment'
+import { Api } from '@services'
+import { LOBBY_ID } from '@constants'
 
 export const HomeCashGamesTablesListModel = types
   .model('HomeCashGamesTablesListModel')
@@ -68,6 +70,29 @@ export const HomeCashGamesTablesListModel = types
         return response.list
       }
 
+      self.isLoading = false
+    }),
+
+    getTableList: flow(function*(configId) {
+      self.isLoading = true
+      try {
+        const response = yield Api.getTableList({ lobbyId: LOBBY_ID.CASH_GAME, configId })
+        const list = response?.msg?.list.map((item) => {
+          const [address] = item.serverAddress.split(';')
+          return {
+            ...item,
+            playersCount: item.joinedUserCount,
+            gameId: item.miniGameTypeId,
+            listType: item.gameType,
+            id: item.roomName + '_' + item.configId,
+            serverAddress: address,
+            newGameServer: true
+          } })
+        self.setList(list)
+        return list
+      } catch (e) {
+        self.setList([])
+      }
       self.isLoading = false
     })
 

@@ -1,6 +1,9 @@
-import { GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
 export interface HomeCashGamesItemInterface {
+  coinTypeId: COIN_TYPE
+  newGameServer?: boolean
+  configId?: number
   roomName?: string
   isRit?: boolean
   id?: number,

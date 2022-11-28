@@ -20,7 +20,7 @@ async function processReserveSeat(this: RoomHandler, response: any) {
   gameState.userStake = this.parseFloat(source.balance)
   gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn || source.minBuyin)
   gameState.gameMaxBuyIn = this.parseFloat(source.maxBuyIn || source.maxBuyin)
-  gameState.reservedSeatId = this.parseInt(source.seatId)
+  gameState.reservedSeatId = this.parseInt(source.seatId) - 1
   gameState.messageCode = this.parseInt(source.header) // not available
   buyInState.messageCode = this.parseInt(source.header)
 
@@ -51,11 +51,11 @@ async function processReserveSeat(this: RoomHandler, response: any) {
   return gameState
 }
 
-async function reserveSeatRequest(this: RoomHandler, seatId, reserveAnySeat, reserve) {
+async function reserveSeatRequest(this: RoomHandler, seatId, reserve) {
   try {
     const data = {
       seatId: this.parseInt(seatId) + 1,
-      reserveAnySeat: this.parseBool(reserveAnySeat),
+      reserveAnySeat: false,
       reserve: this.parseBool(reserve),
     }
 

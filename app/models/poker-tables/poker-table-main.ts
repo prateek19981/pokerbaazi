@@ -166,7 +166,7 @@ const pokerTableMainActions = (self) => ({
       return table
 
     } catch (e) {
-      Logger.log('main error', e)
+      Logger.error('main error', e)
     }
   }),
 

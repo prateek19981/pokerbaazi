@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -79,7 +79,8 @@ export const HomeCashGamesGroupsListModel = types
           gameId: item.miniGameTypeId,
           listType: item.coinTypeId === 2 ? 'practiceGame' : 'cashGame',
           id: item.roomName + '_' + item.configId,
-          serverAddress: address
+          serverAddress: address,
+          newGameServer: true
         }
       })
     },
@@ -137,7 +138,7 @@ export const HomeCashGamesGroupsListModel = types
     fetchZoomList: flow(function* (listType) {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
-          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [11, 12, 1] : [11] })
+          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.CASH_GAME] : [LOBBY_ID.ZOOM_GAME] })
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
           return self.convertZoomList(response?.msg?.list)
         } catch (e) {

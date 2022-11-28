@@ -321,8 +321,8 @@ export class RoomHandler extends SfSBaseConnector {
     return this._roomProperties
   }
 
-  reserveSeatRequest = reserveSeat.requestMethod
-  takeSeatRequest = takeSeat.requestMethod
+  reserveSeat = reserveSeat.requestMethod
+  joinGame = takeSeat.requestMethod
   leaveSeatRequest = leaveSeat.requestMethod
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod

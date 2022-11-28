@@ -83,7 +83,7 @@ export const HomeAofGamesItemModal: React.FunctionComponent<AOFGamesModalProps> 
           zoomConfigId: item.configId,
           startingPlayerChips: 0,
           newGameEngine: true,
-          numberOfSeats: 4,
+          numberOfSeats: item.tableSize,
           isSitOutDummyTable: false,
           isDummy: false
         }],
