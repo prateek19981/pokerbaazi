@@ -1,10 +1,10 @@
-import React, { forwardRef, memo, useImperativeHandle } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
 
 import { AnimationType, CustomAnimatedText, CustomPressable, CustomText } from '@components'
 import { Icon, useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
-import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 
@@ -12,13 +12,13 @@ export interface ButtonChildProps {
   onPress: any
   index: any
   title: any
-  totalFilterCount: any
+  totalFilterCount?: number
   iconPosition: 'left' | 'right'
 }
 
 const ANIMATION_DURATION = 350
 
-export const FilterButton = forwardRef((props: ButtonChildProps, ref) => {
+const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
   const { onPress, index, title, iconPosition, totalFilterCount } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -36,7 +36,7 @@ export const FilterButton = forwardRef((props: ButtonChildProps, ref) => {
   })
 
   const iconContainerStyle = useAnimatedStyle(() => {
-    const width = interpolate(animatedValue.value, [0, 1], [0, 16])
+    const width = animatedValue.value * 16
     return {
       width,
       opacity: animatedValue.value,
@@ -64,13 +64,20 @@ export const FilterButton = forwardRef((props: ButtonChildProps, ref) => {
 
   useImperativeHandle(ref, () => ({ toggleFilter }))
 
+  useEffect(() => {
+    if (!totalFilterCount !== !animatedValue.value) {
+      toggleFilter(totalFilterCount ? 1 : 0, true)
+    }
+
+  }, [totalFilterCount])
+
   return (
     <CustomPressable
       animated={true}
       animationType={AnimationType.OPACITY}
       key={'button-' + index}
       style={styles.ButtonContainer}
-      onPress={() => !!onPress && onPress(index)}
+      onPress={() => !!onPress && onPress(index, animatedValue.value)}
     >
       <Animated.View style={styles.ButtonBackground}>
         <Animated.View style={[styles.ButtonBorder, borderColorStyle]}>
@@ -105,3 +112,5 @@ export const FilterButton = forwardRef((props: ButtonChildProps, ref) => {
     </CustomPressable>
   )
 })
+
+export const FilterButton = React.memo(FilterButtonComponent)

@@ -2,11 +2,12 @@ import React from 'react'
 import { Animated, View } from 'react-native'
 
 import { CardView, CustomAnimatedText, CustomImage, CustomTouchableOpacity, FilterButtonsNew } from '@components'
-import { Device, images, TOURNEY_FILTERS, TRACK_EVENTS } from '@utils'
+import { Device, images, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './tabs.styles'
+import { TOURNEY_FILTERS } from '@constants'
 
 const windowWidth = Device.screenWidth
 
