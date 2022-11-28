@@ -1,4 +1,4 @@
-import { LOBBY_TOPUP_REQUEST, TOPUP_REQUEST } from '../sfs-connector-methods'
+import { ZOOM_LOBBY_TOPUP_REQUEST, TOPUP_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
@@ -34,21 +34,22 @@ async function topUpRequest(this: RoomHandler, topupAmount, uniquePlayerId, room
   try {
     const data = {
       topupAmount,
-      id: uniquePlayerId
+      ...(uniquePlayerId && { id: uniquePlayerId })
     }
+    const eventName = uniquePlayerId ? ZOOM_LOBBY_TOPUP_REQUEST : TOPUP_REQUEST
     const response: any = await this.emitAsync(
-      LOBBY_TOPUP_REQUEST,
+      eventName,
       data,
       roomName,
       [
         {
-          triggerAction: LOBBY_TOPUP_REQUEST,
+          triggerAction: eventName,
           processMethod: processTopUp,
         }
       ],
       10000,
     )
-    return response[LOBBY_TOPUP_REQUEST]
+    return response[eventName]
   } catch (err) {
     Logger.error(err)
   }
@@ -57,7 +58,7 @@ async function topUpRequest(this: RoomHandler, topupAmount, uniquePlayerId, room
 export default {
   requestMethod: topUpRequest,
   responseHandlers: [{
-    triggerAction: LOBBY_TOPUP_REQUEST,
+    triggerAction: ZOOM_LOBBY_TOPUP_REQUEST,
     processMethod: processTopUp,
   }, {
     triggerAction: TOPUP_REQUEST,

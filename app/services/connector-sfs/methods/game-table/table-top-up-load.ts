@@ -1,4 +1,4 @@
-import { TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
+import { ZOOM_TOPUP_LOAD_REQUEST, TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
@@ -22,18 +22,20 @@ async function topUpLoadRequest(this: SfsConnector, seatId, isOverride, uniquePl
   try {
     const data = {
       isOverride: this.parseBool(isOverride),
-      id: uniquePlayerId
+      ...(uniquePlayerId && { id: uniquePlayerId })
     }
+
+    const eventName = uniquePlayerId ? ZOOM_TOPUP_LOAD_REQUEST : TOPUP_LOAD_REQUEST
 
     Logger.log(`topUpLoadRequest address - ${this.address} roomName -  ${roomName} uniquePlayerId - ${uniquePlayerId}`)
     const response: any = await this.emitAsync(
-      TOPUP_LOAD_REQUEST, data, roomName, [{
-        triggerAction: TOPUP_LOAD_REQUEST,
+      eventName, data, roomName, [{
+        triggerAction: eventName,
         processMethod: processTopUpLoad,
       }],
       10000,
     )
-    return response[TOPUP_LOAD_REQUEST]
+    return response[eventName]
   } catch (err) {
     Logger.error(err)
   }
@@ -42,6 +44,10 @@ async function topUpLoadRequest(this: SfsConnector, seatId, isOverride, uniquePl
 export default {
   requestMethod: topUpLoadRequest,
   responseHandlers: [{
+    triggerAction: ZOOM_TOPUP_LOAD_REQUEST,
+    processMethod: processTopUpLoad,
+  },
+  {
     triggerAction: TOPUP_LOAD_REQUEST,
     processMethod: processTopUpLoad,
   }],
