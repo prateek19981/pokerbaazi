@@ -82,6 +82,16 @@ const GameTypeBadge = (props:any) => {
   )
 }
 
+const NewGameEngineBadge = (props:any) => {
+  const { styles } = props
+
+  return (
+    <View style={styles.NewGameEngineBadge}>
+      <CustomText style={styles.GameTypeBadgeText}>NEW GAME</CustomText>
+    </View>
+  )
+}
+
 // const LeaderBoardActiveBadge = (props:any) => {
 //   const { styles } = props
 //   const gradient = [colors.palette.green44A, colors.palette.green2FC]
@@ -145,7 +155,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, newGameEngine, configId } = item
 
   const isZoomGame = item.gameType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
@@ -208,7 +218,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
-        { isZoomGame && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName}</CustomText> : null }
+        { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} | {configId}</CustomText> : null }
 
         <View style={styles.DetailsContainer}>
 
@@ -227,6 +237,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 
         <GameTypeBadge gameId={gameId} styles={styles}/>
+
+        {newGameEngine && !Device.isRelease ? <NewGameEngineBadge styles={styles}/> : null}
 
       </CustomPressable>
 

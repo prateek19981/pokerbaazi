@@ -66,8 +66,16 @@ export const HomeCashGamesTablesListModel = types
       const response = yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
 
       if (response.success) {
-        self.setList(response.list)
-        return response.list
+        const list = response?.list.map((item) => {
+          return {
+            ...item,
+            newGameEngine: false,
+            uniquePlayerId: 0,
+            zoomConfigId: 0,
+          }
+        })
+        self.setList(list)
+        return list
       }
 
       self.isLoading = false
@@ -86,7 +94,12 @@ export const HomeCashGamesTablesListModel = types
             listType: item.gameType,
             id: item.roomName + '_' + item.configId,
             serverAddress: address,
-            newGameServer: true
+            newGameEngine: true,
+            maxPlayersCount: item.tableSize,
+            currentPlayersCount: item.joinedUserCount,
+            uniquePlayerId: item.tableId,
+            zoomConfigId: item.configId,
+            roomId: item.roomName,
           } })
         self.setList(list)
         return list

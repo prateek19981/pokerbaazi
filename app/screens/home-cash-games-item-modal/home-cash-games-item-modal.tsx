@@ -32,19 +32,6 @@ const arrFilters = [
 
 const ITEM_HEIGHT = 65
 
-enum lobbyId {
-  cashGames = 1,
-  tournaments,
-  sitGo,
-  privateTables,
-  moneyMakers,
-  instantCashGames,
-  playMoneyRingGames,
-  playMoneyTournament,
-  freeroll,
-  ofc,
-}
-
 const ANIMATION_DURATION = 250
 
 const GameTag = (props:any) => {
@@ -77,7 +64,7 @@ const GameTagBg = (props:any) => {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId } = item || {}
+  const { gameId, newGameEngine } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -121,48 +108,40 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     } else {
 
       navigation.goBack()
-      if (item.newGameServer) {
-        await store.AuthStore.joinMainLobby()
-        navigation.navigate('PokerTableMain', {
-          openTableIds: [item && {
-            id: item.roomName,
-            roomId: item.roomName,
-            serverAddress: item.serverAddress,
-            lobbyId: LOBBY_ID.CASH_GAME,
-            gameId: item.miniGameTypeId,
-            uniquePlayerId: item.tableId,
-            zoomConfigId: item.configId,
-            startingPlayerChips: 0,
-            newGameEngine: true,
-            numberOfSeats: item.tableSize,
-            isSitOutDummyTable: false,
-            isDummy: false
-          }],
-          disableAnimation: true,
-        })
-      } else {
-        navigation.navigate('PokerTableMain', {
-          openTableIds: [item && {
-            id: item.id,
-            roomId: item.roomId,
-            serverId: item.serverId,
-            tourneyId: item.tourneyId,
-            gameType: item.gameType,
-            lobbyId: lobbyId.cashGames,
-            serverUrl: item.serverUrl,
-            numberOfSeats: item.maxPlayersCount,
-            gameId,
-            gameTitle
-          }],
-          disableAnimation: true,
-        })
+
+      const params = {
+        id: item.id,
+        roomId: item.roomId,
+        serverId: item.serverId,
+        tourneyId: item.tourneyId,
+        gameType: item.gameType,
+        lobbyId: LOBBY_ID.CASH_GAME,
+        serverUrl: item.serverUrl,
+        numberOfSeats: item.maxPlayersCount,
+        newGameEngine,
+        gameId,
+        gameTitle,
+        isSitOutDummyTable: false,
+        isDummy: false,
+        startingPlayerChips: 0,
+        uniquePlayerId: item.uniquePlayerId,
+        zoomConfigId: item.zoomConfigId,
+        serverAddress: item.serverAddress,
       }
+
+      if (item.newGameEngine) {
+        await store.AuthStore.joinMainLobby()
+      }
+      navigation.navigate('PokerTableMain', {
+        openTableIds: [item && params],
+        disableAnimation: true,
+      })
 
     }
   }
 
   useEffect(() => {
-    if (item.coinTypeId === COIN_TYPE.PRACTICE && item.newGameServer) {
+    if (item.newGameEngine) {
       (async () => {
         await store.HomeCashGamesTables.getTableList(item.configId)
         setFetchingData(false)
@@ -172,7 +151,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   useEffect(() => {
     (async () => {
-      if (store.isLobbyConnected && !item.newGameServer) {
+      if (store.isLobbyConnected && !item.newGameEngine) {
         await store.HomeCashGamesTables.getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
         setFetchingData(false)
       }
@@ -198,8 +177,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack
-    const currentPlayersCount = item.currentPlayersCount || item.joinedUserCount
-    const maxPlayersCount = item.maxPlayersCount || item.tableSize
+    const currentPlayersCount = item.currentPlayersCount
+    const maxPlayersCount = item.maxPlayersCount
     const isRIT = item.runItTwice
     const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous

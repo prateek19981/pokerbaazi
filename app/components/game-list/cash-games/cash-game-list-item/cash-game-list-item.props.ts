@@ -2,7 +2,7 @@ import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
 export interface HomeCashGamesItemInterface {
   coinTypeId: COIN_TYPE
-  newGameServer?: boolean
+  newGameEngine?: boolean
   configId?: number
   roomName?: string
   isRit?: boolean

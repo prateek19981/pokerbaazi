@@ -80,7 +80,7 @@ export const HomeCashGamesGroupsListModel = types
           listType: item.coinTypeId === 2 ? 'practiceGame' : 'cashGame',
           id: item.roomName + '_' + item.configId,
           serverAddress: address,
-          newGameServer: true
+          newGameEngine: true,
         }
       })
     },

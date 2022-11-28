@@ -43,6 +43,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
+  NewGameEngineBadge: {
+    width: 60,
+    minHeight: 20,
+    position: 'absolute',
+    top: -10,
+    left: 90,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+    backgroundColor: colors.palette.black00
+  } as ViewStyle,
+
   ActiveBadge: {
     minWidth: 120,
     minHeight: 20,
