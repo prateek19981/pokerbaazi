@@ -46,17 +46,6 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   } as ViewStyle,
 
-  FlatListItemContainer: {
-    flexDirection: 'row',
-    marginHorizontal: 10,
-    // marginVertical: 20,
-  } as ViewStyle,
-
-  ChatText: {
-    paddingTop: 5,
-    color: colors.palette.white,
-  } as TextStyle,
-
   ModalSheetStyle: {
     width: MODAL_WIDTH,
     height: Device.screenHeight - chatContainerHeight,
@@ -98,55 +87,11 @@ export const styles = StyleSheet.create({
     marginRight: 30,
   } as TextStyle,
 
-  ChatMessageBlock: {
-    flexDirection: 'row',
-    marginVertical: 20,
-  },
-
-  BalloonOpponent: {
-    width: 240,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    marginLeft: 10,
-    borderBottomRightRadius: 20,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    backgroundColor: colors.palette.gray39,
-    justifyContent: 'center',
-  } as ViewStyle,
-
   SelfBalloon: {
     backgroundColor: colors.palette.blue,
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 0,
   } as ViewStyle,
-
-  FlexReverse: {
-    flexDirection: 'row-reverse',
-  },
-
-  AudioMessage: {
-    left: -8,
-  },
-
-  AudioText: {
-    paddingTop: 0,
-  },
-
-  ReplyChatImg: {
-    height: 20,
-    width: 20,
-    position: 'absolute',
-  },
-
-  AvatarStyle: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 30,
-    height: 30,
-    marginTop: 30,
-    borderRadius: 30,
-  } as ImageStyle,
 
   ChatPhrasesSeparator: {
     borderBottomColor: colors.palette.white60,
@@ -310,45 +255,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   },
 
-  ReplyContainer: {
-    height: 48,
-    backgroundColor: colors.palette.blue1C,
-    flexDirection: 'row',
-    paddingVertical: 8,
-    paddingHorizontal: 4,
-    display: 'none',
-  } as ViewStyle,
-
-  ReplyInnerContainer: {
-    borderLeftWidth: 1,
-    borderLeftColor: colors.palette.blue09,
-    paddingLeft: 10,
-    width: '100%',
-  } as ViewStyle,
-
-  ReplyUserNameText: {
-    fontSize: 10,
-    marginBottom: 4,
-    color: colors.palette.blue82,
-    padding: 0,
-  },
-
-  ReplyMessageText: {
-    fontSize: 10,
-    color: colors.palette.greyCC,
-    padding: 0,
-    width: '80%',
-  },
-
   Row: { flexDirection: 'row' },
 
   JustifyContentSB: {
     justifyContent: 'space-between',
-  },
-
-  RowCentred: {
-    flexDirection: 'row',
-    alignItems: 'center',
   },
 
   MessageOptionContainer: {
@@ -370,38 +280,6 @@ export const styles = StyleSheet.create({
     height: 33,
   },
 
-  RepliedContainer: {
-    display: 'flex',
-    marginTop: 7,
-    marginBottom: 5,
-  },
-
-  GreyText: { color: colors.palette.greyCC },
-
-  CircularWrapper: {
-    position: 'relative',
-    overflow: 'hidden',
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  MusicControlIcon: {
-    height: 10,
-    width: 10,
-    resizeMode: 'contain',
-  } as ImageStyle,
-
-  MusicControlButton: {
-    position: 'absolute',
-    zIndex: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 40,
-    height: 40,
-  } as ViewStyle,
-
   AnimatedProgress: {
     backgroundColor: colors.palette.white,
     borderRadius: 20,
@@ -421,18 +299,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
 
-  DurationContainer: {
-    height: 16,
-    width: 32,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.white,
-    borderRadius: 16,
-    marginLeft: 10,
-  },
-
-  DurationText: { fontSize: 10 },
-
   AudioContainer: {
     display: 'none',
     flexDirection: 'row',
@@ -445,18 +311,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'absolute',
     right: 0,
-  },
-
-  AudioNoteSmallImg: {
-    width: 20,
-    height: 20,
-  },
-
-  WaveBar: {
-    height: 1,
-    width: 4,
-    backgroundColor: colors.palette.blue82,
-    marginHorizontal: 2,
   },
 
   BinImage: {
@@ -480,5 +334,40 @@ export const styles = StyleSheet.create({
   StartRecordButton: {
     width: 36,
     height: 36,
+  },
+
+  ReplyContainer: {
+    height: 48,
+    backgroundColor: colors.palette.blue1C,
+    flexDirection: 'row',
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    display: 'none',
+  } as ViewStyle,
+
+  ReplyInnerContainer: {
+    borderLeftWidth: 1,
+    borderLeftColor: colors.palette.blue09,
+    paddingLeft: 10,
+    width: '100%',
+  } as ViewStyle,
+
+  ReplyUserNameText: {
+    fontSize: 10,
+    marginBottom: 4,
+    color: colors.palette.blue82,
+    padding: 0,
+  },
+
+  RowCentred: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  ReplyMessageText: {
+    fontSize: 10,
+    color: colors.palette.greyCC,
+    padding: 0,
+    width: '80%',
   },
 })

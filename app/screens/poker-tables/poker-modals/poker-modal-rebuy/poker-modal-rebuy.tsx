@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CircularProgress, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CircularProgress, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
@@ -204,14 +204,14 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
         <View style={styles.ReBuyButtonContainer}>
           <View style={styles.TopUpButtonContainer}>
-            <CustomTouchableOpacity style={styles.TopUpButton} onPress={() => reBuy(false) }>
+            <CustomPressable style={styles.TopUpButton} onPress={() => reBuy(false) }>
               <CustomText style={styles.TopUpButtonText}>Rebuy</CustomText>
-            </CustomTouchableOpacity>
+            </CustomPressable>
           </View>
           <View ref={doubleRebuyButtonRef} style={styles.TopUpButtonContainer}>
-            <CustomTouchableOpacity style={styles.TopUpButton} onPress={() => reBuy(true) }>
+            <CustomPressable style={styles.TopUpButton} onPress={() => reBuy(true) }>
               <CustomText style={styles.TopUpButtonText}>Double Rebuy</CustomText>
-            </CustomTouchableOpacity>
+            </CustomPressable>
           </View>
         </View>
 
