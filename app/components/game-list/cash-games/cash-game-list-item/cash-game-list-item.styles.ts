@@ -44,16 +44,41 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NewGameEngineBadge: {
-    width: 60,
+    width: 80,
     minHeight: 20,
     position: 'absolute',
     top: -10,
     left: 90,
-    borderRadius: 2,
+    borderRadius: 20,
     overflow: 'hidden',
     elevation: 1000,
-    backgroundColor: colors.palette.black00
+    backgroundColor: colors.palette.black00,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingLeft: 6,
   } as ViewStyle,
+
+  CoinTypeText: {
+    height: 20,
+    lineHeight: 19,
+    paddingHorizontal: 6,
+    textAlign: 'center',
+    color: colors.palette.white,
+    backgroundColor: colors.palette.red4E,
+    borderRadius: 20,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    textTransform: 'uppercase',
+  } as TextStyle,
+
+  CoinTypeTextPractice: {
+    backgroundColor: colors.palette.orange,
+  } as TextStyle,
+
+  CoinTypeTextCash: {
+    backgroundColor: colors.palette.green04,
+  } as TextStyle,
 
   ActiveBadge: {
     minWidth: 120,

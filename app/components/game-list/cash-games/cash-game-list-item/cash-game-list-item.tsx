@@ -83,11 +83,19 @@ const GameTypeBadge = (props:any) => {
 }
 
 const NewGameEngineBadge = (props:any) => {
-  const { styles } = props
+  const { styles, coinType } = props
+
+  let coinTypeText = '?'
+  if (coinType === COIN_TYPE.CASH) {
+    coinTypeText = 'C'
+  } else if (coinType === COIN_TYPE.PRACTICE) {
+    coinTypeText = 'P'
+  }
 
   return (
     <View style={styles.NewGameEngineBadge}>
       <CustomText style={styles.GameTypeBadgeText}>NEW GAME</CustomText>
+      <CustomText style={[styles.CoinTypeText, coinType === COIN_TYPE.CASH && styles.CoinTypeTextCash, coinType === COIN_TYPE.PRACTICE && styles.CoinTypeTextPractice]}>{coinTypeText}</CustomText>
     </View>
   )
 }
@@ -238,7 +246,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         <GameTypeBadge gameId={gameId} styles={styles}/>
 
-        {newGameEngine && !Device.isRelease ? <NewGameEngineBadge styles={styles}/> : null}
+        {newGameEngine && !Device.isRelease ? <NewGameEngineBadge styles={styles} coinType={coinType}/> : null}
 
       </CustomPressable>
 
