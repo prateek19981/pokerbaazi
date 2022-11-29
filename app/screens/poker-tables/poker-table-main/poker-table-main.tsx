@@ -300,10 +300,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     ]),
   )
 
-  const renderTable = useRef(({ item, index }) => {
+  const renderTable = useRef(({ item }) => {
     return (store.AppStaticConfigStore.newBlocksEnabled)
       ? <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
-      : <PokerTableView key={item.id} tableIndex={index} sharedComponents={sharedComponents.componentsRef} />
+      : <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
   }).current
 
   const tables = useMemo(() => {
