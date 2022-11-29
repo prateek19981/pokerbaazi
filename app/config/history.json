@@ -1,5 +1,16 @@
 [
   {
+    "time": "2022-11-29T14:01:09.723Z",
+    "version": "2.2.508+staging-prod.hard",
+    "changes": [
+      "Personalised Target Build",
+      "Updated Splash",
+      "NPBA-4092 added pop up for anti banking"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.508.apk"
+  },
+  {
     "time": "2022-11-29T11:21:06.500Z",
     "version": "2.2.503+staging-prod.hard",
     "changes": [
