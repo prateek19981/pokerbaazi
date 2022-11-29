@@ -94,7 +94,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   if([appType isEqualToString : @"school"]){
     [RNBootSplash initWithStoryboard:@"NewPokerSchoolSplash" rootView:rootView];
   } else {
-    [RNBootSplash initWithStoryboard:@"PokerBaaziShahidSplash" rootView:rootView];
+    [RNBootSplash initWithStoryboard:@"PokerShahidSplash" rootView:rootView];
   }
 
   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
