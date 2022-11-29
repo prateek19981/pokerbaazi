@@ -5,8 +5,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { CustomFastImage, Source } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
-// TODO: remove Device.isProd check when BO code moves to prod
-export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? 'base' : 'default') : ''
+export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
 
 const appStaticActions = self => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
