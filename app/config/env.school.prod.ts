@@ -38,7 +38,7 @@ export const envSchool = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/pokerSchoolAllApps/',
+    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/pokerSchoolAllApps/',
     configFileName: 'miniBanner.json',
     timeout: 5000,
   },
