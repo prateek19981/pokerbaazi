@@ -113,14 +113,11 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     navigation.navigate('CashierCommission')
   }).current
 
-  const title = (value) => {
-    return cashLeaderboardData?.find(cashItem => cashItem?.promotionType === value)
-  }
-
   const onPressLeaderboardGroupItem = (promotionType) => {
     // In case of multiple leaderboard group presents with same promotion type, but there will be always one active at a time
-    const selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
-    navigation.navigate('CashLeaderboardListing', { title: title(promotionType)?.promotionName, promotionType, selectedPromotionIndex })
+    let selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
+    selectedPromotionIndex = selectedPromotionIndex === -1 ? 0 : selectedPromotionIndex // If no leaderboard is active
+    navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType, selectedPromotionIndex })
   }
 
   return (
