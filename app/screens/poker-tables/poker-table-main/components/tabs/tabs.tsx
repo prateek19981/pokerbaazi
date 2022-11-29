@@ -43,7 +43,7 @@ const Tab = forwardRef((props : any, ref) => {
   const tabTimerRef = useRef(null)
   const totalPotAmountRef = useRef(null)
 
-  const visibility = useSharedValue(0)
+  const visibility = useSharedValue(index === 0 ? 1 : 0)
   const turnIndicatorOpacity = useSharedValue(0)
   const cardsOpacity = useSharedValue(0)
   const isZoomGame = useSharedValue(0)
