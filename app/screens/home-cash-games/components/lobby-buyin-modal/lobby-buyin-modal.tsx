@@ -7,14 +7,14 @@ import { convertNumberToCommasKLC, Device, images, Logger } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { GameVariants } from '@constants'
+import { COIN_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
 
-import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
-import { makeStyles } from './zoom-modal-buy-in.styles'
+import { LobbyBuyInModalComponentProps } from './lobby-buyin-modal.props'
+import { makeStyles } from './lobby-buyin-modal.styles'
 
-const ZoomModalBuyInComponent = memo(
-  forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
+const LobbyBuyInModalComponent = memo(
+  forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
     const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
     const store = useStores()
     const navigation = useNavigation()
@@ -287,7 +287,7 @@ const ZoomModalBuyInComponent = memo(
 
 interface ZoomModalBuyInProps {}
 
-export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
+export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const zoomGameBuyIn = useRef(null)
   const modalLoaderRef = useRef<View>(null)
   const modalLoaderContainerRef = useRef<View>(null)
@@ -303,6 +303,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     smallBlind: null,
     gameId: 1,
     reservedSeatId: 2,
+    lobbyId: 1,
   })
 
   const [buyInData, setBuyInState] = useState({
@@ -396,12 +397,19 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     loaderRef.current?.setNativeProps({ animating: true })
   }).current
 
-  const show = useRef(async (data) => {
-    store.PokerTables.setZoomBuyInOpen(true)
-    buyInEnabledRef.current = true
-    zoomGameSelected.current = data
-    showModalLoader()
-    zoomGameBuyIn.current?.show()
+  const showRing = useRef(async (data) => {
+    let updatedData
+    try {
+      const { balance, practiceBalance } = await store.PokerTables.getUserBalance()
+      updatedData = { ...data, balance: data.coinTypeId === COIN_TYPE.CASH ? balance : practiceBalance }
+    } catch (e) {
+      updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: e }
+    }
+    return updatedData
+  }).current
+
+  const showZoom = useRef(async (data) => {
+
     let updatedData
     try { // No need to join lobby again in case of join similar
 
@@ -417,20 +425,35 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
         clearTimeout(backupJoinZoomLobby)
       })
 
-      Logger.info('zoom-modal-buy-in', 'Going to join zoom lobby')
+      Logger.info('lobby-modal-buy-in', 'Going to join zoom lobby')
       await joinZoomLobby
-      Logger.info('zoom-modal-buy-in', 'joined zoom lobby')
-      Logger.info('zoom-modal-buy-in', 'Going to get user balance info')
+      Logger.info('lobby-modal-buy-in', 'joined zoom lobby')
+      Logger.info('lobby-modal-buy-in', 'Going to get user balance info')
       const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
-      Logger.info('zoom-modal-buy-in', 'Got user balance info', response)
+      Logger.info('lobby-modal-buy-in', 'Got user balance info', response)
       updatedData = { ...data, ...response }
     } catch (e) {
       updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: e }
     }
-    const { smallBlind, bigBlind, tableId } = data
+    return updatedData
+  }).current
 
-    setData({ ...data, smallBlind, bigBlind, tableId })
+  const show = useRef(async (data) => {
+    store.PokerTables.setZoomBuyInOpen(true)
+    buyInEnabledRef.current = true
+    zoomGameSelected.current = data
+    showModalLoader()
+    zoomGameBuyIn.current?.show()
 
+    let updatedData
+    if (data.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      updatedData = await showZoom(data)
+    } else if (data.lobbyId === LOBBY_ID.RING_GAME) {
+      updatedData = await showRing(data)
+    }
+
+    const { smallBlind, bigBlind, tableId, lobbyId } = data
+    setData({ ...data, smallBlind, bigBlind, tableId, lobbyId })
     hideModalLoader()
     updateModalUI(updatedData)
   }).current
@@ -449,25 +472,30 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     showLoader()
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false
-      await store.PokerTables.joinZoomGameRequest(
-        {
-          buyInAmount,
-          roomName: zoomGameSelected.current.roomName,
-          serverAddress: zoomGameSelected.current.serverAddress,
-          reJoin: !!zoomGameSelected.current.sitOutRefId,
-          uniquePlayerId: zoomGameSelected.current.sitOutRefId,
-          isJoinSimilar: false,
-          prevUniquePlayerId: zoomGameSelected.current.prevUniquePlayerId
-        }
-      )
+      if (zoomGameSelected?.current?.lobbyId === LOBBY_ID.ZOOM_GAME) {
+        await store.PokerTables.joinZoomGameRequest(
+          {
+            buyInAmount,
+            roomName: zoomGameSelected.current.roomName,
+            serverAddress: zoomGameSelected.current.serverAddress,
+            reJoin: !!zoomGameSelected.current.sitOutRefId,
+            uniquePlayerId: zoomGameSelected.current.sitOutRefId,
+            isJoinSimilar: false,
+            prevUniquePlayerId: zoomGameSelected.current.prevUniquePlayerId
+          }
+        )
+      } else if (zoomGameSelected?.current?.lobbyId === LOBBY_ID.RING_GAME) {
+        await store.PokerTables.joinGameRequest(zoomGameSelected?.current?.roomName, zoomGameSelected?.current?.serverAddress, zoomGameSelected?.current?.configId, buyInAmount, GAME_TYPE.RING_GAME)
+      }
     }
     hide(false)
+
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <ZoomModalBuyInComponent
+    <LobbyBuyInModalComponent
       ref={zoomGameBuyIn}
       smallBlind={data.bigBlind}
       bigBlind={data.smallBlind}

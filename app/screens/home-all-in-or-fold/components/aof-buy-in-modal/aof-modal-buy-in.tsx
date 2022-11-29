@@ -7,7 +7,7 @@ import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { GameVariants } from '@constants'
+import { COIN_TYPE, GameVariants } from '@constants'
 import { useStores } from '@models'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
@@ -289,8 +289,8 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
     aofGameBuyIn.current?.show()
     let updatedData
     try {
-      const balance = await store.PokerTables.getUserBalance()
-      updatedData = { ...data, balance }
+      const { balance, practiceBalance } = await store.PokerTables.getUserBalance()
+      updatedData = { ...data, balance: data.coinTypeId === COIN_TYPE.CASH ? balance : practiceBalance }
     } catch (e) {
       updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: e }
     }

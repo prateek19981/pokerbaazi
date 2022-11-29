@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react'
+import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -161,7 +161,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
+  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, newGameEngine, configId } = item
 
@@ -173,6 +173,10 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const onItemPress = useCallback(() => {
     onPress(item)
   }, [item])
+
+  const onItemLongPress = useRef(() => {
+    onLongPress(item)
+  }).current
 
   const dataItems = [
     {
@@ -220,6 +224,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         animated={true}
         cardView={true}
         onPress={onItemPress}
+        onLongPress={onItemLongPress}
         style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >
         { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }

@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
+const CARD_HEIGHT_CUSTOM_PRACTICE = 116
 const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 12
 
@@ -253,6 +254,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewCustomPractice: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    height: CARD_HEIGHT_CUSTOM_PRACTICE,
   } as ViewStyle,
 
   CardViewZoom: {
