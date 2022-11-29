@@ -31,6 +31,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const secondHeaderRef = useRef<View>(null)
   const secondHeaderInputRef = useRef(null)
   const secondDescriptionInputRef = useRef(null)
+  const footerTextRef = useRef(null)
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
@@ -62,7 +63,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         description: data.message,
         header: data.header || 'Info',
         secondHeader: data.secondHeader,
-        secondDescription: data.secondDescription
+        secondDescription: data.secondDescription,
+        footerText: data.footerText
       }
     }
 
@@ -70,6 +72,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       secondHeaderRef.current.setNativeProps({ display: 'flex' })
       secondHeaderInputRef.current.setNativeProps({ text: `${data.secondHeader || ''}` })
       secondDescriptionInputRef.current.setNativeProps({ text: `${data.secondDescription || ''}` })
+      footerTextRef.current.setNativeProps({ text: `${data.footerText || ''}` })
     } else {
       secondHeaderRef.current.setNativeProps({ display: 'none' })
     }
@@ -125,6 +128,13 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
           <CustomTextInput
             ref={secondDescriptionInputRef}
             style={styles.ContentText}
+            editable={false}
+            underlineColorAndroid={null}
+            multiline={true}
+          />
+          <CustomTextInput
+            ref={footerTextRef}
+            style={styles.FooterText}
             editable={false}
             underlineColorAndroid={null}
             multiline={true}

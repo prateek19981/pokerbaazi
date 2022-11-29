@@ -62,6 +62,16 @@ export const styles = StyleSheet.create({
 
   SecondHeader: {
     display: 'none',
-  } as ViewStyle
+  } as ViewStyle,
+
+  FooterText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    textAlign: 'center',
+    marginBottom: 20,
+    marginHorizontal: 24,
+    includeFontPadding: false
+  } as TextStyle
 
 })

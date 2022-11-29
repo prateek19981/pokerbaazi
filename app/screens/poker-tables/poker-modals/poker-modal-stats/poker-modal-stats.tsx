@@ -228,6 +228,7 @@ const PokerModalStatsComponent = memo(
           header: translate('pokerTable.antiBankingHeader'),
           secondHeader: translate('pokerTable.unfairPolicyHeader'),
           secondDescription: translate('pokerTable.unfairPolicyInfo'),
+          footerText: translate('pokerTable.rakeInfo'),
           buttons: [
             { label: 'Okay', handler: () => commonModalRef.current?.hide() },
           ],
