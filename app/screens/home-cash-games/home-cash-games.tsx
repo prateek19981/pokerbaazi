@@ -20,11 +20,12 @@ import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE } from '@constants'
-import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { LobbyBuyinModal } from './components/lobby-buyin-modal/lobby-buyin-modal'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
 import { HomeCashGamesFilterModal } from '../home-cash-games-filter-modal/home-cash-games-filter-modal'
+import { AOFModalBuyIn } from '../home-all-in-or-fold/components/aof-buy-in-modal/aof-modal-buy-in'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
@@ -76,8 +77,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const filterDetails = isFlashList ? zoomFilterDetails : cashFilterDetails
   const filteredList = isFlashList ? zoomGameList : cashGameList
 
-  const zoomGameSelected = useRef(null)
-  const zoomGameBuyInRef = useRef(null)
+  const gameSelected = useRef(null)
+  const buyInModalRef = useRef(null)
+  const aofModalRef = useRef(null)
 
   const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
   const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
@@ -113,13 +115,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     ])
   }
 
-  const handleJoinZoomLobby = async (item) => {
+  const handleJoinGame = async (item) => {
     if (!store.PokerTables.canJoinTables) {
       return showAlert()
     }
-    store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
-    zoomGameSelected.current = item
-    zoomGameBuyInRef.current.show(item)
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
+    }
+    gameSelected.current = item
+    buyInModalRef.current.show(item)
   }
 
   const onPress = useRef((item) => {
@@ -130,10 +134,21 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       store.AuthStore,
       { ...item },
     )
-    if (item.gameType === GAME_LIST_TYPE.ZOOM_GAME) {
-      handleJoinZoomLobby(item)
+    if (item.newGameEngine) {
+      if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
+        handleJoinGame(item)
+      } else if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+        aofModalRef?.current?.show(item)
+      }
+    } else {
+      navigation.navigate('HomeCashGamesItemModal', { item })
     }
-    else {
+  }).current
+
+  const onLongPress = useRef((item) => {
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      handleJoinGame(item)
+    } else {
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
   }).current
@@ -178,7 +193,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (!isFocused) {
-      zoomGameBuyInRef.current?.hide(false)
+      buyInModalRef.current?.hide(false)
     }
   }, [isFocused])
 
@@ -284,6 +299,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
+                onLongPress={onLongPress}
                 showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
                 gameListType={gameListType}
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
@@ -295,9 +311,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         </View>
         <HomeCashGamesFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
-
-      {!isFetchingData && store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
-
+      {!isFetchingData
+        ? <>
+            <LobbyBuyinModal ref={buyInModalRef} />
+            <AOFModalBuyIn ref={aofModalRef} />
+          </>
+        : null
+      }
     </View>
   )
 })

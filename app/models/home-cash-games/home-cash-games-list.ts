@@ -1,13 +1,12 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
+import { COIN_TYPE, GAME_ID, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -78,6 +77,7 @@ export const HomeCashGamesGroupsListModel = types
           playersCount: item.joinedUserCount,
           gameId: item.miniGameTypeId,
           listType: item.coinTypeId === 2 ? 'practiceGame' : 'cashGame',
+          coinType: item.coinTypeId,
           id: item.roomName + '_' + item.configId,
           serverAddress: address,
           newGameEngine: true,
@@ -138,7 +138,7 @@ export const HomeCashGamesGroupsListModel = types
     fetchZoomList: flow(function* (listType) {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
-          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.RING_GAME] : [LOBBY_ID.ZOOM_GAME] })
+          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.RING_GAME] : [LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME] })
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
           return self.convertZoomList(response?.msg?.list)
         } catch (e) {

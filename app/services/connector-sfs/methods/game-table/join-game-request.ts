@@ -2,6 +2,7 @@ import { v4 as uuid } from 'uuid'
 import { LOBBY_JOIN_GAME_TABLE, LOBBY_JOIN_GAME } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { GAME_TYPE } from '@constants'
 
 async function processJoinTable(this: SfsConnector, response) {
   try {
@@ -53,7 +54,7 @@ async function processJoinGame(this: SfsConnector, response) {
 interface JoinGameRequestParams {
   buyInAmount: number
   configId: number
-  gameType: 'Allinfold' | 'Cash' | 'Tournament'
+  gameType: GAME_TYPE
   roomName: string
 }
 async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams) {

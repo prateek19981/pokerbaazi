@@ -1,7 +1,7 @@
 import { MutableRefObject } from "react"
 import { ActivityIndicator, View } from "react-native"
 
-export interface ZoomModalBuyInComponentProps {
+export interface LobbyBuyInModalComponentProps {
   bigBlind: number
   smallBlind: number
   gameId: number

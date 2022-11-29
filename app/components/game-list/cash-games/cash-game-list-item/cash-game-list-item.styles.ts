@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
+const CARD_HEIGHT_CUSTOM_PRACTICE = 116
 const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 12
 
@@ -44,16 +45,41 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NewGameEngineBadge: {
-    width: 60,
+    width: 80,
     minHeight: 20,
     position: 'absolute',
     top: -10,
     left: 90,
-    borderRadius: 2,
+    borderRadius: 20,
     overflow: 'hidden',
     elevation: 1000,
-    backgroundColor: colors.palette.black00
+    backgroundColor: colors.palette.black00,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingLeft: 6,
   } as ViewStyle,
+
+  CoinTypeText: {
+    height: 20,
+    lineHeight: 19,
+    paddingHorizontal: 6,
+    textAlign: 'center',
+    color: colors.palette.white,
+    backgroundColor: colors.palette.red4E,
+    borderRadius: 20,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    textTransform: 'uppercase',
+  } as TextStyle,
+
+  CoinTypeTextPractice: {
+    backgroundColor: colors.palette.orange,
+  } as TextStyle,
+
+  CoinTypeTextCash: {
+    backgroundColor: colors.palette.green04,
+  } as TextStyle,
 
   ActiveBadge: {
     minWidth: 120,
@@ -228,6 +254,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewCustomPractice: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    height: CARD_HEIGHT_CUSTOM_PRACTICE,
   } as ViewStyle,
 
   CardViewZoom: {
