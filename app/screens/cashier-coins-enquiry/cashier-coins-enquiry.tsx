@@ -114,6 +114,7 @@ const CashierCoinsEnquiryComponent = observer(() => {
                           containerStyle={styles.CoinAccumulatedValueContainer}
                           height={60}
                         />
+                        <CustomText style={styles.SubText}>Coins are equivalent to Rake generated excluding GST</CustomText>
                       </>
                     ) : (
                       <GenericErrorLottie
