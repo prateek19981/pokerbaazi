@@ -60,4 +60,8 @@ export const styles = StyleSheet.create({
     marginVertical: 10,
   } as ViewStyle,
 
+  SecondHeader: {
+    display: 'none',
+  } as ViewStyle
+
 })

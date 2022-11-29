@@ -19,7 +19,7 @@ enum MESSAGE_ID {
   NO_BALANCE = 299
 
 }
-
+// TODO - Refactor to make it dynamic for multiple messages and header - by Bhavya
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
 
   const navigation = useNavigation()
@@ -28,6 +28,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const commonModalRef = useRef(null)
   const headerInputRef = useRef(null)
   const descriptionInputRef = useRef(null)
+  const secondHeaderRef = useRef<View>(null)
+  const secondHeaderInputRef = useRef(null)
+  const secondDescriptionInputRef = useRef(null)
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
@@ -58,8 +61,19 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
         description: data.message,
         header: data.header || 'Info',
+        secondHeader: data.secondHeader,
+        secondDescription: data.secondDescription
       }
     }
+
+    if (data.secondHeader && data.secondDescription) {
+      secondHeaderRef.current.setNativeProps({ display: 'flex' })
+      secondHeaderInputRef.current.setNativeProps({ text: `${data.secondHeader || ''}` })
+      secondDescriptionInputRef.current.setNativeProps({ text: `${data.secondDescription || ''}` })
+    } else {
+      secondHeaderRef.current.setNativeProps({ display: 'none' })
+    }
+
     headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })
     descriptionInputRef.current.setNativeProps({ text: `${data.description || ''}` })
     messageId.current = data.id
@@ -100,6 +114,22 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         underlineColorAndroid={null}
         multiline={true}
       />
+      <View ref={secondHeaderRef} style={styles.SecondHeader}>
+          <CustomTextInput
+            ref={secondHeaderInputRef}
+            style={styles.HeaderText}
+            editable={false}
+            underlineColorAndroid={null}
+            multiline={true}
+          />
+          <CustomTextInput
+            ref={secondDescriptionInputRef}
+            style={styles.ContentText}
+            editable={false}
+            underlineColorAndroid={null}
+            multiline={true}
+          />
+      </View>
 
       <View style={styles.ContentContainer}>
         {buttons.length ? buttons.map((item, index) => (

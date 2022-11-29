@@ -521,7 +521,11 @@
     "rupee": "₹",
     "removeChipsCheckboxLabel": "Automatically remove chips to buy-in amount",
     "allinOrFold": "All-in or Fold",
-    "currentChips": "Current Chips"
+    "currentChips": "Current Chips",
+    "antiBankingHeader": "What is Antibanking?",
+    "antiBankingInfo": "If you leave the seat and Buyin again within the antibanking time of this table, you will have to rebuy with your same stack as was at the time of leaving seat.",
+    "unfairPolicyHeader": "Unfair gameplay policies",
+    "unfairPolicyInfo": "If any user is found Colluding, dumping chips or getting involved in any other form of Unfair gameplay their account will be blocked immediately. To know more about our Unfair gameplay policies, please visit the FAQ Page.\n \nRake deducted on this table is inclusive of 18% GST as applicable."
   },
 
   "privateTable": {
