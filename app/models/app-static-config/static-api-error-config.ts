@@ -289,9 +289,6 @@ export const apiErrorConfig = {
   '422305': {
     'fallbackMessage': 'Oops! Did you upload a wrong Image? because the image does not match with the Document No. entered.',
   },
-  '422306': {
-    'fallbackMessage': '',
-  },
   '422307': {
     'fallbackMessage': 'The Document you are trying to use already exists in our system. Please chat with us for more details',
   },
@@ -318,9 +315,6 @@ export const apiErrorConfig = {
   },
   '422315': {
     'fallbackMessage': 'Uh Oh! Your Bank account details verification has failed.'
-  },
-  '422316': {
-    'fallbackMessage': 'Sorry, as per Indian Laws we cannot allow users from $state to play on our platform. Chat with us for more details on this.'
   },
   '422317': {
     'fallbackMessage': 'The Aadhar you are trying to use already exists in our system. Please chat with us for more details.'
