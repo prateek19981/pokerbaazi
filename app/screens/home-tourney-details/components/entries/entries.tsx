@@ -89,12 +89,12 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
 
   }, [tourney.tourneyId])
 
-  const openCareerProfile = useRef((userId, userName) => {
+  const openCareerProfile = (userId, userName) => {
     navigation.navigate('DrawerMyCareer', {
       userId,
       userName,
     })
-  }).current
+  }
 
   const renderItem = useCallback(({ item }) => {
     let userPrize = null

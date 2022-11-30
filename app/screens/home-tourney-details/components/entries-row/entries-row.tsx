@@ -148,9 +148,9 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
     openTable(item.userId)
   }).current
 
-  const onRowPress = useRef(() => {
+  const onRowPress = () => {
     openCareerProfile(item.userId, item.userName)
-  }).current
+  }
 
   if (isCurrentUser) {
     return (
