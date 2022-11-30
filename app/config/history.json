@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-11-30T03:55:21.960Z",
+    "version": "2.2.511+staging-test.hard",
+    "changes": [
+      "Personalised target build",
+      "Clevertap Android notifications issue fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.511.apk"
+  },
+  {
     "time": "2022-11-30T01:54:27.451Z",
     "version": "2.2.510+staging-prod.hard",
     "changes": [
