@@ -576,14 +576,13 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
         if (isRowFirst) {
           // Update
-
           const animationConfig = animate && { duration: DURATION.BANK_CHIPS_UPDATE }
 
           chip.setType(type)
           chip.setAmount(amount)
 
           await Promise.all([
-            chip.bumpChip(animationConfig),
+            amount !== chip.getAmount() && chip.bumpChip(animationConfig),
             chip.setPosition(position, animationConfig)
           ])
 
