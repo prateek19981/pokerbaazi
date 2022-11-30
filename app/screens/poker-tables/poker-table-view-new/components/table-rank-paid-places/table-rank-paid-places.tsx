@@ -9,6 +9,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   props: TableRankAndPaidPlacesProps,
   ref: Ref<TableRankAndPaidPlacesRef>,
 ) => {
+  const { table } = props
   const rankRef = useRef(null)
   const rankTextRef = useRef(null)
   const rankValueRef = useRef(null)
@@ -19,12 +20,12 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
     rankRef.current.setNativeProps({ display: 'none' })
   }, [])
 
-  const setLeaderboardData = useRef((leaderboardData) => {
-    const { userRank, paidPlaces, promotionName, userSeated } = leaderboardData || {}
-    if (userRank && userSeated) {
+  const showLeaderboardData = useRef((data) => {
+    const { userRank, paidPlaces, promotionName } = data || {}
+    if (userRank && table.userSeated) {
       rankTextRef.current.setNativeProps({ text: `Rank` })
       rankValueRef.current.setNativeProps({ text: `${userRank}` })
-      promotionNameRef.current.setNativeProps({ text: `${promotionName.toUpperCase() || ''}` })
+      promotionNameRef.current.setNativeProps({ text: `${promotionName?.toUpperCase() || ''}` })
       rankRef.current.setNativeProps({ display: 'flex' })
     } else {
       rankRef.current.setNativeProps({ display: 'none' })
@@ -37,7 +38,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ setLeaderboardData }))
+  useImperativeHandle(ref, () => ({ showLeaderboardData }))
 
   return (
     <View style={styles.Center} ref={rankRef}>

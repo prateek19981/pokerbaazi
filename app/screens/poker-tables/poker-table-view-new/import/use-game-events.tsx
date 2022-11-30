@@ -1564,7 +1564,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === "table-common-message-modal-hide") {
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
-        blocks.details.current?.showLeaderboardData(params)
+        blocks.details.current?.showHandleLeaderboardData(params)
       } else if (event === 'table-show-active-table-logs') {
         modals.activeTableLogs?.current?.showLogs(params)
       } else if (event === 'table-show-narrator-modal') {
