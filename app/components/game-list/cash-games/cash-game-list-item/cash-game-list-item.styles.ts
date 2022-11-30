@@ -45,8 +45,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NewGameEngineBadge: {
-    width: 80,
-    minHeight: 20,
+    width: 20,
+    height: 20,
     position: 'absolute',
     top: -10,
     left: 90,
@@ -57,10 +57,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingLeft: 6,
   } as ViewStyle,
 
   CoinTypeText: {
+    width: 20,
     height: 20,
     lineHeight: 19,
     paddingHorizontal: 6,

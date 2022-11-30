@@ -94,7 +94,6 @@ const NewGameEngineBadge = (props:any) => {
 
   return (
     <View style={styles.NewGameEngineBadge}>
-      <CustomText style={styles.GameTypeBadgeText}>NEW GAME</CustomText>
       <CustomText style={[styles.CoinTypeText, coinType === COIN_TYPE.CASH && styles.CoinTypeTextCash, coinType === COIN_TYPE.PRACTICE && styles.CoinTypeTextPractice]}>{coinTypeText}</CustomText>
     </View>
   )
