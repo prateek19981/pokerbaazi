@@ -521,7 +521,12 @@
     "rupee": "₹",
     "removeChipsCheckboxLabel": "Automatically remove chips to buy-in amount",
     "allinOrFold": "All-in or Fold",
-    "currentChips": "Current Chips"
+    "currentChips": "Current Chips",
+    "antiBankingHeader": "What is Antibanking?",
+    "antiBankingInfo": "If you leave the seat and Buyin again within the antibanking time of this table, you will have to rebuy with your same stack as was at the time of leaving seat.",
+    "unfairPolicyHeader": "Unfair gameplay policies",
+    "unfairPolicyInfo": "If any user is found Colluding, dumping chips or getting involved in any other form of Unfair gameplay their account will be blocked immediately. To know more about our Unfair gameplay policies, please visit the FAQ Page.",
+    "rakeInfo": "Rake deducted on this table is inclusive of 18% GST as applicable."
   },
 
   "privateTable": {
@@ -935,6 +940,20 @@
     "profileTileSubText": "Earn Coins and Win Prize",
     "singleClaimText": "This milestone can be claimed single time.",
     "multiClaimText": "This milestone can be claimed multiple times.",
-    "prizeHint": "Since you already have a ticket to __TOURNAMENT__. We will refund __PRIZES__ in your wallet."
+    "cancelledTourneyClaimText": "__TOURNAMENT_1__ got cancelled. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ will be credited to your wallet.",
+    "startedTourneyClaimText": "__TOURNAMENT_1__ has already started. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ will be credited to your wallet.",
+    "multipleTourneyClaimText": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ will be credited to your wallet",
+    "multipleTourneyClaimText2": "You already have tickets to __TOURNAMENT_1__ and __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "multipleCancelledTourneyClaimText": "You already have a ticket to __TOURNAMENT_1__ and __TOURNAMENT_2__ got cancelled. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "multipleStartedTourneyClaimText": "You already have a ticket to __TOURNAMENT_1__ and __TOURNAMENT_2__ has already started. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "cancelledStartedTourneyClaimText": "__TOURNAMENT_1__ got cancelled and __TOURNAMENT_2__ has already started. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "cancelledTourneyClaimText2": "__TOURNAMENT_1__ and __TOURNAMENT_2__ got cancelled. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "startedTourneyClaimText2": "__TOURNAMENT_1__ and __TOURNAMENT_2__ have already started. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "startedCancelledTourneyClaimText": "__TOURNAMENT_1__ has already started and __TOURNAMENT_2__ got cancelled. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "cancelledMultipleTourneyClaimText": "__TOURNAMENT_1__ got cancelled and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "startedMultipleTourneyClaimText": "__TOURNAMENT_1__ has already started and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
+    "recentClaimsTourneyStarted": "__TOURNAMENT_1__ has already started. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
+    "recentClaimsTourneyCancelled": "__TOURNAMENT_1__ got cancelled. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
+    "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet",
   }
 }

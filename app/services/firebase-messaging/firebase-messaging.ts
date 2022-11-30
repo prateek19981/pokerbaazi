@@ -40,27 +40,17 @@ export const getFirebaseNotificationToken = async (onTokenRefresh?: TokenRefresh
   return { deviceToken: '', firebaseToken: '' }
 }
 
-const onFirebaseNotificationOpenedApp = async () => {
-  messaging().onNotificationOpenedApp(() => {
-    // navigation.navigate(remoteMessage.data.type)
-  })
+const onFirebaseNotificationOpenedApp = async (appNotificationListener) => {
+  messaging().onNotificationOpenedApp(appNotificationListener)
 }
 
-const getInitialFirebaseNotification = async () => {
-  messaging()
-    .getInitialNotification()
-    .then(remoteMessage => {
-      if (remoteMessage) {
-        // setInitialRoute(remoteMessage.data.type) // e.g. "Settings"
-      }
-      // setLoading(false)
-    })
+const getInitialFirebaseNotification = async (appNotificationListener) => {
+  const remoteMessage = await messaging().getInitialNotification()
+  appNotificationListener(remoteMessage)
 }
 
 export const subscribeNotificationTopic = async (topicName: any) => {
-  messaging()
-    .subscribeToTopic(topicName)
-    .then(() => {})
+  messaging().subscribeToTopic(topicName)
 }
 
 export const unsubscribeNotificationTopic = async (topicName: any) => {
@@ -71,7 +61,7 @@ export const addNotificationListener = (listener) => {
   messaging().onMessage(listener)
 }
 
-export const initFirebaseMessaging = async (onTokenRefresh?: TokenRefreshCallback) => {
+export const initFirebaseMessaging = async (onTokenRefresh: TokenRefreshCallback, appNotificationListener) => {
 
   let subscriptionConfig = config.FIREBASE_CONFIG.defaultTopic
   if (Device.isIOS) subscriptionConfig = config.FIREBASE_CONFIG.defaultIOSTopic
@@ -81,7 +71,7 @@ export const initFirebaseMessaging = async (onTokenRefresh?: TokenRefreshCallbac
   if (enabled) {
     await subscribeNotificationTopic(subscriptionConfig)
     await getFirebaseNotificationToken(onTokenRefresh)
-    await onFirebaseNotificationOpenedApp()
-    await getInitialFirebaseNotification()
+    await onFirebaseNotificationOpenedApp(appNotificationListener)
+    await getInitialFirebaseNotification(appNotificationListener)
   }
 }

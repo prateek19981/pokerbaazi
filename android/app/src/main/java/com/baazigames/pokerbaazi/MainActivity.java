@@ -1,5 +1,6 @@
 package com.baazigames.pokerbaazi;
 
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
@@ -86,6 +87,13 @@ public class MainActivity extends ReactActivity {
   protected void onStart() {
     super.onStart();
     RNBranchModule.initSession(getIntent().getData(), this);
+  }
+
+  @Override
+  public void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    this.setIntent(intent);
+    RNBranchModule.reInitSession(this);
   }
 
   /*

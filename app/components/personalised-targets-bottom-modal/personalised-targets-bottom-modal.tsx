@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -43,7 +43,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
             <CustomImage source={images.image_target_icon} resizeMode={'cover'} style={styles.TargetImage} />
           </View>
           <CustomText style={styles.PrizeText}>PRIZE TO BE WON</CustomText>
-          <View style={styles.ScrollContainer}>
+          <ScrollView showsVerticalScrollIndicator = { false } style={styles.ScrollContainer}>
             {
               milestones.map(milestone => {
                 return milestone.prizes.map((prize, index) => {
@@ -52,7 +52,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
                       key={`prize-${milestone.milestoneId}-${index}`}
                       prize={prize}
                       showFullTitle={true}
-                      containerStyle={styles.PrizeViewContainer}
+                      containerStyle={prize.type === 'tournament' ? styles.TournamentContainer : styles.PrizeViewContainer}
                       imageStyle={styles.PrizeViewImage}
                       textStyle={styles.PrizeViewText}
                     />
@@ -60,7 +60,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
                 })
               })
             }
-          </View>
+          </ScrollView>
       </CustomImageBackground>
       </View>
     )

@@ -60,4 +60,18 @@ export const styles = StyleSheet.create({
     marginVertical: 10,
   } as ViewStyle,
 
+  SecondHeader: {
+    display: 'none',
+  } as ViewStyle,
+
+  FooterText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    textAlign: 'center',
+    marginBottom: 20,
+    marginHorizontal: 24,
+    includeFontPadding: false
+  } as TextStyle
+
 })

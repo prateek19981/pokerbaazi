@@ -9,6 +9,7 @@ import { ChatBot } from '../services/haptik-chatbot'
 
 import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
+import { RNBranch } from '@services'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber']
 
@@ -97,8 +98,12 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
         })
       }
     } else {
-      Linking.openURL(item.redirectionParams.redirectionUrl).then()
+      Linking.openURL(item.redirectionParams.redirectionUrl)
     }
+  } else if (item.redirectionType === 'DEEPLINK' && item.redirectionParams.redirectionUrl) {
+
+    RNBranch.default.openURL(item.redirectionParams.redirectionUrl)
+
   } else if (item.redirectionType === 'MODAL' && item.redirectionParams.redirectionUrl) {
 
     // Can be used to open any modal in the app

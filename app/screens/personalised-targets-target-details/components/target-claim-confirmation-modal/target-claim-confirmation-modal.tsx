@@ -1,10 +1,11 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
+import { REFUND_MESSAGE_TYPE, REFUND_REASONS_NOTATION, MESSAGE_COMBINATIONS } from '@constants'
 
 import { styles } from './target-claim-confirmation-modal.styles'
 
@@ -18,20 +19,30 @@ type TargetClaimModalProps = {
 
 export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
 
-  const prizeTypes = {
-    RCC: 'Real Cash',
-    RCB: 'Bonus',
-    Commission: 'Commission'
-  }
   const { isVisible, milestoneToClaim, isClaimInProgress, onConfirm, onCloseModal } = props
 
   const { prizes = [], coins = 0, isClaimable = false, isMultiClaimAllowed = false } = milestoneToClaim || {}
 
-  const prizeHint = prizes.filter((prize: { refundType: any }) => prize.refundType) || []
+  const prizeHint = prizes.filter((prize: { refundType: any, refundReason: any }) => prize.refundType && prize.refundReason) || []
 
-  const tourneyNames = prizeHint?.map((prize: { tournamentName: any }) => prize.tournamentName).join(' and ') || ''
+  const prizeKey = prizeHint.map((prize) => REFUND_REASONS_NOTATION[prize.refundReason]).join('')
 
-  const prizeValues = prizeHint?.map((prize: { value: string; refundType: string }) => prize.value + ' ' + prizeTypes[prize.refundType]).join(' and ') || ''
+  const getPrizeText = (prizeHint, prizeKey) => {
+    if (prizeHint.length === 1) {
+      return translate(`personalisedTarget.${MESSAGE_COMBINATIONS[prizeKey]}`)
+        .replace('__TOURNAMENT_1__', prizeHint[0].tournamentName)
+        .replace('__PRIZE_1__', `₹${prizeHint[0].value}`)
+        .replace('__PRIZE_TYPE_1__', REFUND_MESSAGE_TYPE[prizeHint[0].refundType])
+    } else {
+      return translate(`personalisedTarget.${MESSAGE_COMBINATIONS[prizeKey]}`)
+        .replace('__TOURNAMENT_1__', prizeHint[0].tournamentName)
+        .replace('__PRIZE_1__', `₹${prizeHint[0].value}`)
+        .replace('__PRIZE_TYPE_1__', REFUND_MESSAGE_TYPE[prizeHint[0].refundType])
+        .replace('__TOURNAMENT_2__', prizeHint[1].tournamentName)
+        .replace('__PRIZE_2__', `₹${prizeHint[1].value}`)
+        .replace('__PRIZE_TYPE_2__', REFUND_MESSAGE_TYPE[prizeHint[1].refundType])
+    }
+  }
 
   return (
     <SwipeModal
@@ -71,11 +82,12 @@ export const TargetClaimConfirmationModal = (props: TargetClaimModalProps) => {
               showFullTitle={true}
             />
           ))}
-          { prizeHint.length ? (
-            <View style={styles.PrizeHintContainer}>
-            <CustomText style={styles.PrizeHintText}>{translate(`personalisedTarget.prizeHint`).replace('__TOURNAMENT__', tourneyNames).replace('__PRIZES__', prizeValues)}</CustomText>
-          </View>
-          ) : null }
+          {
+            prizeHint.length
+              ? (<View style={styles.PrizeHintContainer}>
+              <CustomText style={styles.PrizeHintText}>{getPrizeText(prizeHint, prizeKey)}</CustomText>
+            </View>) : null
+          }
         </View>
         <View style={styles.FooterContainer}>
           <CustomImageBackground source={images['image_prize_hint']} resizeMode={'stretch'} style={styles.ClaimableTextContainer}>

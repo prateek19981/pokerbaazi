@@ -61,6 +61,7 @@
       android:resource="@color/colorPrimary"
       tools:replace="android:resource"
       />
+    <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" tools:replace="android:value" />
     <meta-data
       android:name="CLEVERTAP_ACCOUNT_ID"
       android:value="@string/clevertap_account_id"/>

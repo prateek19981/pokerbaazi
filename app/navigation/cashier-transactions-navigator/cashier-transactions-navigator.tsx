@@ -20,7 +20,7 @@ const tabs: TabType[] = [
   { name: 'Commission', transactionType: 'COMMISSION' },
   { name: 'TDS', transactionType: 'TDS' },
   { name: 'Bonus', transactionType: 'BONUS' },
-  { name: 'Rewards', transactionType: 'REWARDS' },
+  // { name: 'Rewards', transactionType: 'REWARDS' },
   { name: 'Tournament Figures', transactionType: 'TOURNEY_WIN_REFUND' },
 ]
 

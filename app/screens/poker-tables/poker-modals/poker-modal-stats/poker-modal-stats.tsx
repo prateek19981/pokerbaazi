@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomText, GenericErrorLottie, PieChart, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { FlatList, getPercent, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -24,6 +24,7 @@ interface PokerModalStatsComponentProps {
   setModalOpen: () => void
   loaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
+  commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
 }
 
 const ITEM_HEIGHT = 40
@@ -101,6 +102,7 @@ const PokerModalStatsComponent = memo(
       loaderRef,
       setModalOpen,
       gameBigBlind,
+      commonModalRef
     } = props
 
     const {
@@ -219,6 +221,21 @@ const PokerModalStatsComponent = memo(
       )
     }
 
+    const onInfoIconPress = () => {
+      if (commonModalRef?.current) {
+        commonModalRef.current.show({
+          message: translate('pokerTable.antiBankingInfo'),
+          header: translate('pokerTable.antiBankingHeader'),
+          secondHeader: translate('pokerTable.unfairPolicyHeader'),
+          secondDescription: translate('pokerTable.unfairPolicyInfo'),
+          footerText: translate('pokerTable.rakeInfo'),
+          buttons: [
+            { label: 'Okay', handler: () => commonModalRef.current?.hide() },
+          ],
+        })
+      }
+    }
+
     return (
       <SwipeModal
         ref={gameStatsModalRef}
@@ -259,9 +276,17 @@ const PokerModalStatsComponent = memo(
               isZoom
                 ? null
                 : (
+                  <View style = {styles.AntiBankingTimeContainer}>
                     <CustomText style={styles.AntiBankingTimeText}>
                       {translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))}
                     </CustomText>
+                    <CustomTouchableOpacity
+                      onPress={onInfoIconPress}
+                      hitSlop={styles.InfoIconContainerHitSlop}
+                    >
+                      <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
+                    </CustomTouchableOpacity>
+                    </View>
                   )
             }
             <View style={[styles.ListHeaderContainer, styles.PV8]}>
@@ -342,6 +367,7 @@ interface PokerModalStatsProps {
 
 export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => {
   const store = useStores()
+  const { commonModal } = props.componentsRef
 
   const [data, setData] = useState({
     loaded: false,
@@ -456,6 +482,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       loaderContainerRef={loaderContainerRef}
       loaderRef={loaderRef}
       setModalOpen={setModalOpen}
+      commonModalRef={commonModal}
     />
   )
 })

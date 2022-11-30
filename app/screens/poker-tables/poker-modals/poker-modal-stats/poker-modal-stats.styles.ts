@@ -79,14 +79,26 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain'
   } as ImageStyle,
 
+  AntiBankingTimeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+    marginHorizontal: 10,
+  } as ViewStyle,
+
   AntiBankingTimeText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 11,
     lineHeight: 12,
-    marginBottom: 6,
-    marginLeft: 10,
   } as TextStyle,
+
+  InfoIconContainerHitSlop: {
+    right: 10,
+    bottom: 10,
+    top: 10
+  },
 
   ListHeaderContainer: {
     backgroundColor: colors.palette.black46,

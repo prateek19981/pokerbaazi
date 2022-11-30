@@ -130,7 +130,7 @@ export const apiErrorConfig = {
     'fallbackMessage': 'oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at __SUPPORT_MAIL__',
   },
   '422120': {
-    'fallbackMessage': 'Relax, You\'ve already submitted your bank account details for KYC approval.',
+    'fallbackMessage': 'Your bank is already verified.',
   },
   '422124': {
     'fallbackMessage': 'Your otp has been expired. Please try again after some time',
@@ -275,54 +275,46 @@ export const apiErrorConfig = {
     "fallbackMessage": 'This milestone can only be claimed once'
   },
   '422301': {
-    'fallbackMessage': 'Oops! Looks like the Government Servers are unresponsive. Please try again in Sometime',
-    'panVerificationUnderReview': 'Oops! Looks like the Government Servers are unresponsive. Please try again in Sometime'
+    'fallbackMessage': 'Your document verification has failed.',
   },
   '422302': {
     'fallbackMessage': 'The Government servers are still unresponsive. We will retry this document from our end.'
   },
   '422303': {
-    'fallbackMessage': 'User from Banned State',
+    'fallbackMessage': 'Your PAN verification has failed.',
   },
   '422304': {
     'fallbackMessage': 'Age is below limit',
   },
   '422305': {
-    'fallbackMessage': 'Name in DL and ocr name in API response not matched',
-  },
-  '422306': {
-    'fallbackMessage': 'Voter number and ocr number from API response not matched',
+    'fallbackMessage': 'Oops! Did you upload a wrong Image? because the image does not match with the Document No. entered.',
   },
   '422307': {
-    'fallbackMessage': 'Approved DL Already exists',
+    'fallbackMessage': 'The Document you are trying to use already exists in our system. Please chat with us for more details',
   },
   '422308': {
     'fallbackMessage': 'Approved Voter Already exists',
   },
   '422309': {
-    'fallbackMessage': 'Oops! Did you upload a wrong Image? because the image does not match with the PAN No. entered',
+    'fallbackMessage': 'Oops! Did you upload a wrong Image? because the image does not match with the PAN No. entered.',
   },
   '422310': {
-    'fallbackMessage': 'The PAN you are trying to use already exists in our system. Please chat with us for more details',
+    'fallbackMessage': 'The PAN you are trying to use already exists in our system. Please chat with us for more details.',
   },
   '422311': {
-    'fallbackMessage': 'Uh Oh! We only allow users above 18 years on our platform. Looks like you are below 18 years of age. ',
+    'fallbackMessage': 'Uh Oh! We only allow users above 18 years on our platform. Looks like you are below 18 years of age.',
   },
   '422312': {
-    'fallbackMessage': 'Your name in Pan Card doesn\'t match with address proof document. Please retry.'
+    'fallbackMessage': 'You have entered a different person\'s document, Kindly ensure all KYC Documents belong to the same person.'
   },
   '422313': {
     'fallbackMessage': 'The Bank servers are still unresponsive. We will retry verification of this document from our end.',
   },
   '422314': {
-    'fallbackMessage': 'You have entered a different person’s document, Kindly ensure all Documents belong to the same person.'
+    'fallbackMessage': 'You have entered a different person\'s bank details, Kindly ensure all details belong to the same person.'
   },
   '422315': {
-    'fallbackMessage': 'Uh Oh! Bank servers are unresponsive at the moment please try again later.',
-    'yourBankVerificationIsFailed': 'Uh Oh! Bank servers are unresponsive at the moment please try again later.'
-  },
-  '422316': {
-    'fallbackMessage': 'Sorry, as per Indian Laws we cannot allow users from $state to play on our platform. Chat with us for more details on this.'
+    'fallbackMessage': 'Uh Oh! Your Bank account details verification has failed.'
   },
   '422317': {
     'fallbackMessage': 'The Aadhar you are trying to use already exists in our system. Please chat with us for more details.'

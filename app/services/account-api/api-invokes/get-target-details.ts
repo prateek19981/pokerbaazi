@@ -48,7 +48,8 @@ export class GetTargetDetails implements BaseApiHandler {
             value: prize.value,
             tournamentName: prize.tournament_name,
             tournamentStartDate: prize.tournament_start_date,
-            refundType: prize.refund_type
+            refundType: prize.refund_type,
+            refundReason: prize.refund_reason
           })
         })
         milestones.push(milestone)
