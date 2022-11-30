@@ -116,7 +116,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       } else if (item.redirectionParams.gameType === 'SIT_AND_GO') {
         navigation.navigate('HomeSitAndGo', item.redirectionParams.extraParams)
       } else if (item.redirectionParams.gameType === 'AOF') {
-        navigation.navigate('HomeAllInOrFold', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
+        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD, ...item.redirectionParams.extraParams })
       }
     }
   } else if (item.redirectionType === 'TOURNAMENT') {

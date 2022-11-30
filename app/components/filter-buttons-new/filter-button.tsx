@@ -58,15 +58,15 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
     }
   })
 
-  const toggleFilter = async (value, animate = true) => {
-    await animateTiming(animatedValue, value, animate && { duration: ANIMATION_DURATION })
+  const toggleFilter = async (value) => {
+    await animateTiming(animatedValue, value, { duration: ANIMATION_DURATION })
   }
 
   useImperativeHandle(ref, () => ({ toggleFilter }))
 
   useEffect(() => {
     if (!totalFilterCount !== !animatedValue.value) {
-      toggleFilter(totalFilterCount ? 1 : 0, true)
+      toggleFilter(totalFilterCount ? 1 : 0)
     }
 
   }, [totalFilterCount])

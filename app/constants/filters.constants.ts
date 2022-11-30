@@ -8,6 +8,14 @@ export const CASH_GAME_FILTERS = [
   { title: '⭐ VIP Games', key: 'vip', enabled: false },
 ]
 
+export const AOF_FILTERS = [
+  { title: 'Texas', key: 'gameTypeTexas', enabled: true },
+  { title: 'PLO', key: 'gameTypePlo', enabled: true },
+  { title: 'Low', key: 'blindsLow', enabled: true },
+  { title: 'Mid', key: 'blindsMid', enabled: true },
+  { title: 'High', key: 'blindsHigh', enabled: true },
+]
+
 export const TOURNEY_FILTERS = [
   { title: 'My Tourneys', key: 'categoryMyTourneys', enabled: true },
   { title: 'Featured', key: 'categoryFeatured', enabled: true },

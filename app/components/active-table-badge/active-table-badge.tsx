@@ -27,7 +27,6 @@ if (Device.isSchool) {
 
 const NormalScreens = [
   'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
-  'HomeAllInOrFold', 'HomeAofGamesItemModal', // AoF Screens
   'HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', // Tournament Screens
   'HomeSitAndGo', // Sit and Go
   FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name, // Freeroll Practice Screens

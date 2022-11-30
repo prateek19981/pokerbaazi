@@ -70,7 +70,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners } = props
 
   const renderItem = useCallback(({ item }) => {
-    if (item.newGameEngine && item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+    if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
     if (Device.isFull) {

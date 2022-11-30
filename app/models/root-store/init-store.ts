@@ -33,7 +33,6 @@ const storesToBackup = [
   'AppConfigStore',
   'HomeTourneysListStore',
   'HomeCashGamesGroupsStore',
-  'HomeAllInOrFoldListStore',
   'HomeSitAndGoListStore',
   'CashierStore',
   'ReferralStore',

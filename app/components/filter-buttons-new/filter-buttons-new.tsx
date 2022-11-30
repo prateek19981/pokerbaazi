@@ -49,12 +49,12 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   const filterValues = filters.map(getFilterPrams)
 
   useEffect(() => {
-    mainButtonRef?.current?.toggleFilter(totalFilterCount ? 1 : 0, false)
+    mainButtonRef?.current?.toggleFilter(totalFilterCount ? 1 : 0)
   }, [])
 
   useEffect(() => {
     filterValues.forEach((el, index) => {
-      childButtonsRef[index]?.toggleFilter(el.value ? 1 : 0, false)
+      childButtonsRef[index]?.toggleFilter(el.value ? 1 : 0)
     })
   }, [])
 
@@ -91,7 +91,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
       trackCustomEventFirebase(eventName, store.AuthStore, { filterName: key, filterValue: !value })
     }
 
-    await childButtonsRef[index]?.toggleFilter(newValue ? 1 : 0, true)
+    await childButtonsRef[index]?.toggleFilter(newValue ? 1 : 0)
 
     if (key === 'gameTypePlo' && gameTexas.value) {
       filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })

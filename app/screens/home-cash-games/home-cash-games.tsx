@@ -20,25 +20,30 @@ import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
-import { LobbyBuyinModal } from './components/lobby-buyin-modal/lobby-buyin-modal'
+import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { LobbyBuyinModal, AOFModalBuyIn } from './components'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
 import { HomeCashGamesFilterModal } from '../home-cash-games-filter-modal/home-cash-games-filter-modal'
-import { AOFModalBuyIn } from '../home-all-in-or-fold/components/aof-buy-in-modal/aof-modal-buy-in'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
   route: any
 }
 
-const customProps = {
+const customPropsCash = {
   title: 'Cash Games',
   dropDownHeight: 100,
   dropDownWidth: 180,
 }
 
-const dropDownData = [
+const customPropsAof = {
+  title: 'All-in or Fold',
+  dropDownHeight: 100,
+  dropDownWidth: 200,
+}
+
+const dropDownDataCash = [
   {
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
@@ -57,6 +62,25 @@ const dropDownData = [
   }
 ]
 
+const dropDownDataAof = [
+  {
+    title: 'Leaderboards',
+    IconName: 'lobby-drawer-leaderboard',
+    navigateTo: 'Leaderboards',
+    navigationParams: {
+      screen: 'Cash',
+      goBackRoute: 'HomeCashGames',
+      goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME },
+    },
+  },
+  {
+    title: 'How to play All-in or Fold',
+    IconName: 'more-about',
+    navigateTo: 'BrowserView',
+    navigationParams: { uri: config.HOW_TO_PLAY_POKER }
+  }
+]
+
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
@@ -65,17 +89,28 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
+  const isAof = gameListType === GAME_LIST_TYPE.All_IN_OR_FOLD
   const applyFilters = parseBool(route?.params?.applyFilters || false)
 
+  let customProps = customPropsCash
+  if (isAof) {
+    customProps = customPropsAof
+  }
+
+  let dropDownData = dropDownDataCash
+  if (isAof) {
+    dropDownData = dropDownDataAof
+  }
+
   const isFlashList = applyFilters && parseBool(route?.params?.flash)
-  const filterDetails = isFlashList ? zoomFilterDetails : cashFilterDetails
-  const filteredList = isFlashList ? zoomGameList : cashGameList
+  const filterDetails = isAof ? aofFilterDetails : (isFlashList ? zoomFilterDetails : cashFilterDetails)
+  const filteredList = isAof ? aofGameList : (isFlashList ? zoomGameList : cashGameList)
 
   const gameSelected = useRef(null)
   const buyInModalRef = useRef(null)
@@ -258,12 +293,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       </Tooltip>
     </View>
   )
-
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         {
-          isCashGames ? (
+          (isCashGames || isAof) ? (
             <>
               <ScreenHeader
                 rightComponent={getRightComponent()}
@@ -272,7 +306,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 onBackButtonPress={onBackButtonPress}
               />
               <FilterButtonsNew
-                filters={CASH_GAME_FILTERS}
+                filters={isAof ? AOF_FILTERS : CASH_GAME_FILTERS}
                 filterDetails={filterDetails}
                 onPress={store.isNewServerFull ? showServerFullDialog : null}
                 onViewAllFiltersPress={onViewAllFiltersPress}
