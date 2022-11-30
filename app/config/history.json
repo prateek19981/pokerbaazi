@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-11-30T08:11:03.095Z",
+    "version": "2.2.507+staging-test.hard",
+    "changes": [
+      "New animations and practice games"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.507.apk"
+  },
+  {
     "time": "2022-11-29T10:22:13.512Z",
     "version": "2.2.506+staging-test.hard",
     "changes": [
