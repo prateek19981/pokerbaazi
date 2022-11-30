@@ -232,7 +232,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
   const gameState = { userSeatId: null, userSeats: [] }
 
-  const seatDataList = params.seatResponseDataList.filter(user => user.caption !== 'Reserved')
+  const seatDataList = params.seatResponseDataList
 
   const currentUser = seatDataList.find((users) => users.userName === sfsLoginDetails.username)
 
@@ -257,46 +257,55 @@ async function processGameSeatInfo(this:RoomHandler, params) {
     )
 
     newUsers.forEach(user => {
-      const shiftSeats = { userSeatId: null, timestamp: 0 }
-      const handStrengthMeterState: any = {}
+      if (user.caption === 'Reserved') {
+        const result = { seatId: null, status: null, timestamp: 0 }
 
-      const joinSeatDetails = getJoinSeatInfo.call(this, user)
-      if (this.parseString(user.userName) === sfsLoginDetails.username) {
-        joinSeatDetails.userSeated = true
+        result.seatId = this.parseInt(user.seatId) - 1
+        result.status = 'reserved'
+        result.timestamp = params.timestamp
+
+        this.fireAnimationEvent('table-player-status', result)
+      } else {
+        const shiftSeats = { userSeatId: null, timestamp: 0 }
+        const handStrengthMeterState: any = {}
+
+        const joinSeatDetails = getJoinSeatInfo.call(this, user)
+        if (this.parseString(user.userName) === sfsLoginDetails.username) {
+          joinSeatDetails.userSeated = true
+        }
+        joinSeatDetails.joinSeat.state = 'waitingForBlinds'
+        // const userNotes = getUserNotes.call(this, response)
+
+        shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
+        shiftSeats.timestamp = params.timestamp
+
+        joinSeatDetails.timestamp = null
+
+        handStrengthMeterState.gameHandId = this.parseInt(this.gameHandId)
+        handStrengthMeterState.timestamp = params.timestamp
+
+        // Data event
+        this.gameState.updateGameState('table-join-seat', joinSeatDetails)
+        // this.gameState.updateGameState('table-update-user-notes', userNotes)
+
+        // Animation events
+        this.fireAnimationEvent('table-player-show', joinSeatDetails)
+
+        if (this.parseString(user.userName) === sfsLoginDetails.username) {
+          const userSeatedState: any = {}
+          const gameState: any = {}
+          gameState.removeChips = true
+
+          userSeatedState.userSeated = true
+          userSeatedState.timestamp = null
+
+          this.gameState.setState(gameState)
+
+          this.fireAnimationEvent('table-user-seated', userSeatedState)
+          this.fireAnimationEvent('table-shift-seats', shiftSeats)
+          this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
+        }
       }
-      joinSeatDetails.joinSeat.state = 'waitingForBlinds'
-      // const userNotes = getUserNotes.call(this, response)
-
-      shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
-      shiftSeats.timestamp = params.timestamp
-
-      joinSeatDetails.timestamp = null
-
-      handStrengthMeterState.gameHandId = this.parseInt(this.gameHandId)
-      handStrengthMeterState.timestamp = params.timestamp
-
-      // Data event
-      this.gameState.updateGameState('table-join-seat', joinSeatDetails)
-      // this.gameState.updateGameState('table-update-user-notes', userNotes)
-
-      // Animation events
-      this.fireAnimationEvent('table-player-show', joinSeatDetails)
-
-      if (this.parseString(user.userName) === sfsLoginDetails.username) {
-        const userSeatedState: any = {}
-        const gameState: any = {}
-        gameState.removeChips = true
-
-        userSeatedState.userSeated = true
-        userSeatedState.timestamp = null
-
-        this.gameState.setState(gameState)
-
-        this.fireAnimationEvent('table-user-seated', userSeatedState)
-        this.fireAnimationEvent('table-shift-seats', shiftSeats)
-        this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
-      }
-
     })
 
   } else if (this.userList.length > seatDataList.length) {
@@ -310,52 +319,62 @@ async function processGameSeatInfo(this:RoomHandler, params) {
     const userSeatedState: any = {}
     const freeSeat = { seatId: null, gameHandId: null, userWasSeated: false, timestamp: 0 }
     leftUsers.forEach((user) => {
-      freeSeat.seatId = this.parseInt(user.seatId)
-      freeSeat.timestamp = params.timestamp
+      if (user.state === 'reserved') {
+        const result = { seatId: null, status: null, timestamp: 0 }
 
-      gameState.seatId = this.parseInt(user.seatId)
-      gameState.timestamp = params.timestamp
+        result.seatId = this.parseInt(user.seatId)
+        result.status = 'none'
+        result.timestamp = params.timestamp
 
-      handStrength.timestamp = params.timestamp
+        this.fireAnimationEvent('table-player-status', result)
+      } else {
+        freeSeat.seatId = this.parseInt(user.seatId)
+        freeSeat.timestamp = params.timestamp
 
-      hideState.timestamp = null
+        gameState.seatId = this.parseInt(user.seatId)
+        gameState.timestamp = params.timestamp
 
-      if (this.parseString(user.username) === sfsLoginDetails.username) {
-        gameState.userInGame = false
-        gameState.userSeated = false
-        gameState.isSitOut = false
-        gameState.isFolded = false
-        gameState.userSeatId = null
-        gameState.removeChips = false
+        handStrength.timestamp = params.timestamp
 
-        // gameState.gamePostBlind = false
-        // gameState.showPostBlindCheckbox = false
+        hideState.timestamp = null
 
-        freeSeat.userWasSeated = true
-        freeSeat.gameHandId = this.parseInt(this.gameHandId)
+        if (this.parseString(user.username) === sfsLoginDetails.username) {
+          gameState.userInGame = false
+          gameState.userSeated = false
+          gameState.isSitOut = false
+          gameState.isFolded = false
+          gameState.userSeatId = null
+          gameState.removeChips = false
 
-        userSeatedState.userSeated = false
-        userSeatedState.timestamp = null
+          // gameState.gamePostBlind = false
+          // gameState.showPostBlindCheckbox = false
 
-        this.fireAnimationEvent('table-user-seated', userSeatedState)
-      }
+          freeSeat.userWasSeated = true
+          freeSeat.gameHandId = this.parseInt(this.gameHandId)
 
-      this.gameState.updateGameState('table-free-seat', gameState)
+          userSeatedState.userSeated = false
+          userSeatedState.timestamp = null
 
-      this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
-      this.fireAnimationEvent('table-player-hide', freeSeat)
-      this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
+          this.fireAnimationEvent('table-user-seated', userSeatedState)
+        }
 
-      if (freeSeat.userWasSeated) {
-        this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
-        this.fireAnimationEvent('table-post-blinds-hide', hideState)
-        this.fireAnimationEvent('table-player-advance-action-hide', hideState)
-        this.fireAnimationEvent('table-player-action-hide', hideState)
-        this.fireAnimationEvent('table-rejoin-hide', hideState)
-        this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
-        this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
-        this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-        this.fireAnimationEvent('table-player-hand-strength-meter-hide', hideState)
+        this.gameState.updateGameState('table-free-seat', gameState)
+
+        this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
+        this.fireAnimationEvent('table-player-hide', freeSeat)
+        this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
+
+        if (freeSeat.userWasSeated) {
+          this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
+          this.fireAnimationEvent('table-post-blinds-hide', hideState)
+          this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+          this.fireAnimationEvent('table-player-action-hide', hideState)
+          this.fireAnimationEvent('table-rejoin-hide', hideState)
+          this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
+          this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+          this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
+          this.fireAnimationEvent('table-player-hand-strength-meter-hide', hideState)
+        }
       }
     })
 
