@@ -85,7 +85,7 @@ export const apiErrorConfig = {
     'fallbackMessage': 'Failed to create order',
   },
   '422073': {
-    'fallbackMessage': 'oh-oh. You\'ve exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later.',
+    'fallbackMessage': 'Your document will be verified manually within 1 working day.'
   },
   '422074': {
     'fallbackMessage': 'oh-oh. Looks like there\'s no user by that name.',
@@ -127,7 +127,7 @@ export const apiErrorConfig = {
     'fallbackMessage': 'Relax, You\'ve already submitted your PAN for KYC approval.',
   },
   '422119': {
-    'fallbackMessage': 'oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at __SUPPORT_MAIL__',
+    'fallbackMessage': 'Account number already exists',
   },
   '422120': {
     'fallbackMessage': 'Your bank is already verified.',
@@ -308,7 +308,7 @@ export const apiErrorConfig = {
     'fallbackMessage': 'You have entered a different person\'s document, Kindly ensure all KYC Documents belong to the same person.'
   },
   '422313': {
-    'fallbackMessage': 'The Bank servers are still unresponsive. We will retry verification of this document from our end.',
+    'fallbackMessage': 'Your Bank account will be verified manually within 1 working day',
   },
   '422314': {
     'fallbackMessage': 'You have entered a different person\'s bank details, Kindly ensure all details belong to the same person.'
