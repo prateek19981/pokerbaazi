@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useCallback } from 'react'
 import { View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, CustomImage } from '@components'
@@ -18,7 +18,7 @@ export const CompletedMilestone = (props: CompletedMilestoneProps) => {
   const { milestoneData = {}, onClaimPress } = props
   const { claimCount = 0, milestoneId = 0, prizes = [], isClaimable = false } = milestoneData
 
-  const handleTargetClaimPress = useRef(() => onClaimPress(milestoneData)).current
+  const handleTargetClaimPress = useCallback(() => onClaimPress(milestoneData), [milestoneData])
 
   return (
     <View style={styles.CompletedContainer}>

@@ -1,4 +1,4 @@
-import React, { memo, useRef } from 'react'
+import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
@@ -43,7 +43,7 @@ const PrizeView = ({ prize, styles, onPress }) => {
   const { type, value, tournamentName, tournamentStartDate, refundType, refundReason } = prize
 
   const isTournament = type === 'tournament'
-  const onPressTournament = useRef(isTournament ? () => onPress(tournamentStartDate, tournamentName, refundType, refundReason, value) : null).current
+  const onPressTournament = useCallback(() => onPress(tournamentStartDate, tournamentName, refundType, refundReason, value), [prize])
 
   return (
     <CustomTouchableOpacity style={styles.PrizeViewContainer} onPress={onPressTournament} disabled={!isTournament}>
