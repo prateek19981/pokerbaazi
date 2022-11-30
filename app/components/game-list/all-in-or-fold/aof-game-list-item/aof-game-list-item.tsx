@@ -64,23 +64,6 @@ const GameTypeBadge = (props: any) => {
   )
 }
 
-const NewGameEngineBadge = (props:any) => {
-  const { styles, coinType } = props
-
-  let coinTypeText = '?'
-  if (coinType === COIN_TYPE.CASH) {
-    coinTypeText = 'C'
-  } else if (coinType === COIN_TYPE.PRACTICE) {
-    coinTypeText = 'P'
-  }
-
-  return (
-    <View style={styles.NewGameEngineBadge}>
-      <CustomText style={[styles.CoinTypeText, coinType === COIN_TYPE.CASH && styles.CoinTypeTextCash, coinType === COIN_TYPE.PRACTICE && styles.CoinTypeTextPractice]}>{coinTypeText}</CustomText>
-    </View>
-  )
-}
-
 const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -141,7 +124,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
         ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
         : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
       }
-      {!Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} | {configId}</CustomText> : null}
+      {!Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null}
       <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
       <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
       <View style={styles.Row}>
@@ -152,7 +135,6 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
         </View>
       </View>
       <GameTypeBadge gameId={gameId} styles={styles} />
-      {!Device.isRelease ? <NewGameEngineBadge styles={styles} coinType={coinType}/> : null}
     </CustomPressable>
   )
 }

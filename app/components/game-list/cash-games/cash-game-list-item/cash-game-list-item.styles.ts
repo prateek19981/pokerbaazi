@@ -35,7 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   GameTypeBadge: {
     minWidth: 64,
-    minHeight: 20,
+    height: 20,
     position: 'absolute',
     top: -10,
     left: 14,
@@ -43,43 +43,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
     elevation: 1000,
   } as ViewStyle,
-
-  NewGameEngineBadge: {
-    width: 20,
-    height: 20,
-    position: 'absolute',
-    top: -10,
-    left: 90,
-    borderRadius: 20,
-    overflow: 'hidden',
-    elevation: 1000,
-    backgroundColor: colors.palette.black00,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  CoinTypeText: {
-    width: 20,
-    height: 20,
-    lineHeight: 19,
-    paddingHorizontal: 6,
-    textAlign: 'center',
-    color: colors.palette.white,
-    backgroundColor: colors.palette.red4E,
-    borderRadius: 20,
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    textTransform: 'uppercase',
-  } as TextStyle,
-
-  CoinTypeTextPractice: {
-    backgroundColor: colors.palette.orange,
-  } as TextStyle,
-
-  CoinTypeTextCash: {
-    backgroundColor: colors.palette.green04,
-  } as TextStyle,
 
   ActiveBadge: {
     minWidth: 120,
@@ -213,17 +176,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     top: -10,
     right: 8,
+    height: 20,
     flexDirection: 'row',
-  } as ViewStyle,
-
-  ZoomBadgeContainer: {
     elevation: 1000,
     paddingHorizontal: 10,
     paddingVertical: 1,
     borderRadius: 3,
     backgroundColor: colors.palette.green2D,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   FlashLogo: {
@@ -231,17 +192,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 22,
   } as ImageStyle,
 
-  RITBlock: {
+  RITBadge: {
+    position: 'absolute',
+    width: 46,
+    height: 20,
+    top: -10,
+    left: 86,
+    elevation: 1000,
+    paddingHorizontal: 10,
+    paddingVertical: 1,
     borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
     backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
     marginRight: 6,
-    paddingVertical: 4,
-    paddingHorizontal: 12,
   } as ViewStyle,
 
   TestLabel: {

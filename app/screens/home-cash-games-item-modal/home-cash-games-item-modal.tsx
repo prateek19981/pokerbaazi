@@ -16,18 +16,21 @@ import { AudioPlayer, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, tr
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
-import { COIN_TYPE, GameVariants, LOBBY_ID } from '@constants'
+import { GameVariants, LOBBY_ID } from '@constants'
 
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { makeStyles } from './home-cash-games-item-modal.styles'
 import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
 import EntryIcon from '../../components/common-assets/tournament-entry-icon.svg'
 
-const arrFilters = [
+const arrFiltersOldGame = [
   // { title: 'Heads Up', key: 'headsUp' },
   { title: '🔥 Turbo Tables', key: 'turbo' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
   { title: 'Hide Full', key: 'hideFullTables' }
+]
+
+const arrFiltersNewGame = [
 ]
 
 const ITEM_HEIGHT = 65
@@ -64,14 +67,16 @@ const GameTagBg = (props:any) => {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId, newGameEngine } = item || {}
+  const { gameId, newGameEngine, isRit } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const itemTables = store.HomeCashGamesTables.filteredList
+  const arrFilters = newGameEngine ? arrFiltersNewGame : arrFiltersOldGame
+
+  const itemTables = newGameEngine ? store.HomeCashGamesTables.filteredListNewGame : store.HomeCashGamesTables.filteredList
   const filters = store.HomeCashGamesTables.filterDetails
   const loading = store.HomeCashGamesTables.isLoading
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
@@ -167,8 +172,21 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getRightComponent = () => (
     <CustomText style={styles.RightComponent}>
-      {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : `No table`}
+      {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : ``}
     </CustomText>
+  )
+
+  const getTitleComponent = () => (
+    <View style={styles.CenterComponent}>
+      <CustomText style={styles.CenterComponentText}>{gameTitle}</CustomText>
+      {
+        (isRit && newGameEngine)
+          ? <View style={styles.RITBadge}>
+              <CustomImage source={images['rit_icon']} height={10} width={27}/>
+            </View>
+          : null
+      }
+    </View>
   )
 
   const getItemLayout = useCallback((data, index) => {
@@ -179,7 +197,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const averageStackValue = item.averageStack
     const currentPlayersCount = item.currentPlayersCount
     const maxPlayersCount = item.maxPlayersCount
-    const isRIT = item.runItTwice
+    const runItTwice = newGameEngine ? isRit : item.runItTwice
     const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
@@ -218,9 +236,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isRIT && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
+              {runItTwice && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
             </View>
-            <CustomText style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</CustomText>
+            <CustomText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
@@ -288,66 +306,69 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const renderContent = () => {
     return (
       <>
-        <View style={styles.FilterButtonContainer}>
-          {arrFilters.map(({ title, key }, index) => {
-            const animatedValue = buttons[index]
+        {arrFilters.length
+          ? <View style={styles.FilterButtonContainer}>
+              {arrFilters.map(({ title, key }, index) => {
+                const animatedValue = buttons[index]
 
-            const titleColor = animatedValue.interpolate({
-              inputRange: [0, 1],
-              outputRange: [String(styles.TableButtonTitle.color), String(styles.ButtonTitleChecked.color)],
-            })
+                const titleColor = animatedValue.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [String(styles.TableButtonTitle.color), String(styles.ButtonTitleChecked.color)],
+                })
 
-            const borderColor = animatedValue.interpolate({
-              inputRange: [0, 1],
-              outputRange: [String(styles.ButtonBorder.borderColor), String(styles.ButtonBorderChecked.borderColor)],
-            })
+                const borderColor = animatedValue.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [String(styles.ButtonBorder.borderColor), String(styles.ButtonBorderChecked.borderColor)],
+                })
 
-            const iconWidth = animatedValue.interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 16],
-            })
+                const iconWidth = animatedValue.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, 16],
+                })
 
-            const iconContainerStyle = {
-              width: iconWidth,
-              opacity: animatedValue,
-              transform: [{ scale: animatedValue }],
-            }
+                const iconContainerStyle = {
+                  width: iconWidth,
+                  opacity: animatedValue,
+                  transform: [{ scale: animatedValue }],
+                }
 
-            const handleFilterButtonPress = () => {
-              const currentValue = filters[key]
+                const handleFilterButtonPress = () => {
+                  const currentValue = filters[key]
 
-              Animated.timing(buttons[index], {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: currentValue ? 0 : 1,
-              }).start(() => {
-                filters.set(key, !currentValue)
-              })
-            }
+                  Animated.timing(buttons[index], {
+                    duration: ANIMATION_DURATION,
+                    useNativeDriver: false,
+                    toValue: currentValue ? 0 : 1,
+                  }).start(() => {
+                    filters.set(key, !currentValue)
+                  })
+                }
 
-            return (
-              <CustomTouchableOpacity
-                key={'button-' + index}
-                style={styles.ButtonContainer}
-                onPress={() => setTimeout(handleFilterButtonPress, 0)}
-              >
-                <Animated.View style={styles.ButtonBackground}>
-                  <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                    <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
-                    <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                      <Icon
-                        name={'header-cross-filled'}
-                        style={styles.TableRoundButton}
-                        color={colors.filterCrossColor}
-                        size={14}
-                      />
+                return (
+                  <CustomTouchableOpacity
+                    key={'button-' + index}
+                    style={styles.ButtonContainer}
+                    onPress={() => setTimeout(handleFilterButtonPress, 0)}
+                  >
+                    <Animated.View style={styles.ButtonBackground}>
+                      <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
+                        <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
+                        <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
+                          <Icon
+                            name={'header-cross-filled'}
+                            style={styles.TableRoundButton}
+                            color={colors.filterCrossColor}
+                            size={14}
+                          />
+                        </Animated.View>
+                      </Animated.View>
                     </Animated.View>
-                  </Animated.View>
-                </Animated.View>
-              </CustomTouchableOpacity>
-            )
-          })}
-        </View>
+                  </CustomTouchableOpacity>
+                )
+              })}
+            </View>
+          : null
+        }
         <View style={styles.FlatListContainer}>{renderFlatListContent()}</View>
       </>
     )
@@ -357,13 +378,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        title={gameTitle}
+        centerComponent={getTitleComponent()}
         containerStyle={styles.HeaderContainer}
         isModal={true}
       />
       <View style={styles.ContentContainer}>
         <View style={styles.ModalWrapper}>
-          <View style={styles.ModalHeaderContainer}>
+          <View style={[styles.ModalHeaderContainer, newGameEngine && styles.ModalHeaderContainerNewGame]}>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['image_games_chip']} height={14} width={14} style={styles.ContentIconSvg}/>

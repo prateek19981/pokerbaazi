@@ -45,6 +45,10 @@ export const HomeCashGamesTablesListModel = types
       return self.list
     },
 
+    get filteredListNewGame() {
+      return self.list
+    },
+
   }))
   .actions(self => ({
     setList: list => {

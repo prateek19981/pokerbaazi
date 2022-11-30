@@ -114,6 +114,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 55,
   } as ViewStyle,
 
+  ModalHeaderContainerNewGame: {
+    marginTop: 10,
+    marginBottom: 10,
+  } as ViewStyle,
+
   GameVariantGradient: {
     position: 'absolute',
     width: 'auto',
@@ -204,6 +209,34 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
   },
+
+  CenterComponent: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
+
+  CenterComponentText: {
+    fontSize: 16,
+    lineHeight: 20,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  RITBadge: {
+    width: 46,
+    height: 20,
+    marginLeft: 8,
+    paddingVertical: 1,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
+  } as ViewStyle,
 
   ItemCenterHeaderContainer: {
     height: 45,

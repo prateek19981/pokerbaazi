@@ -148,7 +148,7 @@ export const HomeCashGamesGroupsListModel = types
       }
       return null
     }),
-    fetchZoomList: flow(function* (listType) {
+    fetchZoomList: flow(function* (listType: GAME_LIST_TYPE) {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
           const lobbyId = []
@@ -170,7 +170,7 @@ export const HomeCashGamesGroupsListModel = types
     })
   }))
   .actions((self) => ({
-    fetch: flow(function* (listType: string) {
+    fetch: flow(function* (listType: GAME_LIST_TYPE) {
       self.isLoading = true
       self.isFailed = false
 

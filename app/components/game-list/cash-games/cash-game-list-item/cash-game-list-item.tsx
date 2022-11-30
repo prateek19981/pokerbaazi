@@ -82,23 +82,6 @@ const GameTypeBadge = (props:any) => {
   )
 }
 
-const NewGameEngineBadge = (props:any) => {
-  const { styles, coinType } = props
-
-  let coinTypeText = '?'
-  if (coinType === COIN_TYPE.CASH) {
-    coinTypeText = 'C'
-  } else if (coinType === COIN_TYPE.PRACTICE) {
-    coinTypeText = 'P'
-  }
-
-  return (
-    <View style={styles.NewGameEngineBadge}>
-      <CustomText style={[styles.CoinTypeText, coinType === COIN_TYPE.CASH && styles.CoinTypeTextCash, coinType === COIN_TYPE.PRACTICE && styles.CoinTypeTextPractice]}>{coinTypeText}</CustomText>
-    </View>
-  )
-}
-
 // const LeaderBoardActiveBadge = (props:any) => {
 //   const { styles } = props
 //   const gradient = [colors.palette.green44A, colors.palette.green2FC]
@@ -129,17 +112,19 @@ const PracticeGameBadge = (props:any) => {
 }
 
 const ZoomBadge = (props:any) => {
-  const { styles, isRit = false } = props
+  const { styles } = props
   return (
     <View style={styles.ZoomBadge}>
-      {isRit &&
-        <View style={styles.RITBlock}>
-          <CustomImage source={images['rit_icon']} height={10} width={27}/>
-        </View>
-      }
-      <View style={styles.ZoomBadgeContainer}>
-        <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
-      </View>
+      <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
+    </View>
+  )
+}
+
+const RITBadge = (props:any) => {
+  const { styles } = props
+  return (
+    <View style={styles.RITBadge}>
+      <CustomImage source={images['rit_icon']} height={10} width={27}/>
     </View>
   )
 }
@@ -230,7 +215,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
-        { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} | {configId}</CustomText> : null }
+        { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
 
         <View style={styles.DetailsContainer}>
 
@@ -244,13 +229,13 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         {/* {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null} */}
 
-        { isZoomGame ? <ZoomBadge isRit={isRit} styles={styles}/> : null}
+        { isZoomGame ? <ZoomBadge styles={styles}/> : null}
+
+        { isRit && newGameEngine ? <RITBadge styles={styles}/> : null}
 
         { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 
         <GameTypeBadge gameId={gameId} styles={styles}/>
-
-        {newGameEngine && !Device.isRelease ? <NewGameEngineBadge styles={styles} coinType={coinType}/> : null}
 
       </CustomPressable>
 
