@@ -50,7 +50,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   }, [])
 
   const textLabelProps = useAnimatedProps(() => {
-    return { text: `0${spinningText.value}`.slice(-2) || `00` } as TextInputProps
+    return { text: `0${spinningText.value}`.slice(-2) } as TextInputProps
   })
 
   const tickerContainerStyle = useAnimatedStyle(() => {
