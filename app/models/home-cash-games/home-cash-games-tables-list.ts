@@ -2,7 +2,6 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { Api } from '@services'
-import { LOBBY_ID } from '@constants'
 
 export const HomeCashGamesTablesListModel = types
   .model('HomeCashGamesTablesListModel')
@@ -70,16 +69,8 @@ export const HomeCashGamesTablesListModel = types
       const response = yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
 
       if (response.success) {
-        const list = response?.list.map((item) => {
-          return {
-            ...item,
-            newGameEngine: false,
-            uniquePlayerId: 0,
-            zoomConfigId: 0,
-          }
-        })
-        self.setList(list)
-        return list
+        self.setList(response.list)
+        return response.list
       }
 
       self.isLoading = false
@@ -89,22 +80,7 @@ export const HomeCashGamesTablesListModel = types
       self.isLoading = true
       try {
         const response = yield Api.getTableList({ lobbyId, configId })
-        const list = response?.msg?.list.map((item) => {
-          const [address] = item.serverAddress.split(';')
-          return {
-            ...item,
-            playersCount: item.joinedUserCount,
-            gameId: item.miniGameTypeId,
-            listType: item.gameType,
-            id: item.roomName + '_' + item.configId,
-            serverAddress: address,
-            newGameEngine: true,
-            maxPlayersCount: item.tableSize,
-            currentPlayersCount: item.joinedUserCount,
-            uniquePlayerId: item.tableId,
-            zoomConfigId: item.configId,
-            roomId: item.roomName,
-          } })
+        const list = response?.msg?.list
         self.setList(list)
         return list
       } catch (e) {
