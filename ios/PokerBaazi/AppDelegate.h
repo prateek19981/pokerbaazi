@@ -9,10 +9,12 @@
 #import <Expo/Expo.h>
 #import <Foundation/Foundation.h>
 #import <UserNotifications/UNUserNotificationCenter.h>
+#import <UserNotifications/UserNotifications.h>
 #import <CleverTap.h>
+#import <CleverTap+InAppNotifications.h>
+
 #import <RNBootSplash.h>
 #import <Firebase.h>
-#import <UserNotifications/UserNotifications.h>
 #import <CodePush/CodePush.h>
 #import <RNBranch/RNBranch.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>

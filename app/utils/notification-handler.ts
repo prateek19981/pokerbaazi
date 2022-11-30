@@ -1,11 +1,11 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 import { AudioPlayer, sounds } from './load-sounds'
 
-export const handleNotification = (remoteMessage, store) => {
+export const handleNotification = async (remoteMessage, store) => {
 
   const { notification, data, messageId, sentTime } = remoteMessage
 
-  if (data?.is_visible_in_app === '1') {
+  if (data?.is_visible_in_app !== '0') {
 
     const notificationSound = data?.wzrk_sound
 
@@ -18,25 +18,30 @@ export const handleNotification = (remoteMessage, store) => {
 
     const redirectionData:any = {}
     try {
-      if (data?.redirectionType) {
-        redirectionData.redirectionType = data.redirectionType
-      }
-
-      const redirectionParams = data.redirectionParams
-      if (redirectionParams) {
-
-        if (typeof redirectionParams === 'string') {
-          redirectionData.redirectionParams = JSON.parse(redirectionParams)
-        } else {
-          redirectionData.redirectionParams = redirectionParams
+      if (data?.wzrk_dl) {
+        redirectionData.redirectionType = 'DEEPLINK'
+        redirectionData.redirectionParams = { redirectionUrl: data?.wzrk_dl }
+      } else {
+        if (data?.redirectionType) {
+          redirectionData.redirectionType = data.redirectionType
         }
 
-        const extraParams = redirectionData.redirectionParams.extraParams
-        if (extraParams) {
-          if (typeof extraParams === 'string') {
-            redirectionData.redirectionParams.extraParams = JSON.parse(extraParams)
+        const redirectionParams = data.redirectionParams
+        if (redirectionParams) {
+
+          if (typeof redirectionParams === 'string') {
+            redirectionData.redirectionParams = JSON.parse(redirectionParams)
           } else {
-            redirectionData.redirectionParams.extraParams = extraParams
+            redirectionData.redirectionParams = redirectionParams
+          }
+
+          const extraParams = redirectionData.redirectionParams.extraParams
+          if (extraParams) {
+            if (typeof extraParams === 'string') {
+              redirectionData.redirectionParams.extraParams = JSON.parse(extraParams)
+            } else {
+              redirectionData.redirectionParams.extraParams = extraParams
+            }
           }
         }
       }
@@ -53,7 +58,7 @@ export const handleNotification = (remoteMessage, store) => {
       store.ToasterStore.showNotification({
         title: notification?.title || data?.nt || 'PokerBaazi',
         description: notification?.body || data.nm || 'New Notification',
-        imageUrl: data?.imageUrl || data?.ico,
+        imageUrl: data?.imageUrl || data?.wzrk_bp || data?.ico,
         data,
         messageId,
         sentTime,

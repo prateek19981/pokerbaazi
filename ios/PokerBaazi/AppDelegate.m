@@ -1,5 +1,4 @@
 #import "AppDelegate.h"
-#import <CleverTap+InAppNotifications.h>
 
 static NSString *const kRNConcurrentRoot = @"concurrentRoot";
 
@@ -78,13 +77,16 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   // Define UNUserNotificationCenter
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
   center.delegate = self;
-  // BranchIO
-  //   [RNBranch useTestInstance];
+
   [[Branch getInstance] setRequestMetadataKey:@"$clevertap_attribution_id" value:[[CleverTap sharedInstance] profileGetCleverTapAttributionIdentifier]];
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   [[CleverTap sharedInstance] suspendInAppNotifications];
   [CleverTap autoIntegrate];
-  [CleverTap setDebugLevel:CleverTapLogDebug];
+  #ifdef DEBUG
+     [CleverTap setDebugLevel:CleverTapLogDebug];
+  #else
+     [CleverTap setDebugLevel:CleverTapLogOff];
+  #endif
   [super application:application didFinishLaunchingWithOptions:launchOptions];
 
   // App splash screen handling.
