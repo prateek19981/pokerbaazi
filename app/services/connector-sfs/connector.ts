@@ -331,7 +331,7 @@ export class RoomHandler extends SfSBaseConnector {
   userSitOut = sitOut.requestMethod
   waitingListRequest = waitingList.requestMethod
   showCardsRequest = showCardsRequest.requestMethod
-  autoPostBBRStateRequest = autoPostBB.requestMethod
+  setWaitForBigBlindState = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
   setRit = runItTwice.requestMethod
   updatePlayerNotes = playerNotes.requestMethod

@@ -1425,7 +1425,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-rejoin-hide') {
         modals.reJoin?.current?.hide()
       } else if (event === 'table-post-blinds-show') {
-        if (gameState?.userSeats.length > 2) {
+        if (table.newGameEngine || gameState?.userSeats.length > 2) {
           modals.postBlinds?.current?.show(params)
         }
       } else if (event === 'table-post-blinds-hide') {
