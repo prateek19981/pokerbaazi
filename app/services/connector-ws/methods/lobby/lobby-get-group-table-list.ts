@@ -31,7 +31,10 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
         smallBlind: this.parseInt(source.smallBlind),
         bigBlind: this.parseInt(source.bigBlind),
         lobbyId: this.parseInt(source.lobbyId),
-        isTurbo: this.parseBool(table.turbo)
+        isTurbo: this.parseBool(table.turbo),
+        newGameEngine: false,
+        uniquePlayerId: 0,
+        zoomConfigId: 0,
       })
     })
   }
