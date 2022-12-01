@@ -1,6 +1,8 @@
 import { AudioPlayer, sounds } from './load-sounds'
 import { deeplinkNavigate } from './deeplink-navigate'
+import { Logger } from '@baazi-games/rn-services-logger'
 
+Logger.logsEnabled = false
 const parseData = (stringData) => {
   if (stringData && typeof stringData === 'string') {
     return JSON.parse(stringData)
@@ -21,13 +23,10 @@ const getRedirectionData = (notificationData) => {
           redirectionData.redirectionType = 'DEEPLINK'
           redirectionData.redirectionParams = { redirectionUrl: data?.wzrk_dl }
         } else {
-          if (data.redirectionType) {
-            redirectionData.redirectionType = data.redirectionType
-
-            redirectionData.redirectionParams = parseData(data.redirectionParams)
-            if (redirectionData.redirectionParams) {
-              redirectionData.redirectionParams.extraParams = parseData(redirectionData.redirectionParams.extraParams)
-            }
+          redirectionData.redirectionType = data.redirectionType
+          redirectionData.redirectionParams = parseData(data.redirectionParams)
+          if (redirectionData.redirectionParams) {
+            redirectionData.redirectionParams.extraParams = parseData(redirectionData.redirectionParams.extraParams)
           }
         }
       }
