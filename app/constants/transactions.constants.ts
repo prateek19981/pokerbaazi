@@ -205,13 +205,13 @@ const TourneyWinRefundConfig = {
     dropDownList: [
       {
         label: 'Satty Ticket',
-        subLabel: 'You already have a ticket to __TOURNAMENT__',
+        subLabel: 'Refund for multiple tickets to __TOURNAMENT__ received through __SOURCE__ ',
         active: true,
         transType: 'satty_refund'
       },
       {
         label: 'Tournament Cancelled',
-        subLabel: 'The __TOURNAMENT__ has been cancelled and your BuyIn amount has been refunded to your poker wallet',
+        subLabel: 'Your ticket to __TOURNAMENT__ through __SOURCE__ was cancelled. ',
         active: true,
         transType: 'cancel_refund'
       },
@@ -220,7 +220,14 @@ const TourneyWinRefundConfig = {
         subLabel: 'Congratulations! You have cashed __TOURNAMENT__',
         active: true,
         transType: 'win'
+      },
+      {
+        label: 'Unused Ticket Refund',
+        subLabel: 'Refund for an unused ticket to __TOURNAMENT__ received through __SOURCE__',
+        active: true,
+        transType: 'unused_refund'
       }
+
     ]
   }
 }

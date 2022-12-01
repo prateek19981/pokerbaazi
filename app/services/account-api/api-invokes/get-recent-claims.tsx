@@ -34,7 +34,9 @@ export class GetRecentClaims implements BaseApiHandler {
             type: prize.type,
             value: prize.value,
             tournamentName: prize.tournament_name,
-            tournamentStartDate: prize.tournament_start_date
+            tournamentStartDate: prize.tournament_start_date,
+            refundType: prize.refund_type,
+            refundReason: prize.refund_reason
           })
         })
       }

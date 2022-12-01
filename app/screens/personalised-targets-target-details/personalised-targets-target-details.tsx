@@ -61,7 +61,7 @@ export const PersonalisedTargetDetails = observer((props: PersonalisedTargetDeta
 
   return (
     <CustomImageBackground source={images.target_details_bg} style={styles.ImageBackground}>
-      <ScreenHeader containerStyle={styles.Header} title={'Target Details'} />
+      <ScreenHeader containerStyle={styles.Header} title={'Mission Details'} />
       {targetDetails ? (
         <>{targetDetails.isExpired ? <PersonalisedTargetExpiredTargetDetails targetId={targetId} /> : <PersonalisedTargetActiveTargetDetails targetId={targetId} />}</>
       ) : <NoTargetDetailsView />}
