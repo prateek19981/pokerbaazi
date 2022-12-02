@@ -185,7 +185,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
               loop={false}
               autoPlay={false}
               resizeMode={'contain'}
-              onAnimationFinish={() => console.log('BlockTiming: Lottie-Finish')}
+              // onAnimationFinish={() => console.log('BlockTiming: Lottie-Finish')}
             />
         </Animated.View>
       </Animated.View>
