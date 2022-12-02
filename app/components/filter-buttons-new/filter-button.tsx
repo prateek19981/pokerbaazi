@@ -1,6 +1,6 @@
 import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
 
-import { AnimationType, CustomAnimatedText, CustomPressable, CustomText } from '@components'
+import { AnimationType, CustomPressable, CustomReanimatedText, CustomText } from '@components'
 import { Icon, useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
@@ -96,7 +96,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
               </Animated.View>
             </>
           ) : null}
-          <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
+          <CustomReanimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomReanimatedText>
           {iconPosition === 'right' ? (
             <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
               <Icon

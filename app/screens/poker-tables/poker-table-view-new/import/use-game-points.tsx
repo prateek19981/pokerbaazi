@@ -106,7 +106,7 @@ export class FloatingPoint extends BasePoint {
   public static create(points: PlayerPoints, tableId: string, layoutType: LayoutType, numberOfPoints: number): FloatingPoint[] {
     return Array(numberOfPoints).fill(0).map(function() {
       const seatId = useSharedValue(0)
-      const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId, points.seatShiftActual, points.seatShiftTarget))
+      const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId.value, points.seatShiftActual, points.seatShiftTarget))
       return new FloatingPoint(points, params, seatId)
     })
   }
