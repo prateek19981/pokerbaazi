@@ -3,12 +3,12 @@ import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CircularProgress, CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
-import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS } from '@utils'
+import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 
-import { GameVariants, LOBBY_ID } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 import { Logger, Sentry } from '@services'
 
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
@@ -28,7 +28,7 @@ enum BUY_IN_MESSAGE_CODE {
 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide } = props
+    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, listType, onModalHide } = props
     const navigation = useNavigation()
     const store = useStores()
 
@@ -222,10 +222,23 @@ const PokerModalBuyInComponent = memo(
 
     const onPressBuyIn = async () => {
       validateBuyInAmount()
+      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+        gameType: GameVariants[gameId],
+        listType,
+        bigBlind: gameBigBlind,
+        buyinAmount: buyInData.sliderContent,
+      })
       await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
     }
 
     const onPressAddCash = async () => {
+      trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+        clicked_item_text: 'ADD CASH',
+        clicked_item_section: 'BuyIn Popup-Insufficient funds available',
+        gameType: GameVariants[gameId],
+        listType,
+        bigBlind: gameBigBlind,
+      })
       if (Device.isFull) {
         resetTimer()
         buyChips()
@@ -236,6 +249,13 @@ const PokerModalBuyInComponent = memo(
 
     const onPressAddCashError = async () => {
       hide()
+      trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+        clicked_item_text: 'ADD CASH',
+        clicked_item_section: 'BuyIn Popup',
+        gameType: GameVariants[gameId],
+        listType,
+        bigBlind: gameBigBlind,
+      })
       if (Device.isFull) {
         buyChips()
       } else {
@@ -437,6 +457,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     gameSmallBlind: null,
     gameId: null,
     reservedSeatId: null,
+    listType: null
   })
 
   const resetTimer = useRef(() => {
@@ -593,8 +614,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       StatusBar.setHidden(false)
       currGameState.current = gameState
 
-      const { gameBigBlind, gameSmallBlind, gameId } = gameState
-      setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
+      const { gameBigBlind, gameSmallBlind, gameId, isCashGame, isZoomGame, isPracticeGame, isPrivateTable } = gameState
+      const listType = isCashGame ? GAME_LIST_TYPE.CASH_GAME : isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : ''
+      setData({ ...data, gameBigBlind, gameSmallBlind, gameId, listType })
 
       buyInModalRef.current?.setIsLoading(true)
       buyInModalRef.current?.show()
@@ -660,6 +682,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       gameSmallBlind={data.gameSmallBlind}
       gameId={data.gameId}
       onModalHide={hide}
+      listType={data.listType}
     />
   )
 })

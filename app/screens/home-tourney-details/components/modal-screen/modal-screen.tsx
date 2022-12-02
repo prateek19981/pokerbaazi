@@ -13,7 +13,7 @@ import {
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
-import { TourneyType } from '@constants'
+import { GameVariants, LOBBY_TYPE, TourneyType } from '@constants'
 
 import { makeStyles } from './modal-screen.styles'
 
@@ -90,7 +90,9 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
         tournamentId: tourney.tourneyId,
         tournamentName: tourney.tourneyName,
         ticketAvailable,
-        buyIn
+        buyIn,
+        gameType: GameVariants[tourney.gameId],
+        listType: LOBBY_TYPE[tourney.lobbyId]
       },
     )
     const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)

@@ -8,6 +8,7 @@ export interface ZoomModalBuyInComponentProps {
   onModalHide: (handleModal?:boolean) => void
   onPress: (buyInAmount) => void
   buyInData: any
+  tableId: number
   handleBuyInData: any
   modalLoaderRef: MutableRefObject<ActivityIndicator>
   modalLoaderContainerRef: MutableRefObject<View>

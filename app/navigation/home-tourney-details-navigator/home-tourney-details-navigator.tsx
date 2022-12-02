@@ -4,8 +4,9 @@ import { Details, Entries, Prize, Tables } from '../../screens/home-tourney-deta
 import { makeStyles } from './home-tourney-details-navigator.styles'
 import { useTheme } from '@theme'
 import { CustomImage } from '@components'
-import { images } from '@utils'
+import { images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { TourneyType } from '@constants'
+import { useStores } from '@models'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -29,6 +30,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
   const renderIcon = source => <CustomImage source={source} style={styles.LargeIcon} />
 
@@ -48,7 +50,18 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
       }}
     >
       {tabs.map(({ icon, name, component: Screen }) => (
-        <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
+        <Tab.Screen
+          key={name}
+          name={name}
+          options={{ tabBarIcon: () => renderIcon(icon) }}
+          listeners={{
+            tabPress: e => {
+              trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
+                tabName: name
+              })
+            }
+          }}
+        >
           {props => <Screen {...props} tourney={tourney} />}
         </Tab.Screen>
       ))}

@@ -3,11 +3,11 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, Logger, images } from '@utils'
+import { convertNumberToCommasKLC, Device, Logger, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { GameVariants } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, GAME_TYPE } from '@constants'
 import { useStores } from '@models'
 
 import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
@@ -15,7 +15,7 @@ import { makeStyles } from './zoom-modal-buy-in.styles'
 
 const ZoomModalBuyInComponent = memo(
   forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, tableId } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -139,6 +139,13 @@ const ZoomModalBuyInComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount(false)
+      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+        gameType: GameVariants[gameId],
+        listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+        bigBlind,
+        buyinAmount: buyInData.sliderContent,
+        screenName: `Table-${tableId}`
+      })
       onPress?.(parseInt(buyInData.sliderContent))
       // setBuyInInput(buyInData.maxBuyIn)
       // sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -149,6 +156,14 @@ const ZoomModalBuyInComponent = memo(
       if (Device.isFree) {
         store.CashierStore.claimPracticeChips()
       } else {
+        trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+          clicked_item_text: 'ADD CASH',
+          clicked_item_section: 'BuyIn Popup',
+          gameType: GameVariants[gameId],
+          listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+          bigBlind,
+          screenName: `Table-${tableId}`
+        })
         closeModal()
         navigation.navigate('CashierAddCash')
       }
@@ -479,6 +494,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
       loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
       handleBuyInData={handleBuyInData}
+      tableId={data.tableId}
     />
   )
 })

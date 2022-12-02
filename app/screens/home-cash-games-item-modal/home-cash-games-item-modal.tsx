@@ -67,7 +67,7 @@ const GameTagBg = (props:any) => {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId } = item || {}
+  const { gameId, listType } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -103,6 +103,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           straddle: item.straddle,
           isPrivate: item.isPrivate,
           isAnonymous: item.isAnonymous,
+          gameType: GameVariants[item.gameType],
+          listType,
+          screenName: 'HomeCashGamesItemModal'
         },
       )
     }

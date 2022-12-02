@@ -6,7 +6,7 @@ import { Icon, useTheme } from '@theme'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { GAME_LIST_TYPE } from '@constants'
+import { GameVariants, GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
 
 import { TourneyListItem } from '../tourney-list-item'
@@ -165,7 +165,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         tournamentId: tourney.tourneyId,
         isMultiDay: tourney.isMultiDay,
         isBountyTournament: tourney.bountyTournament,
-        isWinTheButtonTournament: tourney.winTheButtons
+        isWinTheButtonTournament: tourney.winTheButtons,
+        listType,
+        gameType: GameVariants[tourney.gameId]
       },
     )
     if (tabFocusedRef.current) {
@@ -177,6 +179,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           gameType: tourney.gameType,
           serverUrl: tourney.serverUrl,
           tourneyName: tourney.tourneyName,
+          listType
         },
       })
     }
