@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-12-02T14:04:26.574Z",
+    "version": "2.2.522+staging-prod.hard",
+    "changes": [
+      "Crash Fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.522.apk"
+  },
+  {
     "time": "2022-12-02T08:41:50.054Z",
     "version": "2.2.521+staging-prod.hard",
     "changes": [
