@@ -223,6 +223,7 @@ const PokerModalBuyInComponent = memo(
     const onPressBuyIn = async () => {
       validateBuyInAmount()
       trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+        screenName: store.NavigationState.currentRouteName || "",
         gameType: GameVariants[gameId],
         listType,
         bigBlind: gameBigBlind,
@@ -238,6 +239,7 @@ const PokerModalBuyInComponent = memo(
         gameType: GameVariants[gameId],
         listType,
         bigBlind: gameBigBlind,
+        screenName: store.NavigationState.currentRouteName || "",
       })
       if (Device.isFull) {
         resetTimer()
@@ -255,6 +257,7 @@ const PokerModalBuyInComponent = memo(
         gameType: GameVariants[gameId],
         listType,
         bigBlind: gameBigBlind,
+        screenName: store.NavigationState.currentRouteName || "",
       })
       if (Device.isFull) {
         buyChips()

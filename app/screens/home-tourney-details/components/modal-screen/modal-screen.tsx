@@ -92,7 +92,9 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
         ticketAvailable,
         buyIn,
         gameType: GameVariants[tourney.gameId],
-        listType: LOBBY_TYPE[tourney.lobbyId]
+        listType: LOBBY_TYPE[tourney.lobbyId],
+        screenName: store.NavigationState.currentRouteName || "",
+        is_late_reg: tourney.status === 4
       },
     )
     const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)

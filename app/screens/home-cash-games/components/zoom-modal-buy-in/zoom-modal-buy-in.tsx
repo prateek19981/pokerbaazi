@@ -144,7 +144,7 @@ const ZoomModalBuyInComponent = memo(
         listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
         bigBlind,
         buyinAmount: buyInData.sliderContent,
-        screenName: `Table-${tableId}`
+        screenName: store.NavigationState.currentRouteName || "",
       })
       onPress?.(parseInt(buyInData.sliderContent))
       // setBuyInInput(buyInData.maxBuyIn)
@@ -161,8 +161,8 @@ const ZoomModalBuyInComponent = memo(
           clicked_item_section: 'BuyIn Popup',
           gameType: GameVariants[gameId],
           listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
-          bigBlind,
-          screenName: `Table-${tableId}`
+          screenName: store.NavigationState.currentRouteName || "",
+          bigBlind
         })
         closeModal()
         navigation.navigate('CashierAddCash')

@@ -148,6 +148,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.isTourney) {
         trackCustomEventFirebase(TRACK_EVENTS.SEAT_SELECTED, store.AuthStore, {
+          screenName: store.NavigationState.currentRouteName || "",
           bigBlind: gameState.gameBigBlind
         })
         modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)

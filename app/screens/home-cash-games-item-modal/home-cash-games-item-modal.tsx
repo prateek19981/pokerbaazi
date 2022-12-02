@@ -105,7 +105,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           isAnonymous: item.isAnonymous,
           gameType: GameVariants[item.gameType],
           listType,
-          screenName: 'HomeCashGamesItemModal'
+          screenName: store.NavigationState.currentRouteName || ""
         },
       )
     }

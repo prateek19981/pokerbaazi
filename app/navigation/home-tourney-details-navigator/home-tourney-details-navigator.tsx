@@ -57,6 +57,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
           listeners={{
             tabPress: e => {
               trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
+                screenName: store.NavigationState.currentRouteName || "",
                 tabName: name
               })
             }
