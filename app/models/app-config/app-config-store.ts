@@ -104,6 +104,16 @@ const appStaticActions = self => ({
   }
 })
 
+const appStaticViews = (self) => ({
+  get userSegmentKey() {
+    if (typeof self.userCurrentSegment?.segmentKey === 'string') {
+      return self.userCurrentSegment.segmentKey
+    } else {
+      return ""
+    }
+  }
+})
+
 export const AppConfigData = {
   tournamentList: [],
   sitAndGoList: [],
@@ -180,6 +190,7 @@ export const AppConfigModel = types
     userCurrentSegment: types.maybe(types.frozen({ segmentKey: DEFAULT_SEGMENT_KEY }))
   })
   .actions(appStaticActions)
+  .views(appStaticViews)
   .volatile(() => ({
     displaySegments: [],
   }))

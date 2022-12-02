@@ -220,7 +220,7 @@ const staticConfigActions = (self) => ({
     if (Device.isFull) {
       const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
       const response = yield CleverTap.getCTUserSegment()
-      const cleverTapUserSegment = response || self.rootStore.AppConfigStore.userCurrentSegment
+      const cleverTapUserSegment = response || self.rootStore.AppConfigStore.userSegmentKey
       const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment
       Logger.info(JSON.stringify({
         localUserSegment,
