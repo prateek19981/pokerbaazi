@@ -66,6 +66,61 @@ function getJoinSeatInfo(this: RoomHandler, user) {
   return result
 }
 
+function showSeatStatus(this:RoomHandler, list, params) {
+  list.forEach(user => {
+    if (user.caption === 'Reserved') {
+      const result = { seatId: null, status: null, timestamp: 0 }
+
+      result.seatId = this.parseInt(user.seatId) - 1
+      result.status = 'reserved'
+      result.timestamp = params.timestamp
+
+      this.fireAnimationEvent('table-player-status', result)
+    } else {
+      const shiftSeats = { userSeatId: null, timestamp: 0 }
+      const handStrengthMeterState: any = {}
+
+      const joinSeatDetails = getJoinSeatInfo.call(this, user)
+      if (this.parseString(user.userName) === sfsLoginDetails.username) {
+        joinSeatDetails.userSeated = true
+      }
+      joinSeatDetails.joinSeat.state = 'waitingForBlinds'
+      // const userNotes = getUserNotes.call(this, response)
+
+      shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
+      shiftSeats.timestamp = params.timestamp
+
+      joinSeatDetails.timestamp = null
+
+      handStrengthMeterState.gameHandId = this.parseInt(this.gameHandId)
+      handStrengthMeterState.timestamp = params.timestamp
+
+      // Data event
+      this.gameState.updateGameState('table-join-seat', joinSeatDetails)
+      // this.gameState.updateGameState('table-update-user-notes', userNotes)
+
+      // Animation events
+      this.fireAnimationEvent('table-player-show', joinSeatDetails)
+
+      if (this.parseString(user.userName) === sfsLoginDetails.username) {
+        const userSeatedState: any = {}
+        const gameState: any = {}
+        gameState.removeChips = true
+
+        userSeatedState.userSeated = true
+        userSeatedState.timestamp = null
+
+        this.gameState.setState(gameState)
+
+        this.fireAnimationEvent('table-user-seated', userSeatedState)
+        this.fireAnimationEvent('table-shift-seats', shiftSeats)
+        this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
+      }
+    }
+  })
+
+}
+
 async function processZoomSeatsInfo(this:RoomHandler, params) {
   const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null }
   const findingOpponents = { timestamp: null }
@@ -236,7 +291,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
   const currentUser = seatDataList.find((users) => users.userName === sfsLoginDetails.username)
 
-  const hideState: any = { }
+  const hideState: any = {}
 
   const reJoinState = {
     isAutoSitout: false,
@@ -253,61 +308,8 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
   if (this.userList.length < seatDataList.length) {
     const newUsers = seatDataList.filter(
-      ({ userName: id1 }) => !this.userList.some(({ username: id2 }) => id2 === id1),
-    )
-
-    newUsers.forEach(user => {
-      if (user.caption === 'Reserved') {
-        const result = { seatId: null, status: null, timestamp: 0 }
-
-        result.seatId = this.parseInt(user.seatId) - 1
-        result.status = 'reserved'
-        result.timestamp = params.timestamp
-
-        this.fireAnimationEvent('table-player-status', result)
-      } else {
-        const shiftSeats = { userSeatId: null, timestamp: 0 }
-        const handStrengthMeterState: any = {}
-
-        const joinSeatDetails = getJoinSeatInfo.call(this, user)
-        if (this.parseString(user.userName) === sfsLoginDetails.username) {
-          joinSeatDetails.userSeated = true
-        }
-        joinSeatDetails.joinSeat.state = 'waitingForBlinds'
-        // const userNotes = getUserNotes.call(this, response)
-
-        shiftSeats.userSeatId = joinSeatDetails.joinSeat.seatId
-        shiftSeats.timestamp = params.timestamp
-
-        joinSeatDetails.timestamp = null
-
-        handStrengthMeterState.gameHandId = this.parseInt(this.gameHandId)
-        handStrengthMeterState.timestamp = params.timestamp
-
-        // Data event
-        this.gameState.updateGameState('table-join-seat', joinSeatDetails)
-        // this.gameState.updateGameState('table-update-user-notes', userNotes)
-
-        // Animation events
-        this.fireAnimationEvent('table-player-show', joinSeatDetails)
-
-        if (this.parseString(user.userName) === sfsLoginDetails.username) {
-          const userSeatedState: any = {}
-          const gameState: any = {}
-          gameState.removeChips = true
-
-          userSeatedState.userSeated = true
-          userSeatedState.timestamp = null
-
-          this.gameState.setState(gameState)
-
-          this.fireAnimationEvent('table-user-seated', userSeatedState)
-          this.fireAnimationEvent('table-shift-seats', shiftSeats)
-          this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
-        }
-      }
-    })
-
+      ({ userName: id1 }) => !this.userList.some(({ username: id2 }) => id2 === id1))
+    showSeatStatus.call(this, newUsers, params)
   } else if (this.userList.length > seatDataList.length) {
     const leftUsers = this.userList.filter(
       ({ username: id1 }) => !seatDataList.some(({ userName: id2 }) => id2 === id1),
@@ -346,9 +348,6 @@ async function processGameSeatInfo(this:RoomHandler, params) {
           gameState.userSeatId = null
           gameState.removeChips = false
 
-          // gameState.gamePostBlind = false
-          // gameState.showPostBlindCheckbox = false
-
           freeSeat.userWasSeated = true
           freeSeat.gameHandId = this.parseInt(this.gameHandId)
 
@@ -377,7 +376,16 @@ async function processGameSeatInfo(this:RoomHandler, params) {
         }
       }
     })
-
+  } else {
+    const getReservedPlayers = this.userList.filter(user => user.state === 'reserved')
+    if (getReservedPlayers.length) {
+      const updatedUsers = []
+      getReservedPlayers.forEach(user => {
+        const updatedUser = seatDataList.find(_user => _user.userName === user.username && _user.caption !== 'Reserved')
+        if (updatedUser) updatedUsers.push(updatedUser)
+      })
+      if (updatedUsers.length) showSeatStatus.call(this, updatedUsers, params)
+    }
   }
 
   seatDataList.forEach((user) => {
