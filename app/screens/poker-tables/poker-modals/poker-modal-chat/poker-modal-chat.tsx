@@ -5,11 +5,12 @@ import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
 import {
+  AnimationType,
   CustomGradient,
   CustomImage,
+  CustomPressable,
   CustomText,
   CustomTextInput,
-  CustomTouchableOpacity,
   GenericErrorLottie,
   IconAvatar,
   ReanimatedFastImage,
@@ -36,9 +37,10 @@ const CHAT_OPTION_ITEM_HEIGHT = 50
 const CancelButton = props => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
-      <CustomTouchableOpacity onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
+      <CustomPressable
+        animationType={AnimationType.OPACITY} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
         <CustomText style={styles.ChatPhrasesFooterText}>Cancel</CustomText>
-      </CustomTouchableOpacity>
+      </CustomPressable>
     </View>
   )
 }
@@ -274,7 +276,8 @@ const PokerModalChatComponent = memo(
 
     const chatPhrasesItems = ({ item, index }) => {
       return (
-        <CustomTouchableOpacity
+        <CustomPressable
+          animationType={AnimationType.OPACITY}
           style={[
             styles.ChatPhrasesContainer,
             index === chatPhrasesFromConfig.length - 1 && styles.ChatOptionsBottomRadius,
@@ -284,7 +287,7 @@ const PokerModalChatComponent = memo(
         >
           <CustomText style={[styles.ChatPhrasesText, styles.ChatPhrasesTextWidth, styles.TextAlign]}>{item}</CustomText>
           <CustomImage resizeMode="contain" source={images['image_send']} style={styles.SendChatLogo} />
-        </CustomTouchableOpacity>
+        </CustomPressable>
       )
     }
 
@@ -329,7 +332,8 @@ const PokerModalChatComponent = memo(
 
     const chatOptions = ({ item, index }) => {
       return (
-        <CustomTouchableOpacity
+        <CustomPressable
+          animationType={AnimationType.OPACITY}
           style={[
             styles.ChatPhrasesContainer,
             index === 2 && styles.ChatOptionsBottomRadius,
@@ -349,12 +353,13 @@ const PokerModalChatComponent = memo(
             }
             source={images['image_checkbox']}
           />
-        </CustomTouchableOpacity>
+        </CustomPressable>
       )
     }
 
     const renderUsers = useRef(({ item, index }) => (
-      <CustomTouchableOpacity
+      <CustomPressable
+        animationType={AnimationType.OPACITY}
         style={[
           styles.ChatPhrasesContainer,
           styles.UserListContainer,
@@ -372,7 +377,7 @@ const PokerModalChatComponent = memo(
       >
         <IconAvatar icon={getAvatarIcon(item.avatarId, store)} style={styles.UserListAvatarStyle} />
         <CustomText style={[styles.ChatPhrasesText, styles.UserNameText]}>{item.username}</CustomText>
-      </CustomTouchableOpacity>
+      </CustomPressable>
     )).current
 
     const onReplyToMessage = (username, message, msgType, fromOption = false) => {
@@ -619,25 +624,28 @@ const PokerModalChatComponent = memo(
                   underlineColorAndroid={null}
                   editable={false}
                 />
-                <CustomTouchableOpacity onPress={closeReplyBox} hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}>
+                <CustomPressable
+                  animationType={AnimationType.OPACITY} onPress={closeReplyBox} hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}>
                   <Icon name={'header-cross'} size={10} color={colors.palette.greyC9} />
-                </CustomTouchableOpacity>
+                </CustomPressable>
               </View>
               <CustomTextInput ref={messageRef} style={styles.ReplyMessageText} underlineColorAndroid={null} editable={false} />
             </View>
           </View>
           <View style={styles.ChatActionContainer}>
             <View ref={msgOptionRef} style={styles.MessageOptionContainer}>
-              <CustomTouchableOpacity style={styles.MessageOptionBlock} onPress={onClickReplyOption}>
+              <CustomPressable
+                animationType={AnimationType.OPACITY} style={styles.MessageOptionBlock} onPress={onClickReplyOption}>
                 <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon} />
                 <CustomText style={styles.MessageOptionText}>Reply</CustomText>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity ref={copyRef} style={[styles.MessageOptionBlock, styles.CopyOption]} onPress={onClickCopyOption}>
+              </CustomPressable>
+              <CustomPressable
+                animationType={AnimationType.OPACITY} ref={copyRef} style={[styles.MessageOptionBlock, styles.CopyOption]} onPress={onClickCopyOption}>
                 <CustomImage source={images['image_clipboard']} style={styles.MessageOptionIcon} />
                 <CustomText style={styles.MessageOptionText}>Copy</CustomText>
-              </CustomTouchableOpacity>
+              </CustomPressable>
             </View>
-            <Animated.View style={[styles.InputContainer, inputContainerStyle]} ref={inputContainerRef}>
+             <Animated.View style={[styles.InputContainer, inputContainerStyle]} ref={inputContainerRef}>
               <CustomGradient
                 colors={[colors.palette.grey2B, colors.palette.grey45]}
                 useAngle={true}
@@ -646,9 +654,10 @@ const PokerModalChatComponent = memo(
                 style={styles.InputContainerGradient}
               >
                 <View style={styles.AudioContainer} ref={audioContainerRef}>
-                  <CustomTouchableOpacity onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
+                  <CustomPressable
+                    animationType={AnimationType.OPACITY} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
                     <CustomImage source={images['image_bin']} style={styles.BinImage} />
-                  </CustomTouchableOpacity>
+                  </CustomPressable>
                   <RecordingAnimation ref={recordingAnimationRef} />
                   <CustomTextInput
                     ref={audioTimerRef}
@@ -658,23 +667,25 @@ const PokerModalChatComponent = memo(
                     defaultValue={'00:00'}
                   />
                   <View ref={sendAudioRef} style={styles.SendAudioImage}>
-                    <CustomTouchableOpacity onPress={onSendAudio}>
+                    <CustomPressable
+                      animationType={AnimationType.OPACITY} onPress={onSendAudio}>
                       <CustomImage
                         source={images['image_send_button']}
                         style={styles.SendButton}
                         resizeMode="contain"
                       />
-                    </CustomTouchableOpacity>
+                    </CustomPressable>
                   </View>
                 </View>
                 <View style={styles.RowCentred} ref={textContainerRef}>
-                  <CustomTouchableOpacity
+                  <CustomPressable
+                    animationType={AnimationType.OPACITY}
                     style={styles.TagUserContainer}
                     onPress={openUserList}
                     disabled={users.length === 0}
                   >
                     <CustomText style={styles.TagText}>@</CustomText>
-                  </CustomTouchableOpacity>
+                  </CustomPressable>
                   <CustomTextInput
                     ref={chatInputRef}
                     onFocus={closeSheet}
@@ -688,7 +699,8 @@ const PokerModalChatComponent = memo(
                   />
                   <View style={styles.SendMsgIconContainer}>
                     {!table?.newGameEngine && (
-                      <CustomTouchableOpacity
+                      <CustomPressable
+                        animationType={AnimationType.OPACITY}
                         style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]}
                         onPress={checkPermissionAudio}
                       >
@@ -697,36 +709,37 @@ const PokerModalChatComponent = memo(
                           style={[styles.StartRecordButton, audioButtonStyle]}
                           resizeMode="contain"
                         />
-                      </CustomTouchableOpacity>
+                      </CustomPressable>
                     )}
-                    <CustomTouchableOpacity style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
+                    <CustomPressable
+                      animationType={AnimationType.OPACITY} style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
                       <ReanimatedFastImage
                         source={images['image_send_button']}
                         style={[styles.SendButton, sendButtonImageStyle]}
                         resizeMode="contain"
                       />
-                    </CustomTouchableOpacity>
+                    </CustomPressable>
                   </View>
                 </View>
               </CustomGradient>
-            </Animated.View>
-            <Animated.View style={[styles.Row, rowStyle]}>
-              <Icon
-                onPress={toggleActionSheet}
-                style={styles.ChatActionIcon}
-                name={'table-chat'}
-                key={'table-chat'}
-                size={26}
-                color={colors.palette.grey}
-              />
-              <Icon
-                name={'table-chat-more'}
-                onPress={toggleOptionSheet}
-                style={styles.ChatActionIcon}
-                size={26}
-                color={colors.palette.grey}
-              />
-            </Animated.View>
+             </Animated.View>
+          <Animated.View style={[styles.Row, rowStyle]}>
+            <Icon
+              onPress={toggleActionSheet}
+              style={styles.ChatActionIcon}
+              name={'table-chat'}
+              key={'table-chat'}
+              size={26}
+              color={colors.palette.grey}
+            />
+            <Icon
+              name={'table-chat-more'}
+              onPress={toggleOptionSheet}
+              style={styles.ChatActionIcon}
+              size={26}
+              color={colors.palette.grey}
+            />
+          </Animated.View>
           </View>
         </View>
         <View ref={chatBlockSection} style={styles.ChatBlock}>
@@ -830,7 +843,7 @@ const PokerModalChatComponent = memo(
             keyboardVerticalOffset={15}
             enabled={!(Device.isAndroid && [28, 29].includes(Number(Platform.Version))) }
           >
-            {chatContent()}
+           {chatContent()}
           </KeyboardAvoidingView>
         </View>
       </SwipeModal>
