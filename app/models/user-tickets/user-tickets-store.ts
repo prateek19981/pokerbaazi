@@ -100,7 +100,7 @@ export const UserTicketsModel = types
         self.isLoadingPersonalisedTargetTickets = true
         const params = [
           { key: 'type', value: type },
-          { key: 'source', value: source },
+          { key: 'ticket_source', value: source },
           { key: 'sub_type', value: 'app' },
           { key: 'limit', value: RECORD_LIMIT },
           { key: 'offset', value: pageNum }

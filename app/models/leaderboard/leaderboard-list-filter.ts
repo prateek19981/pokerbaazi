@@ -58,7 +58,8 @@ export const LeaderboardListFilterModel = types
       blindsLow: false,
       blindsMid: false,
       blindsHigh: false,
-      promotionType: ''
+      promotionType: '',
+      activeIndex: 0,
     }
   }))
   .views(self => ({
@@ -94,8 +95,7 @@ export const LeaderboardListFilterModel = types
   }))
   .views(self => ({
     filter: (data:any = []) => {
-      const promotion = data.find(promotion => promotion.promotionType === self.filterData.promotionType)
-
+      const promotion = data[self.filterData.activeIndex]
       if (promotion?.leaderboardGroup?.length) {
         return promotion.leaderboardGroup.filter(item => {
           let isAllowed = true
@@ -119,9 +119,9 @@ export const LeaderboardListFilterModel = types
       self.filterData = updatedFilterData
     },
 
-    updatePromotionType: (promotionType) => {
-      if (self.filterData.promotionType !== promotionType) {
-        self.filterData = { ...self.filterData, promotionType }
+    updateSelectedPromotion: (activeIndex, promotionType) => {
+      if (self.filterData.activeIndex !== activeIndex) {
+        self.filterData = { ...self.filterData, promotionType, activeIndex }
       }
     },
 
@@ -134,6 +134,7 @@ export const LeaderboardListFilterModel = types
         blindsMid: false,
         blindsHigh: false,
         promotionType: '',
+        activeIndex: 0,
       }
     }
   }))

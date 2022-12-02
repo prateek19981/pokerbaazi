@@ -24,6 +24,7 @@
 # react-native-svg
 -keep public class com.horcrux.svg.** {*;}
 
+-keep class com.google.android.gms.** { *; }
 -keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {
   com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context);
 }
@@ -37,3 +38,12 @@
 # react-native-reanimated
 -keep class com.swmansion.reanimated.** { *; }
 -keep class com.facebook.react.turbomodule.** { *; }
+
+# Branch - Support for Huawei devices without Google Mobile Services
+-keep class com.huawei.hms.ads.** { *; }
+-keep interface com.huawei.hms.ads.** { *; }
+
+# Branch - Facebook SDK to support deep linking through Facebook ads
+-keep class com.facebook.applinks.** { *; }
+-keepclassmembers class com.facebook.applinks.** { *; }
+-keep class com.facebook.FacebookSdk { *; }

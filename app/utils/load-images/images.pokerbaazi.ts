@@ -630,5 +630,6 @@ export const images = {
   'image_claimed_milestone_icon': getSource(require('../../screens/personalised-targets-target-details/assets/completed-icon.webp')),
   'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/blackout.png')),
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/player.png')),
-  'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-timing/assets/time-frame.png'))
+  'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-timing/assets/time-frame.png')),
+  'image_prize_hint': getSource(require('../../screens/personalised-targets-target-details/assets/claim-hint.webp'))
 }

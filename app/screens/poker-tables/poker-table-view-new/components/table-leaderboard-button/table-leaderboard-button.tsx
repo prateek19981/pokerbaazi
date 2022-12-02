@@ -39,7 +39,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
     if (leaderboardData?.leaderboardId) {
-      const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName } = leaderboardData || {}
+      const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = leaderboardData || {}
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',
@@ -49,6 +49,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         goBackRoute: 'PokerTableMain',
         groupId,
         promotionType,
+        selectedPromotionIndex,
         overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
       })
       if (userRank) {

@@ -44,7 +44,7 @@ export class GetTableHistoryDetail implements BaseApiHandler {
           userId: item.user_id
         }
       }) || []
-      detailList[key] = { tableCards: modifyCardsValue(value.tableCards || []), usersAction }
+      detailList[key] = { tableCards: modifyCardsValue(value.table_cards || []), usersAction }
     })
     return { type, summaryList, detailList }
   }

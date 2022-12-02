@@ -22,12 +22,11 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
 
   const store = useStores()
 
-  const { recentClaims } = store.PersonalisedTargetStore
+  const { recentClaims, isFilterModalVisible } = store.PersonalisedTargetStore
 
   const [isLoadingMore, setLoadingMore] = useState(false)
   const [isLoading, setLoading] = useState(false)
   const [isRefreshing, setRefreshing] = useState(false)
-  const [showAllFilters, setShowAllFilters] = useState(false)
 
   const data = useMemo(() => {
     if (recentClaims.length) {
@@ -54,9 +53,9 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
 
   const onRefresh = useRef(() => getRecentClaimsData(true, false)).current
 
-  const onViewAllFiltersPress = useRef(() => setShowAllFilters(true)).current
+  const onViewAllFiltersPress = useRef(() => store.PersonalisedTargetStore.setIsFilterModalVisible(true)).current
 
-  const onHideAllFilters = useRef(() => setShowAllFilters(false)).current
+  const onHideAllFilters = useRef(() => store.PersonalisedTargetStore.setIsFilterModalVisible(false)).current
 
   const onEndReached = useRef(() => getRecentClaimsData(false, true)).current
 
@@ -102,7 +101,7 @@ export const PersonalisedTargetsRecentClaims: FunctionComponent<PersonalisedTarg
         />
       </View>
       <PersonalisedTargetsRecentClaimsFilterModal
-        isVisible={showAllFilters}
+        isVisible={isFilterModalVisible}
         onModalClose={onHideAllFilters}
         isLoading={isLoading}
         onApplyFilter={onApplyFilter}

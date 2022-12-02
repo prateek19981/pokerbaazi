@@ -108,6 +108,7 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
   const navigation = useNavigation()
 
   const promotionType = props?.route?.params?.promotionType
+  const selectedPromotionIndex = props?.route?.params?.selectedPromotionIndex
   const { filteredFinishedLeaderBoard, finishedLeaderboardFilterDetails } = store.LeaderboardStore
 
   const [isLoading, setLoading] = useState(false)
@@ -141,6 +142,7 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
       overrideParams: { leaderboard_id: id },
       title: name,
       promotionType,
+      selectedPromotionIndex,
       groupId: id,
       desc
     })
