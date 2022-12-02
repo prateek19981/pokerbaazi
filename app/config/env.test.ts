@@ -29,8 +29,8 @@ export const coreEnv = {
   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
 
   // Remote Assets URL
-  REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/config/assets',
-  REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/config/assets',
+  REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/assets/staging-test',
+  REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/assets/staging-test',
 
   // Sentry configuration
   SENTRY_CONFIG: {
