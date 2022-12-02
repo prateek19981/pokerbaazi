@@ -21,6 +21,9 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomTabView } from '../../../components/custom-tab-view'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
+
+  const isTutorial = props?.route?.params?.openTableIds?.[0]?.showTutorial || false
+
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
@@ -75,7 +78,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       isSng: gameState?.isSng,
       isTournament: gameState?.isTourney,
     })
-  }, [store.PokerTables.activeTable])
+  }, [])
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
@@ -264,7 +267,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       return () => {
         backHandler.remove()
       }
-    }, [store.PokerTables.activeTable]),
+    }, []),
   )
 
   useFocusEffect(
@@ -330,18 +333,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   }, [store.PokerTables.openTables.length])
 
-  const isTutorial = () => {
-    const table = store.PokerTables.activeTable
-    return table?.isTutorial
-  }
-
   return (
     <View style={styles.Container}>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={true} />
 
       {tables}
 
-      {!isTutorial() ? (
+      {!isTutorial ? (
         <>
           <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
             <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
