@@ -328,7 +328,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       />
     )
 
-  }, [store.PokerTables.openTables.length, store.PokerTables.openTablesInProgress])
+  }, [store.PokerTables.openTables.length])
 
   const isTutorial = () => {
     const table = store.PokerTables.activeTable

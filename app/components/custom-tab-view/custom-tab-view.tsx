@@ -18,12 +18,12 @@ interface CustomTabViewProps {
 }
 
 const TabScreen = React.memo((props:any) => {
-  const { item, index, isCircular, renderScreen, isFirstTab, isLastTab, swipeActive, currentTabsLength, firstTab, lastTab } = props
+  const { item, index, isCircular, renderScreen, isFirstTab, isLastTab, currentTabsLength, firstTab, lastTab } = props
 
   const firstTabAnimatedStyle = useAnimatedStyle(() => {
     return {
       transform: [{
-        translateX: swipeActive.value * (width * currentTabsLength.value) * firstTab.value
+        translateX: (width * currentTabsLength.value) * firstTab.value
       }]
     }
   }, [])
@@ -31,7 +31,7 @@ const TabScreen = React.memo((props:any) => {
   const lastTabAnimatedStyle = useAnimatedStyle(() => {
     return {
       transform: [{
-        translateX: swipeActive.value * (-width * currentTabsLength.value) * lastTab.value
+        translateX: (-width * currentTabsLength.value) * lastTab.value
       }]
     }
   }, [])
@@ -54,15 +54,12 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   const sceneViewContainerRef = useRef(null)
   const scrollX = useSharedValue(0)
-  const scrollStartOffset = useSharedValue(0)
   const initialScrollOffset = useSharedValue(0)
-  const swipeActive = useSharedValue(0)
   const firstTab = useSharedValue(0)
   const lastTab = useSharedValue(0)
   const currentTabsLength = useSharedValue(1)
   const activeIndex = useSharedValue(0)
 
-  const gestureActive = useSharedValue(false)
   const circularRequired = useSharedValue(false)
 
   const position = useDerivedValue(() => scrollX.value / width)
@@ -79,7 +76,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
       activeIndex.value = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
-    if (!gestureActive.value && tabPositionData.isCircularRequired) {
+    if (tabPositionData.isCircularRequired) {
       requestAnimationFrame(() => {
         sceneViewContainerRef.current?.scrollTo({
           x: initialScrollOffset.value + (index * width),
@@ -92,7 +89,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const resetValues = () => {
     requestAnimationFrame(() => {
 
-      swipeActive.value = 0
       sceneViewContainerRef.current?.scrollTo({
         x: initialScrollOffset.value + (activeIndex.value * width),
         animated: false
@@ -110,54 +106,30 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     onActiveIndexChange?.(tabPositionData.activeIndex)
   }
 
-  const onScrollEvent = useAnimatedScrollHandler({
+  const onScrollEvent = useAnimatedScrollHandler((event) => {
+    scrollX.value = event.contentOffset.x - initialScrollOffset.value
 
-    onBeginDrag: (event) => {
-      swipeActive.value = 1
-      const startX = Math.round(event.contentOffset.x / width) * width
-      scrollStartOffset.value = Math.min(Math.max(startX - initialScrollOffset.value, 0), width * currentTabsLength.value)
-      gestureActive.value = true
-    },
-
-    onScroll: (event) => {
-      scrollX.value = event.contentOffset.x - initialScrollOffset.value
-
-      const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
-      if (newIndex !== activeIndex.value) {
-        runOnJS(onActiveTabChange)(newIndex)
-      }
-
-      if (circularRequired.value) {
-
-        if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
-
-          runOnJS(resetValues)()
-
-        } else if (scrollX.value !== scrollStartOffset.value) {
-
-          if (scrollX.value > scrollStartOffset.value) {
-            lastTab.value = 0
-            if (Number((scrollStartOffset.value / width).toFixed()) >= (currentTabsLength.value - 1)) {
-              firstTab.value = 1
-            } else {
-              firstTab.value = 0
-            }
-          } else {
-            firstTab.value = 0
-            if (+String(scrollStartOffset.value).split('.')[0] === 0) {
-              lastTab.value = 1
-            } else {
-              lastTab.value = 0
-            }
-          }
-        }
-      }
-    },
-
-    onEndDrag: () => {
-      gestureActive.value = false
+    const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
+    if (newIndex !== activeIndex.value) {
+      runOnJS(onActiveTabChange)(newIndex)
     }
 
+    if (circularRequired.value) {
+
+      if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
+
+        runOnJS(resetValues)()
+
+      } else {
+        if (scrollX.value > (width * (currentTabsLength.value - 1))) {
+          firstTab.value = 1
+          lastTab.value = 0
+        } else if (scrollX.value < 0) {
+          firstTab.value = 0
+          lastTab.value = 1
+        }
+      }
+    }
   }, [tabsData.length, isCircular])
 
   useEffect(() => {
@@ -200,8 +172,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
           scrollEventThrottle={16}
           decelerationRate={'fast'}
           bounces={false}
-          onScrollBeginDrag={isCircularRequired ? onScrollEvent : null}
-          onScrollEndDrag={isCircularRequired ? onScrollEvent : null}
         >
           {isCircularRequired ? <View style={styles.EmptyView} /> : null}
           {tabsData.map((item, index) => {
@@ -213,7 +183,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
                 renderScreen={renderScreen}
                 isFirstTab={index === 0}
                 isLastTab={index === tabsData.length - 1}
-                swipeActive={swipeActive}
                 currentTabsLength= { currentTabsLength }
                 firstTab={firstTab}
                 lastTab={lastTab}
