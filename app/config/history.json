@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-12-02T08:41:50.054Z",
+    "version": "2.2.521+staging-prod.hard",
+    "changes": [
+      "Reanimated RC8"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.521.apk"
+  },
+  {
     "time": "2022-12-01T12:47:54.275Z",
     "version": "2.2.520+staging-prod.hard",
     "changes": [
