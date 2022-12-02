@@ -139,9 +139,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           store.PokerTables.setJoinSimilarInProgress(false)
           showJoinSimilarError()
         } else {
-          if (blockerRef?.current) {
-            await blockerRef.current.show(200, 'Joining a table...', 'cash')
-          }
+          blockerRef?.current?.show('Joining a table...')
           store.PokerTables.setJoinSimilarInProgress(false)
           store.PokerTables.setActiveTable(table)
         }
@@ -160,14 +158,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const onBlockerTimeout = useRef(() => {
-    blockerRef.current && blockerRef.current.showButton()
+    blockerRef?.current?.showButton()
   }).current
 
   const onBlockerButtonPress = useRef(() => {
     store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
-    blockerRef.current && blockerRef.current.hideButton()
+    blockerRef?.current?.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
@@ -274,20 +272,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       if (!store.PokerTables.isReady) {
         Logger.log(`PokerTableMain - BLOCK`)
         if (store.PokerTables.isReplacingTable) {
-          blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
+          blockerRef?.current?.show('Shifting to new table...')
         } else if (store.PokerTables.isCannotConnect) {
-          blockerRef.current && blockerRef.current.show(200, 'Cannot connect...')
+          blockerRef?.current?.show('Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
-          blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+          blockerRef?.current?.show('Reconnecting...')
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          blockerRef.current && blockerRef.current.show(0, 'Initializing...')
+          blockerRef?.current?.show('Initializing...')
         } else if (store.PokerTables.isJoiningSimilarTable) {
-          blockerRef.current.show(200, 'Joining a table...', 'cash')
+          blockerRef?.current?.show('Joining a table...')
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         Logger.log(`PokerTableMain - UNBLOCK`)
         store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-        blockerRef?.current && blockerRef.current.hide(200)
+        blockerRef?.current?.hide()
       }
     }, [
       store.PokerTables.isReady,

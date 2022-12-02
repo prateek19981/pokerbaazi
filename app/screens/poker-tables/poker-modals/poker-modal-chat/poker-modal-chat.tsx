@@ -252,7 +252,7 @@ const PokerModalChatComponent = memo(
     const show = useRef((gameState) => {
       const { isChatBlocked } = gameState || {}
       StatusBar.setHidden(false)
-      gameModalRef?.current && gameModalRef.current.show()
+      gameModalRef.current?.show()
       showChatBlock(isChatBlocked)
     }).current
 
