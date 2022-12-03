@@ -1,47 +1,80 @@
-import React, { useCallback } from 'react'
-import { View } from 'react-native'
+import React, { useCallback, useMemo, useState } from 'react'
+import Animated, { runOnUI, SharedValue, useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { View, Text, ScrollView, TextInput, TextInputProps } from 'react-native'
 import { Button } from '@components'
 import { styles } from './test-performance.styles'
-import Animated, { runOnUI, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 
-const ELEMENTS_COUNT = 25
-
-const ELEMENTS_PER_STYLE = 1
+const AnimatedText = Animated.createAnimatedComponent(TextInput)
 
 // Suppress TypeScript error
 declare let performance: any
 
-function start() {
+function start(elementsCount: number) {
   'worklet'
   global['start'] = performance.now()
   global['ticks'] = []
+  global['elementsCount'] = elementsCount
 }
 
 function count() {
   'worklet'
+  if (!global['ticks']) return
+  if (!global['start']) return
   const time = performance.now()
   global['ticks'].push(time - global['start'])
   global['start'] = time
 }
 
-function print() {
+function print(loggerText: SharedValue<string>) {
   'worklet'
-  const count = global['ticks'].length
+  const count = global['elementsCount']
+  const ticks = global['ticks'].length
   const total = global['ticks'].reduce((t, i) => t + i, 0)
-  const average = total / count
-  const msPerFrame = Math.round(100 * average * ELEMENTS_COUNT / ELEMENTS_PER_STYLE) / 100
-  const arrayMin = Math.min(...global['ticks'])
-  const arrayMax = Math.max(...global['ticks'])
-  console.log('TIME (count/total/frame/min/max): ', count, total, msPerFrame, `(${arrayMin} + ${arrayMax}) / 2 = ${(arrayMin + arrayMax) / 2}`)
-  console.log(global['ticks'])
-  console.log('')
+  const frame = Math.round((total / ticks) * count * 100) / 100
+  const min = Math.min(...global['ticks'])
+  const max = Math.max(...global['ticks'])
+
+  const output = []
+
+  output.push('')
+
+  output.push('Count of elements:        ' + count)
+  output.push('Ticks (useAnimatedStyle): ' + ticks)
+  output.push('Total (ms):               ' + total)
+  output.push('Frame (ms, average):      ' + frame)
+  output.push('Min/Max (ms):             ' + `${min}/${max}`)
+
+  output.push('')
+
+  while (global['ticks'].length > 0) {
+    const frameTicks = global['ticks'].splice(0, count)
+    const frameTotal = frameTicks.reduce((t, i) => t + i, 0)
+    output.push(frameTicks + ` = ${frameTotal}`)
+  }
+
+  output.push('')
+
+  loggerText.value = output.join('\r\n')
 }
 
-function createPointClosure(id: number, orbit: number, phase: number, size: number) {
-  'worklet'
-  global[`point-${id}`] = function(timelineValue, sourceAngle, targetAngle) {
-    const angleValue = sourceAngle + (targetAngle - sourceAngle) * timelineValue
+interface AnimatedPointsProps {
+  timeline: SharedValue<number>,
+  sourceAngle: SharedValue<number>,
+  targetAngle: SharedValue<number>,
+}
+
+const AnimatedPoint = (props: AnimatedPointsProps) => {
+
+  const { timeline, sourceAngle, targetAngle } = props
+
+  const [orbit] = useState(Math.random() * Device.tableWidth * 0.4 + Device.tableWidth * 0.1)
+  const [phase] = useState(Math.random() * Math.PI * 2)
+  const [size] = useState(Math.random() * 32)
+
+  const style = useAnimatedStyle(() => {
+    timeline.value > 0 && count()
+    const angleValue = sourceAngle.value + (targetAngle.value - sourceAngle.value) * timeline.value
     return {
       // backgroundColor: (timelineValue === 0 || timelineValue === 1) ? 'red' : 'green',
       transform: [
@@ -49,73 +82,66 @@ function createPointClosure(id: number, orbit: number, phase: number, size: numb
         { translateY: Math.sin(angleValue + phase) * orbit },
       ]
     }
-  }
+  })
+
+  return (
+    <Animated.View style={[styles.Point, style]} />
+  )
+
 }
 
 export const TestPerformanceStory = () => {
 
+  const [elementsCount, setElementsCount] = useState<number>(25)
+
   const timeline = useSharedValue<number>(0)
   const sourceAngle = useSharedValue<number>(0)
   const targetAngle = useSharedValue<number>(0)
+  const loggerText = useSharedValue<string>('')
 
-  const array = Array(ELEMENTS_COUNT).fill(0)
-
-  let prevStyle = null
-
-  const pointClosures = array.map((item, i) => {
-
-    const orbit = Math.random() * Device.tableWidth * 0.4 + Device.tableWidth * 0.1
-    const phase = Math.random() * Math.PI * 2
-    const size = Math.random() * 32
-
-    return runOnUI(createPointClosure)(i, orbit, phase, size)
-
-  })
-
-  const animatedPoints = array.map((item, i) => {
-
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const style = (i % ELEMENTS_PER_STYLE === 0) ? useAnimatedStyle(() => {
-
-      global['start'] && count()
-
-      return global[`point-${i}`] ? global[`point-${i}`](timeline.value, sourceAngle.value, targetAngle.value) : {}
-
-    }) : prevStyle
-
-    if (i % ELEMENTS_PER_STYLE === 0) prevStyle = style
-
-    return (
-      <Animated.View key={`point-${i}`} style={[styles.Point, style]} />
-    )
-
-  })
+  const decrementCount = useCallback(() => elementsCount > 0 && setElementsCount(elementsCount - 5), [elementsCount])
+  const incrementCount = useCallback(() => setElementsCount(elementsCount + 5), [elementsCount])
 
   const testReanimated = useCallback(() => {
-
-    runOnUI(start)()
-
+    runOnUI(start)(elementsCount)
     targetAngle.value = sourceAngle.value + Math.random() * Math.PI
-
     timeline.value = withTiming(1, { duration: 2000 }, (finished) => {
-      sourceAngle.value = targetAngle.value
-      timeline.value = 0
+      if (finished) {
+        sourceAngle.value = targetAngle.value
+        timeline.value = 0
+        print(loggerText)
+      }
     })
+  }, [elementsCount])
 
-    setTimeout(() => runOnUI(print)(), 2250)
+  const points = useMemo(() => {
+    return Array(elementsCount).fill(0).map((v, i) => {
+      return (
+        <AnimatedPoint key={`point-${i}`} timeline={timeline} sourceAngle={sourceAngle} targetAngle={targetAngle}/>
+      )
+    })
+  }, [elementsCount])
 
-  }, [])
+  const loggerProps = useAnimatedProps(() => {
+    return { text: loggerText.value } as TextInputProps
+  })
 
   return (
     <View style={styles.Container}>
-      {animatedPoints}
-      <Button
-        title={'Test'}
-        containerStyle={styles.TestButtonContainer}
-        titleStyle={styles.TestButtonTitle}
-        buttonStyle={styles.TestButton}
-        onPress={() => testReanimated()}
-      />
+      <View style={styles.PointsContainer}>
+        {points}
+        <View style={styles.TestButtonContainer}>
+          <Button onPress={() => decrementCount()} title={'<'} disabled={elementsCount <= 0} titleStyle={styles.TestButtonTitle} buttonStyle={[styles.TestButton, styles.TestButtonSmall]} />
+          <Text style={styles.ElementsCountText}>{elementsCount}</Text>
+          <Button onPress={() => incrementCount()} title={'>'} titleStyle={styles.TestButtonTitle} buttonStyle={[styles.TestButton, styles.TestButtonSmall]} />
+        </View>
+        <View style={styles.TestButtonContainer}>
+          <Button onPress={() => testReanimated()} title={'Test'} disabled={elementsCount <= 0} containerStyle={styles.TestButtonContainer} titleStyle={styles.TestButtonTitle} buttonStyle={styles.TestButton} />
+        </View>
+      </View>
+      <ScrollView style={styles.LoggerView}>
+        <AnimatedText style={styles.LoggerViewText} animatedProps={loggerProps} multiline={true} editable={false} value={''}/>
+      </ScrollView>
     </View>
   )
 }

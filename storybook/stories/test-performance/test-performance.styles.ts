@@ -8,28 +8,50 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     alignItems: 'center',
-    justifyContent: 'center',
+    // justifyContent: 'center',
     backgroundColor: colors.palette.white,
   },
 
   TestButtonContainer: {
-    marginHorizontal: 4,
-    marginVertical: 2,
-    borderWidth: 3,
-    borderColor: colors.palette.white,
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
 
   TestButton: {
-    width: 60,
     alignItems: 'center',
+    width: 80 * Device.tableScale,
     height: 17 * Device.tableScale,
     paddingVertical: 0,
+    marginHorizontal: 6 * Device.tableScale,
+    marginVertical: 2 * Device.tableScale,
     zIndex: 1000,
   },
 
+  TestButtonSmall: {
+    alignItems: 'center',
+    width: 20,
+  },
+
   TestButtonTitle: {
-    fontSize: 12,
-    textAlign: 'center'
+    fontSize: 12 * Device.tableScale,
+    lineHeight: 13 * Device.tableScale,
+    textAlign: 'center',
+  },
+
+  ElementsCountText: {
+    width: 30 * Device.tableScale,
+    fontSize: 12 * Device.tableScale,
+    fontWeight: 'bold',
+    lineHeight: 20 * Device.tableScale,
+    textAlign: 'center',
+  },
+
+  PointsContainer: {
+    width: '100%',
+    aspectRatio: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.palette.greyEE,
   },
 
   Point: {
@@ -43,6 +65,16 @@ export const styles = StyleSheet.create({
     marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.red,
     alignItems: 'center',
+  },
+
+  LoggerView: {
+    width: '100%',
+    paddingHorizontal: 16 * Device.tableScale,
+    // backgroundColor: 'red',
+  },
+
+  LoggerViewText: {
+    color: colors.palette.black,
   },
 
 })
