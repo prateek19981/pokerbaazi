@@ -323,7 +323,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       const theme = store.PokerTables.pokerTableSettings.currentTheme
 
-      const shouldAnimate = table.isActive
+      const shouldAnimate = table.isActive && store.AppStateStore.tableAnimations
 
       // const syncTable = false
       // const prvHandId = gameState?.gameHandId
