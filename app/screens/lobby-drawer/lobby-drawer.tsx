@@ -64,6 +64,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         ],
         disableAnimation: true,
       })
+      return
     }
     Alert.alert(
       translate(`tutorial.alreadyJoined`),

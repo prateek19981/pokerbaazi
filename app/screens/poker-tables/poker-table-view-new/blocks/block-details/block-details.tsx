@@ -173,34 +173,41 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
   return (
     <View style={styles.Container}>
-      <AnimatedTextInput
-        animatedProps={gameNameProps}
-        editable={false}
-        underlineColorAndroid={colors.palette.transparent}
-        style={styles.TableName}
-      />
-      <AnimatedTextInput
-        animatedProps={gameInfoProps}
-        editable={false}
-        underlineColorAndroid={colors.palette.transparent}
-        style={[styles.TableName, gameInfoStyle]}
-      />
-      <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table}/>
-      <AnimatedTextInput
-        animatedProps={timerInfoProps}
-        editable={false}
-        underlineColorAndroid={colors.palette.transparent}
-        style={[styles.TableName, timerInfoStyle]}
-      />
       {table?.isTutorial ? (
         <View ref={yourSeatImageRef} style={styles.YourSeatContainer}>
           <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
           <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
           <Animated.View style={[styles.BackgroundContainer, tutorialBackground]}>
-            <CustomFastImage style={styles.TutorialSeatBackground} resizeMode={'contain'} source={images['image-tutorial-seat-background']} />
-        </Animated.View>
+            <CustomFastImage
+              style={styles.TutorialSeatBackground}
+              resizeMode={'contain'}
+              source={images['image-tutorial-seat-background']}
+            />
+          </Animated.View>
         </View>
-      ) : null}
+      ) : (
+        <>
+          <AnimatedTextInput
+            animatedProps={gameNameProps}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={styles.TableName}
+          />
+          <AnimatedTextInput
+            animatedProps={gameInfoProps}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={[styles.TableName, gameInfoStyle]}
+          />
+          <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
+          <AnimatedTextInput
+            animatedProps={timerInfoProps}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={[styles.TableName, timerInfoStyle]}
+          />
+        </>
+      )}
     </View>
   )
 })
