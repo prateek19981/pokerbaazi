@@ -653,17 +653,27 @@ const MainStackNavigator = observer((props) => {
   const MainTabs = store.AppStateStore.isBottom ? createBottomTabNavigator() : createMaterialTopTabNavigator()
 
   return (
-    <MainTabs.Navigator
-      screenOptions={MainTabsScreenOptions}
-      backBehavior={'history'}
-      tabBar={() => null}
-      sceneContainerStyle={SceneContainerStyle}
-      {...props}
-    >
-      {!Device.isRelease && (<MainTabs.Screen name='DebugStackNavigator' component={DebugStackNavigator} />)}
-      <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
-      <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
-    </MainTabs.Navigator>
+    <>
+      <MainTabs.Navigator
+        screenOptions={MainTabsScreenOptions}
+        backBehavior={'history'}
+        tabBar={() => null}
+        sceneContainerStyle={SceneContainerStyle}
+        {...props}
+      >
+        {!Device.isRelease && (<MainTabs.Screen name='DebugStackNavigator' component={DebugStackNavigator} />)}
+        <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
+        <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
+      </MainTabs.Navigator>
+      {
+        Device.isRelease ? null : (
+          <>
+            <Screens.DebugModal />
+            <Screens.ResourceUsageModal />
+          </>
+        )
+      }
+    </>
   )
 })
 

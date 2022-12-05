@@ -137,7 +137,7 @@ export interface SwipeModalProps {
   /**
    * Swipe modal tag.
    */
-  tag: string
+  tag?: string
 
   /**
    * Move the modal up if the keyboard is open.

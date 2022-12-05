@@ -97,7 +97,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const appInitialize = async () => {
-    await Storage.migrateFromAsyncStorage()
+    await Storage.migrateFromAsyncStorageToMMKV()
     rootTheme = rootThemeRef.current = await initTheme()
     store = rootStoreRef.current = await initStore()
 

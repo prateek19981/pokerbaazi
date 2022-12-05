@@ -13,7 +13,6 @@ import HandHistoryIcon from './assets/hand-history.svg'
 import SettingsIcon from './assets/settings-icon.svg'
 
 import { SocialMediaIcons } from './components/social-media-icons'
-import { DebugItems } from './components/debug-items'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'

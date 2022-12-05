@@ -147,7 +147,6 @@ export async function initStore() {
         }
       }
       rootStore = RootStoreModel.create(dataFromStorage, env)
-      await env.setup(rootStore)
 
     } catch (e) {
       Sentry.log(`Initial root store error: ${e}`)

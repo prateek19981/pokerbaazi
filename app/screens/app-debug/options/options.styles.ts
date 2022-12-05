@@ -7,7 +7,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     width: '100%',
-    margin: 10,
     marginTop: 20,
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.cardViewBackgroundColor,
@@ -26,7 +25,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    // backgroundColor: 'red'
   },
 
   ToggleLine: {

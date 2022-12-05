@@ -2,15 +2,17 @@ import { View } from 'react-native'
 import React, { useCallback, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { Switch, CustomImage, CustomTouchableOpacity, CustomText, ClevertapNativeDisplay } from '@components'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
+import { ClevertapNativeDisplay, CustomImage, CustomText, CustomTouchableOpacity, Switch } from '@components'
 import { useStores } from '@models'
 import { codePush, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
-import { makeStyles } from './options.styles'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { Icon, useTheme } from '@theme'
-import { LOBBY_ID, SnackbarStatus } from '@constants'
+import { SnackbarStatus } from '@constants'
 import { config } from '@config'
+
+import { makeStyles } from './options.styles'
 
 export const Options = observer(() => {
   const store = useStores()
@@ -23,6 +25,7 @@ export const Options = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
+  const { showResourceUsageModal, showDebugButton } = store.DebuggerStore
 
   Logger.logsEnabled = logsEnabled
 
@@ -123,6 +126,20 @@ export const Options = observer(() => {
       <Animated.View style={[styles.Container, optionStyle]}>
 
         <ClevertapNativeDisplay />
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleShowResourceUsageModal} >
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Resources Usage</CustomText>
+          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+          <Switch style={styles.MenuItemSwitch} value={showResourceUsageModal} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleDebugButton} >
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Debug Button</CustomText>
+          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+          <Switch style={styles.MenuItemSwitch} value={showDebugButton} disabled={true} />
+        </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleLogsEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
