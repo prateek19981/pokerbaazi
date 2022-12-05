@@ -1,9 +1,17 @@
-import React, { memo, forwardRef, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 import Animated, { interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
-import { IconCard, CustomLottieView, CustomImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput, ReanimatedFastImage } from '@components'
+import {
+  CustomImage,
+  CustomLottieView,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  IconCard,
+  ReanimatedFastImage,
+} from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
@@ -43,7 +51,7 @@ const Tab = forwardRef((props : any, ref) => {
   const tabTimerRef = useRef(null)
   const totalPotAmountRef = useRef(null)
 
-  const visibility = useSharedValue(0)
+  const visibility = useSharedValue(index === 0 ? 1 : 0)
   const turnIndicatorOpacity = useSharedValue(0)
   const cardsOpacity = useSharedValue(0)
   const isZoomGame = useSharedValue(0)
@@ -215,7 +223,7 @@ const Tab = forwardRef((props : any, ref) => {
           ))}
         </Animated.View>
         <Animated.View style={[styles.PokerTableTabsButtonTitleContainer, tabTitleAnimatedStyle]}>
-          <CustomAnimatedTextInput
+          <CustomTextInput
             ref={tabTitleRef}
             style={styles.PokerTableTabsButtonTitle}
             editable={false}

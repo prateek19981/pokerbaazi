@@ -75,11 +75,6 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     playersCount = 0,
     minBuyIn = 0,
     coinType = COIN_TYPE.CASH,
-    imageUrl,
-    imageWidth,
-    imageHeight,
-    listType,
-    isRit,
     configId,
     roomName,
   } = item
@@ -125,11 +120,11 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
 
   return (
     <CustomPressable animated={true} style={[styles.Container, styles.CardView]} onPress={onItemPress} onLongPress={onItemLongPress}>
-      {!Device.isRelease ? <CustomText style={styles.TestLabel}>Config Id: {configId}</CustomText> : null}
       { isDark
         ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
         : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
       }
+      {!Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null}
       <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
       <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
       <View style={styles.Row}>

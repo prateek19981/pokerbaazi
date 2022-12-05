@@ -324,19 +324,14 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='HomeCashGamesFilterModal' component={Screens.HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='AllinOrFoldFilterModal' component={Screens.AllinOrFoldFilterModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.modalConfig}/>
+        <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesJoinTableModal' component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesCreateTableModal' component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='CashierTdsCertificatePreviewModal' component={Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesShareTableModal' component={Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='HomeTourneyFilterModal' component={Screens.HomeTourneyFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='HomeAllInOrFold' component={Screens.HomeAllInOrFold} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='HomeAofGamesItemModal' component={Screens.HomeAofGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeSitAndGo' component={Screens.HomeSitAndGo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
@@ -391,7 +386,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierWalletList' component={Screens.CashierWalletList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierAddName' component={Screens.CashierAddName} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierUpiList' component={Screens.CashierUpiList} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='SpecialSeries' component={Screens.SpecialSeries} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='SpecialSeriesLeaderboardDetails' component={Screens.SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierCoinsEnquiry' component={Screens.CashierCoinsEnquiry} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierCoinsEnquiryFilterModal' component={Screens.CashierCoinsEnquiryFilterModal} options={styles.baseModalConfig}/>
@@ -410,7 +404,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='PersonalisedTargetCoinsLedger' component={Screens.PersonalisedTargetsCoinsLedger} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PersonalisedTargetsRecentClaims' component={Screens.PersonalisedTargetsRecentClaims} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='PersonalisedTargetsRecentClaimsFilterModal' component={Screens.PersonalisedTargetsRecentClaimsFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='PersonalisedTargetsAllTickets' component={Screens.PersonalisedTargetsAllTickets} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PersonalisedTargetExpiredTargetsList' component={Screens.PersonalisedTargetExpiredTargetsList} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PersonalisedTargetSummary' component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
@@ -470,11 +463,8 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name='HomeCashGamesFilterModal' component={Screens.HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
-        <LobbyFreeStack.Screen name='AllinOrFoldFilterModal' component={Screens.AllinOrFoldFilterModal} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-        <LobbyFreeStack.Screen name='HomeTourneyFilterModal' component={Screens.HomeTourneyFilterModal} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
@@ -557,10 +547,8 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='PokerSchoolThankYou' component={Screens.PokerSchoolThankYou} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='HomeCashGamesFilterModal' component={Screens.HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-        <LobbySchoolStack.Screen name='HomeTourneyFilterModal' component={Screens.HomeTourneyFilterModal} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>

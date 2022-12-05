@@ -6,7 +6,7 @@ import { codePush, Device } from '@utils'
 import { Sentry } from '../sentry'
 import { Api } from '../account-api/network/api'
 
-import { Options, UpdaterInfo } from './types'
+import { Options, UpdaterInfo, UpdateTypes } from './types'
 import { UpdaterCodePush } from './update-code-push'
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
@@ -56,6 +56,8 @@ export class Updater {
     } else {
       return latestVersion
     }
+
+    return null
   }
 
   public async checkForUpdate(getFullChangeLog = false) {
@@ -98,7 +100,7 @@ export class Updater {
 
       this.info = Object.assign({}, remoteVersion, {
         promo: historyRange,
-        type: this.driver.type,
+        type: this.driver.type as UpdateTypes,
         force: this.isForceHardByKey(currentVersion, historyResponse, 'force'),
         enabled: !hasLatestVersion,
         silentUpdate: enabled.app && !this.isForceHardByKey(currentVersion, historyResponse, 'force'),

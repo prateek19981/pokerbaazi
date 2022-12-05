@@ -1,15 +1,23 @@
 import React from 'react'
-import { View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomText,
+  CustomTouchableOpacity,
+  PersonalisedTargetsPrizeItem,
+  SwipeModal,
+} from '@components'
 import { getCountDownTime, images } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './personalised-targets-bottom-modal.styles'
+import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
 
 export const PersonalisedTargetsBottomModal = observer(() => {
   const navigation = useNavigation()
@@ -43,7 +51,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
             <CustomImage source={images.image_target_icon} resizeMode={'cover'} style={styles.TargetImage} />
           </View>
           <CustomText style={styles.PrizeText}>PRIZE TO BE WON</CustomText>
-          <View style={styles.ScrollContainer}>
+          <ScrollView showsVerticalScrollIndicator = { false } style={styles.ScrollContainer}>
             {
               milestones.map(milestone => {
                 return milestone.prizes.map((prize, index) => {
@@ -52,7 +60,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
                       key={`prize-${milestone.milestoneId}-${index}`}
                       prize={prize}
                       showFullTitle={true}
-                      containerStyle={styles.PrizeViewContainer}
+                      containerStyle={prize.type === 'tournament' ? styles.TournamentContainer : styles.PrizeViewContainer}
                       imageStyle={styles.PrizeViewImage}
                       textStyle={styles.PrizeViewText}
                     />
@@ -60,7 +68,7 @@ export const PersonalisedTargetsBottomModal = observer(() => {
                 })
               })
             }
-          </View>
+          </ScrollView>
       </CustomImageBackground>
       </View>
     )
@@ -74,10 +82,11 @@ export const PersonalisedTargetsBottomModal = observer(() => {
         onBackdropPress={closeBottomModal}
         showHeader={false}
         isVisible={!isPersonalisedTargetModalSeen}
-        inOutAnimation={'slide'}
+        inOutAnimation={ModalAnimation.SLIDE}
         slideDirection={'bottom'}
         containerStyle={styles.ContainerStyle}
         animationOffset={-350}
+        tag={'PersonalisedTargetsBottomModal'}
       >
         <View style={styles.ModalContainer}>
           <CustomImage source={images.image_you_are_chosen} resizeMode={'cover'} style={styles.HeaderImage} />

@@ -27,8 +27,8 @@ export const coreEnv = {
   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
 
   // Remote Assets URL
-  REMOTE_ASSETS_URL: 'https://mobile.pokerbaazi.com/config/assets',
-  REMOTE_ASSETS_URL_STAGING: 'https://mobile.pokerbaazi.com/config/assets-staging',
+  REMOTE_ASSETS_URL: 'https://mobile.pokerbaazi.com/assets/release',
+  REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/assets/staging-prod',
 
   // Sentry configuration
   SENTRY_CONFIG: {
@@ -98,8 +98,6 @@ export const coreEnv = {
 
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',
-
-  POKER_GAME_LOBBY_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/pbmnlby',
 
   POKER_NEW_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/ngv2',
 

@@ -1,5 +1,6 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { Device, images } from '@utils'
 import { CustomImage, CustomTouchableOpacity } from '@components'
@@ -7,6 +8,7 @@ import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
+import { animateSpring } from '../../poker-table-view-new/blocks'
 
 export const handStrengthDetails = [
   {
@@ -51,6 +53,11 @@ export const handStrengthDetails = [
   },
 ]
 
+const selectionEnabledStyle = { display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } }
+const selectionDisabledStyle = { display: 'none', style: { position: 'relative', borderWidth: 0 } }
+
+const AnimatedView = Animated.createAnimatedComponent(View)
+
 export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
   forwardRef((props: ModalHandStrengthMeterProps, ref: Ref<ModalHandStrengthMeterRef>) => {
     const barColorRefs = useRef(handStrengthDetails.map((_) => ({ current: null }))).current
@@ -62,15 +69,20 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const isRankModalOpen = useRef(false)
     const prvRankIndex = useRef(null)
 
-    const translateY = useRef(new Animated.Value(0)).current
+    const translateY = useSharedValue(0)
+
+    const selectionStyle = useAnimatedStyle(() => {
+      return { transform: [{ translateY: translateY.value }] }
+    }, [])
 
     const { table, modals } = props
 
-    const updateHandStrengthSelection = (index) => {
-      translateY.setValue(
+    const updateHandStrengthSelection = async (index) => {
+      const value = (
         ((9 - index) * 30 * Device.tableScale) +
         (2 * Device.tableScale)
       )
+      await animateSpring(translateY, value)
     }
 
     const update = useRef((rank: string, forceShowSelection = true) => {
@@ -92,11 +104,10 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
         })
 
         if (handIndex >= 0) {
-          updateHandStrengthSelection(handIndex)
-          if (forceShowSelection && selectionRef.current && isRankModalOpen.current) {
-            selectionRef.current &&
-              selectionRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } })
+          if (forceShowSelection && selectionRef?.current && isRankModalOpen?.current) {
+            selectionRef?.current?.setNativeProps(selectionEnabledStyle)
           }
+          updateHandStrengthSelection(handIndex)
           prvRankIndex.current = handIndex
         }
       }
@@ -107,21 +118,21 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
         colorRef.current && colorRef.current.setNativeProps({ style: { backgroundColor: colors.palette.grey557 } })
       })
 
-      selectionRef.current && selectionRef.current.setNativeProps({ display: 'none', style: { position: 'relative', borderWidth: 0 } })
-      translateY.setValue(0)
+      selectionRef?.current?.setNativeProps(selectionDisabledStyle)
+      translateY.value = 0
 
       prvRankIndex.current = null
     }).current
 
     const hide = useRef(() => {
-      barContainerRef.current && barContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      barContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      modalContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
       reset()
       isRankModalOpen.current = false
     }).current
 
     const show = useRef((rank: string) => {
-      barContainerRef.current && barContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      barContainerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       update(rank, false)
     }).current
 
@@ -132,14 +143,11 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       if (!isRankModalOpen.current) {
         modals.reviewHandRanking?.current?.hide()
       }
-      const styling = params.show
-        ? { display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } }
-        : { display: 'none', style: { position: 'relative', borderWidth: 0 } }
 
-      modalContainerRef.current && modalContainerRef.current.setNativeProps(styling)
-      overlayRef.current && overlayRef.current.setNativeProps(styling)
+      modalContainerRef?.current?.setNativeProps(params.show ? selectionEnabledStyle : selectionDisabledStyle)
+      overlayRef?.current?.setNativeProps(params.show ? selectionEnabledStyle : selectionDisabledStyle)
       if (prvRankIndex.current || prvRankIndex.current === 0) {
-        selectionRef.current.setNativeProps(styling)
+        selectionRef?.current?.setNativeProps(params.show ? selectionEnabledStyle : selectionDisabledStyle)
       }
       isRankModalOpen.current = !isRankModalOpen.current
     }).current
@@ -148,15 +156,12 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       if (table?.isTutorial) {
         return handleShowHandRankModal({ show: !isRankModalOpen.current })
       }
-      const display = isRankModalOpen.current ? 'none' : 'flex'
-      const position = isRankModalOpen.current ? 'relative' : 'absolute'
-      const borderWidth = isRankModalOpen.current ? 0 : Device.tableScale
 
-      modalContainerRef.current && modalContainerRef.current.setNativeProps({ display, style: { position } })
-      overlayRef.current && overlayRef.current.setNativeProps({ display, style: { position } })
+      modalContainerRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)
+      overlayRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)
 
       if (prvRankIndex.current || prvRankIndex.current === 0) {
-        selectionRef.current.setNativeProps({ display, style: { position, borderWidth } })
+        selectionRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)
       }
 
       isRankModalOpen.current = !isRankModalOpen.current
@@ -182,7 +187,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
           source={images['image_hand_strength_meter']}
           style={styles.ModalContainer}
         />
-        <Animated.View ref={selectionRef} style={[styles.Selection, { transform: [{ translateY }] }]}/>
+        <AnimatedView ref={selectionRef} style={[styles.Selection, selectionStyle]}/>
         <CustomTouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}/>
       </>
     )

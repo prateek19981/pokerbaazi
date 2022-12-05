@@ -9,7 +9,7 @@ import { translate } from '@translate'
 
 import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
 import { styles } from './cash-game-list.styles'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
 import { config } from '@config'
@@ -17,6 +17,7 @@ import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { CustomFlashList } from '../../../custom-flash-list'
 import { CARD_HEIGHT } from '../cash-game-list-item/cash-game-list-item.styles'
+import { AofGameListItem } from '../../all-in-or-fold'
 
 export interface GameListProps {
   isLoading: boolean
@@ -24,6 +25,7 @@ export interface GameListProps {
   list
   onRefresh
   onItemPress
+  onLongPress
   showEmptyFooter: boolean
   gameListType?: GAME_LIST_TYPE,
   keyExtractor?
@@ -48,23 +50,35 @@ const EmptyComponent = () => (
   />
 )
 
+const FooterComponent = () => (
+  Device.isFull ? null : <FreeHowToPlayPoker />
+)
+
+const Loader = () => (
+  config.ENABLE_SHIMMER_PLACEHOLDER
+    ? <CustomShimmerPlaceholder
+      count={7}
+      style={styles.ShimmerPlaceholder}
+      containerStyle={styles.ShimmerPlaceholderContainer}
+      incrementalDelay={0}
+      duration={1500}
+    />
+    : <LoadProgress visible={true} />
+)
+
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
-  const renderListItem = useCallback(
-    ({ item }) => {
-      const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
-      item = {
-        ...item,
-        isActiveLeaderBoard
-      }
-      if (Device.isFull) {
-        return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
-      } else {
-        return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
-      }
-    },
-    [onItemPress, openTablesConfigIds.length, activeLeaderboards],
-  )
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners } = props
+
+  const renderItem = useCallback(({ item }) => {
+    if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+      return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+    }
+    if (Device.isFull) {
+      return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+    } else {
+      return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+    }
+  }, [onItemPress, openTablesConfigIds.length])
 
   const HeaderComponent = useMemo(() => {
     return (
@@ -75,46 +89,27 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     )
   }, [])
 
-  const FooterComponent = useMemo(() => {
-    return (
-      Device.isFull
-        ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null
-        : <FreeHowToPlayPoker />
-    )
-  }, [])
-
-  const LoadingView = () => {
-    return config.ENABLE_SHIMMER_PLACEHOLDER
-      ? <CustomShimmerPlaceholder
-        count={7}
-        style={styles.ShimmerPlaceholder}
-        containerStyle={styles.ShimmerPlaceholderContainer}
-        incrementalDelay={0}
-        duration={1500}
-      />
-      : <LoadProgress visible={true} />
-  }
-
   return (
-    <View style={styles.Container}>
+    <>
       {
         (isLoading && !isRefreshing)
-          ? <LoadingView />
+          ? <Loader />
           : <CustomFlashList
               data={list}
-              renderItem={renderListItem}
+              renderItem={renderItem}
               isRefreshing={isRefreshing}
               onRefresh={onRefresh}
-              bounces={true}
+              keyExtractor={(item, _) => item.id}
               ListEmptyComponent={EmptyComponent}
               ListHeaderComponent={HeaderComponent as any}
-              ListFooterComponent={FooterComponent as any}
+              ListFooterComponent={<FooterComponent/> as any}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
+              containerStyle={styles.Container}
               estimatedItemSize={CARD_HEIGHT}
             />
       }
-    </View>
+    </>
   )
 }
 

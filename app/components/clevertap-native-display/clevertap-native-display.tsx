@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CleverTap } from '@services'
@@ -10,7 +10,6 @@ import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
 
 import { makeStyles } from './clevertap-native-display.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 
 interface ClevertapNativeDisplayType {
   custom_kv : object
@@ -37,15 +36,9 @@ export const ClevertapNativeDisplay = observer(() => {
   }).current
 
   const getNativeDisplayData = async () => {
-    await CleverTap.getAllDisplayUnits((error, response) => {
-      if (!error) {
-        if (Device.isIOS) {
-          setNativeKV(StyleSheet.flatten(response))
-        } else {
-          setNativeKV(JSON.parse(response))
-        }
-      }
-    })
+    const response = await CleverTap.getCTUserSegment()
+    store.AppStaticConfigStore.fetchAppStaticConfig(response)
+    setNativeKV(response)
   }
 
   useEffect(() => {
@@ -56,7 +49,7 @@ export const ClevertapNativeDisplay = observer(() => {
   return (
     <>
       <CustomTouchableOpacity onPress={getNativeDisplayData}>
-        <CustomText style={styles.HeaderText}>{`Native text: ${JSON.stringify(nativeKV?.custom_kv) || 'NOT FOUND'} `}</CustomText>
+        <CustomText style={styles.HeaderText}>{`Native text: ${JSON.stringify(nativeKV) || 'NOT FOUND'} `}</CustomText>
       </CustomTouchableOpacity>
 
       <CustomTouchableOpacity onPress={() => setSegmentSelectionVisible(true)}>
@@ -69,6 +62,7 @@ export const ClevertapNativeDisplay = observer(() => {
         onModalHide={onModalHide}
         onBackdropPress={onModalHide}
         containerStyle={styles.SwipeModalContainer}
+        tag={'CleverTapNativeDisplay'}
       >
         <View style={styles.ModalContainer}>
           <CustomText style={styles.SegmentHeader}>{'Select segment'}</CustomText>

@@ -1,4 +1,5 @@
-/* eslint-disable camelcase */
+import { SemVer } from 'semver'
+
 export type UpdateTypes = 'app-store' | 'server-apk' | 'code-push'
 
 export interface Version {
@@ -29,6 +30,7 @@ export interface UpdateInfo {
   apk_url: string
 }
 
-export interface UpdaterInfo extends Version {
+export interface UpdaterInfo extends SemVer {
   type: UpdateTypes,
+  force: boolean,
 }

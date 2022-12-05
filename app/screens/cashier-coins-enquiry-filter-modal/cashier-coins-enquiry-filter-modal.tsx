@@ -152,6 +152,7 @@ const CashierCoinsEnquiryFilterModalComponent = observer((props:CashierCoinsEnqu
 
   return (
     <SwipeModal
+      tag={'CashierCoinsEnquiryFilterModalComponent'}
       isVisible={isVisible}
       onBackdropPress={onModalClose}
       onModalHide={onModalClose}

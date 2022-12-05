@@ -33,7 +33,6 @@ const storesToBackup = [
   'AppConfigStore',
   'HomeTourneysListStore',
   'HomeCashGamesGroupsStore',
-  'HomeAllInOrFoldListStore',
   'HomeSitAndGoListStore',
   'CashierStore',
   'ReferralStore',
@@ -97,15 +96,13 @@ function migrateSettingsOptions(settingOptions:Array<{isSelected?:boolean, title
 }
 
 function migrateStackBBSettingsOptions(settingOptions:Array<{isSelected?:boolean, title:string, desc?: string, values?: string[]}>) {
-  if (settingOptions.length !== initialListSwitchItems.length || settingOptions[1]?.desc?.length <= 80) {
-    if (typeof settingOptions[1].values === 'undefined') {
-      if (settingOptions[1].isSelected)
-        initialListSwitchItems[1].values.push('Tourney')
-      if (settingOptions[2].isSelected)
-        initialListSwitchItems[1].values.push('CashGame')
+  if (settingOptions.length !== initialListSwitchItems.length || settingOptions[1]?.desc !== initialListSwitchItems[1]?.desc) {
+    if (settingOptions[1].isSelected)
+      initialListSwitchItems[1].values.push('Tourney')
+    if (settingOptions[2].isSelected)
+      initialListSwitchItems[1].values.push('CashGame')
 
-      settingOptions.splice(1, 2, initialListSwitchItems[1])
-    }
+    settingOptions.splice(1, 2, initialListSwitchItems[1])
   }
 
   return settingOptions
@@ -139,6 +136,7 @@ export async function initStore() {
       if (dataFromStorage?.AppStaticConfigStore?.uatConfig?.uatEnabled) {
         config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
         config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+        config.SFS_SERVER.useSSL = true
       }
 
       if (dataFromStorage?.PokerTables) {

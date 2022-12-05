@@ -36,8 +36,9 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
     for (const coinType of Object.keys(data)) {
       for (const gameId of Object.keys(data[coinType])) {
         for (const bigBlind of Object.keys(data[coinType][gameId])) {
-          const id = this.getId('card', `${coinType}-${gameId}-${bigBlind}`)
           const tableInfo = data[coinType][gameId][bigBlind]
+          const minBuyIn = this.parseInt(tableInfo.minBuyIn)
+          const id = `old-cash-${coinType}-${gameId}-${bigBlind}-${minBuyIn}`
 
           const gameVariant = this.parseInt(coinType) === 1 ? 'cashGame' : 'practiceGame'
 
@@ -48,7 +49,7 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
             bigBlind: this.parseFloat(bigBlind),
             smallBlind: this.parseFloat(tableInfo.smallBlind),
             playersCount: this.parseInt(tableInfo.playersCount),
-            minBuyIn: this.parseInt(tableInfo.minBuyIn),
+            minBuyIn,
             // TODO - Please uncomment next line when api are updated by game server team
             // cashGameTags: this.parseInt(tableInfo.cashGameTags),
             listType: gameVariant
@@ -130,6 +131,9 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             firstRankPrize: this.parseInt(tourney.firstPrizeAmount),
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
             prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
+            completionTime: this.parseInt(tourney.approximateRuntime),
+            lateRegEndTime: this.parseInt(tourney.lateRegistrationEndTime),
+            tourneyShortName: this.parseString(tourney.lobbyName),
           })
         }
       })
@@ -224,6 +228,13 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
   }
 
   result.list.sort((a, b) => {
+    if (a.featured) {
+      return -1
+    }
+    if (b.featured) {
+      return 1
+    }
+
     if (a.status === b.status) {
       if ([0, 1].includes(+b.status)) {
         const remainingPlayersCountA = a.playerCount - a.tournamentMinPlayers
@@ -258,7 +269,6 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
       return -1
     }
   })
-
   return result
 }
 

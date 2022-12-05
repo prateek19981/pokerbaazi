@@ -12,7 +12,7 @@ import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { images } from '@utils'
-import { Loader } from '../loader/loader'
+import { ListLoader } from '../loader/loader'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -40,7 +40,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerEntriesList, tableList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading } = store.HomeTourneysDetails
+  const { playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading } = store.HomeTourneysDetails
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const currentUser = playerEntriesList?.find(item => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
@@ -64,8 +64,9 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   }
 
   const openTable = useCallback(async (userId) => {
+    const tableList = store.HomeTourneysDetails.tableList
     const userTableInfo = tableList.find((tableInfo) =>
-      tableInfo.tournamentUsers.find((userInfo: ITournamentUsers) => userInfo.userId === userId),
+      tableInfo.tournamentUsers.find((userInfo: ITournamentUsers) => Number(userInfo.userId) === Number(userId)),
     )
 
     if (userTableInfo) {
@@ -88,12 +89,12 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
 
   }, [tourney.tourneyId])
 
-  const openCareerProfile = useRef((userId, userName) => {
+  const openCareerProfile = (userId, userName) => {
     navigation.navigate('DrawerMyCareer', {
       userId,
       userName,
     })
-  }).current
+  }
 
   const renderItem = useCallback(({ item }) => {
     let userPrize = null
@@ -105,13 +106,13 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
       }
     }
     const isBusted = item.status === 0 && item.walletAmount === 0
-    const showTableIcon = !userPrize && !isBusted
-
+    const showTableIcon = !userPrize && !isBusted && [TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED].includes(status)
     const isFadeOut = showTableIcon ? false : status !== TOURNEY_LIST_STATUS.FINISHED
+
     return (
       <EntriesRow
         userPrize={userPrize}
-        isCurrentUser={Number(item.userId) === Number(currentUser?.userId)}
+        isCurrentUser={item.isFooter && Number(item.userId) === Number(currentUser?.userId)}
         item={item}
         openTable={openTable}
         openCareerProfile={openCareerProfile}
@@ -123,28 +124,34 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   }, [currentUser])
 
   const RenderFooter = useCallback(() => {
-    return renderItem({ item: currentUser })
+    return renderItem({ item: { ...currentUser, isFooter: true } })
   }, [currentUser])
 
-  return isLoading ? <Loader /> : (
+  return (
     <View style={styles.Container}>
-      <CustomFlashList
-        data={playerEntriesList}
-        renderItem={renderItem}
-        estimatedItemSize={ITEM_HEIGHT}
-        ListEmptyComponent={() => (
-          <GenericErrorLottie
-            detail={'No participants yet'}
-            lottieSource={images['image_no_results']}
-            actionText={''}
-            onPress={null}
-            isLottie={false}
-            isImage={true}
-          />
-        )}
-        contentContainerStyle={styles.FlatListContentContainer}
-      />
-      {currentUser ? <RenderFooter /> : null}
+      {
+        isLoading
+          ? <ListLoader />
+          : <>
+              <CustomFlashList
+                data={playerEntriesList}
+                renderItem={renderItem}
+                estimatedItemSize={ITEM_HEIGHT}
+                ListEmptyComponent={() => (
+                  <GenericErrorLottie
+                    detail={'No participants yet'}
+                    lottieSource={images['image_no_results']}
+                    actionText={''}
+                    onPress={null}
+                    isLottie={false}
+                    isImage={true}
+                  />
+                )}
+                contentContainerStyle={styles.FlatListContentContainer}
+              />
+              {currentUser ? <RenderFooter /> : null}
+            </>
+      }
     </View>
   )
 })

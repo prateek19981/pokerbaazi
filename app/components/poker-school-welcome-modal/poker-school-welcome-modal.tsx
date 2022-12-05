@@ -26,10 +26,10 @@ export const WelcomeModal: React.FunctionComponent<PokerSchoolWelcomeModalProps>
   return (
     <SwipeModal
       isVisible={isVisible}
+      tag={'PokerSchoolWelcomeModal'}
       onBackdropPress={onModalHide}
       onModalHide={onModalHide}
       animationOffset={-500}
-      inOutAnimation={'slide'}
       slideDirection={'bottom'}
       showHeader={false}
       modalStyle={styles.ModalStyle}

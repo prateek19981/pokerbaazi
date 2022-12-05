@@ -73,6 +73,7 @@ export const UsernameUpdateModal = observer(() => {
     {
       showUsernameUpdateModal
         ? <SwipeModal
+          tag={'UsernameUpdateModal'}
           isVisible={true}
           enableSwipe={false}
           slideDirection={'bottom'}

@@ -158,6 +158,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
               ListEmptyComponent={listEmptyComponent}
             /></>}
         <SwipeModal
+          tag={'PokerSchoolFreeLessons'}
           isVisible={isVisible}
           onBackdropPress={onBackDropPress}
           slideDirection={'bottom'}

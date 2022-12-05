@@ -34,6 +34,7 @@ export const Modal = memo(forwardRef((props: ModalProps, ref) => {
 
   return (
     <SwipeModal
+      tag={'CashierResponsibleGamingModal'}
       isVisible={isVisible}
       onBackdropPress={onModalHide}
       slideDirection={'top'}

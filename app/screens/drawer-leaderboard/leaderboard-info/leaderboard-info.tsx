@@ -41,6 +41,7 @@ export interface LeaderboardInfoProps {
     params?: {
       gameType: string
       promotionType: string
+      selectedPromotionIndex?: number
       groupId: string
       startingIn: string
       isIntervalActive: boolean
@@ -62,14 +63,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const navigation = useNavigation()
   const store = useStores()
 
-  const { gameType, promotionType, groupId, startingIn, isIntervalActive, leaderBoardFinished, isAfterStartTime, overrideParams, title, desc, goBackRoute } = props?.route?.params || {}
+  const { gameType, promotionType, selectedPromotionIndex = 0, groupId, startingIn, isIntervalActive, leaderBoardFinished, isAfterStartTime, overrideParams, title, desc, goBackRoute } = props?.route?.params || {}
   const { cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } = store.LeaderboardStore
 
   const flatListRef = useRef<FlatList>()
   const infoRef = useRef(null)
 
-  const leaderboardTypeDetails = useMemo(() => store.LeaderboardStore.getLeaderboardTypeDetails(gameType, promotionType, groupId, leaderBoardFinished) || {}, [])
-  const selectedCashPromotion = cashLeaderboardData.find(promotion => promotion.promotionType === promotionType)
+  const leaderboardTypeDetails = useMemo(() => store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {}, [])
+  const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
   const [floatView, setFloatView] = useState(true)
   const [date, setDate] = useState(new Date())
@@ -92,7 +93,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const onUserPress = (userData) => {
-    navigation.navigate('LeaderboardUserModal', { userData, gameType, promotionType, leaderboardTypeDetails, isPodium, selectedCashPromotion })
+    navigation.navigate('LeaderboardUserModal', { userData, gameType, promotionType, leaderboardTypeDetails, isPodium })
   }
 
   const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
@@ -102,9 +103,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       return { value: item.startTime, label }
     })
 
-  const refreshUserList = useRef(async (gameType, promotionType, groupId, filter, overrideParams?) => {
+  const refreshUserList = useRef(async (gameType, groupId, filter, overrideParams?) => {
     setLoading(true)
-    await store.LeaderboardStore.fetchLeaderboardUserLists(gameType, promotionType, groupId, filter, overrideParams)
+    await store.LeaderboardStore.fetchLeaderboardUserLists(gameType, selectedPromotionIndex, groupId, filter, overrideParams)
     setLoading(false)
   }).current
 
@@ -189,7 +190,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      refreshUserList(gameType, promotionType, groupId, { index: itemIndex, date: _date, time })
+      refreshUserList(gameType, groupId, { index: itemIndex, date: _date, time })
     })()
     setShow(false)
   }
@@ -201,7 +202,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      refreshUserList(gameType, promotionType, groupId, { date: _date })
+      refreshUserList(gameType, groupId, { date: _date })
     })()
     setShow(false)
   }
@@ -305,8 +306,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   useEffect(() => {
     (async () => {
-      const filter: any = store.LeaderboardStore.initialFilter(gameType, promotionType, groupId, isAfterStartTime, isIntervalActive, leaderBoardFinished)
-      refreshUserList(gameType, promotionType, groupId, filter, overrideParams)
+      const filter: any = store.LeaderboardStore.initialFilter(gameType, selectedPromotionIndex, groupId, isAfterStartTime, isIntervalActive, leaderBoardFinished)
+      refreshUserList(gameType, groupId, filter, overrideParams)
     })()
 
     return () => {
@@ -456,6 +457,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             />
           )}
           <SwipeModal
+            tag={'LeaderboardInfo'}
             ref={infoRef}
             onBackdropPress={onModalHide}
             slideDirection={'top'}

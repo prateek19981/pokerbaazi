@@ -36,6 +36,12 @@ const personalisedTargetActions = self => ({
     self.targetDetails = null
   },
 
+  setIsFilterModalVisible: (value: boolean) => {
+    if (self.isFilterModalVisible !== value) {
+      self.isFilterModalVisible = value
+    }
+  },
+
   fetchCoinsLedger: flow(function* (targetId: number, increaseOffset = false) {
 
     if (!increaseOffset || (increaseOffset && self.coinsLedgerTotalRecords > self.coinsLedger.length)) {
@@ -237,6 +243,7 @@ export const PersonalisedTargetModel = types
     recentClaimsSummary: [],
     totalRecentClaims: 0,
     recentClaimsOffset: 0,
+    isFilterModalVisible: false,
 
   }))
   .views(self => ({

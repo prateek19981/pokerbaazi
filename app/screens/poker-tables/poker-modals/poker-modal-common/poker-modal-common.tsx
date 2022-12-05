@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -19,7 +19,7 @@ enum MESSAGE_ID {
   NO_BALANCE = 299
 
 }
-
+// TODO - Refactor to make it dynamic for multiple messages and header - by Bhavya
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
 
   const navigation = useNavigation()
@@ -28,6 +28,10 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const commonModalRef = useRef(null)
   const headerInputRef = useRef(null)
   const descriptionInputRef = useRef(null)
+  const secondHeaderRef = useRef<View>(null)
+  const secondHeaderInputRef = useRef(null)
+  const secondDescriptionInputRef = useRef(null)
+  const footerTextRef = useRef(null)
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
@@ -58,8 +62,21 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
         description: data.message,
         header: data.header || 'Info',
+        secondHeader: data.secondHeader,
+        secondDescription: data.secondDescription,
+        footerText: data.footerText
       }
     }
+
+    if (data.secondHeader && data.secondDescription) {
+      secondHeaderRef.current.setNativeProps({ display: 'flex' })
+      secondHeaderInputRef.current.setNativeProps({ text: `${data.secondHeader || ''}` })
+      secondDescriptionInputRef.current.setNativeProps({ text: `${data.secondDescription || ''}` })
+      footerTextRef.current.setNativeProps({ text: `${data.footerText || ''}` })
+    } else {
+      secondHeaderRef.current.setNativeProps({ display: 'none' })
+    }
+
     headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })
     descriptionInputRef.current.setNativeProps({ text: `${data.description || ''}` })
     messageId.current = data.id
@@ -74,14 +91,12 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <SwipeModal
+    <SwipeModalNonAnimated
       ref={commonModalRef}
       tag={'PokerModalCommon'}
       onBackdropPress={hide}
       onModalHide={hide}
       showHeader={false}
-      inOutAnimation={'fade'}
-      animationDuration={75}
       contentContainerStyle={styles.Container}
       modalStyle={styles.Modal}
     >
@@ -100,6 +115,29 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         underlineColorAndroid={null}
         multiline={true}
       />
+      <View ref={secondHeaderRef} style={styles.SecondHeader}>
+          <CustomTextInput
+            ref={secondHeaderInputRef}
+            style={styles.HeaderText}
+            editable={false}
+            underlineColorAndroid={null}
+            multiline={true}
+          />
+          <CustomTextInput
+            ref={secondDescriptionInputRef}
+            style={styles.ContentText}
+            editable={false}
+            underlineColorAndroid={null}
+            multiline={true}
+          />
+          <CustomTextInput
+            ref={footerTextRef}
+            style={styles.FooterText}
+            editable={false}
+            underlineColorAndroid={null}
+            multiline={true}
+          />
+      </View>
 
       <View style={styles.ContentContainer}>
         {buttons.length ? buttons.map((item, index) => (
@@ -114,7 +152,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         )) : null}
       </View>
 
-    </SwipeModal>
+    </SwipeModalNonAnimated>
   )
 }),
 () => true

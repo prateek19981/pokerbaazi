@@ -21,7 +21,7 @@ export const Options = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom } = store.AppStateStore
 
   Logger.logsEnabled = logsEnabled
@@ -63,9 +63,11 @@ export const Options = observer(() => {
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
       config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_QA
+      config.SFS_SERVER.useSSL = false
     } else {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
       config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+      config.SFS_SERVER.useSSL = true
     }
     store.AppStaticConfigStore.toggleUAT()
   }
@@ -128,6 +130,18 @@ export const Options = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>New Poker Animations</CustomText>
           <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleRiveAnimations}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Rive Animations</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={riveAnimations} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleShowAllInTriangle}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Show All In Triangle on all seats</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={showAllInTriangle} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={toggleUAT}>

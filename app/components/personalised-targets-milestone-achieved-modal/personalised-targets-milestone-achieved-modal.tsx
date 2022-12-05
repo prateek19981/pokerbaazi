@@ -3,13 +3,22 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomLottieView, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomLottieView,
+  CustomText,
+  CustomTouchableOpacity,
+  PersonalisedTargetsPrizeItem,
+  SwipeModal,
+} from '@components'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './personalised-targets-milestone-achieved-modal.styles'
+import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
 
 export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
 
@@ -65,8 +74,9 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
         animationOffset={-350}
         isVisible={isVisible}
         contentContainerStyle={styles.ContentContainer}
-        inOutAnimation={'slide'}
+        inOutAnimation={ModalAnimation.SLIDE}
         slideDirection={'bottom'}
+        tag={'PersonalisedTargetsMilestoneAchievedModal'}
       >
         <View style={styles.LottieContainer} pointerEvents={'none'}>
           <CustomLottieView

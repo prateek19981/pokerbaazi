@@ -5,7 +5,6 @@ import { useNavigation } from '@react-navigation/core'
 import { SwipeModal } from '@components'
 import { styles } from './rewards-common-modal.styles'
 import { StoreRewardModalUI, StoreRewardModalSuccessUI } from './components'
-import { StoreRewardPowerUpModalUI } from './components/store-rewards-powerup-modal'
 import { getDateInUTC } from '@utils'
 
 interface RewardsCommonModalProps {
@@ -31,7 +30,6 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
   const placeOrderHandler = async (modalData, modalType) => {
     if (modalType.includes('physical')) {
       onHideModal()
-      // @ts-ignore
       return navigation.navigate('StoreRewardAddressScreen', { modalData })
     }
     onSubmit(modalData.productId)
@@ -72,6 +70,7 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
 
   return (
     <SwipeModal
+      tag={'RewardsCommonModal'}
       isVisible={visible}
       showHeader={false}
       contentContainerStyle={styles.SwipeContentStyle}

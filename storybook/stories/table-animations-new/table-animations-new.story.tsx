@@ -1489,7 +1489,7 @@ export const NewTableAnimationStory = () => {
         <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
         <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
         <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
-        {tests.renderButtons()}
+        {/* {tests.renderButtons()} */}
       </CustomImageBackground>
     )
   }
@@ -1500,16 +1500,17 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <TimingUseCase/>
-            <WinnerUseCase/>
-            <BankUseCase/>
-            <DealCardsUseCase/>
+            <ChatsBubbleUseCase/>
             <StatusUseCase/>
-            <DealerUseCase/>
-            <ChipsUseCase/>
-            <OpenCardsUseCase/>
-            <BankUseCase/>
             <StatusesUseCase/>
+            <BankUseCase/>
+            <ChipsUseCase/>
+            <BankUseCase/>
+            <WinnerUseCase/>
+            <TimingUseCase/>
+            <DealCardsUseCase/>
+            <DealerUseCase/>
+            <OpenCardsUseCase/>
             <PlayerUseCase/>
             <ResetUseCase/>
             <CardsHandStrengthUseCase/>
@@ -1517,7 +1518,6 @@ export const NewTableAnimationStory = () => {
             <RitUseCase/>
             <SeatsSpinUseCase/>
             <EmojiUseCase/>
-            <ChatsBubbleUseCase/>
             <ThrowObjectUseCase/>
           </ScrollView>
         </View>

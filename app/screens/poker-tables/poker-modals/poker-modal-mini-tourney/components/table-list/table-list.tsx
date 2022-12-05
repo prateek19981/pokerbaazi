@@ -9,7 +9,13 @@ import { FlatList, images } from '@utils'
 import { TableListProps } from './table-list.props'
 import { styles } from './table-list.styles'
 
-const ITEM_HEIGHT = 40
+const ListHeader = () => (
+  <View style={[styles.HeaderContainer, styles.H30]}>
+    <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Table</CustomText>
+    <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Players</CustomText>
+    <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Min/Max</CustomText>
+  </View>
+)
 
 export const TableList: FunctionComponent<TableListProps> = memo((props) => {
   const store = useStores()
@@ -18,7 +24,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
 
-  const renderItems = ({ item }) => {
+  const renderItem = ({ item }) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
     const [, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
@@ -55,32 +61,19 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
       </CustomTouchableOpacity>
     )
   }
-  const ListHeader = () => {
-    return (
-      <View style={[styles.HeaderContainer, styles.H30]}>
-        <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Table</CustomText>
-        <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Players</CustomText>
-        <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Min/Max</CustomText>
-      </View>
-    )
-  }
-
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
 
   return (
-    <FlatList
-      data={tableList}
-      renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader />}
-      keyExtractor={item => item.tableId.toString()}
-      ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
-      stickyHeaderIndices={[0]}
-      initialNumToRender={8}
-      style={styles.ListContainer}
-      getItemLayout={getItemLayout}
-    />
+    <>
+      <ListHeader />
+      <FlatList
+        data={tableList}
+        renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item.tableId.toString()}
+        ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
+        style={styles.ListContainer}
+      />
+    </>
   )
 }
 )

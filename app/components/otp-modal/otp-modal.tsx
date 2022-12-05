@@ -5,7 +5,7 @@ import { secureMail, secureMobileNo } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 
-import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { SwipeModal } from '../swipe-modal'
 import { Button } from '../rn-elements/rn-elements'
 import { OtpView } from '../otp-view/otp-view'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
@@ -96,6 +96,7 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
       onModalClosing={onModalClose}
       avoidKeyboard={true}
       keyboardVerticalOffset={64}
+      tag={'OTPModal'}
     >
       <View style={styles.Container}>
         <View style={styles.ContainerLock}>

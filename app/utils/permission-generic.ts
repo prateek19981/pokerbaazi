@@ -32,3 +32,7 @@ export const checkPermission = async (permission) => {
 export const appTrackingTransparency = async () => {
   Device.isIOS && checkPermission(PERMISSIONS.IOS.APP_TRACKING_TRANSPARENCY)
 }
+
+export const pushNotificationPermission = async () => {
+  Device.isAndroid && Device.getAndroidVersion() >= 33 && checkPermission(PERMISSIONS.ANDROID.POST_NOTIFICATIONS)
+}

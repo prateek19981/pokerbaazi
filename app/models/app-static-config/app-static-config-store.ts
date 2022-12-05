@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Api, CleverTapNativeDisplayService, Logger, Sentry } from '@services'
+import { Api, CleverTap, Logger, Sentry } from '@services'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -219,12 +219,8 @@ const staticConfigActions = (self) => ({
     ])
     if (Device.isFull) {
       const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-      // TODO: TO BE FIXED
-      // const response = yield CleverTapNativeDisplayService.getClevertapDisplayUnits()
-      const response = {}
-      const cleverTapUserSegment = response?.error
-        ? self.rootStore.AppConfigStore.userCurrentSegment
-        : response?.custom_kv?.USER_SEGMENT_ID || ""
+      const response = yield CleverTap.getCTUserSegment()
+      const cleverTapUserSegment = response || self.rootStore.AppConfigStore.userSegmentKey
       const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment
       Logger.info(JSON.stringify({
         localUserSegment,
@@ -297,6 +293,8 @@ export const AppStaticConfigModel = types
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     newBlocksEnabled: types.optional(types.boolean, true),
+    riveAnimations: types.optional(types.boolean, false),
+    showAllInTriangle: types.optional(types.boolean, false),
     tableLogsEnabled: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
     logsEnabled: types.optional(types.boolean, false),
@@ -395,6 +393,9 @@ export const AppStaticConfigModel = types
     toggleNewBlocksEnabled: () => {
       self.newBlocksEnabled = !self.newBlocksEnabled
     },
+    toggleRiveAnimations: () => {
+      self.riveAnimations = !self.riveAnimations
+    },
     toggleOptionsOpen: () => {
       self.optionsOpen = !self.optionsOpen
     },
@@ -408,5 +409,9 @@ export const AppStaticConfigModel = types
 
     toggleTableLogsEnabled: () => {
       self.tableLogsEnabled = !self.tableLogsEnabled
+    },
+
+    toggleShowAllInTriangle: () => {
+      self.showAllInTriangle = !self.showAllInTriangle
     },
   }))

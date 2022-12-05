@@ -2,7 +2,7 @@ import React, { ForwardedRef, forwardRef, Fragment, memo, useEffect, useImperati
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { IconAvatar, SwipeModal, CustomImage, CustomTouchableOpacity, CustomText, CustomTextInput } from '@components'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, IconAvatar, SwipeModalNonAnimated } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, FlatList, formatDate, getAvatarIcon, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -814,11 +814,10 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   }
 
   return (
-      <SwipeModal
+      <SwipeModalNonAnimated
         ref={playerInfoModalRef}
         onBackdropPress={hideModal}
         showHeader={false}
-        inOutAnimation={'none'}
         tag={'PokerModalPlayerDetails PlayerInfo'}
       >
         <View style={styles.Container}>
@@ -866,6 +865,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           </View>
 
         </View>
-      </SwipeModal>
+      </SwipeModalNonAnimated>
   )
 }))

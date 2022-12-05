@@ -191,8 +191,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     TestLabel: {
       fontSize: 8,
       position: 'absolute',
-      top: 12,
-      left: 8,
+      top: 14,
+      right: 40,
       color: colors.inverseBlackWhiteColor,
     } as TextStyle,
 

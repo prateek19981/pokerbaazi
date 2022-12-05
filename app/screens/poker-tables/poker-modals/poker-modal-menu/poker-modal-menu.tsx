@@ -123,7 +123,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       screen = 'HomePracticeGames'
       navigationParams.tab = FREEROLL_PRACTICE_TABS.practice.name
     } else if (gameState?.isAllInFold) {
-      screen = 'HomeAllInOrFold'
+      screen = 'HomeCashGames'
+      navigationParams.gameListType = GAME_LIST_TYPE.All_IN_OR_FOLD
     } else {
       navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
     }
@@ -659,6 +660,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   return (
     <SwipeModal
+      tag={'PokerModalMainMenu'}
       ref={gameMenuModalRef}
       onBackdropPress={hide}
       slideDirection={'left'}

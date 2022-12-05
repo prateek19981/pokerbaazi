@@ -837,7 +837,22 @@ const pokerTableEventActions = (self) => ({
         })
       }
     } else {
-      return await self.c.userSitOut(false, 2, null, self.roomId)
+      const currentUser = self.room.userList.find(user => user.username === sfsLoginDetails.username)
+      if (currentUser?.stake === 0) {
+        const gameState: any = { }
+
+        gameState.gameTableMessagesDetails = {
+          id: 299,
+          message: 'You need to add more chips to the table in order to continue.',
+          timestamp: null
+        }
+        gameState.gameHandId = self.room.gameState
+
+        // Show no balance message
+        self.room.fireAnimationEvent('table-common-message-show', gameState)
+      } else {
+        return await self.c.userSitOut(false, 2, null, self.roomId)
+      }
     }
   },
 
@@ -899,15 +914,24 @@ const pokerTableEventActions = (self) => ({
   async getUserTopUpAvailability(seatId, isOverride) {
     Logger.log('getUserTopUpAvailability', seatId, isOverride)
     Logger.log('zoomConfigId', self.zoomConfigId)
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    Logger.log('zoomLobbyProperties', zoomLobbyProperties)
-    Logger.log('lobbyName', self.lobbyRoomName)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(seatId, isOverride, self.uniquePlayerId, self.lobbyRoomName)
+    if (self.isZoom) {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      Logger.log('zoomLobbyProperties', zoomLobbyProperties)
+      Logger.log('lobbyName', self.lobbyRoomName)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(seatId, isOverride, self.uniquePlayerId, self.lobbyRoomName)
+
+    } else {
+      return await self.c.getUserTopUpAvailability(seatId, isOverride, null, self.roomId)
+    }
   },
 
   async topUpUserChips(topupAmount) {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(topupAmount, self.uniquePlayerId, self.lobbyRoomName)
+    if (self.isZoom) {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(topupAmount, self.uniquePlayerId, self.lobbyRoomName)
+    } else {
+      return await self.c.topUpUserChips(topupAmount, null, self.roomId)
+    }
   }
 
 })
@@ -995,7 +1019,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isTourney() {
-    return ![LOBBY_ID.CASH_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
+    return ![LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
   },
 
   get isZoom() {

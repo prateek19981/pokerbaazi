@@ -60,6 +60,7 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
 
   return (
     <SwipeModal
+      tag={'ToasterNotification'}
       isVisible={isVisible}
       backdropColor={colors.palette.transparent}
       onBackdropPress={onModalHide}

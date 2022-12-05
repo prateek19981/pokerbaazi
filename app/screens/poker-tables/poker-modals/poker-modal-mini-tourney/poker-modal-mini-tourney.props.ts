@@ -14,7 +14,7 @@ export interface PokerModalMiniTourneyComponentProps {
   renderContent: boolean
   error: boolean
   onHide: () => void
-  setModalOpen: () => void
+  onShow: () => void
   loaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
 }

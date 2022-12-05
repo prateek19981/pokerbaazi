@@ -21,6 +21,7 @@ export const HowItWorksModal: React.FunctionComponent<HowItWorksModalProps> = (p
 
   return (
     <SwipeModal
+      tag={'RAFHowItWorksodal'}
       isVisible={visible}
       showHeader={false}
       contentContainerStyle={styles.SwipeContentStyle}

@@ -19,6 +19,7 @@ export interface HomeCashGamesItemInterface {
 
 export interface ListItemProps {
   onPress?: (item: object) => void
+  onLongPress?: (item: object) => void
   item?: HomeCashGamesItemInterface
   isLoading?: boolean
   index?: number

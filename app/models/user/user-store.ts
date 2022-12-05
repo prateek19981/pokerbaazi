@@ -3,7 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
-import { GAME_ID, SNACKBAR_STATUS, TOURNEY_TYPE } from '@constants'
+import { GAME_ID, SNACKBAR_STATUS, ToasterPriority, TOURNEY_TYPE } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
@@ -496,6 +496,15 @@ const userActions = self => ({
       const data = result?.msg?.response?.data || []
       return data[0] || {}
     } catch (error) {
+      switch (error.code) {
+        case ERROR_CODES.BANNED_STATE: {
+          self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: error.message,
+          }, { translate: false, priority: ToasterPriority.HIGH })
+          return error
+        }
+      }
       self.rootStore.showApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
       return false
     }

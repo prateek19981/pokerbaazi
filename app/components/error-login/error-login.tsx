@@ -31,6 +31,7 @@ export const LoginErrorModal = memo(forwardRef((props: LoginErrorModalProps, ref
       onModalHide={hide}
       showHeader={false}
       animationOffset={-500}
+      tag={'ErrorLogin'}
     >
       <View style={styles.Container}>
         <CustomText style={styles.ErrorTitle}>Logged Out</CustomText>

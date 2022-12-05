@@ -1,11 +1,48 @@
-import { Logger } from '@baazi-games/rn-services-logger'
 import { AudioPlayer, sounds } from './load-sounds'
+import { deeplinkNavigate } from './deeplink-navigate'
+import { Logger } from '@baazi-games/rn-services-logger'
 
-export const handleNotification = (remoteMessage, store) => {
+Logger.logsEnabled = false
+const parseData = (stringData) => {
+  if (stringData && typeof stringData === 'string') {
+    return JSON.parse(stringData)
+  }
+  return stringData
 
+}
+
+const getRedirectionData = (notificationData) => {
+  if (notificationData) {
+    try {
+      const redirectionData: any = {}
+
+      const data = parseData(notificationData)
+
+      if (data) {
+        if (data.wzrk_dl) {
+          redirectionData.redirectionType = 'DEEPLINK'
+          redirectionData.redirectionParams = { redirectionUrl: data?.wzrk_dl }
+        } else {
+          redirectionData.redirectionType = data.redirectionType
+          redirectionData.redirectionParams = parseData(data.redirectionParams)
+          if (redirectionData.redirectionParams) {
+            redirectionData.redirectionParams.extraParams = parseData(redirectionData.redirectionParams.extraParams)
+          }
+        }
+      }
+      return redirectionData
+    } catch (error) {
+      return null
+    }
+  }
+
+  return null
+}
+
+export const handleNotification = async (remoteMessage, store) => {
   const { notification, data, messageId, sentTime } = remoteMessage
 
-  if (data?.is_visible_in_app === '1') {
+  if (data?.is_visible_in_app !== '0') {
 
     const notificationSound = data?.wzrk_sound
 
@@ -16,33 +53,7 @@ export const handleNotification = (remoteMessage, store) => {
       AudioPlayer.playSoundNew('generic', true)
     }
 
-    const redirectionData:any = {}
-    try {
-      if (data?.redirectionType) {
-        redirectionData.redirectionType = data.redirectionType
-      }
-
-      const redirectionParams = data.redirectionParams
-      if (redirectionParams) {
-
-        if (typeof redirectionParams === 'string') {
-          redirectionData.redirectionParams = JSON.parse(redirectionParams)
-        } else {
-          redirectionData.redirectionParams = redirectionParams
-        }
-
-        const extraParams = redirectionData.redirectionParams.extraParams
-        if (extraParams) {
-          if (typeof extraParams === 'string') {
-            redirectionData.redirectionParams.extraParams = JSON.parse(extraParams)
-          } else {
-            redirectionData.redirectionParams.extraParams = extraParams
-          }
-        }
-      }
-    } catch (error) {
-      Logger.log('Invalid notification data - ', data.redirectionParams)
-    }
+    const redirectionData:any = getRedirectionData(data)
 
     const targetId = redirectionData.redirectionParams?.extraParams?.TARGET_ID
     const milestoneId = redirectionData.redirectionParams?.extraParams?.MILESTONE_ID
@@ -53,7 +64,7 @@ export const handleNotification = (remoteMessage, store) => {
       store.ToasterStore.showNotification({
         title: notification?.title || data?.nt || 'PokerBaazi',
         description: notification?.body || data.nm || 'New Notification',
-        imageUrl: data?.imageUrl || data?.ico,
+        imageUrl: data?.imageUrl || data?.wzrk_bp || data?.ico,
         data,
         messageId,
         sentTime,
@@ -61,5 +72,12 @@ export const handleNotification = (remoteMessage, store) => {
         redirectionData,
       })
     }
+  }
+}
+
+export const handleNotificationClicked = async (remoteMessage, store, navigation) => {
+  const redirectionData:any = getRedirectionData(remoteMessage?.data)
+  if (redirectionData) {
+    deeplinkNavigate(navigation, redirectionData, store)
   }
 }

@@ -19,7 +19,7 @@ export interface ModalProps {
 const routes = [
   { routeName: 'Home', navigateTo: 'LobbyNavigator', params: { } },
   { routeName: 'Cash Games', navigateTo: 'HomeCashGames', params: { gameListType: GAME_LIST_TYPE.CASH_GAME } },
-  { routeName: 'All-in or Fold', navigateTo: 'HomeAllInOrFold', itemKey: "AOF", params: { } },
+  { routeName: 'All-in or Fold', navigateTo: 'HomeCashGames', itemKey: "AOF", params: { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD } },
   { routeName: 'Tournaments', navigateTo: 'HomeTourney', params: { } },
   { routeName: 'Sit & Go', navigateTo: 'HomeSitAndGo', params: { } },
   { routeName: 'Freerolls & Practice', navigateTo: 'HomePracticeGames', params: { } },

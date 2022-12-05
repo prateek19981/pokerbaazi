@@ -98,7 +98,6 @@ const pokerTableModelHooks = (self) => ({
     )
 
     self.connector.on('connected', () => {
-      console.log('connected')
       if (isAlive(self)) {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
         self.setInitialized(false)
@@ -107,7 +106,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('disconnect', (data) => {
-      console.log('disconnect')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
         self.setInitialized(false)
@@ -118,21 +116,18 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('reconnect_attempt', () => {
-      console.log('reconnect_attempt')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
 
     self.connector.on('reconnect_failed', () => {
-      console.log('reconnect_failed')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', (data) => {
-      console.log('error')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -143,7 +138,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connect_error', (data) => {
-      console.log('connect_error')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -182,6 +176,8 @@ const pokerTableModelHooks = (self) => ({
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
       if (exitTableIndex >= 0) {
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
+        // reset chat before shifting table
+        exitTable?.c?.gameState?.setState({ chatMessages: [] })
         yield self.rootStore.PokerTables.exitTable(exitTable, false)
       }
       self.destroyConnector()
@@ -400,7 +396,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isTourney() {
-    return ![LOBBY_ID.CASH_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
+    return ![LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
   },
 
   get isZoom() {

@@ -167,7 +167,7 @@ export class DummyRoomHandler extends DummyBaseConnector {
       [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
       [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
       [CONSTANTS.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
-      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
+      [CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.TOPUP_REQUEST]: topUp,
       [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
       [CONSTANTS.SMILY_REQUEST]: sendEmoji,

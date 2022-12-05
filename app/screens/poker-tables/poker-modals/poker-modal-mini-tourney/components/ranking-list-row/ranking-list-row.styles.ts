@@ -1,10 +1,14 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { MODAL_WIDTH } from '../../../constants'
+
+export const ITEM_HEIGHT = 46
+const BADGE_HEIGHT = ITEM_HEIGHT - 6
 
 export const styles = StyleSheet.create({
 
   RankLabel: {
-    flex: 0.2,
+    flex: 0.15,
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
@@ -53,7 +57,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   UsernameLabel: {
-    flex: 0.47,
+    flex: 0.52,
     fontSize: 12,
     paddingLeft: 10,
     fontFamily: fonts.regular,
@@ -61,7 +65,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   UsernameLabelMoreFlex: {
-    flex: 0.57,
+    flex: 0.6,
   } as TextStyle,
 
   UsernameLabelLessFlex: {
@@ -98,10 +102,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SubContainer: {
+    width: MODAL_WIDTH,
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'center',
-    height: 46,
+    height: ITEM_HEIGHT,
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.black45,
     backgroundColor: colors.palette.black2F,
@@ -120,8 +125,8 @@ export const styles = StyleSheet.create({
   Badge: {
     position: 'absolute',
     width: 4,
-    height: 36,
-    top: 2,
+    height: BADGE_HEIGHT,
+    top: (ITEM_HEIGHT - BADGE_HEIGHT) / 2,
     left: 0,
     backgroundColor: colors.palette.green11B,
   } as ViewStyle,

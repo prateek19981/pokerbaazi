@@ -34,6 +34,8 @@ export class GameState {
 
   currentBetAmount = 0
 
+  isHandFinished = false
+
   userNotes = []
 
   gameTotalPotAmount = null
@@ -160,6 +162,7 @@ export class GameState {
     const reInitialize = {
       flopState: null,
       currentBetAmount: 0,
+      isHandFinished: false,
       userNotes: [],
       gameTotalPotAmount: null,
       openCards: [],
@@ -181,6 +184,7 @@ export class GameState {
 
         if (user) {
           this.currentBetAmount = user.amount
+          this.isHandFinished = false
         }
 
         params.betChipsInfo.forEach((user) => {

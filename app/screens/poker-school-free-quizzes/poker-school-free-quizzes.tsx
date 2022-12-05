@@ -170,6 +170,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       /></>}
       {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null} */}
       <SwipeModal
+        tag={'PokerSchoolFreeQuizes'}
         isVisible={isVisible}
         onBackdropPress={onBackDropPress}
         slideDirection={'bottom'}

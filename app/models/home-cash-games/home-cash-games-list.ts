@@ -1,13 +1,12 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -16,7 +15,7 @@ export const HomeCashGamesGroupsListModel = types
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     zoomFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
-    zoomGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    aofFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     cashGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
@@ -44,7 +43,12 @@ export const HomeCashGamesGroupsListModel = types
     },
     get zoomGameList() {
       const filteredListData = self.zoomFilterDetails.filter(self.list, self.zoomList)
-      self.filterDetails.sortList(filteredListData)
+      self.zoomFilterDetails.sortList(filteredListData)
+      return filteredListData
+    },
+    get aofGameList() {
+      const filteredListData = self.aofFilterDetails.filter(self.list, self.zoomList)
+      self.aofFilterDetails.sortList(filteredListData)
       return filteredListData
     },
   }))
@@ -70,18 +74,25 @@ export const HomeCashGamesGroupsListModel = types
     setOpenSelectedTable: function(data) {
       self.openSelectedTable = data
     },
-    convertZoomList: function (list) {
-      return list.map((item) => {
-        const [address] = item.serverAddress.split(';')
-        return {
-          ...item,
-          playersCount: item.joinedUserCount,
-          gameId: item.miniGameTypeId,
-          listType: item.coinTypeId === 2 ? 'practiceGame' : 'cashGame',
-          id: item.roomName + '_' + item.configId,
-          serverAddress: address
+    convertZoomList: function (list, originalListType) {
+      const finalList = []
+      list.forEach((item) => {
+        const coinTypeId = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
+        if (coinTypeId === item.coinTypeId) {
+          const [address] = item.serverAddress.split(';')
+          finalList.push({
+            ...item,
+            playersCount: item.joinedUserCount,
+            gameId: item.miniGameTypeId,
+            listType: originalListType,
+            coinType: item.coinTypeId,
+            id: item.roomName + '_' + item.configId,
+            serverAddress: address,
+            newGameEngine: true,
+          })
         }
       })
+      return finalList
     },
 
     getSingleItemByCoinTypeGameId: (coinType: COIN_TYPE = COIN_TYPE.PRACTICE, gameId: GAME_ID[] = [GAME_ID.HOLD_EM]) => {
@@ -113,33 +124,44 @@ export const HomeCashGamesGroupsListModel = types
     }),
   }))
   .actions((self) => ({
-    fetchCashGameList: flow(function* (listType: string) {
+    fetchCashGameList: flow(function* (listType: GAME_LIST_TYPE) {
       const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response && response.success) {
-        self.filterDetails.setListType(listType)
-        self.cashGameDetails.setListType(listType)
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
-        return response.list.map((item) => {
-          const key = `${item.gameId}_${item.bigBlind}`
-          return {
-            ...item,
-            imageUrl: cashGameListTags[key]?.imageUrl || '',
-            imageWidth: cashGameListTags[key]?.imageWidth || 0,
-            imageHeight: cashGameListTags[key]?.imageHeight || 0
+        const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
+        const finalList = []
+        response.list.forEach((item) => {
+          if (item.coinType === coinTypeId) {
+            const key = `${item.gameId}_${item.bigBlind}`
+            finalList.push({
+              ...item,
+              imageUrl: cashGameListTags[key]?.imageUrl || '',
+              imageWidth: cashGameListTags[key]?.imageWidth || 0,
+              imageHeight: cashGameListTags[key]?.imageHeight || 0
+            })
           }
         })
+        return finalList
       } else {
         self.isFailed = true
         self.isLoading = false
       }
       return null
     }),
-    fetchZoomList: flow(function* (listType) {
+    fetchZoomList: flow(function* (listType: GAME_LIST_TYPE) {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
-          const response = yield Api.getLobbyList({ lobbyId: listType === 'practiceGame' ? [11, 12] : [11] })
+          const lobbyId = []
+          if (listType === GAME_LIST_TYPE.CASH_GAME) {
+            lobbyId.push(LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME)
+          } else if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
+            lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
+          } else if (listType === GAME_LIST_TYPE.PRACTICE_GAME) {
+            lobbyId.push(LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.RING_GAME)
+          }
+          const response = yield Api.getLobbyList({ lobbyId })
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
-          return self.convertZoomList(response?.msg?.list)
+          return self.convertZoomList(response?.msg?.list, listType)
         } catch (e) {
           Sentry.log(`Error in fetching lobby list -${e}`)
         }
@@ -148,16 +170,17 @@ export const HomeCashGamesGroupsListModel = types
     })
   }))
   .actions((self) => ({
-    fetch: flow(function* (listType: string) {
+    fetch: flow(function* (listType: GAME_LIST_TYPE) {
       self.isLoading = true
       self.isFailed = false
 
-      const fetchListArr = [yield self.fetchCashGameList(listType)]
-
-      fetchListArr.push(yield self.fetchZoomList(listType))
+      const fetchListArr = [yield self.fetchZoomList(listType)]
+      if (listType !== GAME_LIST_TYPE.All_IN_OR_FOLD) {
+        fetchListArr.push(yield self.fetchCashGameList(listType))
+      }
       const result = yield Promise.all(fetchListArr)
 
-      const [cashGameList, zoomGameList] = result || []
+      const [zoomGameList, cashGameList] = result || []
 
       self.setZoomList(zoomGameList || [])
 

@@ -1,7 +1,7 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
 import { convertNumberToCommasKLC } from '@utils'
-import { MAX_OPEN_TABLES } from '@constants'
+import { GAME_TYPE, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
 
@@ -166,7 +166,7 @@ const pokerTableMainActions = (self) => ({
       return table
 
     } catch (e) {
-      Logger.log('main error', e)
+      Logger.error('main error', e)
     }
   }),
 
@@ -646,15 +646,15 @@ const newServerTableMainActions = (self) => ({
     }
   }),
 
-  joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount, gameType) {
+  joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount: number, gameType: GAME_TYPE) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
     yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
   }),
 
   getUserBalance: flow(function*() {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    const { balance } = yield sfsConnector.getLobbyBalance()
-    return balance
+    const { balance, practiceBalance } = yield sfsConnector.getLobbyBalance()
+    return { balance, practiceBalance }
   })
 })
 

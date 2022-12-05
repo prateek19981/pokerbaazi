@@ -274,7 +274,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       // Setting blank Career stats before fetching the career stats
       playerInfoModalRef.current.setStatisticsData(statsData)
 
-      const gameType = isTourney ? 'tournament' : (isZoomGame ? 'zoom' : 'cash')
+      const gameType = isTourney ? 'tournament' : isZoomGame ? 'zoom' : isAllInFold ? 'allin-fold' : 'cash'
       colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
       getPlayerNote()
       const myCareerStats = await store.MyCareerStore.getMyCareerStats(gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)

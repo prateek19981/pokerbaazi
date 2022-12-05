@@ -25,6 +25,7 @@ export const Snackbar = memo(forwardRef((props: SnackbarProps, ref) => {
 
   return (
     <SwipeModal
+      tag={'CashierResponsibleGamingSnackbar'}
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
       containerStyle={styles.ModalContainerStyle}

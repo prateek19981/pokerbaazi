@@ -1,6 +1,10 @@
-import { GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
 export interface HomeCashGamesItemInterface {
+  coinTypeId: COIN_TYPE
+  newGameEngine?: boolean
+  configId?: number
+  lobbyId?: number
   roomName?: string
   isRit?: boolean
   id?: number,
@@ -21,6 +25,7 @@ export interface HomeCashGamesItemInterface {
 
 export interface ListItemProps {
   onPress?: (item: object) => void
+  onLongPress?: (item: object) => void
   item?: HomeCashGamesItemInterface
   isLoading?: boolean
   index?: number

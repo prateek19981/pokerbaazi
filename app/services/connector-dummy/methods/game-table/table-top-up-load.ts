@@ -1,4 +1,4 @@
-import { TOPUP_LOAD_REQUEST } from '../dummy-connector-methods'
+import { ZOOM_TOPUP_LOAD_REQUEST } from '../dummy-connector-methods'
 
 function processTopUpLoad(this, response) {
   const result: any = {}
@@ -18,7 +18,7 @@ function processTopUpLoad(this, response) {
 
 export default {
   responseHandlers: [{
-    triggerAction: TOPUP_LOAD_REQUEST,
+    triggerAction: ZOOM_TOPUP_LOAD_REQUEST,
     processMethod: processTopUpLoad,
   }],
 }

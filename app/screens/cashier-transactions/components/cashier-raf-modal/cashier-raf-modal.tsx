@@ -25,6 +25,7 @@ export const CashierRafModal: React.FunctionComponent<CashierRafModalProps> = (p
   }
   return (
     <SwipeModal
+      tag={'CashierTransactionsRAFModal'}
       isVisible={visible}
       showHeader={false}
       contentContainerStyle={styles.SwipeContentStyle}

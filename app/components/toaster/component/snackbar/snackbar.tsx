@@ -39,6 +39,7 @@ export const Snackbar = (props: ToastProps) => {
 
   return (
     <SwipeModal
+      tag={'ToasterSnackbar'}
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
       containerStyle={styles.ModalContainerStyle}

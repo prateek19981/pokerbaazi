@@ -1,5 +1,7 @@
-export interface TableRankAndPaidPlacesProps { }
-
+import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
+export interface TableRankAndPaidPlacesProps {
+ table:PokerTableViewNew
+}
 export interface TableRankAndPaidPlacesRef {
-    setLeaderboardData: (data: ObjectType) => void
+   showLeaderboardData: (data: ObjectType) => void
 }

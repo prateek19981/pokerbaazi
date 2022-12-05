@@ -79,7 +79,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
   })
 
   return (
-    <View style={styles.Container}>
+    <View style={[styles.Container, (lateRegAvailable || isTourneyOnBreak) && styles.BiggerContainer]}>
       <View style={styles.TourneyNameHeader}>
         <CustomText style={styles.TitleLabel}>{tourneyName}</CustomText>
       </View>
@@ -131,7 +131,7 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
                 }
               </View>
             </View>
-            <View style={[styles.InnerContainer, lateRegAvailable && isTourneyOnBreak ? styles.TourneyBreakRowBiggerContainer : styles.TourneyBreakRowContainer]}>
+            <View style={[styles.InnerContainer, styles.TourneyBreakRowContainer]}>
               <View style={styles.EntrantsContainer}>
                 <CustomText style={styles.InnerHeader}>Paid</CustomText>
                 <CustomText style={styles.Contents}>{paidPlayers || '-'}</CustomText>

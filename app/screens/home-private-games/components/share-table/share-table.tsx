@@ -1,9 +1,18 @@
 import React, { useRef } from 'react'
-import { View, Share, Clipboard } from 'react-native'
+import { Clipboard, Share, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Header, CustomTouchableOpacity, CardView, CustomText, CustomTextInput, CustomLottieView } from '@components'
+import {
+  ButtonType,
+  CardView,
+  CustomLottieView,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  Header,
+} from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -118,9 +127,9 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
               </View>
             </CustomTouchableOpacity>
           </View>
-          <CustomTouchableOpacity onPress={onShare} style={styles.JoinButton} >
+          <CustomPressable buttonType={ButtonType.LARGE} onPress={onShare} style={styles.JoinButton} >
             <CustomText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</CustomText>
-          </CustomTouchableOpacity>
+          </CustomPressable>
         </CardView>
       </ScrollView>
     </View>

@@ -1,8 +1,8 @@
 /** Game table requests **/
 
 export const LEAVE_SEAT_REQUEST = 'game.leave_Seat'
-export const TOPUP_LOAD_REQUEST = 'zoomlobby.topup_load'
-export const LOBBY_TOPUP_REQUEST = 'zoomlobby.topup'
+export const ZOOM_TOPUP_LOAD_REQUEST = 'zoomlobby.topup_load'
+export const ZOOM_LOBBY_TOPUP_REQUEST = 'zoomlobby.topup'
 export const TOPUP_REQUEST = 'game.topup'
 export const SMILY_REQUEST = 'game.smily'
 export const SITOUT_REQUEST = 'zoomlobby.sitout'

@@ -198,6 +198,7 @@ export const PokerModalWinner = memo(
 
     return (
       <SwipeModal
+        tag={'PokerModalTourneyWinner'}
         ref={bountyModalRef}
         onBackdropPress={hide}
         onModalHide={hide}

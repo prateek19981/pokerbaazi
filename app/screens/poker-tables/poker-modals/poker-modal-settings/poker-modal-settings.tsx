@@ -271,6 +271,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   return (
     <SwipeModal
+      tag={'PokerModalSettings'}
       ref={settingsRef}
       onBackdropPress={onModalHide}
       onModalHide={onModalHide}

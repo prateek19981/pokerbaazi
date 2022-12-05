@@ -6,7 +6,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.blue04,
     flex: 1,
-    alignItems: 'center',
   } as ViewStyle,
 
   FlatListContainer: {

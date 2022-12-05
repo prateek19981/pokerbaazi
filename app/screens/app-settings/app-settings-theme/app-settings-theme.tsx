@@ -1,15 +1,15 @@
-import React, { FunctionComponent, useCallback, useEffect } from 'react'
+import React, { FunctionComponent, useEffect } from 'react'
 import { FlatList, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CardView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { CleverTap } from '@services'
-import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-import { AppTheme } from '../../../models/app-static-config/app-static-config-store'
+import { AppThemeItem } from './components/app-theme-item/app-theme-item'
 import { makeStyles } from './app-settings-theme.styles'
+import { AppTheme } from '../../../models/app-static-config'
 
 interface AppSettingsThemeProps {}
 
@@ -31,12 +31,10 @@ const AppThemes = [
   }
 ]
 
-export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observer(() => {
+export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = () => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
-  const userAppTheme = store.AppStaticConfigStore.appTheme
 
   useEffect(() => {
     CleverTap.profileSet({ appAppearanceScreenOpen: true })
@@ -48,29 +46,9 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
     trackEventCleverTap(TRACK_EVENTS.APP_APPEARANCE_CHANGE, store.AuthStore, { appAppearance: appTheme })
   }
 
-  const renderAppTheme = useCallback(({ item }) => {
-    const onPress = () => { onPressAppThemeChange(item.appTheme) }
-    return (
-      <CustomTouchableOpacity style={styles.AppThemeItemContainerNew} onPress={onPress}>
-        <View style={styles.ThemeTitleTextContainer}>
-          <CustomText style={styles.ThemeTitleText}>{item.title}</CustomText>
-        </View>
-        <View style={styles.AppThemeImageContainer}>
-        <CustomImage
-          style={[
-            styles.AppThemeImage,
-            userAppTheme === item.appTheme ? styles.AppThemeImageActive : styles.AppThemeImageInActive
-          ]}
-          resizeMode={'contain'}
-          source={item.image}
-        />
-        </View>
-        <View style={[styles.CheckBoxContainer, userAppTheme === item.appTheme ? styles.CheckBoxContainerActive : styles.CheckBoxContainerInActive]}>
-          <CustomImage style={userAppTheme === item.appTheme ? styles.CheckBoxActiveImage : styles.CheckBoxImage} source={images['image_checkbox']} tintColor={colors.palette.white}/>
-        </View>
-      </CustomTouchableOpacity>
-    )
-  }, [userAppTheme, isDark])
+  const renderItem = ({ item }) => {
+    return <AppThemeItem item={item} onPressAppThemeChange={onPressAppThemeChange} userAppTheme={store.AppStaticConfigStore.appTheme}/>
+  }
 
   return (
     <View style={styles.Container}>
@@ -85,7 +63,7 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
           <FlatList
             keyExtractor={(item, index) => `${index}`}
             data={AppThemes}
-            renderItem={renderAppTheme}
+            renderItem={renderItem}
             numColumns={3}
             columnWrapperStyle={styles.FlatListContainer}
             showsHorizontalScrollIndicator={false}
@@ -96,4 +74,4 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
       </View>
     </View>
   )
-})
+}

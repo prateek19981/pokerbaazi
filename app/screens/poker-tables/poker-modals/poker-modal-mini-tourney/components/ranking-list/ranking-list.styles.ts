@@ -1,17 +1,19 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { MODAL_WIDTH } from '../../../constants'
 
 export const styles = StyleSheet.create({
   ListHeader: {
     flexDirection: 'row',
     height: 30,
     backgroundColor: colors.palette.black46,
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'center',
+    width: MODAL_WIDTH,
   } as ViewStyle,
 
   RankHeader: {
-    flex: 0.2,
+    flex: 0.15,
     justifyContent: 'center',
     alignItems: 'center',
     fontSize: 11,
@@ -60,6 +62,10 @@ export const styles = StyleSheet.create({
   ListContainer: {
     flex: 1,
     backgroundColor: colors.palette.black2F
+  } as ViewStyle,
+
+  FlatListContentContainer: {
+    paddingBottom: 100,
   } as ViewStyle,
 
   ListFooter: {
@@ -141,5 +147,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.white,
     marginVertical: 30,
+    width: MODAL_WIDTH,
   } as ViewStyle,
 })
