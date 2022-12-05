@@ -70,13 +70,14 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }).current
 
   const setActiveTabIndex = useRef((index, animated = true) => {
-
+    const prevIndex = tabPositionData.activeIndex
     if (index !== tabPositionData.activeIndex) {
       tabPositionData.activeIndex = index
       activeIndex.value = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
-    if (tabPositionData.isCircularRequired) {
+
+    if (prevIndex !== index) {
       requestAnimationFrame(() => {
         sceneViewContainerRef.current?.scrollTo({
           x: initialScrollOffset.value + (index * width),
