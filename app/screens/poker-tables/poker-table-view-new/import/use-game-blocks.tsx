@@ -27,6 +27,7 @@ import { PlayerPoints } from './use-game-points'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { Logger } from '@services'
+import { TableTopUpButton } from '../components/table-top-up-button/table-top-up-button'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
@@ -144,6 +145,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
         <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        {/* Moving TopUp Button from PokerTableViewNew(parent's sibling) to blocks
+         to fix winning percentage and hole cards ui coming below topUp button */}
+        <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       </Animated.View>
     )
   }, [])
