@@ -22,7 +22,7 @@ export const Options = observer(() => {
   const [imageChanged, setImageChanged] = useState(false)
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
-  const { isM0M3User, isBottom } = store.AppStateStore
+  const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
 
   Logger.logsEnabled = logsEnabled
 
@@ -75,6 +75,10 @@ export const Options = observer(() => {
   const onPressToggleTabs = () => {
     store.AppStateStore.toggleTabType()
     codePush.default.restartApp(false)
+  }
+
+  const onPressToggleTableAnimations = () => {
+    store.AppStateStore.toggleTableAnimations()
   }
 
   const openTutorial = useRef(() => {
@@ -151,6 +155,12 @@ export const Options = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>New Poker Animations</CustomText>
           <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressToggleTableAnimations}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Table Animations</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={tableAnimations} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleRiveAnimations}>
