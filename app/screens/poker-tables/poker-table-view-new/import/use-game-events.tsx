@@ -1317,7 +1317,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         })
         Promise.all(
           bountyChipsArr.map((bounty) => {
-            const bountyChip = blocks.player?.current?.getByIndex(params.seatId)?.getBountyChip()
+            const bountyChip = blocks.player?.current?.getByIndex(bounty.seatId)?.getBountyChip()
             if (bounty.showBounty) {
               return bountyChip.show(shouldAnimate, bounty.bountyAmount)
             }
