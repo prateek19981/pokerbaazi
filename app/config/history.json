@@ -1,5 +1,16 @@
 [
   {
+    "time": "2022-12-06T13:51:35.195Z",
+    "version": "2.2.526+release.soft",
+    "changes": [
+      "The Holiday season is here. Celebrate with the new Santa Emoji.",
+      "Sending some critical performance enhancement fixes.",
+      "Happy Holidays!! 🎄🎅🏼"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.526.apk"
+  },
+  {
     "time": "2022-12-06T12:24:33.261Z",
     "version": "2.2.523+staging-prod.hard",
     "changes": [
