@@ -41,7 +41,7 @@ target 'PokerBaazi' do
     :app_path => "#{Pod::Config.instance.installation_root}/..",
     :flipper_configuration => FlipperConfiguration.enabled(
       ['DebugTest','DebugProd','DebugTestSchool','DebugProdSchool'],
-      { 'Flipper' => '0.173.0' }
+      { 'Flipper' => '0.164.0' }
     )
   )
 

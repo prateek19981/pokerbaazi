@@ -192,7 +192,7 @@
     "postinstall-prepare": "2.0.0",
     "prettier": "2.8.0",
     "react-devtools-core": "4.26.1",
-    "react-native-flipper": "0.176.0",
+    "react-native-flipper": "0.164.0",
     "react-native-builder-bob": "0.20.1",
     "react-native-mmkv-flipper-plugin": "1.0.0",
     "react-native-performance": "4.0.0",
