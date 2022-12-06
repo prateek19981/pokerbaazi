@@ -29,7 +29,6 @@ export const Storage = {
             }
           }
         }
-        await RealAsyncStorage.multiRemove(await RealAsyncStorage.getAllKeys())
         MMKVStorage.set('MMKV_STORAGE_ENABLED', true)
         Storage.MMKV_STORAGE_ENABLED = true
       } catch (error) {
@@ -51,7 +50,6 @@ export const Storage = {
             await RealAsyncStorage.setItem(key, value)
           }
         }
-        MMKVStorage.clearAll()
         MMKVStorage.set('MMKV_STORAGE_ENABLED', false)
         Storage.MMKV_STORAGE_ENABLED = false
       } catch (error) {
