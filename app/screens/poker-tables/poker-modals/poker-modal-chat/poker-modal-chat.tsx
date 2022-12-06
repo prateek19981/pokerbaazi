@@ -899,7 +899,6 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
 
   const onShow = useRef(async () => {
     isModalOpen.current = true
-    console.log("reached here")
     putData()
   }).current
 
