@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -19,7 +19,6 @@ import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
 import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
-import { CustomFlashList } from '../../custom-flash-list'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -121,17 +120,16 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       (isRefreshing || isFetchingHomeConfig)
         ? <HomeScreenLoader />
         : <>
-            <CustomFlashList
-              data={homeConfig?.sections || []}
-              renderItem={renderItem}
-              estimatedItemSize={200}
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+              ref={homeScrollRef}
               scrollEventThrottle={16}
-              contentContainerStyle={styles.SectionParentContainer}
-              isRefreshing={isRefreshing}
-              onRefresh={onRefresh}
               onScroll={onScrollListener}
-              forwardedRef={homeScrollRef}
-            />
+            >
+              <View style={styles.SectionParentContainer}>{homeConfig.sections.map((item, index) => renderItem({ item, index }))}</View>
+            </ScrollView>
             <ScrollToTopButton
               ref={scrollButtonRef}
               onPress={onScrollPress}
