@@ -43,7 +43,7 @@ const APP_VERSION_KEY = 'APP_VERSION'
 interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
-Logger.logsEnabled = false
+Logger.logsEnabled = true
 
 // `new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.
 // react-native-appearance, react-native-sound, hyper-sdk-react, TruecallerAuthPackage
@@ -97,7 +97,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const appInitialize = async () => {
-    await Storage.migrateFromAsyncStorageToMMKV()
+    await Storage.initStorage()
     rootTheme = rootThemeRef.current = await initTheme()
     store = rootStoreRef.current = await initStore()
 

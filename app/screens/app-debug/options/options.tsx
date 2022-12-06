@@ -22,6 +22,7 @@ export const Options = observer(() => {
 
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
+  const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, optionsOpen, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
@@ -82,6 +83,11 @@ export const Options = observer(() => {
 
   const onPressToggleTableAnimations = () => {
     store.AppStateStore.toggleTableAnimations()
+  }
+
+  const onPressToggleMMKVStorage = () => {
+    setMmkvEnabled(!mmkvEnabled)
+    Storage.enableMMKVStorage(!mmkvEnabled)
   }
 
   const handleResetAsyncStorage = useCallback(async () => {
@@ -157,6 +163,12 @@ export const Options = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Table Animations</CustomText>
           <Switch style={styles.MenuItemSwitch} value={tableAnimations} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressToggleMMKVStorage}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>MMKV Storage</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={mmkvEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleRiveAnimations}>
