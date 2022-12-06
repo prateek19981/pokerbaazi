@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-12-06T06:57:32.528Z",
+    "version": "2.2.524+staging-test.hard",
+    "changes": [
+      "New Animation Engine Build Fixes",
+      "Interactive Tutorial"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.524.apk"
+  },
+  {
     "time": "2022-12-06T05:00:26.024Z",
     "version": "2.2.523+staging-prod.hard",
     "changes": [
