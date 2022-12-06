@@ -1116,7 +1116,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
         // For Voice
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
-        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId).show(shouldAnimate, message).catch(onCatch)
+        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId)?.show(shouldAnimate, message).catch(onCatch)
       } else if (event === 'table-emoji-show') {
         if (!shouldAnimate) return null
         if (params.showOnAllPlayers && gameState?.isTourney) {
@@ -1523,7 +1523,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
           gameState.setState({ chatMessages: [params.chatMessage, ...gameState.chatMessages].slice(0, 20) })
 
-          sharedComponents.chat?.current?.addMessage(gameState)
+          sharedComponents.chat?.current?.addMessage()
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)

@@ -23,8 +23,6 @@ import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
 import { Logger } from '@services'
 
-import { PokerTableChatHistoryItemModel } from '../../poker-table-main/poker-table-main-state.props'
-
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
 import { styles } from './poker-modal-chat.style'
 import { MODAL_WIDTH } from '../constants'
@@ -47,10 +45,11 @@ const CancelButton = props => {
 
 const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatComponentProps, ref) => {
-    const { onHide, onSendPress, chatHistory, users, renderContent } = props
+    const { onHide, onShow, onSendPress, chatHistory, users, renderContent } = props
 
     const store = useStores()
     const table = store.PokerTables.activeTable
+    const gameState = table?.c?.gameState || {}
     const authDetails = store.AuthStore
     const { userNickname: username } = authDetails
     const chatPhrasesFromConfig = store.AppStaticConfigStore.chatPhrases
@@ -234,11 +233,6 @@ const PokerModalChatComponent = memo(
       replyInfo.current = null
     }
 
-    const hide = useRef(() => {
-      gameModalRef.current?.hide()
-      StatusBar.setHidden(true)
-    }).current
-
     const showChatBlock = useRef((isChatBlocked) => {
       setTimeout(() => {
         if (isChatBlocked) {
@@ -251,11 +245,16 @@ const PokerModalChatComponent = memo(
       }, 250)
     }).current
 
-    const show = useRef((gameState) => {
+    const show = useRef(() => {
       const { isChatBlocked } = gameState || {}
       StatusBar.setHidden(false)
       gameModalRef.current?.show()
       showChatBlock(isChatBlocked)
+    }).current
+
+    const hide = useRef(() => {
+      gameModalRef.current?.hide()
+      StatusBar.setHidden(true)
     }).current
 
     const onClickChatPhrases = useRef(async item => {
@@ -826,15 +825,19 @@ const PokerModalChatComponent = memo(
         tag={'PokerModalChat'}
         ref={gameModalRef}
         onBackdropPress={hide}
-        onModalHide={onModalHide}
-        animationOffset={-200}
+        horizontal={true}
         slideDirection={'right'}
+        animationOffset={-150}
+        animationInDuration={250}
+        animationOutDuration={250}
         showHeader={false}
         lazy={true}
         modalStyle={styles.Modal}
-        renderContent={renderContent}
         containerStyle={styles.ModalContainer}
         contentContainerStyle={styles.MainContainer}
+        renderContent={renderContent}
+        onModalHide={onModalHide}
+        onModalShow={onShow}
       >
         <View style={styles.FlexOne}>
           <KeyboardAvoidingView
@@ -851,52 +854,72 @@ const PokerModalChatComponent = memo(
   }),
 )
 
+const initialState = { loaded: false, chatMessages: [], users: [] }
+
 export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const store = useStores()
   const chatModalRef = useRef(null)
-  const [data, setData] = useState<{ loaded: boolean; chatMessages: PokerTableChatHistoryItemModel[]; users: [] }>({
-    loaded: false,
-    chatMessages: [],
-    users: [],
-  })
 
-  const addMessage = useRef(gameState => {
-    setData({
-      loaded: true,
-      chatMessages: gameState.chatMessages || [],
-      users: gameState.userSeats.filter(seat => seat.seatId !== gameState.userSeatId) || [],
-    })
+  const isModalOpen = useRef(false)
+  const chatData = useRef(null)
+
+  const [data, setData] = useState(initialState)
+
+  const table = store.PokerTables.activeTable
+  const gameState = table?.c?.gameState || {}
+
+  const putData = useRef(() => {
+    if (isModalOpen.current && chatData.current) {
+      setData(chatData.current)
+    }
   }).current
 
-  const show = gameState => {
-    chatModalRef.current?.show(gameState)
-    addMessage(gameState)
-  }
+  const addMessage = useRef(() => {
+    chatData.current = {
+      loaded: true,
+      chatMessages: gameState?.chatMessages || [],
+      users: gameState?.userSeats?.filter(seat => seat.seatId !== gameState.userSeatId) || [],
+    }
+    putData()
+  }).current
 
   const hide = () => {
     chatModalRef.current?.hide()
   }
 
+  const show = () => {
+    chatModalRef.current?.show()
+    addMessage()
+  }
+
   const onSendPress = useRef(async msg => {
-    const table = store.PokerTables.activeTable
     await table.c.sendChatMessage(msg)
     hide()
   }).current
 
-  const onHide = () => {
-    setData({ loaded: false, chatMessages: [], users: [] })
-  }
+  const onShow = useRef(async () => {
+    isModalOpen.current = true
+    console.log("reached here")
+    putData()
+  }).current
+
+  const onHide = useRef(() => {
+    isModalOpen.current = false
+    chatData.current = null
+    setData(initialState)
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide, addMessage }))
 
   return (
     <PokerModalChatComponent
       ref={chatModalRef}
-      onHide={onHide}
       chatHistory={data.chatMessages}
       users={data.users}
       onSendPress={onSendPress}
       renderContent={data.loaded}
+      onHide={onHide}
+      onShow={onShow}
     />
   )
 })
