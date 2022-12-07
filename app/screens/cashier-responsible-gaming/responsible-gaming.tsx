@@ -10,6 +10,7 @@ import { DIALOG_STATE } from '@constants'
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 import { makeStyles } from './responsible-gaming.styles'
 import { selfExclusionScreenId } from './components/self-exclusion/self-exclusion'
+import { trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 const screenId = 'ResponsibleGaming'
 
@@ -61,7 +62,13 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
         enabled={isOTPDialogOpen[selfExclusionScreenId]}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
-        onOTPSubmit={store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit}
+        onOTPSubmit={(otp) => {
+          trackEventCleverTap(TRACK_EVENTS.POKER_BREAK, store.AuthStore, {
+            active: true
+          })
+          store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit(otp)
+        }
+        }
         onResend={otpRequest}
         onClose={() => store.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
         isIncorrectOtp={otpError}

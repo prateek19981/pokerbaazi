@@ -23,6 +23,7 @@ import { TableCloseButton } from './components/table-close-button/table-close-bu
 import { tableBackgrounds, tableDesks } from './assets'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
+import { GameVariants, GAME_LIST_TYPE } from '@constants'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -257,8 +258,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         } else {
           eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
+        const listType = gameState?.isCashGame ? GAME_LIST_TYPE.CASH_GAME : gameState?.isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : gameState?.isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : gameState?.isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : ''
         trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-        trackEventCleverTap(eventName, store.AuthStore, { roomId: table.roomId }, true)
+        trackEventCleverTap(eventName, store.AuthStore, {
+          roomId: table.roomId,
+          gameType: GameVariants[table.gameId],
+          listType,
+          screenName: store.NavigationState.currentRouteName || "",
+        }, true)
         trackCustomBranchEvent(eventName, store.AuthStore, { roomId: table.roomId.toString() })
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
         if (store.PokerTables.isJoinSimilarInProgress) {
