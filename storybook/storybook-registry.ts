@@ -1,5 +1,6 @@
 import {
   TestPerformanceStory,
+  TestPerfBokehStory,
   AllComponentsStory,
   Notifications,
   AnimatedNumberStory,
@@ -23,6 +24,7 @@ import {
 
 export const Stories = [
   { name: 'Test Performance', component: TestPerformanceStory },
+  { name: 'Test Perf Bokeh', component: TestPerfBokehStory },
   { name: 'All Components', component: AllComponentsStory },
   { name: 'Rive Animations', component: RiveAnimationsStory },
   { name: 'Circular Tabs Story', component: CircularTabsStory },

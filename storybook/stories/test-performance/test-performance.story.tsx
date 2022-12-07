@@ -10,25 +10,24 @@ const AnimatedText = Animated.createAnimatedComponent(TextInput)
 // Suppress TypeScript error
 declare let performance: any
 
-function start(elementsCount: number) {
+function start(count: number) {
   'worklet'
-  global['start'] = performance.now()
+  global['count'] = count
+  global['start'] = null
   global['ticks'] = []
-  global['elementsCount'] = elementsCount
 }
 
 function count() {
   'worklet'
-  if (!global['ticks']) return
-  if (!global['start']) return
   const time = performance.now()
-  global['ticks'].push(time - global['start'])
+  global['ticks'].push(global['start'] ? time - global['start'] : 0)
   global['start'] = time
 }
 
 function print(loggerText: SharedValue<string>) {
   'worklet'
-  const count = global['elementsCount']
+
+  const count = global['count']
   const ticks = global['ticks'].length
   const total = global['ticks'].reduce((t, i) => t + i, 0)
   const frame = Math.round((total / ticks) * count * 100) / 100
@@ -40,10 +39,9 @@ function print(loggerText: SharedValue<string>) {
   output.push('')
 
   output.push('Count of elements:        ' + count)
+  output.push('Total / min / max (ms):   ' + `${total} / ${min} / ${max}`)
   output.push('Ticks (useAnimatedStyle): ' + ticks)
-  output.push('Total (ms):               ' + total)
   output.push('Frame (ms, average):      ' + frame)
-  output.push('Min/Max (ms):             ' + `${min}/${max}`)
 
   output.push('')
 
@@ -70,7 +68,6 @@ const AnimatedPoint = (props: AnimatedPointsProps) => {
 
   const [orbit] = useState(Math.random() * Device.tableWidth * 0.4 + Device.tableWidth * 0.1)
   const [phase] = useState(Math.random() * Math.PI * 2)
-  const [size] = useState(Math.random() * 32)
 
   const style = useAnimatedStyle(() => {
     timeline.value > 0 && count()
@@ -92,18 +89,28 @@ const AnimatedPoint = (props: AnimatedPointsProps) => {
 
 export const TestPerformanceStory = () => {
 
-  const [elementsCount, setElementsCount] = useState<number>(25)
+  const [count, setCount] = useState<number>(25)
 
-  const timeline = useSharedValue<number>(0)
-  const sourceAngle = useSharedValue<number>(0)
-  const targetAngle = useSharedValue<number>(0)
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore
+  const timeline = useSharedValue<number>(0, true)
+
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore
+  const sourceAngle = useSharedValue<number>(0, true)
+
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore
+  const targetAngle = useSharedValue<number>(0, true)
+
+  // Logger text
   const loggerText = useSharedValue<string>('')
 
-  const decrementCount = useCallback(() => elementsCount > 0 && setElementsCount(elementsCount - 5), [elementsCount])
-  const incrementCount = useCallback(() => setElementsCount(elementsCount + 5), [elementsCount])
+  const decrementCount = useCallback(() => count > 0 && setCount(count - 5), [count])
+  const incrementCount = useCallback(() => setCount(count + 5), [count])
 
   const testReanimated = useCallback(() => {
-    runOnUI(start)(elementsCount)
+    runOnUI(start)(count)
     targetAngle.value = sourceAngle.value + Math.random() * Math.PI
     timeline.value = withTiming(1, { duration: 2000 }, (finished) => {
       if (finished) {
@@ -112,15 +119,15 @@ export const TestPerformanceStory = () => {
         print(loggerText)
       }
     })
-  }, [elementsCount])
+  }, [count])
 
   const points = useMemo(() => {
-    return Array(elementsCount).fill(0).map((v, i) => {
+    return Array(count).fill(0).map((v, i) => {
       return (
         <AnimatedPoint key={`point-${i}`} timeline={timeline} sourceAngle={sourceAngle} targetAngle={targetAngle}/>
       )
     })
-  }, [elementsCount])
+  }, [count])
 
   const loggerProps = useAnimatedProps(() => {
     return { text: loggerText.value } as TextInputProps
@@ -131,12 +138,12 @@ export const TestPerformanceStory = () => {
       <View style={styles.PointsContainer}>
         {points}
         <View style={styles.TestButtonContainer}>
-          <Button onPress={() => decrementCount()} title={'<'} disabled={elementsCount <= 0} titleStyle={styles.TestButtonTitle} buttonStyle={[styles.TestButton, styles.TestButtonSmall]} />
-          <Text style={styles.ElementsCountText}>{elementsCount}</Text>
+          <Button onPress={() => decrementCount()} title={'<'} disabled={count <= 0} titleStyle={styles.TestButtonTitle} buttonStyle={[styles.TestButton, styles.TestButtonSmall]} />
+          <Text style={styles.ElementsCountText}>{count}</Text>
           <Button onPress={() => incrementCount()} title={'>'} titleStyle={styles.TestButtonTitle} buttonStyle={[styles.TestButton, styles.TestButtonSmall]} />
         </View>
         <View style={styles.TestButtonContainer}>
-          <Button onPress={() => testReanimated()} title={'Test'} disabled={elementsCount <= 0} containerStyle={styles.TestButtonContainer} titleStyle={styles.TestButtonTitle} buttonStyle={styles.TestButton} />
+          <Button onPress={() => testReanimated()} title={'Test'} disabled={count <= 0} containerStyle={styles.TestButtonContainer} titleStyle={styles.TestButtonTitle} buttonStyle={styles.TestButton} />
         </View>
       </View>
       <ScrollView style={styles.LoggerView}>
