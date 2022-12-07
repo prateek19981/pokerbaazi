@@ -233,6 +233,16 @@ function getUserSeatInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getTotalPotInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { gameTotalPotAmount: 0, timestamp: 0 }
+
+  result.gameTotalPotAmount = this.parseFloat(source.potAmount)
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processWinnerDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
@@ -244,6 +254,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const winTypeInfo = getWinTypeInfo.call(this, response)
   const muckInfo = getMuckInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
+  const totalPot = getTotalPotInfo.call(this, response)
 
   gameState.currentBetAmount = 0
   gameState.timestamp = null
@@ -271,6 +282,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
   this.fireAnimationEvent('table-win-type-show', winTypeInfo)
   this.fireAnimationEvent('table-winner-show', winnerInfo)
+  this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 
   muckInfo.forEach(muckData => {
     this.fireAnimationEvent('table-player-status', muckData)
