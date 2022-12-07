@@ -404,15 +404,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }, [])
 
   useEffect(() => {
-    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, store.AuthStore, {
-        clicked_item_text: 'PROCEED'
-      },
-      )
-    }
-  }, [personalInformation.firstName])
-
-  useEffect(() => {
     if (couponApplied) {
       store.PaymentStore.updateAppliedDepositCode(couponApplied, couponMinDeposit)
     } else {

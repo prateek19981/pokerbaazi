@@ -91,7 +91,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     <View ref={blockerContainerRef} style={[styles.Container, { backgroundColor }]}>
 
       <View style={styles.RowContainer}>
-        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
+        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo_white']}/>
         <Icon name={'pokerbaazi-icon'} color={colors.palette.white} size={36}/>
       </View>
 

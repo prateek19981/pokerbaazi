@@ -57,6 +57,8 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
+        lobbyId: tourney.lobbyId,
+        gameId: tourney.gameId
       }
     })
   }).current
