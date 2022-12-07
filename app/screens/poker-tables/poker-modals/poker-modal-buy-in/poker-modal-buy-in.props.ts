@@ -7,7 +7,8 @@ export interface PokerModalBuyInComponentProps {
   joinGame: (arg1, arg2) => Promise<void>
   gameBigBlind: number
   gameSmallBlind: number
-  gameId: number
+  gameId: number,
+  listType: string,
   onModalHide: () => void
 }
 

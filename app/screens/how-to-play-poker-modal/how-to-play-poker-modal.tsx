@@ -98,7 +98,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const closeTutorial = useRef((isSkipping) => {
     if (isSkipping) {
-      const eventData = { screenNumber: currentImageIndexRef.current }
+      const eventData = { screenNumber: currentImageIndexRef.current >= 0 ? currentImageIndexRef.current : 0 }
       trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData, true)
     } else {
       trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED, store.AuthStore, true)
