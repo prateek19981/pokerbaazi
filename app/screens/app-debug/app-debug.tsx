@@ -12,7 +12,7 @@ import { Options } from './options'
 
 const testID = 'StartScreen'
 
-export const AppDebug: React.FunctionComponent<AppDebugProps> = () => {
+export const AppDebug = () => {
 
   const navigation = useNavigation()
   const version = getVersion()

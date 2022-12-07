@@ -26,6 +26,7 @@ export const AppStateModel = types
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
     achievedMilestone: null,
+    isDrawerOpen: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -123,6 +124,18 @@ export const AppStateModel = types
 
     toggleTableAnimations: () => {
       self.tableAnimations = !self.tableAnimations
+    },
+
+    toggleAppDrawer: () => {
+      self.isDrawerOpen = !self.isDrawerOpen
+    },
+
+    closeAppDrawer: () => {
+      self.isDrawerOpen = false
+    },
+
+    openAppDrawer: () => {
+      self.isDrawerOpen = true
     },
 
     hideHowToUnlockFtdBonus: () => {

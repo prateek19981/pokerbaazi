@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 
 export const DebuggerModel = types
-  .model('UserNotifications')
+  .model('DebuggerModel')
   .props({
     showDebugButton: true,
   })

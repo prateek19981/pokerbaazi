@@ -117,6 +117,13 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
             onValueChange={(value) => onToggleSwitchHandler(value, item)}
           />
         )
+      case 'debug-button':
+        return (
+          <Switch
+            value={store.DebuggerStore.showDebugButton}
+            onValueChange={store.DebuggerStore.toggleDebugButton}
+          />
+        )
       case 'biometrics':
         return !biometricsConfig?.enabled
           ? <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
@@ -157,6 +164,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       return null
     } else if (item.key === 'app-updates' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled)) {
       title = 'New Update Available'
+    } else if (item.key === 'debug-button' && Device.isRelease) {
+      return null
     }
     return (
       <CustomTouchableOpacity
@@ -192,6 +201,10 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         ))}
     </View>
     )
+  }
+
+  if (!isFocused) {
+    return null
   }
 
   return (

@@ -61,6 +61,8 @@ export const BonusModal: FunctionComponent = observer(() => {
     }
   }).current
 
+  if (!showBonusModal) return null
+
   return (
     <SwipeModal
       onBackdropPress={closeBannerModal}
@@ -68,7 +70,7 @@ export const BonusModal: FunctionComponent = observer(() => {
       showHeader={false}
       animationOffset={-350}
       containerStyle={styles.Modal}
-      isVisible={showBonusModal}
+      isVisible={true}
       tag={'BonusModal'}
     >
       <View style={styles.Container}>

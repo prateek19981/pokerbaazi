@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { ScrollView, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { PanGestureHandler } from 'react-native-gesture-handler'
 import Animated, { useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -8,9 +8,8 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { CustomPressable, CustomText } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-
-import { Options } from '../options'
 import { makeStyles } from './debug-modal.styles'
+import { AppDebug } from '../app-debug'
 
 const BUTTON_SIZE = 50
 const MIN_TRANSLATE_X = 0
@@ -65,9 +64,7 @@ export const DebugModal = observer(() => {
   if (showDebugModal) {
     return (
       <View style={styles.Container}>
-        <ScrollView style={styles.ScrollView}>
-          <Options/>
-        </ScrollView>
+        <AppDebug />
         <CustomPressable style={styles.CloseButton} onPress={onCloseOptions}>
           <CustomText>CLOSE</CustomText>
         </CustomPressable>

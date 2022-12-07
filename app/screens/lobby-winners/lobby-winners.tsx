@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, ScrollView, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -30,6 +30,9 @@ const ScreenId = 'LobbyWinners'
 export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
+
+  const isFocused = useIsFocused()
+
   const styles = makeStyles(colors, isDark)
   const flatListRef = React.useRef(null)
   const [refreshing, setRefreshing] = useState(false)
@@ -187,6 +190,10 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
     return config.ENABLE_SHIMMER_PLACEHOLDER
       ? <CustomShimmerPlaceholder count={3} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
       : <LoadProgress visible={true} />
+  }
+
+  if (!isFocused) {
+    return null
   }
 
   return (

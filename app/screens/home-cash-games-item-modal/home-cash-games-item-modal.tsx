@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Animated, FlatList, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -112,7 +112,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
 
-      navigation.goBack()
+      // navigation.goBack()
 
       const params = {
         id: item.id,
@@ -141,6 +141,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         openTableIds: [item && params],
         disableAnimation: true,
       })
+
+      navigation.dispatch(StackActions.popToTop())
 
     }
   }

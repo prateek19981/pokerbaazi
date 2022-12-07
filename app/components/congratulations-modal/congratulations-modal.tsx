@@ -33,10 +33,14 @@ export const CongratulationsModal = observer(
       }, [isCongratulationsModalVisible]),
     )
 
+    if (!isCongratulationsModalVisible) {
+      return null
+    }
+
     return (
       <SwipeModal
         tag={'CongratulationsModal'}
-        isVisible={isCongratulationsModalVisible}
+        isVisible={true}
         onBackdropPress={hide}
         onModalHide={hide}
         animationOffset={-500}

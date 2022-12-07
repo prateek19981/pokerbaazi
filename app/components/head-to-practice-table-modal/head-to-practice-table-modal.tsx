@@ -50,13 +50,17 @@ export const HeadToPracticeTableModal = observer(
       buttonAnimationRef.current.resetAnimation()
     }).current
 
+    if (!headToPracticeGamesModalVisible) {
+      return null
+    }
+
     return (
       <>
         <StatusBar hidden />
 
         <SwipeModal
           tag={'HeadToPracticeTableModal'}
-          isVisible={headToPracticeGamesModalVisible}
+          isVisible={true}
           animationOffset={-500}
           modalStyle={styles.Modal}
           showHeader={false}

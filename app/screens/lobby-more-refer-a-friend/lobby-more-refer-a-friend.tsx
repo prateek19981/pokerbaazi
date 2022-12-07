@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { ScreenHeader } from '@components'
@@ -20,6 +20,7 @@ import { useTheme } from '@theme'
 
 export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   const store = useStores()
+  const isFocused = useIsFocused()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const [activeTab, setActiveTab] = useState('ReferAndEarn')
@@ -133,6 +134,10 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
         })}
       </>
     )
+  }
+
+  if (!isFocused) {
+    return null
   }
 
   return (

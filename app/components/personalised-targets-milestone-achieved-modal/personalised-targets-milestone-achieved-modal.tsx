@@ -65,70 +65,70 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
 
   }, [isVisible])
 
-  if (personalisedTargets?.activeTargets?.length) {
-    return (
-      <SwipeModal
-        onBackdropPress={onCloseModal}
-        onModalHide={onCloseModal}
-        showHeader={false}
-        animationOffset={-350}
-        isVisible={isVisible}
-        contentContainerStyle={styles.ContentContainer}
-        inOutAnimation={ModalAnimation.SLIDE}
-        slideDirection={'bottom'}
-        tag={'PersonalisedTargetsMilestoneAchievedModal'}
-      >
-        <View style={styles.LottieContainer} pointerEvents={'none'}>
-          <CustomLottieView
-            ref={lottieViewRef}
-            source={require('./assets/congrats.json')}
-            resizeMode={'contain'}
-            loop={false}
-          />
-        </View>
-        <CustomImageBackground
-          resizeMode={'stretch'}
-          source={images.target_claim_bg}
-          imageStyle={styles.BgImage}
-          style={styles.ImageContainer}
-        >
-          <View style={styles.TargetIconContainer}>
-            <CustomImage source={images.target_icon} style={styles.TargetIcon} />
-          </View>
-          <CustomText style={styles.AchievedMileStoneCount}>You achieved your milestone.</CustomText>
-          <CustomImageBackground imageStyle={styles.PriceContainerImage}
-            style={styles.PrizeContainer}
-            source={images.image_star_background}>
-            <View style={styles.RewardsContainer}>
-              <View style={styles.PriceWonTextContainer}>
-                <CustomImage source={images.image_star} style={styles.StarIcon} />
-                <CustomText style={styles.CoinsText}>{translate('personalisedTarget.prizeWon')}</CustomText>
-                <CustomImage source={images.image_star} style={styles.StarIcon} />
-              </View>
-              {prizes.map((prize, index) => (
-                <PersonalisedTargetsPrizeItem
-                  key={`prize-${index}`}
-                  prize={prize}
-                  containerStyle={styles.NotStartedPrizeContainer}
-                  textStyle={styles.PrizeText}
-                  imageStyle={styles.RewardIcon}
-                  numberOfLines={3}
-                />
-              ))}
-            </View>
-          </CustomImageBackground>
-          <CustomTouchableOpacity onPress={onClaimPress} style={styles.ClaimNowButton}>
-            <CustomText style={styles.ClaimNowLabel}>{translate('personalisedTarget.claimNow')}</CustomText>
-          </CustomTouchableOpacity>
-        </CustomImageBackground>
-
-        <CustomTouchableOpacity onPress={onCloseModal} style={styles.ModalClosingBottomIcon}>
-          <Icon name={'header-cross'} size={36} color={colors.palette.white} />
-        </CustomTouchableOpacity>
-      </SwipeModal>
-    )
+  if (!isVisible || !personalisedTargets?.activeTargets?.length) {
+    return null
   }
 
-  return null
+  return (
+    <SwipeModal
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
+      showHeader={false}
+      animationOffset={-350}
+      isVisible={true}
+      contentContainerStyle={styles.ContentContainer}
+      inOutAnimation={ModalAnimation.SLIDE}
+      slideDirection={'bottom'}
+      tag={'PersonalisedTargetsMilestoneAchievedModal'}
+    >
+      <View style={styles.LottieContainer} pointerEvents={'none'}>
+        <CustomLottieView
+          ref={lottieViewRef}
+          source={require('./assets/congrats.json')}
+          resizeMode={'contain'}
+          loop={false}
+        />
+      </View>
+      <CustomImageBackground
+        resizeMode={'stretch'}
+        source={images.target_claim_bg}
+        imageStyle={styles.BgImage}
+        style={styles.ImageContainer}
+      >
+        <View style={styles.TargetIconContainer}>
+          <CustomImage source={images.target_icon} style={styles.TargetIcon} />
+        </View>
+        <CustomText style={styles.AchievedMileStoneCount}>You achieved your milestone.</CustomText>
+        <CustomImageBackground imageStyle={styles.PriceContainerImage}
+          style={styles.PrizeContainer}
+          source={images.image_star_background}>
+          <View style={styles.RewardsContainer}>
+            <View style={styles.PriceWonTextContainer}>
+              <CustomImage source={images.image_star} style={styles.StarIcon} />
+              <CustomText style={styles.CoinsText}>{translate('personalisedTarget.prizeWon')}</CustomText>
+              <CustomImage source={images.image_star} style={styles.StarIcon} />
+            </View>
+            {prizes.map((prize, index) => (
+              <PersonalisedTargetsPrizeItem
+                key={`prize-${index}`}
+                prize={prize}
+                containerStyle={styles.NotStartedPrizeContainer}
+                textStyle={styles.PrizeText}
+                imageStyle={styles.RewardIcon}
+                numberOfLines={3}
+              />
+            ))}
+          </View>
+        </CustomImageBackground>
+        <CustomTouchableOpacity onPress={onClaimPress} style={styles.ClaimNowButton}>
+          <CustomText style={styles.ClaimNowLabel}>{translate('personalisedTarget.claimNow')}</CustomText>
+        </CustomTouchableOpacity>
+      </CustomImageBackground>
+
+      <CustomTouchableOpacity onPress={onCloseModal} style={styles.ModalClosingBottomIcon}>
+        <Icon name={'header-cross'} size={36} color={colors.palette.white} />
+      </CustomTouchableOpacity>
+    </SwipeModal>
+  )
 
 })

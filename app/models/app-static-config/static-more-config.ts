@@ -17,6 +17,7 @@ export const moreConfig = [
       { key: 'app-appearance', showSwitch: false, disabled: false, title: "App Appearance", iconColor: colors.palette.green35C, iconName: "more_app_appearance_icon", navigateTo: "AppSettingsTheme", navigationParams: {} },
       { key: 'biometrics', showSwitch: true, disabled: false, title: "Biometric Authentication", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
       { key: 'app-updates', showSwitch: false, disabled: false, title: "Check For Updates", iconColor: colors.palette.blueAFE, iconName: "more_app_updates_icon", navigateTo: "AppSettingsUpdates", navigationParams: {} },
+      { key: 'debug-button', showSwitch: true, disabled: false, title: "Show Debug Button", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
     ]
   },
   {

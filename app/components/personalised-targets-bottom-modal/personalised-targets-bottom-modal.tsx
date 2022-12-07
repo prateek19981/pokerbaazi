@@ -73,37 +73,38 @@ export const PersonalisedTargetsBottomModal = observer(() => {
       </View>
     )
   }
-  if (isModalDataLoading) {
+
+  if (isModalDataLoading || isPersonalisedTargetModalSeen) {
     return null
-  } else {
-    return (
-      <SwipeModal
-        enableSwipe={true}
-        onBackdropPress={closeBottomModal}
-        showHeader={false}
-        isVisible={!isPersonalisedTargetModalSeen}
-        inOutAnimation={ModalAnimation.SLIDE}
-        slideDirection={'bottom'}
-        containerStyle={styles.ContainerStyle}
-        animationOffset={-350}
-        tag={'PersonalisedTargetsBottomModal'}
-      >
-        <View style={styles.ModalContainer}>
-          <CustomImage source={images.image_you_are_chosen} resizeMode={'cover'} style={styles.HeaderImage} />
-          <ListOfTargets />
-          <View style={styles.ExpiryContainer}>
-            <CustomText style={styles.DescriptionText}>
-              {`Expire in `}
-              <CustomText style={styles.HighlightedText}>{getExpiryCountDown(expireOn)}</CustomText>
-            </CustomText>
-          </View>
-          <CustomTouchableOpacity onPress={ handleButtonPress } style={styles.ButtonBackground}>
-            <CustomImageBackground source={images.button_start_earning} resizeMode={'cover'} style={styles.ButtonBackground}>
-              <CustomText style={styles.ButtonText}>START EARNING</CustomText>
-            </CustomImageBackground>
-          </CustomTouchableOpacity>
-        </View>
-      </SwipeModal>
-    )
   }
+
+  return (
+    <SwipeModal
+      enableSwipe={true}
+      onBackdropPress={closeBottomModal}
+      showHeader={false}
+      isVisible={!isPersonalisedTargetModalSeen}
+      inOutAnimation={ModalAnimation.SLIDE}
+      slideDirection={'bottom'}
+      containerStyle={styles.ContainerStyle}
+      animationOffset={-350}
+      tag={'PersonalisedTargetsBottomModal'}
+    >
+      <View style={styles.ModalContainer}>
+        <CustomImage source={images.image_you_are_chosen} resizeMode={'cover'} style={styles.HeaderImage} />
+        <ListOfTargets />
+        <View style={styles.ExpiryContainer}>
+          <CustomText style={styles.DescriptionText}>
+            {`Expire in `}
+            <CustomText style={styles.HighlightedText}>{getExpiryCountDown(expireOn)}</CustomText>
+          </CustomText>
+        </View>
+        <CustomTouchableOpacity onPress={ handleButtonPress } style={styles.ButtonBackground}>
+          <CustomImageBackground source={images.button_start_earning} resizeMode={'cover'} style={styles.ButtonBackground}>
+            <CustomText style={styles.ButtonText}>START EARNING</CustomText>
+          </CustomImageBackground>
+        </CustomTouchableOpacity>
+      </View>
+    </SwipeModal>
+  )
 })

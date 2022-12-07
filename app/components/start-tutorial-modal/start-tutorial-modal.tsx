@@ -74,13 +74,17 @@ export const StartTutorialModal = observer(
       })
     }).current
 
+    if (!isStartTutorialVisible) {
+      return null
+    }
+
     return (
       <>
         <StatusBar hidden />
 
         <SwipeModal
           tag={'StartTutorialModal'}
-          isVisible={isStartTutorialVisible}
+          isVisible={true}
           onBackdropPress={hide}
           onModalHide={hide}
           animationOffset={-500}
