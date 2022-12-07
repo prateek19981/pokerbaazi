@@ -203,7 +203,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     )
   }
 
-  if (!isFocused) {
+  if (store.isTableFocused) {
     return null
   }
 

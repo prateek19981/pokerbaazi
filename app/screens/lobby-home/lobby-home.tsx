@@ -277,7 +277,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     )
   }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
 
-  if (!isFocused) {
+  if (store.isTableFocused) {
     return null
   }
 

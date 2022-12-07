@@ -1,7 +1,7 @@
 import React from 'react'
 import { observer } from 'mobx-react-lite'
 import { Device } from '@baazi-games/rn-utils-device'
-import { useIsFocused } from '@react-navigation/native'
+import { useStores } from '@models'
 
 export interface CashierMainProps {}
 
@@ -14,14 +14,12 @@ const getCashierScreen = () => {
 }
 
 export const CashierMain: React.FunctionComponent<CashierMainProps> = observer(() => {
+  const store = useStores()
 
-  const isFocused = useIsFocused()
-
-  const CashierScreen = getCashierScreen()
-
-  if (!isFocused) {
+  if (store.isTableFocused) {
     return null
   }
 
+  const CashierScreen = getCashierScreen()
   return <CashierScreen />
 })

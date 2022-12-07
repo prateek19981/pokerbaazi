@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, ScrollView, View } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -30,8 +30,6 @@ const ScreenId = 'LobbyWinners'
 export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
-
-  const isFocused = useIsFocused()
 
   const styles = makeStyles(colors, isDark)
   const flatListRef = React.useRef(null)
@@ -192,7 +190,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
       : <LoadProgress visible={true} />
   }
 
-  if (!isFocused) {
+  if (store.isTableFocused) {
     return null
   }
 

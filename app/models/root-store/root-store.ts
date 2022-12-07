@@ -355,12 +355,19 @@ const rootCommonAppActions = (self) => {
   }
 }
 
+const rootNavStateViews = (self) => ({
+  get isTableFocused() {
+    return self.NavigationState.currentRouteName?.startsWith('table-')
+  }
+})
+
 export const RootStoreModel = types
   .model('RootStore')
   .extend(withEnvironment)
   .props(rootStoreProps)
   .volatile(rootStoreVolatileProps)
   .actions(rootAppStateActions)
+  .views(rootNavStateViews)
   .actions(rootNavStateActions)
   .actions(rootCommonAppActions)
 

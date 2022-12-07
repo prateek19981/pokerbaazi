@@ -61,7 +61,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
-  const isTableFocused = currentRouteName?.startsWith('table-')
+  const isTableFocused = store.isTableFocused
   const { isZoomBuyInOpen, isAofBuyInOpen } = store.PokerTables
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
