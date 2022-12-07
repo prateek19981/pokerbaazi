@@ -19,6 +19,7 @@ import {
   BlockRit,
   BlockStatuses,
   BlockPlayerHandStrength,
+  BlockOpenCardsTutorial,
 } from '../blocks'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view-new.config'
@@ -26,6 +27,7 @@ import { PlayerPoints } from './use-game-points'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { Logger } from '@services'
+import { TableTopUpButton } from '../components/table-top-up-button/table-top-up-button'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
@@ -130,10 +132,11 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table}/>}
         {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.openCards && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.openCards && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} />}
         <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
           {config.ENABLED_BLOCKS.dealer && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
-          {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress}/>}
+          {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} table={table} onCardPress={onCardPress}/>}
           {config.ENABLED_BLOCKS.moveChips && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS}/>}
           {config.ENABLED_BLOCKS.player && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress}/>}
           {config.ENABLED_BLOCKS.timing && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
@@ -142,6 +145,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
         <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        {/* Moving TopUp Button from PokerTableViewNew(parent's sibling) to blocks
+         to fix winning percentage and hole cards ui coming below topUp button */}
+        <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       </Animated.View>
     )
   }, [])

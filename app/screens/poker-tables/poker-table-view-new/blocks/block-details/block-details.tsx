@@ -1,6 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { TextInput, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps, interpolate, Easing } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
@@ -9,9 +9,10 @@ import { GameVariants } from '@constants'
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { useStores } from '@models'
 import { animateTiming } from '../common/common'
-import { CustomImage } from '@components'
+import { CustomFastImage, CustomImage, CustomLottieView } from '@components'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import downArrowLottie from './assets/down-arrow.json'
 import { Sentry } from '@services'
 
 export interface BlockDetailsRef {
@@ -38,6 +39,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   const gameNameValue = useSharedValue<string>(null)
   const gameInfoValue = useSharedValue<string>(null)
   const timerInfoValue = useSharedValue<string>(null)
+  const rotateBackground = useSharedValue(0)
 
   const yourSeatImageRef = useRef(null)
   const rankAndPaidPlacesRef = useRef(null)
@@ -83,6 +85,15 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   const toggleYourSeatImage = useRef((params) => {
     yourSeatImageRef?.current?.setNativeProps({ display: params.show ? 'flex' : 'none' })
   }).current
+
+  const tutorialBackground = useAnimatedStyle(() => {
+    const rotate = interpolate(rotateBackground.value, [0, 1], [0, 200])
+    return {
+      transform: [
+        { rotate: `${rotate}deg` },
+      ]
+    }
+  })
 
   useImperativeHandle(ref, () => ({
     setData: async (data, animate = true) => {
@@ -149,34 +160,54 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
         Sentry.error(`Fetch table leaderboard data ${err})}`)
       }
     },
+    rotate: async (animate = true): Promise<void> => {
+      const duration = 10000
+
+      rotateBackground.value = 0
+
+      await animateTiming(rotateBackground, 1, animate && { duration, easing: Easing.linear })
+    },
 
     toggleYourSeatImage
   }))
 
   return (
     <View style={styles.Container}>
-      <AnimatedTextInput
-        animatedProps={gameNameProps}
-        editable={false}
-        underlineColorAndroid={colors.palette.transparent}
-        style={styles.TableName}
-      />
-      <AnimatedTextInput
-        animatedProps={gameInfoProps}
-        editable={false}
-        underlineColorAndroid={colors.palette.transparent}
-        style={[styles.TableName, gameInfoStyle]}
-      />
-      <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table}/>
-      <AnimatedTextInput
-        animatedProps={timerInfoProps}
-        editable={false}
-        underlineColorAndroid={colors.palette.transparent}
-        style={[styles.TableName, timerInfoStyle]}
-      />
       {table?.isTutorial ? (
-        <CustomImage ref={yourSeatImageRef} source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
-      ) : null}
+        <View ref={yourSeatImageRef} style={styles.YourSeatContainer}>
+          <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+          <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
+          <Animated.View style={[styles.BackgroundContainer, tutorialBackground]}>
+            <CustomFastImage
+              style={styles.TutorialSeatBackground}
+              resizeMode={'contain'}
+              source={images['image-tutorial-seat-background']}
+            />
+          </Animated.View>
+        </View>
+      ) : (
+        <>
+          <AnimatedTextInput
+            animatedProps={gameNameProps}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={styles.TableName}
+          />
+          <AnimatedTextInput
+            animatedProps={gameInfoProps}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={[styles.TableName, gameInfoStyle]}
+          />
+          <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
+          <AnimatedTextInput
+            animatedProps={timerInfoProps}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={[styles.TableName, timerInfoStyle]}
+          />
+        </>
+      )}
     </View>
   )
 })

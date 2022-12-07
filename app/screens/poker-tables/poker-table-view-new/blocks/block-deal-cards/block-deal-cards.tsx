@@ -10,6 +10,8 @@ import { animateTiming } from '../common/common'
 import { cards, SHOW_CARD_ICON, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-cards.assets'
 import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
 export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
@@ -107,6 +109,7 @@ export interface BlockDealCardRef {
   setShowCardIcon: (value: number) => void
   setDeck: (backDeck: DeckType, frontDeck?: DeckType) => void
   setPosition: (point: StaticPoint) => void
+  setBezzel: (value: number) => void
 }
 
 export interface BlockDealCardProps {
@@ -122,6 +125,7 @@ export interface BlockDealCardProps {
   seatBlackout: SharedValue<number>
   isUserCurrent: SharedValue<number>
   showCardDetails: any,
+  showBezel?: boolean
   onPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
 
@@ -138,6 +142,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     seatOpen,
     seatBlackout,
     isUserCurrent,
+    showBezel,
     position = { x: 0, y: 0 },
     onPress,
   } = props
@@ -151,6 +156,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   const positionX = useSharedValue(position.x)
   const positionY = useSharedValue(position.y)
   const showCardIconVisible = useSharedValue(0)
+  const showCardBezzel = useSharedValue(0)
 
   const cardImageSource = cards[deckValueRef.current]['CB']
 
@@ -224,6 +230,10 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     return { opacity: showCardIconVisible.value }
   })
 
+  const BezelStyle = useAnimatedStyle(() => {
+    return { borderWidth: interpolate(showCardBezzel.value, [0, 1], [0, 2 * Device.tableScale]) }
+  })
+
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -265,6 +275,9 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
         cardBeckRef.current?.setNativeProps({ source: cards[deckValueRef.current]['CB'] })
       }
     },
+    setBezzel: (value) => {
+      showBezel && animateTiming(showCardBezzel, value ? 1 : 0, { duration: 500, easing: Easing.linear })
+    }
 
   }))
 
@@ -281,6 +294,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     <AnimatedPress style={[styles.Container, styles.Shadow, backgroundStyle, containerStyle]} onPress={onHandlerPress}>
       <Animated.View style={[styles.Card, cardFrontStyle]}>
         <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={cardFrontRef} source={cardImageSource} />
+        {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} />}
       </Animated.View>
       <Animated.View style={[styles.Card, cardBackStyle]}>
         <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={ cardBeckRef} source={cardImageSource} />
@@ -306,6 +320,7 @@ export interface BlockDealCardsProps {
   ref?: Ref<BlockDealCardsRef>
   duration: DURATION_TYPE
   points: PlayerPoints
+  table: PokerTableView | PokerTableViewNew
   onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
 
@@ -313,7 +328,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   props: BlockDealCardsProps,
   ref: React.RefObject<BlockDealCardsRef>) => {
 
-  const { points, onCardPress, duration: DURATION } = props
+  const { points, onCardPress, duration: DURATION, table } = props
 
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
@@ -593,9 +608,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     dimCards: async (animate = true, seatId) => {
+      await isWait()
+
       const duration = DURATION.DEAL_CARDS_DIM
       const seat = seatValues[seatId]
-
       if (!seat) return
 
       if (animate) {
@@ -629,6 +645,16 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       await Promise.all(
         handStrengthRefs.current.map((percentage) => percentage.hide(animation))
       )
+    },
+
+    highlightCards: async (highlightCards) => {
+      cardRefs.current.forEach((cardRef) => {
+        const card = cardRef.getCard()
+
+        if (card) {
+          cardRef.setBezzel(highlightCards.includes(card))
+        }
+      })
     }
 
   }))
@@ -655,6 +681,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           numberOfSeats={points.numberOfSeats}
           dealing={dealing}
           seatOpen={seat.open}
+          showBezel={table?.isTutorial}
           seatBlackout={seat.blackout}
           isUserCurrent={seat.isUserCurrent}
           ref={(ref) => { cardRefs.current[cardId] = ref }}

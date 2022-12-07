@@ -19,12 +19,14 @@ export const AppStateModel = types
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
     isBottom: types.optional(types.boolean, false),
+    tableAnimations: types.optional(types.boolean, true),
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
     achievedMilestone: null,
+    isDrawerOpen: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -118,6 +120,22 @@ export const AppStateModel = types
 
     toggleTabType: () => {
       self.isBottom = !self.isBottom
+    },
+
+    toggleTableAnimations: () => {
+      self.tableAnimations = !self.tableAnimations
+    },
+
+    toggleAppDrawer: () => {
+      self.isDrawerOpen = !self.isDrawerOpen
+    },
+
+    closeAppDrawer: () => {
+      self.isDrawerOpen = false
+    },
+
+    openAppDrawer: () => {
+      self.isDrawerOpen = true
     },
 
     hideHowToUnlockFtdBonus: () => {

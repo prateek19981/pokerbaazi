@@ -1,6 +1,6 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
-import { convertNumberToCommasKLC } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC } from '@utils'
 import { GAME_TYPE, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
@@ -419,6 +419,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   formatBalance() {
+    self.isVibrationSelected && AppHaptics.stackChangeHaptic()
     const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
     if (settingOptions) {
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB

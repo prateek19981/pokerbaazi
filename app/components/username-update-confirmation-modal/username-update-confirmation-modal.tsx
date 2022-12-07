@@ -60,11 +60,15 @@ export const UsernameUpdateConfirmationModal = observer(() => {
       } })()
   }, [])
 
+  if (!isUsernameUpdateConfirmationVisible) {
+    return null
+  }
+
   return (
     <SwipeModal
       tag={'UsernameUpdateConfirmationModal'}
       enableSwipe={false}
-      isVisible={isUsernameUpdateConfirmationVisible}
+      isVisible={true}
       slideDirection={'top'}
       animationOffset={-500}
       showHeader={false}

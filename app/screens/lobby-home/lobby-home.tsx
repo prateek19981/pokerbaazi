@@ -1,10 +1,19 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState, useCallback } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, ClevertapNativeDisplay } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
+import {
+  AudioPlayerComponent,
+  CustomImageBackground,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  HomeScreen,
+  IconHeader,
+  Nudge,
+  ScreenHeader,
+} from '@components'
+import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, pendingDeeplink, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -125,7 +134,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
-  const isFocused = useRef(false)
+  const isFocused = useIsFocused()
 
   const { homeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -150,7 +159,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppStaticConfigStore.fetchAppStaticConfig()
+    await store.AppStaticConfigStore.fetchAppStaticConfig("")
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
@@ -159,43 +168,37 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     setShowUpdatePrompt(!showUpdatePrompt)
   }
 
-  useFocusEffect(
-    useCallback(() => {
-      getRequiredDetails(isInitialDataFetched.current)
-      StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
-      isInitialDataFetched.current = true
-      isFocused.current = true
+  useEffect(() => {
+    const onBackPress = () => {
+      Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
+        { text: 'Cancel', onPress: () => null, style: 'cancel' },
+        { text: 'YES', onPress: () => BackHandler.exitApp() },
+      ])
+      return true
+    }
 
-      const onBackPress = () => {
-        Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
-          { text: 'Cancel', onPress: () => null, style: 'cancel' },
-          { text: 'YES', onPress: () => BackHandler.exitApp() },
-        ])
-        return true
-      }
+    if (isFocused) {
+      getRequiredDetails(isInitialDataFetched.current)
+      isInitialDataFetched.current = true
 
       BackHandler.addEventListener('hardwareBackPress', onBackPress)
-
-      return () => {
-        isFocused.current = false
-        StatusBar.setBarStyle('light-content', false)
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
-      }
-    }, [isDark]),
-  )
+    } else {
+      BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }
+  }, [isFocused])
 
   useEffect(() => {
-    if (isFocused.current) {
+    if (isFocused) {
       StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
     }
-  }, [isDark])
+  }, [isDark, isFocused])
 
   useEffect(() => {
     (async () => {
       try {
         store.AppStateStore.updateAppSessionCount()
         store.AppBannersStore.fetchAppBanners()
-        store.AppStaticConfigStore.fetchAppStaticConfig()
+        store.AppStaticConfigStore.fetchAppStaticConfig("")
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
@@ -235,6 +238,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
+        if (store.PokerTables.openTables.length === 0 && store?.AppStateStore?.appSessionCount < 3) {
+          store.UserStore.setIsStartTutorialVisible(true)
+        }
 
       } catch (err) {
         console.log('ERROR', err)
@@ -270,6 +276,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       />
     )
   }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
+
+  if (store.isTableFocused) {
+    return null
+  }
 
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>

@@ -3,11 +3,11 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, Logger } from '@utils'
+import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { COIN_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
 
 import { LobbyBuyInModalComponentProps } from './lobby-buyin-modal.props'
@@ -139,6 +139,13 @@ const LobbyBuyInModalComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount(false)
+      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+        gameType: GameVariants[gameId],
+        listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+        bigBlind,
+        buyinAmount: buyInData.sliderContent,
+        screenName: store.NavigationState.currentRouteName || "",
+      })
       onPress?.(parseInt(buyInData.sliderContent))
       // setBuyInInput(buyInData.maxBuyIn)
       // sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -149,6 +156,14 @@ const LobbyBuyInModalComponent = memo(
       if (Device.isFree) {
         store.CashierStore.claimPracticeChips()
       } else {
+        trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+          clicked_item_text: 'ADD CASH',
+          clicked_item_section: 'BuyIn Popup',
+          gameType: GameVariants[gameId],
+          listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+          screenName: store.NavigationState.currentRouteName || "",
+          bigBlind
+        })
         closeModal()
         navigation.navigate('CashierAddCash')
       }

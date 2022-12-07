@@ -4,8 +4,12 @@ import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  ModalContainer: {
+    width: 300,
+  } as ViewStyle,
+
   Container: {
-    flex: 1,
+    height: Device.screenHeight,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.white, // Should match the color of StatusBar icons
   } as ViewStyle,
 

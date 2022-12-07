@@ -7,7 +7,7 @@ import { autorun } from 'mobx'
 
 import { useStores } from '@models'
 import { CustomFastImage } from './../../../components/custom-fast-image/custom-fast-image'
-import { Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -27,6 +27,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from '../poker-table-view/components/table-remove-chips/table-remove-chips'
 import { TableLogsButton } from '../poker-table-view/components/table-logs-button/table-logs-button'
 import { TableCloseButton } from '../poker-table-view-new/components/table-close-button/table-close-button'
+import { CustomPressable } from '@components'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -360,6 +361,16 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   }, [])
 
+  const onTableLongPress = useRef(() => {
+    const themeConfig = {
+      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState.isAllInFold && !gameState.isZoomGame,
+      cardEnabled: true,
+      cardBackEnabled: true,
+    }
+    store.PokerTables.isVibrationSelected && AppHaptics.openThemeHaptic()
+    sharedComponents?.theme?.current?.show(themeConfig)
+  }).current
+
   return (
     <View style={styles.Container}>
 
@@ -375,7 +386,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableLogsButton modals={modals} table={table} gameState={gameState}/>
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
 
-      <View style={styles.TableContainer}>
+      <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
         <CustomFastImage
           ref={(ref) => { sharedComponents.desk.current[roomId] = ref }}
@@ -387,12 +398,11 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         {blocks.renderBlocks()}
 
         <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
-        <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
         <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
 
         {/* {Device.isDebug ? tests.renderButtons() : null} */}
 
-      </View>
+      </CustomPressable>
 
       {modals.renderModals()}
 

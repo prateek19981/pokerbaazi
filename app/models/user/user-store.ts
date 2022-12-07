@@ -174,6 +174,18 @@ const userActions = self => ({
   setUsernameErrorMessage: (error: string) => {
     self.usernameErrorMessage = error
   },
+  setIsStartTutorialVisible: (status: boolean) => {
+    self.isStartTutorialVisible = status
+  },
+  setIsCongratulationsModalVisible: (status: boolean) => {
+    self.isCongratulationsModalVisible = status
+  },
+  setHeadToPracticeGamesModalVisible: (status: boolean) => {
+    self.headToPracticeGamesModalVisible = status
+  },
+  setTutorialScreenNum(screenNo: number) {
+    self.tutorialScreenNo = screenNo
+  },
   getCashierRelatedData: flow(function* () {
     try {
       const result = yield Api.getCashierData(['personal_info'])

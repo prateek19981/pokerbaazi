@@ -20,7 +20,7 @@ import { TableTabs } from '../components/table-tabs/table-tabs'
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
   hide: () => void
-  addMessage?: (arg1) => void
+  addMessage?: () => void
 }
 
 interface MenuModal{

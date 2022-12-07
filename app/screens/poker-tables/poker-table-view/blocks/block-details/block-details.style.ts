@@ -3,6 +3,8 @@ import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
+export const PLAYER_WIDTH = 62 * Device.tableScale
+
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
@@ -24,10 +26,33 @@ export const styles = StyleSheet.create({
     opacity: 0.35
   } as TextStyle,
 
-  YourSeatImage: {
+  YourSeatContainer: {
     position: 'relative',
-    height: Device.screenWidth / 3.5,
-    width: Device.screenWidth / 3.5,
-    top: 45 * Device.tableScale
-  }
+    top: 55 * Device.tableScale,
+    alignItems: 'center'
+  },
+
+  YourSeatImage: {
+    height: Device.screenWidth / 3.3,
+    width: Device.screenWidth / 3.3,
+  },
+
+  downArrowLottie: {
+    top: 8 * Device.tableScale,
+    width: 50,
+    height: 50,
+  },
+
+  BackgroundContainer: {
+    position: 'absolute',
+    top: 110 * Device.tableScale,
+    height: PLAYER_WIDTH * 2.9,
+    width: PLAYER_WIDTH * 2.9,
+  },
+
+  TutorialSeatBackground: {
+    width: '100%',
+    height: '100%'
+  },
+
 })

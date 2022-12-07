@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo } from 'react'
-import { useNavigation } from '@react-navigation/native'
+import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
@@ -61,7 +61,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
-  const isTableFocused = currentRouteName?.startsWith('table-')
+  const isTableFocused = store.isTableFocused
   const { isZoomBuyInOpen, isAofBuyInOpen } = store.PokerTables
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
@@ -69,10 +69,11 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const isFiltersVisible = store.HomeCashGamesGroupsStore.isFilterModalVisible || store.HomeTourneysListStore.isFilterModalVisible || store.PersonalisedTargetStore.isFilterModalVisible
   const isVisible = !isFiltersVisible && isAllowedScreen && activeTablesCount && !isTableFocused && !isZoomBuyInOpen && !isAofBuyInOpen
 
-  const openGameTables = useCallback(() => {
+  const openGameTables = useRef(() => {
     navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
-  }, [])
+    navigation.dispatch(StackActions.popToTop())
+  }).current
 
   const turnIndicatorStyle = useAnimatedStyle(() => {
     return {

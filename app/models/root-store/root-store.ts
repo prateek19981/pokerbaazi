@@ -54,6 +54,7 @@ import { DebuggerModel } from '../debugger'
 import { AppStateModel } from '../app-state'
 import { AppUpdateModel } from '../app-update'
 import { PersonalisedTargetModel } from '../personalised-targets/personalised-targets-store'
+import { CustomAudioPlayerModel } from '../custom-audio-player'
 
 const rootStoreProps = {
 
@@ -68,6 +69,7 @@ const rootStoreProps = {
   AppAssetsConfigStore: types.optional(AppAssetsConfigModel, AppAssetsConfigData),
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
+  CustomAudioPlayerStore: types.optional(CustomAudioPlayerModel, {}),
   BiometricsStore: types.optional(BiometricsModel, {}),
   InstalledAppsStore: types.optional(InstalledAppsModel, {}),
 
@@ -353,12 +355,19 @@ const rootCommonAppActions = (self) => {
   }
 }
 
+const rootNavStateViews = (self) => ({
+  get isTableFocused() {
+    return self.NavigationState.currentRouteName?.startsWith('table-')
+  }
+})
+
 export const RootStoreModel = types
   .model('RootStore')
   .extend(withEnvironment)
   .props(rootStoreProps)
   .volatile(rootStoreVolatileProps)
   .actions(rootAppStateActions)
+  .views(rootNavStateViews)
   .actions(rootNavStateActions)
   .actions(rootCommonAppActions)
 
