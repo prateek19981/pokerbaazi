@@ -45,7 +45,7 @@ const CancelButton = props => {
 
 const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatComponentProps, ref) => {
-    const { onHide, onShow, onSendPress, chatHistory, users, renderContent } = props
+    const { onHide, onSendPress, chatHistory, users, renderContent } = props
 
     const store = useStores()
     const table = store.PokerTables.activeTable
@@ -837,7 +837,6 @@ const PokerModalChatComponent = memo(
         contentContainerStyle={styles.MainContainer}
         renderContent={renderContent}
         onModalHide={onModalHide}
-        onModalShow={onShow}
       >
         <View style={styles.FlexOne}>
           <KeyboardAvoidingView
@@ -860,27 +859,19 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const store = useStores()
   const chatModalRef = useRef(null)
 
-  const isModalOpen = useRef(false)
   const chatData = useRef(null)
 
   const [data, setData] = useState(initialState)
 
-  const table = store.PokerTables.activeTable
-  const gameState = table?.c?.gameState || {}
-
-  const putData = useRef(() => {
-    if (isModalOpen.current && chatData.current) {
-      setData(chatData.current)
-    }
-  }).current
-
   const addMessage = useRef(() => {
+    const table = store.PokerTables.activeTable
+    const gameState = table?.c?.gameState || {}
     chatData.current = {
       loaded: true,
       chatMessages: gameState?.chatMessages || [],
       users: gameState?.userSeats?.filter(seat => seat.seatId !== gameState.userSeatId) || [],
     }
-    putData()
+    setData(chatData.current)
   }).current
 
   const hide = () => {
@@ -893,17 +884,12 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   }
 
   const onSendPress = useRef(async msg => {
-    await table.c.sendChatMessage(msg)
+    const table = store.PokerTables.activeTable
+    await table?.c?.sendChatMessage(msg)
     hide()
   }).current
 
-  const onShow = useRef(async () => {
-    isModalOpen.current = true
-    putData()
-  }).current
-
   const onHide = useRef(() => {
-    isModalOpen.current = false
     chatData.current = null
     setData(initialState)
   }).current
@@ -918,7 +904,6 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
       onSendPress={onSendPress}
       renderContent={data.loaded}
       onHide={onHide}
-      onShow={onShow}
     />
   )
 })
