@@ -58,7 +58,6 @@ const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
-const DebugStack = !Device.isRelease ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
@@ -278,11 +277,11 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   const blockerRef = useRef(null)
 
   const show = useCallback(() => {
-    blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+    blockerRef.current && blockerRef.current.show('Reconnecting...')
   }, [blockerRef])
 
   const hide = useCallback(() => {
-    blockerRef.current && blockerRef.current.hide(200)
+    blockerRef.current && blockerRef.current.hide()
   }, [blockerRef])
 
   useEffect(() => {
@@ -417,11 +416,11 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
   const blockerRef = useRef(null)
 
   const show = useCallback(() => {
-    blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+    blockerRef.current && blockerRef.current.show('Reconnecting...')
   }, [blockerRef])
 
   const hide = useCallback(() => {
-    blockerRef.current && blockerRef.current.hide(200)
+    blockerRef.current && blockerRef.current.hide()
   }, [blockerRef])
 
   useEffect(() => {
@@ -487,11 +486,11 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
   const blockerRef = useRef(null)
 
   const show = useCallback(() => {
-    blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+    blockerRef.current && blockerRef.current.show('Reconnecting...')
   }, [blockerRef])
 
   const hide = useCallback(() => {
-    blockerRef.current && blockerRef.current.hide(200)
+    blockerRef.current && blockerRef.current.hide()
   }, [blockerRef])
 
   useEffect(() => {
