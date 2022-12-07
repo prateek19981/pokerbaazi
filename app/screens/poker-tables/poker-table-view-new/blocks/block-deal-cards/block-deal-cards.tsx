@@ -608,9 +608,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     dimCards: async (animate = true, seatId) => {
+      await isWait()
+
       const duration = DURATION.DEAL_CARDS_DIM
       const seat = seatValues[seatId]
-
       if (!seat) return
 
       if (animate) {

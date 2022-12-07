@@ -593,6 +593,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           }
         })()
 
+        const isCurrentUserFolded = seats.find(user => params.userSeatId === user.seatId && user.state === 'fold')
+        if (isCurrentUserFolded) {
+          blocks.dealCards?.current?.dimCards(false, params.userSeatId).catch(onCatch)
+        }
+
         sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
 
         Promise.all([
