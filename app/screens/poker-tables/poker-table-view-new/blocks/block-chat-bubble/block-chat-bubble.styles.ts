@@ -9,7 +9,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.CHAT_BUBBLE,
     height: 22 * Device.tableScale,
-    width: 100 * Device.tableScale,
     backgroundColor: colors.palette.black75,
     borderRadius: 4 * Device.tableScale,
     color: colors.palette.whiteFF,
@@ -18,6 +17,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 5 * Device.tableScale,
     includeFontPadding: false,
     textAlignVertical: 'center',
+    paddingVertical: 5 * Device.tableScale,
   },
 
 })

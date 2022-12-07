@@ -9,7 +9,7 @@ import { translate } from '@translate'
 
 import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
 import { styles } from './cash-game-list.styles'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
 import { config } from '@config'
@@ -17,6 +17,7 @@ import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { CustomFlashList } from '../../../custom-flash-list'
 import { CARD_HEIGHT } from '../cash-game-list-item/cash-game-list-item.styles'
+import { AofGameListItem } from '../../all-in-or-fold'
 
 export interface GameListProps {
   isLoading: boolean
@@ -24,6 +25,7 @@ export interface GameListProps {
   list
   onRefresh
   onItemPress
+  onLongPress
   showEmptyFooter: boolean
   gameListType?: GAME_LIST_TYPE,
   keyExtractor?
@@ -65,13 +67,16 @@ const Loader = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners } = props
 
   const renderItem = useCallback(({ item }) => {
+    if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+      return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+    }
     if (Device.isFull) {
-      return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     } else {
-      return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
   }, [onItemPress, openTablesConfigIds.length])
 

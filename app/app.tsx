@@ -15,7 +15,6 @@ import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
   AndroidUtils,
   appTrackingTransparency,
-  deeplinkNavigate,
   Device,
   getPackVersion,
   getCommonParams,
@@ -28,6 +27,8 @@ import {
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS,
   handleNotification,
+  pushNotificationPermission,
+  handleNotificationClicked,
 } from '@utils'
 import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener, Sign3 } from '@services'
 import { translate } from '@translate'
@@ -91,21 +92,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     handleNotification(remoteMessage, store)
   }).current
 
-  const onNotificationClickedListener = useRef((event) => {
-    try {
-      if (event?.data) {
-        const item = JSON.parse(event.data)
-        if (item) {
-          deeplinkNavigate(appNavRef.current, item, store)
-        }
-
-        if (Device.isIOS) {
-          Sentry.log(`IOS ClevertapNotification : ${JSON.stringify(event.data)}`)
-        }
-      }
-    } catch (e) {
-      Sentry.log('Error CleverTapPushNotificationClicked', e)
-    }
+  const onNotificationClickedListener = useRef((remoteMessage) => {
+    handleNotificationClicked(remoteMessage, store, appNavRef.current)
   }).current
 
   const appInitialize = async () => {
@@ -140,15 +128,17 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // As requested by Avneet, we should not wait for the following calls' execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
-    initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
+    initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
     addNotificationListener(appNotificationListener)
     appTrackingTransparency()
+    pushNotificationPermission()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
     AppState.addEventListener('change', appStateListener)
     CleverTap.createNotificationChannel()
     CleverTap.registerForPush()
     CleverTap.addNotificationClickedListener(onNotificationClickedListener)
+    CleverTap.onInAppNotificationClick(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
 

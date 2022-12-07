@@ -1,9 +1,9 @@
 import { AUTO_POST_BB_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function autoPostBBRStateRequest(this:RoomHandler, isAutoPostBB, room) {
+async function autoPostBBRStateRequest(this:RoomHandler, isAutoPostBB) {
   const params = { isAutoPostBB }
-  this.sendExtensionRequest(AUTO_POST_BB_REQUEST, params, room)
+  this.sendExtensionRequest(AUTO_POST_BB_REQUEST, params, this.room)
 }
 
 function getPostBlindInfo(this: RoomHandler, params: any) {

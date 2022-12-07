@@ -17,7 +17,7 @@ export const CashLeaderboardListing = observer((props:any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { title, promotionType } = props.route.params
+  const { title, promotionType, selectedPromotionIndex } = props.route.params
 
   const store = useStores()
 
@@ -29,7 +29,7 @@ export const CashLeaderboardListing = observer((props:any) => {
 
   useEffect(() => {
     (async () => {
-      store.LeaderboardStore.filterDetails.updatePromotionType(promotionType)
+      store.LeaderboardStore.filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType)
       if (!cashLeaderboardData.length) {
         setLoading(true)
         await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
@@ -46,15 +46,15 @@ export const CashLeaderboardListing = observer((props:any) => {
     <View style={styles.Container}>
       <ScreenHeader title={title} />
       { banners && <TinyCarousel tournamentBanners={banners} from={promotionType} /> }
-      <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
+      <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
       </View>
-      <RecentWinnings title={title} promotionType={promotionType}/>
+      <RecentWinnings title={title} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex}/>
       <View style={styles.FlatListContainer}>
         {
           isLoading
             ? <LoadProgress/>
-            : <LeaderboardList listData={filteredCashLeaderBoard} listType={'cash'} promotionType={promotionType} />
+            : <LeaderboardList listData={filteredCashLeaderBoard} listType={'cash'} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex}/>
         }
       </View>
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'}/>

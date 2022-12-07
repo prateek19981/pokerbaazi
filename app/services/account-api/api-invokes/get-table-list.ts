@@ -31,6 +31,39 @@ export class GetTableList implements BaseApiHandler {
       Object.values(data).forEach((arr:any) => {
         result.list.push(...arr)
       })
+      result.list = result.list.map((item) => {
+        const [address] = item.serverAddress.split(';')
+        return {
+          ...item,
+          playersCount: item.joinedUserCount,
+          gameId: item.miniGameTypeId,
+          listType: item.gameType,
+          id: item.roomName + '_' + item.configId,
+          serverAddress: address,
+          newGameEngine: true,
+          maxPlayersCount: item.tableSize,
+          currentPlayersCount: item.joinedUserCount,
+          uniquePlayerId: item.tableId,
+          zoomConfigId: item.configId,
+          roomId: item.roomName,
+        } })
+
+      result.list.sort((a, b) => {
+        let sortOrder = a.currentPlayersCount > b.currentPlayersCount ? -1 : 1
+        if (b.currentPlayersCount === b.maxPlayersCount && a.currentPlayersCount !== a.maxPlayersCount) {
+          sortOrder = -1
+        }
+        if (a.currentPlayersCount === a.maxPlayersCount && b.currentPlayersCount !== b.maxPlayersCount) {
+          sortOrder = 1
+        }
+        if (a.currentPlayersCount === 0) {
+          sortOrder = 1
+        }
+        if (b.currentPlayersCount === 0) {
+          sortOrder = -1
+        }
+        return sortOrder
+      })
     }
     return result
   }

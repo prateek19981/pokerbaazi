@@ -89,15 +89,6 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
   return result
 }
 
-function showRitMessage(this:RoomHandler, response) {
-  const result = { runItTwice: false, timestamp: null }
-  if (Object.keys(response.dealerCardsRit).length > 0) {
-    result.runItTwice = true
-    result.timestamp = response.timestamp
-  }
-  return result
-}
-
 async function processDealerCardsDetails(this:RoomHandler, response) {
   const gameState: any = {}
   const playerBadge: any = {}
@@ -105,7 +96,6 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
 
   const flopState = 'postFlop'
   const openCardsInfo = getOpenCardsInfo.call(this, response)
-  const ritMessage = showRitMessage.call(this, response)
   gameState.flopState = flopState
   gameState.openCards = openCardsInfo.cards
   gameState.currentBetAmount = 0
@@ -116,10 +106,6 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   playerBadge.timestamp = response.timestamp
 
   advanceAction.timestamp = response.timestamp
-
-  if (ritMessage.runItTwice) {
-    this.fireAnimationEvent('table-rit-show', ritMessage)
-  }
 
   // Data event
   this.gameState.setState(gameState)

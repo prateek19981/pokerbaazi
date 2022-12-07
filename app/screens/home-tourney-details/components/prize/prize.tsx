@@ -13,7 +13,7 @@ import { ITEM_HEIGHT, ITEM_WIDTH, makeStyles } from './prize.styles'
 import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 import PrizeIcon from '../../../../components/common-assets/tournament-prize-icon.svg'
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
-import { Loader } from '../loader/loader'
+import { ListLoader } from '../loader/loader'
 
 export interface PrizeScreenProps {
   tourney: TourneyType
@@ -197,21 +197,27 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
     )
   }
 
-  return isLoading ? <Loader /> : (
+  return (
     <View style={styles.Container}>
-      <CustomFlashList
-        data={prizeList}
-        ListHeaderComponent={() => <RenderHeader styles={styles} prizeAmount={prizeAmount} placesPaid={prizeList?.length || 0} />}
-        estimatedItemSize={ITEM_HEIGHT}
-        renderItem={renderItem}
-        contentContainerStyle={styles.FlatListContentContainer}
-        ListEmptyComponent={() => (
-          <View style={styles.EmptyList}>
-            <CustomText style={styles.TextPrimaryBlack}>No prizes yet</CustomText>
-          </View>
-        )}
-      />
-      {currentUser ? renderListFooter() : null}
+      {
+        isLoading
+          ? <ListLoader />
+          : <>
+              <CustomFlashList
+                data={prizeList}
+                ListHeaderComponent={() => <RenderHeader styles={styles} prizeAmount={prizeAmount} placesPaid={prizeList?.length || 0} />}
+                estimatedItemSize={ITEM_HEIGHT}
+                renderItem={renderItem}
+                contentContainerStyle={styles.FlatListContentContainer}
+                ListEmptyComponent={() => (
+                  <View style={styles.EmptyList}>
+                    <CustomText style={styles.TextPrimaryBlack}>No prizes yet</CustomText>
+                  </View>
+                )}
+              />
+              {currentUser ? renderListFooter() : null}
+            </>
+      }
     </View>
   )
 })

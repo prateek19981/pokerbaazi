@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 20 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.HAND_STRENGTH,
-    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2),
+    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2) - Device.tableShiftHorizontal,
     marginLeft: 4 * Device.tableScale,
     paddingHorizontal: 8 * Device.tableScale,
     borderRadius: 100,

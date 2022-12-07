@@ -34,11 +34,11 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
     })()
   }, [])
 
-  const renderItem = ({ item }) => (
+  const renderItem = ({ item, index }) => (
     <CardView
       style={styles.CardContainer}
       isTouchable={true}
-      onPress={() => navigation.navigate('CashLeaderboardListing', { title: item.promotionName, promotionType: item.promotionType })
+      onPress={() => navigation.navigate('CashLeaderboardListing', { title: item.promotionName, promotionType: item.promotionType, selectedPromotionIndex: index })
     }
     >
       <View style={styles.Row}>

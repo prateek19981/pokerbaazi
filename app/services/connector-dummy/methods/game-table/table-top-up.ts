@@ -1,4 +1,4 @@
-import { LOBBY_TOPUP_REQUEST, TOPUP_REQUEST } from '../dummy-connector-methods'
+import { ZOOM_LOBBY_TOPUP_REQUEST, TOPUP_REQUEST } from '../dummy-connector-methods'
 import { DummyRoomHandler } from '../../connector'
 
 function processTopUp(this: DummyRoomHandler, response) {
@@ -27,7 +27,7 @@ function processTopUp(this: DummyRoomHandler, response) {
 
 export default {
   responseHandlers: [{
-    triggerAction: LOBBY_TOPUP_REQUEST,
+    triggerAction: ZOOM_LOBBY_TOPUP_REQUEST,
     processMethod: processTopUp,
   }, {
     triggerAction: TOPUP_REQUEST,

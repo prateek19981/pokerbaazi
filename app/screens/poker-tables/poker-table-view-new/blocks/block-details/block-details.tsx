@@ -12,10 +12,12 @@ import { animateTiming } from '../common/common'
 import { CustomImage } from '@components'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { Sentry } from '@services'
 
 export interface BlockDetailsRef {
   setData: (data: ObjectType, animate?: boolean) => Promise<void>
-  handleLeaderboardData: (params: ObjectType) => Promise<void>
+  // handleLeaderboardData: (params: ObjectType) => Promise<void>
+  showHandleLeaderboardData: (params: ObjectType) => Promise<void>
 }
 
 export interface BlockDetailsProps {
@@ -136,22 +138,18 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       await Promise.all(promises)
     },
 
-    handleLeaderboardData: async (params) => {
-      const { fetchLeaderboard, table, bigBlind } = params
-      if (fetchLeaderboard) {
-        const data = await store.LeaderboardStore.fetchLeaderBoardData(table, bigBlind, true)
-        const { paidPlaces, userRank, promotionName } = data
-        if (userRank) {
-          params = {
-            ...params,
-            paidPlaces,
-            userRank,
-            promotionName,
-          }
+    showHandleLeaderboardData: async () => {
+      try {
+        if (!table?.isTourney) {
+          const { gameBigBlind } = table?.c?.gameState || {}
+          const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, true)
+          rankAndPaidPlacesRef.current?.showLeaderboardData(data)
         }
+      } catch (err) {
+        Sentry.error(`Fetch table leaderboard data ${err})}`)
       }
-      rankAndPaidPlacesRef?.current?.setLeaderboardData(params)
     },
+
     toggleYourSeatImage
   }))
 
@@ -169,7 +167,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
         underlineColorAndroid={colors.palette.transparent}
         style={[styles.TableName, gameInfoStyle]}
       />
-      <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} />
+      <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table}/>
       <AnimatedTextInput
         animatedProps={timerInfoProps}
         editable={false}

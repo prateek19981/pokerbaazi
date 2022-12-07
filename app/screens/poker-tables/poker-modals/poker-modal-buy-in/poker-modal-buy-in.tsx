@@ -57,6 +57,8 @@ const PokerModalBuyInComponent = memo(
 
     const buyInRef = useRef(null)
 
+    const buyInButtonRef = useRef(null)
+
     const countDownRef = useRef(null)
     const inputRef = useRef(null)
     const reserveSeatMsgRef = useRef(null)
@@ -210,49 +212,59 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current?.setValue(parseInt(buyInData.sliderContent))
     }
 
-    const closeModal = async () => {
+    const buyInButtonLoaderToggle = useRef((show: boolean) => {
+      buyInButtonRef?.current?.setNativeProps({
+        disabled: show,
+        opacity: show ? 0.25 : 1,
+        style: { backgroundColor: show ? colors.palette.grey71 : colors.palette.green04 }
+      })
+    }).current
+
+    const closeModal = useRef(async () => {
       loaderRef.current?.setNativeProps({ animating: false })
+      buyInButtonLoaderToggle(false)
       onModalHide()
       if (buyInData.reserveTimer) {
         await unReserveSeat()
       }
-    }
+    }).current
 
-    const show = () => {
+    const show = useRef(() => {
       buyInRef.current?.show()
-    }
+    }).current
 
-    const hide = () => {
+    const hide = useRef(() => {
       buyInRef.current?.hide()
-    }
+    }).current
 
-    const buyChips = () => {
+    const buyChips = useRef(() => {
       const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
       navigation.navigate('CashierAddCash', params)
-    }
+    }).current
 
-    const onPressBuyIn = async () => {
+    const onPressBuyIn = useRef(async () => {
+      buyInButtonLoaderToggle(true)
       validateBuyInAmount()
       await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
-    }
+    }).current
 
-    const onPressAddCash = async () => {
+    const onPressAddCash = useRef(async () => {
       if (Device.isFull) {
         resetTimer()
         buyChips()
       } else {
         store.CashierStore.claimPracticeChips()
       }
-    }
+    }).current
 
-    const onPressAddCashError = async () => {
+    const onPressAddCashError = useRef(async () => {
       hide()
       if (Device.isFull) {
         buyChips()
       } else {
         store.CashierStore.claimPracticeChips()
       }
-    }
+    }).current
 
     useImperativeHandle(ref, () => ({
       show,
@@ -372,9 +384,10 @@ const PokerModalBuyInComponent = memo(
                   debounceDelay={0}
                   containerStyle={styles.SliderStyle}
                   sliderMax={buyInData.maxBuyIn}
+                  sliderMin={buyInData.minBuyIn}
                 />
               </View>
-              <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
+              <CustomPressable ref={buyInButtonRef} animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
               </CustomPressable>
               <CustomTextInput
@@ -590,10 +603,10 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   ) => {
     try {
       if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-        await table.c.reserveSeatRequest(seatId, false, true)
+        await table.c.reserveSeat(seatId, true)
         const maxBuyIn = gameState.gameMaxBuyIn
         if (gameState.userStake > maxBuyIn) {
-          table.c.takeSeatRequest(seatId, maxBuyIn)
+          table.c.joinGame(seatId, maxBuyIn, false)
           return
         }
       }

@@ -261,7 +261,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
             await Promise.all([
               blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
-              blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
+              !gameState.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
               blocks.userChips?.current?.betChips(true, userChips),
             ])
           }
@@ -536,6 +536,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
           Promise.all(
             points.seats.map(async (_, seatId) => {
+              // TODO - remove once testing is done for All In triangle
+              store.AppStaticConfigStore.showAllInTriangle && blocks.status?.current?.getByIndex(seatId).show(true)
               if (!seats.find(user => user.seatId === seatId)) {
                 const player = blocks.player?.current?.getByIndex(seatId)
                 if (!player) return
@@ -1392,7 +1394,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-rejoin-hide') {
         modals.reJoin?.current?.hide()
       } else if (event === 'table-post-blinds-show') {
-        if (gameState?.userSeats.length > 2) {
+        if (table.newGameEngine || gameState?.userSeats.length > 2) {
           modals.postBlinds?.current?.show(params)
         }
       } else if (event === 'table-post-blinds-hide') {
@@ -1531,7 +1533,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === "table-common-message-modal-hide") {
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
-        blocks.details.current?.showLeaderboardData(params)
+        blocks.details.current?.showHandleLeaderboardData(params)
       } else if (event === 'table-show-active-table-logs') {
         modals.activeTableLogs?.current?.showLogs(params)
       } else if (event === 'table-show-narrator-modal') {

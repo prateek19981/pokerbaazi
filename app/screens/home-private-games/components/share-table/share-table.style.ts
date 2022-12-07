@@ -31,11 +31,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   JoinButton: {
-    height: 50,
-    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 5
   } as ViewStyle,
 
   JoinButtonText: {

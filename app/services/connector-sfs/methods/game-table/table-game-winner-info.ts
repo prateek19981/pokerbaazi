@@ -46,6 +46,7 @@ async function processWinnerInfo(this:RoomHandler, response: any) {
 
     gameState.currentBetAmount = 0
     gameState.timestamp = null
+    gameState.isHandFinished = true
 
     hideState.gameHandId = this.parseInt(this.gameHandId)
     hideState.timestamp = null

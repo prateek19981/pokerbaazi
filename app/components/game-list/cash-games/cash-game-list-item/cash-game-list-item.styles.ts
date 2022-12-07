@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
+const CARD_HEIGHT_CUSTOM_PRACTICE = 116
 const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 12
 
@@ -34,7 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   GameTypeBadge: {
     minWidth: 64,
-    minHeight: 20,
+    height: 20,
     position: 'absolute',
     top: -10,
     left: 14,
@@ -117,13 +118,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentIconContainer: {
     position: 'absolute',
     opacity: 0.9,
-    top: 8,
+    top: 9,
     left: 0,
   } as ViewStyle,
 
   ContentIcon: {
-    width: 16,
-    height: 16,
+    width: 14,
+    height: 14,
+  } as ImageStyle,
+
+  ContentIconSvg: {
+    width: 14,
+    height: 14,
   } as ImageStyle,
 
   ContentValue: {
@@ -170,17 +176,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     top: -10,
     right: 8,
+    height: 20,
     flexDirection: 'row',
-  } as ViewStyle,
-
-  ZoomBadgeContainer: {
     elevation: 1000,
     paddingHorizontal: 10,
     paddingVertical: 1,
     borderRadius: 3,
     backgroundColor: colors.palette.green2D,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   FlashLogo: {
@@ -188,17 +192,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 22,
   } as ImageStyle,
 
-  RITBlock: {
+  RITBadge: {
+    position: 'absolute',
+    width: 46,
+    height: 20,
+    top: -10,
+    left: 86,
+    elevation: 1000,
+    paddingHorizontal: 10,
+    paddingVertical: 1,
     borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
     backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
     marginRight: 6,
-    paddingVertical: 4,
-    paddingHorizontal: 12,
   } as ViewStyle,
 
   TestLabel: {
@@ -211,6 +221,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewCustomPractice: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    height: CARD_HEIGHT_CUSTOM_PRACTICE,
   } as ViewStyle,
 
   CardViewZoom: {

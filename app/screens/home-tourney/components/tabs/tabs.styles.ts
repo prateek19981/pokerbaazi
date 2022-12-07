@@ -28,6 +28,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 52,
     marginTop: 3,
     backgroundColor: colors.tabBarActiveIndicatorColor,
+    opacity: 1,
+  } as ViewStyle,
+
+  IndicatorStyleHidden: {
+    opacity: 0
   } as ViewStyle,
 
   HeaderRight: {

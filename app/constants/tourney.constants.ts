@@ -128,4 +128,5 @@ export interface TourneyType {
   completionTime?: number
   lateRegEndTime?: number
   remainingPlayers?: number
+  tourneyShortName?: string
 }

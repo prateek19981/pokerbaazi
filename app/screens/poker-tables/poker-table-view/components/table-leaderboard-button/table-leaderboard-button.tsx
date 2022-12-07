@@ -41,7 +41,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
 
     if (leaderboardData?.leaderboardId) {
-      const { promotionType, leaderboardId, groupId } = leaderboardData
+      const { promotionType, selectedPromotionIndex, leaderboardId, groupId } = leaderboardData
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',
@@ -51,6 +51,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         goBackRoute: 'PokerTableMain',
         groupId,
         promotionType,
+        selectedPromotionIndex,
         overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
       })
       table?.c?.fireAnimationEvent('table-details-show-leaderboard-data', {})

@@ -147,5 +147,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.white,
     marginVertical: 30,
+    width: MODAL_WIDTH,
   } as ViewStyle,
 })

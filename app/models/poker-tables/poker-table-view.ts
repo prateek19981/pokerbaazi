@@ -182,6 +182,8 @@ const pokerTableModelHooks = (self) => ({
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
       if (exitTableIndex >= 0) {
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
+        // reset chat before shifting table
+        exitTable?.c?.gameState?.setState({ chatMessages: [] })
         yield self.rootStore.PokerTables.exitTable(exitTable, false)
       }
       self.destroyConnector()
@@ -400,7 +402,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isTourney() {
-    return ![LOBBY_ID.CASH_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
+    return ![LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
   },
 
   get isZoom() {

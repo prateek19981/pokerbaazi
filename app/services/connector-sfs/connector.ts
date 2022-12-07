@@ -268,7 +268,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         }
 
         try {
-          if (type === CONSTANTS.TOPUP_LOAD_REQUEST) {
+          if (type === CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST) {
             const roomObject = this.sfs.getRoomByName(roomName)
             Logger.log(roomObject, 'roomObject')
             Logger.log('User in room', roomObject?.containsUser(this.sfs?.mySelf))
@@ -321,8 +321,8 @@ export class RoomHandler extends SfSBaseConnector {
     return this._roomProperties
   }
 
-  reserveSeatRequest = reserveSeat.requestMethod
-  takeSeatRequest = takeSeat.requestMethod
+  reserveSeat = reserveSeat.requestMethod
+  joinGame = takeSeat.requestMethod
   leaveSeatRequest = leaveSeat.requestMethod
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod
@@ -331,7 +331,7 @@ export class RoomHandler extends SfSBaseConnector {
   userSitOut = sitOut.requestMethod
   waitingListRequest = waitingList.requestMethod
   showCardsRequest = showCardsRequest.requestMethod
-  autoPostBBRStateRequest = autoPostBB.requestMethod
+  setWaitForBigBlindState = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
   setRit = runItTwice.requestMethod
   updatePlayerNotes = playerNotes.requestMethod
@@ -372,6 +372,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
       [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
       [CONSTANTS.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
+      [CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.TOPUP_REQUEST]: topUp,
       [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
@@ -686,8 +687,8 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
       [CONSTANTS.ZOOM_LOBBY_USER_INFO]: zoomLobbyUserInfo,
       [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame,
-      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
-      [CONSTANTS.LOBBY_TOPUP_REQUEST]: topUp,
+      [CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST]: topUpLoad,
+      [CONSTANTS.ZOOM_LOBBY_TOPUP_REQUEST]: topUp,
       [CONSTANTS.ZOOM_LOBBY_SITOUT_REQUEST]: sitOut,
       [CONSTANTS.LOBBY_BALANCE_REFRESH]: getLobbyBalance,
       [CONSTANTS.LOBBY_JOIN_GAME_TABLE]: joinGameRequest

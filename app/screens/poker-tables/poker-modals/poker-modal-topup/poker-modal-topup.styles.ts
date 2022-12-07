@@ -130,6 +130,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
+  TopUpButtonOverride: {
+    flex: 1,
+    marginHorizontal: 6 * Device.tableScale,
+  },
+
   CancelButton: {
     backgroundColor: colors.palette.redAE3,
   },

@@ -20,3 +20,12 @@ export const Loader = () => {
     </View>
   ) : <LoadProgress visible={true} absoluteCenter={true}/>
 }
+
+export const ListLoader = () => {
+
+  return config.ENABLE_SHIMMER_PLACEHOLDER ? (
+    <View style={styles.ShimmerPlaceholderListContainer}>
+      <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholderList} />
+    </View>
+  ) : <LoadProgress visible={true} absoluteCenter={true}/>
+}

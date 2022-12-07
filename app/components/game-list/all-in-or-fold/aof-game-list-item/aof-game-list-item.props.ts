@@ -1,13 +1,18 @@
-import { GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
 export interface HomeAllInOrFoldGamesItemInterface {
+  coinTypeId: COIN_TYPE
+  newGameEngine?: boolean
+  lobbyId?: number
+  isActiveLeaderBoard?: boolean
+  gameType?:string
   roomName?: string
   isRit?: boolean
   id?: number,
   configId?: number
   listType?: string,
   gameId?: number,
-  coinType?: number,
+  coinType?: COIN_TYPE,
   bigBlind?: number,
   smallBlind?: number,
   playersCount?: number,

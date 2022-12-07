@@ -5,33 +5,32 @@ import { Logger } from '@utils'
 let pendingGameState = null
 
 async function processReserveSeat(this: RoomHandler, response: any) {
-  const source = response
   const result = { seatId: null, gameHandId: null, status: null, timestamp: 0 }
-  const gameState: any = { }
-  const buyInState: any = { }
+  const gameState: any = {}
+  const buyInState: any = {}
 
   buyInState.timestamp = null
-  result.seatId = this.parseInt(source.seatId) - 1
-  result.status = 'reserved'
-  result.gameHandId = this.parseInt(source.handId)
-  result.timestamp = source.timestamp
+  result.seatId = this.parseInt(response.seatId) - 1
+  result.status = response.isReserved ? 'reserved' : 'none'
+  result.gameHandId = this.parseInt(response.handId)
+  result.timestamp = response.timestamp
 
-  gameState.reserveSeatMessage = this.parseString(source.message)
-  gameState.userStake = this.parseFloat(source.balance)
-  gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn || source.minBuyin)
-  gameState.gameMaxBuyIn = this.parseFloat(source.maxBuyIn || source.maxBuyin)
-  gameState.reservedSeatId = this.parseInt(source.seatId)
-  gameState.messageCode = this.parseInt(source.header) // not available
-  buyInState.messageCode = this.parseInt(source.header)
+  gameState.reserveSeatMessage = this.parseString(response.message)
+  gameState.userStake = this.parseFloat(response.balance)
+  gameState.gameMinBuyIn = this.parseFloat(response.minBuyIn || response.minBuyin)
+  gameState.gameMaxBuyIn = this.parseFloat(response.maxBuyIn || response.maxBuyin)
+  gameState.reservedSeatId = this.parseInt(response.seatId) - 1
+  gameState.messageCode = this.parseInt(response.header) // not available
+  buyInState.messageCode = this.parseInt(response.header)
 
-  if (!source.calledFromWaitList) {
+  if (!response.calledFromWaitList) {
     // not available
-    gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reserveTimer)
+    gameState.reserveSeatTimer = this.parseString(response.message) ? 0 : this.parseInt(response.reserveTimer)
   }
 
-  gameState.timestamp = source.timestamp
+  gameState.timestamp = response.timestamp
 
-  if (!source.calledFromWaitList) {
+  if (!response.calledFromWaitList) {
     // Data Event
     this.gameState.setState(gameState)
   } else if (pendingGameState?.reserveSeatTimer) {
@@ -51,11 +50,11 @@ async function processReserveSeat(this: RoomHandler, response: any) {
   return gameState
 }
 
-async function reserveSeatRequest(this: RoomHandler, seatId, reserveAnySeat, reserve) {
+async function reserveSeatRequest(this: RoomHandler, seatId, reserve) {
   try {
     const data = {
       seatId: this.parseInt(seatId) + 1,
-      reserveAnySeat: this.parseBool(reserveAnySeat),
+      reserveAnySeat: false,
       reserve: this.parseBool(reserve),
     }
 

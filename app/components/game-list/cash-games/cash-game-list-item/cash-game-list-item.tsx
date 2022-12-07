@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react'
+import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -9,6 +9,8 @@ import { CustomImage, CustomPressable, CustomText } from '../../../custom-native
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+import PlayersIcon from '../../../common-assets/tournament-players-icon.svg'
+import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
@@ -24,7 +26,7 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false } = props
+  const { type, ImageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false, iconType = 'image' } = props
   const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
   const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
   const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
@@ -40,7 +42,13 @@ const DataItem = (props:any) => {
   } else {
     return (
       <View style={containerStyle}>
-        <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
+        <View style={styles.ContentIconContainer}>
+          {
+            iconType === 'image'
+              ? <CustomImage style={styles.ContentIcon} source={ImageSource} />
+              : <ImageSource width={14} height={14} style={styles.ContentIconSvg} />
+          }
+        </View>
         <View style={styles.PlayingCountContainer}>
           {
             !isDataLoading
@@ -104,17 +112,19 @@ const PracticeGameBadge = (props:any) => {
 }
 
 const ZoomBadge = (props:any) => {
-  const { styles, isRit = false } = props
+  const { styles } = props
   return (
     <View style={styles.ZoomBadge}>
-      {isRit &&
-        <View style={styles.RITBlock}>
-          <CustomImage source={images['rit_icon']} height={10} width={27}/>
-        </View>
-      }
-      <View style={styles.ZoomBadgeContainer}>
-        <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
-      </View>
+      <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
+    </View>
+  )
+}
+
+const RITBadge = (props:any) => {
+  const { styles } = props
+  return (
+    <View style={styles.RITBadge}>
+      <CustomImage source={images['rit_icon']} height={10} width={27}/>
     </View>
   )
 }
@@ -135,9 +145,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
+  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, newGameEngine, configId } = item
 
   const isZoomGame = item.gameType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
@@ -148,11 +158,16 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     onPress(item)
   }, [item])
 
+  const onItemLongPress = useRef(() => {
+    onLongPress(item)
+  }).current
+
   const dataItems = [
     {
       key: 'blinds',
       type: 'default',
-      imageSource: images['image_cash_games_blinds_icon'],
+      iconType: 'image',
+      ImageSource: images['image_games_chip'],
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
@@ -161,7 +176,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     {
       key: 'playing',
       type: 'default',
-      imageSource: images['image_cash_games_players_icon'],
+      iconType: 'svg',
+      ImageSource: PlayersIcon,
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
@@ -177,7 +193,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     } : {
       key: 'min-buy-in',
       type: 'default',
-      imageSource: images['image_cash_games_buy_in_icon'],
+      iconType: 'svg',
+      ImageSource: EntryIcon,
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Min Buy-in',
       containerStyle: styles.BottomContent,
@@ -191,13 +208,14 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         animated={true}
         cardView={true}
         onPress={onItemPress}
+        onLongPress={onItemLongPress}
         style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >
         { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
-        { isZoomGame && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName}</CustomText> : null }
+        { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
 
         <View style={styles.DetailsContainer}>
 
@@ -211,7 +229,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         {/* {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null} */}
 
-        { isZoomGame ? <ZoomBadge isRit={isRit} styles={styles}/> : null}
+        { isZoomGame ? <ZoomBadge styles={styles}/> : null}
+
+        { isRit && newGameEngine ? <RITBadge styles={styles}/> : null}
 
         { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 

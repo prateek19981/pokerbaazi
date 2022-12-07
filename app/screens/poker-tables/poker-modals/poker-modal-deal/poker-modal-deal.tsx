@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { View } from 'react-native'
 import { Button } from 'react-native-elements'
 
 import {
@@ -17,10 +17,13 @@ import { translate } from '@translate'
 
 import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { animateTiming } from '../../poker-table-view-new/blocks'
 
 const tableHeader = ['Rank', 'Player', 'Stack', 'Payout', 'ICM', 'Deal']
 const maximumPlayer = 8
 const dealInfoLabels = ['rank', 'userName', 'chips', 'payout', 'icm', 'dealStatus']
+const AnimatedView = Animated.createAnimatedComponent(View)
 
 export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) => {
   const { table, modals } = props
@@ -35,7 +38,12 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const countDownContainerRef = useRef(null)
   const totalProgressValue = useRef(0)
   const previousDeal = useRef(null)
-  const highlightTimeline = new Animated.Value(0)
+  const highlightTimeline = useSharedValue(0)
+
+  const highlightTimelineStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(highlightTimeline.value, [0, 0.25, 0.75, 1], [0, 0.2, 0.2, 0], Extrapolation.CLAMP)
+    return { opacity }
+  }, [])
 
   const rowsData = []
   for (let i = 0; i < maximumPlayer; i++) {
@@ -60,7 +68,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
     })
   }).current
 
-  const setDealsData = (deals) => {
+  const setDealsData = async (deals) => {
     rowsData.forEach((row, index) => {
       if (deals[index]) {
         row.ref.current.setNativeProps({ display: 'flex' })
@@ -100,15 +108,9 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
       }
     })
     previousDeal.current = deals
-    Animated.timing(highlightTimeline, {
-      toValue: 1,
-      duration: 1000,
-      easing: Easing.linear,
-      useNativeDriver: false,
-    }).start(() => {
-      highlightTimeline.setValue(0)
-      hideMovementIcon()
-    })
+    await animateTiming(highlightTimeline, 1, { duration: 1000 })
+    highlightTimeline.value = 0
+    hideMovementIcon()
   }
 
   const setButtonType = (buttonType) => {
@@ -220,13 +222,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
                 </View>
               )
             })}
-            <Animated.View ref={row.bgRef} style={[styles.AnimatedBg, {
-              opacity: highlightTimeline.interpolate({
-                inputRange: [0, 0.25, 0.75, 1],
-                outputRange: [0, 0.2, 0.2, 0],
-                extrapolate: 'clamp',
-              })
-            }]}/>
+            <AnimatedView ref={row.bgRef} style={[styles.AnimatedBg, highlightTimelineStyle]}/>
           </View>
         </View>
       )

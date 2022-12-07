@@ -74,16 +74,17 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   const onPlayerImagePress = useCallback(seatId => {
     // Logger.error('onPlayerImagePress seatId: ', seatId, gameState.userSeats)
-    const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId)
+    const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
     // Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.userSeats)
-    console.log({ seatInfo })
+    Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
     if (!seatInfo) {
       if (!table.userSeated && !gameState.isTourney) {
-        console.log('show', modals?.buyIn?.current)
+        Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
         // modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
         modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
       }
     } else {
+      Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
       sharedComponents?.playerDetails?.current.show(seatId, gameState)
     }
   }, [table])
