@@ -82,8 +82,9 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
       onPress()
       return
     }
-    const gameTexas = filterValues[0]
-    const gamePlo = filterValues[1]
+    const filterValuesNew = filters.map(getFilterPrams)
+    const gameTexas = filterValuesNew[0]
+    const gamePlo = filterValuesNew[1]
 
     const newValue = !value
 
@@ -91,7 +92,13 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
       trackCustomEventFirebase(eventName, store.AuthStore, { filterName: key, filterValue: !value })
     }
 
-    await childButtonsRef[index]?.toggleFilter(newValue ? 1 : 0)
+    const filterAnimations = [new Promise((resolve) => childButtonsRef[index]?.toggleFilter(newValue ? 1 : 0).then(resolve))]
+    if (key === 'gameTypePlo' && gameTexas.value) {
+      filterAnimations.push(new Promise((resolve) => childButtonsRef[0]?.toggleFilter(0).then(resolve)))
+    } else if (key === 'gameTypeTexas' && gamePlo.value) {
+      filterAnimations.push(new Promise((resolve) => childButtonsRef[1]?.toggleFilter(0).then(resolve)))
+    }
+    await Promise.all(filterAnimations)
 
     if (key === 'gameTypePlo' && gameTexas.value) {
       filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })

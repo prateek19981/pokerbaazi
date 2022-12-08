@@ -174,9 +174,9 @@ export const HomeCashGamesGroupsListModel = types
       self.isLoading = true
       self.isFailed = false
 
-      const fetchListArr = [yield self.fetchZoomList(listType)]
+      const fetchListArr = [new Promise((resolve) => self.fetchZoomList(listType).then(resolve))]
       if (listType !== GAME_LIST_TYPE.All_IN_OR_FOLD) {
-        fetchListArr.push(yield self.fetchCashGameList(listType))
+        fetchListArr.push(new Promise((resolve) => self.fetchCashGameList(listType).then(resolve)))
       }
       const result = yield Promise.all(fetchListArr)
 
