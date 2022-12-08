@@ -1247,7 +1247,7 @@ PODS:
   - react-native-fbsdk-next/Share (4.6.0):
     - FBSDKShareKit (~> 9.3)
     - React-Core
-  - react-native-flipper (0.176.0):
+  - react-native-flipper (0.164.0):
     - React-Core
   - react-native-image-picker (4.10.2):
     - React-Core
@@ -2004,7 +2004,7 @@ SPEC CHECKSUMS:
   react-native-branch: 4e42fda662d96893afbbd02839806931398e3d2e
   react-native-cameraroll: b6ed29e77c64174824f11a950872e953405dd5ce
   react-native-fbsdk-next: a0dd8905af573ec4d21b7bc398423ccaa2ce2b07
-  react-native-flipper: bbbbb6e3d8b7e6f5fb083885cb9898765fd6d782
+  react-native-flipper: c33a4995958ef12a2b2f8290d63bed7adeed7634
   react-native-image-picker: bf34f3f516d139ed3e24c5f5a381a91819e349ea
   react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-otp-verify: d30202ea73a15bfc85026320498b20cadf041110
