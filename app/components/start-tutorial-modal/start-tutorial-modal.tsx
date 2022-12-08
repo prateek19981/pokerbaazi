@@ -14,7 +14,7 @@ import { colors } from '@theme'
 import { styles } from './start-tutorial-modal.styles'
 import { observer } from 'mobx-react-lite'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { LOBBY_ID } from '@constants'
@@ -72,6 +72,7 @@ export const StartTutorialModal = observer(
         ],
         disableAnimation: true,
       })
+      navigation.dispatch(StackActions.popToTop())
     }).current
 
     if (!isStartTutorialVisible) {

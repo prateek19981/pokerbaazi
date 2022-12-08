@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, InteractionManager, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
@@ -121,6 +121,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       }],
       disableAnimation: true
     })
+    navigation.dispatch(StackActions.popToTop())
   }
 
   const onButtonPress = useCallback(async () => {

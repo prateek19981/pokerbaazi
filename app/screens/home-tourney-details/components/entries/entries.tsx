@@ -13,6 +13,7 @@ import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { images } from '@utils'
 import { ListLoader } from '../loader/loader'
+import { StackActions } from '@react-navigation/native'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -61,6 +62,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
       }],
       disableAnimation: true
     })
+    navigation.dispatch(StackActions.popToTop())
   }
 
   const openTable = useCallback(async (userId) => {

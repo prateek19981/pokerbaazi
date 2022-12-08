@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
-import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -144,6 +144,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             openTableIds: null,
             disableAnimation: true,
           })
+          navigation.dispatch(StackActions.popToTop())
         },
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },

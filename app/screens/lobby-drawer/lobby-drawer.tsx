@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { Alert, Linking, ScrollView, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, SwipeModal } from '@components'
@@ -65,6 +65,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
         ],
         disableAnimation: true,
       })
+      navigation.dispatch(StackActions.popToTop())
       return
     }
     Alert.alert(

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View, Alert, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, CustomText, CustomTouchableOpacity, Header } from '@components'
 import { useStores } from '@models'
@@ -75,6 +75,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
       }],
       disableAnimation: true
     })
+    navigation.dispatch(StackActions.popToTop())
   }
 
   const handleJoinPrivateTable = async () => {
