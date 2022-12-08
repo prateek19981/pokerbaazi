@@ -357,7 +357,7 @@ const rootCommonAppActions = (self) => {
 
 const rootNavStateViews = (self) => ({
   get isTableFocused() {
-    return self.NavigationState.currentRouteName?.startsWith('table-')
+    return self.NavigationState.currentRouteName?.startsWith('table-') || self.NavigationState.currentRouteName?.includes('PokerTableMain')
   }
 })
 

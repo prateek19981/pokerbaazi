@@ -51,6 +51,11 @@ const MainTabsScreenOptions = {
   swipeEnabled: false,
   animationEnabled: false,
 }
+const InitialLayout = {
+  width: Device.screenWidth,
+  height: Device.screenHeight
+}
+const MainTabs = createMaterialTopTabNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
@@ -622,8 +627,6 @@ const MainStackNavigator = observer((props) => {
     backgroundColor: colors.headerColor
   }
 
-  const MainTabs = store.AppStateStore.isBottom ? createBottomTabNavigator() : createMaterialTopTabNavigator()
-
   return (
     <>
       <MainTabs.Navigator
@@ -631,6 +634,7 @@ const MainStackNavigator = observer((props) => {
         backBehavior={'history'}
         tabBar={() => null}
         sceneContainerStyle={SceneContainerStyle}
+        initialLayout={InitialLayout}
         {...props}
       >
         <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
