@@ -275,11 +275,19 @@ function getTimerName(this: RoomHandler, response: any) {
   }
 }
 
+function getCurrentUserSeatId(this:RoomHandler) {
+  const user = this.userList.find(_user => _user.username === sfsLoginDetails.username)
+  return user.seatId
+}
+
 function getAdvanceTurnInfo(this: RoomHandler, params: any) {
   if (params.advanceActionResponseData) {
+    const seatId = getCurrentUserSeatId.call(this)
     const advanceBet = this.parseFloat(params.advanceActionResponseData[ACTION_ID["Call"]])
+    const userTurnOptions = params.advanceActionResponseData.userTurnOptions
     const timeStamp = params.timestamp
-    return { advanceBet, timeStamp }
+    const selectedAdvanceAction = params.advanceActionResponseData.advanceActionId
+    return { advanceBet, timeStamp, userTurnOptions, seatId, selectedAdvanceAction }
   }
   return null
 }
@@ -619,7 +627,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       anteAmount,
       gameHandId,
       gameMaxBuyIn,
-      gameMinBuyIn
+      gameMinBuyIn,
+      isTutorial
     } = getGameStateInfo.call(this, params)
 
     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -669,6 +678,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isPracticeGame = isPracticeGame
     gameState.isCashGame = isCashGame
     gameState.isZoomGame = isZoomGame
+    gameState.isTutorial = isTutorial
     gameState.isAllInFold = isAllInFold
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty
@@ -803,11 +813,13 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
     }
 
-    if (currentUser && userSeats.seats.length === 1) {
-      this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
-    } else {
-      this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
-      this.clearFindingOpponentTimeout()
+    if (gameState.isZoomGame) {
+      if (currentUser && userSeats.seats.length === 1) {
+        this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+      } else {
+        this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+        this.clearFindingOpponentTimeout()
+      }
     }
 
     if (!params?.seatInfoRsponseData) {

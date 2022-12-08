@@ -3,8 +3,9 @@ import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger/index'
 
 async function processLobbyBalance(this:SfsConnector, response) {
-  const result = { balance: null }
+  const result = { balance: null, practiceBalance: null }
   result.balance = response.realTotalBalance
+  result.practiceBalance = response.playMoneyTotalBalance
   return result
 }
 async function getLobbyBalance(this:SfsConnector) {

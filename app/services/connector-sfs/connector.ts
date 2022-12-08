@@ -266,7 +266,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         }
 
         try {
-          if (type === CONSTANTS.TOPUP_LOAD_REQUEST) {
+          if (type === CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST) {
             const roomObject = this.sfs.getRoomByName(roomName)
             Logger.log(roomObject, 'roomObject')
             Logger.log('User in room', roomObject?.containsUser(this.sfs?.mySelf))
@@ -319,8 +319,8 @@ export class RoomHandler extends SfSBaseConnector {
     return this._roomProperties
   }
 
-  reserveSeatRequest = reserveSeat.requestMethod
-  takeSeatRequest = takeSeat.requestMethod
+  reserveSeat = reserveSeat.requestMethod
+  joinGame = takeSeat.requestMethod
   leaveSeatRequest = leaveSeat.requestMethod
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod
@@ -329,7 +329,7 @@ export class RoomHandler extends SfSBaseConnector {
   userSitOut = sitOut.requestMethod
   waitingListRequest = waitingList.requestMethod
   showCardsRequest = showCardsRequest.requestMethod
-  autoPostBBRStateRequest = autoPostBB.requestMethod
+  setWaitForBigBlindState = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
   setRit = runItTwice.requestMethod
   updatePlayerNotes = playerNotes.requestMethod
@@ -370,6 +370,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
       [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
       [CONSTANTS.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
+      [CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.TOPUP_REQUEST]: topUp,
       [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
@@ -661,8 +662,10 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   disconnect(willReconnect = false) {
-    this.willReconnect = willReconnect
-    this.sfs.disconnect()
+    if (this.sfs.isConnected) {
+      this.willReconnect = willReconnect
+      this.sfs.disconnect()
+    }
   }
 
   logout() {
@@ -678,8 +681,8 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
       [CONSTANTS.ZOOM_LOBBY_USER_INFO]: zoomLobbyUserInfo,
       [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame,
-      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
-      [CONSTANTS.LOBBY_TOPUP_REQUEST]: topUp,
+      [CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST]: topUpLoad,
+      [CONSTANTS.ZOOM_LOBBY_TOPUP_REQUEST]: topUp,
       [CONSTANTS.ZOOM_LOBBY_SITOUT_REQUEST]: sitOut,
       [CONSTANTS.LOBBY_BALANCE_REFRESH]: getLobbyBalance,
       [CONSTANTS.LOBBY_JOIN_GAME_TABLE]: joinGameRequest
@@ -717,9 +720,10 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         const eventName = evtParams.cmd
         if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
-          const { configId, miniGameTypeId } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
+          const { configId, miniGameTypeId, maxSize } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
           data.miniGameTypeId = miniGameTypeId
           data.zoomConfigId = configId
+          data.numberOfSeats = maxSize
         }
         const autoResponseModules = this.processExtensionResponse()
         const handlerMethod = autoResponseModules[eventName]
@@ -847,7 +851,7 @@ export class SfsConnector extends SfSBaseConnector {
       const userJoinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
-          serverRoomSetMap[serverAddress].forEach(({ roomName, miniGameTypeId, lobbyId }) => {
+          serverRoomSetMap[serverAddress].forEach(({ roomName, roomProperties }) => {
             const [address] = serverAddress.split(';')
             if (roomName && roomName.includes('Lobby_ZOOM_')) {
               if (!userJoinedLobbies[address]) {
@@ -857,7 +861,13 @@ export class SfsConnector extends SfSBaseConnector {
               }
               uniqueLobbyNames.add(roomName)
             } else {
-              userJoinedTables.push({ serverAddress: address, tableName: roomName, lobbyId, gameId: miniGameTypeId })
+              userJoinedTables.push({
+                serverAddress: address,
+                tableName: roomName,
+                lobbyId: roomProperties?.lobbyId,
+                gameId: roomProperties?.miniGameTypeId,
+                numberOfSeats: roomProperties?.tableSize
+              })
             }
           })
         }
@@ -889,14 +899,13 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('join-zoom-lobby', { userJoinedLobbies })
 
       this.autoOpenTables(userJoinedTables)
-
     }
   }
 
   /**
  * Handles auto opening and reconnection of user joined tables other than flash for new game server
  */
-  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number}>) {
+  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number}>) {
     joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
       const result = {
         zoomTable: null,
@@ -914,6 +923,7 @@ export class SfsConnector extends SfSBaseConnector {
         serverAddress: table.serverAddress || '',
         newGameEngine: true,
         gameId: table.gameId || 1,
+        numberOfSeats: table.numberOfSeats
       }
       this.fireLobbyDataEvent('zoom-go-to-table', result)
     })

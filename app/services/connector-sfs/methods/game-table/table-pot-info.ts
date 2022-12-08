@@ -16,22 +16,25 @@ function getSplitPotsInfo(this: RoomHandler, params: any) {
 
   return result
 }
+
+function getRITInfo(this:RoomHandler, params) {
+  const result = { runItTwice: false, timestamp: null }
+  result.runItTwice = params.potAmountListRit?.length && this.roomProperties.isRit
+  result.timestamp = params.timestamp
+  return result
+}
+
 async function processPotInfo(this:RoomHandler, params) {
   const totalPot: any = { }
   const collectChips: any = { }
-  // const ritMessage: any = { }
+  const ritMessage: any = getRITInfo.call(this, params)
   const gamePots = getSplitPotsInfo.call(this, params)
   const advanceAction: any = {}
-
-  // const usersBalance = getUsersBalanceInfo.call(this, params)
 
   totalPot.gameTotalPotAmount = this.parseFloat(params.totalPotAmount)
   totalPot.gameHandId = this.parseInt(this.gameHandId)
 
   totalPot.timestamp = params.timestamp
-
-  // ritMessage.runItTwice = this.parseBool(this.roomProperties.isRit)
-  // ritMessage.timestamp = params.timestamp
 
   collectChips.timestamp = params.timestamp
 
@@ -49,9 +52,9 @@ async function processPotInfo(this:RoomHandler, params) {
   }
 
   // show RIT message
-  // if (ritMessage.runItTwice) {
-  //   this.fireAnimationEvent('table-rit-show', ritMessage)
-  // }
+  if (ritMessage.runItTwice) {
+    this.fireAnimationEvent('table-rit-show', ritMessage)
+  }
 }
 
 export default {

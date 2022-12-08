@@ -2,6 +2,7 @@ import { v4 as uuid } from 'uuid'
 import { LOBBY_JOIN_GAME_TABLE, LOBBY_JOIN_GAME } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { GAME_TYPE } from '@constants'
 
 async function processJoinTable(this: SfsConnector, response) {
   try {
@@ -16,13 +17,14 @@ async function processJoinTable(this: SfsConnector, response) {
         result.zoomTable = {
           uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
           isSuccess: true,
-          lobbyId: table.lobbyId,
+          lobbyId: table.roomProperties.lobbyId,
           isZoom: false,
           id: String(uniquePlayerId) + uuid(),
           roomId: table.tableName,
           serverAddress: table.serverAddress || '',
           newGameEngine: true,
-          gameId: table.miniGameTypeId || 1,
+          gameId: table.roomProperties.miniGameTypeId || 1,
+          numberOfSeats: table.roomProperties.tableSize
         }
         this.fireLobbyDataEvent('zoom-go-to-table', result)
       })
@@ -52,7 +54,7 @@ async function processJoinGame(this: SfsConnector, response) {
 interface JoinGameRequestParams {
   buyInAmount: number
   configId: number
-  gameType: 'Allinfold' | 'Cash' | 'Tournament'
+  gameType: GAME_TYPE
   roomName: string
 }
 async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams) {
