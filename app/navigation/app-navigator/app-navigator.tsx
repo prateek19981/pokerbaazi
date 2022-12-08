@@ -591,6 +591,7 @@ const GuestStackNavigator = observer((props) => {
       <GuestStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
+      {!Device.isRelease && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
     </GuestStack.Navigator>
   )
 })

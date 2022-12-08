@@ -276,16 +276,16 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
                 <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />
               </View>
             }
-            {Device.isDebug && isHermes && (
+            {!Device.isRelease && isHermes && (
               <View style={styles.AppVersionLogoContainer}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
               </View>
             )}
-            {Device.isDebug &&
+            {!Device.isRelease && (
               <View style={styles.AppVersionLogoContainer}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
               </View>
-            }
+            )}
           </CustomTouchableOpacity>
         </CustomTouchableOpacity>
       </View>
