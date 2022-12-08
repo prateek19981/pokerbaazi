@@ -165,7 +165,6 @@ export const userInitialData = {
   },
   coinsFetched: false,
   personalisedModalTargetIdToBeSeen: 0,
-  isStartTutorialVisible: false,
   isCongratulationsModalVisible: false,
   headToPracticeGamesModalVisible: false,
   tutorialScreenNo: 0

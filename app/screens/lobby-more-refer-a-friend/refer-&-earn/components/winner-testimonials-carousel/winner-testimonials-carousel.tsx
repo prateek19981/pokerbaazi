@@ -1,7 +1,7 @@
-import React, { useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, RNSnapCarousel } from '@components'
+import { CustomImage, CustomText, ReanimatedCarousel } from '@components'
 import { useTheme } from '@theme'
 import { Device } from '@utils'
 
@@ -9,6 +9,12 @@ import { makeStyles } from './winner-testimonials-carousel.styles'
 
 interface WinnersTestimonialsProps {
   testimonials: []
+}
+
+const carousalConfig = {
+  parallaxScrollingScale: 1,
+  parallaxScrollingOffset: Device.screenWidth / 2,
+  parallaxAdjacentItemScale: 0.5
 }
 
 export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: WinnersTestimonialsProps) => {
@@ -20,23 +26,28 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
   const paginationViewRef = useRef([]).current
   const currentActiveIndexRef = useRef(0)
 
-  const onSnapToItem = (activeItemIndex) => {
-    paginationViewRef[activeItemIndex].setNativeProps({ style: styles.ActiveSnapDot })
-    paginationViewRef[currentActiveIndexRef.current].setNativeProps({ style: styles.InactiveSnapDot })
-    currentActiveIndexRef.current = activeItemIndex
-  }
+  const onProgressChange = useCallback((_, activeItemIndex) => {
+    activeItemIndex = Math.round(activeItemIndex) % testimonials.length
+    if (currentActiveIndexRef.current !== activeItemIndex) {
+      paginationViewRef[activeItemIndex].setNativeProps({ style: styles.ActiveSnapDot })
+      paginationViewRef[currentActiveIndexRef.current].setNativeProps({ style: styles.InactiveSnapDot })
+      currentActiveIndexRef.current = activeItemIndex
+    }
+  }, [testimonials])
 
-  const Pagination = () => {
+  const Pagination = useCallback(() => {
     return (
       <View style={styles.PaginationWrapper}>
-        {
-          testimonials.map((_, index) => (
-            <View key={index} ref={(ref) => { paginationViewRef[index] = ref }} style={index ? styles.InactiveSnapDot : styles.ActiveSnapDot}/>
-          ))
-        }
+        {testimonials.map((_, index) => (
+          <View
+            key={index}
+            ref={(ref) => { paginationViewRef[index] = ref }}
+            style={index ? styles.InactiveSnapDot : styles.ActiveSnapDot}
+          />
+        ))}
       </View>
     )
-  }
+  }, [testimonials])
 
   const WinnerCard = ({ item }) => {
     return (
@@ -50,23 +61,18 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
     return (
       <View style={styles.Container}>
         <CustomText style={styles.WinnerTestimonialText}>Winner's Testimonial</CustomText>
-        <RNSnapCarousel.Carousel
-          layout={'stack'}
-          data={testimonials}
-          doubleStack={true}
-          sliderWidth={Device.screenWidth}
-          itemWidth={Device.screenWidth}
-          renderItem={WinnerCard}
-          autoplay={true}
-          autoplayDelay={3000}
-          autoplayInterval={2000}
-          inactiveSlideOpacity={1}
-          inactiveSlideScale={-100}
-          onSnapToItem={onSnapToItem}
+        <ReanimatedCarousel
+          mode="parallax"
+          modeConfig={carousalConfig}
           loop={true}
-          enableSnap={true}
-          activeSlideAlignment='start'
-          vertical={false}
+          width={Device.screenWidth}
+          autoPlay={true}
+          data={testimonials}
+          renderItem={WinnerCard}
+          height={270}
+          windowSize={100}
+          autoPlayInterval={3000}
+          onProgressChange={onProgressChange}
         />
         <Pagination />
       </View>

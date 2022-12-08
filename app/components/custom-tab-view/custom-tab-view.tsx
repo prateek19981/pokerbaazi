@@ -99,10 +99,10 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
       if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
 
-        lastTab.value = 0
-        firstTab.value = 0
         requestAnimationFrame(() => {
           scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
+          lastTab.value = 0
+          firstTab.value = 0
         })
 
       } else {

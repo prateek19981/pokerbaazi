@@ -1,101 +1,91 @@
-import { StyleSheet } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
 import { fonts } from '@theme'
 
+const BORDER_RADIUS = 20
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    paddingHorizontal: 20
   },
 
-  ContentContainer: {
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 64,
+  SubContainer: {
+    borderRadius: BORDER_RADIUS,
+    backgroundColor: colors.cardViewBackgroundColor,
   },
 
-  Logo: {
-    height: 32,
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-
-  LogoText: {
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
-    fontSize: 24,
-  },
-
-  LogoTextSuper: {
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
-    fontSize: 8,
-  },
-
-  Version: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-
-  VersionBug: {
-    marginTop: 12,
-    marginBottom: 8,
-    height: 48,
-    width: 48,
-  },
-
-  VersionLabel: {
-    color: colors.palette.lightGrey,
-    fontFamily: fonts.regular,
-    lineHeight: 24,
-  },
-
-  VersionValue: {
-    color: colors.palette.orangeDarker,
-    fontFamily: fonts.medium,
-    lineHeight: 32,
-    fontSize: 18,
-  },
-
-  Card: {
-    flexDirection: 'row',
+  Toggle: {
     width: '100%',
-    margin: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 24,
-    borderRadius: 12,
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 
-  CardImage: {
-    width: 24,
-    height: 24,
-    marginTop: 4,
-    marginRight: 24,
-  },
-
-  CardContent: {
+  ToggleLine: {
     flex: 1,
-    marginTop: -2,
+    height: 1,
+    backgroundColor: colors.palette.lightGrey,
+    marginHorizontal: 5
   },
 
-  CardContentTitle: {
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
-    fontSize: 12,
-    lineHeight: 18,
-  },
-
-  CardContentDescription: {
+  ToggleText: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
     color: colors.palette.lightGrey,
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 16,
+    marginRight: 5
   },
 
-  CardContentArrow: {
-    marginTop: 4,
-    marginLeft: 24,
+  ToggleArrowWrap: {
+    width: 14,
+    height: 7,
+    overflow: 'hidden',
+  },
+
+  ToggleArrow: {
+    top: 2,
+    width: 14,
+    height: 14,
+    borderRadius: 2,
+    backgroundColor: colors.palette.lightGrey,
+  },
+
+  AppVersionLogo: {
+    width: 30,
+    height: 30,
+    resizeMode: 'contain',
+  } as ImageStyle,
+
+  MenuItem: {
+    flex: 1,
+    position: 'relative',
+    width: '100%',
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderColor: isDark ? colors.palette.black2E : colors.palette.greyEB,
+    borderTopWidth: 1,
+  },
+
+  MenuItemText: {
+    marginLeft: 8,
+    fontSize: 14,
+    lineHeight: 32,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  MenuItemIcon: {
+    position: 'absolute',
+    right: 20,
+    fontSize: 16,
+    lineHeight: 32,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  MenuItemSwitch: {
+    position: 'absolute',
+    right: 20,
   },
 
 })

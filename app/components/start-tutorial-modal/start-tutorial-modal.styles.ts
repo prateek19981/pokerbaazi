@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     height: Device.screenHeight / 8
   },
 
-  LighbulbImage: {
+  LightBulbImage: {
     width: 40,
     height: 40,
     marginLeft: 5

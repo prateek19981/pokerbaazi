@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
-import { Alert, Linking, ScrollView, View } from 'react-native'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { Linking, ScrollView, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, SwipeModal } from '@components'
@@ -17,8 +17,6 @@ import { SocialMediaIcons } from './components/social-media-icons'
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
-import { LOBBY_ID } from '@constants'
-import { translate } from '@translate'
 
 export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
@@ -44,39 +42,6 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
     store.AppStateStore.closeAppDrawer()
   }
 
-  const openTutorial = useRef(() => {
-    closeDrawer()
-    if (store.PokerTables.openTables.length === 0) {
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [
-          {
-            id: 'Tutorial',
-            roomId: 'Tutorial',
-            serverAddress: '',
-            lobbyId: LOBBY_ID.TUTORIAL,
-            gameId: 1,
-            uniquePlayerId: 100,
-            zoomConfigId: 1,
-            numberOfSeats: 3,
-            isSitOutDummyTable: false,
-            isDummy: true,
-            showTutorial: true,
-          },
-        ],
-        disableAnimation: true,
-      })
-      navigation.dispatch(StackActions.popToTop())
-      return
-    }
-    Alert.alert(
-      translate(`tutorial.alreadyJoined`),
-      translate(`tutorial.alreadyActiveTable`),
-      [
-        { text: translate(`commonMessages.continue`), onPress: () => { } }
-      ]
-    )
-  }).current
-
   const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
     closeDrawer()
     screen && navigation.navigate(screen, params)
@@ -90,6 +55,10 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
   const onChatWithUsPress = useRef(() => {
     closeDrawer()
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+  }).current
+
+  const openDebugModal = useRef(() => {
+    store.DebuggerStore.setShowDebugModal(true)
   }).current
 
   if (!isDrawerOpen) {
@@ -285,11 +254,6 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomText style={styles.MenuItemText}>Logout</CustomText>
           </CustomTouchableOpacity>
 
-          <CustomTouchableOpacity style={styles.Button} onPress={openTutorial}>
-            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
-            <CustomText style={styles.MenuItemText}>Open Interactive Tutorial</CustomText>
-          </CustomTouchableOpacity>
-
         </ScrollView>
 
         <SocialMediaIcons/>
@@ -300,7 +264,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomText style={styles.HelpText}>Chat with us</CustomText>
             <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
           </View>
-          <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={() => onPressNavigateToScreen('AppDebug')} disabled={Device.isRelease}>
+          <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={openDebugModal} disabled={Device.isRelease}>
             <CustomText style={styles.AppVersionText}>App Version: {getDisplayVersion()}</CustomText>
             {Device.isIOS &&
               <View style={styles.AppVersionLogoContainer}>

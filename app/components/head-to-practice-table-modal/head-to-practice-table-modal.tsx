@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { Text, View } from 'react-native'
 
 import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImageBackground, SwipeModal, StatusBar } from '@components'
@@ -12,49 +12,46 @@ import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS } from '@constants'
 import { useStores } from '@models'
 
-interface HeadToPracticeTableProps {}
+export const HeadToPracticeTableModal = observer(() => {
+  const navigation = useNavigation()
+  const store = useStores()
+  const buttonAnimationRef = useRef(null)
 
-export const HeadToPracticeTableModal = observer(
-  forwardRef((props: HeadToPracticeTableProps, ref) => {
-    const navigation = useNavigation()
-    const store = useStores()
-    const buttonAnimationRef = useRef(null)
+  const { headToPracticeGamesModalVisible } = store.UserStore
 
-    const { headToPracticeGamesModalVisible, setHeadToPracticeGamesModalVisible } = store.UserStore
-
-    useFocusEffect(
-      useCallback(() => {
-        if (headToPracticeGamesModalVisible) {
-          buttonAnimationRef.current.animateButton()
-        }
-      }, [headToPracticeGamesModalVisible]),
-    )
-
-    const hide = useRef(() => {
-      setHeadToPracticeGamesModalVisible(false)
-    }).current
-
-    const navigateToPracticeTable = useRef((userClicked?: boolean) => {
-      const { tutorialScreenNo, headToPracticeGamesModalVisible } = store.UserStore
-
-      if (!headToPracticeGamesModalVisible) {
-        return
+  useFocusEffect(
+    useCallback(() => {
+      if (headToPracticeGamesModalVisible) {
+        buttonAnimationRef.current.animateButton()
       }
+    }, [headToPracticeGamesModalVisible]),
+  )
 
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
-        screenNumber: tutorialScreenNo,
-        source: userClicked ? 'manual' : 'auto'
-      })
-      hide()
-      navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
-      buttonAnimationRef.current.resetAnimation()
-    }).current
+  const hide = useRef(() => {
+    store.UserStore.setHeadToPracticeGamesModalVisible(false)
+  }).current
+
+  const navigateToPracticeTable = useRef((userClicked?: boolean) => {
+    const { tutorialScreenNo, headToPracticeGamesModalVisible } = store.UserStore
 
     if (!headToPracticeGamesModalVisible) {
-      return null
+      return
     }
 
-    return (
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
+      screenNumber: tutorialScreenNo,
+      source: userClicked ? 'manual' : 'auto'
+    })
+    hide()
+    navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
+    buttonAnimationRef.current.resetAnimation()
+  }).current
+
+  if (!headToPracticeGamesModalVisible) {
+    return null
+  }
+
+  return (
       <>
         <StatusBar hidden />
 
@@ -92,6 +89,5 @@ export const HeadToPracticeTableModal = observer(
           </View>
         </SwipeModal>
       </>
-    )
-  }),
-)
+  )
+})

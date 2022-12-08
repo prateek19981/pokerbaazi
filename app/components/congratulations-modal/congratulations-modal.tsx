@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomFastImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
@@ -11,33 +11,30 @@ import { useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { StartPlayingButton } from './components/start-playing-button/start-playing-button'
 
-interface CongratulationsModalProps {}
+export const CongratulationsModal = observer(() => {
+  const store = useStores()
+  const buttonAnimationRef = useRef(null)
 
-export const CongratulationsModal = observer(
-  forwardRef((props: CongratulationsModalProps, ref) => {
-    const store = useStores()
-    const buttonAnimationRef = useRef(null)
+  const { isCongratulationsModalVisible } = store.UserStore
 
-    const { isCongratulationsModalVisible, setIsCongratulationsModalVisible } = store.UserStore
+  const hide = useRef(() => {
+    store.UserStore.setIsCongratulationsModalVisible(false)
+    buttonAnimationRef.current.resetAnimation()
+  }).current
 
-    const hide = useRef(() => {
-      setIsCongratulationsModalVisible(false)
-      buttonAnimationRef.current.resetAnimation()
-    }).current
+  useFocusEffect(
+    useCallback(() => {
+      if (isCongratulationsModalVisible) {
+        buttonAnimationRef.current.animateButton()
+      }
+    }, [isCongratulationsModalVisible]),
+  )
 
-    useFocusEffect(
-      useCallback(() => {
-        if (isCongratulationsModalVisible) {
-          buttonAnimationRef.current.animateButton()
-        }
-      }, [isCongratulationsModalVisible]),
-    )
+  if (!isCongratulationsModalVisible) {
+    return null
+  }
 
-    if (!isCongratulationsModalVisible) {
-      return null
-    }
-
-    return (
+  return (
       <SwipeModal
         tag={'CongratulationsModal'}
         isVisible={true}
@@ -69,6 +66,5 @@ export const CongratulationsModal = observer(
           </View>
         </View>
       </SwipeModal>
-    )
-  }),
-)
+  )
+})

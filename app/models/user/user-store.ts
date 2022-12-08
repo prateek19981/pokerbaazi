@@ -14,9 +14,7 @@ import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
 const userActions = self => ({
-  setShowPersonalisedTargetModal: (value: boolean) => {
-    self.isPersonalisedTargetModalSeen = value
-  },
+
   updateUserDetail: (data) => {
     const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus, userNameDetails, postSignupBonusCode, personalisedTargets } = data
     if (personalInformation) {
@@ -159,33 +157,39 @@ const userActions = self => ({
       sessionCount: null
     }
   },
+
   setIsUpdateUsernameModalVisible: (status: boolean) => {
     self.isUpdateUsernameModalVisible = status
   },
+
   setUsernameUpdateConfirmationVisible: (status: boolean) => {
     self.isUsernameUpdateConfirmationVisible = status
   },
+
   setIsUpdateUsernameLoading: (status: boolean) => {
     self.isUpdateUsernameLoading = status
   },
+
   setNewUsername: (username = '') => {
     self.newUsername = username
   },
+
   setUsernameErrorMessage: (error: string) => {
     self.usernameErrorMessage = error
   },
-  setIsStartTutorialVisible: (status: boolean) => {
-    self.isStartTutorialVisible = status
-  },
+
   setIsCongratulationsModalVisible: (status: boolean) => {
     self.isCongratulationsModalVisible = status
   },
+
   setHeadToPracticeGamesModalVisible: (status: boolean) => {
     self.headToPracticeGamesModalVisible = status
   },
+
   setTutorialScreenNum(screenNo: number) {
     self.tutorialScreenNo = screenNo
   },
+
   getCashierRelatedData: flow(function* () {
     try {
       const result = yield Api.getCashierData(['personal_info'])
@@ -640,8 +644,7 @@ const personalisedTargetsActions = self => ({
       self.isPersonalisedTargetModalSeen = true
       self.personalisedTargetModalData = {}
       self.personalisedModalTargetIdToBeSeen = 0
-      const data = result?.msg
-      return data
+      return result?.msg
     }
     catch (error) {
       self.rootStore.showApiError({ error, defaultError: 'setTargetSeenFailed', sentryLogText: 'setTargetSeen' })
@@ -657,7 +660,6 @@ export const UserModel = types
   .actions(userActions)
   .actions(personalisedTargetsActions)
   .actions(coinEnquiryActions)
-
   .volatile(() => ({ ...userInitialData }))
   .views((self) => ({
     get isUsernameChangeAllowed () {
