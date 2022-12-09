@@ -33,6 +33,7 @@ export interface GameListProps {
   filterDetails?
   banners?: any
   activeLeaderboards?
+  onLongPress
 }
 
 const FreeHowToPlayPoker = () => (
@@ -42,7 +43,7 @@ const FreeHowToPlayPoker = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards, onLongPress } = props
   const renderListItem = useCallback(
     ({ item }) => {
       const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false

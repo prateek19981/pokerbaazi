@@ -31,7 +31,10 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
         smallBlind: this.parseInt(source.smallBlind),
         bigBlind: this.parseInt(source.bigBlind),
         lobbyId: this.parseInt(source.lobbyId),
-        isTurbo: this.parseBool(table.turbo)
+        isTurbo: this.parseBool(table.turbo),
+        newGameEngine: false,
+        uniquePlayerId: 0,
+        zoomConfigId: 0,
       })
     })
   }
@@ -62,10 +65,10 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
   try {
     const response: any = await this.emitAsync(
       'CashGameGroupTablesRequest', {
-        bigBlind: bigBlind,
-        gameId: gameId,
-        gameType: gameType,
-        coinType: coinType,
+        bigBlind,
+        gameId,
+        gameType,
+        coinType,
         sessionId: session.SESSION_ID,
         userId: session.USER_ID
       }

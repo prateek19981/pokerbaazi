@@ -633,8 +633,8 @@ const newServerTableMainActions = (self) => ({
 
   getUserBalance: flow(function*() {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    const { balance } = yield sfsConnector.getLobbyBalance()
-    return balance
+    const { balance, practiceBalance } = yield sfsConnector.getLobbyBalance()
+    return { balance, practiceBalance }
   })
 })
 

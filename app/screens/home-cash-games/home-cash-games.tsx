@@ -309,7 +309,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 filterDetails={filterDetails}
                 onPress={store.isNewServerFull ? showServerFullDialog : null}
                 onViewAllFiltersPress={onViewAllFiltersPress}
-                eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
               />
             </>
           ) : null

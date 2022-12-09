@@ -1,6 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 import { withEnvironment } from '../extensions/with-environment'
+import { Api } from '@services'
 
 export const HomeCashGamesTablesListModel = types
   .model('HomeCashGamesTablesListModel')
@@ -43,6 +44,10 @@ export const HomeCashGamesTablesListModel = types
       return self.list
     },
 
+    get filteredListNewGame() {
+      return self.list
+    },
+
   }))
   .actions(self => ({
     setList: list => {
@@ -67,6 +72,21 @@ export const HomeCashGamesTablesListModel = types
         self.setList(response.list)
         return response.list
       }
+
+      self.isLoading = false
+    }),
+
+    getTableList: flow(function*(configId, lobbyId) {
+      self.isLoading = true
+      try {
+        const response = yield Api.getTableList({ lobbyId, configId })
+        const list = response?.msg?.list
+        self.setList(list)
+        return list
+      } catch (e) {
+        self.setList([])
+      }
+      self.isLoading = false
     })
 
   }))

@@ -16,7 +16,6 @@ export enum SortByEnum {
 }
 
 export const defaultFilterValues = {
-  listType: 'cashGame',
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameTypeTexas: false,
   gameTypePlo: false,
@@ -30,7 +29,6 @@ export const defaultFilterValues = {
 
 export const HomeCashGamesListFilterModel = types
   .model('CashGamesGroupFilter', {
-    listType: types.string,
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
     gameTypeTexas: false,
     gameTypePlo: false,
@@ -44,9 +42,6 @@ export const HomeCashGamesListFilterModel = types
     totalFilterCount: types.integer,
   })
   .views(self => ({
-    getGameListTypeResult(item) {
-      return self.listType === item.listType || GAME_LIST_TYPE.ZOOM_GAME === item.listType
-    },
 
     get gameTypeCounter () {
       let counter = 0
@@ -66,7 +61,7 @@ export const HomeCashGamesListFilterModel = types
     },
 
     getBlindsFilteredResult(item) {
-      if (!self.blindsLow && !self.blindsMid && !self.blindsHigh) {
+      if (!self.blindsLow && !self.blindsMid && !self.blindsHigh && !self.vip) {
         return true
       }
 
@@ -77,13 +72,9 @@ export const HomeCashGamesListFilterModel = types
           item.smallBlind <= midUpperBlinds.small &&
           item.bigBlind <= midUpperBlinds.big &&
           item.bigBlind >= midLowerBlinds.big) ||
-        (self.blindsHigh && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big)
+        (self.blindsHigh && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big) ||
+        (self.vip && !!item.imageUrl)
       )
-    },
-
-    getVipFilteredResult(item) {
-      if (!self.vip) return true
-      return !!item.imageUrl
     },
 
     sortList(filteredArray) {
@@ -114,13 +105,9 @@ export const HomeCashGamesListFilterModel = types
     filter: (list = [], flashList = []) => {
       return [...flashList, ...list].filter(item => {
         // what is use case of isAllowed?
-        let isAllowed = self.getGameListTypeResult(item)
-        if (self.listType !== GAME_LIST_TYPE.PRACTICE_GAME) {
-          if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
-          if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-          if (isAllowed) isAllowed = self.getVipFilteredResult(item)
-          if (isAllowed) isAllowed = !self.flash || item.listType === GAME_LIST_TYPE.ZOOM_GAME
-        }
+        let isAllowed = self.getBlindsFilteredResult(item)
+        if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = !self.flash || item.gameType === GAME_LIST_TYPE.ZOOM_GAME
         return isAllowed
       })
     }
@@ -128,10 +115,6 @@ export const HomeCashGamesListFilterModel = types
   .actions(self => ({
     setSortBy: (key) => {
       self.sortBy = key
-    },
-
-    setListType: (listType) => {
-      self.listType = listType
     },
 
     setBuyInRange: (list) => {
