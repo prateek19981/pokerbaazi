@@ -169,6 +169,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -10,
     right: 8,
     flexDirection: 'row',
+
+    backgroundColor: colors.palette.green2D,
+    paddingHorizontal: 10,
+    paddingVertical: 1,
+    borderRadius: 3,
+    alignItems: 'center',
+    justifyContent: 'center'
+
   } as ViewStyle,
 
   ZoomBadgeContainer: {
@@ -187,11 +195,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   RITBlock: {
+    position: 'absolute',
+    top: -10,
+    left: 85,
+    flexDirection: 'row',
     borderRadius: 4,
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
     backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
-    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 6,

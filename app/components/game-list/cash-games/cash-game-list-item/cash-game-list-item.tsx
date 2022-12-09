@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react'
+import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
@@ -78,22 +78,22 @@ const GameTypeBadge = (props:any) => {
   )
 }
 
-const LeaderBoardActiveBadge = (props:any) => {
-  const { styles } = props
-  const gradient = [colors.palette.green44A, colors.palette.green2FC]
-  return (
-    <CustomGradient
-      colors={gradient}
-      useAngle={true}
-      angle={120}
-      style={styles.ActiveBadge}
-      locations={[0.1, 1]}
-    >
-      <PulsatingDot />
-      <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
-    </CustomGradient>
-  )
-}
+// const LeaderBoardActiveBadge = (props:any) => {
+//   const { styles } = props
+//   const gradient = [colors.palette.green44A, colors.palette.green2FC]
+//   return (
+//     <CustomGradient
+//       colors={gradient}
+//       useAngle={true}
+//       angle={120}
+//       style={styles.ActiveBadge}
+//       locations={[0.1, 1]}
+//     >
+//       <PulsatingDot />
+//       <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
+//     </CustomGradient>
+//   )
+// }
 
 const PracticeGameBadge = (props:any) => {
   const { styles } = props
@@ -108,33 +108,31 @@ const PracticeGameBadge = (props:any) => {
 }
 
 const ZoomBadge = (props:any) => {
-  const { styles, isRit = false } = props
+  const { styles } = props
   return (
     <View style={styles.ZoomBadge}>
-      {isRit &&
-        <View style={styles.RITBlock}>
-          <CustomImage source={images['rit_icon']} height={10} width={27}/>
-        </View>
-      }
-      <View style={styles.ZoomBadgeContainer}>
-        <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
-      </View>
+      <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
+    </View>
+  )
+}
+
+const RITBadge = (props:any) => {
+  const { styles } = props
+  return (
+    <View style={styles.RITBlock}>
+      <CustomImage source={images['rit_icon']} height={10} width={27}/>
     </View>
   )
 }
 
 const VipBadge = (props:any) => {
-  const { isDark = false, styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
-  let gradient = [colors.palette.grey56, colors.palette.black00]
-  if (!isDark) {
-    gradient = [colors.palette.blueE8, colors.palette.blueE8]
-  }
+  const { styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
   return (
-    <CustomGradient colors={gradient} style={styles.CardViewGradient} >
+    <View style={styles.CardViewGradient} >
       <View style={styles.VipTagView}>
         <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
       </View>
-    </CustomGradient>
+    </View>
   )
 }
 
@@ -143,19 +141,22 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false } = props
+  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, isActiveLeaderBoard } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, newGameEngine, configId, isActiveLeaderBoard } = item
 
-  const isZoomGame = listType === GAME_LIST_TYPE.ZOOM_GAME
+  const isZoomGame = item.gameType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
 
   const onItemPress = useCallback(() => {
-    AudioPlayer.playClickSound()
     onPress(item)
   }, [item])
+
+  const onItemLongPress = useRef(() => {
+    onLongPress(item)
+  }).current
 
   const dataItems = [
     {
@@ -200,29 +201,32 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         isTouchable={true}
         shadowRatio={0.1}
         onPress={onItemPress}
+        onLongPress={onItemLongPress}
         style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >
         { imageUrl ? <VipBadge isDark={isDark} styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 
-        { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
+      { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
-        { isZoomGame && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName}</CustomText> : null }
+      { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
 
-        <View style={styles.DetailsContainer}>
+      <View style={styles.DetailsContainer}>
 
-          { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
+        { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
 
-          <View style={styles.ContentContainer}>
-            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
-          </View>
-
+        <View style={styles.ContentContainer}>
+          { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
         </View>
 
-        {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null}
+      </View>
 
-        { isZoomGame ? <ZoomBadge isRit={isRit} styles={styles}/> : null}
+      {/* {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null} */}
 
-        { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
+      { isZoomGame ? <ZoomBadge styles={styles}/> : null}
+
+      { isRit && newGameEngine ? <RITBadge styles={styles}/> : null}
+
+      { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 
       </CardView>
 

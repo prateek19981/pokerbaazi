@@ -1,6 +1,7 @@
 import { GAME_LIST_TYPE } from '@constants'
 
 export interface HomeCashGamesItemInterface {
+  gameType: GAME_LIST_TYPE
   roomName?: string
   isRit?: boolean
   id?: number,
@@ -26,4 +27,5 @@ export interface ListItemProps {
   isPlaceholder: boolean
   gameListType?: GAME_LIST_TYPE
   activeTableCount?: number
+  onLongPress
 }
