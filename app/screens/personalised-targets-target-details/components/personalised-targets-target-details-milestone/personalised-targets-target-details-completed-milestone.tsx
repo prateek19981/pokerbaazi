@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, CustomImage } from '@components'
@@ -6,6 +6,7 @@ import { translate } from '@translate'
 import { getMilestoneSvg } from './personalised-targets-target-details-get-milestone'
 
 import { styles } from './personalised-targets-target-details-milestone.styles'
+import { images } from '@utils'
 
 type PersonalisedTargetCompletedMilestoneProps = {
   milestoneData: any
@@ -16,7 +17,7 @@ export const PersonalisedTargetCompletedMilestone = (props: PersonalisedTargetCo
   const { milestoneData = {}, onClaimPress } = props
   const { claimCount = 0, milestoneId = 0, prizes = [], isClaimable = false } = milestoneData
 
-  const handleTargetClaimPress = useRef(() => onClaimPress(milestoneData)).current
+  const handleTargetClaimPress = useCallback(() => onClaimPress(milestoneData), [milestoneData])
 
   return (
     <View style={styles.CompletedContainer}>
@@ -33,8 +34,7 @@ export const PersonalisedTargetCompletedMilestone = (props: PersonalisedTargetCo
               showFullTitle={true}
               containerStyle={styles.CompletedPrizeContainer}
               textStyle={styles.PrizeText}
-              imageStyle={styles.MoneyIcon}
-            />
+              imageStyle={styles.MoneyIcon}/>
           ))}
         </View>
         <View style={styles.ClaimContainer}>

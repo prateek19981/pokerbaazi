@@ -1,17 +1,11 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import {
-  CustomImage,
-  CustomImageBackground,
-  CustomText,
-  CustomTouchableOpacity,
-  PersonalisedTargetsPrizeItem,
-  SwipeModal,
-} from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
+import { REFUND_MESSAGE_TYPE, REFUND_REASONS_NOTATION, MESSAGE_COMBINATIONS } from '@constants'
 
 import { styles } from './personalised-targets-target-details-target-claim-confirmation-modal.styles'
 
@@ -26,7 +20,28 @@ type PersonalisedTargetClaimModalProps = {
 export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTargetClaimModalProps) => {
   const { isVisible, milestoneToClaim, isClaimInProgress, onConfirm, onCloseModal } = props
 
-  const { prizes = [], coins = 0 } = milestoneToClaim || {}
+  const { prizes = [], coins = 0, isClaimable = false, isMultiClaimAllowed = false } = milestoneToClaim || {}
+
+  const prizeHint = prizes.filter((prize: { refundType: any, refundReason: any }) => prize.refundType && prize.refundReason) || []
+
+  const prizeKey = prizeHint.map((prize) => REFUND_REASONS_NOTATION[prize.refundReason]).join('')
+
+  const getPrizeText = (prizeHint, prizeKey) => {
+    if (prizeHint.length === 1) {
+      return translate(`personalisedTarget.${MESSAGE_COMBINATIONS[prizeKey]}`)
+        .replace('__TOURNAMENT_1__', prizeHint[0].tournamentName)
+        .replace('__PRIZE_1__', `₹${prizeHint[0].value}`)
+        .replace('__PRIZE_TYPE_1__', REFUND_MESSAGE_TYPE[prizeHint[0].refundType])
+    } else {
+      return translate(`personalisedTarget.${MESSAGE_COMBINATIONS[prizeKey]}`)
+        .replace('__TOURNAMENT_1__', prizeHint[0].tournamentName)
+        .replace('__PRIZE_1__', `₹${prizeHint[0].value}`)
+        .replace('__PRIZE_TYPE_1__', REFUND_MESSAGE_TYPE[prizeHint[0].refundType])
+        .replace('__TOURNAMENT_2__', prizeHint[1].tournamentName)
+        .replace('__PRIZE_2__', `₹${prizeHint[1].value}`)
+        .replace('__PRIZE_TYPE_2__', REFUND_MESSAGE_TYPE[prizeHint[1].refundType])
+    }
+  }
 
   return (
     <SwipeModal
@@ -55,7 +70,7 @@ export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTarg
           </View>
           <View style={styles.Divider} />
           <CustomText style={[styles.CoinsText, styles.PrizeToClaimText]}>{translate('personalisedTarget.prizeToBeClaimed')}</CustomText>
-          {prizes.map((prize, index) => (
+          {prizes.map((prize: any, index: any) => (
             <PersonalisedTargetsPrizeItem
               key={`prize-${index}`}
               prize={prize}
@@ -63,10 +78,20 @@ export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTarg
               textStyle={styles.PrizeText}
               imageStyle={styles.MoneyIcon}
               numberOfLines={3}
+              showFullTitle={true}
             />
           ))}
+          {
+            prizeHint.length
+              ? (<View style={styles.PrizeHintContainer}>
+                <CustomText style={styles.PrizeHintText}>{getPrizeText(prizeHint, prizeKey)}</CustomText>
+              </View>) : null
+          }
         </View>
         <View style={styles.FooterContainer}>
+          <CustomImageBackground source={images['image_prize_hint']} resizeMode={'stretch'} style={styles.ClaimableTextContainer}>
+            <CustomText style={styles.CanBeClaimedText}>{isClaimable && isMultiClaimAllowed ? translate(`personalisedTarget.multiClaimText`) : translate(`personalisedTarget.singleClaimText`)}</CustomText>
+          </CustomImageBackground>
           <CustomText style={styles.ClaimAlertText}>{translate('personalisedTarget.claimAlert')}</CustomText>
           <View style={styles.FooterButtonContainer}>
             <CustomTouchableOpacity onPress={onCloseModal} style={styles.CancelButton}>

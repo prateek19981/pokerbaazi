@@ -114,4 +114,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 12,
       marginLeft: 3,
     } as ViewStyle,
+    PrizeHintContainer: {
+      height: 40,
+      marginTop: 10,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 5
+    },
+    PrizeHintText: {
+      fontFamily: fonts.regular,
+      fontSize: 10,
+      paddingHorizontal: 5,
+      textAlign: 'center'
+    }
   })

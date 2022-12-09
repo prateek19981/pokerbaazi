@@ -376,10 +376,10 @@
     "noTicketsAvailableActionText": "VIEW OFFERS",
     "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again",
     "noClaimedTargets": "You have not claimed any rewards between this date range",
-    "noClaimedDetails": "Your completed targets and rewards will be shown here.",
+    "noClaimedDetails": "Your completed missions and rewards will be shown here.",
     "noClaimedTitle": "No Claims Yet!",
     "noTicketsFound": "No Tickets Found",
-    "noExpiredTargetsFound": "No Expired Targets Found"
+    "noExpiredTargetsFound": "No Expired Missions Found"
   },
 
   "tableTourneyMessages": {
