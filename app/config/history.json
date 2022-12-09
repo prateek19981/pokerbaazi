@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-12-09T13:34:03.523Z",
+    "version": "2.2.533+staging-prod.hard",
+    "changes": [
+      "Practice Games with new game server and without new animation engine"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.533.apk"
+  },
+  {
     "time": "2022-12-06T13:51:35.195Z",
     "version": "2.2.526+release.soft",
     "changes": [
