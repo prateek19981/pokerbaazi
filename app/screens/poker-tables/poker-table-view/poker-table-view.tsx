@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { View } from 'react-native'
+import { AppState, AppStateStatus, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -41,14 +41,30 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
+  const appStateRef = useRef(AppState.currentState)
+
+  const appStateHandler = async (nextAppState: AppStateStatus) => {
+    const appState = appStateRef.current
+    if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
+      table.room.initRequest()
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
+      table.setInitialized(false)
+    }
+    appStateRef.current = nextAppState
+  }
 
   useEffect(() => {
+    let appStateListener
+    if (table.newGameEngine && !table.isZoom) {
+      appStateListener = AppState.addEventListener('change', appStateHandler)
+    }
     prevRoomId.current = table?.roomId
     Logger.log(`PokerTableView - MOUNT`)
 
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
+      appStateListener?.remove()
 
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks()

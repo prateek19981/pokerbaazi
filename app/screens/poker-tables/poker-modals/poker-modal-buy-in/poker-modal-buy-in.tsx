@@ -2,7 +2,16 @@ import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, u
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CircularProgress, CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import {
+  ButtonType,
+  CircularProgress,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  RangeSlider,
+  SwipeModal,
+} from '@components'
 import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -47,6 +56,8 @@ const PokerModalBuyInComponent = memo(
     const errorFalseRef = useRef<View>(null)
 
     const buyInRef = useRef(null)
+
+    const buyInButtonRef = useRef(null)
 
     const countDownRef = useRef(null)
     const inputRef = useRef(null)
@@ -149,14 +160,16 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current?.setValue(initialBuyIn)
     }
 
-    const setBalance = useRef(async (balance: number) => {
-      const actualBalance = store.PokerTables?.activeTable?.newGameEngine && !balance ? await store.PokerTables.getUserBalance() : balance
-      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(actualBalance)}` })
-      balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(actualBalance)}` })
-    }).current
-
     const hideBalanceContainer = useRef((hide: boolean) => {
       balanceContainerRef.current?.setNativeProps({ display: hide ? 'none' : 'flex' })
+    }).current
+
+    const setBalance = useRef((balance: number) => {
+      if (balance) {
+        balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+        balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      }
+      hideBalanceContainer(!balance)
     }).current
 
     const validateValue = useRef((value) => {
@@ -199,28 +212,38 @@ const PokerModalBuyInComponent = memo(
       sliderRef.current?.setValue(parseInt(buyInData.sliderContent))
     }
 
-    const closeModal = async () => {
+    const buyInButtonLoaderToggle = useRef((show: boolean) => {
+      buyInButtonRef?.current?.setNativeProps({
+        disabled: show,
+        opacity: show ? 0.25 : 1,
+        style: { backgroundColor: show ? colors.palette.grey71 : colors.palette.green04 }
+      })
+    }).current
+
+    const closeModal = useRef(async () => {
       loaderRef.current?.setNativeProps({ animating: false })
+      buyInButtonLoaderToggle(false)
       onModalHide()
       if (buyInData.reserveTimer) {
         await unReserveSeat()
       }
-    }
+    }).current
 
-    const show = () => {
+    const show = useRef(() => {
       buyInRef.current?.show()
-    }
+    }).current
 
-    const hide = () => {
+    const hide = useRef(() => {
       buyInRef.current?.hide()
-    }
+    }).current
 
-    const buyChips = () => {
+    const buyChips = useRef(() => {
       const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
       navigation.navigate('CashierAddCash', params)
-    }
+    }).current
 
-    const onPressBuyIn = async () => {
+    const onPressBuyIn = useRef(async () => {
+      buyInButtonLoaderToggle(true)
       validateBuyInAmount()
       trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
         screenName: store.NavigationState.currentRouteName || "",
@@ -230,9 +253,9 @@ const PokerModalBuyInComponent = memo(
         buyinAmount: buyInData.sliderContent,
       })
       await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
-    }
+    }).current
 
-    const onPressAddCash = async () => {
+    const onPressAddCash = useRef(async () => {
       trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
         clicked_item_text: 'ADD CASH',
         clicked_item_section: 'BuyIn Popup-Insufficient funds available',
@@ -247,9 +270,9 @@ const PokerModalBuyInComponent = memo(
       } else {
         store.CashierStore.claimPracticeChips()
       }
-    }
+    }).current
 
-    const onPressAddCashError = async () => {
+    const onPressAddCashError = useRef(async () => {
       hide()
       trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
         clicked_item_text: 'ADD CASH',
@@ -264,7 +287,7 @@ const PokerModalBuyInComponent = memo(
       } else {
         store.CashierStore.claimPracticeChips()
       }
-    }
+    }).current
 
     useImperativeHandle(ref, () => ({
       show,
@@ -298,7 +321,7 @@ const PokerModalBuyInComponent = memo(
         keyboardVerticalOffset={-140}
         enableSwipe={false}
       >
-        <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+        <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <ActivityIndicator
             ref={loaderRef}
             style={styles.LoaderContainer}
@@ -329,11 +352,11 @@ const PokerModalBuyInComponent = memo(
                       underlineColorAndroid={null}
                     />
                   </View>
-                  <CustomTouchableOpacity style={styles.AddCashButton} onPress={onPressAddCashError}>
+                  <CustomPressable animated={true} style={styles.AddCashButton} onPress={onPressAddCashError}>
                     <CustomText style={styles.SmallText}>
                       {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
                     </CustomText>
-                  </CustomTouchableOpacity>
+                  </CustomPressable>
                 </View>
                 <View style={styles.H40}>
                   <CircularProgress
@@ -341,7 +364,7 @@ const PokerModalBuyInComponent = memo(
                     size={20}
                     width={2}
                     value={100}
-                    tintColor={colors.palette.blue06}
+                    tintColor={colors.palette.yellow42}
                     backgroundColor={colors.palette.black}
                   />
                   <CustomTextInput
@@ -374,7 +397,7 @@ const PokerModalBuyInComponent = memo(
                   horizontal={true}
                   type={'value'}
                   step={gameBigBlind || 1}
-                  handleSize={20}
+                  handleSize={24}
                   barWidth={10}
                   snapping={true}
                   activeColor={colors.palette.black27}
@@ -384,11 +407,12 @@ const PokerModalBuyInComponent = memo(
                   debounceDelay={0}
                   containerStyle={styles.SliderStyle}
                   sliderMax={buyInData.maxBuyIn}
+                  sliderMin={buyInData.minBuyIn}
                 />
               </View>
-              <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
+              <CustomPressable ref={buyInButtonRef} animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
-              </CustomTouchableOpacity>
+              </CustomPressable>
               <CustomTextInput
                 ref={promoBalanceText}
                 style={styles.PromoBalanceText}
@@ -418,11 +442,11 @@ const PokerModalBuyInComponent = memo(
             <View style={styles.ErrorButtonContainer}>
               <View ref={addCashButtonRef}>
                 <View style={styles.AddCashButtonContainer}>
-                  <CustomTouchableOpacity style={styles.AddCashErrorButton} onPress={onPressAddCash}>
+                  <CustomPressable animated={true} style={styles.AddCashErrorButton} onPress={onPressAddCash}>
                     <CustomText style={styles.AddCashButtonText}>
                       {!Device.isFull ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>
-                  </CustomTouchableOpacity>
+                  </CustomPressable>
                   {Device.isFull && (
                     <CustomTextInput
                       ref={promoBalanceTextErrorCase}
@@ -434,13 +458,13 @@ const PokerModalBuyInComponent = memo(
                 </View>
               </View>
               <View ref={closeButtonRef}>
-                <CustomTouchableOpacity style={styles.CloseErrorButton} onPress={hide}>
+                <CustomPressable animated={true} style={styles.CloseErrorButton} onPress={hide}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.close')}</CustomText>
-                </CustomTouchableOpacity>
+                </CustomPressable>
               </View>
             </View>
           </View>
-        </CustomTouchableOpacity>
+        </CustomPressable>
       </SwipeModal>
     )
   }),
@@ -545,7 +569,6 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     if (userStake || userStake === 0) {
       buyInModalRef.current?.setBalance(userStake)
-      buyInModalRef.current?.hideBalanceContainer(false)
     } else {
       buyInModalRef.current?.hideBalanceContainer(true)
     }
@@ -599,21 +622,21 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     gameState,
     seatId: number,
     autoOpen = false,
-    tableIndex: { current: number },
+    tableIndex: number,
     messageCode?: BUY_IN_MESSAGE_CODE,
   ) => {
     try {
       if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-        await table.c.reserveSeatRequest(seatId, false, true)
+        await table.c.reserveSeat(seatId, true)
         const maxBuyIn = gameState.gameMaxBuyIn
         if (gameState.userStake > maxBuyIn) {
-          table.c.takeSeatRequest(seatId, maxBuyIn)
+          table.c.joinGame(seatId, maxBuyIn, false)
           return
         }
       }
       gameState.setState({ isBuyInOpen: true })
-      sharedComponents.tabs.current?.toggleTabTimer(tableIndex.current, true, 75)
-      sharedComponents.tabs.current?.setTabTimer(tableIndex.current, '!')
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, true, 75)
+      sharedComponents.tabs.current?.setTabTimer(tableIndex, '!')
       StatusBar.setHidden(false)
       currGameState.current = gameState
 
