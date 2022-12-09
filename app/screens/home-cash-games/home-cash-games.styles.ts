@@ -14,6 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
     height: '100%',
+    width: '100%',
   } as ViewStyle,
 
   ImageContainer: {
@@ -138,5 +139,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center'
+  } as ViewStyle,
+
+  FlatListFooter: {
+    height: Device.isIOS ? 280 : 420
+  },
+
+  FreeHowToPlayPoker: {
+    marginTop: 16,
+    height: Device.isIOS ? 280 : 420
   } as ViewStyle
+
 })

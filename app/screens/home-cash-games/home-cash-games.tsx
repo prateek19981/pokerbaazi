@@ -1,18 +1,26 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
-import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, CashGameList, CustomText } from '@components'
+import {
+  CashGameList,
+  CustomImageBackground,
+  CustomText,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  IconHeader,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
-
-import { FilterButtons } from './components'
-import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { LobbyBuyinModal, AOFModalBuyIn, FilterButtons } from './components'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
 import { HomeCashGamesFilterModal } from '../home-cash-games-filter-modal/home-cash-games-filter-modal'
@@ -22,13 +30,19 @@ export interface HomeCashGamesProps {
   route: any
 }
 
-const customProps = {
+const customPropsCash = {
   title: 'Cash Games',
   dropDownHeight: 100,
   dropDownWidth: 180,
 }
 
-const dropDownData = [
+const customPropsAof = {
+  title: 'All-in or Fold',
+  dropDownHeight: 100,
+  dropDownWidth: 200,
+}
+
+const dropDownDataCash = [
   {
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
@@ -47,6 +61,25 @@ const dropDownData = [
   }
 ]
 
+const dropDownDataAof = [
+  {
+    title: 'Leaderboards',
+    IconName: 'lobby-drawer-leaderboard',
+    navigateTo: 'Leaderboards',
+    navigationParams: {
+      screen: 'Cash',
+      goBackRoute: 'HomeCashGames',
+      goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME },
+    },
+  },
+  {
+    title: 'How to play All-in or Fold',
+    IconName: 'more-about',
+    navigateTo: 'BrowserView',
+    navigationParams: { uri: config.HOW_TO_PLAY_POKER }
+  }
+]
+
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
@@ -55,20 +88,32 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails, activeLeaderboards, isFilterModalVisible } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
+  const isAof = gameListType === GAME_LIST_TYPE.All_IN_OR_FOLD
   const applyFilters = parseBool(route?.params?.applyFilters || false)
 
-  const isFlashList = applyFilters && parseBool(route?.params?.flash)
-  const filterDetails = isFlashList ? zoomFilterDetails : cashFilterDetails
-  const filteredList = isFlashList ? zoomGameList : cashGameList
+  let customProps = customPropsCash
+  if (isAof) {
+    customProps = customPropsAof
+  }
 
-  const zoomGameSelected = useRef(null)
-  const zoomGameBuyInRef = useRef(null)
+  let dropDownData = dropDownDataCash
+  if (isAof) {
+    dropDownData = dropDownDataAof
+  }
+
+  const isFlashList = applyFilters && parseBool(route?.params?.flash)
+  const filterDetails = isAof ? aofFilterDetails : (isFlashList ? zoomFilterDetails : cashFilterDetails)
+  const filteredList = isAof ? aofGameList : (isFlashList ? zoomGameList : cashGameList)
+
+  const gameSelected = useRef(null)
+  const buyInModalRef = useRef(null)
+  const aofModalRef = useRef(null)
 
   const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
   const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
@@ -98,19 +143,22 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             openTableIds: null,
             disableAnimation: true,
           })
+          navigation.dispatch(StackActions.popToTop())
         },
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },
     ])
   }
 
-  const handleJoinZoomLobby = async (item) => {
+  const handleJoinGame = async (item) => {
     if (!store.PokerTables.canJoinTables) {
       return showAlert()
     }
-    store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
-    zoomGameSelected.current = item
-    zoomGameBuyInRef.current.show(item)
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
+    }
+    gameSelected.current = item
+    buyInModalRef.current.show(item)
   }
 
   const onPress = useRef((item) => {
@@ -121,10 +169,21 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       store.AuthStore,
       { ...item },
     )
-    if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
-      handleJoinZoomLobby(item)
+    if (item.newGameEngine) {
+      if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
+        handleJoinGame(item)
+      } else if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+        aofModalRef?.current?.show(item)
+      }
+    } else {
+      navigation.navigate('HomeCashGamesItemModal', { item })
     }
-    else {
+  }).current
+
+  const onLongPress = useRef((item) => {
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      handleJoinGame(item)
+    } else {
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
   }).current
@@ -169,7 +228,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (!isFocused) {
-      zoomGameBuyInRef.current?.hide(false)
+      buyInModalRef.current?.hide(false)
     }
   }, [isFocused])
 
@@ -198,7 +257,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Device.isFree) {
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
-    store.HomeCashGamesGroupsStore.getActiveLeaderboards()
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
@@ -235,12 +293,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       </Tooltip>
     </View>
   )
-
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         {
-          isCashGames ? (
+          (isCashGames || isAof) ? (
             <>
               <ScreenHeader
                 rightComponent={getRightComponent()}
@@ -252,6 +309,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 filterDetails={filterDetails}
                 onPress={store.isNewServerFull ? showServerFullDialog : null}
                 onViewAllFiltersPress={onViewAllFiltersPress}
+                eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
               />
             </>
           ) : null
@@ -274,21 +332,25 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
+                onLongPress={onLongPress}
                 showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
                 gameListType={gameListType}
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
                 filterDetails={filterDetails}
                 banners={(listBanners && showBanners) ? listBanners : null}
-                activeLeaderboards={activeLeaderboards}
               />
             )
           }
         </View>
         <HomeCashGamesFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
-
-      {!isFetchingData && store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
-
+      {!isFetchingData
+        ? <>
+            <LobbyBuyinModal ref={buyInModalRef} />
+            <AOFModalBuyIn ref={aofModalRef} />
+          </>
+        : null
+      }
     </View>
   )
 })
