@@ -75,10 +75,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const { frontCardType, backCardType } = currentTheme
       let { backgroundType } = currentTheme
       let deskType = backgroundType
-      if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      if (table.isZoom) {
         backgroundType = 'tourneyBackgroundZoom'
         deskType = 'tourneyDeskZoom'
-      } else if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+      } else if (table.isTableAllInFold) {
         backgroundType = 'tourneyBackgroundAof'
         deskType = 'tourneyDeskAof'
       }
@@ -660,7 +660,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-rejoin-hide') {
         modals.reJoin.current?.hide()
       } else if (event === 'table-post-blinds-show') {
-        if (gameState?.userSeats.length > 2) {
+        if (table.newGameEngine || gameState?.userSeats.length > 2) {
           modals.postBlinds.current?.show(params)
         }
       } else if (event === 'table-post-blinds-hide') {
