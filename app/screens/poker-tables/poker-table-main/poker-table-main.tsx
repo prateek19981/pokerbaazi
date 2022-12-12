@@ -129,7 +129,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         store.PokerTables.setJoinSimilarInProgress(true)
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
         store.PokerTables.setJoinSimilarInProgress(false)
-        if (joinSimilarResponse.errorCode) {
+        if (joinSimilarResponse?.errorCode) {
           showJoinSimilarError(joinSimilarResponse.message)
         } else if (joinSimilarResponse.navigateToLobby) {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })

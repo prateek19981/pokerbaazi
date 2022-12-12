@@ -209,7 +209,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     const gameState = store.PokerTables.activeTable.c.gameState
     const { tourneyId, gameType } = table || { }
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
-    if (gameMiniTourney.success) {
+    if (gameMiniTourney?.success) {
       const { gameTourneyStakeDetails } = gameState
       miniTourneyData.current = {
         loaded: true,

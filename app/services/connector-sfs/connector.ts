@@ -804,7 +804,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   getConnection(evtParams: any) {
-    if (evtParams.success) {
+    if (evtParams?.success) {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
@@ -840,7 +840,7 @@ export class SfsConnector extends SfSBaseConnector {
 
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom.name !== this.LOBBY_ROOM_NAME) {
       const response: any = await this.joinRoomRequest(this.LOBBY_ROOM_NAME)
-      if (response.success) {
+      if (response?.success) {
         this.emit('login_success', { reconnected: this.willReconnect, ...evtParams })
       }
     }

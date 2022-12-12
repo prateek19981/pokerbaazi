@@ -151,7 +151,7 @@ export const HomeTourneyDetailsModel = types
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
         const response = yield self.env.tourneyConnector.setUserRegistrationStatus(action, tourneyId, gameType, userName)
-        if (response.success) {
+        if (response?.success) {
           self.setRegStatus(response.data)
         }
         return response
@@ -166,7 +166,7 @@ export const HomeTourneyDetailsModel = types
         if (tables.length) {
           const table = tableId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2, userName)
-          if (tableInfo.success) {
+          if (tableInfo?.success) {
             const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
 
             if (!maxPlayers) {
@@ -186,7 +186,7 @@ export const HomeTourneyDetailsModel = types
 
       joinMyTable: flow(function*(tourneyId: string, gameType: number|string, userName: string) {
         const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType, userName)
-        if (tableInfo.success) {
+        if (tableInfo?.success) {
           const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
           if (maxPlayers && maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers, }

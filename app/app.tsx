@@ -193,11 +193,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       starterRef.current?.updateInitStatus('Logging you in')
       // When we reopen/reload the app, if the user session is no longer valid, we reset user session.
       const checkSession = await store.AuthStore.check(true)
-      if (checkSession.networkError) {
+      if (checkSession?.networkError) {
         return false
       }
 
-      if (checkSession.success !== prevIsLoggedIn) {
+      if (checkSession?.success !== prevIsLoggedIn) {
         await appResetSession()
       }
     } else {

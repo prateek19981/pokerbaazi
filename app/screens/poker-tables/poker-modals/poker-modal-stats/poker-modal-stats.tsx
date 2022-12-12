@@ -400,7 +400,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     let gameStatsData = { gameStats: {} }
     if (table.userSeated) {
       const data = await _table.getUserStatistics()
-      if (data.success) {
+      if (data?.success) {
         gameStatsData = data
       }
     }

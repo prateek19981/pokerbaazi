@@ -126,7 +126,7 @@ export const HomeCashGamesGroupsListModel = types
   .actions((self) => ({
     fetchCashGameList: flow(function* (listType: GAME_LIST_TYPE) {
       const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
-      if (response && response.success) {
+      if (response?.success) {
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
         const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
         const finalList = []

@@ -24,7 +24,7 @@ export const HomePrivateGamesModel = types
       const response = yield self.env.lobbyConnector.getPrivateTableList(1)
       self.isLoading = false
 
-      if (response && response.success) {
+      if (response?.success) {
         self.list = response.list
         self.maxTableCount = response.maxTableCount
       } else {
@@ -36,7 +36,7 @@ export const HomePrivateGamesModel = types
     joinPrivateTable: flow(function*(inviteCode: string, shouldLoad?: boolean) {
       !shouldLoad && (self.isLoading = true)
       const response = yield self.env.lobbyConnector.joinPrivateTable(1, inviteCode)
-      if (response.success) {
+      if (response?.success) {
         !shouldLoad && (self.isLoading = false)
         return response
       }
@@ -44,7 +44,7 @@ export const HomePrivateGamesModel = types
 
     deletePrivateTable: flow(function*(tableId: string) {
       const response = yield self.env.lobbyConnector.deletePrivateTable(1, tableId)
-      if (response.isSuccess && response.success) {
+      if (response?.isSuccess && response?.success) {
         const tableIndex = self.list.findIndex(table => table.id === tableId)
         if (tableIndex >= 0) {
           const list = self.list
@@ -60,7 +60,7 @@ export const HomePrivateGamesModel = types
         self.isCreateTableLoading = true
         const response = yield self.env.lobbyConnector.createPrivateTable(gameType, smallBlind, bigBlind, minBuyIn, maxBuyIn, players)
         self.isCreateTableLoading = false
-        if (response.success) {
+        if (response?.success) {
           if (response.tables) {
             self.list = [...self.list, response.tables]
             return response
