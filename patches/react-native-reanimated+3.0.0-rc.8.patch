@@ -1,0 +1,73 @@
+diff --git a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
+index 15a5935..4035f38 100644
+--- a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
++++ b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
+@@ -3,7 +3,7 @@ import { cancelAnimation } from '../animation';
+ import { makeMutable } from '../core';
+ export function useSharedValue(init) {
+   let oneWayReadsOnly = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+-  const ref = useRef(makeMutable(init, oneWayReadsOnly));
++  const ref = useRef(null);
+ 
+   if (ref.current === null) {
+     ref.current = makeMutable(init, oneWayReadsOnly);
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/core.ts b/node_modules/react-native-reanimated/src/reanimated2/core.ts
+index 68bace9..4f46727 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/core.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/core.ts
+@@ -213,6 +213,22 @@ if (!isWeb() && isConfigured()) {
+       info: runOnJS(capturableConsole.info),
+     };
+     _setGlobalConsole(console);
++
++    const nativeRequestAnimationFrame = global.requestAnimationFrame;
++    let callbacks: Array<(time: number) => void> = [];
++    global.requestAnimationFrame = (
++      callback: (time: number) => void
++    ): number => {
++      callbacks.push(callback);
++      if (callbacks.length === 1) {
++        nativeRequestAnimationFrame((timestamp) => {
++          const currentCallbacks = callbacks;
++          callbacks = [];
++          currentCallbacks.forEach((f) => f(timestamp));
++        });
++      }
++      return -1;
++    };
+   })();
+ }
+ 
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts b/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts
+index f89a69c..cc479c6 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts
+@@ -66,6 +66,7 @@ declare global {
+     now: () => number;
+   };
+   const _frameCallbackRegistry: FrameCallbackRegistryUI;
++  const requestAnimationFrame: (callback: (time: number) => void) => number;
+ 
+   namespace NodeJS {
+     interface Global {
+@@ -122,6 +123,7 @@ declare global {
+       __workletsCache?: Map<string, (...args: any[]) => any>;
+       __handleCache?: WeakMap<any, any>;
+       __mapperRegistry?: MapperRegistry;
++      requestAnimationFrame: (callback: (time: number) => void) => number;
+     }
+   }
+ }
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
+index 6b4bae2..d5e3423 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
+@@ -7,7 +7,7 @@ export function useSharedValue<T>(
+   init: T,
+   oneWayReadsOnly = false
+ ): SharedValue<T> {
+-  const ref = useRef<SharedValue<T>>(makeMutable(init, oneWayReadsOnly));
++  const ref = useRef<SharedValue<T>>(null);
+ 
+   if (ref.current === null) {
+     ref.current = makeMutable(init, oneWayReadsOnly);
