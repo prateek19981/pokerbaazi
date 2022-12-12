@@ -411,7 +411,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
-  const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
+  const userInGame = !!currentUser[0] && currentUser?.isPlaying && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
   const gameOptionRitChecked = this.parseBool(params.runItTwiceResponseData?.runItTwice)
   const gameOptionStraddleChecked = this.parseBool(params.straddleResponseData?.straddle)
 

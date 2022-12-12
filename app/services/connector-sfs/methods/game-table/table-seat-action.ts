@@ -226,6 +226,13 @@ function processUserInuseCaption(this:RoomHandler, params:any) {
   }
 }
 
+function processUserAutoBB(this: RoomHandler, params:any) {
+  if (this.parseString(params.userName) === sfsLoginDetails.username) {
+    const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: params.timestamp }
+    this.fireAnimationEvent('table-post-blinds-hide', result)
+  }
+}
+
 const ACTION_TO_PERFORM = {
   Call: processUserCallAction,
   AllIn: processUserAllInAction,
@@ -235,7 +242,8 @@ const ACTION_TO_PERFORM = {
   SB: processUserCallAction,
   BB: processUserCallAction,
   Straddle: processUserCallAction,
-  Inuse: processUserInuseCaption
+  Inuse: processUserInuseCaption,
+  AutoBB: processUserAutoBB
 }
 
 async function processSeatAction(this: RoomHandler, params: any) {
