@@ -840,15 +840,13 @@ const pokerTableEventActions = (self) => ({
       const currentUser = self.room.userList.find(user => user.username === sfsLoginDetails.username)
       if (currentUser?.stake === 0) {
         const gameState: any = { }
-
         gameState.gameTableMessagesDetails = {
           id: 299,
           message: 'You need to add more chips to the table in order to continue.',
           timestamp: null
         }
-        gameState.gameHandId = self.room.gameState
+        gameState.gameHandId = self.room.gameState.gameHandId
 
-        // Show no balance message
         self.room.fireAnimationEvent('table-common-message-show', gameState)
       } else {
         return await self.c.userSitOut(false, 2, null, self.roomId)
