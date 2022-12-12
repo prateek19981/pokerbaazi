@@ -179,7 +179,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     }
   }
 
-  protected emitAsync = (type: string, params, roomName: string, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
+  protected emitAsync = (type: string, params, roomName: string, waitEvents?, timeout = RESPONSE_TIMEOUT, sendRequest = true) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events
@@ -274,7 +274,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
           // if (!roomObject?.containsUser(this.sfs.mySelf)) {
           //   reject(new Error(`${roomName} not connected`))
           // }
-          this.sendExtensionRequest(type, params, this.sfs.getRoomByName(roomName))
+          sendRequest && this.sendExtensionRequest(type, params, this.sfs.getRoomByName(roomName))
         } catch (err) {
           Logger.error(err)
           reject(err)

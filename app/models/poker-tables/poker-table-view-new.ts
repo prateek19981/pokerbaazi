@@ -869,7 +869,8 @@ const pokerTableEventActions = (self) => ({
         })
       }
     } else {
-      return await self.c.joinSimilar()
+      self.c.joinSimilar()
+      return await self.rootStore.sfsMainLobbyConnector.joinGameRequest({ sendRequest: false })
     }
   },
 
