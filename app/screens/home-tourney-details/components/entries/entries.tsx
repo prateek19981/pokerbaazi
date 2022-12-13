@@ -123,7 +123,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
         isFadeOut={isFadeOut}
       />
     )
-  }, [currentUser])
+  }, [currentUser, showPrize, status, prizeList])
 
   const RenderFooter = useCallback(() => {
     return renderItem({ item: { ...currentUser, isFooter: true } })
