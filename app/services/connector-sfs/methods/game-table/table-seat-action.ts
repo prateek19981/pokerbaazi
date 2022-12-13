@@ -175,6 +175,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
     this.fireAnimationEvent('table-player-action-hide', stopSpinner)
+    this.fireAnimationEvent('table-player-advance-action-hide', stopSpinner)
   }
 
   this.fireAnimationEvent('table-player-status', userStatus)
