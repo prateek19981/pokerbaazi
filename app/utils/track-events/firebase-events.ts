@@ -92,7 +92,7 @@ export const trackEventFirebaseLogin = async (userId, username, method, user, de
 }
 
 export const loadFirebaseMessagingTokenFromAsync = async () => {
-  const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey, Device.isRelease)
+  const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey)
   if (token) return token
   return ''
 }

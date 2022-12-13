@@ -31,16 +31,17 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
   const { rewardsConfig } = store.AppStaticConfigStore
   const { isDrawerOpen } = store.AppStateStore
 
+  const closeDrawer = useRef(() => {
+    store.AppStateStore.closeAppDrawer()
+  }).current
+
   const onPressLogout = useRef(() => {
+    closeDrawer()
     Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'logout' })
     store.AuthStore.logout()
   }).current
 
-  const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
-
-  const closeDrawer = () => {
-    store.AppStateStore.closeAppDrawer()
-  }
+  const handleEditIconPress = useRef(() => navigation.navigate('DrawerMyInfo')).current
 
   const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
     closeDrawer()

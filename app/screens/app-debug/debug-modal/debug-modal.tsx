@@ -16,8 +16,8 @@ const MIN_TRANSLATE_X = 0
 const MIN_TRANSLATE_Y = 100
 const MAX_TRANSLATE_X = Device.screenWidth - BUTTON_SIZE
 const MAX_TRANSLATE_Y = Device.screenHeight - BUTTON_SIZE
-export const DebugModal = observer(() => {
 
+const DebugButton = React.memo(() => {
   const store = useStores()
 
   const { colors, isDark } = useTheme()
@@ -25,16 +25,6 @@ export const DebugModal = observer(() => {
 
   const translateX = useSharedValue(MAX_TRANSLATE_X)
   const translateY = useSharedValue((Device.screenHeight - BUTTON_SIZE) / 2)
-
-  const { showDebugModal, showDebugButton } = store.DebuggerStore
-
-  const onOpenOptions = useRef(() => {
-    store.DebuggerStore.setShowDebugModal(true)
-  }).current
-
-  const onCloseOptions = useRef(() => {
-    store.DebuggerStore.setShowDebugModal(false)
-  }).current
 
   const onGestureEvent = useAnimatedGestureHandler({
     onStart: (_, ctx:any) => {
@@ -61,6 +51,34 @@ export const DebugModal = observer(() => {
     }
   })
 
+  const onOpenOptions = useRef(() => {
+    store.DebuggerStore.setShowDebugModal(true)
+  }).current
+
+  return (
+    <PanGestureHandler onGestureEvent={onGestureEvent}>
+      <Animated.View style={animatedStyle}>
+        <CustomPressable style={styles.Button} onPress={onOpenOptions}>
+          <CustomText>DEBUG</CustomText>
+        </CustomPressable>
+      </Animated.View>
+    </PanGestureHandler>
+  )
+}, () => true)
+
+export const DebugModal = observer(() => {
+
+  const store = useStores()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { showDebugModal, showDebugButton } = store.DebuggerStore
+
+  const onCloseOptions = useRef(() => {
+    store.DebuggerStore.setShowDebugModal(false)
+  }).current
+
   if (showDebugModal) {
     return (
       <View style={styles.Container}>
@@ -71,15 +89,7 @@ export const DebugModal = observer(() => {
       </View>
     )
   } else if (showDebugButton) {
-    return (
-      <PanGestureHandler onGestureEvent={onGestureEvent}>
-        <Animated.View style={animatedStyle}>
-          <CustomPressable style={styles.Button} onPress={onOpenOptions}>
-            <CustomText>DEBUG</CustomText>
-          </CustomPressable>
-        </Animated.View>
-      </PanGestureHandler>
-    )
+    return <DebugButton/>
   }
   return null
 })

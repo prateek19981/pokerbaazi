@@ -26,7 +26,7 @@ export const AppDebug = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled } = store.DebuggerStore
 
   Logger.logsEnabled = logsEnabled
 
@@ -247,6 +247,12 @@ export const AppDebug = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Force Biometrics On Login</CustomText>
           <Switch style={styles.MenuItemSwitch} value={biometricsConfig.force} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleNetworkLogging}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Network Logging</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={networkLoggingEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={openFantasyGameView}>

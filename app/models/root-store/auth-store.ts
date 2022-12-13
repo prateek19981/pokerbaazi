@@ -570,52 +570,52 @@ const authUserDataActions = (self) => ({
       username,
       password: Device.isDebug ? password : '',
     }
-    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)) || []
+    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS)) || []
     const credentialListToSave = [
       userCredentials,
       ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
     ]
-    await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, Device.isRelease)
+    await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave)
   },
 
   saveMobile: async (mobile: string) => {
     const userMobile = {
       mobile,
     }
-    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_MOBILE, Device.isRelease)) || []
+    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_MOBILE)) || []
     const credentialListToSave = [
       userMobile,
       ...credentialListFromStorage.filter(item => item.mobile.toLowerCase() !== mobile.toLowerCase()),
     ]
-    await Storage.save(SECURE_STORAGE_USER_MOBILE, credentialListToSave, Device.isRelease)
+    await Storage.save(SECURE_STORAGE_USER_MOBILE, credentialListToSave)
   },
 
   getLastMobile: async (): Promise<string> => {
-    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_MOBILE, Device.isRelease)
+    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_MOBILE)
     return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].mobile : ''
   },
   getLastUsername: async (): Promise<string> => {
-    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
+    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS)
     return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
   },
 
   getLastPassword: async (username: string): Promise<string> => {
-    const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
+    const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS)
     const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
   },
 
   saveUserSession: async (userSessionData) => {
-    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), Device.isRelease)
+    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData))
   },
 
   getUserSession: async () => {
-    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA, Device.isRelease)
+    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA)
     return userSession ? JSON.parse(userSession) : null
   },
 
   clearUserSession: async () => {
-    await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, Device.isRelease)
+    await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA)
   },
 
   setAvatarIcon: (avatarId: number) => {

@@ -1,15 +1,13 @@
 import { Alert, Linking } from 'react-native'
-import { Device } from '@baazi-games/rn-utils-device'
 import { parseBool } from '@baazi-games/js-common-utils'
 
 import { config } from '@config'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
-import { ChatBot } from '../services/haptik-chatbot'
+import { RNBranch, ChatBot } from '@services'
 
 import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
-import { RNBranch } from '@services'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber']
 
@@ -68,7 +66,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     if (item.redirectionType === 'SCREEN' && !GUEST_SCREENS.includes(item.redirectionParams.redirectionUrl)) {
       // Logger.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
       canNavigate = false
-      await Storage.save(config.DEEP_LINKING_CONFIG.deepLinkItemStorageKey, item, Device.isRelease)
+      await Storage.save(config.DEEP_LINKING_CONFIG.deepLinkItemStorageKey, item)
     }
   }
   if (!canNavigate) {

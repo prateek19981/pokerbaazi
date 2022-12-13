@@ -4,6 +4,7 @@ import { MMKV } from 'react-native-mmkv'
 
 import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '@services'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const MMKVStorage = new MMKV()
 
@@ -64,7 +65,7 @@ export const Storage = {
    * @param key The key to fetch.
    * @param value The value to store.
    */
-  saveString: async (key: string, value: string, securely: boolean): Promise<boolean> => {
+  saveString: async (key: string, value: string, securely: boolean = Device.isProd): Promise<boolean> => {
     try {
       if (securely) {
         await Keychain.setGenericPassword(key, value, { service: key })
@@ -84,7 +85,7 @@ export const Storage = {
    *
    * @param key The key to fetch.
    */
-  loadString: async (key: string, securely: boolean): Promise<string | null> => {
+  loadString: async (key: string, securely: boolean = Device.isProd): Promise<string | null> => {
     try {
       if (securely) {
         const credentials = await Keychain.getGenericPassword({ service: key })
@@ -106,7 +107,7 @@ export const Storage = {
    * @param key The key to fetch.
    * @param value The value to store.
    */
-  save: async (key: string, value: any, securely: boolean): Promise<boolean> => {
+  save: async (key: string, value: any, securely: boolean = Device.isProd): Promise<boolean> => {
     try {
       await Storage.saveString(key, JSON.stringify(value), securely)
       return true
@@ -121,7 +122,7 @@ export const Storage = {
    *
    * @param key The key to fetch.
    */
-  load: async (key: string, securely: boolean): Promise<any | null> => {
+  load: async (key: string, securely: boolean = Device.isProd): Promise<any | null> => {
     try {
       let dataFromStorage: string
       if (securely) {
@@ -142,7 +143,7 @@ export const Storage = {
    *
    * @param key The key to kill.
    */
-  remove: async (key: string, securely: boolean): Promise<void> => {
+  remove: async (key: string, securely: boolean = Device.isProd): Promise<void> => {
     try {
       if (securely) {
         await Keychain.resetGenericPassword({ service: key })
