@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1
   } as ViewStyle,
@@ -149,7 +149,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     height: 35,
     width: Device.horizontalScale(150),
-    borderColor: colors.palette.blue04
+    borderColor: isDark ? colors.palette.white : colors.palette.blue04
   } as ViewStyle,
 
   ContactInfoButtonTitle: {
@@ -158,6 +158,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.regular,
     marginRight: 3,
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.white : colors.palette.blue04
   } as ViewStyle
 })

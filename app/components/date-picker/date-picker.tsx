@@ -3,6 +3,7 @@ import { Modal, Platform, View } from 'react-native'
 import DateTimePicker from '@react-native-community/datetimepicker'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { ModalAnimation } from '../swipe-modal'
 
 import { DatePickerProps } from './date-picker.props'
 import { styles } from './date-picker.style'
@@ -16,7 +17,7 @@ export const DatePicker: FunctionComponent<DatePickerProps> = (props) => {
         <Modal
           visible={true}
           transparent
-          animationType={'slide'}
+          animationType={ModalAnimation.SLIDE}
         >
           <CustomTouchableOpacity style={styles.ModalBackDrop} onPress={onBackDropOrCancel} />
           <View style={styles.ModalViewMiddle}>

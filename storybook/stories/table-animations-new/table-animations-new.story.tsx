@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, Button } from '@components'
+import { CustomImage, CustomImageBackground, CustomButton } from '@components'
 import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-points'
 import { assets } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.assets'
 import { DURATION_BLOCKS } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.config'
@@ -113,7 +113,7 @@ export const NewTableAnimationStory = () => {
     status: useRef(null),
   }
 
-  const tests = useGameTests(points, blocks)
+  const tests = useGameTests(points, blocks, null)
 
   useEffect(() => {
     if (!ready) {
@@ -171,40 +171,45 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should play bet chips animation'}>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Bet"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => onBet(true)}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Update"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => onBet(true, random(1, 10))}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => onBet(false)}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Collect"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={onCollect(true)}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={onCollect(false)}
             containerStyle={styles.ButtonContainer}
           />
@@ -264,47 +269,53 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should play bet chips animation'}>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Stacks"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => onStacks(true, random(1, 10))}
             containerStyle={styles.ButtonContainer}
           />
-         <Button
+         <CustomButton
+            type={'solid'}
             title="Stacks In Turn"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={onStacksInTurn}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => onStacks(false)}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-        <Button
+        <CustomButton
+            type={'solid'}
             title="Win"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={onWin}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Update Total"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={updateTotalPotAmount}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Reset"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={onReset}
             containerStyle={styles.ButtonContainer}
           />
@@ -321,11 +332,12 @@ export const NewTableAnimationStory = () => {
       <UseCase text="Should spin seats">
         <View style={styles.Column}>
           {Array(NUMBER_OF_SEATS - 1).fill(0).map((_, i) => (
-            <Button
+            <CustomButton
+            type={'solid'}
               key={`shift-${i}`}
               title={`${i + 1}`}
               titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.SpinButton}
+              style={styles.SpinButton}
               onPress={() => shiftSeats(i + 1)}
               containerStyle={styles.ButtonContainer}
             />
@@ -338,107 +350,120 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should play card animation'}>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Flop"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 4))}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 4))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Turn"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => {
               blocks.openCards.current.open(true, ALL_CARDS.slice(1, 5))
             }}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 5))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="River"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 6))}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 6))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Flop 2"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 9))}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 9))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Turn 2"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 10))}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 10))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="River 2"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 11))}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="NULL"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 11))}
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <Button
+        <CustomButton
+            type={'solid'}
           title="Reset"
           titleStyle={styles.TableButtonTitle}
-          buttonStyle={styles.Button}
+          style={styles.Button}
           onPress={() => blocks.openCards.current.reset(true)}
           containerStyle={styles.ButtonContainer}
         />
@@ -466,40 +491,45 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Should play deal cards animation">
          <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'Deal AND Open'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => dealAndOpen(true)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
 
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => dealAndOpen(false)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'Reset'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.reset(true)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.reset(false)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'Deal'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => {
@@ -514,20 +544,22 @@ export const NewTableAnimationStory = () => {
                 0, 'classic'
               )
             }}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
 
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.dealCards(false, USERS, 0, 'classic')}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'Open'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => {
@@ -540,10 +572,11 @@ export const NewTableAnimationStory = () => {
                 0, 'bigFoot'
               )
             }}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
             onPress={() =>
@@ -556,48 +589,53 @@ export const NewTableAnimationStory = () => {
                 0, 'classic'
               )
             }
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'Dim'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.dimCards(true, 0)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.dimCards(false, 0)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'Remove'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.removeCards(true, 3)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => blocks.dealCards.current.removeCards(false, 3)}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title={'updateCards'}
             titleStyle={styles.TableButtonTitle}
             onPress={updateCards}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -618,18 +656,20 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should play dealer animation'}>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show"
             onPress={() => dealerShow(Math.round(Math.random() * 7))}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             onPress={() => dealerHide()}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -676,188 +716,212 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should Statuses animation'}>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
               title={animate ? 'Disable Animate' : 'Enable Animate'}
               onPress={() => setAnimate(!animate)}
               titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
+              style={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
-            <Button
+            <CustomButton
+            type={'solid'}
               title="Fold"
               onPress={() => onToggleTurn('fold')}
               titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
+              style={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
-            <Button
+            <CustomButton
+            type={'solid'}
               title="Call"
               onPress={() => onToggleTurn('call')}
               titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
+              style={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
-            <Button
+            <CustomButton
+            type={'solid'}
               title="Raise"
               onPress={() => onToggleTurn('raise')}
               titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
+              style={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
           </View>
           <View style={styles.Column}>
-            <Button
+            <CustomButton
+            type={'solid'}
               title="Check"
               onPress={() => onToggleTurn('check')}
               titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
+              style={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
-           <Button
+           <CustomButton
+            type={'solid'}
             title="Straddle"
             onPress={() => onToggleTurn('straddle')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="All In"
             onPress={() => onToggleTurn('allin')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Waiting For Rebuy"
             onPress={() => onToggleTurn('waitingForRebuy')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-           <Button
+           <CustomButton
+            type={'solid'}
             title="Waiting For Blinds"
             onPress={() => onToggleTurn('waitingForBlinds')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="SB"
             onPress={() => onToggleTurn('sb')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-           <Button
+           <CustomButton
+            type={'solid'}
             title="BB"
             onPress={() => onToggleTurn('bb')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Muck"
             onPress={() => onToggleTurn('muck')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Turn Clean"
             onPress={() => onToggleTurn()}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Extra Time"
             onPress={() => onToggleExtra('extraTime')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Disconnected Time"
             onPress={() => onToggleExtra('disconnectedTime')}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Extra Clean"
             onPress={() => onToggleExtra()}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show Blackout"
             onPress={onShowBlackout}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide Blackout"
             onPress={onHideBlackout}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show Sitout"
             onPress={onShowSitOut}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-           <Button
+           <CustomButton
+            type={'solid'}
             title="Hide Sitout"
             onPress={onHideSitOut}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Note Show"
             onPress={onNoteShow}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Note Hide"
             onPress={onNoteHide}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Border Color"
             onPress={() => updateBorder()}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Clean"
             onPress={() => updateBorder(true)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -877,18 +941,20 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Hand Strength Cards">
           <View style={styles.Column}>
-            <Button
+            <CustomButton
+            type={'solid'}
               title={'Percentage'}
               titleStyle={styles.TableButtonTitle}
               onPress={show}
-              buttonStyle={styles.Button}
+              style={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
-            <Button
+            <CustomButton
+            type={'solid'}
               title={'Reset'}
               titleStyle={styles.TableButtonTitle}
               onPress={hide}
-              buttonStyle={styles.Button}
+              style={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
           </View>
@@ -918,25 +984,28 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should play player animation'}>
         <View style={styles.Column}>
-        <Button
+        <CustomButton
+            type={'solid'}
             title="Show"
             onPress={() => show(true)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             onPress={() => hide(true)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Reset"
             onPress={() => reset(true)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -1025,64 +1094,72 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should play player animation'}>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show"
             onPress={() => show(0)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             onPress={() => hide(0)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-         <Button
+         <CustomButton
+            type={'solid'}
             title="Random Type"
             onPress={update}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="bump"
             onPress={() => bump(true)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="flip"
             onPress={() => flip(true)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
         <View style={styles.Column}>
-        <Button
+        <CustomButton
+            type={'solid'}
             title="winType"
             onPress={() => winType(true)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Random"
             onPress={() => update()}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Reset"
             onPress={() => userReset(0)}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -1118,24 +1195,27 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Should play winner animation">
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Winner"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => show(false)}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="The Button"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => show(true)}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => hide(0)}
             containerStyle={styles.ButtonContainer}
           />
@@ -1184,36 +1264,40 @@ export const NewTableAnimationStory = () => {
       <UseCase text={'Should play spinner animation'}>
         <View style={styles.Column}>
           {USERS.map((_, i) => (
-            <Button
+            <CustomButton
+            type={'solid'}
               key={`spin-${i}`}
               title={`${i}`}
               titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.SpinButton}
+              style={styles.SpinButton}
               onPress={timing(i)}
               containerStyle={styles.ButtonContainer}
             />
           ))}
         </View>
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             key={`spin-extra`}
             title={'Extra'}
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.SpinButton}
+            style={styles.SpinButton}
             onPress={timingExtra()}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={hide}
             containerStyle={styles.ButtonContainer}
           />
-           <Button
+           <CustomButton
+            type={'solid'}
             title="Reset"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={reset}
             containerStyle={styles.ButtonContainer}
           />
@@ -1235,17 +1319,19 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Rit animation">
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => show()}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => hide()}
             containerStyle={styles.ButtonContainer}
           />
@@ -1267,17 +1353,19 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Player Hand Strength animation">
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => show()}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => hide()}
             containerStyle={styles.ButtonContainer}
           />
@@ -1302,17 +1390,19 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Chats Bubble animation">
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => show(true)}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => hide(true)}
             containerStyle={styles.ButtonContainer}
           />
@@ -1336,17 +1426,19 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Emoji animation">
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Show"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => show()}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => hide()}
             containerStyle={styles.ButtonContainer}
           />
@@ -1372,11 +1464,12 @@ export const NewTableAnimationStory = () => {
           <View style={styles.Column} key={`throw-${row}`}>
             {points.seats.map(function(_, col) {
               return (row === col) ? null : (
-                <Button
+                <CustomButton
+            type={'solid'}
                   key={`throw-${row}-${col}`}
                   title={`${row}-${col}`}
                   titleStyle={styles.TableButtonTitle}
-                  buttonStyle={styles.SpinButton}
+                  style={styles.SpinButton}
                   onPress={() => show(row, col, 100 + row)}
                   containerStyle={styles.ButtonContainer}
                   disabled={row === col}
@@ -1386,10 +1479,11 @@ export const NewTableAnimationStory = () => {
           </View>
         ))}
         <View style={styles.Column}>
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => hide()}
             containerStyle={styles.ButtonContainer}
           />
@@ -1443,24 +1537,27 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text="Reset animation">
         <View style={styles.Column}>
-            <Button
+            <CustomButton
+            type={'solid'}
             title="onCollect"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => onCollect()}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
+          <CustomButton
+            type={'solid'}
             title="Reset"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => reset()}
             containerStyle={styles.ButtonContainer}
           />
-         <Button
+         <CustomButton
+            type={'solid'}
             title="hide"
             titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
+            style={styles.Button}
             onPress={() => hide()}
             containerStyle={styles.ButtonContainer}
           />

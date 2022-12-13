@@ -219,8 +219,8 @@ const postDeployProcess = async () => {
     name: 'updateDev',
     message: 'Do you want to update dev branch with current branch?',
     choices: [
-      { value: true, name: 'Yes - Users will be forced to install this update', short: 'Yes' },
-      { value: false, name: 'No - Users will have an option to ignore this update', short: 'No' },
+      { value: true, name: 'Yes'},
+      { value: false, name: 'No'}
     ],
   }])
 
@@ -230,7 +230,7 @@ const postDeployProcess = async () => {
     await execCommand(`git checkout dev`)
     process.stdout.write(chalk.bold(`\n\nMerging ${currentBranch} into dev branch`))
     await execCommand(`git merge ${currentBranch}`)
-    process.stdout.write(chalk.bold(`\n\nUpdating dev branch on remote`))
+    process.stdout.write(chalk.bold(`\n\nPushing latest code to remote dev branch`))
     await execCommand(`git push --no-verify`)
     process.stdout.write(chalk.bold.green('\n\nDone!'))
     process.stdout.write('\n\n')

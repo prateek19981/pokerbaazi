@@ -1,9 +1,11 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import Animated, { runOnUI, SharedValue, useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { View, Text, ScrollView, TextInput, TextInputProps } from 'react-native'
-import { Button } from '@components'
-import { styles } from './test-performance.styles'
 import { Device } from '@baazi-games/rn-utils-device'
+
+import { CustomButton } from '@components'
+
+import { styles } from './test-performance.styles'
 
 const AnimatedText = Animated.createAnimatedComponent(TextInput)
 
@@ -138,12 +140,31 @@ export const TestPerformanceStory = () => {
       <View style={styles.PointsContainer}>
         {points}
         <View style={styles.TestButtonContainer}>
-          <Button onPress={() => decrementCount()} title={'<'} disabled={count <= 0} titleStyle={styles.TestButtonTitle} buttonStyle={[styles.TestButton, styles.TestButtonSmall]} />
+          <CustomButton
+            type={'solid'}
+            onPress={() => decrementCount()}
+            title={'<'} disabled={count <= 0}
+            titleStyle={styles.ButtonTitle}
+            style={[styles.Button, styles.TestButtonSmall]}
+          />
           <Text style={styles.ElementsCountText}>{count}</Text>
-          <Button onPress={() => incrementCount()} title={'>'} titleStyle={styles.TestButtonTitle} buttonStyle={[styles.TestButton, styles.TestButtonSmall]} />
+          <CustomButton
+            type={'solid'}
+            onPress={() => incrementCount()}
+            title={'>'}
+            titleStyle={styles.ButtonTitle}
+            style={[styles.Button, styles.TestButtonSmall]}
+          />
         </View>
         <View style={styles.TestButtonContainer}>
-          <Button onPress={() => testReanimated()} title={'Test'} disabled={count <= 0} containerStyle={styles.TestButtonContainer} titleStyle={styles.TestButtonTitle} buttonStyle={styles.TestButton} />
+          <CustomButton
+            type={'solid'}
+            onPress={() => testReanimated()}
+            title={'Test'} disabled={count <= 0}
+            containerStyle={styles.TestButtonContainer}
+            titleStyle={styles.ButtonTitle}
+            style={styles.Button}
+          />
         </View>
       </View>
       <ScrollView style={styles.LoggerView}>

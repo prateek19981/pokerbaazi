@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { View } from 'react-native'
 
-import { Button, CheckBox, CustomText, Input } from '@components'
+import { CheckBox, CustomButton, CustomText, Input } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
 
@@ -77,9 +77,11 @@ export const FormattingFunctionsStory = () => {
 
         </View>
 
-        <Button
+        <CustomButton
+          type={'solid'}
           title='Test'
-          containerStyle={styles.TestButton}
+          style={styles.Button}
+          titleStyle={styles.ButtonTitle}
           onPress={testMoneyConversion}
         />
 

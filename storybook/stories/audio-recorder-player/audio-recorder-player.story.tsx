@@ -4,7 +4,7 @@ import * as RNFS from 'react-native-fs'
 import { Buffer } from 'buffer'
 
 import { Device, AudioRecorderPlayer } from '@utils'
-import { Button, CustomText } from '@components'
+import { CustomButton, CustomText } from '@components'
 
 import { styles } from './audio-recorder-player.styles'
 
@@ -125,19 +125,19 @@ export const AudioRecorderPlayerStory = () => {
     <ScrollView contentContainerStyle={styles.Container}>
       <CustomText style={styles.Header}>Audio Recorder</CustomText>
       <View style={styles.Row}>
-        <Button
+        <CustomButton
+          type={'solid'}
           title={isRecording ? 'Pause Recording' : 'Start Recording'}
-          titleStyle={styles.TableButtonTitle}
           onPress={() => toggleRecording(!isRecording)}
-          buttonStyle={styles.Button}
-          containerStyle={styles.RecordButtonContainer}
+          style={styles.Button}
+          titleStyle={styles.ButtonTitle}
         />
-        <Button
+        <CustomButton
+          type={'solid'}
           title={'Stop Recording'}
-          titleStyle={styles.TableButtonTitle}
           onPress={() => stopRecording()}
-          buttonStyle={styles.Button}
-          containerStyle={styles.RecordButtonContainer}
+          style={styles.Button}
+          titleStyle={styles.ButtonTitle}
         />
       </View>
       <CustomText style={styles.RecordedInfo}>Recorded duration - {Math.round(recordDuration) / 1000} secs</CustomText>
@@ -152,32 +152,36 @@ export const AudioRecorderPlayerStory = () => {
       <CustomText style={styles.Header}>Audio Player</CustomText>
       <View style={styles.ProgressContainer}><View style={[styles.Progress, { width: `${playProgress}%` }]}/></View>
       <View style={styles.Row}>
-        { compressedContent.map((item, index) => {
-          return <Button
-            key={`${index}`}
-            title={`${isPlaying ? 'Pause ' : 'Play '} ${ENCODINGS[index]}`}
-            titleStyle={styles.TableButtonTitle}
-            onPress={() => togglePlaying(!isPlaying, index)}
-            buttonStyle={styles.Button}
-            containerStyle={styles.PlayButtonContainer}
-          />
-        })}
+        {
+          compressedContent.map((item, index) => {
+            return (
+              <CustomButton
+                type={'solid'}
+                key={`${index}`}
+                title={`${isPlaying ? 'Pause ' : 'Play '} ${ENCODINGS[index]}`}
+                onPress={() => togglePlaying(!isPlaying, index)}
+                style={styles.Button}
+                titleStyle={styles.ButtonTitle}
+              />
+            )
+          })
+        }
 
-        <Button
+        <CustomButton
+          type={'solid'}
           title={isPlaying ? 'Pause base64' : 'Play base64'}
-          titleStyle={styles.TableButtonTitle}
           onPress={() => togglePlaying(!isPlaying)}
-          buttonStyle={styles.Button}
-          containerStyle={styles.PlayButtonContainer}
+          style={styles.Button}
+          titleStyle={styles.ButtonTitle}
         />
       </View>
 
-      <Button
+      <CustomButton
+        type={'solid'}
         title={'Stop Playing'}
-        titleStyle={styles.TableButtonTitle}
         onPress={() => stopPlaying()}
-        buttonStyle={styles.Button}
-        containerStyle={styles.StopButtonContainer}
+        style={styles.Button}
+        titleStyle={styles.ButtonTitle}
       />
     </ScrollView>
   )

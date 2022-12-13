@@ -1,5 +1,5 @@
 import { Alert, ScrollView } from 'react-native'
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
@@ -30,9 +30,14 @@ export const AppDebug = observer(() => {
 
   Logger.logsEnabled = logsEnabled
 
-  const handleOpenNetworkLogs = useCallback(() => {
+  const navigateTo = useRef((screen:string, params?:any) => {
+    navigation.navigate(screen, params)
+    store.DebuggerStore.setShowDebugModal(false)
+  }).current
+
+  const handleOpenNetworkLogs = useRef(() => {
     store.DebuggerStore.setShowNetworkLogs(true)
-  }, [])
+  }).current
 
   const onPressMoM3 = useRef(() => {
     store?.AppStateStore?.isM0M3User
@@ -68,33 +73,33 @@ export const AppDebug = observer(() => {
     Storage.enableMMKVStorage(!mmkvEnabled)
   }
 
-  const handleResetAsyncStorage = useCallback(async () => {
+  const handleResetAsyncStorage = useRef(async () => {
     try {
       await Storage.clear()
     } catch (err) {
       Logger.error('Error while clearing async-storage: ', err)
     }
-  }, [])
+  }).current
 
-  const openChatBot = useCallback(() => {
+  const openChatBot = useRef(() => {
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
-  }, [])
+  }).current
 
-  const openFantasyGameView = useCallback(() => {
-    navigation.navigate('HomeNavigator', { screen: 'FantasyGameView' })
-  }, [])
+  const openFantasyGameView = useRef(() => {
+    navigateTo('HomeNavigator', { screen: 'FantasyGameView' })
+  }).current
 
-  const openPokerSchoolIntro = useCallback(() => {
-    navigation.navigate('HomeNavigator', { screen: 'PokerSchoolIntro' })
-  }, [])
+  const openPokerSchoolIntro = useRef(() => {
+    navigateTo('HomeNavigator', { screen: 'PokerSchoolIntro' })
+  }).current
 
-  const openStorybook = useCallback(() => {
-    navigation.navigate('Storybook')
-  }, [])
+  const openStorybook = useRef(() => {
+    navigateTo('Storybook')
+  }).current
 
   const openTutorial = useRef(() => {
     if (store.PokerTables.openTables.length === 0) {
-      navigation.navigate('PokerTableMain', {
+      navigateTo('PokerTableMain', {
         openTableIds: [
           {
             id: 'Tutorial',
