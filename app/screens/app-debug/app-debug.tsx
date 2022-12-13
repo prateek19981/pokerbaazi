@@ -1,5 +1,5 @@
 import { Alert, ScrollView } from 'react-native'
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
@@ -26,13 +26,18 @@ export const AppDebug = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled } = store.DebuggerStore
 
   Logger.logsEnabled = logsEnabled
 
-  const handleOpenNetworkLogs = useCallback(() => {
+  const navigateTo = useRef((screen:string, params?:any) => {
+    navigation.navigate(screen, params)
+    store.DebuggerStore.setShowDebugModal(false)
+  }).current
+
+  const handleOpenNetworkLogs = useRef(() => {
     store.DebuggerStore.setShowNetworkLogs(true)
-  }, [])
+  }).current
 
   const onPressMoM3 = useRef(() => {
     store?.AppStateStore?.isM0M3User
@@ -68,33 +73,33 @@ export const AppDebug = observer(() => {
     Storage.enableMMKVStorage(!mmkvEnabled)
   }
 
-  const handleResetAsyncStorage = useCallback(async () => {
+  const handleResetAsyncStorage = useRef(async () => {
     try {
       await Storage.clear()
     } catch (err) {
       Logger.error('Error while clearing async-storage: ', err)
     }
-  }, [])
+  }).current
 
-  const openChatBot = useCallback(() => {
+  const openChatBot = useRef(() => {
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
-  }, [])
+  }).current
 
-  const openFantasyGameView = useCallback(() => {
-    navigation.navigate('HomeNavigator', { screen: 'FantasyGameView' })
-  }, [])
+  const openFantasyGameView = useRef(() => {
+    navigateTo('HomeNavigator', { screen: 'FantasyGameView' })
+  }).current
 
-  const openPokerSchoolIntro = useCallback(() => {
-    navigation.navigate('HomeNavigator', { screen: 'PokerSchoolIntro' })
-  }, [])
+  const openPokerSchoolIntro = useRef(() => {
+    navigateTo('HomeNavigator', { screen: 'PokerSchoolIntro' })
+  }).current
 
-  const openStorybook = useCallback(() => {
-    navigation.navigate('Storybook')
-  }, [])
+  const openStorybook = useRef(() => {
+    navigateTo('Storybook')
+  }).current
 
   const openTutorial = useRef(() => {
     if (store.PokerTables.openTables.length === 0) {
-      navigation.navigate('PokerTableMain', {
+      navigateTo('PokerTableMain', {
         openTableIds: [
           {
             id: 'Tutorial',
@@ -247,6 +252,12 @@ export const AppDebug = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Force Biometrics On Login</CustomText>
           <Switch style={styles.MenuItemSwitch} value={biometricsConfig.force} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleNetworkLogging}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Network Logging</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={networkLoggingEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={openFantasyGameView}>

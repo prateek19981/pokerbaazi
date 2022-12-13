@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
 export function Story(props: StoryProps) {
   return (
     <View style={styles.Container}>
-      <ScrollView style={styles.Container}>{props.children}</ScrollView>
+      {props.children && <ScrollView style={styles.Container}>{props.children}</ScrollView>}
       {props.renderNonScrollableChildren && props.renderNonScrollableChildren()}
     </View>
   )

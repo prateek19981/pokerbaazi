@@ -1,9 +1,8 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-
   Container: {
     width: '100%',
     height: '100%',
@@ -17,25 +16,26 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  TestButton: {
+  Button: {
     alignItems: 'center',
     width: 80 * Device.tableScale,
     height: 17 * Device.tableScale,
     paddingVertical: 0,
     marginHorizontal: 6 * Device.tableScale,
     marginVertical: 2 * Device.tableScale,
+    backgroundColor: colors.palette.blueDC,
     zIndex: 1000,
+    borderRadius: 3,
+  },
+
+  ButtonTitle: {
+    fontSize: 12,
+    color: colors.palette.white,
   },
 
   TestButtonSmall: {
     alignItems: 'center',
     width: 20,
-  },
-
-  TestButtonTitle: {
-    fontSize: 12 * Device.tableScale,
-    lineHeight: 13 * Device.tableScale,
-    textAlign: 'center',
   },
 
   ElementsCountText: {
@@ -76,5 +76,4 @@ export const styles = StyleSheet.create({
   LoggerViewText: {
     color: colors.palette.black,
   },
-
 })

@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { Button, SwipeModal } from '@components'
+import { CustomButton, SwipeModal } from '@components'
 
 import { Story, UseCase } from '../../views'
 
@@ -22,47 +22,52 @@ export const SwipeModalsStory = () => {
     setVisibleVertical(false)
   }).current
 
-  return (
-    <Story>
-      <UseCase text='Vertical Animated' style={styles.UseCaseContainer}>
-        <Button
+  const NonScrollableChildren = () => {
+    return (
+      <View style={styles.Container}>
+        <UseCase text="Vertical Animated" style={styles.UseCaseContainer}>
+          <CustomButton
+            type={'solid'}
+            title={'Vertical Animated'}
+            style={styles.Button}
+            titleStyle={styles.Title}
+            onPress={() => setVisibleVertical(true)}
+          />
+        </UseCase>
+        <UseCase text="Horizontal Animated" style={styles.UseCaseContainer}>
+          <CustomButton
+            type={'solid'}
+            title={'Horizontal Animated'}
+            style={styles.Button}
+            titleStyle={styles.Title}
+            onPress={() => setVisibleHorizontal(true)}
+          />
+        </UseCase>
+        <SwipeModal
+          isVisible={isVisibleVertical}
           title={'Vertical Animated'}
-          containerStyle={styles.MarkupButton}
-          onPress={() => setVisibleVertical(true)}
-        />
-      </UseCase>
-      <UseCase text='Horizontal Animated' style={styles.UseCaseContainer}>
-        <Button
+          onBackdropPress={toggleVerticalModal}
+          slideDirection={'bottom'}
+          onModalHide={onVerticalModalHide}
+          animationOffset={0}
+        >
+          <View style={styles.SwipeContainer} />
+        </SwipeModal>
+
+        <SwipeModal
+          isVisible={isVisibleHorizontal}
           title={'Horizontal Animated'}
-          containerStyle={styles.MarkupButton}
-          onPress={() => setVisibleHorizontal(true)}
-        />
-      </UseCase>
-      <SwipeModal
-        isVisible={isVisibleVertical}
-        title={'Vertical Animated'}
-        onBackdropPress={toggleVerticalModal}
-        slideDirection={'bottom'}
-        onModalHide={onVerticalModalHide}
-        animationOffset={0}
-        inOutAnimation={'fade'}
-      >
-        <View style={styles.Container} />
-      </SwipeModal>
-
-      <SwipeModal
-        isVisible={isVisibleHorizontal}
-        title={'Horizontal Animated'}
-        onBackdropPress={toggleHorizontalModal}
-        horizontal={true}
-        slideDirection={'left'}
-        onModalHide={() => setVisibleHorizontal(false)}
-        animationOffset={-200}
-        showHeader={false}
-      >
-        <View style={styles.Container} />
-      </SwipeModal>
-
-    </Story>
-  )
+          onBackdropPress={toggleHorizontalModal}
+          horizontal={true}
+          slideDirection={'left'}
+          onModalHide={() => setVisibleHorizontal(false)}
+          animationOffset={-200}
+          showHeader={false}
+        >
+          <View style={styles.SwipeContainer} />
+        </SwipeModal>
+      </View>
+    )
+  }
+  return <Story renderNonScrollableChildren={NonScrollableChildren} />
 }

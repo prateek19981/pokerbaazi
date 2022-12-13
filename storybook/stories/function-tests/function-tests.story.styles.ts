@@ -17,9 +17,17 @@ export const styles = StyleSheet.create({
     borderWidth: 0,
     backgroundColor: colors.palette.transparent,
   },
-  TestButton: {
-    alignSelf: 'center',
-    width: 295,
+  Button: {
+    flex: 1,
+    marginHorizontal: 4,
+    marginVertical: 2,
+    backgroundColor: colors.palette.blueDC,
+    borderRadius: 3,
+    paddingVertical: 10,
+  },
+  ButtonTitle: {
+    fontSize: 12,
+    color: colors.palette.white
   },
   ContainerStyle: {
     width: '50%'

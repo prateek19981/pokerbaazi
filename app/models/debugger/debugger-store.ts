@@ -1,9 +1,11 @@
 import { types } from 'mobx-state-tree'
+import { startNetworkLogging } from '@services'
 
 export const DebuggerModel = types
   .model('DebuggerModel')
   .props({
     showDebugButton: true,
+    networkLoggingEnabled: true,
   })
   .volatile(() => ({
     showNetworkLogs: false,
@@ -11,6 +13,13 @@ export const DebuggerModel = types
     showResourceUsageModal: false
   }))
   .actions((self) => ({
+
+    toggleNetworkLogging: () => {
+      self.networkLoggingEnabled = !self.networkLoggingEnabled
+      if (self.networkLoggingEnabled) {
+        startNetworkLogging({ forceEnable: true })
+      }
+    },
 
     setShowNetworkLogs: (value) => {
       if (self.showNetworkLogs !== value) self.showNetworkLogs = value

@@ -14,7 +14,6 @@ import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
-import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
 import { tableBackgrounds, tableDesks } from './assets'
 
 import { PokerTableViewNewProps } from './poker-table-view-new.props'
@@ -44,7 +43,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
   const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
-  const tests = useGameTests(points, blocks, modals, table)
+  // const tests = useGameTests(points, blocks, modals, table)
   const appStateRef = useRef(AppState.currentState)
 
   const trackTableOpened = useCallback(() => {

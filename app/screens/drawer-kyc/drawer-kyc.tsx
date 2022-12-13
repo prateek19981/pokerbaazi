@@ -3,14 +3,14 @@ import { Image, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, ScreenHeader, Button, CustomImage, CustomText } from '@components'
-import { colors } from '@theme'
+import { CustomButton, CustomImage, CustomText, LoadProgress, ScreenHeader } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 import { config } from '@config'
 
-import { styles } from './drawer-kyc.styles'
+import { makeStyles } from './drawer-kyc.styles'
 
 const StatusIcon = [
   images['image_kyc_pending_next_icon'],
@@ -53,6 +53,10 @@ export interface DrawerKycProps {
 export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { kycRemainingSteps, kycStatus, kycUrl, kycButton } = store.UserStore
 
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
@@ -241,16 +245,15 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
           </View>
           <View style={styles.ChangeButtonContainer}>
             <CustomText style={styles.KycStatusErrorMessage}>{remainingSteps !== 0 && kycRemainingSteps.message}</CustomText>
-            <Button
+            <CustomButton
               title={kycButton.text}
               type='solid'
-              raised={true}
               disabled={isInitiatingKyc}
-              buttonStyle={[styles.ChangeButton, { backgroundColor: kycButton.color }]}
+              style={[styles.ChangeButton, { backgroundColor: kycButton.color }]}
               titleStyle={styles.ChangeButtonText}
               onPress={onNavigationHandler}
               containerStyle={styles.ButtonRadius}
-              loading={isInitiatingKyc}
+              isLoading={isInitiatingKyc}
             />
           </View>
           <View style={styles.KycFallBack}>
@@ -260,22 +263,23 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
           </View>
 
           <View style={styles.ContactInfoButtonContainer}>
-            <Button
+            <CustomButton
               onPress={goToFaqs}
               type={'outline'}
               title={'View FAQs'}
-              buttonStyle={styles.ContactInfoButton}
+              style={styles.ContactInfoButton}
               titleStyle={styles.ContactInfoButtonTitle}
             />
-            <Button
+            <CustomButton
               onPress={goToContactUs}
               type={'outline'}
               title={'Need Help?'}
-              buttonStyle={styles.ContactInfoButton}
+              style={styles.ContactInfoButton}
               titleStyle={styles.ContactInfoButtonTitle}
             />
           </View>
-        </ScrollView>}
+        </ScrollView>
+      }
     </View>
   )
 })

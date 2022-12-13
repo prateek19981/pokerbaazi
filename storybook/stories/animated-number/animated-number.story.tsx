@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-import { AnimatedNumber, Button } from '@components'
+import { AnimatedNumber, CustomButton } from '@components'
 
 import { Story, UseCase } from '../../views'
 import { styles } from './animated-number.story.styles'
@@ -23,10 +23,12 @@ export const AnimatedNumberStory = () => {
         />
         {
           VALUES.map(item => (
-            <Button
+            <CustomButton
+              type={'solid'}
               key={`${item}`}
               title={`${item}`}
-              containerStyle={styles.Button}
+              style={styles.Button}
+              titleStyle={styles.ButtonTitle}
               onPress={() => setValue(item)}
             />
           ))

@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { Device } from '@utils'
 
-import { SwipeModal } from '../swipe-modal'
+import { ModalAnimation, SwipeModal } from '../swipe-modal'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import OrangeInfoIcon from '../toaster/assets/orange-info-icon.svg'
@@ -75,7 +75,7 @@ export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observ
   return (
     <SwipeModal
       isVisible={!isLocationAllowed || !isDeviceParamsAllowed}
-      inOutAnimation={'slide'}
+      inOutAnimation={ModalAnimation.SLIDE}
       onBackdropPress={null}
       onModalHide={onExit}
       showHeader={false}

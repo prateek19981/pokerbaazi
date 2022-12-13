@@ -22,12 +22,25 @@ export const styles = StyleSheet.create({
 
   ButtonTabs: {
     flex: 1,
-    margin: 5,
+    marginHorizontal: 4,
+    marginVertical: 2,
+    backgroundColor: colors.palette.blueDC,
+    borderRadius: 3,
+    paddingVertical: 10,
   } as ViewStyle,
+
+  ButtonTitle: {
+    fontSize: 15,
+    color: colors.palette.white
+  } as TextStyle,
 
   Button: {
     width: '50%',
-    marginVertical: 10,
+    marginHorizontal: 4,
+    marginVertical: 2,
+    backgroundColor: colors.palette.blueDC,
+    borderRadius: 3,
+    paddingVertical: 10,
     alignSelf: 'center'
   } as ViewStyle
 

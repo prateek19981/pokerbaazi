@@ -101,12 +101,16 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     rootTheme = rootThemeRef.current = await initTheme()
     store = rootStoreRef.current = await initStore()
 
+    if (!Device.isRelease && store.DebuggerStore.networkLoggingEnabled) {
+      startNetworkLogging({ forceEnable: true })
+    }
+
     if (Device.isAndroid) {
-      const previousAppVersion = await Storage.loadString(APP_VERSION_KEY, Device.isRelease)
+      const previousAppVersion = await Storage.loadString(APP_VERSION_KEY)
       const currentAppVersion = getPackVersion()
       if (currentAppVersion !== previousAppVersion) {
         await AndroidUtils.clearCache()
-        await Storage.saveString(APP_VERSION_KEY, currentAppVersion, Device.isRelease)
+        await Storage.saveString(APP_VERSION_KEY, currentAppVersion)
       } else {
         await store.AppAssetsConfigStore.fetchAppAssetsConfig()
       }
@@ -268,10 +272,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   useEffect(() => {
     (async () => {
       setSentryUserData(isLoggedIn)
-
-      if (!Device.isRelease) {
-        startNetworkLogging({ forceEnable: true })
-      }
 
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()

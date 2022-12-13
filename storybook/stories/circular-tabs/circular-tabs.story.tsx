@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { Button, CustomTabView, CustomText } from '@components'
+import { CustomButton, CustomTabView, CustomText } from '@components'
 
 import { Story } from '../../views'
 
@@ -29,9 +29,9 @@ export const CircularTabsStory = () => {
     tableTabViewRef.current.setActiveTabIndex(index)
   }
 
-  const handleJoinSimilarTable = (index) => {
-    console.log('handleJoinSimilarTable', index)
-  }
+  // const handleJoinSimilarTable = (index) => {
+  //   console.log('handleJoinSimilarTable', index)
+  // }
 
   const handleOpenTable = () => {
     setOpenTables([...openTables, openTables[openTables.length - 1] + 1])
@@ -46,7 +46,13 @@ export const CircularTabsStory = () => {
     return (
       <View key={`${item}-${index}`} style={[styles.Container, { backgroundColor: TabsBackground[index] }]}>
         <CustomText style={styles.Text}>Screen - {item}</CustomText>
-        <Button title={'Remove Tab'} onPress={() => handleCloseTable(index)} containerStyle={styles.Button} />
+        <CustomButton
+          type={'solid'}
+          title={'Remove Tab'}
+          onPress={() => handleCloseTable(index)}
+          containerStyle={styles.Button}
+          titleStyle={styles.ButtonTitle}
+        />
       </View>
     )
   }
@@ -54,14 +60,22 @@ export const CircularTabsStory = () => {
   const renderTabs = () => {
     return (
       <>
-        <Button title={'Add New Tab'} onPress={handleOpenTable} containerStyle={styles.Button} />
+        <CustomButton
+          type={'solid'}
+          title={'Add New Tab'}
+          onPress={handleOpenTable}
+          containerStyle={styles.Button}
+          titleStyle={styles.ButtonTitle}
+        />
         <View style={styles.TabsContainer}>
           {openTables.map((item, index) => (
-            <Button
+            <CustomButton
+              type={'solid'}
               key={`tab-${item}`}
               title={`Tab ${item}`}
               onPress={() => onActiveScreenChange(index)}
               containerStyle={styles.ButtonTabs}
+              titleStyle={styles.ButtonTitle}
             />
           ))}
         </View>

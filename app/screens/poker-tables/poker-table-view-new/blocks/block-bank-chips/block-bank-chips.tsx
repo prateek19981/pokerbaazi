@@ -657,14 +657,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       const type = getChipType(index)
       const { section, sectionIndex, row, column } = getPotInfo(index)
       const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW) + 4
-
       return (
         <BlockBankChip
           key={key}
           type={type}
           visibility={false}
           ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex, section, sectionIndex, row, column }) }}
-          style={{ zIndex }}
           onPressHandler={store.PokerTables.formatBalance}
         />
       )

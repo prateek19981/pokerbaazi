@@ -1,4 +1,5 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   AudioButtonsContainer: {
@@ -6,9 +7,21 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     width: '100%',
   } as ViewStyle,
-  AudioButton: {
-    width: 50,
+
+  Button: {
+    flex: 1,
+    marginHorizontal: 4,
+    marginVertical: 2,
+    backgroundColor: colors.palette.blueDC,
+    borderRadius: 3,
+    paddingVertical: 5
   },
+
+  ButtonTitle: {
+    fontSize: 12,
+    color: colors.palette.white
+  },
+
   HorizontalSliders: {} as ViewStyle,
   VerticalSliders: {
     flexDirection: 'row',
