@@ -395,7 +395,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='PersonalisedTargetSummary' component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PersonalisedTargetDetails' component={Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
-        {!Device.isRelease && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
+        {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
       </LobbyStack.Navigator>
        <ActiveTableBadge/>
        <AppBlockModal />
@@ -591,7 +591,7 @@ const GuestStackNavigator = observer((props) => {
       <GuestStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
-      {!Device.isRelease && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
+      {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
     </GuestStack.Navigator>
   )
 })

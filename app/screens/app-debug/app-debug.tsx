@@ -26,7 +26,7 @@ export const AppDebug = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
 
   const navigateTo = useRef((screen:string, params?:any) => {
     navigation.navigate(screen, params)
@@ -256,6 +256,12 @@ export const AppDebug = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Network Logging</CustomText>
           <Switch style={styles.MenuItemSwitch} value={networkLoggingEnabled} disabled={true} />
+        </CustomTouchableOpacity>
+
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleStorybookEnabled}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Storybook</CustomText>
+          <Switch style={styles.MenuItemSwitch} value={storyBookEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={openFantasyGameView}>

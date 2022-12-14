@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
 import { startNetworkLogging } from '@services'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const DebuggerModel = types
   .model('DebuggerModel')
@@ -46,6 +47,11 @@ export const DebuggerModel = types
 
     toggleLogsEnabled: () => {
       self.logsEnabled = !self.logsEnabled
+      Logger.logsEnabled = self.logsEnabled
+    },
+
+    toggleStorybookEnabled: () => {
+      self.storyBookEnabled = !self.storyBookEnabled
     },
 
   }))

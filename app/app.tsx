@@ -104,6 +104,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       startNetworkLogging({ forceEnable: true })
     }
 
+    Logger.logsEnabled = store.DebuggerStore.logsEnabled
+
     if (Device.isAndroid) {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY)
       const currentAppVersion = getPackVersion()
