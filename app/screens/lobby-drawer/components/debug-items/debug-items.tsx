@@ -20,10 +20,11 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
   const styles = makeStyles(colors, isDark)
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig, logsEnabled } = store.AppStaticConfigStore
 
-  const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
   const [imageChanged, setImagechanged] = useState(false)
+
+  Logger.logsEnabled = logsEnabled
 
   const openTutorial = useRef(() => {
     closeDrawer?.()
@@ -50,11 +51,6 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
   const openChatBot = useRef(() => {
     closeDrawer?.()
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
-  }).current
-
-  const onPressToggleLogs = useRef(() => {
-    Logger.toggleLogs()
-    setLogsEnabled(Logger.logsEnabled)
   }).current
 
   const onChangeIconPress = async () => {
@@ -100,7 +96,7 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Poker School Intro</CustomText>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
+        <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleLogsEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</CustomText>
         </CustomTouchableOpacity>
