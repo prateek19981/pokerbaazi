@@ -8,7 +8,7 @@ import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
-import { DATE_FORMAT, formatDate, getQueryString } from '@utils'
+import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString } from '@utils'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
@@ -143,6 +143,38 @@ const userActions = self => ({
 
   resetData: () => {
     self.isLoadingProfileDetails = true
+  },
+
+  updatePersonalisedTargetTableModalData: (targetId) => {
+    self.personalisedTargetTableModalData = self.personalisedTargets?.activeTargets.find(target => target.targetId === targetId)
+  },
+
+  getPersonalisedTargetsTablePopupData: (roomId) => {
+    self.isLoadingPersonalisedTargetTablePopupData = true
+    const table = self.rootStore.PokerTables.openTables.find((table) => table.roomId === roomId)
+    const gameState = table?.c?.gameState
+    const { activeTargets } = self.personalisedTargets
+    const target = activeTargets?.find(target => {
+      const { stakes, gameTypes } = target
+      const isMiniGameType = gameTypes.find(gameType => gameType.miniGamesTypeId === table.gameType)
+      const isStake = stakes.find(stake => +fixedToDecimal(stake.bigBlind, 2, false, false) === gameState.gameBigBlind && +fixedToDecimal(stake.smallBlind, 2, false, false) === gameState.gameSmallBlind)
+      if (isMiniGameType && isStake) {
+        return target
+      }
+      return null
+    })
+    if (target) {
+      const progressPercentage = target.totalEligibleCoins < target.activeMilestone?.coins
+        ? Math.max(Math.min(100 * (target.totalEligibleCoins / target.activeMilestone?.coins), 99.99), 0)
+        : 100
+      const coinsToEarn = target.activeMilestone?.coins - target.totalEligibleCoins
+      self.updatePersonalisedTargetTableModalData(target.targetId)
+      self.personalisedTargetTablePopupData.targetId = target.targetId
+      self.personalisedTargetTablePopupData.coinsToEarn = coinsToEarn
+      self.personalisedTargetTablePopupData.progressPercentage = progressPercentage
+      self.showPersonalisedTargetTableCoinsPopup = true
+      self.isLoadingPersonalisedTargetTablePopupData = false
+    }
   },
 
   clearUserData: () => {
