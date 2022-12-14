@@ -295,9 +295,7 @@ export const AppStaticConfigModel = types
     newBlocksEnabled: types.optional(types.boolean, true),
     riveAnimations: types.optional(types.boolean, false),
     showAllInTriangle: types.optional(types.boolean, false),
-    tableLogsEnabled: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
-    logsEnabled: types.optional(types.boolean, false),
     drawerStatus: types.optional(types.string, 'closed'),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
@@ -399,16 +397,9 @@ export const AppStaticConfigModel = types
     toggleOptionsOpen: () => {
       self.optionsOpen = !self.optionsOpen
     },
-    toggleLogsEnabled: () => {
-      self.logsEnabled = !self.logsEnabled
-    },
 
     setDrawerStatus: (status: string) => {
       self.drawerStatus = status
-    },
-
-    toggleTableLogsEnabled: () => {
-      self.tableLogsEnabled = !self.tableLogsEnabled
     },
 
     toggleShowAllInTriangle: () => {

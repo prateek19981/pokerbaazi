@@ -21,7 +21,7 @@ export const TableLogsButton = observer((props: TableLogsButtonProps) => {
     modals.activeTableLogs?.current?.show()
   }, [])
 
-  if (Device.isRelease || !store.AppStaticConfigStore.tableLogsEnabled || table.isTutorial) {
+  if (Device.isRelease || !store.DebuggerStore.tableLogsEnabled || table.isTutorial) {
     return null
   }
 

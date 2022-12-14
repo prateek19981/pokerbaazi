@@ -1,21 +1,85 @@
-diff --git a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
-index 15a5935..4035f38 100644
---- a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
-+++ b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
-@@ -3,7 +3,7 @@ import { cancelAnimation } from '../animation';
- import { makeMutable } from '../core';
- export function useSharedValue(init) {
-   let oneWayReadsOnly = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
--  const ref = useRef(makeMutable(init, oneWayReadsOnly));
-+  const ref = useRef(null);
+diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
+index b9a31a8..9800371 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
+@@ -206,12 +206,16 @@ void NativeReanimatedModule::scheduleOnUI(
+       shareableWorklet->valueType() == Shareable::WorkletType &&
+       "only worklets can be scheduled to run on UI");
+   auto uiRuntime = runtimeHelper->uiRuntime();
+-  frameCallbacks.push_back([=](double timestamp) {
++
++  // frameCallbacks.push_back([=](double timestamp) {
++  // See https://github.com/software-mansion/react-native-reanimated/pull/3859/files
++  scheduler->scheduleOnUI([=] {
+     jsi::Runtime &rt = *uiRuntime;
+     auto workletValue = shareableWorklet->getJSValue(rt);
+     workletValue.asObject(rt).asFunction(rt).call(rt);
+   });
+-  maybeRequestRender();
++
++  // maybeRequestRender();
+ }
  
-   if (ref.current === null) {
-     ref.current = makeMutable(init, oneWayReadsOnly);
+ jsi::Value NativeReanimatedModule::makeSynchronizedDataHolder(
+diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
+index 1ed79a0..14668ef 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
+@@ -30,9 +30,12 @@ void RuntimeDecorator::decorateRuntime(
+   rt.global().setProperty(
+       rt, "_LABEL", jsi::String::createFromAscii(rt, label));
+ 
+-  jsi::Object dummyGlobal(rt);
+-  dummyGlobal.setProperty(rt, "gc", rt.global().getProperty(rt, "gc"));
+-  rt.global().setProperty(rt, "global", dummyGlobal);
++  // See https://github.com/software-mansion/react-native-reanimated/pull/3838/files
++  rt.global().setProperty(rt, "global", rt.global());
++
++  // jsi::Object dummyGlobal(rt);
++  // dummyGlobal.setProperty(rt, "gc", rt.global().getProperty(rt, "gc"));
++  // rt.global().setProperty(rt, "global", dummyGlobal);
+ 
+   rt.global().setProperty(rt, "jsThis", jsi::Value::undefined());
+ 
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/core.ts b/node_modules/react-native-reanimated/src/reanimated2/core.ts
-index 68bace9..4f46727 100644
+index 68bace9..9118d76 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/core.ts
 +++ b/node_modules/react-native-reanimated/src/reanimated2/core.ts
-@@ -213,6 +213,22 @@ if (!isWeb() && isConfigured()) {
+@@ -28,7 +28,7 @@ if (global._setGlobalConsole === undefined) {
+ export type ReanimatedConsole = Pick<
+   Console,
+   'debug' | 'log' | 'warn' | 'info' | 'error'
+->;
++  >;
+ 
+ const testWorklet: BasicWorkletFunction<void> = () => {
+   'worklet';
+@@ -64,11 +64,11 @@ export const isConfiguredCheck: () => void = () => {
+ 
+ const configurationCheckWrapper = __DEV__
+   ? <T extends Array<any>, U>(fn: (...args: T) => U) => {
+-      return (...args: T): U => {
+-        isConfigured(true);
+-        return fn(...args);
+-      };
+-    }
++    return (...args: T): U => {
++      isConfigured(true);
++      return fn(...args);
++    };
++  }
+   : <T extends Array<any>, U>(fn: (...args: T) => U) => fn;
+ 
+ export const startMapper = __DEV__
+@@ -145,7 +145,6 @@ function valueUnpacker(objectToUnpack: any, category?: string): any {
+   } else if (category === 'RemoteFunction') {
+     const fun = () => {
+       throw new Error(`Tried to synchronously call a non-worklet function on the UI thread.
+-
+ Possible solutions are:
+   a) If you want to synchronously execute this method, mark it as a worklet
+   b) If you want to execute this function on the JS thread, wrap it using \`runOnJS\``);
+@@ -213,6 +212,22 @@ if (!isWeb() && isConfigured()) {
        info: runOnJS(capturableConsole.info),
      };
      _setGlobalConsole(console);
@@ -23,7 +87,7 @@ index 68bace9..4f46727 100644
 +    const nativeRequestAnimationFrame = global.requestAnimationFrame;
 +    let callbacks: Array<(time: number) => void> = [];
 +    global.requestAnimationFrame = (
-+      callback: (time: number) => void
++      callback: (timestamp: number) => void
 +    ): number => {
 +      callbacks.push(callback);
 +      if (callbacks.length === 1) {
@@ -58,16 +122,3 @@ index f89a69c..cc479c6 100644
      }
    }
  }
-diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
-index 6b4bae2..d5e3423 100644
---- a/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
-+++ b/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
-@@ -7,7 +7,7 @@ export function useSharedValue<T>(
-   init: T,
-   oneWayReadsOnly = false
- ): SharedValue<T> {
--  const ref = useRef<SharedValue<T>>(makeMutable(init, oneWayReadsOnly));
-+  const ref = useRef<SharedValue<T>>(null);
- 
-   if (ref.current === null) {
-     ref.current = makeMutable(init, oneWayReadsOnly);

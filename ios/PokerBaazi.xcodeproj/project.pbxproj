@@ -492,7 +492,6 @@
 				"${PODS_ROOT}/CleverTap-iOS-SDK/CleverTapSDK/AmazonRootCA1.cer",
 				"${PODS_CONFIGURATION_BUILD_DIR}/CleverTap-iOS-SDK/CleverTapSDK.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/FBSDKCoreKit/FacebookSDKStrings.bundle",
 				"${PODS_ROOT}/HyperSDK/Fuse.rb",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-C++/gRPCCertificates-Cpp.bundle",
@@ -502,7 +501,6 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AmazonRootCA1.cer",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/CleverTapSDK.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Fuse.rb",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/gRPCCertificates-Cpp.bundle",
@@ -522,7 +520,6 @@
 				"${PODS_ROOT}/CleverTap-iOS-SDK/CleverTapSDK/AmazonRootCA1.cer",
 				"${PODS_CONFIGURATION_BUILD_DIR}/CleverTap-iOS-SDK/CleverTapSDK.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/FBSDKCoreKit/FacebookSDKStrings.bundle",
 				"${PODS_ROOT}/HyperSDK/Fuse.rb",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-C++/gRPCCertificates-Cpp.bundle",
@@ -532,7 +529,6 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AmazonRootCA1.cer",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/CleverTapSDK.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Fuse.rb",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/gRPCCertificates-Cpp.bundle",
@@ -578,6 +574,12 @@
 				"${PODS_ROOT}/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/SSZipArchive/SSZipArchive.framework",
 				"${BUILT_PRODUCTS_DIR}/TrueSDK/TrueSDK.framework",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBAEMKit/FBAEMKit.framework/FBAEMKit",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework/FBSDKCoreKit",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKCoreKit_Basics/FBSDKCoreKit_Basics.framework/FBSDKCoreKit_Basics",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKGamingServicesKit/FBSDKGamingServicesKit.framework/FBSDKGamingServicesKit",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework/FBSDKLoginKit",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/FBSDKShareKit/FBSDKShareKit.framework/FBSDKShareKit",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Flipper-DoubleConversion/double-conversion.framework/double-conversion",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Flipper-Glog/glog.framework/glog",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/HPWebKit/HPWebKit.framework/HPWebKit",
@@ -607,6 +609,12 @@
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SSZipArchive.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TrueSDK.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBAEMKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit_Basics.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKGamingServicesKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/double-conversion.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/glog.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/HPWebKit.framework",
@@ -737,6 +745,7 @@
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 500668337563975;
+				FACEBOOK_CLIENT_TOKEN = f07e7253eb073e3bc0f1de572305f777;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
@@ -801,6 +810,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 500668337563975;
+				FACEBOOK_CLIENT_TOKEN = f07e7253eb073e3bc0f1de572305f777;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
@@ -928,6 +938,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 578496056538134;
+				FACEBOOK_CLIENT_TOKEN = bc54e107cd20cd40ae838477da53115d;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
 				HAPTIC_RUN_ENVIRONMENT = 1;
 				HAPTIK_BASE_URL = "https://staging.hellohaptik.com/";
@@ -1061,6 +1072,7 @@
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 1986716021515237;
+				FACEBOOK_CLIENT_TOKEN = 55005334a33c87ec201ca302f3b2ae1f;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
@@ -1286,6 +1298,7 @@
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 578496056538134;
+				FACEBOOK_CLIENT_TOKEN = 95f60d560714cff5a61e04cca09fedbd;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
@@ -1506,6 +1519,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 1986716021515237;
+				FACEBOOK_CLIENT_TOKEN = 55005334a33c87ec201ca302f3b2ae1f;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
@@ -1682,6 +1696,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 378086333414385;
+				FACEBOOK_CLIENT_TOKEN = 95f60d560714cff5a61e04cca09fedbd;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
 				HAPTIC_RUN_ENVIRONMENT = 1;
 				HAPTIK_BASE_URL = "https://staging.hellohaptik.com/";
@@ -1858,6 +1873,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 1986716021515237;
+				FACEBOOK_CLIENT_TOKEN = 55005334a33c87ec201ca302f3b2ae1f;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
@@ -2503,6 +2519,7 @@
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 378086333414385;
+				FACEBOOK_CLIENT_TOKEN = bc54e107cd20cd40ae838477da53115d;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
@@ -2634,6 +2651,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
 				FACEBOOK_APP_ID = 500668337563975;
+				FACEBOOK_CLIENT_TOKEN = f07e7253eb073e3bc0f1de572305f777;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				HAPTIK_BASE_URL = "https://api.haptikapi.com/";

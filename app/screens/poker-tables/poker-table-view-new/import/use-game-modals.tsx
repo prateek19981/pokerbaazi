@@ -123,11 +123,12 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.tourneyAddOnAction && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {config.ENABLED_MODALS.tourneyMessageModal && (table.isTourney || table.isZoom) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
-      {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
-      {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.AppStaticConfigStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>}
       {config.ENABLED_MODALS.narratorText && table?.isTutorial && <PokerModalNarratorText ref={modals.narratorText}/>}
       {config.ENABLED_MODALS.reviewHandRanking && table?.isTutorial && <PokerModalReviewHandRanking ref={modals.reviewHandRanking}/>}
       {config.ENABLED_MODALS.closeTutorial && table?.isTutorial && <PokerModalCloseTutorial ref={modals.closeTutorial}/>}
+
+      {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
+      {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.DebuggerStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>}
     </>
   ), [])
 

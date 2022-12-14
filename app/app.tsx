@@ -43,7 +43,6 @@ const APP_VERSION_KEY = 'APP_VERSION'
 interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
-Logger.logsEnabled = true
 
 // `new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.
 // react-native-appearance, react-native-sound, hyper-sdk-react, TruecallerAuthPackage

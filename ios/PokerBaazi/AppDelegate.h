@@ -17,8 +17,7 @@
 #import <Firebase.h>
 #import <CodePush/CodePush.h>
 #import <RNBranch/RNBranch.h>
-#import <FBSDKCoreKit/FBSDKCoreKit.h>
-#import <FBSDKLoginKit/FBSDKLoginKit.h>
+#import <FBSDKCoreKit/FBSDKCoreKit-swift.h>
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
 #import <TrueSDK/TrueSDK.h>
 #import <HPWebKit/HPWebKit.h>

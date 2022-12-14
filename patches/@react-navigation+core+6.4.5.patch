@@ -1,5 +1,5 @@
 diff --git a/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts b/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
-index a116b25..747d770 100644
+index f959586..2f5d35e 100644
 --- a/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
 +++ b/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
 @@ -136,6 +136,16 @@ declare type NavigationHelpersCommon<ParamList extends ParamListBase, State exte
@@ -26,7 +26,7 @@ index a6b0e61..b571b07 100644
 @@ -185,6 +185,15 @@ type NavigationHelpersCommon<
      action: NavigationAction | ((state: State) => NavigationAction)
    ): void;
- 
+
 +  /**
 +   *  Added to remove the eslint warnings
 +   *  Navigate to a route in current navigation tree.

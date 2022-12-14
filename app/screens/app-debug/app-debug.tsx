@@ -24,11 +24,9 @@ export const AppDebug = observer(() => {
   const [imageChanged, setImageChanged] = useState(false)
   const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, logsEnabled, uatConfig, tableLogsEnabled, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled } = store.DebuggerStore
-
-  Logger.logsEnabled = logsEnabled
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled } = store.DebuggerStore
 
   const navigateTo = useRef((screen:string, params?:any) => {
     navigation.navigate(screen, params)
@@ -236,7 +234,7 @@ export const AppDebug = observer(() => {
           <Switch style={styles.MenuItemSwitch} value={allinOrFoldGameConfig.allinOrFoldGameEnabled} disabled={true} />
         </CustomTouchableOpacity>
 
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleTableLogsEnabled}>
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleTableLogsEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Enable Table Logs</CustomText>
           <Switch style={styles.MenuItemSwitch} value={tableLogsEnabled} disabled={true} />
