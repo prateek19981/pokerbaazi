@@ -345,7 +345,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       </CustomImageBackground>
       {!isFetchingData
         ? <>
-            <LobbyBuyinModal ref={buyInModalRef} />
+            <LobbyBuyinModal ref={buyInModalRef} keyboardVerticalOffset={gameListType === GAME_LIST_TYPE.PRACTICE_GAME ? 0 : -140} />
             <AOFModalBuyIn ref={aofModalRef} />
           </>
         : null

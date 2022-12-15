@@ -138,12 +138,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       if (item.newGameEngine) {
         await store.AuthStore.joinMainLobby()
       }
+      navigation.dispatch(StackActions.popToTop())
+
       navigation.navigate('PokerTableMain', {
         openTableIds: [item && params],
         disableAnimation: true,
       })
-
-      navigation.dispatch(StackActions.popToTop())
 
     }
   }

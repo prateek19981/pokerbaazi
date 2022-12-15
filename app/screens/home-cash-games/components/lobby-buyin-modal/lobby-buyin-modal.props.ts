@@ -13,4 +13,5 @@ export interface LobbyBuyInModalComponentProps {
   modalLoaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   loaderContainerRef: MutableRefObject<View>
+  keyboardVerticalOffset: number
 }
