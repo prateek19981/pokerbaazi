@@ -312,10 +312,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         store.ToasterStore.showDialog({
           id: screenId,
           status: DIALOG_STATE.REQUESTED,
-          header: 'accountApi.fraudWithdrawHeader',
+          header: translate('accountApi.fraudWithdrawHeader'),
           message: translate('accountApi.fraudWithdrawMessage').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID),
           style: styles.SupportMailText,
-        })
+        }, { translate: false })
       }
       timeoutRef.current = setTimeout(() => {
         setWithdrawalAmount('')
