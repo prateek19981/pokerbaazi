@@ -54,13 +54,3 @@ export const convertValuesToString = (inputObj) => {
   }
   return outputObj
 }
-
-export const debounce = (func, delay = 100) => {
-  let timeout
-  return function(...args) {
-    clearTimeout(timeout)
-    timeout = setTimeout(() => {
-      func(...args)
-    }, delay)
-  }
-}

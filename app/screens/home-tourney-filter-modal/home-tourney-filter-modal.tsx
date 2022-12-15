@@ -7,7 +7,7 @@ import { CheckBox, CustomAnimatedText, CustomText, CustomTouchableOpacity, IconH
 import { useStores } from '@models'
 import { fonts, Icon, useTheme } from '@theme'
 
-import { categoryFilterValues, filterOptions, formatFilterValues, gameTypeFilterValues, sortByValues, buyInFilterValues } from './home-tourney-filter-modal.presets'
+import { categoryFilterValues, filterOptions, formatFilterValues, gameTypeFilterValues, sortByValues } from './home-tourney-filter-modal.presets'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-tourney-filter-modal.styles'
 
@@ -71,6 +71,10 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
           } else {
             newForm = { ...prevForm, [key]: value, all: false }
           }
+          break
+
+        case 'buyIn':
+          newForm = { ...prevForm, minBuyIn: value.minimum, maxBuyIn: value.maximum }
           break
 
         default:
@@ -209,34 +213,6 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
     )
   }
 
-  const renderFifthFilterSection = () => {
-    return (
-      <View style={styles.CheckboxFilterContainer}>
-        {buyInFilterValues.map(({ title, key }, index) => {
-          const isSelected = form[key]
-          return (
-            <CustomTouchableOpacity
-              key={index}
-              activeOpacity={1}
-              style={styles.SelectionContainer}
-              onPress={() => updateValue('buyIn', !isSelected, key)}
-            >
-              <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                checked={isSelected}
-                onPress={() => updateValue('buyIn', !isSelected, key)}
-                containerStyle={styles.CheckBoxContainerStyle}
-                title={title}
-                textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
-              />
-            </CustomTouchableOpacity>
-          )
-        })}
-      </View>
-    )
-  }
-
   const sections = [
     {
       render: renderFirstFilterSection,
@@ -257,11 +233,6 @@ export const HomeTourneyFilterModal = observer((props:HomeTourneyFilterModalProp
       render: renderFourthFilterSection,
       modelKey: 'category',
       options: categoryFilterValues,
-    },
-    {
-      render: renderFifthFilterSection,
-      modelKey: 'buyIn',
-      options: buyInFilterValues,
     },
   ]
 
