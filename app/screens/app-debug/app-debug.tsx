@@ -162,7 +162,7 @@ export const AppDebug = observer(() => {
           <Switch style={styles.MenuItemSwitch} value={showDebugButton} disabled={true} />
         </CustomTouchableOpacity>
 
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleLogsEnabled}>
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleLogsEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Enable App Logs</CustomText>
           <Switch style={styles.MenuItemSwitch} value={logsEnabled} disabled={true} />
