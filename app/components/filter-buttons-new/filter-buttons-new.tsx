@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { FilterButton } from './filter-button'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { trackCustomEventFirebase } from '@utils'
+import { AppHaptics, trackCustomEventFirebase } from '@utils'
 import { LOBBY_TYPE } from '@constants'
 import { makeStyles } from './filter-buttons-new.styles'
 import { useNavigation } from '@react-navigation/native'
@@ -71,6 +71,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   }, [store.AppStaticConfigStore.cashGameConfig.tagsEnabled])
 
   const onPressButtonFilter = async (index, value) => {
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const { key } = filterValues[index]
 
     if (key === 'categoryMyTourneys') {
