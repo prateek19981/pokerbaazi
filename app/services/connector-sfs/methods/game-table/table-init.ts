@@ -785,7 +785,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     // Show/Hide rejoin
     const showReJoin = isSitOut && userSeated && !isZoomGame
-    console.log(isSitOut, userSeated, isZoomGame)
     if (showReJoin) {
       this.fireAnimationEvent('table-rejoin-show', reJoinState)
     } else {
