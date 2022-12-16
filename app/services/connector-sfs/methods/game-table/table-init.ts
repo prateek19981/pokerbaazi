@@ -452,7 +452,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     const userList = params.seatInfoRsponseData.seatResponseDataList
-    const user = userList.find(_user => _user.username === sfsLoginDetails.username)
+    const user = userList.find(_user => _user.userName === sfsLoginDetails.username)
 
     if (user) {
       if (user.caption === 'Sitout') { result.isSitOut = true }
@@ -639,11 +639,11 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     const availableExtraTime = getUserExtraTimer.call(this, params)
 
-    // const reJoinState = {
-    //   isAutoSitout,
-    //   fromInit: true,
-    //   timestamp: params.timestamp
-    // }
+    const reJoinState = {
+      isAutoSitout,
+      fromInit: true,
+      timestamp: params.timestamp
+    }
 
     extraTime.availableExtraTime = availableExtraTime
     extraTime.timestamp = null
@@ -724,7 +724,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     // Animation events
     this.fireAnimationEvent('table-init', gameState)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
-    isZoomGame && this.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
+
     if (showCards.userCards?.length) {
       this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
     }
@@ -784,13 +784,13 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show/Hide rejoin
-    // const showReJoin = isSitOut && userSeated
-    //
-    // if (showReJoin) {
-    //   this.fireAnimationEvent('table-rejoin-show', reJoinState)
-    // } else {
-    //   this.fireAnimationEvent('table-rejoin-hide', hideMessageState)
-    // }
+    const showReJoin = isSitOut && userSeated && !isZoomGame
+    console.log(isSitOut, userSeated, isZoomGame)
+    if (showReJoin) {
+      this.fireAnimationEvent('table-rejoin-show', reJoinState)
+    } else {
+      this.fireAnimationEvent('table-rejoin-hide', hideMessageState)
+    }
 
     // Show/Hide post blinds
     if (userSeated && !userInGame && userSeats.seats.length > 2 && postBlinds.showPostBlindCheckbox) {

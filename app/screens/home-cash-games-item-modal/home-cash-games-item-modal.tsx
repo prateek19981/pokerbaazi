@@ -29,6 +29,7 @@ const arrFiltersOldGame = [
 ]
 
 const arrFiltersNewGame = [
+  { title: 'Hide Full', key: 'hideFullTables' },
 ]
 
 const ITEM_HEIGHT = 65
