@@ -131,7 +131,6 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.handStrength && <BlockPlayerHandStrength ref={blocks.handStrength} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table}/>}
         {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.openCards && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.openCards && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} />}
         <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
@@ -141,13 +140,14 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
           {config.ENABLED_BLOCKS.player && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress}/>}
           {config.ENABLED_BLOCKS.timing && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
           {config.ENABLED_BLOCKS.winner && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
+          {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
+          {/* Moving TopUp Button from PokerTableViewNew(parent's sibling) to blocks
+          to fix winning percentage and hole cards ui coming below topUp button */}
+          <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
         </Animated.View>
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
         <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
-        {/* Moving TopUp Button from PokerTableViewNew(parent's sibling) to blocks
-         to fix winning percentage and hole cards ui coming below topUp button */}
-        <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       </Animated.View>
     )
   }, [])
