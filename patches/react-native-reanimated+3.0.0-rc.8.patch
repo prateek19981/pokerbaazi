@@ -122,3 +122,40 @@ index f89a69c..cc479c6 100644
      }
    }
  }
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
+index 37902a1..50533d1 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
+@@ -10,7 +10,6 @@ import {
+   buildWorkletsHash,
+   getStyleWithoutAnimations,
+   isAnimated,
+-  parseColors,
+   styleDiff,
+   validateAnimatedStyles,
+ } from './utils';
+@@ -21,7 +20,7 @@ import {
+   ViewDescriptorsSet,
+   ViewRefSet,
+ } from '../ViewDescriptorsSet';
+-import { isJest, shouldBeUseWeb } from '../PlatformChecker';
++import { isJest } from '../PlatformChecker';
+ import {
+   AnimationObject,
+   Timestamp,
+@@ -460,15 +459,6 @@ export function useAnimatedStyle<T extends AnimatedStyle>(
+       };
+     }
+ 
+-    if (!shouldBeUseWeb()) {
+-      updaterFn = () => {
+-        'worklet';
+-        const style = updaterFn();
+-        parseColors(style);
+-        return style;
+-      };
+-    }
+-
+     if (isJest()) {
+       fun = () => {
+         'worklet';

@@ -99,7 +99,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }, [homeConfig?.sections])
 
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollToIndex({ animated: true, index: 0 })
+    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
   }).current
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
