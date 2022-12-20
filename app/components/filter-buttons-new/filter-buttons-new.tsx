@@ -1,14 +1,17 @@
 import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
-import { ScrollView, View } from 'react-native'
+import { ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { FilterButton } from './filter-button'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AppHaptics, trackCustomEventFirebase } from '@utils'
-import { LOBBY_TYPE } from '@constants'
+import { AppHaptics, trackCustomEventFirebase, debounce, Device } from '@utils'
+import { LOBBY_TYPE, buyInDropDownFilters } from '@constants'
 import { makeStyles } from './filter-buttons-new.styles'
 import { useNavigation } from '@react-navigation/native'
+import { AnimatedDropdownButton } from './animated-dropdown-button'
+import { AnimatedSearchInput } from './animated-search-input'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 export interface FilterButtonsProps {
   filters: any
@@ -17,6 +20,8 @@ export interface FilterButtonsProps {
   onViewAllFiltersPress: () => void | null
   eventName?: string
 }
+
+const deviceWidth = Device.screenWidth
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer((props) => {
   const { filterDetails, onPress, onViewAllFiltersPress, filters, eventName } = props
@@ -27,10 +32,11 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const navigation = useNavigation()
+  const animatedValue = useSharedValue(0)
 
   const mainButtonRef = useRef(null)
   const childButtonsRef = useRef<Array<any>>([]).current
-
+  const SEARCH_FILTER_KEY = 'searchText'
   filters.forEach((filter, index) => {
     if (filter.key === 'flash') {
       filters[index].enabled = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled
@@ -110,10 +116,47 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
     }
   }
 
+  const onSearchFilter = debounce((searchQuery) => {
+    filterDetails.applyFilter({ [SEARCH_FILTER_KEY]: searchQuery })
+  })
+  const onClearSearchFilter = () => {
+    filterDetails.applyFilter({ [SEARCH_FILTER_KEY]: '' })
+  }
+
+  const filterStyle = useAnimatedStyle(() => {
+    const translateX = (animatedValue.value * deviceWidth * -0.9)
+    const translateY = animatedValue.value * 35
+    return {
+      transform: [{ translateX }, { translateY }]
+    }
+  })
+
+  const buttonContainerStyle = useAnimatedStyle(() => {
+    const height = interpolate(animatedValue.value, [0, 1], [50, 80])
+    return { height }
+  })
+
+  const widthStyle = useAnimatedStyle(() => {
+    const width = interpolate(animatedValue.value, [0, 1], [130, 0])
+    return {
+      width
+    }
+  })
+
   const FilterButtons = useMemo(() => {
     return (
-      <ScrollView showsHorizontalScrollIndicator={false} horizontal={true}>
+      <Animated.View style={filterStyle}>
+      <ScrollView showsHorizontalScrollIndicator={false} overScrollMode={'always'} horizontal={true}>
         { filters.map((filter, index) => {
+          if (filter.key === 'buyIn')
+            return (
+              <AnimatedDropdownButton
+                key={'button-' + index}
+                index={index}
+                displayTitle={filter.title}
+                dropDownData={buyInDropDownFilters}
+              />
+            )
           if (filter.enabled) {
             return (
               <FilterButton
@@ -128,12 +171,14 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
           }
           return null
         }) }
+        <Animated.View style={widthStyle} />
       </ScrollView>
+      </Animated.View>
     )
   }, [])
 
   return (
-    <View style={styles.Container}>
+    <Animated.View style={[styles.Container, buttonContainerStyle]}>
       <FilterButton
         ref={mainButtonRef}
         key={'button-Filter'}
@@ -143,7 +188,8 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
         totalFilterCount={totalFilterCount}
         iconPosition={'left'}
       />
+      {eventName.includes('TOURNAMENT') && <AnimatedSearchInput onSearchFilter={onSearchFilter} onClearSearchFilter={onClearSearchFilter} animatedValue={animatedValue} />}
       {FilterButtons}
-    </View>
+    </Animated.View>
   )
 })

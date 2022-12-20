@@ -4,6 +4,10 @@ import { TOURNEY_LIST_STATUS } from '@constants'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
+const buyInLow = { min: 0, max: 100 }
+const buyInMid = { min: 100, max: 1000 }
+const buyInHigh = { min: 1000, max: 10000 }
+
 export enum SortByEnum {
   TIME_ASCENDING = 'Time: Ascending',
   TIME_DESCENDING = 'Time: Descending',
@@ -56,6 +60,10 @@ export const defaultFilterValues = {
   categoryHideSatellites: false,
   categoryStarted: false,
   categoryFinished: false,
+  buyInLow: false,
+  buyInMid: false,
+  buyInHigh: false,
+  searchText: '',
 
   totalFilterCount: 0,
 }
@@ -87,6 +95,10 @@ export const HomeTourneyFilterModel = types
     categoryHideSatellites: false,
     categoryStarted: false,
     categoryFinished: false,
+    buyInLow: false,
+    buyInMid: false,
+    buyInHigh: false,
+    searchText: '',
 
     totalFilterCount: 0,
   })
@@ -114,7 +126,37 @@ export const HomeTourneyFilterModel = types
         self.categoryFinished ||
         self.categoryHideSatellites
       )
-    }
+    },
+    get isBuyInFilterEnabled() {
+      return (
+        self.buyInLow || self.buyInMid || self.buyInHigh
+      )
+    },
+    get buyInCounter() {
+      let counter = 0
+      self.buyInLow && counter++
+      self.buyInMid && counter++
+      self.buyInHigh && counter++
+      return counter
+    },
+    getBuyInFilteredResult(item) {
+      if (!self.buyInLow && !self.buyInMid && !self.buyInHigh) {
+        return true
+      }
+      return (
+        (self.buyInLow && item.buyIn >= buyInLow.min && item.buyIn <= buyInLow.max) ||
+        (self.buyInMid && item.buyIn >= buyInMid.min && item.buyIn <= buyInMid.max) ||
+        (self.buyInHigh && item.buyIn >= buyInHigh.min)
+      )
+    },
+    getSearchFilteredResult(item) {
+      return (
+        self.searchText !== '' && item.tourneyName.toLowerCase().includes(self.searchText.toLowerCase())
+      )
+    },
+    get isSearchFilterEnabled () {
+      return (self.searchText !== '')
+    },
   }))
   .views(self => ({
 
@@ -186,7 +228,7 @@ export const HomeTourneyFilterModel = types
   }))
   .views(self => ({
     get numberOfFilters() {
-      return self.gameTypeCounter + self.formatCounter + self.categoryCounter
+      return self.gameTypeCounter + self.formatCounter + self.categoryCounter + self.buyInCounter
     },
     sortList(filteredArray) {
       if (self.sortBy === 'Time: Ascending') {
@@ -207,12 +249,16 @@ export const HomeTourneyFilterModel = types
       const isGameTypeFilterEnabled = self.isGameTypeFilterEnabled
       const isFormatFilterEnabled = self.isFormatFilterEnabled
       const isCategoryFilterEnabled = self.isCategoryFilterEnabled
+      const isBuyInFilterEnabled = self.isBuyInFilterEnabled
+      const isSearchFilterEnabled = self.isSearchFilterEnabled
 
       const filteredList = list.filter(item => {
         let isAllowed = true
         if (isAllowed && isGameTypeFilterEnabled) isAllowed = self.getGameTypeFilteredResult(item)
         if (isAllowed && isFormatFilterEnabled) isAllowed = self.getFormatFilteredResult(item)
         if (isAllowed && isCategoryFilterEnabled) isAllowed = self.getCategoryFilteredResult(item)
+        if (isAllowed && isBuyInFilterEnabled) isAllowed = self.getBuyInFilteredResult(item)
+        if (isAllowed && isSearchFilterEnabled) isAllowed = self.getSearchFilteredResult(item)
         return isAllowed
       })
       self.sortList(filteredList)
