@@ -6,12 +6,14 @@ import { makeStyles } from './filter-buttons-new.styles'
 import { translate } from '@translate'
 import Animated, { interpolateColor, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
+import { Device } from '@baazi-games/rn-utils-device'
 
 interface AnimatedSearchInputProps {
   onSearchFilter: any
   onClearSearchFilter: ()=> void
   animatedValue: SharedValue<number>
 }
+const deviceWidth = Device.screenWidth
 const ANIMATION_DURATION = 350
 
 export const AnimatedSearchInput: React.FunctionComponent<AnimatedSearchInputProps> = (props) => {
@@ -45,7 +47,7 @@ export const AnimatedSearchInput: React.FunctionComponent<AnimatedSearchInputPro
   const filtersContainerStyle = useAnimatedStyle(() => {
     const borderColor = interpolateColor(animatedValue.value, [0, 1], [colors.filterInactiveBorderColor, colors.filterActiveBorderColor])
     const backgroundColor = interpolateColor(animatedValue.value, [0, 1], [colors.filtersButtonBackgroundColor, colors.filterActiveBackgroundColor])
-    const width = (animatedValue.value * 167) + 33
+    const width = (animatedValue.value * deviceWidth * 0.6) + 33
     return {
       width,
       borderColor,

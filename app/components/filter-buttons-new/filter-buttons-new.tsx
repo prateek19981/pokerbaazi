@@ -5,14 +5,13 @@ import { observer } from 'mobx-react-lite'
 import { FilterButton } from './filter-button'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AppHaptics, trackCustomEventFirebase, debounce } from '@utils'
+import { AppHaptics, trackCustomEventFirebase, debounce, Device } from '@utils'
 import { LOBBY_TYPE, buyInDropDownFilters } from '@constants'
 import { makeStyles } from './filter-buttons-new.styles'
 import { useNavigation } from '@react-navigation/native'
 import { AnimatedDropdownButton } from './animated-dropdown-button'
 import { AnimatedSearchInput } from './animated-search-input'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 
 export interface FilterButtonsProps {
   filters: any
@@ -21,6 +20,8 @@ export interface FilterButtonsProps {
   onViewAllFiltersPress: () => void | null
   eventName?: string
 }
+
+const deviceWidth = Device.screenWidth
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer((props) => {
   const { filterDetails, onPress, onViewAllFiltersPress, filters, eventName } = props
@@ -123,7 +124,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   }
 
   const filterStyle = useAnimatedStyle(() => {
-    const translateX = animatedValue.value * -292
+    const translateX = (animatedValue.value * deviceWidth * -0.9)
     const translateY = animatedValue.value * 35
     return {
       transform: [{ translateX }, { translateY }]
@@ -135,10 +136,17 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
     return { height }
   })
 
+  const widthStyle = useAnimatedStyle(() => {
+    const width = interpolate(animatedValue.value, [0, 1], [130, 0])
+    return {
+      width
+    }
+  })
+
   const FilterButtons = useMemo(() => {
     return (
       <Animated.View style={filterStyle}>
-      <ScrollView showsHorizontalScrollIndicator={false} horizontal={true}>
+      <ScrollView showsHorizontalScrollIndicator={false} overScrollMode={'always'} horizontal={true}>
         { filters.map((filter, index) => {
           if (filter.key === 'buyIn')
             return (
@@ -163,6 +171,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
           }
           return null
         }) }
+        <Animated.View style={widthStyle} />
       </ScrollView>
       </Animated.View>
     )

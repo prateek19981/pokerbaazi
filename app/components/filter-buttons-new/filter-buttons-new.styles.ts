@@ -6,7 +6,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     zIndex: 1,
     flexDirection: 'row',
-    paddingLeft: 16,
     paddingTop: 16,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
@@ -23,7 +22,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 7,
+    marginHorizontal: 7,
     justifyContent: 'center',
     marginRight: 16,
   } as ViewStyle,
@@ -55,7 +54,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ButtonContainer: {
-    marginRight: 16,
+    marginLeft: 16,
   } as ViewStyle,
 
   ButtonBackground: {
@@ -110,7 +109,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
   DropDownContentContainer: {
     justifyContent: 'flex-start',
-    paddingVertical: 12,
+    alignItems: 'flex-start',
+    paddingVertical: 10,
   } as ViewStyle,
   DropDownText: {
     fontSize: 12,

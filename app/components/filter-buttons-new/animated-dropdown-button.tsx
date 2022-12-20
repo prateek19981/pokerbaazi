@@ -6,8 +6,8 @@ import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import cloneDeep from 'lodash/cloneDeep'
 import { buyInFilterValues } from '../../screens/home-tourney-filter-modal/home-tourney-filter-modal.presets'
-import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 
 const ReAnimatedIcon = Animated.createAnimatedComponent(Icon)
@@ -20,10 +20,11 @@ interface AnimatedDropdownButtonProps {
     dropDownData: FilterData[]
     index: number
 }
+const deviceWidth = Device.screenWidth
 
 const customProps = {
   dropDownHeight: 130,
-  dropDownWidth: 120
+  dropDownWidth: deviceWidth * 0.3
 }
 
 const ANIMATION_DURATION = 350
@@ -116,6 +117,7 @@ export const AnimatedDropdownButton: React.FunctionComponent<AnimatedDropdownBut
         backgroundColor={colors.filterActiveBackgroundColor}
         overlayColor={colors.palette.transparent}
         popover={renderPopover()}
+        closeOnlyOnBackdropPress={true}
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
