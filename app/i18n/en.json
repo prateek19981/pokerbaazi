@@ -19,7 +19,7 @@
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",
-    "postWithdrawAmountAtLeastFailed": "Minimum withdrawal amount must be at least 100",
+    "postWithdrawAmountAtLeastFailed": "Minimum withdrawal amount must be at least __AMOUNT__",
     "postTransferAmountAtLeastFailed": "The amount must be at least 1",
     "postWithdrawMaxAmountFailed": "The amount may not be greater than 999999",
     "postWithdrawAmountFailed": "We could not fetch your balance. Please try again",
@@ -954,6 +954,6 @@
     "startedMultipleTourneyClaimText": "__TOURNAMENT_1__ has already started and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
     "recentClaimsTourneyStarted": "__TOURNAMENT_1__ has already started. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
     "recentClaimsTourneyCancelled": "__TOURNAMENT_1__ got cancelled. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
-    "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet",
+    "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet"
   }
 }
