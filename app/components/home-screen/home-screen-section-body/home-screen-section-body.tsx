@@ -14,7 +14,7 @@ export interface HomeScreenSectionBodyProps {
   customButtonTextStyle: any
   navigateTo: FunctionType
   appLanguage: any
-  bannerStore: any
+  homeBanners: any
 }
 
 const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyProps> = (props) => {
@@ -24,7 +24,7 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
     customButtonTextStyle,
     navigateTo,
     appLanguage,
-    bannerStore,
+    homeBanners,
   } = props
 
   const { colors, isDark } = useTheme()
@@ -65,7 +65,7 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
       }
       const width = `${100 / (itemsPerRow || 1)}%`
       return (
-        <View style={[styles.SectionBannersScrollableVerticalView, section.itemsPerRow === 1 && { justifyContent: 'center' }]}>
+        <View style={[styles.SectionBannersScrollableVerticalView, section.itemsPerRow === 1 && styles.SectionBannersScrollableVerticalViewOneItem]}>
           {section?.items?.map((item, index) => {
             return (
               <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
@@ -86,7 +86,7 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
         return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar} />
       default:
         if (section.itemsKey) {
-          section.items = bannerStore[section.itemsKey]
+          section.items = homeBanners[section.itemsKey]
         }
         return <RenderSectionBody section={section} />
     }

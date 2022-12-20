@@ -37,12 +37,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible } = props
 
-  const { homeConfig, ftdHomeTileConfig, isFetchingHomeConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
   const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
   const { userNickname = '' } = store.AuthStore
-  const bannerStore = store.AppConfigStore
   const { ftdBonus } = store.UserStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
@@ -82,13 +81,13 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       <HomeScreenSection
         section={item}
         sectionIndex={index}
-        homeConfig={homeConfig}
+        homeConfig={fullHomeConfig.homeConfig}
         recentlyPlayedCashGames={recentlyPlayedCashGames}
         navigateTo={navigateTo}
         isM0M3User={isM0M3User}
         isUsernameChangeAllowed={isUsernameChangeAllowed}
         userNickname={userNickname}
-        bannerStore={bannerStore}
+        homeBanners={fullHomeConfig.homeBanners}
         isHomeScreenLoaded={isHomeScreenLoaded}
         showFtdTile={showFtdTile}
         appLanguage={appLanguage}
@@ -96,7 +95,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         activeTargets={personalisedTargets?.activeTargets || []}
       />
     )
-  }, [homeConfig?.sections])
+  }, [fullHomeConfig?.homeConfig?.sections])
 
   const onScrollPress = useRef(() => {
     homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
@@ -116,28 +115,22 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   return (
     <View style={styles.Container}>
-    {
-      (isRefreshing || isFetchingHomeConfig)
-        ? <HomeScreenLoader />
-        : <>
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-              refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
-              ref={homeScrollRef}
-              scrollEventThrottle={16}
-              onScroll={onScrollListener}
-            >
-              <View style={styles.SectionParentContainer}>{homeConfig.sections.map((item, index) => renderItem({ item, index }))}</View>
-            </ScrollView>
-            <ScrollToTopButton
-              ref={scrollButtonRef}
-              onPress={onScrollPress}
-              useBlurViewForIOS={true}
-              containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
-            />
-          </>
-    }
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+        ref={homeScrollRef}
+        scrollEventThrottle={16}
+        onScroll={onScrollListener}
+      >
+        <View style={styles.SectionParentContainer}>{fullHomeConfig.homeConfig.sections.map((item, index) => renderItem({ item, index }))}</View>
+      </ScrollView>
+      <ScrollToTopButton
+        ref={scrollButtonRef}
+        onPress={onScrollPress}
+        useBlurViewForIOS={true}
+        containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
+      />
     </View>
   )
 })

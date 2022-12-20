@@ -136,8 +136,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isFocused = useIsFocused()
 
-  const { homeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
-  const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
+  const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
 

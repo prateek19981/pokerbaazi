@@ -80,9 +80,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { avatarImage, userNickname = '' } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
 
-  const { homeConfig } = store.AppStaticConfigStore
-  const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
-  const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
+  const { fullHomeConfig } = store.AppStaticConfigStore
+  const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
+  const screenMargin = fullHomeConfig?.homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
   useEffect(() => {
     (async () => {
@@ -636,7 +636,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
       <View style={styles.SectionParentContainer}>
-        {homeConfig.sections.map(renderSection)}
+        {fullHomeConfig?.homeConfig.sections.map(renderSection)}
       </View>
     </ScrollView>
   )

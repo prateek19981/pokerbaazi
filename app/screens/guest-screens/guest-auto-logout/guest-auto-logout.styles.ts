@@ -64,17 +64,14 @@ export const styles = StyleSheet.create({
 
   Button: {
     flex: 1,
-    height: 40,
-    borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.green4E,
-    marginHorizontal: 20,
   },
 
   ButtonText: {
     color: colors.palette.white,
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.regular,
   } as TextStyle,
 })

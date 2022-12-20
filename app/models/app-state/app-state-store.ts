@@ -2,6 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
+import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 const APP_SESSION_DURATION = 1
 
@@ -41,7 +42,7 @@ export const AppStateModel = types
       } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
         return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
       }
-      return ""
+      return DEFAULT_SEGMENT_KEY
     }
   }))
   .actions((self) => ({

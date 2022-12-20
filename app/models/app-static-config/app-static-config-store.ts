@@ -61,6 +61,10 @@ export const AppStaticConfigData = {
   satelliteDescriptionConfig,
   kycConfig,
   homeConfig,
+  fullHomeConfig: {
+    homeConfig,
+    homeBanners: {}
+  },
   loaderConfig,
   moreConfig,
   moreFreeConfig,
@@ -212,16 +216,16 @@ const staticConfigActions = (self) => ({
   }),
 
   fetchAppStaticConfig: flow(function* (forceFetchSegmentKey = "") {
-    self.isFetchingHomeConfig = true
+
     yield Promise.all([
-      self.fetchConfig(DEFAULT_SEGMENT_KEY),
-      self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY)
+      new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
+      new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
     ])
+
     if (Device.isFull) {
       const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-      const response = yield CleverTap.getCTUserSegment()
-      const cleverTapUserSegment = response || self.rootStore.AppConfigStore.userSegmentKey
-      const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment
+      const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
+      const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
       Logger.info(JSON.stringify({
         localUserSegment,
         cleverTapUserSegment,
@@ -230,12 +234,13 @@ const staticConfigActions = (self) => ({
       self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
       if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
         yield Promise.all([
-          self.fetchConfig(finalUserSegment),
-          self.rootStore.AppConfigStore.fetchConfig(finalUserSegment)
+          new Promise((resolve) => self.fetchConfig(finalUserSegment).then(resolve)),
+          new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve))
         ])
       }
     }
-    self.isFetchingHomeConfig = false
+    self.fullHomeConfig.homeConfig = self.homeConfig
+    self.fullHomeConfig.homeBanners = self.rootStore.AppConfigStore.homeBanners
   }),
 
   getErrorText: function (error, defaultErrorMessage = '') {
@@ -276,6 +281,7 @@ export const AppStaticConfigModel = types
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
+    fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
@@ -307,9 +313,6 @@ export const AppStaticConfigModel = types
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
   })
-  .volatile(() => ({
-    isFetchingHomeConfig: false,
-  }))
   .extend(withRootStore)
   .actions(staticConfigActions)
   .views((self) => ({

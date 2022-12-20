@@ -47,29 +47,31 @@ const appStaticActions = self => ({
         self.tournamentTabs = data.tournamentTabs || {}
         self.cashSmashBanners = data.cashSmash || []
         self.licBanners = data.lic || []
-        self.homeLobbyBanners = data.homeLobbyBanners || []
         self.tinyCarouselNew = formattedTinyCarousel
-        self.homePopularFormats = data.homePopularFormats || []
-        self.homeFreeGameFormats = data.homeFreeGameFormats || []
-        self.homeFunFormats = data.homeFunFormats || []
-        self.homeSpecialHighlight = data.homeSpecialHighlight || []
-        self.homeFeatured = data.homeFeatured || []
-        self.homeOffers = data.homeOffers || []
-        self.homeAllGames = data.homeAllGames || []
-        self.homeFooterImage = data.homeFooterImage || []
-        self.homeSocialIcons = data.homeSocialIcons || []
-        self.homeBaaziStore = data.homeBaaziStore || []
-        self.homeTinyCarousel = data.homeTinyCarousel || []
-        self.homeVideos = data.homeVideos || []
-        self.homeLearnVideos = data.homeLearnVideos || []
-        self.homeHowToPlay = data.homeHowToPlay || []
-        self.homeSpecialHighlight2 = data.homeSpecialHighlight2 || []
-        self.homeSpecialHighlight3 = data.homeSpecialHighlight3 || []
         self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
         self.referFriendBannerHowItWorks =
           (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
         self.rafTestimonial = data.rafTestimonial || []
         self.cashierBanners = data.cashierBanners || []
+
+        self.homeBanners.homeLobbyBanners = data.homeLobbyBanners || []
+        self.homeBanners.homePopularFormats = data.homePopularFormats || []
+        self.homeBanners.homeFreeGameFormats = data.homeFreeGameFormats || []
+        self.homeBanners.homeFunFormats = data.homeFunFormats || []
+        self.homeBanners.homeSpecialHighlight = data.homeSpecialHighlight || []
+        self.homeBanners.homeFeatured = data.homeFeatured || []
+        self.homeBanners.homeOffers = data.homeOffers || []
+        self.homeBanners.homeAllGames = data.homeAllGames || []
+        self.homeBanners.homeFooterImage = data.homeFooterImage || []
+        self.homeBanners.homeSocialIcons = data.homeSocialIcons || []
+        self.homeBanners.homeBaaziStore = data.homeBaaziStore || []
+        self.homeBanners.homeTinyCarousel = data.homeTinyCarousel || []
+        self.homeBanners.homeVideos = data.homeVideos || []
+        self.homeBanners.homeLearnVideos = data.homeLearnVideos || []
+        self.homeBanners.homeHowToPlay = data.homeHowToPlay || []
+        self.homeBanners.homeSpecialHighlight2 = data.homeSpecialHighlight2 || []
+        self.homeBanners.homeSpecialHighlight3 = data.homeSpecialHighlight3 || []
+
         // Preloading all banner images
         CustomFastImage.preload(imageUriData)
       }
@@ -127,24 +129,26 @@ export const AppConfigData = {
   tournamentTabs: {},
   referFriendBanner: {},
   referFriendBannerHowItWorks: {},
-  homeLobbyBanners: [],
   tinyCarouselNew: [],
-  homePopularFormats: [],
-  homeFreeGameFormats: [],
-  homeFunFormats: [],
-  homeSpecialHighlight: [],
-  homeFeatured: [],
-  homeOffers: [],
-  homeAllGames: [],
-  homeFooterImage: [],
-  homeSocialIcons: [],
-  homeBaaziStore: [],
-  homeTinyCarousel: [],
-  homeVideos: [],
-  homeLearnVideos: [],
-  homeHowToPlay: [],
-  homeSpecialHighlight2: [],
-  homeSpecialHighlight3: [],
+  homeBanners: {
+    homeLobbyBanners: [],
+    homePopularFormats: [],
+    homeFreeGameFormats: [],
+    homeFunFormats: [],
+    homeSpecialHighlight: [],
+    homeFeatured: [],
+    homeOffers: [],
+    homeAllGames: [],
+    homeFooterImage: [],
+    homeSocialIcons: [],
+    homeBaaziStore: [],
+    homeTinyCarousel: [],
+    homeVideos: [],
+    homeLearnVideos: [],
+    homeHowToPlay: [],
+    homeSpecialHighlight2: [],
+    homeSpecialHighlight3: []
+  },
   rafTestimonial: [],
   cashierBanners: [],
   pokerSchoolIntroConfigData: {}
@@ -166,24 +170,8 @@ export const AppConfigModel = types
     referFriendBannerHowItWorks: types.maybe(types.frozen()),
     cashSmashBanners: types.maybe(types.frozen()),
     licBanners: types.maybe(types.frozen()),
-    homeLobbyBanners: types.maybe(types.frozen()),
     tinyCarouselNew: types.maybe(types.frozen()),
-    homePopularFormats: types.maybe(types.frozen()),
-    homeFreeGameFormats: types.maybe(types.frozen()),
-    homeFunFormats: types.maybe(types.frozen()),
-    homeSpecialHighlight: types.maybe(types.frozen()),
-    homeFeatured: types.maybe(types.frozen()),
-    homeOffers: types.maybe(types.frozen()),
-    homeAllGames: types.maybe(types.frozen()),
-    homeFooterImage: types.maybe(types.frozen()),
-    homeSocialIcons: types.maybe(types.frozen()),
-    homeBaaziStore: types.maybe(types.frozen()),
-    homeTinyCarousel: types.maybe(types.frozen()),
-    homeVideos: types.maybe(types.frozen()),
-    homeLearnVideos: types.maybe(types.frozen()),
-    homeHowToPlay: types.maybe(types.frozen()),
-    homeSpecialHighlight2: types.maybe(types.frozen()),
-    homeSpecialHighlight3: types.maybe(types.frozen()),
+    homeBanners: types.maybe(types.frozen()),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),

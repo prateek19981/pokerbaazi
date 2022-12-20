@@ -20,7 +20,7 @@ export interface HomeScreenSectionProps {
   isM0M3User: boolean
   isUsernameChangeAllowed: boolean
   userNickname: string
-  bannerStore: any
+  homeBanners: any
   isHomeScreenLoaded: boolean
   showFtdTile: boolean
   appLanguage: any
@@ -37,7 +37,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     isM0M3User,
     isUsernameChangeAllowed,
     userNickname,
-    bannerStore,
+    homeBanners,
     isHomeScreenLoaded = false,
     showFtdTile = false,
     appLanguage,
@@ -92,7 +92,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
                 navigateTo={navigateTo}
                 appLanguage={appLanguage}
-                bannerStore={bannerStore}
+                homeBanners={homeBanners}
               />
             </View>
           )
@@ -117,7 +117,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
               customButtonTextStyle={homeConfigTheme.buttonTextStyle}
               navigateTo={navigateTo}
               appLanguage={appLanguage}
-              bannerStore={bannerStore}
+              homeBanners={homeBanners}
             />
           </View>
         )
@@ -158,7 +158,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         if (
           (!Device.isFull || isM0M3User) &&
           section.itemsKey &&
-          bannerStore[section.itemsKey]?.length
+          homeBanners[section.itemsKey]?.length
         ) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
@@ -177,7 +177,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
                 navigateTo={navigateTo}
                 appLanguage={appLanguage}
-                bannerStore={bannerStore}
+                homeBanners={homeBanners}
               />
             </View>
           )
@@ -212,7 +212,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         return null
 
       default:
-        if (section.itemsKey && bannerStore[section.itemsKey]?.length) {
+        if (section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
               <HomeScreenSectionHeader
@@ -230,7 +230,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
                 navigateTo={navigateTo}
                 appLanguage={appLanguage}
-                bannerStore={bannerStore}
+                homeBanners={homeBanners}
               />
             </View>
           )
