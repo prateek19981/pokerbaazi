@@ -26,7 +26,7 @@ export const TOURNEY_FILTERS = [
   { title: 'Finished', key: 'categoryFinished', enabled: true },
 ]
 export const buyInDropDownFilters = [
-  { key: 'buyInLow', title: 'Low' },
-  { key: 'buyInMid', title: 'Mid' },
-  { key: 'buyInHigh', title: 'High' },
+  { key: 'buyInLow', title: 'Low (<₹100)' },
+  { key: 'buyInMid', title: 'Mid (₹100-₹1,000)' },
+  { key: 'buyInHigh', title: 'High (>₹1,000)' },
 ]

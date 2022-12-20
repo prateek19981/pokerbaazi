@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { CheckBox, CustomReanimatedText, CustomText, Tooltip } from '@components'
-import { View, StyleSheet } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { makeStyles } from './filter-buttons-new.styles'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import cloneDeep from 'lodash/cloneDeep'
 import { buyInFilterValues } from '../../screens/home-tourney-filter-modal/home-tourney-filter-modal.presets'
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 
 const ReAnimatedIcon = Animated.createAnimatedComponent(Icon)
@@ -20,11 +20,10 @@ interface AnimatedDropdownButtonProps {
     dropDownData: FilterData[]
     index: number
 }
-const deviceWidth = Device.screenWidth
 
 const customProps = {
-  dropDownHeight: 130,
-  dropDownWidth: deviceWidth * 0.3
+  dropDownHeight: 120,
+  dropDownWidth: 200
 }
 
 const ANIMATION_DURATION = 350

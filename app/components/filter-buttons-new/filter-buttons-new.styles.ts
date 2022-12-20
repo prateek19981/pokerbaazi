@@ -131,7 +131,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 4
   } as ViewStyle,
   SelectionTitle: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey70
   } as TextStyle,
