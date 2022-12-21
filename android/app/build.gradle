@@ -386,7 +386,7 @@ android {
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-      debuggable true
+      debuggable false
       signingConfig signingConfigs.release
       minifyEnabled false
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
