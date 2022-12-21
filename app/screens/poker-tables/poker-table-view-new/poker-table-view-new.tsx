@@ -13,7 +13,6 @@ import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
-import { useGameTests } from './import/use-game-tests'
 import { tableBackgrounds, tableDesks } from './assets'
 
 import { PokerTableViewNewProps } from './poker-table-view-new.props'
@@ -27,6 +26,7 @@ import { TableRemoveChipsButton } from '../poker-table-view/components/table-rem
 import { TableLogsButton } from '../poker-table-view/components/table-logs-button/table-logs-button'
 import { TableCloseButton } from '../poker-table-view-new/components/table-close-button/table-close-button'
 import { CustomPressable } from '@components'
+import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -384,7 +384,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableFTDBonusButton gameState={gameState} table={table} />
       <TableLogsButton modals={modals} table={table} gameState={gameState}/>
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
-
+      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} roomId={roomId} table={table} />
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
         <CustomFastImage

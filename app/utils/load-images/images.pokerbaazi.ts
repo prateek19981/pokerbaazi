@@ -650,5 +650,8 @@ export const images = {
   'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/blackout.png')),
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/player.png')),
   'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-timing/assets/time-frame.png')),
-  'image_prize_hint': getSource(require('../../screens/personalised-targets-target-details/assets/claim-hint.webp'))
+  'image_prize_hint': getSource(require('../../screens/personalised-targets-target-details/assets/claim-hint.webp')),
+  'image_popup_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-personalised-target/assets/popup-bg.webp')),
+  'image_money_bag': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-personalised-target/assets/money-bag.webp')),
+  'image_forward_arrow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-personalised-target/assets/arrow-forward.webp'))
 }
