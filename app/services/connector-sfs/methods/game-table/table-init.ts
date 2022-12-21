@@ -200,6 +200,9 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   // Saving userList info in room
   this.setUserList(result.seats)
+  // Removing reserved player so that their avtar won't show in UI
+  // but need this info in our userList
+  result.seats = result.seats.filter(user => user.state !== 'reserved')
 
   return result
 }
