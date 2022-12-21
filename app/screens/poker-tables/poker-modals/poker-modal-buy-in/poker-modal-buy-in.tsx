@@ -216,7 +216,7 @@ const PokerModalBuyInComponent = memo(
       buyInButtonRef?.current?.setNativeProps({
         disabled: show,
         opacity: show ? 0.25 : 1,
-        style: { backgroundColor: show ? colors.palette.grey71 : colors.palette.green04 }
+        style: { backgroundColor: show ? colors.palette.grey71 : colors.palette.blue4A }
       })
     }).current
 
