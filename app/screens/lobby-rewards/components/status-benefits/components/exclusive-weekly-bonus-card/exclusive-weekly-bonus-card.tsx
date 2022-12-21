@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
-import { Button } from 'react-native-elements'
 
-import { CardView, CustomImage, CustomText, ProgressBar } from '@components'
+import { CardView, CustomImage, CustomPressable, CustomText, ProgressBar } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
@@ -153,13 +152,12 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
                   <CustomText style={styles.WithDrawText1}>Withdraw instant </CustomText>
                   <CustomText style={styles.WithDrawText2}>Commission Balance</CustomText>
                 </View>
-                <Button
-                  title={'Withdraw Now'}
-                  titleStyle={styles.WithdrawButtonTitle}
-                  buttonStyle={styles.WithdrawButton}
-                  containerStyle={styles.WithdrawButtonContainer}
+                <CustomPressable
+                  style={styles.WithdrawButton}
                   onPress={() => navigation.navigate('CashierCommission')}
-                />
+                >
+                  <CustomText style={styles.WithdrawButtonTitle}>Withdraw Now</CustomText>
+                </CustomPressable>
               </View>
             </View>
             {
