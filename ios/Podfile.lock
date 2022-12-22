@@ -1346,10 +1346,6 @@ PODS:
     - React-jsi (= 0.70.6)
     - React-logger (= 0.70.6)
     - React-perflogger (= 0.70.6)
-  - rive-react-native (3.0.41):
-    - React-Core
-    - RiveRuntime (= 2.0.12)
-  - RiveRuntime (2.0.12)
   - rn-update-apk (5.0.0):
     - React-Core
   - RNAudioRecorderPlayer (3.5.1):
@@ -1580,7 +1576,6 @@ DEPENDENCIES:
   - React-RCTVibration (from `../node_modules/react-native/Libraries/Vibration`)
   - React-runtimeexecutor (from `../node_modules/react-native/ReactCommon/runtimeexecutor`)
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
-  - rive-react-native (from `../node_modules/rive-react-native`)
   - rn-update-apk (from `../node_modules/rn-update-apk`)
   - RNAudioRecorderPlayer (from `../node_modules/react-native-audio-recorder-player`)
   - RNBootSplash (from `../node_modules/react-native-bootsplash`)
@@ -1687,7 +1682,6 @@ SPEC REPOS:
     - PayUIndia-PG-SDK
     - PayUIndia-UPICore
     - PromisesObjC
-    - RiveRuntime
     - Salvator
     - SDWebImage
     - SDWebImageWebPCoder
@@ -1831,8 +1825,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/runtimeexecutor"
   ReactCommon:
     :path: "../node_modules/react-native/ReactCommon"
-  rive-react-native:
-    :path: "../node_modules/rive-react-native"
   rn-update-apk:
     :path: "../node_modules/rn-update-apk"
   RNAudioRecorderPlayer:
@@ -2036,8 +2028,6 @@ SPEC CHECKSUMS:
   React-RCTVibration: c75ceef7aa60a33b2d5731ebe5800ddde40cefc4
   React-runtimeexecutor: 15437b576139df27635400de0599d9844f1ab817
   ReactCommon: 349be31adeecffc7986a0de875d7fb0dcf4e251c
-  rive-react-native: c87587ed13ad58b8d6c57d1e4500a429128865cd
-  RiveRuntime: 00c431bf347aaad3a3d0ed381241cf945b537e1a
   rn-update-apk: aae84919e4a72fc9517cf72a50c48db563c3e321
   RNAudioRecorderPlayer: 308940de4f9d1448a064874fd9d83479ae47c7a7
   RNBootSplash: a9544ba7f1a68b561e61e9efc68e2b3eec05dcef

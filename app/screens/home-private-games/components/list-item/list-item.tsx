@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, GameVariantColorPresets } from '@constants'
@@ -26,12 +26,11 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   }
 
   return (
-    <View style={styles.Container}>
-      <CardView
-        isTouchable={isTouchable}
-        shadowRatio={0.1}
+    <>
+      <CustomPressable
+        cardView={true}
         onPress={() => onPress(item)}
-        style={[styles.CardView, styles.HiddenContent]}
+        style={styles.CardView}
       >
         {!isPlaceholder && (
           <>
@@ -80,13 +79,13 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
             </View>
           </>
         )}
-      </CardView>
+      </CustomPressable>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
           <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</CustomText>
         </View>
       )}
-    </View>
+    </>
   )
 }
 
