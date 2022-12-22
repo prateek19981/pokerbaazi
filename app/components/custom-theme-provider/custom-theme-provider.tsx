@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { useColorScheme } from 'react-native'
 import { observer } from 'mobx-react-lite'
-
 import { colors, darkColors, Theme, ThemeContext } from '@theme'
 import { useStores } from '@models'
 
@@ -12,16 +11,10 @@ export const CustomThemeProvider = observer((props:any) => {
   const { appTheme } = store.AppStaticConfigStore
   const systemColorScheme = useColorScheme()
   const colorScheme = appTheme === AppTheme.DEFAULT ? systemColorScheme : appTheme
-  const [isDark, setIsDark] = useState<boolean>(colorScheme === "dark")
-
-  useEffect(() => {
-    setIsDark(colorScheme === "dark")
-  }, [colorScheme])
 
   const defaultTheme: Theme = {
-    isDark,
-    colors: isDark ? darkColors : colors,
-    setScheme: (scheme) => setIsDark(scheme === "dark"),
+    isDark: colorScheme === "dark",
+    colors: colorScheme === "dark" ? darkColors : colors,
   }
 
   return (

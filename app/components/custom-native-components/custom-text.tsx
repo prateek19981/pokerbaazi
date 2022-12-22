@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
 
 export const CustomText = forwardRef((props: TextProps, ref:ForwardedRef<Text>) => {
   const { style, ...rest } = props
-  return <Text style={[styles.Default, style]} ref={ref} {...rest} />
+  return <Text allowFontScaling={false} style={[styles.Default, style]} ref={ref} {...rest} />
 })
 
 export const CustomAnimatedText = forwardRef((props: AnimatedProps<TextProps>, ref:ForwardedRef<Text>) => {

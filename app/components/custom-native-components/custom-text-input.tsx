@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
 
 export const CustomTextInput = forwardRef((props: TextInputProps, ref:ForwardedRef<TextInput>) => {
   const { style, ...rest } = props
-  return <TextInput style={[styles.Default, style]} ref={ref} {...rest} />
+  return <TextInput allowFontScaling={false} style={[styles.Default, style]} ref={ref} {...rest} />
 })
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
