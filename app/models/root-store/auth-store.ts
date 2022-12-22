@@ -436,6 +436,7 @@ const authSessionActions = (self) => ({
       self.rootStore.HomeCashGamesGroupsStore.clearSelectedCashGameFilters()
       self.rootStore.HomeTourneysListStore.clearSelectedTourneyFilter()
       self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()
+      self.rootStore.PokerShuffledStore.clearPokerShuffleData()
     } catch (error) {
       console.log(error)
     }

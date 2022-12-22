@@ -63,6 +63,7 @@ const appStaticActions = self => ({
         self.homeHowToPlay = data.homeHowToPlay
         self.homeSpecialHighlight2 = data.homeSpecialHighlight2
         self.homeSpecialHighlight3 = data.homeSpecialHighlight3
+        self.homePokerShuffled = data.homePokerShuffled
         self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
         self.referFriendBannerHowItWorks =
           (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
@@ -136,6 +137,7 @@ export const AppConfigData = {
   homeHowToPlay: [],
   homeSpecialHighlight2: [],
   homeSpecialHighlight3: [],
+  homePokerShuffled: [],
   rafTestimonial: [],
   cashierBanners: [],
   pokerSchoolIntroConfigData: {}
@@ -175,6 +177,7 @@ export const AppConfigModel = types
     homeHowToPlay: types.maybe(types.frozen()),
     homeSpecialHighlight2: types.maybe(types.frozen()),
     homeSpecialHighlight3: types.maybe(types.frozen()),
+    homePokerShuffled: types.maybe(types.frozen()),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),

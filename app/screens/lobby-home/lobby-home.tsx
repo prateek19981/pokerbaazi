@@ -3,7 +3,7 @@ import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, ClevertapNativeDisplay } from '@components'
+import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -168,10 +168,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       isFocused.current = true
 
       const onBackPress = () => {
-        Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
-          { text: 'Cancel', onPress: () => null, style: 'cancel' },
-          { text: 'YES', onPress: () => BackHandler.exitApp() },
-        ])
+        if (store.PokerShuffledStore.isShuffleModalVisible) {
+          store.PokerShuffledStore.setShuffleModalVisible(false)
+        } else {
+          Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
+            { text: 'Cancel', onPress: () => null, style: 'cancel' },
+            { text: 'YES', onPress: () => BackHandler.exitApp() },
+          ])
+        }
         return true
       }
 
@@ -197,6 +201,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
       store.AuthStore.setAutoOpenTrueCallerModal(false)
+      store.PokerShuffledStore.fetchPokerShuffleData()
 
       trackScreenView('Home')
       branchUnsubscribe.current = await initBranch(navigation, store)
@@ -280,7 +285,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
 
             {HeaderComponent}
-            {!Device.isRelease && <ClevertapNativeDisplay />}
             {HomeScreenComponent}
 
             {Device.isFull ? <PaymentFailedNudge /> : null}

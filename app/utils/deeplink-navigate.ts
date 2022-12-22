@@ -105,8 +105,11 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     RNBranch.default.openURL(item.redirectionParams.redirectionUrl)
 
   } else if (item.redirectionType === 'MODAL' && item.redirectionParams.redirectionUrl) {
-
     // Can be used to open any modal in the app
+    if (item.redirectionParams.redirectionUrl === 'PokerShuffledModal') {
+      const showGeneric = parseBool(item.redirectionParams.extraParams?.showGeneric)
+      store.PokerShuffledStore.setShuffleModalVisible(true, showGeneric)
+    }
 
   } else if (item.redirectionType === 'GAMELISTING') {
     if (item.redirectionParams.gameType) {

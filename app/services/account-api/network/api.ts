@@ -155,6 +155,7 @@ import { GetExpiredTargets } from '../api-invokes/get-expired-targets'
 import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-milestone'
 import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments'
 import { GetTargetCoinsDetails } from '../api-invokes/get-target-coins-details'
+import { GetPokerShuffleData } from '../api-invokes/get-poker-shuffle-data'
 
 /**
  * Manages all requests to the API.
@@ -1259,5 +1260,12 @@ export class Api {
    */
   static async getUserDisplaySegments() {
     return new GetUserDisplaySegments().invoke()
+  }
+  /**
+   * get user display segments
+   */
+
+  static async getPokerShuffleData() {
+    return new GetPokerShuffleData().invoke()
   }
 }

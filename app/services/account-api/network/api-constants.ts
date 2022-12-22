@@ -171,7 +171,9 @@ export const API_PATH = {
   RETRIEVE_TARGET_DETAILS: '/user/target/details',
   TARGET_SEEN: '/user/target/seen',
   RETRIEVE_USER_EXPIRED_TARGETS: '/user/target/expired',
-  CLAIM_TARGET_MILESTONE: '/user/target/claim'
+  CLAIM_TARGET_MILESTONE: '/user/target/claim',
+
+  POKER_SHUFFLE: '/user/year-end-review'
 }
 
 // Axios config
