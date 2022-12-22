@@ -25,6 +25,9 @@ interface Modal {
 }
 
 interface MenuModal{
+  show: () => void
+  hide: () => void
+  exitZoomTable?: () => void
 }
 
 interface Tabs {

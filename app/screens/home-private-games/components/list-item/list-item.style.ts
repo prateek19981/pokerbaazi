@@ -55,7 +55,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HiddenContent: {
-    overflow: 'hidden'
+    // overflow: 'hidden'
   },
 
   TimerWrapper: {
@@ -92,8 +92,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     backgroundColor: isDark ? colors.palette.black27 : colors.palette.grey3E3,
     height: 30,
-    borderBottomLeftRadius: 6,
-    borderBottomRightRadius: 6,
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
     paddingHorizontal: 16
   } as ViewStyle,
 
@@ -121,6 +121,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardView: {
     marginHorizontal: 16,
     marginVertical: 12,
+    borderRadius: 12,
   } as ViewStyle,
 
   ContentContainer: {

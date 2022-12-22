@@ -397,6 +397,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       if (!kycRemainingSteps.activeMethod) {
         await store.UserStore.getCashierRelatedData()
       }
+      await store.CashierStore.getCashierData()
       await store.PaymentStore.getAddCashAmountSuggestions()
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
       setLoadingStatus(false)

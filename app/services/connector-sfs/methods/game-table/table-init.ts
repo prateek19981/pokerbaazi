@@ -200,6 +200,9 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   // Saving userList info in room
   this.setUserList(result.seats)
+  // Removing reserved player so that their avtar won't show in UI
+  // but need this info in our userList
+  result.seats = result.seats.filter(user => user.state !== 'reserved')
 
   return result
 }
@@ -411,7 +414,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
-  const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
+  const userInGame = !!currentUser[0] && currentUser[0]?.isPlaying && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
   const gameOptionRitChecked = this.parseBool(params.runItTwiceResponseData?.runItTwice)
   const gameOptionStraddleChecked = this.parseBool(params.straddleResponseData?.straddle)
 
@@ -452,7 +455,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     const userList = params.seatInfoRsponseData.seatResponseDataList
-    const user = userList.find(_user => _user.username === sfsLoginDetails.username)
+    const user = userList.find(_user => _user.userName === sfsLoginDetails.username)
 
     if (user) {
       if (user.caption === 'Sitout') { result.isSitOut = true }
@@ -639,11 +642,11 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     const availableExtraTime = getUserExtraTimer.call(this, params)
 
-    // const reJoinState = {
-    //   isAutoSitout,
-    //   fromInit: true,
-    //   timestamp: params.timestamp
-    // }
+    const reJoinState = {
+      isAutoSitout,
+      fromInit: true,
+      timestamp: params.timestamp
+    }
 
     extraTime.availableExtraTime = availableExtraTime
     extraTime.timestamp = null
@@ -724,7 +727,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     // Animation events
     this.fireAnimationEvent('table-init', gameState)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
-    isZoomGame && this.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
+
     if (showCards.userCards?.length) {
       this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
     }
@@ -784,13 +787,12 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show/Hide rejoin
-    // const showReJoin = isSitOut && userSeated
-    //
-    // if (showReJoin) {
-    //   this.fireAnimationEvent('table-rejoin-show', reJoinState)
-    // } else {
-    //   this.fireAnimationEvent('table-rejoin-hide', hideMessageState)
-    // }
+    const showReJoin = isSitOut && userSeated && !isZoomGame
+    if (showReJoin) {
+      this.fireAnimationEvent('table-rejoin-show', reJoinState)
+    } else {
+      this.fireAnimationEvent('table-rejoin-hide', hideMessageState)
+    }
 
     // Show/Hide post blinds
     if (userSeated && !userInGame && userSeats.seats.length > 2 && postBlinds.showPostBlindCheckbox) {

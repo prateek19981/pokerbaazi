@@ -234,7 +234,7 @@ const pokerTableMainActions = (self) => ({
     if (self.openTables[oldActiveTableIndex] !== self.activeTable) {
       return self.activeTable
     }
-    const newActiveTableIndex = (oldActiveTableIndex + 1) === self.openTables.length ? 0 : oldActiveTableIndex + 1
+    const newActiveTableIndex = (oldActiveTableIndex + 1) === self.openTables.length ? oldActiveTableIndex - 1 : oldActiveTableIndex + 1
     return self.openTables[newActiveTableIndex] ?? null
   },
 

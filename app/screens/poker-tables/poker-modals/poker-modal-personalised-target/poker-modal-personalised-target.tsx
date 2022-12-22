@@ -44,15 +44,17 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
   }
 
   const personalisedTargetRef = useRef(null)
+  const arrowButtonRef = useRef(() => null)
 
   const show = () => {
     personalisedTargetRef.current?.show()
   }
   const hide = () => {
+    ref?.current?.arrowButtonRef?.current()
     personalisedTargetRef.current?.hide()
   }
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({ show, hide, arrowButtonRef }))
 
   return (
     <SwipeModal

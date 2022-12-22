@@ -79,7 +79,7 @@ export const PersonalisedTargetExpiredTargetsList = () => {
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader containerStyle={styles.Header} title={'Expired Targets'} />
+      <ScreenHeader containerStyle={styles.Header} title={'Expired Missions'} />
       {isLoading ? (
         <LoadProgress visible={true} />
       ) : expiredTargets.length ? (

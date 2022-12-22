@@ -24,7 +24,8 @@ const ADVANCE_OPTIONS = {
 
 const NEW_SERVER_ADVANCE_OPTIONS = {
   FOLD: { key: 7, title: 'Fold', amount: 0, isSelected: false },
-  FOLD_ANY: { key: 10, title: 'F/C', amount: 0, isSelected: false },
+  FOLD_ANY: { key: 8, title: 'F/C', amount: 0, isSelected: false },
+  // FOLD_ANY:{ key: 10, title: 'F/C', amount: 0, isSelected: false },
   CHECK: { key: 3, title: 'Check', amount: 0, isSelected: false },
   CHECK_AND_FOLD: { key: 8, title: 'C/F', amount: 0, isSelected: false },
   CALL: { key: 4, title: 'Call', amount: 0, isSelected: false },
@@ -138,7 +139,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const hide = useRef(() => { start(false) }).current
 
   const reset = useCallback(() => {
-    const actionIds = table?.newGameEngine ? [-1, 10] : [-1, 2]
+    const actionIds = table?.newGameEngine ? [-1, 8] : [-1, 2]
     if (!(actionIds.includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
       setSelectedKey(-1)
     }

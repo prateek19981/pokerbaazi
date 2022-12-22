@@ -31,6 +31,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
 
   // Shared animated value
   const sharedAnimatedValue = useSharedValue(0)
+  const newSharedValue = useSharedValue(0)
 
   // Animated Styles
   const progressContainerStyle = useAnimatedStyle(() => {
@@ -50,22 +51,34 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
       opacity: sharedAnimatedValue.value
     }
   })
-
-  // Render modal
-  const renderModal = useRef(() => {
-    sharedComponents?.personalisedTarget?.current?.show()
-  }).current
-
-  const getData = async () => {
-    await store.UserStore.getPersonalisedTargetsTablePopupData(roomId)
-  }
+  const arrowTranslateStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateX: newSharedValue.value }],
+      zIndex: 100
+    }
+  })
+  // Start Animations
   const startAnimations = () => {
     animateTiming(sharedAnimatedValue, 1, { duration: 200 })
   }
-
+  const animateArrowButtonForward = useRef(() => {
+    animateTiming(newSharedValue, 188, { duration: 350 })
+  }).current
+  const animateArrowButtonBackward = useRef(() => {
+    animateTiming(newSharedValue, 0, { duration: 350 })
+  }).current
+  const getPopupData = async () => {
+    await store.UserStore.getPersonalisedTargetsTablePopupData(roomId)
+  }
+  // Render modal
+  const renderModal = () => {
+    animateArrowButtonForward()
+    sharedComponents?.personalisedTarget?.current?.show()
+    sharedComponents.personalisedTarget.current.arrowButtonRef.current = animateArrowButtonBackward
+  }
   useEffect(() => {
     if (table.isReady) {
-      getData()
+      getPopupData()
       startAnimations()
     }
   }, [showPersonalisedTargetTableCoinsPopup, personalisedTargetTablePopupData, table.isReady])
@@ -86,7 +99,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
                 <PersonalisedTargetsProgressBar isAnimated={true} showProgressIndicator={false} progressBackgroundColor={colors.palette.brown6C} progressPercentage={progressPercentage} />
               </CustomView>
             </Animated.View>
-            <Animated.View style={[styles.ArrowButton, arrowContainerStyle]}>
+            <Animated.View style={[styles.ArrowButton, arrowContainerStyle, arrowTranslateStyle]}>
               <CustomTouchableOpacity onPress={renderModal} style={styles.ArrowContainer}>
                 <CustomImage source={images['image_forward_arrow']} style={styles.ArrowIcon} resizeMode={'contain'}/>
               </CustomTouchableOpacity>

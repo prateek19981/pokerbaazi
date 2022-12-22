@@ -189,4 +189,4 @@ const getGameLoginLocationCheckParams = async (userSession): Promise<BaaziLocati
   }
 }
 
-export { getSignInParams, getSignUpParams, getCommonParams, getGameLoginParams, getGameLoginLocationCheckParams }
+export { getSignInParams, getSignUpParams, getCommonParams, getGameLoginParams, getGameLoginLocationCheckParams, getDeviceAdId }

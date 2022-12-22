@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { View } from 'react-native'
+import { FlatList, View } from 'react-native'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -15,8 +15,6 @@ import { FlashGameListCompact } from '../../flash'
 import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
-import { CustomFlashList } from '../../../custom-flash-list'
-import { CARD_HEIGHT } from '../cash-game-list-item/cash-game-list-item.styles'
 import { AofGameListItem } from '../../all-in-or-fold'
 
 export interface GameListProps {
@@ -57,12 +55,12 @@ const FooterComponent = () => (
 const Loader = () => (
   config.ENABLE_SHIMMER_PLACEHOLDER
     ? <CustomShimmerPlaceholder
-      count={7}
-      style={styles.ShimmerPlaceholder}
-      containerStyle={styles.ShimmerPlaceholderContainer}
-      incrementalDelay={0}
-      duration={1500}
-    />
+        count={7}
+        style={styles.ShimmerPlaceholder}
+        containerStyle={styles.ShimmerPlaceholderContainer}
+        incrementalDelay={0}
+        duration={1500}
+      />
     : <LoadProgress visible={true} />
 )
 
@@ -89,24 +87,24 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     )
   }, [])
 
+  const keyExtractor = (item, i) => `cash-item-${i}-${item.id}`
+
   return (
     <>
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <CustomFlashList
+          : <FlatList
               data={list}
               renderItem={renderItem}
-              isRefreshing={isRefreshing}
+              refreshing={isRefreshing}
               onRefresh={onRefresh}
-              keyExtractor={(item, _) => item.id}
+              keyExtractor={keyExtractor}
               ListEmptyComponent={EmptyComponent}
               ListHeaderComponent={HeaderComponent as any}
               ListFooterComponent={<FooterComponent/> as any}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
-              containerStyle={styles.Container}
-              estimatedItemSize={CARD_HEIGHT}
             />
       }
     </>

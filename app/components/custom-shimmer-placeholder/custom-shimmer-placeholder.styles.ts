@@ -5,4 +5,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 100,
     height: 100,
   } as ViewStyle,
+
+  ShimmerContainerView: {
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyEC
+  } as ViewStyle
 })

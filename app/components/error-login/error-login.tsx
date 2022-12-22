@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { SwipeModal } from '../swipe-modal'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
