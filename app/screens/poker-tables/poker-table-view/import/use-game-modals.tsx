@@ -109,7 +109,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {config.ENABLED_MODALS.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {config.ENABLED_MODALS.findingOpponents && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
-      {config.ENABLED_MODALS.zoomModalBuyIn && table.isZoom && <LobbyBuyinModal ref={modals.zoomBuyIn}/>}
+      {config.ENABLED_MODALS.zoomModalBuyIn && table.isZoom && <LobbyBuyinModal ref={modals.zoomBuyIn} keyboardVerticalOffset={-140}/>}
 
       {config.ENABLED_MODALS.userPostBlinds && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}

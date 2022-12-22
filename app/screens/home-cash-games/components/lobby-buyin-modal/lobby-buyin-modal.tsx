@@ -15,7 +15,7 @@ import { makeStyles } from './lobby-buyin-modal.styles'
 
 const LobbyBuyInModalComponent = memo(
   forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -101,7 +101,7 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9]/g, '')
+      value = value.replace(/[^0-9.]/g, '')
       value = value ? parseInt(value) : ''
       if (value !== '') {
         if (value > buyInData.maxBuyIn) {
@@ -196,7 +196,7 @@ const LobbyBuyInModalComponent = memo(
         loaderContainerStyle={styles.LoaderContainer}
         modalStyle={styles.Modal}
         avoidKeyboard={true}
-        keyboardVerticalOffset={-140}
+        keyboardVerticalOffset={keyboardVerticalOffset}
         enableSwipe={false}
         loaderRef={modalLoaderRef}
         loaderContainerRef={modalLoaderContainerRef}
@@ -300,7 +300,9 @@ const LobbyBuyInModalComponent = memo(
   }),
 )
 
-interface ZoomModalBuyInProps {}
+interface ZoomModalBuyInProps {
+  keyboardVerticalOffset:number
+}
 
 export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const zoomGameBuyIn = useRef(null)
@@ -523,6 +525,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
       handleBuyInData={handleBuyInData}
+      keyboardVerticalOffset={props.keyboardVerticalOffset}
     />
   )
 })
