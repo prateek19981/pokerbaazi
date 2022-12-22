@@ -33,7 +33,7 @@ export const PersonalisedTargetsProgressBar = (props: ProgressBarProps) => {
 
   useEffect(() => {
     if (isAnimated) {
-      animateTiming(animatedProgress, 80, { duration: ANIMATION_DURATION })
+      animateTiming(animatedProgress, progressPercentage, { duration: ANIMATION_DURATION })
     }
   }, [progressPercentage, isAnimated, animatedProgress])
 
