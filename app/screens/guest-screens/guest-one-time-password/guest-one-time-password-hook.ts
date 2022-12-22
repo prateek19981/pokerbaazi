@@ -17,7 +17,7 @@ import {
 } from '@utils'
 
 import { MfaHelper } from '../../../services/firebase-oauth/types/others/mfa-helper'
-import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../../services/account-api'
 
 export function useIsMounted() {
   const isMounted = useRef(false)
@@ -35,7 +35,7 @@ export function useIsMounted() {
  * returns sendOTP and signInWithOtp in case of flow type = SIGN_IN_OTP
  * otherwise it will return setCreds function
  **/
-export const useOauthHook = (flowType: FlowType): { sendOTP?, signInWithOTP?, signUpWithOTP?, handleSubmit?, update? } => {
+export const useOauthHook = (flowType: FlowType): { sendOTP?; signInWithOTP?; signUpWithOTP?; handleSubmit?; update? } => {
   const rootStore = useStores()
   const {
     signInCreds,
@@ -51,13 +51,13 @@ export const useOauthHook = (flowType: FlowType): { sendOTP?, signInWithOTP?, si
 
   switch (flowType) {
     case FlowType.SignInOtp:
-      return ({ sendOTP, signInWithOTP })
+      return { sendOTP, signInWithOTP }
     case FlowType.SignInCredential:
-      return ({ handleSubmit: signInCreds })
+      return { handleSubmit: signInCreds }
     case FlowType.SignUpOTP:
-      return ({ handleSubmit: signUpOtp })
+      return { handleSubmit: signUpOtp }
     case FlowType.ActivateLegacyUser:
-      return ({ sendOTP: sendOtpLegacyUser, handleSubmit: initLegacyUser, update: updateActivateLegacyUser })
+      return { sendOTP: sendOtpLegacyUser, handleSubmit: initLegacyUser, update: updateActivateLegacyUser }
     default:
       throw new Error(`Flow type: ${flowType} not supported`)
   }
@@ -96,11 +96,11 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
 
   const getCustomMfaPayload = (otp: string): MfaHelper => {
     return {
-      'mfa_code': otp,
-      'mfa_channels': {
-        'phno': {
-          'number': phoneNo,
-          'country_code': countryCode,
+      mfa_code: otp,
+      mfa_channels: {
+        phno: {
+          number: phoneNo,
+          country_code: countryCode,
         },
       },
     }
@@ -113,24 +113,24 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
       signUpParams['sign_up_code'] = inviteCode
     }
     const phoneDetails = {
-      "number": phoneNo,
-      "country_code": countryCode
+      number: phoneNo,
+      country_code: countryCode,
     }
     let method: any = () => {}
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
         case FlowType.SignInOtp:
           method = signInWithOTP.bind(this, {
-            'custom_mfa': getCustomMfaPayload(otp),
-            'otp_provider': 'custom',
-            'extras': await getSignInParams(),
+            custom_mfa: getCustomMfaPayload(otp),
+            otp_provider: 'custom',
+            extras: await getSignInParams(),
           })
           break
         case FlowType.SignInCredential:
-          method = handleSubmit.bind(this, { ...creds, 'custom_mfa': otp })
+          method = handleSubmit.bind(this, { ...creds, custom_mfa: otp })
           break
         case FlowType.SignUpOTP:
-          method = handleSubmit.bind(this, { ...creds, 'custom_mfa': getCustomMfaPayload(otp), 'extras': signUpParams, 'phno': phoneDetails })
+          method = handleSubmit.bind(this, { ...creds, custom_mfa: getCustomMfaPayload(otp), extras: signUpParams, phno: phoneDetails })
           break
         case FlowType.ActivateLegacyUser:
           method = update.bind(this, creds, userInfo, otp, await getSignInParams())
@@ -183,10 +183,10 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
           break
         case FlowType.ActivateLegacyUser:
           method = sendOTP.bind(this, {
-            'transaction_key': userInfo.transaction_key,
-            'nonce': userInfo.nonce,
-            'user_id': userInfo.user_id,
-            'phno': phoneNo,
+            transaction_key: userInfo.transaction_key,
+            nonce: userInfo.nonce,
+            user_id: userInfo.user_id,
+            phno: phoneNo,
           })
           break
       }

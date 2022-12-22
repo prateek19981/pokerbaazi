@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 const initialState = {
@@ -11,11 +11,12 @@ const initialState = {
   badgesEarnedByUser: [],
   userBadgeProgressInfo: [],
   userBadgeModalData: {},
-  isLoading: false
+  isLoading: false,
 }
 
 export const PokerSchoolBadgeModel = types
-  .model('PokerSchoolFeeds', {}).extend(withRootStore)
+  .model('PokerSchoolFeeds', {})
+  .extend(withRootStore)
   .volatile(() => ({
     currentStatus: [],
     individualStatus: [],
@@ -25,29 +26,29 @@ export const PokerSchoolBadgeModel = types
     badgesEarnedByUser: [],
     userBadgeProgressInfo: [],
     userBadgeModalData: {},
-    isLoading: false
+    isLoading: false,
   }))
-  .actions(self => ({
-
+  .actions((self) => ({
     getBadgeModalData(data, type) {
       if (type === 'View Badge') {
-        self.userBadgeModalData = self.badgesEarnedByUser.find((item) =>
-          item.badgeName === data.badgeName
-        )
+        self.userBadgeModalData = self.badgesEarnedByUser.find((item) => item.badgeName === data.badgeName)
       } else {
         self.userBadgeModalData = self.badgeAchieved[0]
       }
     },
   }))
-  .actions(self => ({
-
+  .actions((self) => ({
     fetchHeaderBadge: flow(function* (screenId: string) {
       try {
         const { msg } = yield Api.getPokerSchoolBadgeHeader()
         self.currentStatus = msg.currentStatus
         self.individualStatus = msg.individualStatus
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolBadgeHeaderFailed', sentryLogText: 'getPokerSchoolBadgeHeaderFailed' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getPokerSchoolBadgeHeaderFailed',
+          sentryLogText: 'getPokerSchoolBadgeHeaderFailed',
+        })
       }
     }),
 
@@ -68,13 +69,18 @@ export const PokerSchoolBadgeModel = types
         self.isLoading = false
       } catch (error) {
         self.isLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getPokerSchoolBadgeInfoFailed', sentryLogText: 'getPokerSchoolBadgeInfoFailed' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getPokerSchoolBadgeInfoFailed',
+          sentryLogText: 'getPokerSchoolBadgeInfoFailed',
+        })
       }
     }),
 
     getEarnedBadge() {
       self.badgeAchieved = self.rootStore.PokerSchoolStore.Courses.badgeAchieved.length
-        ? self.rootStore.PokerSchoolStore.Courses.badgeAchieved : self.rootStore.PokerSchoolStore.Quiz.badgeAchieved
+        ? self.rootStore.PokerSchoolStore.Courses.badgeAchieved
+        : self.rootStore.PokerSchoolStore.Quiz.badgeAchieved
       self.getBadgeModalData(self.badgeAchieved, null)
     },
 
@@ -83,9 +89,8 @@ export const PokerSchoolBadgeModel = types
     },
 
     clearBadgeData: () => {
-      Object.keys(initialState).forEach(key => {
+      Object.keys(initialState).forEach((key) => {
         self[key] = initialState[key]
       })
-    }
-
+    },
   }))

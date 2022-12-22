@@ -49,7 +49,7 @@ if (!Device.isRelease) {
   storesToBackup.push('DebuggerStore')
 }
 
-function migrateBetOptionLabel(betOptions:Array<number|string>) {
+function migrateBetOptionLabel(betOptions: Array<number | string>) {
   if (betOptions.length && typeof betOptions[0] === 'string') {
     return betOptions
   }
@@ -68,10 +68,10 @@ function migrateBetOptionLabel(betOptions:Array<number|string>) {
     200: '2Pot',
   }
 
-  return betOptions.map(option => data[option])
+  return betOptions.map((option) => data[option])
 }
 
-function migrateBetOptions(betOptions:Array<{isSelected:boolean, label:string, value:number}>) {
+function migrateBetOptions(betOptions: Array<{ isSelected: boolean; label: string; value: number }>) {
   if (betOptions.length && typeof betOptions[0].value !== 'number') {
     return betOptions
   }
@@ -91,22 +91,20 @@ function migrateBetOptions(betOptions:Array<{isSelected:boolean, label:string, v
     200: { numerator: 2, denominator: 1 },
   }
 
-  return betOptions.map(option => ({ ...option, value: data[option.value] }))
+  return betOptions.map((option) => ({ ...option, value: data[option.value] }))
 }
 
-function migrateSettingsOptions(settingOptions:Array<{isSelected?:boolean, title:string, desc?: string, values?: string[]}>) {
+function migrateSettingsOptions(settingOptions: Array<{ isSelected?: boolean; title: string; desc?: string; values?: string[] }>) {
   if (settingOptions.length !== initialListSwitchItems.length) {
     settingOptions.splice(5, 0, initialListSwitchItems[5])
   }
   return settingOptions
 }
 
-function migrateStackBBSettingsOptions(settingOptions:Array<{isSelected?:boolean, title:string, desc?: string, values?: string[]}>) {
+function migrateStackBBSettingsOptions(settingOptions: Array<{ isSelected?: boolean; title: string; desc?: string; values?: string[] }>) {
   if (settingOptions.length !== initialListSwitchItems.length || settingOptions[1]?.desc !== initialListSwitchItems[1]?.desc) {
-    if (settingOptions[1].isSelected)
-      initialListSwitchItems[1].values.push('Tourney')
-    if (settingOptions[2].isSelected)
-      initialListSwitchItems[1].values.push('CashGame')
+    if (settingOptions[1].isSelected) initialListSwitchItems[1].values.push('Tourney')
+    if (settingOptions[2].isSelected) initialListSwitchItems[1].values.push('CashGame')
 
     settingOptions.splice(1, 2, initialListSwitchItems[1])
   }
@@ -118,7 +116,7 @@ export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
     const env = createEnvironment()
-
+    console.log('afterenv')
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       if (dataFromStorage) {
@@ -133,10 +131,18 @@ export async function initStore() {
         }
       }
       if (dataFromStorage?.PokerTables?.pokerTableSettings) {
-        dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
-        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
-        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateSettingsOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions)
-        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateStackBBSettingsOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions)
+        dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(
+          dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels,
+        )
+        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(
+          dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions,
+        )
+        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateSettingsOptions(
+          dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions,
+        )
+        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions = migrateStackBBSettingsOptions(
+          dataFromStorage.PokerTables.pokerTableSettings.currentSettings.settingOptions,
+        )
       }
 
       if (dataFromStorage?.AppStaticConfigStore?.uatConfig?.uatEnabled) {
@@ -149,24 +155,25 @@ export async function initStore() {
         dataFromStorage.PokerTables = {
           pokerTableSettings: dataFromStorage?.PokerTables.pokerTableSettings,
           emojiUsed: dataFromStorage?.PokerTables.emojiUsed,
-          recentlyPlayedCashGames: dataFromStorage?.PokerTables.recentlyPlayedCashGames
+          recentlyPlayedCashGames: dataFromStorage?.PokerTables.recentlyPlayedCashGames,
         }
       }
-      rootStore = RootStoreModel.create(dataFromStorage, env)
+      console.log('initStore 1')
 
+      rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
       Sentry.log(`Initial root store error: ${e}`)
       rootStore = RootStoreModel.create({}, env)
     }
 
-    storesToBackup.forEach(store => {
+    storesToBackup.forEach((store) => {
       onSnapshot(rootStore[store], (snapshot: any) => {
         let save = snapshot
         if (store === 'PokerTables') {
           save = {
             pokerTableSettings: snapshot.pokerTableSettings,
             emojiUsed: snapshot.emojiUsed,
-            recentlyPlayedCashGames: snapshot.recentlyPlayedCashGames
+            recentlyPlayedCashGames: snapshot.recentlyPlayedCashGames,
           }
         }
         Storage.save(`${ROOT_STATE_STORAGE_KEY}.${store}`, save, false)

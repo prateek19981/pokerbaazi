@@ -1,2 +1,1 @@
-export * from './network/api'
-export * from './utils'
+export * from '@baazi-games/api-services'

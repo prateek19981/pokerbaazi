@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { FRIENDS_INITIAL_PAGE_NUM, FRIENDS_INVITED_LIMIT, TRANS_INITIAL_PAGE_NUM, TRANSACTION_LIMIT } from '@constants'
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { getDateDifference, getDateInUTC, TIME_HANDS } from '@utils'
 
@@ -95,7 +95,7 @@ export const ReferralModel = types
       }
     })
 
-    const fetchReferralTransaction = flow(function*(screenId: string, tranxPeriod?: string, pageNum?: number) {
+    const fetchReferralTransaction = flow(function* (screenId: string, tranxPeriod?: string, pageNum?: number) {
       const params = [
         { key: 'txn_period', value: tranxPeriod },
         { key: 'limit', value: TRANSACTION_LIMIT },
@@ -123,7 +123,7 @@ export const ReferralModel = types
 
     const filterFriendReferralList = (filterCriteria) => {
       if (filterCriteria === 'expired') {
-        self.referralList = self.referralList.filter(item => {
+        self.referralList = self.referralList.filter((item) => {
           const currentDate = getDateInUTC(new Date(), true)
           const _registrationDate = getDateInUTC(new Date(item.registrationDate))
           return getDateDifference(currentDate, _registrationDate, TIME_HANDS.DAYS) > 90
@@ -135,7 +135,7 @@ export const ReferralModel = types
       }
     }
 
-    const fetchReferralList = flow(function*(screenId: string, filterCriteria?: string, pageNum?: number) {
+    const fetchReferralList = flow(function* (screenId: string, filterCriteria?: string, pageNum?: number) {
       try {
         const params = []
         if (filterCriteria) {

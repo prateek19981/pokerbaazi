@@ -4,9 +4,8 @@ import { SNACKBAR_STATUS } from '@constants'
 import { formatNumber } from '@utils'
 import { Logger } from '@services'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export const WithdrawModel = types
   .model('WithDrawStore')
@@ -45,19 +44,28 @@ export const WithdrawModel = types
       fee: 0,
       feeApplicableAmount: 0,
       intAmount: 0,
-    }
+    },
   }))
-  .actions(self => ({
+  .actions((self) => ({
+    toggleShowCashierRafModal: (status: boolean) => {
+      self.showCashierRafModal = status
+    },
 
-    toggleShowCashierRafModal: (status: boolean) => { self.showCashierRafModal = status },
+    toggleKYCDialog: (status = false): void => {
+      self.isKYCDialogOpen = status
+    },
 
-    toggleKYCDialog: (status = false): void => { self.isKYCDialogOpen = status },
+    toggleTDSDialog: (status = false): void => {
+      self.isTDSDialogOpen = status
+    },
 
-    toggleTDSDialog: (status = false): void => { self.isTDSDialogOpen = status },
+    toggleTransferConfirmDialog: (status = false): void => {
+      self.isTransferConfirmDialogOpen = status
+    },
 
-    toggleTransferConfirmDialog: (status = false): void => { self.isTransferConfirmDialogOpen = status },
-
-    toggleWithdrawDoneStatus: (status = false): void => { self.withdrawDone = status },
+    toggleWithdrawDoneStatus: (status = false): void => {
+      self.withdrawDone = status
+    },
 
     toggleTransferSuccessModal: (status = false, clearAmount = false): void => {
       self.isAmountTransferred = status
@@ -82,11 +90,9 @@ export const WithdrawModel = types
       self.feePercentage = data.fee_percentage
       self.winBalance = data.win_balance
       self.tdsPercentage = data.tds_percent
-    }
-
+    },
   }))
-  .actions(self => ({
-
+  .actions((self) => ({
     getWithdrawLimits: flow(function* () {
       try {
         const result = yield Api.withdrawLimits()
@@ -105,11 +111,11 @@ export const WithdrawModel = types
     },
 
     /** account-api-invokes call for withdraw money */
-    withdrawMoney: flow(function* (screenId: string, otp:string, isCommission = false, isTransfer = false) {
+    withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false) {
       const payload = {
-        'amount': self.intAmount,
-        'type': isCommission ? 'commission' : 'cash',
-        'txn_type': isTransfer ? 'transfer' : 'withdraw',
+        amount: self.intAmount,
+        type: isCommission ? 'commission' : 'cash',
+        txn_type: isTransfer ? 'transfer' : 'withdraw',
       }
       if (!isTransfer) {
         payload['otp'] = otp
@@ -145,11 +151,7 @@ export const WithdrawModel = types
           })
         }
       } catch (error) {
-        if ([
-          ERROR_CODES.OTP_INCORRECT,
-          ERROR_CODES.OTP_EXPIRED,
-          ERROR_CODES.OTP_LIMIT_EXCEED
-        ].includes(error?.code)) {
+        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         } else {
           self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
@@ -166,9 +168,9 @@ export const WithdrawModel = types
      */
     postWithdrawAmount: flow(function* (screenId: string, isCommission = false, isTransfer = false) {
       const payload = {
-        'amount': self.intAmount,
-        'type': isCommission ? 'commission' : 'cash',
-        'txn_type': isTransfer ? 'transfer' : 'withdraw',
+        amount: self.intAmount,
+        type: isCommission ? 'commission' : 'cash',
+        txn_type: isTransfer ? 'transfer' : 'withdraw',
       }
       if (isTransfer && self.intAmount < 1) {
         self.rootStore.ToasterStore.showSnackbar({
@@ -205,6 +207,5 @@ export const WithdrawModel = types
           })
         }
       }
-    })
-
+    }),
   }))

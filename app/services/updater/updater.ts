@@ -4,7 +4,7 @@ import semverParse from 'semver/functions/parse'
 import { codePush, Device } from '@utils'
 
 import { Sentry } from '../sentry'
-import { Api } from '../account-api/network/api'
+import { Api } from '../account-api'
 
 import { Options, UpdaterInfo, UpdateTypes } from './types'
 import { UpdaterCodePush } from './update-code-push'
@@ -26,7 +26,7 @@ export class Updater {
    * then current update should be force or a hard update.
    * */
   private isForceHardByKey(currentVersion, historyResponse, key: 'force' | 'hard') {
-    const latestVersionByKey = historyResponse?.msg?.find(item => item.version.includes(key))?.version
+    const latestVersionByKey = historyResponse?.msg?.find((item) => item.version.includes(key))?.version
     return !!(
       latestVersionByKey &&
       semverParse(latestVersionByKey)?.version &&
@@ -92,7 +92,7 @@ export class Updater {
         this.driver = new UpdaterIpa(this.options, historyCurrent)
       }
 
-      if (!hasLatestVersion && (!this.driver || !await this.driver.checkForUpdate(remoteVersion))) {
+      if (!hasLatestVersion && (!this.driver || !(await this.driver.checkForUpdate(remoteVersion)))) {
         this.driver = null
         this.info = null
         return null
@@ -147,5 +147,4 @@ export class Updater {
   public get force() {
     return this.info && this.info && this.info.force
   }
-
 }

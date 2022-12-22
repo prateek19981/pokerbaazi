@@ -7,7 +7,7 @@ import { PokerSchoolFeedsModel } from './poker-school-feeds'
 import { PokerSchoolBadgeModel } from './poker-school-badge'
 
 import { withEnvironment } from '../extensions/with-environment'
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 const schoolRootStoreProps = {
@@ -23,7 +23,7 @@ const initialState = {
   appQuizProgress: {},
   appVideoProgress: {},
   courseProgress: {},
-  appLastSeenCoursesComponent: {}
+  appLastSeenCoursesComponent: {},
 }
 
 const schoolRootStoreVolatileProps = () => ({
@@ -31,22 +31,21 @@ const schoolRootStoreVolatileProps = () => ({
   appQuizProgress: {},
   appVideoProgress: {},
   courseProgress: {},
-  appLastSeenCoursesComponent: {}
+  appLastSeenCoursesComponent: {},
 })
 
 const schoolRootStoreActions = (self) => ({
-
   getSchoolUserProgress: (userProgress = []) => {
-    userProgress.forEach(progress => {
+    userProgress.forEach((progress) => {
       const { chapterProgress } = progress
-      chapterProgress.forEach(chapter => {
+      chapterProgress.forEach((chapter) => {
         const { quizProgress, videoProgress } = chapter
-        quizProgress.forEach(quiz => {
+        quizProgress.forEach((quiz) => {
           if (quiz.quizId) {
             self.appQuizProgress[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
           }
         })
-        videoProgress.forEach(video => {
+        videoProgress.forEach((video) => {
           if (video.videoId) {
             self.appVideoProgress[video.videoId] = { status: video.status, watchedTime: video.watchedTime ? video.watchedTime : null }
           }
@@ -75,10 +74,7 @@ const schoolRootStoreActions = (self) => ({
       self.Quiz.postUserQuizzesResponsesData()
       self.Courses.postUserVideoTimeElapsedData()
       const payload = {
-        bulkData: [
-          ...self.Quiz.postUserQuizzesResponses,
-          ...self.Courses.postVideoStatus
-        ]
+        bulkData: [...self.Quiz.postUserQuizzesResponses, ...self.Courses.postVideoStatus],
       }
       if (payload.bulkData.length) yield Api.postUserSchoolProgress(payload)
     } catch (error) {
@@ -87,11 +83,11 @@ const schoolRootStoreActions = (self) => ({
   }),
 
   getLastSeenCoursesComponent: (lastSeenCourses = []) => {
-    lastSeenCourses.forEach(course => {
+    lastSeenCourses.forEach((course) => {
       const { chapterProgress, courseId } = course
-      chapterProgress.forEach(chapter => {
+      chapterProgress.forEach((chapter) => {
         const { videoProgress } = chapter
-        videoProgress.forEach(video => {
+        videoProgress.forEach((video) => {
           self.appLastSeenCoursesComponent[courseId] = { videoId: video.videoId }
         })
       })
@@ -105,12 +101,16 @@ const schoolRootStoreActions = (self) => ({
       self.getLastSeenCoursesComponent(resp.msg.lastSeenCourses)
       self.Courses.getSchoolLastSeenCoursesVideo()
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'fetchLastSeenCoursesComponentFailed', sentryLogText: 'fetchLastSeenCoursesComponent' })
+      self.rootStore.showApiError({
+        error,
+        defaultError: 'fetchLastSeenCoursesComponentFailed',
+        sentryLogText: 'fetchLastSeenCoursesComponent',
+      })
     }
   }),
 
   clearUserProgressData: () => {
-    Object.keys(initialState).forEach(key => {
+    Object.keys(initialState).forEach((key) => {
       self[key] = initialState[key]
     })
   },
@@ -122,7 +122,7 @@ const schoolRootStoreActions = (self) => ({
     self.Home.clearHomeData()
     // self.Badge.clearBadgeData()
     self.clearUserProgressData()
-  }
+  },
 })
 
 export const PokerSchoolModel = types

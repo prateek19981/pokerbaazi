@@ -4,7 +4,7 @@ import { Sentry } from '@services'
 import { LeaderboardGameType, SNACKBAR_STATUS } from '@constants'
 import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, subtractFromDate, getMillis, TIME_HANDS } from '@utils'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
@@ -16,8 +16,7 @@ const LEADERBOARD_UPDATE_DELAY = 10 * 1000
 const LEADERBOARD_CACHE_AGE = LEADERBOARD_REFRESH_IN_MINUTES * 60 * 1000 + LEADERBOARD_UPDATE_DELAY
 const LATENCY_DELAY = 5 * 1000
 
-const leaderboardActions = self => ({
-
+const leaderboardActions = (self) => ({
   updateLeaderboardUsers: (data) => {
     self.leaderboardUserList = !self.isDummyList ? data.filter((tournament) => ![1, 2, 3].includes(tournament.rank)) : data
   },
@@ -33,12 +32,11 @@ const leaderboardActions = self => ({
   },
 
   getLeaderboardTypeDetails: (gameType, selectedPromotionIndex, groupId, isFinished) => {
-    const gameListData =
-      isFinished
-        ? self.finishedLeaderboards
-        : gameType === 'cash'
-          ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
-          : self.tournamentLeaderboardData
+    const gameListData = isFinished
+      ? self.finishedLeaderboards
+      : gameType === 'cash'
+        ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
+        : self.tournamentLeaderboardData
 
     const game = gameListData?.find((game) => game.id === groupId)
     if (game) {
@@ -69,7 +67,7 @@ const leaderboardActions = self => ({
           self.cashLeaderboardData = msg.leaderboardList
           self.totalCashPromotionWinnings = msg.totalCashPromotionWinnings
           self.leaderboardLastUpdated.cash = 0
-          msg.leaderboardList.forEach(promotion => {
+          msg.leaderboardList.forEach((promotion) => {
             promotion.leaderboardGroup.forEach((leaderboard) => {
               const lastUpdated = leaderboard.updatedLbDate ? getMillis(leaderboard.updatedLbDate) : 0
               if (lastUpdated > self.leaderboardLastUpdated.cash) {
@@ -172,14 +170,22 @@ const leaderboardActions = self => ({
       self.rootStore.showApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
     }
   }),
-  initialFilter: (gameType: string, promotionType:string, groupId:number, isAfterStartTime = false, isIntervalActive = false, isFinished = false) => {
+  initialFilter: (
+    gameType: string,
+    promotionType: string,
+    groupId: number,
+    isAfterStartTime = false,
+    isIntervalActive = false,
+    isFinished = false,
+  ) => {
     const leaderboardTypeDetails: any = self.getLeaderboardTypeDetails(gameType, promotionType, groupId, isFinished)
     const isLeaderboardActive = leaderboardTypeDetails?.isActive || isIntervalActive
     const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
 
-    const today = (gameType === 'tournament' && updatedLbDate)
-      ? formatDate(updatedLbDate, DATE_FORMAT.YYYY_MM_DD)
-      : formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
+    const today =
+      gameType === 'tournament' && updatedLbDate
+        ? formatDate(updatedLbDate, DATE_FORMAT.YYYY_MM_DD)
+        : formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
 
     let date = checkIsAfter(today, endDate) ? endDate : today
     const currentTime = formatDate(null, DATE_FORMAT.HH)
@@ -230,7 +236,13 @@ const leaderboardActions = self => ({
         return {}
     }
   },
-  fetchLeaderboardUserLists: flow(function* (gameType: string, selectedPromotionIndex:number, groupId:string, filter?: any, overrideParams?: any) {
+  fetchLeaderboardUserLists: flow(function* (
+    gameType: string,
+    selectedPromotionIndex: number,
+    groupId: string,
+    filter?: any,
+    overrideParams?: any,
+  ) {
     try {
       let params: any
 
@@ -281,7 +293,9 @@ const leaderboardActions = self => ({
 
       yield self.fetchLeaderboardData(gameType, hideError)
 
-      const cashPromotionIndex = self.cashLeaderboardData.findIndex((promotion) => promotion.leaderboardGroup.find((group) => group.id === groupId))
+      const cashPromotionIndex = self.cashLeaderboardData.findIndex((promotion) =>
+        promotion.leaderboardGroup.find((group) => group.id === groupId),
+      )
       const cashPromotion = self.cashLeaderboardData[cashPromotionIndex]
       if (!cashPromotion) {
         return
@@ -333,8 +347,8 @@ export const LeaderboardModel = types
     tableLeaderboards: {},
     leaderboardLastUpdated: {
       cash: 0,
-      tournament: 0
-    }
+      tournament: 0,
+    },
   }))
   .views((self) => ({
     get filteredCashLeaderBoard() {
@@ -343,6 +357,5 @@ export const LeaderboardModel = types
 
     get filteredFinishedLeaderBoard() {
       return self.finishedLeaderboardFilterDetails.filter(self.finishedLeaderboards)
-    }
-
+    },
   }))

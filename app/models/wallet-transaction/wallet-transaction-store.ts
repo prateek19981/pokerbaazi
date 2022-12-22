@@ -2,9 +2,8 @@ import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS, WALLET_TRANSACTION_CONSTANTS, TransactionsConfig } from '@constants'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const getTransformedData = (list = []) => {
   const dataList = []
@@ -24,7 +23,7 @@ const getTransformedData = (list = []) => {
       tdsDeducted: item.tds_deducted > 0 ? item.tds_deducted : 0,
       creditedAmount: item.credited_amount > 0 ? item.credited_amount : 0,
       ticketSource: item.ticket_source || '',
-      gatewayId: item.gateway_id
+      gatewayId: item.gateway_id,
     })
   })
   return dataList
@@ -41,8 +40,7 @@ export const WalletTransactionModel = types
     offset: {},
     totalPages: {},
   }))
-  .actions(self => ({
-
+  .actions((self) => ({
     toggleRevertStatus: (status: boolean) => {
       self.isRevertSuccessful = status
     },
@@ -52,7 +50,6 @@ export const WalletTransactionModel = types
     },
 
     updateTransactionData: (transactionType, transactionItems) => {
-
       if (self.offset[transactionType] === 0 || !self.transactions[transactionType]) {
         self.transactions[transactionType] = [...transactionItems]
       } else {
@@ -68,12 +65,10 @@ export const WalletTransactionModel = types
       self.transactions = {}
       self.offset = {}
       self.totalPages = {}
-    }
+    },
   }))
-  .actions(self => ({
-
+  .actions((self) => ({
     fetchTransactions: flow(function* (transactionType: string, offset = 0) {
-
       const transactionConfig = TransactionsConfig[transactionType]
 
       if (offset) {
@@ -96,7 +91,6 @@ export const WalletTransactionModel = types
         self.isWalletTransactionLoading = false
         self.updateTransactionData(transactionType, getTransformedData(data?.list || []))
         self.updateTotalPages(transactionType, data?.total_records || 0)
-
       } catch (error) {
         self.toggleRevertStatus(false)
         self.isWalletTransactionLoading = false
@@ -104,7 +98,7 @@ export const WalletTransactionModel = types
       }
     }),
   }))
-  .actions(self => ({
+  .actions((self) => ({
     revertTransaction: flow(function* (screenId: string, transactionType: string, transactionId: string, type: string, otp: number) {
       self.toggleRevertStatus(true)
       const payload = { txn_id: transactionId, otp, type: type || 'cash' }
@@ -133,5 +127,5 @@ export const WalletTransactionModel = types
           self.rootStore.showApiError({ error, defaultError: 'revertWalletTransactionFailed', sentryLogText: 'revertWalletTransaction' })
         }
       }
-    })
+    }),
   }))

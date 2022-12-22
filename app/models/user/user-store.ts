@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { GAME_ID, SNACKBAR_STATUS, ToasterPriority, TOURNEY_TYPE } from '@constants'
@@ -9,14 +9,24 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { DATE_FORMAT, formatDate, getQueryString } from '@utils'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
-const userActions = self => ({
-
+const userActions = (self) => ({
   updateUserDetail: (data) => {
-    const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus, userNameDetails, postSignupBonusCode, personalisedTargets } = data
+    const {
+      personalInformation,
+      addressProof,
+      panCard,
+      account,
+      supportedDocuments,
+      dailyLbWinnings,
+      lifetimeLbWinnings,
+      ftdBonus,
+      userNameDetails,
+      postSignupBonusCode,
+      personalisedTargets,
+    } = data
     if (personalInformation) {
       self.personalInformation = personalInformation
       if (personalInformation.username) {
@@ -83,8 +93,8 @@ const userActions = self => ({
     Object.keys(kycConfig).map((key) => {
       const config = kycConfig[key]
 
-      let isDependentDocVerified = true;
-      (config?.dependencyDoc || []).map((doc) => {
+      let isDependentDocVerified = true
+      ;(config?.dependencyDoc || []).map((doc) => {
         const { documentStatus } = self.kycInfo[doc]
         isDependentDocVerified = isDependentDocVerified && documentStatus === KycDocStatus.SUCCESS
         return true
@@ -146,7 +156,7 @@ const userActions = self => ({
   },
 
   clearUserData: () => {
-    Object.keys(userInitialData).forEach(key => {
+    Object.keys(userInitialData).forEach((key) => {
       self[key] = userInitialData[key]
     })
   },
@@ -154,7 +164,7 @@ const userActions = self => ({
   changeUserNameStatusDetails: () => {
     self.userNameDetails = {
       isChanged: true,
-      sessionCount: null
+      sessionCount: null,
     }
   },
 
@@ -235,15 +245,7 @@ const userActions = self => ({
       self.isLoadingKYCDetails = true
       const data = yield Api.getKycStatus()
       self.isLoadingKYCDetails = false
-      const {
-        kycRemainingStep,
-        activeMethod,
-        addressDocuments,
-        kycStepStatus,
-        docDetails,
-        invoidFail,
-        message,
-      } = data.msg
+      const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message } = data.msg
 
       self.kycRemainingSteps = {
         ...self.kycRemainingSteps,
@@ -258,7 +260,6 @@ const userActions = self => ({
       self.updateKycData(docDetails)
       self.updateKycSteps(docDetails, kycRemainingStep)
       return self.kycRemainingSteps
-
     } catch (error) {
       self.isLoadingKYCDetails = false
       self.kycStatus = false
@@ -340,7 +341,7 @@ const userActions = self => ({
         settings[SETTINGS_OPTIONS.muckHand].isSelected,
         settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
         avatarId,
-        usernameUpdated
+        usernameUpdated,
       ) // Need to send avatar as well as table setting request to set avatar at backend
       yield self.env.lobbyConnector.setUserAvatar(avatarId)
       self.isUpdatingProfileDetails = false
@@ -359,11 +360,12 @@ const userActions = self => ({
       if (payload.avatar_img) {
         self.rootStore.AuthStore.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
         self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
-        self.rootStore.AppStaticConfigStore.newGameServerEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
-          settings[SETTINGS_OPTIONS.muckHand].isSelected,
-          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-          avatarId,
-        ) // Need to send table setting request to set avatar at zoom server
+        self.rootStore.AppStaticConfigStore.newGameServerEnabled &&
+          self.env.sfsMainLobbyConnector?.setTableSettings(
+            settings[SETTINGS_OPTIONS.muckHand].isSelected,
+            settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+            avatarId,
+          ) // Need to send table setting request to set avatar at zoom server
       }
       return profileDetails
     } catch (error) {
@@ -502,10 +504,13 @@ const userActions = self => ({
     } catch (error) {
       switch (error.code) {
         case ERROR_CODES.BANNED_STATE: {
-          self.rootStore.ToasterStore.showSnackbar({
-            status: SNACKBAR_STATUS.ERROR,
-            error: error.message,
-          }, { translate: false, priority: ToasterPriority.HIGH })
+          self.rootStore.ToasterStore.showSnackbar(
+            {
+              status: SNACKBAR_STATUS.ERROR,
+              error: error.message,
+            },
+            { translate: false, priority: ToasterPriority.HIGH },
+          )
           return error
         }
       }
@@ -533,12 +538,15 @@ const userActions = self => ({
         return { error: apiError?.message }
       }
       if (data?.message) {
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.ERROR,
-          error: data?.message,
-        }, {
-          translate: false
-        })
+        self.rootStore.ToasterStore.showSnackbar(
+          {
+            status: SNACKBAR_STATUS.ERROR,
+            error: data?.message,
+          },
+          {
+            translate: false,
+          },
+        )
       }
       return { data, error: '' }
     } catch (apiError) {
@@ -552,31 +560,39 @@ const userActions = self => ({
     return getQueryString([
       { key: 'email', value: email },
       { key: 'fullname', value: `${firstName} ${lastName}`.trim() },
-      { key: 'mobile', value: mobile }
+      { key: 'mobile', value: mobile },
     ])
-  }
+  },
 })
 
-const coinEnquiryActions = self => ({
-
+const coinEnquiryActions = (self) => ({
   fetchCoinsEnquiryFiltersList: flow(function* () {
     try {
       const result = yield Api.getCoinsEnquiryFiltersList()
       const data = result?.msg || { stakes: [] }
       self.coinEnquiryBBList = data?.stakes || []
       return data
-    }
-    catch (error) {
+    } catch (error) {
       self.rootStore.showApiError({ error, defaultError: 'getCoinSummaryBBListFailed', sentryLogText: 'fetchCoinsEnquiryFiltersList' })
       return false
     }
   }),
 
   fetchUserCoins: flow(function* () {
-
     if (self.filtersUpdated || !self.coinsFetched) {
       try {
-        const { startDate, endDate, blindsFrom, blindsTo, gameTypeTexas, gameTypePlo4, gameTypePlo5, gameTypePlo6, gameFormatCashGame, gameFormatZoom } = self.coinEnquiryFiltersEdited
+        const {
+          startDate,
+          endDate,
+          blindsFrom,
+          blindsTo,
+          gameTypeTexas,
+          gameTypePlo4,
+          gameTypePlo5,
+          gameTypePlo6,
+          gameFormatCashGame,
+          gameFormatZoom,
+        } = self.coinEnquiryFiltersEdited
         self.coinsFetched = false
         self.isLoadingCoinsEnquiry = true
         const params: any = {
@@ -629,15 +645,13 @@ const coinEnquiryActions = self => ({
 
   clearFilters: () => {
     self.coinEnquiryFiltersEdited = { ...defaultFilterValues }
-  }
-
+  },
 })
 
-const personalisedTargetsActions = self => ({
-
+const personalisedTargetsActions = (self) => ({
   setTargetSeen: flow(function* () {
     const params: any = {
-      target_id: self.personalisedModalTargetIdToBeSeen
+      target_id: self.personalisedModalTargetIdToBeSeen,
     }
     try {
       const result = yield Api.putTargetSeen(params)
@@ -645,12 +659,11 @@ const personalisedTargetsActions = self => ({
       self.personalisedTargetModalData = {}
       self.personalisedModalTargetIdToBeSeen = 0
       return result?.msg
-    }
-    catch (error) {
+    } catch (error) {
       self.rootStore.showApiError({ error, defaultError: 'setTargetSeenFailed', sentryLogText: 'setTargetSeen' })
       return false
     }
-  })
+  }),
 })
 
 export const UserModel = types
@@ -662,7 +675,7 @@ export const UserModel = types
   .actions(coinEnquiryActions)
   .volatile(() => ({ ...userInitialData }))
   .views((self) => ({
-    get isUsernameChangeAllowed () {
+    get isUsernameChangeAllowed() {
       return !self.userNameDetails?.isChanged && self.userNameDetails?.sessionCount && self.userNameDetails?.sessionCount < 3
     },
     get filtersCount() {
@@ -671,7 +684,7 @@ export const UserModel = types
         gameType: 0,
         gameFormat: 0,
         date: 1,
-        total: 1
+        total: 1,
       }
 
       self.coinEnquiryFiltersEdited.blindsFrom && counts.blinds++
@@ -691,13 +704,12 @@ export const UserModel = types
       return counts
     },
 
-    get filtersUpdated () {
+    get filtersUpdated() {
       let areFiltersUnchanged = true
-      Object.keys(self.coinEnquiryFiltersEdited).forEach(filterKey => {
+      Object.keys(self.coinEnquiryFiltersEdited).forEach((filterKey) => {
         areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
       })
 
       return !areFiltersUnchanged
-    }
-
+    },
   }))

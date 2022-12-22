@@ -70,18 +70,18 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     if (!store) return
 
     const appState = appStateRef.current
-    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+    if (appState !== 'active' && nextAppState === 'active') {
+      // MAXIMIZE
 
       await store.setAppMinimized(false)
-
-    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') {
+      // MINIMIZE
 
       // await rootStore.AuthStore.reset()
       await store.setAppMinimized(true)
     }
 
     appStateRef.current = nextAppState
-
   }).current
 
   const appNotificationListener = useRef((remoteMessage) => {
@@ -93,6 +93,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const appInitialize = async () => {
+    console.log('fetch confiwg')
+
     await Storage.initStorage()
     store = rootStoreRef.current = await initStore()
 
@@ -118,10 +120,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initRemoteImages()
     initSounds()
     getCommonParams(true)
-    await Promise.all([
-      initFonts(),
-      initIcons(),
-    ])
+    await Promise.all([initFonts(), initIcons()])
 
     // Initialize firebase app
     await store.AuthStore.init()
@@ -144,7 +143,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     Logger.init()
 
     return true
-
   }
 
   const logout = async () => {
@@ -156,7 +154,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }
 
   const appCheckSession = async () => {
-
     const prevIsLoggedIn = isLoggedIn
     let isBiometricsEnabledForUser = false
     let isBiometricsEnabled = false
@@ -211,7 +208,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     }
 
     return true
-
   }
 
   const setSentryUserData = useCallback((isLoggedIn) => {
@@ -242,16 +238,15 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }
 
   const performInitialChecks = useRef(async () => {
-
     // Check if app is under maintenance
-    const appMaintenance = await starterRef.current.checkForMaintenance() || {}
+    const appMaintenance = (await starterRef.current.checkForMaintenance()) || {}
     if (!appMaintenance.enabled) {
       if (appMaintenance.networkError) {
         starterRef.current.disconnect()
       } else {
         starterRef.current.updateInitStatus('Checking for updates')
         // Check for app updates
-        const appUpdate = await starterRef.current.checkForUpdate() || {}
+        const appUpdate = (await starterRef.current.checkForUpdate()) || {}
         if (!appUpdate.enabled || appUpdate?.silentUpdate) {
           if (appUpdate.networkError) {
             starterRef.current.disconnect()
@@ -282,17 +277,14 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
         await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey.data, false)
       }
-
     })()
 
     return () => {
       CleverTap.removeNotificationClickedListener()
     }
-
   }, [])
 
   return useMemo(() => {
-
     // Before we show the app, we have to wait for our state to be ready.
     // In the meantime, don't render anything. This will be the background
     // color set in native by rootView's background color. You can replace
@@ -317,8 +309,13 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
                 <RootNavigator />
               </NavigationContainer>
-              <Toaster navigationRef={appNavRef}/>
-              <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+              <Toaster navigationRef={appNavRef} />
+              <AppStarter
+                ref={starterRef}
+                onRendered={performInitialChecks}
+                onUpdateLaterPress={startApp}
+                onRetryPress={performInitialChecks}
+              />
               <NetworkLogs />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
             </CustomSafeAreaAssets.SafeAreaProvider>
@@ -326,9 +323,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         </RootStoreProvider>
       </GestureHandlerRootView>
     )
-
   }, [canRenderApp])
-
 })
 
 export default App

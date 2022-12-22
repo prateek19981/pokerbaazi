@@ -4,7 +4,7 @@ import uniqBy from 'lodash/uniqBy'
 import { SNACKBAR_STATUS } from '@constants'
 import { formatHMSToSec, formatStringToHHMMSS, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 import { ChapterDetailsTabs, SchoolItemType, SchoolQuizVideoFinalStatus } from '../../constants/school.constants'
 
@@ -51,13 +51,13 @@ const initialState = {
   ratings: {
     individualRating: 0,
     globalRating: 0,
-    videoId: ''
+    videoId: '',
   },
   starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
   ratingSubmitting: false,
   userLastSeenCoursesVideo: {},
   userLastSeenCoursesVideoData: [],
-  badgeAchieved: []
+  badgeAchieved: [],
 }
 
 export const PokerSchoolCoursesModel = types
@@ -106,19 +106,19 @@ export const PokerSchoolCoursesModel = types
     ratings: {
       individualRating: 0,
       globalRating: 0,
-      videoId: ''
+      videoId: '',
     },
     starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
     ratingSubmitting: false,
     userLastSeenCoursesVideo: {},
     userLastSeenCoursesVideoData: [],
-    badgeAchieved: []
+    badgeAchieved: [],
   }))
-  .actions(self => ({
+  .actions((self) => ({
     getCoursesFilters(courses) {
       let tempFilters = []
       self.coursesFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
-      courses.forEach(course => {
+      courses.forEach((course) => {
         if (course?.type !== 'null') {
           tempFilters.push({ name: course.type.toLowerCase(), title: course.type, type: 'type' })
         }
@@ -132,7 +132,7 @@ export const PokerSchoolCoursesModel = types
         self.filteredCourses = self.courses
         return
       }
-      self.filteredCourses = self.courses.filter((course) => (course.type.toLowerCase() === filter))
+      self.filteredCourses = self.courses.filter((course) => course.type.toLowerCase() === filter)
     },
 
     getFilteredFreeLessons(filters = ['all']) {
@@ -141,8 +141,13 @@ export const PokerSchoolCoursesModel = types
         self.filteredFreeLessonsData = self.freeLessons
         return
       }
-      filters.forEach(filter => {
-        tempFilters = [...tempFilters, ...self.freeLessons.filter((freeLesson) => (freeLesson.gameType.toLowerCase() === filter || freeLesson.audience.toLowerCase() === filter))]
+      filters.forEach((filter) => {
+        tempFilters = [
+          ...tempFilters,
+          ...self.freeLessons.filter(
+            (freeLesson) => freeLesson.gameType.toLowerCase() === filter || freeLesson.audience.toLowerCase() === filter,
+          ),
+        ]
       })
       self.filteredFreeLessonsData = uniqBy(tempFilters, 'lessonId')
     },
@@ -150,9 +155,13 @@ export const PokerSchoolCoursesModel = types
     getFreeLessonsFilters(freeLessons) {
       self.freeLessonsFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       let tempFilters = []
-      freeLessons.forEach(freeLesson => {
+      freeLessons.forEach((freeLesson) => {
         if (freeLesson?.gameType !== 'null') {
-          tempFilters.push({ name: freeLesson.gameType.toLowerCase(), title: freeLesson.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : freeLesson.gameType, type: 'gameType' })
+          tempFilters.push({
+            name: freeLesson.gameType.toLowerCase(),
+            title: freeLesson.gameType.toLowerCase() === 'holdem' ? "Texas Hold 'em" : freeLesson.gameType,
+            type: 'gameType',
+          })
         }
         if (freeLesson?.audience !== 'null') {
           tempFilters.push({ name: freeLesson.audience.toLowerCase(), title: freeLesson.audience, type: 'audience' })
@@ -163,9 +172,7 @@ export const PokerSchoolCoursesModel = types
     },
 
     fetchVideoRating: flow(function* (screenId: string, videoId: string) {
-      const params = [
-        { key: 'videoId', value: videoId },
-      ]
+      const params = [{ key: 'videoId', value: videoId }]
       try {
         const { msg } = yield Api.getSchoolVideoRating(params)
         self.ratings = msg.ratingsData
@@ -187,25 +194,31 @@ export const PokerSchoolCoursesModel = types
             componentId: self.userLastSeenCoursesVideo[courseId].videoId,
             componentType: SchoolItemType.VIDEO,
             progressData: {
-              status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
-              watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime : null
-            }
+              status:
+                self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED
+                  ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status
+                  : SchoolQuizVideoFinalStatus.INCOMPLETED,
+              watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime
+                ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime
+                : null,
+            },
           })
         })
 
         const payload = {
-          LastSeenData: [
-            ...self.userLastSeenCoursesVideoData
-          ]
+          LastSeenData: [...self.userLastSeenCoursesVideoData],
         }
         if (payload.LastSeenData.length) yield Api.postLastSeenCourseComponent(payload)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'postUserLastSeenCoursesVideoBulkDataFailed', sentryLogText: 'postUserLastSeenCoursesVideoBulkData' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'postUserLastSeenCoursesVideoBulkDataFailed',
+          sentryLogText: 'postUserLastSeenCoursesVideoBulkData',
+        })
       }
     }),
-
   }))
-  .actions(self => ({
+  .actions((self) => ({
     getSchoolVideosStatus: () => {
       self.videoStatus = { ...self.rootStore.PokerSchoolStore.appVideoProgress, ...self.videoStatus }
     },
@@ -216,7 +229,11 @@ export const PokerSchoolCoursesModel = types
 
     setUserVideoWatchedDuration(videoId, watchedDuration) {
       self.videoStatus[videoId] = {
-        status: self.videoStatus[videoId]?.status ? self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : SchoolQuizVideoFinalStatus.INCOMPLETED : SchoolQuizVideoFinalStatus.INCOMPLETED,
+        status: self.videoStatus[videoId]?.status
+          ? self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED
+            ? SchoolQuizVideoFinalStatus.COMPLETED
+            : SchoolQuizVideoFinalStatus.INCOMPLETED
+          : SchoolQuizVideoFinalStatus.INCOMPLETED,
         watchedTime: watchedDuration,
       }
       self.videoStatus = { ...self.videoStatus }
@@ -225,14 +242,16 @@ export const PokerSchoolCoursesModel = types
     getVideoProgress: (videoId) => {
       if (self.videoStatus[videoId]) {
         if (self.videoStatus[videoId].status && self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED) return 100
-        const videoObj = self.activeList.find(listObj => listObj?.id === videoId)
-        return Math.round(formatHMSToSec(self.videoStatus[videoId].watchedTime) / formatHMSToSec(formatStringToHHMMSS(videoObj.duration)) * 100)
+        const videoObj = self.activeList.find((listObj) => listObj?.id === videoId)
+        return Math.round(
+          (formatHMSToSec(self.videoStatus[videoId].watchedTime) / formatHMSToSec(formatStringToHHMMSS(videoObj.duration))) * 100,
+        )
       }
       return 0
     },
 
     getUserWatchedDuration: (videoId) => {
-      const videoObj = self.activeList.find(listObj => listObj?.id === videoId)
+      const videoObj = self.activeList.find((listObj) => listObj?.id === videoId)
       if (self.videoStatus[videoId]?.watchedTime) {
         if (self.videoStatus[videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
           if (formatHMSToSec(self.videoStatus[videoId].watchedTime) < formatHMSToSec(formatStringToHHMMSS(videoObj.duration)) - 20) {
@@ -271,7 +290,7 @@ export const PokerSchoolCoursesModel = types
       if (!self.rootStore.PokerSchoolStore.courseProgress[courseId]) return 0
       const courseObj = self.learningCourses.find((course) => course.courseId === courseId)
       let completedCourseDuration = 0
-      self.learningCoursesChapterDetails[courseId].forEach(chapterObj => {
+      self.learningCoursesChapterDetails[courseId].forEach((chapterObj) => {
         if (self.videoStatus[chapterObj.id] && chapterObj.type === SchoolItemType.VIDEO) {
           if (self.videoStatus[chapterObj.id]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
             completedCourseDuration = completedCourseDuration + formatHMSToSec(formatStringToHHMMSS(chapterObj.duration))
@@ -280,7 +299,7 @@ export const PokerSchoolCoursesModel = types
           }
         }
       })
-      const courseProgress = Math.round(completedCourseDuration / courseObj.totalVideoDuration * 100)
+      const courseProgress = Math.round((completedCourseDuration / courseObj.totalVideoDuration) * 100)
       return courseProgress > 100 ? 100 : courseProgress
     },
 
@@ -300,14 +319,12 @@ export const PokerSchoolCoursesModel = types
       self.learningCoursesDetails = self.learningCoursesObj
     },
 
-    updateCurrentCourseId: (courseId:string) => {
+    updateCurrentCourseId: (courseId: string) => {
       self.currentCourseId = courseId
     },
 
     fetchCourseDetails: flow(function* (screenId: string, courseId: string) {
-      const params = [
-        { key: 'courseId', value: courseId },
-      ]
+      const params = [{ key: 'courseId', value: courseId }]
       try {
         const { msg } = yield Api.getSchoolCourseDetails(params)
         self.courseChapterDetails = msg.courseChapterDetails
@@ -320,14 +337,16 @@ export const PokerSchoolCoursesModel = types
     }),
 
     fetchCoursesChaptersDetails: flow(function* (screenId: string, courseId: string) {
-      const params = [
-        { key: 'courseId', value: courseId },
-      ]
+      const params = [{ key: 'courseId', value: courseId }]
       try {
         const { msg } = yield Api.getSchoolCoursesChaptersDetails(params)
         self.individualCourseDetail = msg.course
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolCoursesChaptersDetailsFailed', sentryLogText: 'getSchoolCoursesChaptersDetails' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'getSchoolCoursesChaptersDetailsFailed',
+          sentryLogText: 'getSchoolCoursesChaptersDetails',
+        })
       }
     }),
 
@@ -343,9 +362,7 @@ export const PokerSchoolCoursesModel = types
     }),
 
     fetchChapterDetails: flow(function* (screenId: string, chapterId: string) {
-      const params = [
-        { key: 'chapterId', value: chapterId },
-      ]
+      const params = [{ key: 'chapterId', value: chapterId }]
       try {
         self.videos = []
         self.quizzes = []
@@ -364,9 +381,9 @@ export const PokerSchoolCoursesModel = types
     getWatchedVideos: flow(function* () {
       const watchedVideoData = {}
       try {
-        self.rootStore.PokerSchoolStore.appProgress.userProgress.forEach(i => {
+        self.rootStore.PokerSchoolStore.appProgress.userProgress.forEach((i) => {
           watchedVideoData[i.chapterProgress[0].chapterId] = {
-            watchedVideoIds: i.chapterProgress[0].videoProgress.map(_ => _.videoId),
+            watchedVideoIds: i.chapterProgress[0].videoProgress.map((_) => _.videoId),
           }
         })
 
@@ -387,13 +404,11 @@ export const PokerSchoolCoursesModel = types
             break
           }
         }
-        const params = [
-          { key: 'chapterId', value: currentChapterId ?? self.individualCourseDetail.chapter[0].chapterId },
-        ]
+        const params = [{ key: 'chapterId', value: currentChapterId ?? self.individualCourseDetail.chapter[0].chapterId }]
         const { msg } = yield Api.getSchoolChapterDetails(params)
         self.chapterDetails = msg.chapterDetails
         self.quizType = 'chapter'
-        return msg.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
+        return msg.videos.filter((video) => !watchedVideoId.includes(video.videoId))[0]
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
@@ -406,9 +421,12 @@ export const PokerSchoolCoursesModel = types
           componentId: videoId,
           componentType: SchoolItemType.VIDEO,
           progressData: {
-            status: self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
-            watchedTime: self.videoStatus[videoId].watchedTime
-          }
+            status:
+              self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED
+                ? self.videoStatus[videoId].status
+                : SchoolQuizVideoFinalStatus.INCOMPLETED,
+            watchedTime: self.videoStatus[videoId].watchedTime,
+          },
         })
       })
     },
@@ -419,7 +437,10 @@ export const PokerSchoolCoursesModel = types
         self.badgeAchieved = []
         const { msg } = yield Api.postUserSchoolProgress(payload)
         self.videoStatus[payload.bulkData[0].componentId] = {
-          status: payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : self.videoStatus[payload.bulkData[0].componentId].status,
+          status:
+            payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED
+              ? SchoolQuizVideoFinalStatus.COMPLETED
+              : self.videoStatus[payload.bulkData[0].componentId].status,
           watchedTime: self.videoStatus[payload.bulkData[0].componentId].watchedTime,
         }
         self.videoStatus = { ...self.videoStatus }
@@ -432,7 +453,11 @@ export const PokerSchoolCoursesModel = types
         }
         self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
-        self.rootStore.showApiError({ error, defaultError: 'postUserSchoolVideoProgressFailed', sentryLogText: 'postUserSchoolVideoProgress' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'postUserSchoolVideoProgressFailed',
+          sentryLogText: 'postUserSchoolVideoProgress',
+        })
       }
     }),
 
@@ -442,7 +467,7 @@ export const PokerSchoolCoursesModel = types
     },
 
     getNextItemFromActiveList(currentItemId) {
-      const currentItemIndex = self.activeList.findIndex(item => item.id === currentItemId)
+      const currentItemIndex = self.activeList.findIndex((item) => item.id === currentItemId)
       if (currentItemIndex + 1 < self.activeList.length) {
         if (self.activeList[currentItemIndex + 1].chapterNumber) {
           self.nextItem = self.activeList[currentItemIndex + 2]
@@ -450,12 +475,18 @@ export const PokerSchoolCoursesModel = types
           self.nextItem = self.activeList[currentItemIndex + 1]
         }
       } else {
-        self.nextItem = self.activeList.find(item => (item?.type === SchoolItemType.VIDEO && self.videoStatus[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) || (item?.type === SchoolItemType.QUIZ && self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED)) ?? self.activeList[currentItemIndex]
+        self.nextItem =
+          self.activeList.find(
+            (item) =>
+              (item?.type === SchoolItemType.VIDEO && self.videoStatus[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) ||
+              (item?.type === SchoolItemType.QUIZ &&
+                self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED),
+          ) ?? self.activeList[currentItemIndex]
       }
     },
 
     getCurrentItemFromActiveList(currentItemId) {
-      const currentItem = self.activeList.find(item => item.id === currentItemId)
+      const currentItem = self.activeList.find((item) => item.id === currentItemId)
       if (currentItem.type === SchoolItemType.VIDEO) {
         self.currentItem = currentItem
       }
@@ -492,9 +523,12 @@ export const PokerSchoolCoursesModel = types
     },
 
     checkIfCourseCompleted(courseId, ScreenId) {
-      let videoCount = 0; let quizCount = 0; let completedVideoCount = 0; let completedQuizCount = 0
+      let videoCount = 0
+      let quizCount = 0
+      let completedVideoCount = 0
+      let completedQuizCount = 0
       if (ScreenId === 'PokerSchoolLearning') {
-        self.learningCoursesChapterDetails[courseId].forEach(chapterObj => {
+        self.learningCoursesChapterDetails[courseId].forEach((chapterObj) => {
           if (chapterObj.type === SchoolItemType.VIDEO) videoCount = videoCount + 1
           if (chapterObj.type === SchoolItemType.QUIZ) quizCount = quizCount + 1
           if (self.videoStatus[chapterObj.id] && chapterObj.type === SchoolItemType.VIDEO) {
@@ -508,10 +542,13 @@ export const PokerSchoolCoursesModel = types
           }
         })
         if (videoCount === completedVideoCount && quizCount === completedQuizCount) {
-          trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_COMPLETED, self.rootStore.AuthStore, { completedCourseId: self.learningCoursesObj[courseId].courseId, completedCourseName: self.learningCoursesObj[courseId].name })
+          trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_COMPLETED, self.rootStore.AuthStore, {
+            completedCourseId: self.learningCoursesObj[courseId].courseId,
+            completedCourseName: self.learningCoursesObj[courseId].name,
+          })
         }
       } else if (ScreenId === 'PokerSchoolChapter' || ScreenId === 'PokerSchoolIndividualCourse') {
-        self.courseChapterDetails.forEach(course => {
+        self.courseChapterDetails.forEach((course) => {
           if (course.type === SchoolItemType.VIDEO) videoCount = videoCount + 1
           if (course.type === SchoolItemType.QUIZ) quizCount = quizCount + 1
           if (self.videoStatus[course.id] && course.type === SchoolItemType.VIDEO) {
@@ -525,13 +562,16 @@ export const PokerSchoolCoursesModel = types
           }
         })
         if (videoCount === completedVideoCount && quizCount === completedQuizCount) {
-          trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_COMPLETED, self.rootStore.AuthStore, { completedCourseId: self.courseDetails.courseId, completedCourseName: self.courseDetails.name })
+          trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_COMPLETED, self.rootStore.AuthStore, {
+            completedCourseId: self.courseDetails.courseId,
+            completedCourseName: self.courseDetails.name,
+          })
         }
       }
     },
 
     clearVideosData() {
-      Object.keys(initialState).forEach(key => {
+      Object.keys(initialState).forEach((key) => {
         self[key] = initialState[key]
       })
     },
@@ -540,7 +580,7 @@ export const PokerSchoolCoursesModel = types
       self.ratings = {
         individualRating: 0,
         globalRating: 0,
-        videoId: ''
+        videoId: '',
       }
       self.starRating = { 1: false, 2: false, 3: false, 4: false, 5: false }
     },
@@ -560,7 +600,7 @@ export const PokerSchoolCoursesModel = types
       self.chapterTabs = []
       self.courseChapterDetails = []
       self.courseDetails = { courseId: null, name: '' }
-      self["individualCourseDetail"] = initialState["individualCourseDetail"]
+      self['individualCourseDetail'] = initialState['individualCourseDetail']
     },
 
     resetCourseFilters: () => {
@@ -573,5 +613,5 @@ export const PokerSchoolCoursesModel = types
 
     resetCurrentCourseId: () => {
       self.currentCourseId = ''
-    }
+    },
   }))

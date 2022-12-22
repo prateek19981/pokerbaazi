@@ -2,17 +2,17 @@ import { types, flow } from 'mobx-state-tree'
 
 import { Sentry } from '@services'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 
 const specialSeriesConfig = {
   '1': {
     key: 'APP_SPECIAL_SERIES',
-    prefix: 'SpecialSeries'
+    prefix: 'SpecialSeries',
   },
   '2': {
     key: 'APP_IMPS_SERIES',
-    prefix: 'ImpsSeries'
-  }
+    prefix: 'ImpsSeries',
+  },
 }
 
 export const PokerSpecialSeriesModel = types
@@ -20,9 +20,9 @@ export const PokerSpecialSeriesModel = types
   .volatile(() => ({
     tabsInfo: null,
     isLoading: true,
-    seriesId: null
+    seriesId: null,
   }))
-  .views(self => ({
+  .views((self) => ({
     get seriesKey() {
       return self.seriesId ? specialSeriesConfig[self.seriesId]?.key : ''
     },
@@ -34,16 +34,15 @@ export const PokerSpecialSeriesModel = types
     },
     get isIMPS() {
       return self.seriesId === '2'
-    }
-
+    },
   }))
-  .actions(self => ({
-    setLoading: loading => {
+  .actions((self) => ({
+    setLoading: (loading) => {
       self.isLoading = loading
     },
   }))
-  .actions(self => ({
-    fetchSpecialSeries: flow(function*(specialSeriesId: string|number) {
+  .actions((self) => ({
+    fetchSpecialSeries: flow(function* (specialSeriesId: string | number) {
       const apiConfigKey = specialSeriesConfig[specialSeriesId].key
       try {
         const resp = yield Api.getAppSpecialSeries(apiConfigKey)

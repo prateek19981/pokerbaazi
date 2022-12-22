@@ -3,7 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../services/account-api'
 
 export const RedeemGiftCardModel = types
   .model('RedeemGiftCard')
@@ -13,10 +13,9 @@ export const RedeemGiftCardModel = types
     isCodeVerified: false,
     verifyCodeErrorMsg: '',
     redeemedGiftCard: null,
-    redeemCardErrorMsg: ''
+    redeemCardErrorMsg: '',
   }))
   .actions((self) => {
-
     const verifyGiftCardCode = (code) => {
       const VERIFY_CODE_REGEX = /^VR[a-zA-Z0-9_]{8}$/
       if (VERIFY_CODE_REGEX.test(code)) {
@@ -32,7 +31,7 @@ export const RedeemGiftCardModel = types
       }
     }
 
-    const redeemGiftCard = flow(function*(screenId, code) {
+    const redeemGiftCard = flow(function* (screenId, code) {
       self.isLoading = true
       if (self.redeemCardErrorMsg) {
         self.redeemCardErrorMsg = ''
@@ -48,7 +47,7 @@ export const RedeemGiftCardModel = types
         self.isCodeVerified = false
         const dynamicValues = {}
         if (error.code === ERROR_CODES.USER_FROM_BANNED_STATE) {
-          dynamicValues["STATE_NAME"] = error.message
+          dynamicValues['STATE_NAME'] = error.message
         }
         self.rootStore.showApiError({ error, dynamicValues, defaultError: 'postRedeemGiftCardFailed', sentryLogText: 'redeemGiftCard' })
       }
@@ -63,5 +62,4 @@ export const RedeemGiftCardModel = types
     }
 
     return { verifyGiftCardCode, redeemGiftCard, reset }
-
   })

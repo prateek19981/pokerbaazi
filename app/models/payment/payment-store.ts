@@ -4,9 +4,8 @@ import { sortBy } from 'lodash'
 import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const defaultPaymentStatusInfo = {
   amount: '',
@@ -28,8 +27,7 @@ const defaultPaymentStatusInfo = {
   fppBonus: 0,
 }
 
-const updateDataActions = self => ({
-
+const updateDataActions = (self) => ({
   setGatewayLoadingStatus: (isPaymentGatewayLoading: boolean) => {
     if (self.isPaymentGatewayLoading !== isPaymentGatewayLoading) {
       self.isPaymentGatewayLoading = isPaymentGatewayLoading
@@ -113,16 +111,15 @@ const updateDataActions = self => ({
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
   },
-
 })
 
 const paymentActions = (self) => ({
   getAddCashPayloads: () => {
     const paymentMethodPayloads = {
-      'amount': self.amount,
-      'code': self.appliedDepositCode,
-      'gateway_code': self.selectedPaymentMode,
-      'payment_method': self.selectedPaymentMethod,
+      amount: self.amount,
+      code: self.appliedDepositCode,
+      gateway_code: self.selectedPaymentMode,
+      payment_method: self.selectedPaymentMethod,
     }
     switch (self.selectedPaymentMethod) {
       case 'card': {
@@ -151,11 +148,11 @@ const paymentActions = (self) => ({
 
   depositCash: flow(function* () {
     try {
-      let payload:any
+      let payload: any
       if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         payload = self.getAddCashPayloads()
       } else {
-        payload = { 'amount': self.amount, 'code': self.appliedDepositCode, 'gateway_code': self.selectedPaymentMode }
+        payload = { amount: self.amount, code: self.appliedDepositCode, gateway_code: self.selectedPaymentMode }
         if (self.selectedPaymentMethod === PaymentMethods.UPI) {
           payload['vpa'] = self.newUPI
         }
@@ -234,7 +231,7 @@ const paymentActions = (self) => ({
         self.rootStore.ToasterStore.showDialog({
           status: DIALOG_STATE.FAILURE,
           message: 'accountApi.sameTicket',
-          dynamicValues: { message: { 'SAME_TICKET_MESSAGE': `${error.message}` } }
+          dynamicValues: { message: { SAME_TICKET_MESSAGE: `${error.message}` } },
         })
         return false
       }
@@ -274,7 +271,7 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getWithdrawPaymentStatus: flow(function* (txnId :string) {
+  getWithdrawPaymentStatus: flow(function* (txnId: string) {
     try {
       const payload = { txn_id: txnId, type: 'withdraw' }
       const result = yield Api.getPaymentStatus(payload)
@@ -308,11 +305,10 @@ const paymentActions = (self) => ({
       self.rootStore.showApiError({ error, defaultError: 'deleteCardFailed', sentryLogText: 'deleteCard' })
       return false
     }
-  })
+  }),
 })
 
 const cardActions = (self) => ({
-
   updateCardList: (cardList) => {
     self.cardList = cardList
   },
@@ -332,10 +328,9 @@ const cardActions = (self) => ({
   addNewCard: (card) => {
     self.cardList = [...self.cardList, card]
   },
-
 })
 
-const upiActions = self => ({
+const upiActions = (self) => ({
   updateUPIList: (upiList) => {
     self.UpiList = upiList
   },
@@ -346,10 +341,10 @@ const upiActions = self => ({
 
   clearUpiSearch: () => {
     self.searchedUpiText = ''
-  }
+  },
 })
 
-const walletActions = self => ({
+const walletActions = (self) => ({
   updateWalletList: (walletsList) => {
     self.walletsList = walletsList
   },
@@ -358,14 +353,13 @@ const walletActions = self => ({
   },
   clearWalletSearch: () => {
     self.searchedWalletText = ''
-  }
+  },
 })
 
-const bankActions = self => ({
-
+const bankActions = (self) => ({
   updateBankList: (bankList) => {
     self.lastBankUpdatedTimeStamp = +new Date()
-    bankList = sortBy(bankList, (bank) => (bank.label))
+    bankList = sortBy(bankList, (bank) => bank.label)
     self.bankList = bankList
   },
   updateLastUsed: (lastUsed) => {
@@ -376,10 +370,10 @@ const bankActions = self => ({
   },
   clearBankSearch: () => {
     self.searchedBankText = ''
-  }
+  },
 })
 
-const views = self => ({
+const views = (self) => ({
   get searchedUpiList() {
     if (self.searchedText) {
       return self.UpiList.filter((upi) => {
@@ -409,7 +403,7 @@ const views = self => ({
     } else {
       return self.bankList
     }
-  }
+  },
 })
 export const PaymentModel = types
   .model('PaymentStore')
@@ -445,7 +439,7 @@ export const PaymentModel = types
       id: '',
       orderId: '',
       clientAuthToken: '',
-      clientTokenExpiry: 0
+      clientTokenExpiry: 0,
     },
     newCard: {
       cardNo: '',
@@ -462,5 +456,5 @@ export const PaymentModel = types
     bankList: [],
     lastUsed: null,
     searchedBankText: '',
-    lastBankUpdatedTimeStamp: 0
+    lastBankUpdatedTimeStamp: 0,
   }))
