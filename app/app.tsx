@@ -13,21 +13,20 @@ import { AppStarter, NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
   AndroidUtils,
-  appTrackingTransparency,
-  Biometrics,
-  BIOMETRICS_RESPONSE,
-  BIOMETRICS_STATUS,
   Device,
-  getCommonParams,
   getPackVersion,
-  handleNotification,
-  handleNotificationClicked,
+  getCommonParams,
   initRemoteImages,
   initSounds,
-  pushNotificationPermission,
   setRootNavigation,
   Storage,
   useBackButtonHandler,
+  Biometrics,
+  BIOMETRICS_RESPONSE,
+  BIOMETRICS_STATUS,
+  handleNotification,
+  handleNotificationClicked,
+  pushNotificationPermission,
 } from '@utils'
 import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, Sign3, startNetworkLogging } from '@services'
 import { translate } from '@translate'
@@ -131,7 +130,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
     addNotificationListener(appNotificationListener)
-    appTrackingTransparency()
     pushNotificationPermission()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 

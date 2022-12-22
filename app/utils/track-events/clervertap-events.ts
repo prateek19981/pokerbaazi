@@ -1,5 +1,5 @@
 import { CleverTap } from '../../services/clevertap'
-import { getCommonParams } from '../oauth-params'
+import { getCommonParams, getDeviceAdId } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { setFireBaseUserProperty, trackCustomEventFirebase } from './firebase-events'
@@ -39,6 +39,7 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
 }
 
 export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string, method?: string) => {
+  const advertisingId = await getDeviceAdId()
   const onBoardData: any = {
     Identity: userId,
     Name: username,
@@ -46,7 +47,8 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
     Phone: user?.phoneNumber || '',
     signUpCode: signUpCode || '',
     medium: 'App',
-    source: method || ''
+    source: method || '',
+    deviceAdId: advertisingId
   }
 
   CleverTap.onUserLogin(onBoardData)
