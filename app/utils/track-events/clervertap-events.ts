@@ -51,8 +51,6 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
     deviceAdId: advertisingId
   }
 
-  console.log("onBoardData", onBoardData)
-
   CleverTap.onUserLogin(onBoardData)
 
   const eventProps: any = {
