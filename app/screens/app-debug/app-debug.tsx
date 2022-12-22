@@ -24,7 +24,7 @@ export const AppDebug = observer(() => {
   const [imageChanged, setImageChanged] = useState(false)
   const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, riveAnimations, showAllInTriangle } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
 
@@ -184,12 +184,6 @@ export const AppDebug = observer(() => {
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>MMKV Storage</CustomText>
           <Switch style={styles.MenuItemSwitch} value={mmkvEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleRiveAnimations}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Rive Animations</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={riveAnimations} disabled={true} />
         </CustomTouchableOpacity>
 
         <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleShowAllInTriangle}>

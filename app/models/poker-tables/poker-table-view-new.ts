@@ -456,6 +456,7 @@ const pokerTableModelHooks = (self) => ({
       self.roomId = roomId
       tableGameState.setState({ userInGame: false, userSeated: false })
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
+      self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
       self.autoExitTable()
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
       const playerHide = { timestamp: null, seatId: 0 }

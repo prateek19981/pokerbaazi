@@ -35,6 +35,10 @@ const personalisedTargetActions = (self) => ({
     self.targetDetails = null
   },
 
+  setShowTableCoinsModal: (value: boolean) => {
+    self.showTableCoinsModal = value
+  },
+
   setIsFilterModalVisible: (value: boolean) => {
     if (self.isFilterModalVisible !== value) {
       self.isFilterModalVisible = value
@@ -239,6 +243,7 @@ export const PersonalisedTargetModel = types
     totalRecentClaims: 0,
     recentClaimsOffset: 0,
     isFilterModalVisible: false,
+    showTableCoinsModal: false,
   }))
   .views((self) => ({
     get filtersUpdated() {

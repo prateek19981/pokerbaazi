@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.546+staging-test.hard",
+  "version": "2.2.551+staging-prod.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.17",
   "scripts": {
@@ -133,7 +133,6 @@
     "react-native-webview": "11.26.0",
     "react-native-youtube-iframe": "2.2.2",
     "react-native-zip-archive": "6.0.9",
-    "rive-react-native": "3.0.41",
     "rn-update-apk": "5.0.0",
     "semver": "7.3.8",
     "sfs2x-api": "1.7.19",

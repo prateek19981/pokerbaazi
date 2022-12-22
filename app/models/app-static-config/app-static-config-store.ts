@@ -299,7 +299,6 @@ export const AppStaticConfigModel = types
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     newBlocksEnabled: types.optional(types.boolean, true),
-    riveAnimations: types.optional(types.boolean, false),
     showAllInTriangle: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
     drawerStatus: types.optional(types.string, 'closed'),
@@ -393,9 +392,6 @@ export const AppStaticConfigModel = types
     },
     toggleNewBlocksEnabled: () => {
       self.newBlocksEnabled = !self.newBlocksEnabled
-    },
-    toggleRiveAnimations: () => {
-      self.riveAnimations = !self.riveAnimations
     },
     toggleOptionsOpen: () => {
       self.optionsOpen = !self.optionsOpen
