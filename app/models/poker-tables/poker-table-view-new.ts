@@ -820,7 +820,6 @@ const pokerTableEventActions = (self) => ({
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
 
       if (self.sitOutAmount === 0 || self.userKickedOut) {
-        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
         const zoomBuyIn = {
           smallBlind: zoomLobbyProperties.smallBlind,
           bigBlind: zoomLobbyProperties.bigBlind,
@@ -830,7 +829,8 @@ const pokerTableEventActions = (self) => ({
           roomName: zoomLobbyProperties.lobbyName,
           serverAddress: zoomLobbyProperties.lobbyAddress,
           sitOutRefId: self.userKickedOut ? null : self.sitOutRefId,
-          prevUniquePlayerId: self.uniquePlayerId
+          prevUniquePlayerId: self.uniquePlayerId,
+          lobbyId: self.lobbyId
         }
         self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
       } else {
