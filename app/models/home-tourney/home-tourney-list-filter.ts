@@ -6,7 +6,7 @@ export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
 const buyInLow = { min: 0, max: 100 }
 const buyInMid = { min: 100, max: 1000 }
-const buyInHigh = { min: 1000, max: 10000 }
+const buyInHigh = { min: 1000 }
 
 export enum SortByEnum {
   TIME_ASCENDING = 'Time: Ascending',
