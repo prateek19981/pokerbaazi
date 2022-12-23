@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { CheckBox, CustomReanimatedText, CustomText, Tooltip } from '@components'
 import { StyleSheet, View } from 'react-native'
 import { makeStyles } from './filter-buttons-new.styles'
@@ -9,6 +9,7 @@ import { buyInFilterValues } from '../../screens/home-tourney-filter-modal/home-
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
+import { observer } from 'mobx-react-lite'
 
 const ReAnimatedIcon = Animated.createAnimatedComponent(Icon)
 interface FilterData {
@@ -28,14 +29,14 @@ const customProps = {
 
 const ANIMATION_DURATION = 350
 
-export const AnimatedDropdownButton: React.FunctionComponent<AnimatedDropdownButtonProps> = (props) => {
+export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { index, displayTitle, dropDownData } = props
   const store = useStores()
   const filter = store.HomeTourneysListStore.filterDetails
   const [form, setForm] = useState<any>(cloneDeep(filter))
-  const totalFilters = store.HomeTourneysListStore.filterDetails.numberOfFilters
+  const totalFilters = store.HomeTourneysListStore.filterDetails.buyInCounter
   const buyInFiltered = store.HomeTourneysListStore.filterDetails.isBuyInFilterEnabled
   const animatedValue = useSharedValue(buyInFiltered ? 1 : 0)
 
@@ -47,31 +48,26 @@ export const AnimatedDropdownButton: React.FunctionComponent<AnimatedDropdownBut
   }
 
   useEffect(() => {
-    store.HomeTourneysListStore.filterDetails.applyFilter(form)
-  }, [form])
+    setForm(cloneDeep(filter))
+    animateTiming(animatedValue, 1, { duration: ANIMATION_DURATION })
+  }, [totalFilters])
 
   useEffect(() => {
     if (totalFilters === 0) {
-      store.HomeTourneysListStore.filterDetails.resetFilter()
+      setForm(cloneDeep(filter))
+      animateTiming(animatedValue, 0, { duration: ANIMATION_DURATION })
     }
   }, [totalFilters])
 
-  const updateValue = (value, key) => {
-    setForm(prevForm => {
-      if (getNumSelectedFilters(buyInFilterValues, { ...prevForm, [key]: value }) > 0) {
-        animateTiming(animatedValue, 1, { duration: ANIMATION_DURATION })
-        trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore,
-          {
-            filterName: 'buyIn',
-            filterValue: key,
-          }
-        )
-      } else {
-        animateTiming(animatedValue, 0, { duration: ANIMATION_DURATION })
+  const onPressApplyFilter = useCallback ((value, key) => {
+    trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore,
+      {
+        filterName: 'buyIn',
+        filterValue: key,
       }
-      return { ...prevForm, [key]: value }
-    })
-  }
+    )
+    store.HomeTourneysListStore.filterDetails.applyFilter({ [key]: value })
+  }, [])
 
   const titleColorStyle = useAnimatedStyle(() => {
     const color = interpolateColor(animatedValue.value, [0, 1], [colors.filterInactiveTextColor, colors.filterActiveTextColor])
@@ -102,7 +98,7 @@ export const AnimatedDropdownButton: React.FunctionComponent<AnimatedDropdownBut
                   checked={isSelected}
                   containerStyle={styles.CheckBoxContainerStyle}
                   title={title}
-                  onPress={() => updateValue(!isSelected, key)}
+                  onPress={() => onPressApplyFilter(!isSelected, key)}
                   textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
                 />
         </View>
@@ -133,4 +129,4 @@ export const AnimatedDropdownButton: React.FunctionComponent<AnimatedDropdownBut
         </View>
       </Tooltip>
   )
-}
+})
