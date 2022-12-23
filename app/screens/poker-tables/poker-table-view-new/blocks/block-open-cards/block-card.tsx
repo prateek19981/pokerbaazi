@@ -184,42 +184,27 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     const translateY = _emergence * positionY.value * (isReset ? scale : 1)
     const opacity = interpolate(_emergence, [0.5, 1], [0, 1], Extrapolate.CLAMP) * visibilityProgress.value
 
-    if (visibilityType.value === undefined || isReset) {
-      visibilityAdditionalAnimation = []
-    } else {
-      const rotationAngle = /^(top|right)/.test(visibilityType.value) ? 90 : -90
-      const translationPercent = /^(top|left)/.test(visibilityType.value) ? -1 / 2 : 1 / 2
-      const translateOption = /^(top|bottom)/.test(visibilityType.value) ? 'translateY' : 'translateX'
-      const rotateOption = /^(top|bottom)/.test(visibilityType.value) ? 'rotateX' : 'rotateY'
-      const reverseMultiplier = /(-reversed)$/.test(visibilityType.value) ? -1 : 1
-      const translationDistance = /^(top|bottom)/.test(visibilityType.value) ? sizeStyle.height : sizeStyle.width
-
-      visibilityAdditionalAnimation = [
-        { [translateOption]: (translationDistance * translationPercent) * (1 - visibilityProgress.value) },
-        { [rotateOption]: `${reverseMultiplier * rotationAngle * (1 - visibilityProgress.value)}deg` },
-        { perspective: FLIP_PERSPECTIVE },
-      ]
-
-      // if (visibilityProgress.value > 0.05 || visibilityProgress.value < 0.95) {
-      //   visibilityAdditionalAnimation.push()
-      // }
-    }
-
     // const angleOffset = (sizeStyle.height / 2) * scaleProgress.value
     // const angleRotate = { rotateZ: `${_emergence * angleProgress.value}deg` }
     // const angleAdditionalAnimation = angleType.value === BlockCardAngleAnimationType.Fantasy
     //   ? [{ translateY: +angleOffset }, angleRotate, { translateY: -angleOffset }]
     //   : [angleRotate]
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity,
       transform: [
         { translateX },
         { translateY },
         { scale },
         // ...angleAdditionalAnimation,
-        ...visibilityAdditionalAnimation,
+        // ...visibilityAdditionalAnimation,
       ],
+    } : {
+      opacity,
+      translateX,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
     }
 
   })
