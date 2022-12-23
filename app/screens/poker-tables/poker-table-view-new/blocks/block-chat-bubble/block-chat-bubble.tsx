@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { TextInput, View } from 'react-native'
+import { Platform, TextInput, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps, interpolate, Extrapolate } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { Device } from '@utils'
@@ -36,11 +36,15 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
     const opacity = visibility.value
     const translateY = positionY.value
     const translateX = positionX.value
-    return {
+    return Platform.OS === 'ios' ? {
       transform: [
         { translateX },
         { translateY }
       ],
+      opacity,
+    } : {
+      translateX,
+      translateY,
       opacity,
     }
   })

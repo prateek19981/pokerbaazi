@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { TextInput, View } from 'react-native'
+import { Platform, TextInput, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps, interpolate, Easing } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { convertNumberToCommasKLC, images } from '@utils'

@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { TextInput, TextStyle, StyleProp } from 'react-native'
+import { Platform, TextInput, TextStyle, StyleProp } from 'react-native'
 import Animated, { useAnimatedStyle, useAnimatedProps, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-player-hand-strength.styles'
 import { animateTiming } from '../common/common'

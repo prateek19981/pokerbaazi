@@ -53,7 +53,8 @@ export const styles = StyleSheet.create({
     left: 0,
     borderColor: colors.palette.orange20,
     backgroundColor: colors.transparent,
-    borderRadius: 4
+    borderRadius: 4,
+    borderWidth: 2 * Device.tableScale,
   },
 
   BorderStyle: {

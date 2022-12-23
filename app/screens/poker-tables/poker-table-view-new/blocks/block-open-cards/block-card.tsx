@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } from 'react'
-import { StyleProp, ViewStyle } from 'react-native'
+import { Platform, StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
 import { TOGGLE, RANDOM, AnimationConfig, animateTiming } from '../common/common'
