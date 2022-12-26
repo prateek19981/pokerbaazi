@@ -688,6 +688,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameHandId = gameHandId
     gameState.gameMaxBuyIn = gameMaxBuyIn
     gameState.gameMinBuyIn = gameMinBuyIn
+    gameState.isHandFinished = false
 
     gameState.handStrength = handStrength
     gameState.isInit = isInit

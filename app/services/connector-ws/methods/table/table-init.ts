@@ -871,6 +871,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.tableShifting = isShiftingTable
   gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
   gameState.timestamp = response.classObj.timestamp
+  gameState.isHandFinished = false
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
