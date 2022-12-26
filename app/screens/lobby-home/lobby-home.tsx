@@ -13,7 +13,7 @@ import {
   Nudge,
   ScreenHeader,
 } from '@components'
-import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, pendingDeeplink, Storage, trackScreenView } from '@utils'
+import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, pendingDeeplink, pushNotificationPermission, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -202,6 +202,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
+        // Get push notification permission for Android 13 users and track user action
+        pushNotificationPermission(store.AuthStore)
         branchUnsubscribe.current = await initBranch(navigation, store)
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()

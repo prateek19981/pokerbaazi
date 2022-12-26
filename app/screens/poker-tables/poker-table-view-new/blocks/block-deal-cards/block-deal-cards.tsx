@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref, useCallback } from 'react'
-import { TextInput, Pressable } from 'react-native'
+import { Platform, TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, useAnimatedProps, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -46,8 +46,12 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   const percentageColor = useSharedValue<string>(colors.palette.red121)
 
   const percentageStyle = useAnimatedStyle(() => {
-    return {
+    return Platform.OS === 'ios' ? {
       transform: [{ translateX: positionX.value }],
+      opacity: visibilityProgress.value,
+      backgroundColor: percentageColor.value,
+    } : {
+      translateX: positionX.value,
       opacity: visibilityProgress.value,
       backgroundColor: percentageColor.value,
     }
@@ -177,27 +181,23 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
     const open = seatOpen.value
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
-    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
-    const rotate = (open <= 0.1 ? dealAngle : 0)
     const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.1, 0.2], [1, 0, 1], Extrapolate.CLAMP)
     const offsetPointCard = interpolate(open, [0.1, 0.2], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
-    const angleOffset = (CARD_HEIGHT / 2) * scale
-    // const badgeY = 25 - (CARD_HEIGHT * scale) / 2
     const translateY = -1 * positionY.value * (1 - move) // + (open * badgeY)
     const translateX = -1 * positionX.value * (1 - move) + offsetPointCard
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity,
       transform: [
-        { perspective: 1000 },
-        { translateY },
         { translateX },
-        { translateY: +angleOffset },
-        { rotate: `${rotate}deg` },
-        { translateY: -angleOffset },
-        { scale }
+        { translateY },
       ]
+    } : {
+      opacity,
+      translateX,
+      translateY,
     }
+
   })
 
   const backgroundStyle = useAnimatedStyle(() => {
@@ -207,22 +207,40 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   })
 
   const cardFrontStyle = useAnimatedStyle(() => {
+    const open = seatOpen.value
+    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+    const rotate = (open <= 0.1 ? dealAngle : 0)
+    const angleOffset = (CARD_HEIGHT / 2) * scale
     const rotateY = interpolate(seatOpen.value, [0, 0.25, 1], [180, 180, 360], Extrapolate.CLAMP)
     return {
       opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
       transform: [
+        { perspective: 1000 },
         { rotateY: `${rotateY}deg` },
-      ]
+        { translateY: +angleOffset },
+        { rotate: `${rotate}deg` },
+        { translateY: -angleOffset },
+        { scale },
+      ],
     }
   })
 
   const cardBackStyle = useAnimatedStyle(() => {
+    const open = seatOpen.value
+    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+    const rotate = (open <= 0.1 ? dealAngle : 0)
+    const angleOffset = (CARD_HEIGHT / 2) * scale
     const rotateY = interpolate(seatOpen.value, [0, 0.25, 1], [0, 0, 180], Extrapolate.CLAMP)
     return {
       opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
       transform: [
-        { rotateY: `${rotateY}deg` }
-      ]
+        { perspective: 1000 },
+        { rotateY: `${rotateY}deg` },
+        { translateY: +angleOffset },
+        { rotate: `${rotate}deg` },
+        { translateY: -angleOffset },
+        { scale },
+      ],
     }
   })
 
@@ -231,7 +249,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   })
 
   const BezelStyle = useAnimatedStyle(() => {
-    return { borderWidth: interpolate(showCardBezzel.value, [0, 1], [0, 2 * Device.tableScale]) }
+    return { opacity: showCardBezzel.value }
   })
 
   // Externally exposed methods
@@ -275,6 +293,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
         cardBeckRef.current?.setNativeProps({ source: cards[deckValueRef.current]['CB'] })
       }
     },
+
     setBezzel: (value) => {
       showBezel && animateTiming(showCardBezzel, value ? 1 : 0, { duration: 500, easing: Easing.linear })
     }
@@ -384,7 +403,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const scale = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
       const translateX = offsetPointCards + (open.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
 
-      return {
+      return Platform.OS === 'ios' ? {
         opacity: visible.value,
         transform: [
           { translateY: coords.translateY },
@@ -392,7 +411,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           { translateX: translateX * scale },
           { scale }
         ]
+      } : {
+        opacity: visible.value,
+        translateY: coords.translateY,
+        translateX: coords.translateX + translateX * scale,
+        scaleX: scale,
+        scaleY: scale,
       }
+
     })
 
     return { open, visible, blackout, isUserCurrent, scaleProgress, style }

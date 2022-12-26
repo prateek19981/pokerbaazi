@@ -6,7 +6,7 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 
 import { ReactNativeModal } from '../rn-modal/rn-modal'
-import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { SwipeModal } from '@components'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { CustomPickerProps } from './custom-picker.props'

@@ -228,14 +228,13 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
   }
 
   result.list.sort((a, b) => {
-    if (a.featured) {
-      return -1
-    }
-    if (b.featured) {
-      return 1
-    }
-
     if (a.status === b.status) {
+      if (a.featured && a.playerCount > 0) {
+        return -1
+      } else if (b.featured && b.playerCount > 0) {
+        return 1
+      }
+
       if ([0, 1].includes(+b.status)) {
         const remainingPlayersCountA = a.playerCount - a.tournamentMinPlayers
         const remainingPlayersCountB = b.playerCount - b.tournamentMinPlayers

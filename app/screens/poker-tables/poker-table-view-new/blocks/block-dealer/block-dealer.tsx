@@ -5,7 +5,7 @@ import { images } from '@utils'
 import { styles } from './block-dealer.styles'
 import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
 import { animateTiming } from '../common/common'
-import { StyleProp, ViewStyle } from 'react-native'
+import { Platform, StyleProp, ViewStyle } from 'react-native'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 
@@ -41,12 +41,18 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return {
+    return Platform.OS === 'ios' ? {
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
         { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
       ],
+      opacity: visibility.value
+    } : {
+      translateX: coords.translateX,
+      translateY: coords.translateY,
+      scaleX: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
+      scaleY: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
       opacity: visibility.value
     }
   })

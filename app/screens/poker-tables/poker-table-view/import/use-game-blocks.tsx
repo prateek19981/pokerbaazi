@@ -143,7 +143,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   const onPlayerImagePress = useCallback(seatId => {
     Logger.info('onPlayerImagePress seatId: ', seatId, gameStateRef.current.userSeats)
-    const seatInfo = gameStateRef.current.userSeats.find((user: any) => user.seatId === seatId)
+    const seatInfo = gameStateRef.current.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
     Logger.info('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.userSeats)
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.isTourney) {

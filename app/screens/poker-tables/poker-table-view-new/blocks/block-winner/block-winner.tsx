@@ -1,6 +1,6 @@
 import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, TextInput, ViewStyle } from 'react-native'
+import { Platform, StyleProp, TextInput, ViewStyle } from 'react-native'
 import { images } from '@utils'
 import { CustomImage, CustomLottieView } from '@components'
 import { styles } from './block-winner.styles'
@@ -51,13 +51,19 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
         { scale: visibility.value },
       ],
+    } : {
+      opacity: visibility.value,
+      translateX: coords.translateX,
+      translateY: coords.translateY,
+      scaleX: visibility.value,
+      scaleY: visibility.value,
     }
   })
 
