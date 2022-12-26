@@ -33,6 +33,10 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
 
   const handleNavigate = (item) => {
     AudioPlayer.playClickSound()
+    if (item.routeName === activeRoute) {
+      navigation.goBack()
+      return
+    }
     if (item.routeName === 'Home') {
       navigation.navigate(item.navigateTo)
     } else {
