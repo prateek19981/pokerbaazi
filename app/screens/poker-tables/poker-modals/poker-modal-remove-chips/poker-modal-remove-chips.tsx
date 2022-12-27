@@ -1,7 +1,16 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Keyboard, StatusBar, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
+import {
+  CheckboxButtonGlow,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  RangeSlider,
+  SwipeModal,
+} from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -11,6 +20,14 @@ import { translate } from '@translate'
 
 import { RemoveChipsModalProps, PokerModalRemoveChipsProps } from './poker-modal-remove-chips.props'
 import { styles } from './poker-modal-remove-chips.styles'
+
+const DisabledOverlay = () => {
+  return (
+    <View style={styles.DisabledOverlayContainer}>
+      <CustomText style={styles.DisabledOverlayText}>Your chip-stack will be auto-reset{'\n'}to the initial buy-in after every hand</CustomText>
+    </View>
+  )
+}
 
 const RemoveChipsModalComponent = memo(
   forwardRef((props: RemoveChipsModalProps, ref) => {
@@ -141,30 +158,32 @@ const RemoveChipsModalComponent = memo(
             <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <CustomText style={styles.Title}>{translate('pokerTable.removeChips')}</CustomText>
+              <CustomText style={styles.Title}>{gameSmallBlind}/{gameBigBlind} ({gameId ? GameVariants[gameId].toUpperCase() : ''})</CustomText>
             </View>
           </View>
           <View style={styles.ContentContainer}>
-            <View style={styles.PaddingContainer}>
-              <CustomText style={styles.BlindsValue}>
-                {translate('pokerTable.rupee')}
-                {gameSmallBlind}/{translate('pokerTable.rupee')}
-                {gameBigBlind}
-              </CustomText>
-              <CustomText style={styles.GameId}>
-                {translate('pokerTable.allinOrFold')} {gameId ? GameVariants[gameId].toUpperCase() : ''}
-              </CustomText>
-            </View>
-            <View style={styles.Divider} />
             <View style={styles.CurrentChipsContainer}>
               <CustomText style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</CustomText>
-              <CustomText style={styles.CurrentChipsValue}>
-                {translate('pokerTable.rupee')}
-                {currentChips}
-              </CustomText>
+              <CustomText style={styles.CurrentChipsValue}>{translate('pokerTable.rupee')}{currentChips}</CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.SliderContainer}>
+              <View style={styles.InputBox}>
+                <CustomText style={styles.RupeeSymbol}>{translate('pokerTable.rupee')}</CustomText>
+                <CustomTextInput
+                  ref={inputRef}
+                  underlineColorAndroid={null}
+                  style={[
+                    styles.RemoveChipsInput,
+                    { color: getRemoveChipsStatus() ? colors.palette.greyBDB : colors.palette.orange },
+                  ]}
+                  onChangeText={changeText}
+                  editable={!getRemoveChipsStatus()}
+                  onBlur={validateRemoveChips}
+                  maxLength={7}
+                  keyboardType={'number-pad'}
+                />
+              </View>
               <RangeSlider
                 ref={sliderRef}
                 horizontal={true}
@@ -174,7 +193,7 @@ const RemoveChipsModalComponent = memo(
                 barWidth={10}
                 snapping={true}
                 activeColor={colors.palette.black27}
-                inActiveColor={getRemoveChipsStatus() ? colors.palette.greyBDB : colors.palette.yellow42}
+                inActiveColor={getRemoveChipsStatus() ? colors.palette.grey152 : colors.palette.yellow42}
                 value={+sliderData.sliderContent}
                 onValueChange={setSliderValue}
                 debounceDelay={0}
@@ -196,55 +215,21 @@ const RemoveChipsModalComponent = memo(
                   underlineColorAndroid={null}
                 />
               </View>
+              {removeChips ? <DisabledOverlay /> : null}
             </View>
             <View style={styles.Divider} />
             <View style={styles.PaddingContainer}>
-              <View style={styles.RemoveChipsContainer}>
-                <CustomText style={styles.RemoveChipsText}>{translate('pokerTable.removeChips')}</CustomText>
-                <View style={styles.InputBox}>
-                  <CustomText style={styles.RupeeSymbol}>{translate('pokerTable.rupee')}</CustomText>
-                  <CustomTextInput
-                    ref={inputRef}
-                    underlineColorAndroid={null}
-                    style={[
-                      styles.RemoveChipsInput,
-                      { color: getRemoveChipsStatus() ? colors.palette.greyBDB : colors.palette.orange },
-                    ]}
-                    onChangeText={changeText}
-                    editable={!getRemoveChipsStatus()}
-                    onBlur={validateRemoveChips}
-                    maxLength={7}
-                    keyboardType={'number-pad'}
-                  />
-                </View>
-              </View>
-              <CustomTouchableOpacity onPress={handleRemoveChips} activeOpacity={0.8}>
-                <View style={styles.CheckBoxContainer}>
-                  <View
-                    style={[
-                      styles.UncheckedBox,
-                      {
-                        backgroundColor: removeChips ? colors.palette.lightblue : colors.palette.transparent,
-                        borderColor: removeChips ? colors.palette.lightblue : colors.palette.gre7A7,
-                      },
-                    ]}
-                  >
-                    {removeChips ? (
-                      <CustomImage source={images['image_checkbox_icon']} style={styles.CheckBoxIcon} />
-                    ) : null}
-                  </View>
-                  <CustomText style={styles.CheckboxLabel}>
-                    {translate('pokerTable.removeChipsCheckboxLabel')}
-                  </CustomText>
-                </View>
-              </CustomTouchableOpacity>
               <View style={styles.ButtonsContainer}>
-                <CustomTouchableOpacity style={[styles.ActionButton, styles.grey52]} onPress={hide}>
-                  <CustomText style={styles.ButtonText}>{translate('pokerTable.cancel')}</CustomText>
-                </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={[styles.ActionButton, styles.blueF8]} onPress={handleOkButton}>
+                <CheckboxButtonGlow
+                  isChecked={removeChips}
+                  title={translate('pokerTable.removeChipsCheckboxLabel')}
+                  onPress={handleRemoveChips}
+                  containerStyle={styles.CheckBoxContainer}
+                  titleStyle={styles.CheckboxLabel}
+                />
+                <CustomPressable style={[styles.ActionButton, styles.ButtonOkay]} onPress={handleOkButton}>
                   <CustomText style={styles.ButtonText}>{translate('pokerTable.ok')}</CustomText>
-                </CustomTouchableOpacity>
+                </CustomPressable>
               </View>
             </View>
           </View>

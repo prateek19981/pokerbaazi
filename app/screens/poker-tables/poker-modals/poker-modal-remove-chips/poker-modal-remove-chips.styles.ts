@@ -4,7 +4,7 @@ import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
 
 const COMMON_HORIZONTAL_PADDING = 20
-const COMMON_VERTICL_PADDING = 30
+const COMMON_VERTICL_PADDING = 20
 
 export const styles = StyleSheet.create({
   BuyInLabelContainer: {
@@ -62,7 +62,9 @@ export const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'center',
     paddingVertical: COMMON_VERTICL_PADDING,
-    paddingHorizontal: 12
+    paddingHorizontal: 12,
+    alignContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   Title: {
@@ -89,7 +91,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
-    height: 600,
+    height: 386,
   } as ViewStyle,
 
   ModalContainer: {
@@ -144,17 +146,9 @@ export const styles = StyleSheet.create({
 
   CurrentChipsValue: {
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 20,
     color: colors.palette.orange,
-    fontFamily: fonts.regular,
-  },
-
-  RemoveChipsContainer: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: COMMON_HORIZONTAL_PADDING,
+    fontFamily: fonts.medium,
   },
 
   InputBox: {
@@ -162,9 +156,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black24,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    justifyContent: 'space-between',
-    alignItems: 'center'
-  },
+    height: 46,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 
   RemoveChipsInput: {
     width: 80,
@@ -177,6 +173,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
+    marginBottom: 4,
   },
 
   RupeeSymbol: {
@@ -187,17 +184,13 @@ export const styles = StyleSheet.create({
   },
 
   CheckBoxContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 20,
-    justifyContent: 'center',
+    maxWidth: 150,
+    width: 150,
+    height: 44,
   },
 
   CheckboxLabel: {
-    fontSize: 14,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyA6A,
-    flexWrap: 'wrap',
+    fontSize: 12,
   },
 
   UncheckedBox: {
@@ -219,17 +212,19 @@ export const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     marginTop: COMMON_VERTICL_PADDING,
     paddingBottom: COMMON_VERTICL_PADDING
   },
 
   ActionButton: {
-    width: '48%',
-    height: 40,
-    borderRadius: 5,
+    maxWidth: 150,
+    width: 150,
+    height: 44,
+    borderRadius: 8,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginLeft: 10,
   },
 
   ButtonText: {
@@ -238,12 +233,30 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   },
 
-  grey52: {
-    backgroundColor: colors.palette.black80
+  ButtonCancel: {
+    backgroundColor: colors.palette.redAE3
   },
 
-  blueF8: {
-    backgroundColor: colors.palette.blue4A
+  ButtonOkay: {
+    backgroundColor: colors.palette.green04
   },
+
+  DisabledOverlayContainer: {
+    position: 'absolute',
+    backgroundColor: colors.palette.black75,
+    top: 0,
+    left: 0,
+    height: 146,
+    width: Device.screenWidth,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  DisabledOverlayText: {
+    color: colors.palette.white,
+    fontSize: 14,
+    lineHeight: 24,
+    textAlign: 'center'
+  } as TextStyle,
 
 })
