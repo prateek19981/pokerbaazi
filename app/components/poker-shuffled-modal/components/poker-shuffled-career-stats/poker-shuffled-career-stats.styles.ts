@@ -25,6 +25,12 @@ export const styles = StyleSheet.create({
     fontSize: 28,
   } as TextStyle,
 
+  NoteText: {
+    color: colors.palette.white,
+    textAlign: 'center',
+    fontSize: 12,
+  } as TextStyle,
+
   NormalText: {
     fontFamily: fonts.medium,
     color: colors.palette.white,

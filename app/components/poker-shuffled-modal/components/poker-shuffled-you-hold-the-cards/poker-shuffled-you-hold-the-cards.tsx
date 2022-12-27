@@ -28,7 +28,7 @@ export const PokerShuffledYouHoldTheCards = ({ animatedValue }: any) => {
             translateY: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, Device.screenHeight] })
           }]
         }]}
-        resizeMode={'contain'}
+        resizeMode={'cover'}
         source={images.poker_shuffled_border_suites}
        />
       <AnimatedFastImage
@@ -37,7 +37,7 @@ export const PokerShuffledYouHoldTheCards = ({ animatedValue }: any) => {
             translateY: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [-Device.screenHeight, 0] })
           }]
         }]}
-        resizeMode={'contain'}
+        resizeMode={'cover'}
         source={images.poker_shuffled_border_suites}
       />
 

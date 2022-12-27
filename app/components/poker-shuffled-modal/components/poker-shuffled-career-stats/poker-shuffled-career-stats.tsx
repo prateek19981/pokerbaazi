@@ -37,6 +37,7 @@ export const PokerShuffledCareerStats = () => {
       <CustomFastImage style={styles.BackgroundImage} resizeMode={'cover'} source={images.poker_shuffled_background_diamonds} />
 
       <CustomText style={styles.HeaderText}>TOURNAMENT STATS 2022</CustomText>
+      <CustomText style={styles.NoteText}>*All formats including Sit & Go</CustomText>
 
       <PokerShuffledUnderline icon={'diamond'} color={colors.palette.yellow0A}/>
 

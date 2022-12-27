@@ -23,7 +23,7 @@ export const PokerShuffledTopPerformer = ({ animatedValue }: any) => {
 
       <CustomFastImage
         style={styles.BackgroundImage}
-        resizeMode={'contain'}
+        resizeMode={'cover'}
         source={images.poker_shuffled_background_clubs}
       />
 
@@ -34,8 +34,7 @@ export const PokerShuffledTopPerformer = ({ animatedValue }: any) => {
           resizeMode={'contain'}
           source={images.poker_shuffled_background_rays}
           tintColor={colors.palette.yellowEAF}
-        >
-        </CustomFastImage>
+        />
 
         <AnimatedFastImage
           style={[styles.BackgroundAvatarChip, {

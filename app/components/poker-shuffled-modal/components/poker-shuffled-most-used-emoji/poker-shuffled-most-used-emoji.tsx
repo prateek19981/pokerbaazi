@@ -24,13 +24,13 @@ export const PokerShuffledMostUsedEmoji = () => {
 
       <CustomFastImage
         style={styles.BackgroundImage}
-        resizeMode={'contain'}
+        resizeMode={'cover'}
         source={images.poker_shuffled_background_texture}
       />
 
       <CustomFastImage
         style={styles.BackgroundImage}
-        resizeMode={'contain'}
+        resizeMode={'cover'}
         source={images.poker_shuffled_border_suites}
         tintColor={colors.palette.red6AB}
       />

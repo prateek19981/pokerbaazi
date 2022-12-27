@@ -26,6 +26,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     backgroundColor: colors.palette.blue36B,
+    zIndex: 1,
   } as ViewStyle,
 
   HeaderText: {

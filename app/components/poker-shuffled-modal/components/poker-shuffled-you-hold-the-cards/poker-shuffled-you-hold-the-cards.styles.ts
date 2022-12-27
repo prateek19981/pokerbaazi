@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     backgroundColor: colors.palette.red6AB,
+    paddingVertical: 90
   } as ViewStyle,
 
   BackgroundImage: {
@@ -34,18 +35,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Avatar: {
-    height: 465,
+    flex: 1,
     width: 298,
     marginBottom: 10,
     alignSelf: 'center',
   } as ImageStyle,
-
-  HeaderText: {
-    fontFamily: fonts.bold,
-    color: colors.palette.red891,
-    textAlign: 'center',
-    fontSize: 30,
-  } as TextStyle,
 
   NormalText: {
     fontFamily: fonts.medium,
@@ -54,4 +48,10 @@ export const styles = StyleSheet.create({
     fontSize: 15,
   } as TextStyle,
 
+  HeaderText: {
+    fontFamily: fonts.bold,
+    color: colors.palette.red891,
+    textAlign: 'center',
+    fontSize: 30,
+  } as TextStyle,
 })

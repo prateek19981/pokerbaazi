@@ -22,7 +22,7 @@ export const PokerShuffledTourneyWinner = ({ animatedValue }: any) => {
       <AnimatedFastImage
         style={[styles.BackgroundImage, {
           transform: [{
-            scale: animatedValue.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.1, 1] })
+            scale: animatedValue.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.05, 1] })
           }]
         }]}
         resizeMode={'cover'}
@@ -42,7 +42,7 @@ export const PokerShuffledTourneyWinner = ({ animatedValue }: any) => {
       <AnimatedFastImage
         style={[styles.BackgroundImageInvert, {
           transform: [{
-            scale: animatedValue.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.1, 1] }),
+            scale: animatedValue.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.05, 1] }),
           }, { scaleY: -1 }]
         }]}
         resizeMode={'cover'} source={images.poker_shuffled_background_big_club} />
