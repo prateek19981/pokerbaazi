@@ -11,7 +11,7 @@ import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
 import { styles } from './cash-game-list.styles'
 import { GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
-import { FlashGameListCompact } from '../../flash'
+import { FlashGameListCompact, FlashGameListItem } from '../../flash'
 import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
@@ -65,11 +65,19 @@ const Loader = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
 
   const renderItem = useCallback(({ item }) => {
+    const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
+    item = {
+      ...item,
+      isActiveLeaderBoard
+    }
     if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+    }
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      return <FlashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
     if (Device.isFull) {
       return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
