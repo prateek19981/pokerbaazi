@@ -236,7 +236,7 @@ const LobbyBuyInModalComponent = memo(
                   ref={inputRef}
                   style={styles.BuyInInput}
                   onChangeText={changeText}
-                  onBlur={validateBuyInAmount}
+                  onBlur={() => validateBuyInAmount(true)}
                   keyboardType={'number-pad'}
                   maxLength={7}
                   returnKeyType={'done'}
@@ -301,7 +301,7 @@ const LobbyBuyInModalComponent = memo(
 )
 
 interface ZoomModalBuyInProps {
-  keyboardVerticalOffset:number
+  keyboardVerticalOffset?: number
 }
 
 export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
@@ -525,7 +525,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
       handleBuyInData={handleBuyInData}
-      keyboardVerticalOffset={props.keyboardVerticalOffset}
+      keyboardVerticalOffset={props.keyboardVerticalOffset || 0}
     />
   )
 })

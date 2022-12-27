@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 const BORDER_RADIUS = 12
-const BUTTON_HEIGHT = 50
+const BUTTON_HEIGHT = 54
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 

@@ -3,8 +3,8 @@ import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, Sta
 import { observer } from 'mobx-react-lite'
 
 import {
-  AnimatedFastImage, CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity,
-  ScreenHeader, TruecallerAuth
+  AnimatedFastImage, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity,
+  ScreenHeader, TruecallerAuth,
 } from '@components'
 import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
@@ -233,13 +233,13 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                         : null
                       }
                     </View>
-                    <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} debounceDelay={2000} disabled={isLoading}>
+                    <CustomPressable style={styles.StartButtonContainer} onPress={onSubmit} debounceDelay={2000} disabled={isLoading}>
                       {
                         isLoading
                           ? <ActivityIndicator color={colors.palette.white} />
                           : <CustomText style={styles.NextText}>{translate("auth.startPlayingSecurely")}</CustomText>
                       }
-                    </CustomTouchableOpacity>
+                    </CustomPressable>
 
                     <TruecallerAuth onSubmit={handleTrueCallerLogin}/>
 
