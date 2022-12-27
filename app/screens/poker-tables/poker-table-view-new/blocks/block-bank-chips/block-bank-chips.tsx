@@ -39,7 +39,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
     const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
     const translateY = interpolate(active, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
 
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       opacity,
       transform: [
         { translateX },
@@ -50,7 +50,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
       opacity,
       translateX,
       translateY,
-      // rotate: `${rotate}deg`,
+      // { rotate: `${rotate}deg` },
     }
   })
 
@@ -148,9 +148,13 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     const opacity = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? visibilityProgress.value : 1
     const offset = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? 0 : (1 - visibilityProgress.value) * (BET_CHIP_AMOUNT_WIDTH / 2)
 
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       opacity,
-      transform: [{ translateX }, { translateX: offset }, { translateY }, { scale }],
+      transform: [
+        { translateX: translateX + offset },
+        { translateY },
+        { scale }
+      ],
     } : {
       opacity,
       translateX: translateX + offset,
@@ -171,7 +175,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       translateX = (1 - visibilityProgress.value) * (-1 * BET_CHIP_WIDTH)
     }
 
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       opacity,
       transform: [
         { translateX },
@@ -194,12 +198,12 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       rotate = (1 - visibilityProgress.value) * 180
     }
 
-    return Platform.OS === 'ios' ? {
-      transform: [{ rotate: `${rotate}deg` }, { scale }],
+    return Device.isIOS ? {
+      transform: [{ scale }, { rotate: `${rotate}deg` }],
     } : {
-      // rotate: `${rotate}deg`,
       scaleX: scale,
       scaleY: scale,
+      // { rotate: `${rotate}deg` }
     }
   })
 

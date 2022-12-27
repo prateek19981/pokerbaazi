@@ -5,6 +5,7 @@ import { styles, SEAT_SIZE } from './seat-buttons.styles'
 import { SEAT_TYPES, ALL_SEAT_TYPES, SeatType } from './seat-buttons.assets'
 import { ReanimatedFastImage } from '../../../../../../components/custom-fast-image'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export {
   SeatType,
@@ -44,11 +45,15 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
   const visibilityValueRef = useRef<boolean>(visibility)
 
   const containerStyle = useAnimatedStyle(() => {
-    return {
+    return Device.isIOS ? {
       opacity: visibilityProgress.value,
       transform: [
         { scale: visibilityProgress.value },
       ]
+    } : {
+      opacity: visibilityProgress.value,
+      scaleX: visibilityProgress.value,
+      scaleY: visibilityProgress.value,
     }
   })
 

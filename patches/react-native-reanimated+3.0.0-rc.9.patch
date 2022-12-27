@@ -11,7 +11,7 @@ index d08bc41..6ae870b 100644
 @@ -5,6 +5,8 @@
  #include <react/renderer/uimanager/primitives.h>
  #endif
- 
+
 +#include <react/renderer/debug/SystraceSection.h>
 +
  #include <functional>
@@ -44,12 +44,12 @@ index d15f196..e144f95 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
 +++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
 @@ -104,6 +104,8 @@ class NativeReanimatedModule : public NativeReanimatedModuleSpec,
- 
+
    void maybeRequestRender();
    UpdatePropsFunction updatePropsFunction;
 +  UpdateUiPropsFunction updateUiPropsFunction;
 +  UpdateNativePropsFunction updateNativePropsFunction;
- 
+
    bool handleEvent(
        const std::string &eventName,
 diff --git a/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.h b/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.h
@@ -59,7 +59,7 @@ index 7484141..3118dd2 100644
 @@ -10,6 +10,8 @@
  #include <react/renderer/uimanager/primitives.h>
  #endif
- 
+
 +#include <react/renderer/debug/SystraceSection.h>
 +
  #include "ReanimatedRuntime.h"
@@ -123,13 +123,13 @@ index daa3adc..895e872 100644
  #include <unordered_map>
  #include <utility>
  #include "ReanimatedHiddenHeaders.h"
- 
+
 +#if __ANDROID__
 +using namespace facebook::react;
 +#endif
 +
  namespace reanimated {
- 
+
  std::unordered_map<RuntimePointer, RuntimeType>
 @@ -103,6 +113,10 @@ void RuntimeDecorator::decorateRuntime(
  void RuntimeDecorator::decorateUIRuntime(
@@ -156,7 +156,7 @@ index daa3adc..895e872 100644
    jsi::Value updatePropsHostFunction = jsi::Function::createFromHostFunction(
        rt, jsi::PropNameID::forAscii(rt, "_updatePropsPaper"), 3, clb);
    rt.global().setProperty(rt, "_updatePropsPaper", updatePropsHostFunction);
- 
+
 +#if __ANDROID__
 +  auto clbUpdateUiPropsPaper = [updateUiProps](
 +                  jsi::Runtime &rt,
@@ -193,7 +193,7 @@ index daa3adc..895e872 100644
 +  rt.global().setProperty(
 +      rt, "_updateNativePropsPaper", updateNativePropsHostFunction);
 +#endif
-+    
++
    auto _scrollTo = [scrollTo](
                         jsi::Runtime &rt,
                         const jsi::Value &thisValue,
@@ -229,7 +229,7 @@ index daa3adc..895e872 100644
 +      rt, jsi::PropNameID::forAscii(rt, "_endSection"), 0, clbEndSection);
 +  rt.global().setProperty(rt, "_endSection", fun11);
  }
- 
+
  } // namespace reanimated
 diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h
 index f1d8cdd..14c68e1 100644
@@ -268,11 +268,11 @@ index 2d0b200..b5d9f87 100644
 +++ b/node_modules/react-native-reanimated/android/src/main/cpp/JNIHelper.cpp
 @@ -1,5 +1,7 @@
  #include "JNIHelper.h"
- 
+
 +#include <react/renderer/debug/SystraceSection.h>
 +
  namespace reanimated {
- 
+
  using namespace facebook::jni;
 diff --git a/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp b/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp
 index 2ee4404..c1910b1 100644
@@ -281,7 +281,7 @@ index 2ee4404..c1910b1 100644
 @@ -120,6 +120,24 @@ void NativeProxy::installJSIBindings(
      this->updateProps(rt, viewTag, props);
    };
- 
+
 +  auto updateUiPropsFunction = [this](
 +                                   jsi::Runtime &rt,
 +                                   int viewTag,
@@ -323,7 +323,7 @@ index 2ee4404..c1910b1 100644
        configurePropsFunction,
 @@ -404,7 +424,7 @@ void NativeProxy::registerNatives() {
  }
- 
+
  void NativeProxy::requestRender(std::function<void(double)> onRender) {
 -  static auto method =
 +  static const auto method =
@@ -331,7 +331,7 @@ index 2ee4404..c1910b1 100644
            ->getMethod<void(AnimationFrameCallback::javaobject)>(
                "requestRender");
 @@ -415,7 +435,7 @@ void NativeProxy::requestRender(std::function<void(double)> onRender) {
- 
+
  void NativeProxy::registerEventHandler(
      std::function<void(std::string, std::string)> handler) {
 -  static auto method =
@@ -342,7 +342,7 @@ index 2ee4404..c1910b1 100644
 @@ -423,6 +443,16 @@ void NativeProxy::registerEventHandler(
        EventHandler::newObjectCxxArgs(std::move(handler)).get());
  }
- 
+
 +inline jni::local_ref<ReadableMap::javaobject> castReadableMap(
 +    jni::local_ref<ReadableNativeMap::javaobject> const &nativeMap) {
 +  return make_local(reinterpret_cast<ReadableMap::javaobject>(nativeMap.get()));
@@ -370,7 +370,7 @@ index 2ee4404..c1910b1 100644
    method(
        javaPart_.get(), viewTag, JNIHelper::ConvertToPropsMap(rt, props).get());
  }
- 
+
 +void NativeProxy::updateUiProps(
 +    jsi::Runtime &rt,
 +    int viewTag,
@@ -407,7 +407,7 @@ index 2ee4404..c1910b1 100644
            "scrollTo");
    method(javaPart_.get(), viewTag, x, y, animated);
  }
- 
+
  std::vector<std::pair<std::string, double>> NativeProxy::measure(int viewTag) {
 -  auto method =
 +  static const auto method =
@@ -416,7 +416,7 @@ index 2ee4404..c1910b1 100644
    size_t size = output->size();
 @@ -466,10 +526,10 @@ std::vector<std::pair<std::string, double>> NativeProxy::measure(int viewTag) {
  #endif // RCT_NEW_ARCH_ENABLED
- 
+
  #ifdef RCT_NEW_ARCH_ENABLED
 -inline jni::local_ref<ReadableMap::javaobject> castReadableMap(
 -    jni::local_ref<ReadableNativeMap::javaobject> const &nativeMap) {
@@ -426,7 +426,7 @@ index 2ee4404..c1910b1 100644
 +//     jni::local_ref<ReadableNativeMap::javaobject> const &nativeMap) {
 +//   return make_local(reinterpret_cast<ReadableMap::javaobject>(nativeMap.get()));
 +// }
- 
+
  void NativeProxy::synchronouslyUpdateUIProps(
      jsi::Runtime &rt,
 @@ -489,7 +549,7 @@ int NativeProxy::registerSensor(
@@ -446,7 +446,7 @@ index 2ee4404..c1910b1 100644
 +  static const auto method = javaPart_->getClass()->getMethod<void(int)>("unregisterSensor");
    method(javaPart_.get(), sensorId);
  }
- 
+
  void NativeProxy::setGestureState(int handlerTag, int newState) {
 -  auto method =
 +  static const auto method =
@@ -463,7 +463,7 @@ index 2ee4404..c1910b1 100644
                          ReadableNativeArray::javaobject,
                          ReadableNativeArray::javaobject)>("configureProps");
 @@ -528,7 +588,7 @@ void NativeProxy::configureProps(
- 
+
  int NativeProxy::subscribeForKeyboardEvents(
      std::function<void(int, int)> keyboardEventDataUpdater) {
 -  auto method = javaPart_->getClass()
@@ -473,7 +473,7 @@ index 2ee4404..c1910b1 100644
    return method(
 @@ -539,7 +599,7 @@ int NativeProxy::subscribeForKeyboardEvents(
  }
- 
+
  void NativeProxy::unsubscribeFromKeyboardEvents(int listenerId) {
 -  auto method = javaPart_->getClass()->getMethod<void(int)>(
 +  static const auto method = javaPart_->getClass()->getMethod<void(int)>(
@@ -526,7 +526,7 @@ index 1d18851..e90744b 100644
 @@ -366,6 +367,18 @@ public class NodesManager implements EventDispatcherListener {
      }
    }
- 
+
 +  public void updateUiProps(int viewTag, ReadableMap uiProps) {
 +    if (viewTag != View.NO_ID) {
 +      mUIImplementation.synchronouslyUpdateViewOnUIThread(viewTag, new ReactStylesDiffMap(uiProps));
@@ -548,7 +548,7 @@ index 2922d41..ff72756 100644
 +++ b/node_modules/react-native-reanimated/android/src/paper/java/com/swmansion/reanimated/NativeProxy.java
 @@ -195,7 +195,17 @@ public class NativeProxy {
    }
- 
+
    @DoNotStrip
 -  private void synchronouslyUpdateUIProps(int viewTag, ReadableMap uiProps) {
 +  private void updateUiProps(int viewTag, ReadableMap uiProps) {
@@ -564,7 +564,7 @@ index 2922d41..ff72756 100644
 +  private void synchronouslyUpdateUIProps(int viewTag, WritableMap uiProps) {
      mNodesManager.synchronouslyUpdateUIProps(viewTag, uiProps);
    }
- 
+
 diff --git a/node_modules/react-native-reanimated/ios/.DS_Store b/node_modules/react-native-reanimated/ios/.DS_Store
 new file mode 100644
 index 0000000..e69de29
@@ -593,7 +593,7 @@ index 5274aaf..fb667f5 100644
    'includes',
 +  'has',
  ]);
- 
+
  const possibleOptFunction = new Set(['interpolate']);
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts b/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
 index 174405a..6bca6d6 100644
@@ -604,13 +604,13 @@ index 174405a..6bca6d6 100644
  import { shouldBeUseWeb } from './PlatformChecker';
  import { ViewRefSet } from './ViewDescriptorsSet';
 +import { Platform } from 'react-native';
- 
+
  // copied from react-native/Libraries/Components/View/ReactNativeStyleAttributes
  export const colorProps = [
 @@ -28,6 +29,105 @@ export const colorProps = [
- 
+
  export const ColorProperties = !isConfigured() ? [] : makeShareable(colorProps);
- 
+
 +const uiPropsSet = Object.keys({
 +  opacity: true,
 +  transform: true,
@@ -778,7 +778,7 @@ index 5b35eda..a84005c 100644
    const console: Console;
 +  const _beginSection: (name: string) => void;
 +  const _endSection: () => void;
- 
+
    namespace NodeJS {
      interface Global {
 @@ -141,6 +153,8 @@ declare global {
@@ -798,7 +798,7 @@ index 50533d1..e9990f9 100644
        };
      }
      const mapperId = startMapper(fun, inputs);
-+    console.log('Updater: ', mapperId, updater.asString)
++    // console.log('Updater: ', mapperId, updater.asString)
      return () => {
        stopMapper(mapperId);
      };
@@ -810,12 +810,12 @@ index 4bb300e..10d9ac1 100644
          inputs: extractInputs(inputs, []),
          outputs,
        };
-+      console.log('Start mapper: ', mapperID, Object.keys(mapper.inputs));
++      // console.log('Start mapper: ', mapperID, Object.keys(mapper.inputs));
        mappers.set(mapper.id, mapper);
        sortedMappers = [];
        for (const sv of mapper.inputs) {
          sv.addListener(mapper.id, () => {
-+          console.log('Run mapper: ', mapper.id, sv.value);
++          // console.log('Run mapper: ', mapper.id, sv.value);
            mapper.dirty = true;
            maybeRequestUpdates();
          });
@@ -823,7 +823,7 @@ index 4bb300e..10d9ac1 100644
        maybeRequestUpdates();
      },
      stop: (mapperID: number) => {
-+      console.log('Stop mapper: ', mapperID);
++      // console.log('Stop mapper: ', mapperID);
        const mapper = mappers.get(mapperID);
        if (mapper) {
          mappers.delete(mapper.id);
