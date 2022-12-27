@@ -110,7 +110,7 @@ export const PokerShuffledBestHandWon = () => {
       <CustomText style={styles.NormalText}>
         Your <CustomText style={styles.HighlightedText}>biggest hand</CustomText> in 2022{'\n'}
         was played on{'\n'}
-        <CustomText style={styles.HighlightedText}>{formatDate(date, "Do MMM, YY")} in {GameVariants[miniGameTypeId]?.toUpperCase() || ''}</CustomText>{'\n'}
+        <CustomText style={styles.HighlightedText}>{formatDate(date, 'Do MMM\'YY')} in {GameVariants[miniGameTypeId]?.toUpperCase() || ''}</CustomText>{'\n'}
       </CustomText>
 
     </View>

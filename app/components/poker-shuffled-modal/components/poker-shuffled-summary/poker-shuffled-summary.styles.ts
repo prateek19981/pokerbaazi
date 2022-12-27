@@ -50,7 +50,6 @@ export const styles = StyleSheet.create({
   YourRecap: {
     height: 65,
     width: 127,
-    // marginTop: 30
   } as ImageStyle,
 
   HeaderText: {
@@ -60,6 +59,10 @@ export const styles = StyleSheet.create({
     fontSize: 30,
     marginTop: 20,
   } as TextStyle,
+
+  Underline: {
+    marginTop: 30
+  } as ViewStyle,
 
   NormalText: {
     fontFamily: fonts.medium,

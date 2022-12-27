@@ -58,7 +58,7 @@ export const PokerShuffledMostUsedEmoji = () => {
 
       <CustomText style={styles.NormalText}>
         There's a lot of banter in the game.{'\n'}
-        This one was the <CustomText style={styles.HighlightedText}>year's favourite.</CustomText>
+        This one was the <CustomText style={styles.HighlightedText}>year's favourite</CustomText>
       </CustomText>
 
     </View>

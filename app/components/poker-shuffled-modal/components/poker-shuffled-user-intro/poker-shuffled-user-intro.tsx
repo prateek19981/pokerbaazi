@@ -38,29 +38,33 @@ export const PokerShuffledUserIntro = observer(() => {
           <CustomText style={styles.HighlightedText}>
             {'2022 '}
             <CustomText style={styles.NormalText}>
-              really flew by,{'\n'} But we noticed,{'\n'} It's just the
+              really flew by!{'\n'}And here's how we
             </CustomText>
-            {' beginning'}<CustomText style={styles.NormalText}> for you</CustomText>
+            {' raised'} <CustomText style={styles.NormalText}>our game this year</CustomText>
           </CustomText>
 
         ) : (
           <CustomText style={styles.HighlightedText}>
             {'2022 '}
             <CustomText style={styles.NormalText}>
-              really flew by,{'\n'} But we kept a close eye on
+              really flew by,{'\n'} but we kept a close eye on
             </CustomText>
             {' you'}
           </CustomText>
 
         )
       }
-      <CustomText style={[styles.NormalText, styles.Spacing]}>
-        Welcome to your {'\n'}Shuffled,
+      {
+        showGeneric ? null : (
+          <CustomText style={[styles.NormalText, styles.Spacing]}>
+            Welcome to your {'\n'}Shuffled,
 
-        <CustomText style={styles.HighlightedText}>
-          {` ${userNickname}`}
-        </CustomText>
-      </CustomText>
+            <CustomText style={styles.HighlightedText}>
+              {` ${userNickname}`}
+            </CustomText>
+          </CustomText>
+        )
+      }
 
     </View>
   )

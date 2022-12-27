@@ -53,7 +53,7 @@ export const PokerShuffledFriend = ({ animatedValue }: any) => {
       <CustomText style={styles.HighlightedTextUsername} numberOfLines={1}>{bestFriend.username}</CustomText>
       <CustomText style={styles.NormalText}>
         {'\n'}
-        And you loved the face off and played a {'\n'}
+        and you loved the face off and played a{'\n'}
         staggering <CustomText style={styles.HighlightedText}>{bestFriend.handsCount}</CustomText> hands together
       </CustomText>
 

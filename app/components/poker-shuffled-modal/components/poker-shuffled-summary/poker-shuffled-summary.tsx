@@ -32,8 +32,8 @@ export const PokerShuffledSummary = ({ animatedValue }: any) => {
   const summaryStats = [
     { key: 'nemesis', title: 'Rival No. 1', value: bestRival.username },
     { key: 'donor', title: 'Favourite Opponent', value: favouriteOpponent.username },
-    { key: 'friend', title: 'Friend', value: bestFriend.username },
-    { key: 'biggest-pot-won', title: 'Biggest Pot Won', value: `₹${convertNumberToCommasKLC(careerStatsCash?.bestHand?.wonAmount || 0, false, true)}` },
+    { key: 'friend', title: 'Best Friend', value: bestFriend.username },
+    { key: 'biggest-pot-won', title: 'Biggest Hand Won', value: `₹${convertNumberToCommasKLC(careerStatsCash?.bestHand?.wonAmount || 0, false, true)}` },
   ]
 
   return (
@@ -62,9 +62,7 @@ export const PokerShuffledSummary = ({ animatedValue }: any) => {
         <CustomFastImage style={styles.YourRecap} resizeMode={'contain'} source={images.poker_shuffled_your_recap} />
       </View>
 
-      <CustomText style={styles.HeaderText}>SUMMARY</CustomText>
-
-      <PokerShuffledUnderline icon={'heart'}/>
+      <PokerShuffledUnderline icon={'heart'} containerStyle={styles.Underline}/>
 
       {summaryStats.map((item) => (<SummaryItem key={item.key} {...item} />))}
 

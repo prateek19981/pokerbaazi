@@ -190,7 +190,7 @@ export const PokerShuffledModel = types
     overallTourneyStats: types.frozen({
       minAmount: '1 LAC',
       usersWonMinAmount: 1286,
-      totalDistributedAmount: '311Cr',
+      totalDistributedAmount: '311 Crore',
       topPerformer: {
         username: 'K C Rohit (Huskaral)',
         tourneyName: 'G.O.A.T 2022',

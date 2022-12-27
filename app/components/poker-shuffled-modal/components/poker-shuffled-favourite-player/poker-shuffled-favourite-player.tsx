@@ -63,7 +63,7 @@ export const PokerShuffledFavouritePlayer = ({ animatedValue }) => {
       <PokerShuffledUnderline icon={'diamond'} color={colors.palette.red6AB} containerStyle={styles.Underline}/>
 
       <CustomText style={styles.NormalText}>
-        Also, Thanks to you winning the{'\n'}<CustomText style={styles.HighlightedText}>most hands</CustomText> against
+        Also, thanks to you winning the{'\n'}<CustomText style={styles.HighlightedText}>most hands</CustomText> against
       </CustomText>
       <CustomText style={styles.HighlightedTextUsername} numberOfLines={1}>{favouriteOpponent.username}</CustomText>
       <CustomText style={styles.NormalText}>lost a bankable sum</CustomText>

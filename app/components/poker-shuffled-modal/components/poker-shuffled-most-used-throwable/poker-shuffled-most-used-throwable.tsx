@@ -51,7 +51,7 @@ export const PokerShuffledMostUsedThrowable = () => {
       <PokerShuffledUnderline icon={'heart'} containerStyle={styles.Underline}/>
 
       <CustomText style={styles.NormalText}>
-        You can get even more expressive{'\n'}With this year's
+        You can get even more expressive{'\n'}with this year's
         <CustomText style={styles.HighlightedText}> top throwable</CustomText>
       </CustomText>
 

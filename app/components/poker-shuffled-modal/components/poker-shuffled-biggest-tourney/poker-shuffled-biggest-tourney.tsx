@@ -60,8 +60,8 @@ export const PokerShuffledBiggestTourney = ({ animatedValue }: any) => {
       <CustomText style={styles.HighlightedTextAmount} numberOfLines={1}>{`₹${convertNumberToCommasKLC(tourneyBiggestWon.amount, false, true)}`}</CustomText>
       <CustomText style={styles.NormalText}>
         in <CustomText style={styles.HighlightedText} numberOfLines={1}>{tourneyBiggestWon.name}</CustomText>{'\n'}
-        {tourneyBiggestWon.startDate ? 'on' : ''}
-        {tourneyBiggestWon.startDate ? <CustomText style={styles.HighlightedText}>{formatDate(tourneyBiggestWon.startDate, 'Do MMM, YY')}</CustomText> : null}
+        {tourneyBiggestWon.startDate ? 'on ' : ''}
+        {tourneyBiggestWon.startDate ? <CustomText style={styles.HighlightedText}>{formatDate(tourneyBiggestWon.startDate, 'Do MMM\'YY')}</CustomText> : null}
       </CustomText>
 
     </View>
