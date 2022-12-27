@@ -2,6 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
+import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 const APP_SESSION_DURATION = 1
 
@@ -13,18 +14,22 @@ export enum AppLanguage {
 export const AppStateModel = types
   .model('AppStateModel', {
     appSessionCount: types.optional(types.number, 0),
+    isTutorialClosed: types.optional(types.boolean, false),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
     isBottom: types.optional(types.boolean, false),
+    tableAnimations: types.optional(types.boolean, true),
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
     achievedMilestone: null,
+    isDrawerOpen: false,
+    isStartTutorialVisible: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -37,7 +42,7 @@ export const AppStateModel = types
       } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
         return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
       }
-      return ""
+      return DEFAULT_SEGMENT_KEY
     }
   }))
   .actions((self) => ({
@@ -120,6 +125,22 @@ export const AppStateModel = types
       self.isBottom = !self.isBottom
     },
 
+    toggleTableAnimations: () => {
+      self.tableAnimations = !self.tableAnimations
+    },
+
+    toggleAppDrawer: () => {
+      self.isDrawerOpen = !self.isDrawerOpen
+    },
+
+    closeAppDrawer: () => {
+      self.isDrawerOpen = false
+    },
+
+    openAppDrawer: () => {
+      self.isDrawerOpen = true
+    },
+
     hideHowToUnlockFtdBonus: () => {
       self.showHowToUnlockFtd = false
     },
@@ -134,6 +155,15 @@ export const AppStateModel = types
       }
     },
 
+    setStartTutorialVisible: (status: boolean) => {
+      self.isStartTutorialVisible = status
+    },
+
+    setTutorialClosed: (status: boolean) => {
+      self.isTutorialClosed = status
+      self.isStartTutorialVisible = false
+    },
+
     clearAchievedMilestone: () => {
       self.achievedMilestone = null
     },
@@ -141,7 +171,7 @@ export const AppStateModel = types
     clearAppData: () => {
       self.showHowToUnlockFtd = true
       self.achievedMilestone = null
-
+      self.isTutorialClosed = false
     }
 
   }))

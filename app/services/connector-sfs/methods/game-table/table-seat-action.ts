@@ -103,7 +103,12 @@ function processUserCallAction(this: RoomHandler, params: any) {
     // username to be changed to userId later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
     this.fireAnimationEvent('table-player-advance-action-reset-checkbox', advanceAction)
+    if (this.parseString(params.caption) === 'BB') {
+      const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: params.timestamp }
+      this.fireAnimationEvent('table-post-blinds-hide', result)
+    }
   }
+
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
@@ -175,6 +180,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
     this.fireAnimationEvent('table-player-action-hide', stopSpinner)
+    this.fireAnimationEvent('table-player-advance-action-hide', stopSpinner)
   }
 
   this.fireAnimationEvent('table-player-status', userStatus)
@@ -226,6 +232,13 @@ function processUserInuseCaption(this:RoomHandler, params:any) {
   }
 }
 
+function processUserAutoBB(this: RoomHandler, params:any) {
+  if (this.parseString(params.userName) === sfsLoginDetails.username) {
+    const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: params.timestamp }
+    this.fireAnimationEvent('table-post-blinds-hide', result)
+  }
+}
+
 const ACTION_TO_PERFORM = {
   Call: processUserCallAction,
   AllIn: processUserAllInAction,
@@ -235,7 +248,8 @@ const ACTION_TO_PERFORM = {
   SB: processUserCallAction,
   BB: processUserCallAction,
   Straddle: processUserCallAction,
-  Inuse: processUserInuseCaption
+  Inuse: processUserInuseCaption,
+  AutoBB: processUserAutoBB
 }
 
 async function processSeatAction(this: RoomHandler, params: any) {

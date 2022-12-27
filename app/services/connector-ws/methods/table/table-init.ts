@@ -131,7 +131,12 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       const userState = getUserCaption.call(this, user, flopState)
       const state = flopState === 'postFlop' && ['sb', 'bb'].includes(userState) ? 'none' : userState
 
-      const cards = ['fold', 'waitingForBlinds'].includes(userState) || (userState === 'sitOut' && !this.isTourney) ? [] : getFormattedCards.call(this, userCards)
+      const stateArr = ['waitingForBlinds']
+      if (this.parseInt(user.userId) !== session.USER_ID) {
+        stateArr.push('fold')
+      }
+
+      const cards = stateArr.includes(userState) || (userState === 'sitOut' && !this.isTourney) ? [] : getFormattedCards.call(this, userCards)
 
       const location = user.state && user.state !== 'none'
         ? this.parseString(user.state)
@@ -866,6 +871,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.tableShifting = isShiftingTable
   gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
   gameState.timestamp = response.classObj.timestamp
+  gameState.isHandFinished = false
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp

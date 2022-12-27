@@ -4,11 +4,8 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
-    marginBottom: 10,
-    paddingBottom: 10,
     zIndex: 1,
     flexDirection: 'row',
-    paddingLeft: 16,
     paddingTop: 16,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
@@ -25,7 +22,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 7,
+    marginHorizontal: 7,
     justifyContent: 'center',
     marginRight: 16,
   } as ViewStyle,
@@ -57,7 +54,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ButtonContainer: {
-    marginRight: 16,
+    marginLeft: 16,
   } as ViewStyle,
 
   ButtonBackground: {
@@ -90,5 +87,73 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 7,
   } as ViewStyle,
+
+  DropdownNumberOfFilters: {
+    backgroundColor: colors.numberOfFiltersBackgroundColor,
+    width: 12,
+    height: 12,
+    borderRadius: 100,
+    marginLeft: 5
+  },
+
+  DropDownContainer: {
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+    borderWidth: 1,
+  } as ViewStyle,
+  DropDownContentContainer: {
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
+    paddingVertical: 10,
+  } as ViewStyle,
+  DropDownText: {
+    fontSize: 12,
+    marginLeft: 10,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+  DropDownItem: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    paddingVertical: 2,
+  } as ViewStyle,
+  CheckBoxContainerStyle: {
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 0,
+    margin: 0,
+    paddingVertical: 4
+  } as ViewStyle,
+  SelectionTitle: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
+  } as TextStyle,
+  RadioButtonTitleSelected: {
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
+  } as TextStyle,
+  DownArrowIcon: {
+    marginLeft: 5
+  },
+  SearchInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    height: 30,
+  },
+  InputStyle: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    marginBottom: 5
+  },
+  InputContainer: {
+    flex: 1
+  },
 
 })

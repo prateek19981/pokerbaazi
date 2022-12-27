@@ -9,8 +9,9 @@ import { translate } from '@translate'
 import { assets } from '../../../poker-table-view/poker-table-view.assets'
 
 import { styles } from './table-stub.styles'
+import { observer } from 'mobx-react-lite'
 
-export const TableStub: React.FunctionComponent = () => {
+export const TableStub: React.FunctionComponent = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -35,16 +36,20 @@ export const TableStub: React.FunctionComponent = () => {
           resizeMode={'contain'}
         />
 
-        <View style={styles.TableContentContainer}>
-          <CustomText style={styles.TableText}>{translate('pokerTable.noTableToShow')}</CustomText>
-          <CustomTouchableOpacity onPress={onButtonPress} style={styles.TableButton}>
-            <CustomText style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</CustomText>
-          </CustomTouchableOpacity>
-        </View>
+        {
+          store.PokerTables.openTablesInProgress
+            ? null
+            : <View style={styles.TableContentContainer}>
+                <CustomText style={styles.TableText}>{translate('pokerTable.noTableToShow')}</CustomText>
+                <CustomTouchableOpacity onPress={onButtonPress} style={styles.TableButton}>
+                  <CustomText style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</CustomText>
+                </CustomTouchableOpacity>
+              </View>
+        }
 
       </View>
 
     </View>
 
   )
-}
+})

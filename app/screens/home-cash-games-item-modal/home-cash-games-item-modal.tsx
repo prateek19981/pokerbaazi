@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Animated, FlatList, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -67,7 +67,7 @@ const GameTagBg = (props:any) => {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId, newGameEngine, isRit } = item || {}
+  const { gameId, newGameEngine, isRit, listType } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -105,6 +105,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           straddle: item.straddle,
           isPrivate: item.isPrivate,
           isAnonymous: item.isAnonymous,
+          gameType: GameVariants[item.gameType],
+          listType,
+          screenName: store.NavigationState.currentRouteName || ""
         },
       )
     }
@@ -112,7 +115,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
 
-      navigation.goBack()
+      // navigation.goBack()
 
       const params = {
         id: item.id,
@@ -141,6 +144,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         openTableIds: [item && params],
         disableAnimation: true,
       })
+
+      navigation.dispatch(StackActions.popToTop())
 
     }
   }

@@ -49,6 +49,11 @@ export const TRACK_EVENTS = {
   REGISTRATION: 'registration',
   BAAZI_FAIR_PLAY_CLICK: 'baazi_fair_play_click',
   HOW_PLAY_POKER_CLICKED: 'how_play_poker_clicked',
+  SEAT_SELECTED: 'seat_selected',
+  BUYIN: 'buyin',
+  TOUR_TAB_CHANGED: 'tour_tab_changed',
+  POKER_BREAK: 'poker_break',
+  PUSH_PERMISSION: 'push_permission',
 
   DRAWER_AVATAR_ICON_CLICKED: 'DRAWER_AVATAR_ICON_CLICKED',
   GAME_CHAT_TEMPLATE_ICON_CLICKED: 'GAME_CHAT_TEMPLATE_ICON_CLICKED',
@@ -64,6 +69,7 @@ export const TRACK_EVENTS = {
   TOURNAMENT_SELECTED: 'TOURNAMENT_SELECTED',
   TOURNAMENT_FILTER_APPLIED: 'TOURNAMENT_FILTER_APPLIED',
   TOURNAMENT_REGISTER: 'TOURNAMENT_REGISTER',
+  TOUR_REGISTER_CLICK: 'TOUR_REGISTER_CLICK',
   TOURNAMENT_UNREGISTER: 'TOURNAMENT_UNREGISTER',
   GAME_MENU_CLICKED: 'GAME_MENU_CLICKED',
   GAME_STATS_CLICKED: 'GAME_STATS_CLICKED',
@@ -200,6 +206,13 @@ export const TRACK_EVENTS = {
   EXPIRED_TARGET_TILE_CLICKED: 'expired_target_tile_clicked',
   MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
   MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked',
+
+  // Interactive Tutorial events
+  HOW_TO_PLAY_STARTED_IT: 'how_to_play_started_it',
+  HOW_TO_PLAY__SKIPPED_STARTED: 'how_to_play_skipped_started_it',
+  HOW_TO_PLAY_SKIPPED_COMPLETED: 'how_to_play_skipped_completed_it',
+  HOW_TO_PLAY_COMPLETED_IT: 'how_to_play_completed_it',
+  HOW_TO_PLAY_PRACTICE_CLICKED: 'how_to_play_practice_clicked_it',
 
   ...TRACK_EVENTS_SCHOOL
 }

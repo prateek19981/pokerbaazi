@@ -68,73 +68,70 @@ export const UsernameUpdateModal = observer(() => {
     }
   }, [userNickname])
 
+  if (!showUsernameUpdateModal) return null
+
   return (
-    <>
-    {
-      showUsernameUpdateModal
-        ? <SwipeModal
-          tag={'UsernameUpdateModal'}
-          isVisible={true}
-          enableSwipe={false}
-          slideDirection={'bottom'}
-          animationOffset={-500}
-          showHeader={false}
-          avoidKeyboard={true}
-          containerStyle={styles.Container}
-        >
-          <View style={styles.ContainerContent}>
-            <View style={styles.ViewContainer}>
-              <CustomText style={styles.ChangeUsernameText}>Change Your Username</CustomText>
-              <View style={styles.AlertContainer}>
-                <CustomImage source={images['username_alert']} style={styles.AlertImage} />
-                <CustomText style={styles.AlertText}>Last chance to update your username</CustomText>
-              </View>
-              <View style={styles.InputContainer}>
-                <BetterInput
-                  placeholder={'Username'}
-                  keyboardType={'email-address'}
-                  value={newUsername}
-                  returnKeyType={'done'}
-                  descriptiveText="Max. 15 characters, No special characters "
-                  onChangeText={handleUsernameChange}
-                  autoFocus={true}
-                  editable={!isUpdateUsernameLoading}
-                  placeholderStyle={styles.InputPlaceholder}
-                  style={styles.Input}
-                  isError={usernameErrorMessage}
-                  maxLength={15}
-                />
-                <CustomText style={styles.ErrorText} numberOfLines={2}>{usernameErrorMessage}</CustomText>
-              </View>
-              <View style={styles.NoteContainer}>
-                <CustomImage source={images['image_info']} style={styles.NoteImage} />
-                <CustomText style={styles.NoteText}>
-                  Please note that you can change your username only once. New username will be updated in your next table session.
-                </CustomText>
-              </View>
-              <View style={styles.InputContainer}>
-                <Button
-                  title="Save New Username"
-                  type="solid"
-                  raised={true}
-                  disabled={!newUsername || isUpdateUsernameLoading || isCheckingUserName || newUsername === userNickname || !!usernameErrorMessage}
-                  buttonStyle={styles.NextButtonContainer}
-                  disabledStyle={styles.NextButtonContainerDisabled}
-                  titleStyle={styles.NextText}
-                  onPress={checkUsernameAvailability}
-                  loading={isUpdateUsernameLoading || isCheckingUserName}
-                  disabledTitleStyle={styles.DisabledTitleStyle}
-                />
-                <CustomTouchableOpacity onPress={() => updateUsername()} style={styles.ContinueButtonContainer}>
-                  <CustomText style={styles.ContinueButtonText}>
-                    Continue With System Username
-                  </CustomText>
-                </CustomTouchableOpacity>
-              </View>
-            </View>
+    <SwipeModal
+      tag={'UsernameUpdateModal'}
+      isVisible={true}
+      enableSwipe={false}
+      slideDirection={'bottom'}
+      animationOffset={-500}
+      showHeader={false}
+      avoidKeyboard={true}
+      containerStyle={styles.Container}
+    >
+      <View style={styles.ContainerContent}>
+        <View style={styles.ViewContainer}>
+          <CustomText style={styles.ChangeUsernameText}>Change Your Username</CustomText>
+          <View style={styles.AlertContainer}>
+            <CustomImage source={images['username_alert']} style={styles.AlertImage} />
+            <CustomText style={styles.AlertText}>Last chance to update your username</CustomText>
           </View>
-        </SwipeModal> : null
-      }
-    </>
+          <View style={styles.InputContainer}>
+            <BetterInput
+              placeholder={'Username'}
+              keyboardType={'email-address'}
+              value={newUsername}
+              returnKeyType={'done'}
+              descriptiveText="Max. 15 characters, No special characters "
+              onChangeText={handleUsernameChange}
+              autoFocus={true}
+              editable={!isUpdateUsernameLoading}
+              placeholderStyle={styles.InputPlaceholder}
+              style={styles.Input}
+              isError={usernameErrorMessage}
+              maxLength={15}
+            />
+            <CustomText style={styles.ErrorText} numberOfLines={2}>{usernameErrorMessage}</CustomText>
+          </View>
+          <View style={styles.NoteContainer}>
+            <CustomImage source={images['image_info']} style={styles.NoteImage} />
+            <CustomText style={styles.NoteText}>
+              Please note that you can change your username only once. New username will be updated in your next table session.
+            </CustomText>
+          </View>
+          <View style={styles.InputContainer}>
+            <Button
+              title="Save New Username"
+              type="solid"
+              raised={true}
+              disabled={!newUsername || isUpdateUsernameLoading || isCheckingUserName || newUsername === userNickname || !!usernameErrorMessage}
+              buttonStyle={styles.NextButtonContainer}
+              disabledStyle={styles.NextButtonContainerDisabled}
+              titleStyle={styles.NextText}
+              onPress={checkUsernameAvailability}
+              loading={isUpdateUsernameLoading || isCheckingUserName}
+              disabledTitleStyle={styles.DisabledTitleStyle}
+            />
+            <CustomTouchableOpacity onPress={() => updateUsername()} style={styles.ContinueButtonContainer}>
+              <CustomText style={styles.ContinueButtonText}>
+                Continue With System Username
+              </CustomText>
+            </CustomTouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </SwipeModal>
   )
 })

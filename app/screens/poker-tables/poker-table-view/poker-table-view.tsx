@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { View } from 'react-native'
+import { AppState, AppStateStatus, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -19,10 +19,12 @@ import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus
 import { TableLogsButton } from './components/table-logs-button/table-logs-button'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
 import { TableCloseButton } from './components/table-close-button/table-close-button'
+import { TableCoinsPopupButton } from '../poker-table-view-new/components/table-coins-popup-button/table-coins-popup-button'
 
 import { tableBackgrounds, tableDesks } from './assets'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
+import { GameVariants, GAME_LIST_TYPE } from '@constants'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -43,14 +45,30 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
+  const appStateRef = useRef(AppState.currentState)
+
+  const appStateHandler = async (nextAppState: AppStateStatus) => {
+    const appState = appStateRef.current
+    if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
+      table.room.initRequest()
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
+      table.setInitialized(false)
+    }
+    appStateRef.current = nextAppState
+  }
 
   useEffect(() => {
+    let appStateListener
+    if (table.newGameEngine && !table.isZoom) {
+      appStateListener = AppState.addEventListener('change', appStateHandler)
+    }
     prevRoomId.current = table?.roomId
     Logger.log(`PokerTableView - MOUNT`)
 
     return () => {
 
       Logger.log(`PokerTableView - UNMOUNT`)
+      appStateListener?.remove()
 
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks()
@@ -257,8 +275,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         } else {
           eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
+        const listType = gameState?.isCashGame ? GAME_LIST_TYPE.CASH_GAME : gameState?.isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : gameState?.isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : gameState?.isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : ''
         trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-        trackEventCleverTap(eventName, store.AuthStore, { roomId: table.roomId }, true)
+        trackEventCleverTap(eventName, store.AuthStore, {
+          roomId: table.roomId,
+          gameType: GameVariants[table.gameId],
+          listType,
+          screenName: store.NavigationState.currentRouteName || "",
+        }, true)
         trackCustomBranchEvent(eventName, store.AuthStore, { roomId: table.roomId.toString() })
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
         if (store.PokerTables.isJoinSimilarInProgress) {
@@ -308,6 +332,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableFTDBonusButton gameState={gameState} table={table} />
       <TableLogsButton modals={modals} table={table} gameState={gameState}/>
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
+      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
 
       <View style={styles.TableContainer}>
         <CustomImage

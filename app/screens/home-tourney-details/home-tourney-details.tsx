@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, InteractionManager, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, GenericErrorLottie, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { images } from '@utils'
+import { images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
-import { GameVariants, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType } from '@constants'
+import { GameVariants, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType, LOBBY_TYPE } from '@constants'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
@@ -121,6 +121,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       }],
       disableAnimation: true
     })
+    navigation.dispatch(StackActions.popToTop())
   }
 
   const onButtonPress = useCallback(async () => {
@@ -128,6 +129,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       case TOURNEY_DETAILS_STATUS.REGISTER:
       case TOURNEY_DETAILS_STATUS.UNREGISTER:
       case TOURNEY_DETAILS_STATUS.LATE_REG: {
+        trackCustomEventFirebase(TRACK_EVENTS.TOUR_REGISTER_CLICK, store.AuthStore, {
+          screenName: store.NavigationState.currentRouteName || "",
+          gameType: GameVariants[tourney.gameId],
+          listType: LOBBY_TYPE[tourney.lobbyId],
+          isLateReg: tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG
+        })
         tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()
         break
       }

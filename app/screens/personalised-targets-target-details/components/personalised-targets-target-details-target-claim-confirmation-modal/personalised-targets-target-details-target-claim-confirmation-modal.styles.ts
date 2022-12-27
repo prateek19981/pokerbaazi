@@ -143,4 +143,30 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.palette.white,
   } as TextStyle,
+  ClaimableTextContainer: {
+    height: 30,
+    borderColor: colors.palette.yellowFFD5,
+    marginBottom: 10,
+    alignItems: 'center',
+    borderRadius: 5,
+  },
+  CanBeClaimedText: {
+    color: colors.palette.yellowFFD5,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    marginTop: 12
+  },
+  PrizeHintContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 5,
+    width: '80%',
+  },
+  PrizeHintText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    paddingTop: 10,
+    textAlign: 'center'
+  }
 })

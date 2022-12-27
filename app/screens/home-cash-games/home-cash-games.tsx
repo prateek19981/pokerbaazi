@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
-import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -89,7 +89,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible, activeLeaderboards } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
@@ -144,6 +144,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             openTableIds: null,
             disableAnimation: true,
           })
+          navigation.dispatch(StackActions.popToTop())
         },
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },
@@ -257,6 +258,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Device.isFree) {
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
+    store.HomeCashGamesGroupsStore.getActiveLeaderboards()
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
@@ -339,6 +341,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
                 filterDetails={filterDetails}
                 banners={(listBanners && showBanners) ? listBanners : null}
+                activeLeaderboards={activeLeaderboards}
               />
             )
           }

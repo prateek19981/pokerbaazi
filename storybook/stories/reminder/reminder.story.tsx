@@ -1,7 +1,7 @@
 import React from 'react'
-import { ScrollView, View } from 'react-native'
+import { ScrollView } from 'react-native'
 
-import { Button, CustomText } from '@components'
+import { CustomButton, CustomText } from '@components'
 import { Reminder } from '@services'
 
 import { styles } from './reminder.styles'
@@ -15,15 +15,13 @@ export const ReminderStory = () => {
   return (
     <ScrollView contentContainerStyle={styles.Container}>
       <CustomText style={styles.Header}>Reminder</CustomText>
-      <View style={styles.Row}>
-        <Button
-          title={'Set Reminder'}
-          titleStyle={styles.TableButtonTitle}
-          onPress={setReminder}
-          buttonStyle={styles.Button}
-          containerStyle={styles.RecordButtonContainer}
-        />
-      </View>
+      <CustomButton
+        type={'solid'}
+        title={'Set Reminder'}
+        titleStyle={styles.ButtonTitle}
+        onPress={setReminder}
+        style={styles.Button}
+      />
     </ScrollView>
   )
 }

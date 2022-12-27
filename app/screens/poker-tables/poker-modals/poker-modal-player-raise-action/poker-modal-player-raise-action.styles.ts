@@ -126,5 +126,26 @@ export const styles = StyleSheet.create({
   DividerContainer: {
     height: 1,
     backgroundColor: colors.palette.grey4F,
-  } as ViewStyle
+  } as ViewStyle,
+
+  LottieContainer: {
+    display: 'none',
+  },
+
+  pulseLottie: {
+    position: 'absolute',
+    width: 104,
+    height: 30,
+    right: 0,
+    bottom: Device.isAndroid ? 23 : 15,
+  },
+
+  pointerLottie: {
+    position: 'absolute',
+    bottom: Device.isAndroid ? -14 : -9,
+    right: Device.isAndroid ? -10 : -6,
+    width: 135,
+    height: 135,
+    transform: [{ rotate: '-10deg' }]
+  }
 })

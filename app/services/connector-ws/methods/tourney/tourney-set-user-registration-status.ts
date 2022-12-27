@@ -25,7 +25,7 @@ function processTourneyRegStatus(this: TourneyConnector, response: any) {
       result.data.regMessage = this.parseString(source.message)
     }
 
-    result.data.isUserRegistered = !this.parseBool(source.success)
+    result.data.isUserRegistered = !this.parseBool(source?.success)
 
   }
 

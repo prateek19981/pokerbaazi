@@ -25,6 +25,8 @@ import { BlockPlayer } from '../blocks/block-player/block-player'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { Logger } from '@services'
+import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { useStores } from '@models'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
@@ -60,6 +62,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const blockerVisible = useRef(false)
   const gameStateRef = useRef(gameState)
   const currentTableIndex = useRef(tableIndex)
+  const store = useStores()
 
   const blocksCommonValues = useRef({
     values: {
@@ -140,10 +143,14 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   const onPlayerImagePress = useCallback(seatId => {
     Logger.info('onPlayerImagePress seatId: ', seatId, gameStateRef.current.userSeats)
-    const seatInfo = gameStateRef.current.userSeats.find((user: any) => user.seatId === seatId)
+    const seatInfo = gameStateRef.current.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
     Logger.info('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.userSeats)
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.isTourney) {
+        trackCustomEventFirebase(TRACK_EVENTS.SEAT_SELECTED, store.AuthStore, {
+          screenName: store.NavigationState.currentRouteName || "",
+          bigBlind: gameState.gameBigBlind
+        })
         modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex.current)
       }
     } else {

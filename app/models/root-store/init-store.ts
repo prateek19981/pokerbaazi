@@ -2,11 +2,12 @@ import { onSnapshot } from 'mobx-state-tree'
 
 import { Storage } from '@utils'
 import { Sentry } from '@services'
+import { config } from '@config'
+import { Device } from '@baazi-games/rn-utils-device'
 
 import { Environment } from '../environment'
 import { RootStore, RootStoreModel } from './root-store'
 import { initialListSwitchItems } from '../poker-tables'
-import { config } from '@config'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -43,6 +44,11 @@ const storesToBackup = [
   'BiometricsStore',
   'AppStateStore',
 ]
+
+if (!Device.isRelease) {
+  storesToBackup.push('DebuggerStore')
+}
+
 function migrateBetOptionLabel(betOptions:Array<number|string>) {
   if (betOptions.length && typeof betOptions[0] === 'string') {
     return betOptions
@@ -147,7 +153,6 @@ export async function initStore() {
         }
       }
       rootStore = RootStoreModel.create(dataFromStorage, env)
-      await env.setup(rootStore)
 
     } catch (e) {
       Sentry.log(`Initial root store error: ${e}`)

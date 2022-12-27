@@ -104,7 +104,7 @@ export const HomeTourneyListModel = types
     fetchRegisteredTourney: flow(function*(lobbyType: number) {
       self.isRegisteredTourneyLoading = true
       const data = yield self.env.lobbyConnector.getRegisteredTourneys(lobbyType, 1)
-      if (data.success) {
+      if (data?.success) {
         self.isRegisteredTourneyLoading = false
         self.isRegisteredTourneyTimeout = false
         self.setRegisteredTourneyList(data.list)

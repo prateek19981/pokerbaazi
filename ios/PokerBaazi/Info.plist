@@ -85,6 +85,8 @@
 	<string>$(CODE_PUSH_DEPLOYMENT_KEY)</string>
 	<key>FacebookAppID</key>
 	<string>$(FACEBOOK_APP_ID)</string>
+  <key>FacebookClientToken</key>
+  <string>$(FACEBOOK_CLIENT_TOKEN)</string>
 	<key>FacebookDisplayName</key>
 	<string>PokerBaazi</string>
 	<key>FirebaseAutomaticScreenReportingEnabled</key>
@@ -171,17 +173,6 @@
 	<string>This app requires a photo-library access to run and function properly</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>The information collected will help us provide a personalized experience for you in compliance with our Privacy Policy</string>
-	<key>SmartechKeys</key>
-	<dict>
-		<key>SmartechAppGroup</key>
-		<string>group.com.baazigames.pokerbaazi</string>
-		<key>SmartechAppId</key>
-		<string>3f4d93f6ecde3414cb23c6000e829fce</string>
-		<key>SmartechAutoFetchLocation</key>
-		<true/>
-		<key>SmartechUseAdvId</key>
-		<true/>
-	</dict>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

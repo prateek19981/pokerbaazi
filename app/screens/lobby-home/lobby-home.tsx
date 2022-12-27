@@ -1,14 +1,23 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState, useCallback } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, ClevertapNativeDisplay } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
+import {
+  AudioPlayerComponent,
+  CustomImageBackground,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  HomeScreen,
+  IconHeader,
+  Nudge,
+  ScreenHeader,
+} from '@components'
+import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, pendingDeeplink, pushNotificationPermission, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, CleverTapNativeDisplayService, getFirebaseNotificationToken, Sentry } from '@services'
+import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
 
@@ -125,10 +134,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
-  const isFocused = useRef(false)
+  const isFocused = useIsFocused()
 
-  const { homeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
-  const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
+  const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
 
@@ -150,7 +159,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppStaticConfigStore.fetchAppStaticConfig()
+    await store.AppStaticConfigStore.fetchAppStaticConfig("")
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
@@ -159,46 +168,45 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     setShowUpdatePrompt(!showUpdatePrompt)
   }
 
-  useFocusEffect(
-    useCallback(() => {
+  useEffect(() => {
+    const onBackPress = () => {
+      Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
+        { text: 'Cancel', onPress: () => null, style: 'cancel' },
+        { text: 'YES', onPress: () => BackHandler.exitApp() },
+      ])
+      return true
+    }
+
+    let hardwareBackListener
+    if (isFocused) {
       getRequiredDetails(isInitialDataFetched.current)
-      StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
       isInitialDataFetched.current = true
-      isFocused.current = true
-
-      const onBackPress = () => {
-        Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
-          { text: 'Cancel', onPress: () => null, style: 'cancel' },
-          { text: 'YES', onPress: () => BackHandler.exitApp() },
-        ])
-        return true
-      }
-
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
-
-      return () => {
-        isFocused.current = false
-        StatusBar.setBarStyle('light-content', false)
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
-      }
-    }, [isDark]),
-  )
+      hardwareBackListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
+    } else {
+      hardwareBackListener?.remove()
+    }
+    return () => {
+      hardwareBackListener?.remove()
+    }
+  }, [isFocused])
 
   useEffect(() => {
-    if (isFocused.current) {
+    if (isFocused) {
       StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
     }
-  }, [isDark])
+  }, [isDark, isFocused])
 
   useEffect(() => {
     (async () => {
       try {
         store.AppStateStore.updateAppSessionCount()
         store.AppBannersStore.fetchAppBanners()
-        store.AppStaticConfigStore.fetchAppStaticConfig()
+        store.AppStaticConfigStore.fetchAppStaticConfig("")
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
+        // Get push notification permission for Android 13 users and track user action
+        pushNotificationPermission(store.AuthStore)
         branchUnsubscribe.current = await initBranch(navigation, store)
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
@@ -233,13 +241,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         setLoaded(true)
 
-        if (Device.isTest) {
-          const response = await CleverTapNativeDisplayService.getClevertapDisplayUnits()
-          store.AppConfigStore.updateUserSegment(response?.custom_kv?.USER_SEGMENT_ID)
-        }
-
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
+        if (!store.AppStateStore.isTutorialClosed && !store.PokerTables.openTables.length && store?.AppStateStore?.appSessionCount < 3) {
+          store.AppStateStore.setStartTutorialVisible(true)
+        }
 
       } catch (err) {
         console.log('ERROR', err)
@@ -275,6 +281,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       />
     )
   }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
+
+  if (store.isTableFocused) {
+    return null
+  }
 
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>

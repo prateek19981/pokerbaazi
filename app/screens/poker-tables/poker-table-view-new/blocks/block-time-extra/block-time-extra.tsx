@@ -43,9 +43,11 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
     spinning.value = `0${time}`.slice(-2)
   }
 
-  const textLabelProps = useAnimatedProps(() => {
-    return { text: `${spinning.value}` || `00` } as any
-  })
+  const spinningValue = useAnimatedProps(() => {
+    return {
+      text: `${spinning.value}`
+    } as any
+  }, [])
 
   useImperativeHandle(ref, () => ({
 
@@ -70,7 +72,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   return (
     <Animated.View style={[styles.Container, style]}>
       <CustomFastImage style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']} />
-      <AnimatedTextInput animatedProps={textLabelProps} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} />
+      <AnimatedTextInput animatedProps={spinningValue} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} />
     </Animated.View>
   )
 

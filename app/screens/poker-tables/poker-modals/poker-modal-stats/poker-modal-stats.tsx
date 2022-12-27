@@ -21,7 +21,7 @@ interface PokerModalStatsComponentProps {
   time: number
   gameBigBlind: number
   onHide: () => void
-  setModalOpen: () => void
+  onShow: () => void
   loaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
@@ -79,325 +79,317 @@ const ChartSection = (props) => {
   )
 }
 
-const PokerModalStatsComponent = memo(
-  forwardRef((props: PokerModalStatsComponentProps, ref) => {
-    const store = useStores()
-    const {
-      username,
-      userStats,
-      profitLossData,
-      userTotalCount,
-      isSeated,
-      isZoom,
-      time,
-      onHide,
-      renderContent,
-      loaderContainerRef,
-      loaderRef,
-      setModalOpen,
-      gameBigBlind,
-      commonModalRef
-    } = props
+const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponentProps, ref) => {
+  const store = useStores()
+  const {
+    username,
+    userStats,
+    profitLossData,
+    userTotalCount,
+    isSeated,
+    isZoom,
+    time,
+    onHide,
+    renderContent,
+    loaderContainerRef,
+    loaderRef,
+    onShow,
+    gameBigBlind,
+    commonModalRef,
+  } = props
 
-    const {
-      wonHands,
-      flopSeen,
-      flopSeenOnBB,
-      flopSeenOnSB,
-      flopSeenOther,
-      noShowDown,
-      showDown,
-      numberOfPlayedHands,
-    } = userStats || { }
+  const {
+    wonHands,
+    flopSeen,
+    flopSeenOnBB,
+    flopSeenOnSB,
+    flopSeenOther,
+    noShowDown,
+    showDown,
+    numberOfPlayedHands,
+  } = userStats || { }
 
-    const sortedProfitList = profitLossData?.sort((a, b) => {
-      const multipleUsernameString = `${username.toLowerCase()}(`
-      if (
-        (String(a.username).toLowerCase() === String(username).toLowerCase()) ||
-        String(a.username).toLowerCase().indexOf(multipleUsernameString) >= 0
-      ) {
-        return -1
-      } else if (
-        (String(b.username).toLowerCase() === String(username).toLowerCase()) ||
-        String(b.username).toLowerCase().indexOf(multipleUsernameString) >= 0
-      ) {
-        return 1
-      }
-      return (b.profit - a.profit)
-    })
-
-    const gameStatsModalRef = useRef(null)
-    const mainContainerRef = useRef<View>(null)
-
-    const flopSeenData = [
-      {
-        label: translate('pokerTable.onSB'),
-        valueInPercent: getPercent(flopSeenOnSB, flopSeen, 0),
-        color: colors.palette.green8B,
-      },
-      {
-        label: translate('pokerTable.onBB'),
-        valueInPercent: getPercent(flopSeenOnBB, flopSeen, 0),
-        color: colors.palette.orange43,
-      },
-      {
-        label: translate('pokerTable.others'),
-        valueInPercent: getPercent(flopSeenOther, flopSeen, 0),
-        color: colors.palette.red4E
-      },
-    ]
-
-    const totalDown = showDown + noShowDown
-
-    const handsWonData = [
-      {
-        label: translate('pokerTable.showdown'),
-        valueInPercent: getPercent(showDown, totalDown, 0),
-        color: colors.palette.green8B,
-      }, {
-        label: translate('pokerTable.noShowdown'),
-        valueInPercent: getPercent(noShowDown, totalDown, 0),
-        color: colors.palette.orange43,
-      },
-    ]
-    const show = () => {
-      gameStatsModalRef.current?.show()
+  const sortedProfitList = profitLossData?.sort((a, b) => {
+    const multipleUsernameString = `${username.toLowerCase()}(`
+    if (
+      (String(a.username).toLowerCase() === String(username).toLowerCase()) ||
+      String(a.username).toLowerCase().indexOf(multipleUsernameString) >= 0
+    ) {
+      return -1
+    } else if (
+      (String(b.username).toLowerCase() === String(username).toLowerCase()) ||
+      String(b.username).toLowerCase().indexOf(multipleUsernameString) >= 0
+    ) {
+      return 1
     }
+    return (b.profit - a.profit)
+  })
 
-    const hide = () => {
-      gameStatsModalRef.current?.hide()
-    }
+  const gameStatsModalRef = useRef(null)
+  const mainContainerRef = useRef<View>(null)
 
-    const onModalHide = useRef(() => {
-      gameStatsModalRef.current?.hide()
-      onHide()
-    }).current
+  const flopSeenData = [
+    {
+      label: translate('pokerTable.onSB'),
+      valueInPercent: getPercent(flopSeenOnSB, flopSeen, 0),
+      color: colors.palette.green8B,
+    },
+    {
+      label: translate('pokerTable.onBB'),
+      valueInPercent: getPercent(flopSeenOnBB, flopSeen, 0),
+      color: colors.palette.orange43,
+    },
+    {
+      label: translate('pokerTable.others'),
+      valueInPercent: getPercent(flopSeenOther, flopSeen, 0),
+      color: colors.palette.red4E
+    },
+  ]
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+  const totalDown = showDown + noShowDown
 
-    const getItemLayout = (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    }
+  const handsWonData = [
+    {
+      label: translate('pokerTable.showdown'),
+      valueInPercent: getPercent(showDown, totalDown, 0),
+      color: colors.palette.green8B,
+    }, {
+      label: translate('pokerTable.noShowdown'),
+      valueInPercent: getPercent(noShowDown, totalDown, 0),
+      color: colors.palette.orange43,
+    },
+  ]
 
-    const renderListItem = ({ item }) => {
-      const multipleUsernameString = `${username.toLowerCase()}(`
-      const isSelf =
-        String(item.username).toLowerCase() === String(username).toLowerCase() ||
-        String(item.username).toLowerCase().indexOf(multipleUsernameString) >= 0
-      const isProfit = item.profit > 0
-      return (
-        <View style={styles.ContentListItem}>
-          <CustomText numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>
-            {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
-          </CustomText>
-          <CustomText numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
-            {store.PokerTables.getFormattedBalance(item.buyIn, gameBigBlind, false)}
-          </CustomText>
-          <CustomText
-            numberOfLines={1}
-            style={[
-              styles.ContentListRightItemText,
-              isSelf ? styles.ContentTextForMe : !isProfit && styles.ContentListRightItemTextRed,
-            ]}
-          >
-            {isProfit ? '+' : ''}
-            {store.PokerTables.getFormattedBalance(item.profit, gameBigBlind, false)}
-          </CustomText>
-        </View>
-      )
-    }
+  const show = useRef(() => {
+    gameStatsModalRef.current?.show()
+  }).current
 
-    const footerComponent = () => {
-      return !profitLossData?.length ? null : (
-        <CustomText style={styles.HelperText}>
-          {translate('pokerTable.statsOnlyForCurrentSeatedPlayers')}
-        </CustomText>
-      )
-    }
+  const hide = useRef(() => {
+    gameStatsModalRef.current?.hide()
+  }).current
 
-    const onInfoIconPress = () => {
-      if (commonModalRef?.current) {
-        commonModalRef.current.show({
-          message: translate('pokerTable.antiBankingInfo'),
-          header: translate('pokerTable.antiBankingHeader'),
-          secondHeader: translate('pokerTable.unfairPolicyHeader'),
-          secondDescription: translate('pokerTable.unfairPolicyInfo'),
-          footerText: translate('pokerTable.rakeInfo'),
-          buttons: [
-            { label: 'Okay', handler: () => commonModalRef.current?.hide() },
-          ],
-        })
-      }
-    }
+  const onModalHide = useRef(() => {
+    onHide()
+  }).current
 
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
+  const renderListItem = ({ item }) => {
+    const multipleUsernameString = `${username.toLowerCase()}(`
+    const isSelf =
+      String(item.username).toLowerCase() === String(username).toLowerCase() ||
+      String(item.username).toLowerCase().indexOf(multipleUsernameString) >= 0
+    const isProfit = item.profit > 0
     return (
-      <SwipeModal
-        ref={gameStatsModalRef}
-        tag={'PokerModalStats'}
-        onBackdropPress={hide}
-        onModalHide={onModalHide}
-        showHeader={false}
-        horizontal={true}
-        slideDirection={'right'}
-        animationOffset={-200}
-        animationDuration={300}
-        contentContainerStyle={styles.Container}
-        animatedContainerStyle={styles.Container}
-        lazy={true}
-        modalStyle={styles.Modal}
-        onModalShow={setModalOpen}
-        renderContent={renderContent}
-        loaderContainerRef={loaderContainerRef}
-        loaderRef={loaderRef}
-      >
-        <View ref={mainContainerRef} style={styles.StatsContainer}>
-          <View style={styles.GameResultContainer}>
-            <View style={styles.HeaderContainer}>
-              <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-              <CustomText style={styles.HeaderText}>
-                {translate('pokerTable.gameResults')}
-              </CustomText>
-              {
-                isZoom ? (
-                  <View style={styles.PlayerCountContainer}>
-                    <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
-                    <CustomText style={styles.PlayerCountText}>{userTotalCount}</CustomText>
-                  </View>
-                ) : null
-              }
-            </View>
-            {
-              isZoom
-                ? null
-                : (
-                  <View style = {styles.AntiBankingTimeContainer}>
-                    <CustomText style={styles.AntiBankingTimeText}>
-                      {translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))}
-                    </CustomText>
-                    <CustomTouchableOpacity
-                      onPress={onInfoIconPress}
-                      hitSlop={styles.InfoIconContainerHitSlop}
-                    >
-                      <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
-                    </CustomTouchableOpacity>
-                    </View>
-                  )
-            }
-            <View style={[styles.ListHeaderContainer, styles.PV8]}>
-              <CustomText numberOfLines={1} style={styles.ListHeaderTextLeft}>
-                {translate('pokerTable.player')}
-              </CustomText>
-              <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
-                {translate('pokerTable.buyIn')}
-              </CustomText>
-              <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
-                {translate('pokerTable.winnings')}
-              </CustomText>
-            </View>
-            <View style={styles.StatsContainer}>
-              <FlatList
-                style={styles.FlatList}
-                data={sortedProfitList}
-                renderItem={renderListItem}
-                keyExtractor={(item, index) => `${item.username}-${index}`}
-                getItemLayout={getItemLayout}
-                ListEmptyComponent={
-                  <GenericErrorLottie
-                    detail={translate(`emptyStateMessages.noGameResultsAvailable`)}
-                    isLottie={false}
-                    isImage={false}
-                  />
-                }
-                ListFooterComponent={footerComponent}
-                ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} />}
-              />
-            </View>
-          </View>
+      <View style={styles.ContentListItem}>
+        <CustomText numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>
+          {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
+        </CustomText>
+        <CustomText numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
+          {store.PokerTables.getFormattedBalance(item.buyIn, gameBigBlind, false)}
+        </CustomText>
+        <CustomText
+          numberOfLines={1}
+          style={[
+            styles.ContentListRightItemText,
+            isSelf ? styles.ContentTextForMe : !isProfit && styles.ContentListRightItemTextRed,
+          ]}
+        >
+          {isProfit ? '+' : ''}
+          {store.PokerTables.getFormattedBalance(item.profit, gameBigBlind, false)}
+        </CustomText>
+      </View>
+    )
+  }
 
-          <View style={styles.SessionStatsContainer}>
-            <View style={styles.HeaderContainer}>
-              <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-              <CustomText style={[styles.HeaderText, styles.MV10]}>{translate('pokerTable.mySessionStats')}</CustomText>
-            </View>
-            {isSeated ? (
-              <>
-                {!isZoom &&
-                  <ChartSection
-                    headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}% (${flopSeen})`)}
-                    chartData={flopSeenData}
-                    numberOfPlayedHands={numberOfPlayedHands}
-                    newType={true}
-                  />
-                }
-                <ChartSection
-                  headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', `${getPercent(wonHands, numberOfPlayedHands, 0)}% (${wonHands})`)}
-                  chartData={handsWonData}
-                  numberOfPlayedHands={numberOfPlayedHands}
-                />
-              </>
-            ) : (
-              <View style={styles.EmptyStatsContainer}>
-                <View style={styles.ListHeaderContainer}>
-                  <CustomText style={styles.ListHeaderTextCenter}>
-                    {translate('pokerTable.noStatsAvailable')}
-                  </CustomText>
+  const footerComponent = () => {
+    return !profitLossData?.length ? null : (
+      <CustomText style={styles.HelperText}>
+        {translate('pokerTable.statsOnlyForCurrentSeatedPlayers')}
+      </CustomText>
+    )
+  }
+
+  const onInfoIconPress = () => {
+    if (commonModalRef?.current) {
+      commonModalRef.current.show({
+        message: translate('pokerTable.antiBankingInfo'),
+        header: translate('pokerTable.antiBankingHeader'),
+        secondHeader: translate('pokerTable.unfairPolicyHeader'),
+        secondDescription: translate('pokerTable.unfairPolicyInfo'),
+        footerText: translate('pokerTable.rakeInfo'),
+        buttons: [
+          { label: 'Okay', handler: () => commonModalRef.current?.hide() },
+        ],
+      })
+    }
+  }
+
+  return (
+    <SwipeModal
+      ref={gameStatsModalRef}
+      tag={'PokerModalStats'}
+      onBackdropPress={hide}
+      showHeader={false}
+      horizontal={true}
+      slideDirection={'right'}
+      animationOffset={-150}
+      animationInDuration={250}
+      animationOutDuration={250}
+      contentContainerStyle={styles.Container}
+      animatedContainerStyle={styles.Container}
+      lazy={true}
+      modalStyle={styles.Modal}
+      renderContent={renderContent}
+      loaderContainerRef={loaderContainerRef}
+      loaderRef={loaderRef}
+      onModalHide={onModalHide}
+      onModalShow={onShow}
+    >
+      <View ref={mainContainerRef} style={styles.StatsContainer}>
+        <View style={styles.GameResultContainer}>
+          <View style={styles.HeaderContainer}>
+            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+            <CustomText style={styles.HeaderText}>
+              {translate('pokerTable.gameResults')}
+            </CustomText>
+            {
+              isZoom ? (
+                <View style={styles.PlayerCountContainer}>
+                  <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
+                  <CustomText style={styles.PlayerCountText}>{userTotalCount}</CustomText>
                 </View>
+              ) : null
+            }
+          </View>
+          {
+            isZoom
+              ? null
+              : (
+                <View style = {styles.AntiBankingTimeContainer}>
+                  <CustomText style={styles.AntiBankingTimeText}>
+                    {translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))}
+                  </CustomText>
+                  <CustomTouchableOpacity
+                    onPress={onInfoIconPress}
+                    hitSlop={styles.InfoIconContainerHitSlop}
+                  >
+                    <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
+                  </CustomTouchableOpacity>
+                  </View>
+                )
+          }
+          <View style={[styles.ListHeaderContainer, styles.PV8]}>
+            <CustomText numberOfLines={1} style={styles.ListHeaderTextLeft}>
+              {translate('pokerTable.player')}
+            </CustomText>
+            <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
+              {translate('pokerTable.buyIn')}
+            </CustomText>
+            <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
+              {translate('pokerTable.winnings')}
+            </CustomText>
+          </View>
+          <View style={styles.StatsContainer}>
+            <FlatList
+              style={styles.FlatList}
+              data={sortedProfitList}
+              renderItem={renderListItem}
+              keyExtractor={(item, index) => `${item.username}-${index}`}
+              getItemLayout={getItemLayout}
+              ListEmptyComponent={
                 <GenericErrorLottie
-                  detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}
+                  detail={translate(`emptyStateMessages.noGameResultsAvailable`)}
                   isLottie={false}
                   isImage={false}
                 />
-              </View>
-            )}
+              }
+              ListFooterComponent={footerComponent}
+              ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} />}
+            />
           </View>
         </View>
-      </SwipeModal>
-    )
-  }),
+
+        <View style={styles.SessionStatsContainer}>
+          <View style={styles.HeaderContainer}>
+            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+            <CustomText style={[styles.HeaderText, styles.MV10]}>{translate('pokerTable.mySessionStats')}</CustomText>
+          </View>
+          {isSeated ? (
+            <>
+              {!isZoom &&
+                <ChartSection
+                  headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}% (${flopSeen})`)}
+                  chartData={flopSeenData}
+                  numberOfPlayedHands={numberOfPlayedHands}
+                  newType={true}
+                />
+              }
+              <ChartSection
+                headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', `${getPercent(wonHands, numberOfPlayedHands, 0)}% (${wonHands})`)}
+                chartData={handsWonData}
+                numberOfPlayedHands={numberOfPlayedHands}
+              />
+            </>
+          ) : (
+            <View style={styles.EmptyStatsContainer}>
+              <View style={styles.ListHeaderContainer}>
+                <CustomText style={styles.ListHeaderTextCenter}>
+                  {translate('pokerTable.noStatsAvailable')}
+                </CustomText>
+              </View>
+              <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}
+                isLottie={false}
+                isImage={false}
+              />
+            </View>
+          )}
+        </View>
+      </View>
+    </SwipeModal>
+  ) }),
 )
 
 interface PokerModalStatsProps {
   componentsRef: SharedComponentsRef
 }
 
+const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0, gameStats: {}, gameAntiBankingTime: 0, userSeated: false, roomId: null, gameBigBlind: null, isZoom: false }
+
 export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => {
   const store = useStores()
   const { commonModal } = props.componentsRef
 
-  const [data, setData] = useState({
-    loaded: false,
-    userProfitLossList: [],
-    userTotalCount: 0,
-    gameStats: {},
-    gameAntiBankingTime: 0,
-    userSeated: false,
-    roomId: null,
-    gameBigBlind: null,
-    isZoom: false,
-  })
+  const [data, setData] = useState(initialState)
 
   const gameStatsModalRef = useRef(null)
   const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
+
   const isModalOpen = useRef(false)
-  const isDataReceived = useRef(false)
+  const statsData = useRef(null)
 
   const loaderHide = () => {
     loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
   }
 
-  const setModalOpen = () => {
-    if (isDataReceived.current) {
-      loaderHide()
-    }
-    isModalOpen.current = true
-  }
-
   const loaderShow = () => {
     loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
     loaderRef.current.setNativeProps({ animating: true })
   }
+
+  const putData = useRef(() => {
+    if (isModalOpen.current && statsData.current) {
+      setData(statsData.current)
+      loaderHide()
+    }
+  }).current
 
   const getData = useRef(async (gameState) => {
     const table = store.PokerTables.activeTable
@@ -408,12 +400,11 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     let gameStatsData = { gameStats: {} }
     if (table.userSeated) {
       const data = await _table.getUserStatistics()
-      if (data.success) {
+      if (data?.success) {
         gameStatsData = data
       }
     }
-
-    setData({
+    statsData.current = {
       loaded: true,
       userProfitLossList,
       userTotalCount,
@@ -423,28 +414,21 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       roomId: table.roomId,
       gameBigBlind,
       isZoom: table?.lobbyId && table?.lobbyId === 11
-    })
-
-    if (isModalOpen.current) {
-      loaderHide()
     }
-    isDataReceived.current = true
+    putData()
   }).current
 
-  const onHide = () => {
-    setData({
-      loaded: false,
-      userProfitLossList: [],
-      userTotalCount: 0,
-      gameStats: {},
-      gameAntiBankingTime: 0,
-      userSeated: false,
-      roomId: null,
-      gameBigBlind: null,
-      isZoom: false,
-    })
+  const onShow = useRef(async () => {
+    isModalOpen.current = true
+    putData()
+  }).current
+
+  const onHide = useRef(() => {
+    isModalOpen.current = false
+    statsData.current = null
     loaderHide()
-  }
+    setData(initialState)
+  }).current
 
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
@@ -473,11 +457,11 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       time={data.gameAntiBankingTime}
       gameBigBlind={data.gameBigBlind}
       renderContent={data.loaded}
-      onHide={onHide}
       loaderContainerRef={loaderContainerRef}
       loaderRef={loaderRef}
-      setModalOpen={setModalOpen}
       commonModalRef={commonModal}
+      onHide={onHide}
+      onShow={onShow}
     />
   )
 })

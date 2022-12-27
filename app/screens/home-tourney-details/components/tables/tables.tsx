@@ -20,6 +20,7 @@ import { useTheme } from '@theme'
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { ITEM_HEIGHT, makeStyles } from './tables.styles'
 import { ListLoader } from '../loader/loader'
+import { StackActions } from '@react-navigation/native'
 
 export interface TablesScreenProps {
   tourney: TourneyType,
@@ -53,6 +54,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
       }],
       disableAnimation: true
     })
+    navigation.dispatch(StackActions.popToTop())
   }
 
   const onTablePress = useCallback(async item => {

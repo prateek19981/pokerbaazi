@@ -1,6 +1,6 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
-import { convertNumberToCommasKLC } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC } from '@utils'
 import { GAME_TYPE, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
@@ -174,12 +174,12 @@ const pokerTableMainActions = (self) => ({
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
-    if (tableInfo.success && !tableInfo.data) return null // Sometimes getSimilarTable returns null
+    if (tableInfo?.success && !tableInfo?.data) return null // Sometimes getSimilarTable returns null
     const sameTable = self.openTables.find(table => {
       return ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id))
     })
     if (sameTable) return null
-    if (tableInfo.success && tableInfo.data) {
+    if (tableInfo?.success && tableInfo?.data) {
       const table = PokerTableViewModel.create(tableInfo.data)
       self.openTables.push(table)
       return table
@@ -234,7 +234,7 @@ const pokerTableMainActions = (self) => ({
     if (self.openTables[oldActiveTableIndex] !== self.activeTable) {
       return self.activeTable
     }
-    const newActiveTableIndex = (oldActiveTableIndex + 1) === self.openTables.length ? 0 : oldActiveTableIndex + 1
+    const newActiveTableIndex = (oldActiveTableIndex + 1) === self.openTables.length ? oldActiveTableIndex - 1 : oldActiveTableIndex + 1
     return self.openTables[newActiveTableIndex] ?? null
   },
 
@@ -419,6 +419,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   formatBalance() {
+    self.isVibrationSelected && AppHaptics.stackChangeHaptic()
     const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
     if (settingOptions) {
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB

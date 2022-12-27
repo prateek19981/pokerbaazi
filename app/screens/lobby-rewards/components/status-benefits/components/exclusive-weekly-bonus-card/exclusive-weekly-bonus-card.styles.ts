@@ -201,6 +201,8 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     backgroundColor: colors.palette.blue04,
     paddingVertical: 10,
+    marginTop: 7,
+    width: 162,
   } as ViewStyle,
 
   WithdrawButtonContainer: {

@@ -17,10 +17,16 @@ export const AOF_FILTERS = [
 ]
 
 export const TOURNEY_FILTERS = [
+  { title: 'Buy In', key: 'buyIn', enabled: true },
   { title: 'My Tourneys', key: 'categoryMyTourneys', enabled: true },
   { title: 'Featured', key: 'categoryFeatured', enabled: true },
   { title: 'Upcoming', key: 'categoryUpcoming', enabled: true },
   { title: 'Hide Satellites', key: 'categoryHideSatellites', enabled: true },
   { title: 'Started', key: 'categoryStarted', enabled: true },
   { title: 'Finished', key: 'categoryFinished', enabled: true },
+]
+export const buyInDropDownFilters = [
+  { key: 'buyInLow', title: 'Low (<₹100)' },
+  { key: 'buyInMid', title: 'Mid (₹100-₹1,000)' },
+  { key: 'buyInHigh', title: 'High (>₹1,000)' },
 ]

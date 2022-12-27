@@ -28,20 +28,20 @@ export const RecordingAnimation = memo(forwardRef((props, ref) => {
 
   const start = async () => {
     scaleY.value = withRepeat(withSequence(
-      withTiming(8, { duration: 100 }),
-      withTiming(12, { duration: 100 })
+      withTiming(8, { duration: 200 }),
+      withTiming(12, { duration: 200 })
     ), -1)
     scaleY2.value = withRepeat(withSequence(
-      withTiming(24, { duration: 175 }),
-      withTiming(12, { duration: 175 })
+      withTiming(24, { duration: 350 }),
+      withTiming(12, { duration: 350 })
     ), -1)
     scaleY3.value = withRepeat(withSequence(
-      withTiming(11, { duration: 80 }),
-      withTiming(21, { duration: 80 })
+      withTiming(11, { duration: 160 }),
+      withTiming(21, { duration: 160 })
     ), -1)
     scaleY4.value = withRepeat(withSequence(
-      withTiming(32, { duration: 150 }),
-      withTiming(26, { duration: 150 })
+      withTiming(32, { duration: 300 }),
+      withTiming(26, { duration: 300 })
     ), -1)
   }
 

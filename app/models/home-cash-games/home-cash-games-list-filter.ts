@@ -61,7 +61,7 @@ export const HomeCashGamesListFilterModel = types
     },
 
     getBlindsFilteredResult(item) {
-      if (!self.blindsLow && !self.blindsMid && !self.blindsHigh) {
+      if (!self.blindsLow && !self.blindsMid && !self.blindsHigh && !self.vip) {
         return true
       }
 
@@ -72,13 +72,9 @@ export const HomeCashGamesListFilterModel = types
           item.smallBlind <= midUpperBlinds.small &&
           item.bigBlind <= midUpperBlinds.big &&
           item.bigBlind >= midLowerBlinds.big) ||
-        (self.blindsHigh && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big)
+        (self.blindsHigh && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big) ||
+        (self.vip && !!item.imageUrl)
       )
-    },
-
-    getVipFilteredResult(item) {
-      if (!self.vip) return true
-      return !!item.imageUrl
     },
 
     sortList(filteredArray) {
@@ -111,7 +107,6 @@ export const HomeCashGamesListFilterModel = types
         // what is use case of isAllowed?
         let isAllowed = self.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.getVipFilteredResult(item)
         if (isAllowed) isAllowed = !self.flash || item.gameType === GAME_LIST_TYPE.ZOOM_GAME
         return isAllowed
       })

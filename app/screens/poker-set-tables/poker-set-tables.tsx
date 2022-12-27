@@ -7,6 +7,7 @@ import { AudioPlayer, RootNavigation } from '@utils'
 import { translate } from '@translate'
 import { LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
 import { Sentry, Logger } from '@services'
+import { StackActions } from '@react-navigation/native'
 
 export const PokerSetTables = observer(() => {
   const store = useStores()
@@ -20,6 +21,7 @@ export const PokerSetTables = observer(() => {
         openTableIds: [table],
         disableAnimation: true,
       })
+      RootNavigation.dispatch(StackActions.popToTop())
 
     } else {
       if (table.isZoom) {
@@ -28,7 +30,9 @@ export const PokerSetTables = observer(() => {
           RootNavigation.navigate('PokerTableMain', {
             openTableIds: [table],
             disableAnimation: true,
-          }) } else {
+          })
+          RootNavigation.dispatch(StackActions.popToTop())
+        } else {
           Alert.alert(
             translate(`zoomGame.startingZoom`),
             translate(`zoomGame.couldNotStartZoom`),
@@ -59,6 +63,7 @@ export const PokerSetTables = observer(() => {
         openTableIds: data,
         disableAnimation: true,
       })
+      RootNavigation.dispatch(StackActions.popToTop())
     } else if (event === 'zoom-go-to-table') {
       try {
         const { zoomTable } = data

@@ -1,9 +1,9 @@
-import { RNFbsdk } from '../../services/facebook'
+import { Facebook } from '../../services/facebook'
 import { getCommonParams } from '../oauth-params'
 
 export const trackCustomEventFB = async (eventName:string, authDetails, params?:any) => {
   const deviceParams = await getCommonParams()
-  RNFbsdk.AppEventsLogger.logEvent(eventName, {
+  Facebook.AppEventsLogger.logEvent(eventName, {
     userName: authDetails?.userName || '',
     userId: authDetails?.userId || '',
     ...deviceParams,

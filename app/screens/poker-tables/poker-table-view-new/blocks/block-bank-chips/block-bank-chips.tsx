@@ -1,5 +1,5 @@
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
-import { ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
+import { Platform, ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle, useAnimatedProps } from 'react-native-reanimated'
 import { Device, images, isNumber } from '@utils'
 import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
@@ -39,13 +39,18 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
     const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
     const translateY = interpolate(active, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity,
       transform: [
         { translateX },
         { translateY },
         { rotate: `${rotate}deg` },
       ],
+    } : {
+      opacity,
+      translateX,
+      translateY,
+      // rotate: `${rotate}deg`,
     }
   })
 
@@ -143,9 +148,15 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     const opacity = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? visibilityProgress.value : 1
     const offset = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? 0 : (1 - visibilityProgress.value) * (BET_CHIP_AMOUNT_WIDTH / 2)
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity,
       transform: [{ translateX }, { translateX: offset }, { translateY }, { scale }],
+    } : {
+      opacity,
+      translateX: translateX + offset,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -160,12 +171,17 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       translateX = (1 - visibilityProgress.value) * (-1 * BET_CHIP_WIDTH)
     }
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity,
       transform: [
         { translateX },
         { scale }
       ]
+    } : {
+      opacity,
+      translateX,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -178,8 +194,12 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       rotate = (1 - visibilityProgress.value) * 180
     }
 
-    return {
+    return Platform.OS === 'ios' ? {
       transform: [{ rotate: `${rotate}deg` }, { scale }],
+    } : {
+      // rotate: `${rotate}deg`,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -656,15 +676,14 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       const key = `block-bet-pot-${index}`
       const type = getChipType(index)
       const { section, sectionIndex, row, column } = getPotInfo(index)
-      const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW) + 4
-
+      const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW)
       return (
         <BlockBankChip
           key={key}
           type={type}
+          style={{ zIndex }}
           visibility={false}
           ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex, section, sectionIndex, row, column }) }}
-          style={{ zIndex }}
           onPressHandler={store.PokerTables.formatBalance}
         />
       )

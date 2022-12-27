@@ -104,6 +104,7 @@ export default {
     narratorText: enableViewModals && true,
     reviewHandRanking: enableViewModals && true,
     closeTutorial: enableViewModals && true,
+    personalisedTarget: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,

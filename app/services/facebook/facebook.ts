@@ -1,5 +1,5 @@
-import * as RNFbsdk from 'react-native-fbsdk-next'
+import * as Facebook from 'react-native-fbsdk-next'
 
 export {
-  RNFbsdk
+  Facebook
 }

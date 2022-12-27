@@ -5,7 +5,7 @@ import { Device } from '@utils'
 const PADDING_TOP = 10
 const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
 const BORDER_RADIUS = 12
-const BUTTON_HEIGHT = 50
+const BUTTON_HEIGHT = 54
 
 export const styles = StyleSheet.create({
   BackgroundImageContainer: {

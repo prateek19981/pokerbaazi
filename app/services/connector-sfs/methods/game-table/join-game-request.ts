@@ -56,6 +56,7 @@ interface JoinGameRequestParams {
   configId: number
   gameType: GAME_TYPE
   roomName: string
+  sendRequest?:boolean
 }
 async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams) {
   try {
@@ -80,6 +81,7 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
         }
       ],
       5000,
+      params.sendRequest ?? true
     )
 
     return response[LOBBY_JOIN_GAME]

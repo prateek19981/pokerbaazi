@@ -456,6 +456,7 @@ const pokerTableModelHooks = (self) => ({
       self.roomId = roomId
       tableGameState.setState({ userInGame: false, userSeated: false })
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
+      self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
       self.autoExitTable()
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
       const playerHide = { timestamp: null, seatId: 0 }
@@ -674,8 +675,12 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   quitLobby: () => {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
+    if (self.isZoom) {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
+    } else {
+      self.c.leaveSeat()
+    }
   },
 
   destroy: () => {
@@ -815,7 +820,6 @@ const pokerTableEventActions = (self) => ({
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
 
       if (self.sitOutAmount === 0 || self.userKickedOut) {
-        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
         const zoomBuyIn = {
           smallBlind: zoomLobbyProperties.smallBlind,
           bigBlind: zoomLobbyProperties.bigBlind,
@@ -825,7 +829,8 @@ const pokerTableEventActions = (self) => ({
           roomName: zoomLobbyProperties.lobbyName,
           serverAddress: zoomLobbyProperties.lobbyAddress,
           sitOutRefId: self.userKickedOut ? null : self.sitOutRefId,
-          prevUniquePlayerId: self.uniquePlayerId
+          prevUniquePlayerId: self.uniquePlayerId,
+          lobbyId: self.lobbyId
         }
         self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
       } else {
@@ -840,15 +845,13 @@ const pokerTableEventActions = (self) => ({
       const currentUser = self.room.userList.find(user => user.username === sfsLoginDetails.username)
       if (currentUser?.stake === 0) {
         const gameState: any = { }
-
         gameState.gameTableMessagesDetails = {
           id: 299,
           message: 'You need to add more chips to the table in order to continue.',
           timestamp: null
         }
-        gameState.gameHandId = self.room.gameState
+        gameState.gameHandId = self.room.gameState.gameHandId
 
-        // Show no balance message
         self.room.fireAnimationEvent('table-common-message-show', gameState)
       } else {
         return await self.c.userSitOut(false, 2, null, self.roomId)
@@ -871,7 +874,8 @@ const pokerTableEventActions = (self) => ({
         })
       }
     } else {
-      return await self.c.joinSimilar()
+      self.c.joinSimilar()
+      return await self.rootStore.sfsMainLobbyConnector.joinGameRequest({ sendRequest: false })
     }
   },
 

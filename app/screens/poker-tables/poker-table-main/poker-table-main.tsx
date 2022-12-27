@@ -21,6 +21,9 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomTabView } from '../../../components/custom-tab-view'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
+
+  const isTutorial = props?.route?.params?.openTableIds?.[0]?.showTutorial || false
+
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
@@ -75,7 +78,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       isSng: gameState?.isSng,
       isTournament: gameState?.isTourney,
     })
-  }, [store.PokerTables.activeTable])
+  }, [])
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
@@ -125,10 +128,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       } else if (table?.newGameEngine) {
         store.PokerTables.setJoinSimilarInProgress(true)
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
+        if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef?.current) {
+          await blockerRef.current.show(200, 'Joining a table...', 'cash')
+        }
         store.PokerTables.setJoinSimilarInProgress(false)
-        if (joinSimilarResponse.errorCode) {
-          showJoinSimilarError(joinSimilarResponse.message)
-        } else if (joinSimilarResponse.navigateToLobby) {
+        if (joinSimilarResponse?.errorCode) {
+          showJoinSimilarError(joinSimilarResponse?.message)
+        } else if (joinSimilarResponse?.navigateToLobby) {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
         }
       }
@@ -139,9 +145,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           store.PokerTables.setJoinSimilarInProgress(false)
           showJoinSimilarError()
         } else {
-          if (blockerRef?.current) {
-            await blockerRef.current.show(200, 'Joining a table...', 'cash')
-          }
+          blockerRef?.current?.show('Joining a table...')
           store.PokerTables.setJoinSimilarInProgress(false)
           store.PokerTables.setActiveTable(table)
         }
@@ -160,14 +164,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const onBlockerTimeout = useRef(() => {
-    blockerRef.current && blockerRef.current.showButton()
+    blockerRef?.current?.showButton()
   }).current
 
   const onBlockerButtonPress = useRef(() => {
     store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
-    blockerRef.current && blockerRef.current.hideButton()
+    blockerRef?.current?.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
@@ -266,7 +270,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       return () => {
         backHandler.remove()
       }
-    }, [store.PokerTables.activeTable]),
+    }, []),
   )
 
   useFocusEffect(
@@ -274,20 +278,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       if (!store.PokerTables.isReady) {
         Logger.log(`PokerTableMain - BLOCK`)
         if (store.PokerTables.isReplacingTable) {
-          blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
+          blockerRef?.current?.show('Shifting to new table...')
         } else if (store.PokerTables.isCannotConnect) {
-          blockerRef.current && blockerRef.current.show(200, 'Cannot connect...')
+          blockerRef?.current?.show('Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
-          blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+          blockerRef?.current?.show('Reconnecting...')
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          blockerRef.current && blockerRef.current.show(0, 'Initializing...')
+          blockerRef?.current?.show('Initializing...')
         } else if (store.PokerTables.isJoiningSimilarTable) {
-          blockerRef.current.show(200, 'Joining a table...', 'cash')
+          blockerRef?.current?.show('Joining a table...')
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         Logger.log(`PokerTableMain - UNBLOCK`)
         store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-        blockerRef?.current && blockerRef.current.hide(200)
+        blockerRef?.current?.hide()
       }
     }, [
       store.PokerTables.isReady,
@@ -330,12 +334,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       />
     )
 
-  }, [store.PokerTables.openTables.length, store.PokerTables.openTablesInProgress])
-
-  const isTutorial = () => {
-    const table = store.PokerTables.activeTable
-    return table?.isTutorial
-  }
+  }, [store.PokerTables.openTables.length])
 
   return (
     <View style={styles.Container}>
@@ -343,7 +342,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {tables}
 
-      {!isTutorial() ? (
+      {!isTutorial ? (
         <>
           <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
             <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />

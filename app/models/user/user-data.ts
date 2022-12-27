@@ -98,6 +98,10 @@ export const userInitialData = {
   personalisedTargets: {},
   isPersonalisedTargetModalSeen: true,
   personalisedTargetModalData: {},
+  personalisedTargetTableModalData: {},
+  showPersonalisedTargetTableCoinsPopup: false,
+  personalisedTargetTablePopupData: {},
+  isLoadingPersonalisedTargetTablePopupData: true,
   isModalDataLoading: true,
   totalCoins: '',
   supportedDocuments: [],
@@ -164,7 +168,10 @@ export const userInitialData = {
     ...defaultFilterValues
   },
   coinsFetched: false,
-  personalisedModalTargetIdToBeSeen: 0
+  personalisedModalTargetIdToBeSeen: 0,
+  isCongratulationsModalVisible: false,
+  headToPracticeGamesModalVisible: false,
+  tutorialScreenNo: 0
 }
 
 export const KycStep = {

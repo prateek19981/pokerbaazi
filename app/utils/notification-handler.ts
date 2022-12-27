@@ -1,8 +1,6 @@
 import { AudioPlayer, sounds } from './load-sounds'
 import { deeplinkNavigate } from './deeplink-navigate'
-import { Logger } from '@baazi-games/rn-services-logger'
 
-Logger.logsEnabled = false
 const parseData = (stringData) => {
   if (stringData && typeof stringData === 'string') {
     return JSON.parse(stringData)

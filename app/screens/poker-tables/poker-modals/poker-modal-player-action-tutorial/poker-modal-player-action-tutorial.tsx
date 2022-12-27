@@ -70,10 +70,10 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }
 
     const LOTTIE_POSITION = {
-      Fold: { value: 0, callback: onFoldPress },
+      Fold: { value: 5, callback: onFoldPress },
       Call: { value: Device.screenWidth / 3, callback: onCallPress },
       Check: { value: Device.screenWidth / 3, callback: onCheckPress },
-      Raise: { value: Device.screenWidth / 1.55, callback: onRaisePress },
+      Raise: { value: Device.screenWidth / 1.58, callback: onRaisePress },
     }
 
     const handleOnPressButton = () => {

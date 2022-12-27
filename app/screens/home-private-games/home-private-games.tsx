@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { View, FlatList, RefreshControl, Alert } from 'react-native'
-import { CommonActions, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -139,6 +139,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       }],
       disableAnimation: true
     })
+    navigation.dispatch(StackActions.popToTop())
   }
 
   const handleJoinPrivateTable = async (inviteCode: string) => {

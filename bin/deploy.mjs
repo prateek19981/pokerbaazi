@@ -46,7 +46,9 @@ const refreshFile = function(file, json) {
 const ignoreStdErrors = [
   'Everything up-to-date',
   'new tag',
-  'Create pull request'
+  'Create pull request',
+  'Switched to branch',
+  'Already on'
 ]
 
 const regex = new RegExp(ignoreStdErrors.reduce((acc, current) => `${acc}|${current}`, '').substr(1))
@@ -209,6 +211,33 @@ async function enquireUser() {
 
 }
 
+const postDeployProcess = async () => {
+  const currentBranch = trimOutput(await execCommand('git branch --show-current'))
+
+  const userInput = await inquirer.prompt([{
+    type: 'list',
+    name: 'updateDev',
+    message: 'Do you want to update dev branch with current branch?',
+    choices: [
+      { value: true, name: 'Yes'},
+      { value: false, name: 'No'}
+    ],
+  }])
+
+  if(userInput.updateDev){
+    const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
+    process.stdout.write(chalk.bold('\n\nUpdating dev branch, please wait'))
+    await execCommand(`git checkout dev`)
+    process.stdout.write(chalk.bold(`\n\nMerging ${currentBranch} into dev branch`))
+    await execCommand(`git merge ${currentBranch}`)
+    process.stdout.write(chalk.bold(`\n\nPushing latest code to remote dev branch`))
+    await execCommand(`git push --no-verify`)
+    process.stdout.write(chalk.bold.green('\n\nDone!'))
+    process.stdout.write('\n\n')
+    clearInterval(progressFeedback)
+  }
+}
+
 async function saveChanges() {
 
   if (config.confirm) {
@@ -265,11 +294,11 @@ async function saveChanges() {
       await execCommand(`git push origin ${deployedVersion}`)
     }
     await execCommand(`git push --no-verify`)
-    process.stdout.write(' ' + chalk.bold.green('Done!'))
+    process.stdout.write('' + chalk.bold.green('Done!'))
     process.stdout.write('\n\n')
 
     clearInterval(progressFeedback)
-
+    await postDeployProcess()
   }
 
   return true

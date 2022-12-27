@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     paddingHorizontal: CONTAINER_PADDING_H,
-    paddingTop: 20
+    paddingTop: 20,
   },
 
   CommonButtonDisabled: {
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 5 * Device.tableScale,
     borderWidth: 2,
     borderColor: colors.palette.yellow365,
-    padding: 2.5
+    padding: 2.5,
   },
 
   ButtonFold: {
@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 14,
-    textAlign: 'center'
+    textAlign: 'center',
   },
 
   TableButtonTitleDisabled: {
@@ -108,23 +108,22 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     marginLeft: 2 * Device.tableScale,
-    backgroundColor: colors.palette.transparent
+    backgroundColor: colors.palette.transparent,
   },
 
   pulseLottie: {
-    top: 14,
+    top: Device.isAndroid ? 8 : 9.5,
     width: Device.isAndroid ? 60 : 30,
     height: Device.isAndroid ? 60 : 30,
-    paddingLeft: Device.screenWidth / 3.4 - LOTTIE_PADDDING / 2,
-    marginBottom: LOTTIE_PADDDING
+    paddingLeft: Device.isAndroid ? LOTTIE_PADDDING / 0.8 : LOTTIE_PADDDING / 1.1,
+    marginBottom: LOTTIE_PADDDING,
   },
 
   pointerLottie: {
     position: 'absolute',
-    top: 2,
-    width: 130,
-    height: 130,
-    transform: [{ rotate: '-20deg' }],
-  }
-
+    top: 0,
+    width: 135,
+    height: 135,
+    transform: [{ rotate: '-15deg' }],
+  },
 })

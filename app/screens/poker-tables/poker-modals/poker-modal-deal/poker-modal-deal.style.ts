@@ -70,7 +70,9 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: colors.palette.redAE3,
     width: 115,
-    height: 35
+    height: 35,
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   RejectButtonText: {

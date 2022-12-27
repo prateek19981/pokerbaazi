@@ -12,7 +12,8 @@ import {
   PokerModalStats,
   PokerModalTheme,
   PokerModalTopup,
-  PokerModalRemoveChips
+  PokerModalRemoveChips,
+  PokerModalPersonalisedTarget
 } from '../../poker-modals'
 
 import { TableTabs } from '../components/table-tabs/table-tabs'
@@ -20,10 +21,13 @@ import { TableTabs } from '../components/table-tabs/table-tabs'
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
   hide: () => void
-  addMessage?: (arg1) => void
+  addMessage?: () => void
 }
 
 interface MenuModal{
+  show: () => void
+  hide: () => void
+  exitZoomTable?: () => void
 }
 
 interface Tabs {
@@ -52,6 +56,8 @@ export interface SharedComponentsRef {
   commonModal: MutableRefObject<any>
   buyIn: MutableRefObject<any>
   removeChips: MutableRefObject<any>
+
+  personalisedTarget: MutableRefObject<any>
 }
 
 export const useGameSharedComponents = function() {
@@ -71,7 +77,8 @@ export const useGameSharedComponents = function() {
     buyIn: useRef<Modal>(null),
     desk: useRef(new Array(3).fill(null)),
     background: useRef(new Array(3).fill(null)),
-    removeChips: useRef<Modal>(null)
+    removeChips: useRef<Modal>(null),
+    personalisedTarget: useRef<Modal>(null)
   }
 
   const modals = useMemo(() => (
@@ -87,6 +94,8 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
       {config.ENABLED_MODALS.removeChips && <PokerModalRemoveChips ref={componentsRef.removeChips}/>}
+      {config.ENABLED_MODALS.personalisedTarget && <PokerModalPersonalisedTarget ref={componentsRef.personalisedTarget}/>}
+
     </>
   ), [])
 
@@ -103,6 +112,7 @@ export const useGameSharedComponents = function() {
     componentsRef.chat?.current?.hide()
     componentsRef.topUp?.current?.hide()
     componentsRef.removeChips?.current?.hide()
+    componentsRef.personalisedTarget?.current?.hide()
   }
 
   return {

@@ -607,10 +607,10 @@ PODS:
   - Branch (1.43.2)
   - BVLinearGradient (2.6.2):
     - React-Core
-  - CleverTap-iOS-SDK (4.1.2):
-    - SDWebImage (~> 5.1)
-  - clevertap-react-native (0.9.3):
-    - CleverTap-iOS-SDK (= 4.1.2)
+  - CleverTap-iOS-SDK (4.1.5):
+    - SDWebImage (~> 5.11.1)
+  - clevertap-react-native (0.9.4):
+    - CleverTap-iOS-SDK (= 4.1.5)
     - React-Core
   - CocoaAsyncSocket (7.6.5)
   - CocoaLumberjack (3.8.0):
@@ -635,6 +635,10 @@ PODS:
     - ExpoModulesCore
   - Expo (47.0.8):
     - ExpoModulesCore
+  - ExpoAdapterFBSDKNext (11.1.0):
+    - ExpoModulesCore
+    - FBSDKCoreKit
+    - React-Core
   - ExpoHaptics (12.0.1):
     - ExpoModulesCore
   - ExpoKeepAwake (11.0.1):
@@ -642,6 +646,8 @@ PODS:
   - ExpoModulesCore (1.0.3):
     - React-Core
     - ReactCommon/turbomodule/core
+  - FBAEMKit (15.0.0):
+    - FBSDKCoreKit_Basics (= 15.0.0)
   - FBLazyVector (0.70.6)
   - FBReactNativeSpec (0.70.6):
     - RCT-Folly (= 2021.07.22.00)
@@ -650,20 +656,18 @@ PODS:
     - React-Core (= 0.70.6)
     - React-jsi (= 0.70.6)
     - ReactCommon/turbomodule/core (= 0.70.6)
-  - FBSDKCoreKit (9.3.0):
-    - FBSDKCoreKit/Basics (= 9.3.0)
-    - FBSDKCoreKit/Core (= 9.3.0)
-  - FBSDKCoreKit/Basics (9.3.0)
-  - FBSDKCoreKit/Core (9.3.0):
-    - FBSDKCoreKit/Basics
-  - FBSDKLoginKit (9.3.0):
-    - FBSDKLoginKit/Login (= 9.3.0)
-  - FBSDKLoginKit/Login (9.3.0):
-    - FBSDKCoreKit (~> 9.3.0)
-  - FBSDKShareKit (9.3.0):
-    - FBSDKShareKit/Share (= 9.3.0)
-  - FBSDKShareKit/Share (9.3.0):
-    - FBSDKCoreKit (~> 9.3.0)
+  - FBSDKCoreKit (15.0.0):
+    - FBAEMKit (= 15.0.0)
+    - FBSDKCoreKit_Basics (= 15.0.0)
+  - FBSDKCoreKit_Basics (15.0.0)
+  - FBSDKGamingServicesKit (15.0.0):
+    - FBSDKCoreKit (= 15.0.0)
+    - FBSDKCoreKit_Basics (= 15.0.0)
+    - FBSDKShareKit (= 15.0.0)
+  - FBSDKLoginKit (15.0.0):
+    - FBSDKCoreKit (= 15.0.0)
+  - FBSDKShareKit (15.0.0):
+    - FBSDKCoreKit (= 15.0.0)
   - Firebase (10.2.0):
     - Firebase/Core (= 10.2.0)
   - Firebase/Analytics (10.2.0):
@@ -711,7 +715,7 @@ PODS:
     - GoogleUtilities/Logger (~> 7.8)
   - FirebaseCoreExtension (10.2.0):
     - FirebaseCore (~> 10.0)
-  - FirebaseCoreInternal (10.2.0):
+  - FirebaseCoreInternal (10.3.0):
     - "GoogleUtilities/NSData+zlib (~> 7.8)"
   - FirebaseFirestore (10.2.0):
     - abseil/algorithm (~> 1.20211102.0)
@@ -726,7 +730,7 @@ PODS:
     - "gRPC-C++ (~> 1.44.0)"
     - leveldb-library (~> 1.22)
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - FirebaseInstallations (10.2.0):
+  - FirebaseInstallations (10.3.0):
     - FirebaseCore (~> 10.0)
     - GoogleUtilities/Environment (~> 7.8)
     - GoogleUtilities/UserDefaults (~> 7.8)
@@ -740,7 +744,7 @@ PODS:
     - GoogleUtilities/Reachability (~> 7.8)
     - GoogleUtilities/UserDefaults (~> 7.8)
     - nanopb (< 2.30910.0, >= 2.30908.0)
-  - Flipper (0.173.0):
+  - Flipper (0.164.0):
     - Flipper-Folly (~> 2.6)
   - Flipper-Boost-iOSX (1.76.0.1.11)
   - Flipper-DoubleConversion (3.2.0.1)
@@ -756,48 +760,48 @@ PODS:
   - Flipper-PeerTalk (0.0.4)
   - Flipper-RSocket (1.4.3):
     - Flipper-Folly (~> 2.6)
-  - FlipperKit (0.173.0):
-    - FlipperKit/Core (= 0.173.0)
-  - FlipperKit/Core (0.173.0):
-    - Flipper (~> 0.173.0)
+  - FlipperKit (0.164.0):
+    - FlipperKit/Core (= 0.164.0)
+  - FlipperKit/Core (0.164.0):
+    - Flipper (~> 0.164.0)
     - FlipperKit/CppBridge
     - FlipperKit/FBCxxFollyDynamicConvert
     - FlipperKit/FBDefines
     - FlipperKit/FKPortForwarding
     - SocketRocket (~> 0.6.0)
-  - FlipperKit/CppBridge (0.173.0):
-    - Flipper (~> 0.173.0)
-  - FlipperKit/FBCxxFollyDynamicConvert (0.173.0):
+  - FlipperKit/CppBridge (0.164.0):
+    - Flipper (~> 0.164.0)
+  - FlipperKit/FBCxxFollyDynamicConvert (0.164.0):
     - Flipper-Folly (~> 2.6)
-  - FlipperKit/FBDefines (0.173.0)
-  - FlipperKit/FKPortForwarding (0.173.0):
+  - FlipperKit/FBDefines (0.164.0)
+  - FlipperKit/FKPortForwarding (0.164.0):
     - CocoaAsyncSocket (~> 7.6)
     - Flipper-PeerTalk (~> 0.0.4)
-  - FlipperKit/FlipperKitHighlightOverlay (0.173.0)
-  - FlipperKit/FlipperKitLayoutHelpers (0.173.0):
+  - FlipperKit/FlipperKitHighlightOverlay (0.164.0)
+  - FlipperKit/FlipperKitLayoutHelpers (0.164.0):
     - FlipperKit/Core
     - FlipperKit/FlipperKitHighlightOverlay
     - FlipperKit/FlipperKitLayoutTextSearchable
-  - FlipperKit/FlipperKitLayoutIOSDescriptors (0.173.0):
+  - FlipperKit/FlipperKitLayoutIOSDescriptors (0.164.0):
     - FlipperKit/Core
     - FlipperKit/FlipperKitHighlightOverlay
     - FlipperKit/FlipperKitLayoutHelpers
     - YogaKit (~> 1.18)
-  - FlipperKit/FlipperKitLayoutPlugin (0.173.0):
+  - FlipperKit/FlipperKitLayoutPlugin (0.164.0):
     - FlipperKit/Core
     - FlipperKit/FlipperKitHighlightOverlay
     - FlipperKit/FlipperKitLayoutHelpers
     - FlipperKit/FlipperKitLayoutIOSDescriptors
     - FlipperKit/FlipperKitLayoutTextSearchable
     - YogaKit (~> 1.18)
-  - FlipperKit/FlipperKitLayoutTextSearchable (0.173.0)
-  - FlipperKit/FlipperKitNetworkPlugin (0.173.0):
+  - FlipperKit/FlipperKitLayoutTextSearchable (0.164.0)
+  - FlipperKit/FlipperKitNetworkPlugin (0.164.0):
     - FlipperKit/Core
-  - FlipperKit/FlipperKitReactPlugin (0.173.0):
+  - FlipperKit/FlipperKitReactPlugin (0.164.0):
     - FlipperKit/Core
-  - FlipperKit/FlipperKitUserDefaultsPlugin (0.173.0):
+  - FlipperKit/FlipperKitUserDefaultsPlugin (0.164.0):
     - FlipperKit/Core
-  - FlipperKit/SKIOSNetworkPlugin (0.173.0):
+  - FlipperKit/SKIOSNetworkPlugin (0.164.0):
     - FlipperKit/Core
     - FlipperKit/FlipperKitNetworkPlugin
   - fmt (6.2.1)
@@ -972,7 +976,7 @@ PODS:
   - PayUIndia-CheckoutProBase (5.4.0):
     - PayUIndia-PayUParams (~> 4.4)
   - PayUIndia-CrashReporter (2.1.0)
-  - PayUIndia-Custom-Browser (9.1.2):
+  - PayUIndia-Custom-Browser (9.2.0):
     - PayUIndia-Analytics (= 3.0)
   - PayUIndia-Logger (4.0.0)
   - PayUIndia-NativeOtpAssist (2.1.2):
@@ -983,14 +987,14 @@ PODS:
   - PayUIndia-Networking (4.0.0):
     - PayUIndia-Logger (= 4.0.0)
   - PayUIndia-NetworkReachability (1.0.1)
-  - PayUIndia-PayUParams (4.4.1)
-  - PayUIndia-PG-SDK (8.7.0):
+  - PayUIndia-PayUParams (4.4.2)
+  - PayUIndia-PG-SDK (8.8.0):
     - PayUIndia-CrashReporter (~> 2.1)
     - PayUIndia-NetworkReachability (~> 1.0)
     - PayUIndia-PayUParams (~> 4.4)
-  - PayUIndia-UPICore (7.0.1):
+  - PayUIndia-UPICore (7.1.0):
     - PayUIndia-Networking (~> 4.0)
-    - PayUIndia-PayUParams (~> 4.3)
+    - PayUIndia-PayUParams (~> 4.4)
   - Permission-AppTrackingTransparency (3.6.1):
     - RNPermissions
   - Permission-Microphone (3.6.1):
@@ -1222,8 +1226,6 @@ PODS:
   - React-jsinspector (0.70.6)
   - React-logger (0.70.6):
     - glog
-  - react-native-appearance (0.3.4):
-    - React
   - react-native-biometrics (3.0.1):
     - React-Core
   - react-native-blur (4.3.0):
@@ -1231,30 +1233,37 @@ PODS:
   - react-native-branch (5.6.2):
     - Branch (= 1.43.2)
     - React-Core
-  - react-native-cameraroll (5.1.0):
+  - react-native-cameraroll (5.2.0):
     - React-Core
-  - react-native-fbsdk-next (4.6.0):
+  - react-native-fbsdk-next (11.1.0):
     - React-Core
-    - react-native-fbsdk-next/Core (= 4.6.0)
-    - react-native-fbsdk-next/Login (= 4.6.0)
-    - react-native-fbsdk-next/Share (= 4.6.0)
-  - react-native-fbsdk-next/Core (4.6.0):
-    - FBSDKCoreKit (~> 9.3)
+    - react-native-fbsdk-next/Core (= 11.1.0)
+    - react-native-fbsdk-next/Login (= 11.1.0)
+    - react-native-fbsdk-next/Share (= 11.1.0)
+  - react-native-fbsdk-next/Core (11.1.0):
+    - FBSDKCoreKit (~> 15.0.0)
     - React-Core
-  - react-native-fbsdk-next/Login (4.6.0):
-    - FBSDKLoginKit (~> 9.3)
+  - react-native-fbsdk-next/Login (11.1.0):
+    - FBSDKLoginKit (~> 15.0.0)
     - React-Core
-  - react-native-fbsdk-next/Share (4.6.0):
-    - FBSDKShareKit (~> 9.3)
+  - react-native-fbsdk-next/Share (11.1.0):
+    - FBSDKGamingServicesKit (~> 15.0.0)
+    - FBSDKShareKit (~> 15.0.0)
     - React-Core
-  - react-native-image-picker (4.10.1):
+  - react-native-flipper (0.164.0):
+    - React-Core
+  - react-native-image-picker (4.10.2):
     - React-Core
   - react-native-mmkv (2.5.1):
     - MMKV (>= 1.2.13)
     - React-Core
   - react-native-otp-verify (1.1.4):
     - React-Core
-  - react-native-pager-view (6.1.1):
+  - react-native-pager-view (6.1.2):
+    - React-Core
+  - react-native-performance (4.0.0):
+    - React-Core
+  - react-native-performance-stats (0.2.3):
     - React-Core
   - react-native-safe-area-context (4.4.1):
     - RCT-Folly
@@ -1269,7 +1278,7 @@ PODS:
     - React-Core
   - react-native-view-shot (3.5.0):
     - React-Core
-  - react-native-webview (11.25.0):
+  - react-native-webview (11.26.0):
     - React-Core
   - React-perflogger (0.70.6)
   - React-RCTActionSheet (0.70.6):
@@ -1337,10 +1346,6 @@ PODS:
     - React-jsi (= 0.70.6)
     - React-logger (= 0.70.6)
     - React-perflogger (= 0.70.6)
-  - rive-react-native (3.0.41):
-    - React-Core
-    - RiveRuntime (= 2.0.12)
-  - RiveRuntime (2.0.12)
   - rn-update-apk (5.0.0):
     - React-Core
   - RNAudioRecorderPlayer (3.5.1):
@@ -1349,7 +1354,7 @@ PODS:
     - React-Core
   - RNCalendarEvents (2.2.0):
     - React
-  - RNCAsyncStorage (1.17.7):
+  - RNCAsyncStorage (1.17.11):
     - React-Core
   - RNCClipboard (1.5.1):
     - React-Core
@@ -1403,7 +1408,7 @@ PODS:
     - React
   - RNPermissions (3.6.1):
     - React-Core
-  - RNReanimated (3.0.0-rc.6):
+  - RNReanimated (3.0.0-rc.9):
     - DoubleConversion
     - FBLazyVector
     - FBReactNativeSpec
@@ -1433,10 +1438,10 @@ PODS:
   - RNScreens (3.18.2):
     - React-Core
     - React-RCTImage
-  - RNSentry (5.0.0-alpha.8):
+  - RNSentry (5.0.0-alpha.10):
     - React-Core
     - Sentry/HybridSDK (= 7.31.2)
-  - RNShare (8.0.0):
+  - RNShare (8.0.1):
     - React-Core
   - RNSound (0.11.2):
     - React-Core
@@ -1447,13 +1452,13 @@ PODS:
     - React-Core
   - RNVectorIcons (9.2.0):
     - React-Core
-  - RNZipArchive (6.0.8):
+  - RNZipArchive (6.0.9):
     - React-Core
-    - RNZipArchive/Core (= 6.0.8)
-    - SSZipArchive (= 2.2.3)
-  - RNZipArchive/Core (6.0.8):
+    - RNZipArchive/Core (= 6.0.9)
+    - SSZipArchive (~> 2.2)
+  - RNZipArchive/Core (6.0.9):
     - React-Core
-    - SSZipArchive (= 2.2.3)
+    - SSZipArchive (~> 2.2)
   - Salvator (1.0.2)
   - SDWebImage (5.11.1):
     - SDWebImage/Core (= 5.11.1)
@@ -1462,9 +1467,9 @@ PODS:
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
   - Sentry/HybridSDK (7.31.2)
-  - ShieldFraud (1.5.15)
+  - ShieldFraud (1.5.16)
   - SocketRocket (0.6.0)
-  - sparkfabrik-react-native-idfa-aaid (0.8.3):
+  - sparkfabrik-react-native-idfa-aaid (0.8.5):
     - React
   - SSZipArchive (2.2.3)
   - TrueSDK (0.1.8)
@@ -1485,6 +1490,7 @@ DEPENDENCIES:
   - EXFileSystem (from `../node_modules/expo-file-system/ios`)
   - EXFont (from `../node_modules/expo-font/ios`)
   - Expo (from `../node_modules/expo`)
+  - ExpoAdapterFBSDKNext (from `../node_modules/react-native-fbsdk-next/ios`)
   - ExpoHaptics (from `../node_modules/expo-haptics/ios`)
   - ExpoKeepAwake (from `../node_modules/expo-keep-awake/ios`)
   - ExpoModulesCore (from `../node_modules/expo-modules-core`)
@@ -1493,7 +1499,7 @@ DEPENDENCIES:
   - Firebase
   - FirebaseCore
   - FirebaseCoreInternal
-  - Flipper (= 0.173.0)
+  - Flipper (= 0.164.0)
   - Flipper-Boost-iOSX (= 1.76.0.1.11)
   - Flipper-DoubleConversion (= 3.2.0.1)
   - Flipper-Fmt (= 7.1.7)
@@ -1501,19 +1507,19 @@ DEPENDENCIES:
   - Flipper-Glog (= 0.5.0.5)
   - Flipper-PeerTalk (= 0.0.4)
   - Flipper-RSocket (= 1.4.3)
-  - FlipperKit (= 0.173.0)
-  - FlipperKit/Core (= 0.173.0)
-  - FlipperKit/CppBridge (= 0.173.0)
-  - FlipperKit/FBCxxFollyDynamicConvert (= 0.173.0)
-  - FlipperKit/FBDefines (= 0.173.0)
-  - FlipperKit/FKPortForwarding (= 0.173.0)
-  - FlipperKit/FlipperKitHighlightOverlay (= 0.173.0)
-  - FlipperKit/FlipperKitLayoutPlugin (= 0.173.0)
-  - FlipperKit/FlipperKitLayoutTextSearchable (= 0.173.0)
-  - FlipperKit/FlipperKitNetworkPlugin (= 0.173.0)
-  - FlipperKit/FlipperKitReactPlugin (= 0.173.0)
-  - FlipperKit/FlipperKitUserDefaultsPlugin (= 0.173.0)
-  - FlipperKit/SKIOSNetworkPlugin (= 0.173.0)
+  - FlipperKit (= 0.164.0)
+  - FlipperKit/Core (= 0.164.0)
+  - FlipperKit/CppBridge (= 0.164.0)
+  - FlipperKit/FBCxxFollyDynamicConvert (= 0.164.0)
+  - FlipperKit/FBDefines (= 0.164.0)
+  - FlipperKit/FKPortForwarding (= 0.164.0)
+  - FlipperKit/FlipperKitHighlightOverlay (= 0.164.0)
+  - FlipperKit/FlipperKitLayoutPlugin (= 0.164.0)
+  - FlipperKit/FlipperKitLayoutTextSearchable (= 0.164.0)
+  - FlipperKit/FlipperKitNetworkPlugin (= 0.164.0)
+  - FlipperKit/FlipperKitReactPlugin (= 0.164.0)
+  - FlipperKit/FlipperKitUserDefaultsPlugin (= 0.164.0)
+  - FlipperKit/SKIOSNetworkPlugin (= 0.164.0)
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - GoogleUtilities
   - hermes-engine (from `../node_modules/react-native/sdks/hermes/hermes-engine.podspec`)
@@ -1542,16 +1548,18 @@ DEPENDENCIES:
   - React-jsiexecutor (from `../node_modules/react-native/ReactCommon/jsiexecutor`)
   - React-jsinspector (from `../node_modules/react-native/ReactCommon/jsinspector`)
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
-  - react-native-appearance (from `../node_modules/react-native-appearance`)
   - react-native-biometrics (from `../node_modules/react-native-biometrics`)
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
   - react-native-branch (from `../node_modules/react-native-branch`)
   - "react-native-cameraroll (from `../node_modules/@react-native-camera-roll/camera-roll`)"
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
+  - react-native-flipper (from `../node_modules/react-native-flipper`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-mmkv (from `../node_modules/react-native-mmkv`)
   - react-native-otp-verify (from `../node_modules/react-native-otp-verify`)
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
+  - react-native-performance (from `../node_modules/react-native-performance`)
+  - react-native-performance-stats (from `../node_modules/react-native-performance-stats`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-video (from `../node_modules/react-native-video`)
   - react-native-view-shot (from `../node_modules/react-native-view-shot`)
@@ -1568,7 +1576,6 @@ DEPENDENCIES:
   - React-RCTVibration (from `../node_modules/react-native/Libraries/Vibration`)
   - React-runtimeexecutor (from `../node_modules/react-native/ReactCommon/runtimeexecutor`)
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
-  - rive-react-native (from `../node_modules/rive-react-native`)
   - rn-update-apk (from `../node_modules/rn-update-apk`)
   - RNAudioRecorderPlayer (from `../node_modules/react-native-audio-recorder-player`)
   - RNBootSplash (from `../node_modules/react-native-bootsplash`)
@@ -1616,7 +1623,10 @@ SPEC REPOS:
     - CocoaAsyncSocket
     - CocoaLumberjack
     - CTNotificationService
+    - FBAEMKit
     - FBSDKCoreKit
+    - FBSDKCoreKit_Basics
+    - FBSDKGamingServicesKit
     - FBSDKLoginKit
     - FBSDKShareKit
     - Firebase
@@ -1672,7 +1682,6 @@ SPEC REPOS:
     - PayUIndia-PG-SDK
     - PayUIndia-UPICore
     - PromisesObjC
-    - RiveRuntime
     - Salvator
     - SDWebImage
     - SDWebImageWebPCoder
@@ -1706,6 +1715,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-font/ios"
   Expo:
     :path: "../node_modules/expo"
+  ExpoAdapterFBSDKNext:
+    :path: "../node_modules/react-native-fbsdk-next/ios"
   ExpoHaptics:
     :path: "../node_modules/expo-haptics/ios"
   ExpoKeepAwake:
@@ -1758,8 +1769,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/jsinspector"
   React-logger:
     :path: "../node_modules/react-native/ReactCommon/logger"
-  react-native-appearance:
-    :path: "../node_modules/react-native-appearance"
   react-native-biometrics:
     :path: "../node_modules/react-native-biometrics"
   react-native-blur:
@@ -1770,6 +1779,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-camera-roll/camera-roll"
   react-native-fbsdk-next:
     :path: "../node_modules/react-native-fbsdk-next"
+  react-native-flipper:
+    :path: "../node_modules/react-native-flipper"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
   react-native-mmkv:
@@ -1778,6 +1789,10 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-otp-verify"
   react-native-pager-view:
     :path: "../node_modules/react-native-pager-view"
+  react-native-performance:
+    :path: "../node_modules/react-native-performance"
+  react-native-performance-stats:
+    :path: "../node_modules/react-native-performance-stats"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
   react-native-video:
@@ -1810,8 +1825,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/runtimeexecutor"
   ReactCommon:
     :path: "../node_modules/react-native/ReactCommon"
-  rive-react-native:
-    :path: "../node_modules/rive-react-native"
   rn-update-apk:
     :path: "../node_modules/rn-update-apk"
   RNAudioRecorderPlayer:
@@ -1888,8 +1901,8 @@ SPEC CHECKSUMS:
   BoringSSL-GRPC: 3175b25143e648463a56daeaaa499c6cb86dad33
   Branch: 74cc856025984f691833c8fa332834ac38a0cf4e
   BVLinearGradient: 34a999fda29036898a09c6a6b728b0b4189e1a44
-  CleverTap-iOS-SDK: edae0f34d6478c85e864256f5a06051687029aa3
-  clevertap-react-native: 0b89e86f01975fe1f71aede5096e25ada0a10ed7
+  CleverTap-iOS-SDK: 75ac31e6989199d2f5414856de3e51356a62632a
+  clevertap-react-native: f6040fbb8af58572443a0e6436b4ad749efac530
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   CocoaLumberjack: 78abfb691154e2a9df8ded4350d504ee19d90732
   CodePush: ef496b6fd053012e985e3d4a0ab9f9dbf2739eac
@@ -1901,24 +1914,28 @@ SPEC CHECKSUMS:
   EXFileSystem: 60602b6eefa6873f97172c684b7537c9760b50d6
   EXFont: 319606bfe48c33b5b5063fb0994afdc496befe80
   Expo: 36b5f625d36728adbdd1934d4d57182f319ab832
+  ExpoAdapterFBSDKNext: cb13ee1823c70383d17a82e7e2385053fa917d01
   ExpoHaptics: 5a56d30a87ea213dd00b09566dc4b441a4dff97f
   ExpoKeepAwake: 69b59d0a8d2b24de9f82759c39b3821fec030318
   ExpoModulesCore: b5d21c8880afda6fb6ee95469f9ac2ec9b98e995
+  FBAEMKit: d8312d8451ead46282adc7f3565ffc4965e3a4a7
   FBLazyVector: 48289402952f4f7a4e235de70a9a590aa0b79ef4
   FBReactNativeSpec: dd1186fd05255e3457baa2f4ca65e94c2cd1e3ac
-  FBSDKCoreKit: 0d1ae58388a458b8222f72025804cdc84eb5d0c3
-  FBSDKLoginKit: aea68df6121c5e165ccae2fabfdc83c4644ee40f
-  FBSDKShareKit: 70889c97c62f0c6b3ccb8b999e73a85f19024001
+  FBSDKCoreKit: 81879058dd06208c0820fc713d054ca54903e8ba
+  FBSDKCoreKit_Basics: eebc9bb69a0e5d133b92dca53a20716227faa454
+  FBSDKGamingServicesKit: e0766514d64d26a9f846e793c0a44bc4a236723b
+  FBSDKLoginKit: 11995469cd7da16fd4d5245e8d2ec61060479270
+  FBSDKShareKit: 9501792c3024580809f811a8a549868699d9bd32
   Firebase: a3ea7eba4382afd83808376edb99acdaff078dcf
   FirebaseAnalytics: 24a15e58e505abcedc3017b6f7c206fbfa964580
   FirebaseAuth: 08e7739244eeae5216d0a3f8d9f16a76be9c252e
   FirebaseCore: 813838072b797b64f529f3c2ee35e696e5641dd1
   FirebaseCoreExtension: d08b424832917cf13612021574399afbbedffeef
-  FirebaseCoreInternal: 091bde13e47bb1c5e9fe397634f3593dc390430f
+  FirebaseCoreInternal: 29b76f784d607df8b2a1259d73c3f04f1210137b
   FirebaseFirestore: bda7a1ca8c19319a2acd2761cd4b962022c1d5ea
-  FirebaseInstallations: 004915af170935e3a583faefd5f8bc851afc220f
+  FirebaseInstallations: e2f26126089dcf41e215f7b8925af8d953c7d602
   FirebaseMessaging: cc9f40f5b7494680f3844d08e517e92aa4e8d9f7
-  Flipper: a7bf5e73cf5daf9d23aec964de2f5cb504d44a3f
+  Flipper: d08578a2cc23c60c27086b07930efaeb39101342
   Flipper-Boost-iOSX: fd1e2b8cbef7e662a122412d7ac5f5bea715403c
   Flipper-DoubleConversion: 2dc99b02f658daf147069aad9dbd29d8feb06d30
   Flipper-Fmt: 60cbdd92fc254826e61d669a5d87ef7015396a9b
@@ -1926,7 +1943,7 @@ SPEC CHECKSUMS:
   Flipper-Glog: 70c50ce58ddaf67dc35180db05f191692570f446
   Flipper-PeerTalk: 116d8f857dc6ef55c7a5a75ea3ceaafe878aadc9
   Flipper-RSocket: d9d9ade67cbecf6ac10730304bf5607266dd2541
-  FlipperKit: 180dbb249cff246596a88840fd99a157ce66ea58
+  FlipperKit: ddf459d2625ca33f115492de5ba6d970e2576311
   fmt: ff9d55029c625d3757ed641535fd4a75fedc7ce9
   glog: 04b94705f318337d7ead9e6d17c019bd9b1f6b1b
   GoogleAppMeasurement: 3bc3a6484b7bb20dd8489242c4dd3c92a3e5107b
@@ -1957,14 +1974,14 @@ SPEC CHECKSUMS:
   PayUIndia-CheckoutPro: adc8b1ed65c0db51748539aa50939c916946718a
   PayUIndia-CheckoutProBase: fc961269896e82c7108f230189e05bec6487e784
   PayUIndia-CrashReporter: 597caf134e85f9b3bde7d2045cae2def1b86c544
-  PayUIndia-Custom-Browser: b5f2a5aea15dfe5e75e64634ecd63ef7247a2693
+  PayUIndia-Custom-Browser: a59cd7aa369664e1b6d212c1124d78ee2c5e98bc
   PayUIndia-Logger: e353d9dd576bac593e428dfbadedf337cbb48b78
   PayUIndia-NativeOtpAssist: 574b763ea44f370652fbbedcab1096048a21fbec
   PayUIndia-Networking: bf53f743484256303e24d4e763e6097f04af769c
   PayUIndia-NetworkReachability: 99e69781b3be99d7b713075ab7b73e6d73a153e4
-  PayUIndia-PayUParams: 0ad9deb55b2d598923ff940cdc1e291eba88064b
-  PayUIndia-PG-SDK: e2148bcc6c7927327f542e2a2db7f89f5cc75038
-  PayUIndia-UPICore: a0d959c31b7ebf54bf26519f27efee2e7982a932
+  PayUIndia-PayUParams: 7aa0d9ee3b2e24ec2217c61d6390e264b50411e6
+  PayUIndia-PG-SDK: 4f69a95e592630430d882bd7e453a66b2267fbc0
+  PayUIndia-UPICore: 565fd3ed6b0f4ac5b7b04236a748d19504fe0171
   Permission-AppTrackingTransparency: 9eedbc3b5a2907b8cb2c971461754616eac1661d
   Permission-Microphone: 48212dd4d28025d9930d583e3c7a56da7268665c
   PromisesObjC: ab77feca74fa2823e7af4249b8326368e61014cb
@@ -1983,20 +2000,22 @@ SPEC CHECKSUMS:
   React-jsiexecutor: b4a65947391c658450151275aa406f2b8263178f
   React-jsinspector: 60769e5a0a6d4b32294a2456077f59d0266f9a8b
   React-logger: 1623c216abaa88974afce404dc8f479406bbc3a0
-  react-native-appearance: 0f0e5fc2fcef70e03d48c8fe6b00b9158c2ba8aa
   react-native-biometrics: 352e5a794bfffc46a0c86725ea7dc62deb085bdc
   react-native-blur: 50c9feabacbc5f49b61337ebc32192c6be7ec3c3
   react-native-branch: 4e42fda662d96893afbbd02839806931398e3d2e
-  react-native-cameraroll: a40b082318eb1ecd0336a2f29d9f74b7f2c8cae8
-  react-native-fbsdk-next: a0dd8905af573ec4d21b7bc398423ccaa2ce2b07
-  react-native-image-picker: f2ab1215d17bcfe27b0eb6417cc236fd1f4775e7
+  react-native-cameraroll: 0ff04cc4e0ff5f19a94ff4313e5c8bc4503cd86d
+  react-native-fbsdk-next: c78dede90e3c50ab6936a7d56c43e1a9eb37e25a
+  react-native-flipper: c33a4995958ef12a2b2f8290d63bed7adeed7634
+  react-native-image-picker: bf34f3f516d139ed3e24c5f5a381a91819e349ea
   react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-otp-verify: d30202ea73a15bfc85026320498b20cadf041110
-  react-native-pager-view: 3c66c4e2f3ab423643d07b2c7041f8ac48395f72
+  react-native-pager-view: 54bed894cecebe28cede54c01038d9d1e122de43
+  react-native-performance: 224bd53e6a835fda4353302cf891d088a0af7406
+  react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-safe-area-context: 99b24a0c5acd0d5dcac2b1a7f18c49ea317be99a
   react-native-video: c26780b224543c62d5e1b2a7244a5cd1b50e8253
   react-native-view-shot: 792829857bbb23a9c8acdad9a640554bdee397a3
-  react-native-webview: a71da846ed2e9085440e1d6659c04e285528834b
+  react-native-webview: 994b9f8fbb504d6314dc40d83f94f27c6831b3bf
   React-perflogger: 8c79399b0500a30ee8152d0f9f11beae7fc36595
   React-RCTActionSheet: 7316773acabb374642b926c19aef1c115df5c466
   React-RCTAnimation: 5341e288375451297057391227f691d9b2326c3d
@@ -2009,13 +2028,11 @@ SPEC CHECKSUMS:
   React-RCTVibration: c75ceef7aa60a33b2d5731ebe5800ddde40cefc4
   React-runtimeexecutor: 15437b576139df27635400de0599d9844f1ab817
   ReactCommon: 349be31adeecffc7986a0de875d7fb0dcf4e251c
-  rive-react-native: c87587ed13ad58b8d6c57d1e4500a429128865cd
-  RiveRuntime: 00c431bf347aaad3a3d0ed381241cf945b537e1a
   rn-update-apk: aae84919e4a72fc9517cf72a50c48db563c3e321
   RNAudioRecorderPlayer: 308940de4f9d1448a064874fd9d83479ae47c7a7
   RNBootSplash: a9544ba7f1a68b561e61e9efc68e2b3eec05dcef
   RNCalendarEvents: 7e65eb4a94f53c1744d1e275f7fafcfaa619f7a3
-  RNCAsyncStorage: d81ee5c3db1060afd49ea7045ad460eff82d2b7d
+  RNCAsyncStorage: 8616bd5a58af409453ea4e1b246521bb76578d60
   RNCClipboard: 41d8d918092ae8e676f18adada19104fa3e68495
   RNCMaskedView: bc0170f389056201c82a55e242e5d90070e18e5a
   RNCPicker: 0bf8ef8f7800524f32d2bb2a8bcadd53eda0ecd1
@@ -2035,26 +2052,26 @@ SPEC CHECKSUMS:
   RNKeychain: ff836453cba46938e0e9e4c22e43d43fa2c90333
   RNPDF: 8526c7210ff375c29d2461c51945e2f5480f7b60
   RNPermissions: dcdb7b99796bbeda6975a6e79ad519c41b251b1c
-  RNReanimated: 069f3aff5df4cbefaf81589c0622370073a89f1d
+  RNReanimated: 26051acc62d07b6d9d7374cd5e682ef2515bd04c
   RNScreens: 34cc502acf1b916c582c60003dc3089fa01dc66d
-  RNSentry: 499fe7aefba15732757b946a8d7d9d07880edc0b
-  RNShare: 36aa3e6958373a0ad1c95a1c960adef589da3794
+  RNSentry: 56e67020e45e81cc94231819df968dbc41890364
+  RNShare: d93e00e906e6174657f6370b480437e4702bc86e
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
   RNSVG: 3a79c0c4992213e4f06c08e62730c5e7b9e4dc17
   RNVectorIcons: fcc2f6cb32f5735b586e66d14103a74ce6ad61f8
-  RNZipArchive: 3f89b114cfeb89dac027fc5c7afd7e58d3dc4ebf
+  RNZipArchive: 68a0c6db4b1c103f846f1559622050df254a3ade
   Salvator: 084905ad83586b10de2c283c87b9241fefac5405
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   Sentry: b15765d11769852fe78c9add942f7df60ed5dbf5
-  ShieldFraud: 7325376548508c07e3615ffe755d139595d19253
+  ShieldFraud: 6e13c52c6bf4e4633aa367ef6b528abf42ef352d
   SocketRocket: fccef3f9c5cedea1353a9ef6ada904fde10d6608
-  sparkfabrik-react-native-idfa-aaid: cfa484bfef540db2426bad4b69f7d439476d7045
+  sparkfabrik-react-native-idfa-aaid: 8d17e20b7b6247b361938c62d9069253176f633d
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   TrueSDK: 6845b0387144212913ec8fd851f4a57998c1ea21
   Yoga: 99caf8d5ab45e9d637ee6e0174ec16fbbb01bcfc
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 4456fdd937facd714538cd5675296c13d019d723
+PODFILE CHECKSUM: d84e6b15d6aba2f5a1b06a7102cf01201a33f346
 
 COCOAPODS: 1.11.2

@@ -31,5 +31,8 @@ eval "rm -rf "$(brew --cache)""
 echo -e " - Cleaning pods cache"
 eval "pod cache clean --all"
 
+echo -e " - Cleaning derived data"
+eval "rm -rf $HOME/Library/Developer/Xcode/DerivedData"
+
 echo "${bold}${yellow}"
 echo "Cleaning complete!"

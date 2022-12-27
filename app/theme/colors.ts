@@ -118,6 +118,7 @@ export const colors = {
   filterInactiveTextColor: palette.grey9E,
   filterActiveTextColor: palette.blue04,
   filterCrossColor: palette.blue04,
+  filterActiveBackgroundColor: palette.blueF5,
 
   tabBarBackgroundColor: palette.white,
   tabBarActiveTextColor: palette.blue04,

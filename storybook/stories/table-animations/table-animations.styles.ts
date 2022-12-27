@@ -30,6 +30,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   } as ImageStyle,
+
   Button: {
     marginVertical: 3,
     paddingTop: 5,
@@ -40,10 +41,13 @@ export const styles = StyleSheet.create({
   ButtonContainer: {
     flex: 1,
     marginHorizontal: 4,
-    marginVertical: 2
+    marginVertical: 2,
+    backgroundColor: colors.palette.blueDC,
+    borderRadius: 3,
   },
   TableButtonTitle: {
     fontSize: 12,
+    color: colors.palette.white
   },
   SpinButton: {
     flex: 1,

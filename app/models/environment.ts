@@ -1,15 +1,12 @@
 import { LobbyConnector, TableConnector, TourneyConnector } from '../services/connector-ws'
 import { config } from '@config'
 import { SfsConnector } from '../services/connector-sfs'
-import { RootStore } from './root-store/root-store'
 
-const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 interface SFSConnectorInterface{
   [key:number] : SfsConnector
 }
 export class Environment {
 
-  reactotron: typeof ReactotronDev
   lobbyConnector: LobbyConnector
   tourneyConnector: TourneyConnector
   sfsMainLobbyConnector: SfsConnector
@@ -71,15 +68,6 @@ export class Environment {
       this.sfsConnector[address] = new SfsConnector(address)
     }
     return this.sfsConnector[address]
-  }
-
-  async setup(rootStore: RootStore) {
-    if (__DEV__) {
-      if (!this.reactotron) {
-        this.reactotron = new ReactotronDev()
-      }
-      await this.reactotron.setup(rootStore)
-    }
   }
 
 }

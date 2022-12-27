@@ -118,6 +118,7 @@ export const darkColors = {
   filterInactiveTextColor: palette.grey9E,
   filterActiveTextColor: palette.white,
   filterCrossColor: palette.white,
+  filterActiveBackgroundColor: palette.black00,
 
   tabBarBackgroundColor: palette.black00,
   tabBarActiveTextColor: palette.white,

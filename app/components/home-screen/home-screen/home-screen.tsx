@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -19,7 +19,6 @@ import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
 import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
-import { CustomFlashList } from '../../custom-flash-list'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -38,12 +37,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible } = props
 
-  const { homeConfig, ftdHomeTileConfig, isFetchingHomeConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
   const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
   const { userNickname = '' } = store.AuthStore
-  const bannerStore = store.AppConfigStore
   const { ftdBonus } = store.UserStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
@@ -83,13 +81,13 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       <HomeScreenSection
         section={item}
         sectionIndex={index}
-        homeConfig={homeConfig}
+        homeConfig={fullHomeConfig.homeConfig}
         recentlyPlayedCashGames={recentlyPlayedCashGames}
         navigateTo={navigateTo}
         isM0M3User={isM0M3User}
         isUsernameChangeAllowed={isUsernameChangeAllowed}
         userNickname={userNickname}
-        bannerStore={bannerStore}
+        homeBanners={fullHomeConfig.homeBanners}
         isHomeScreenLoaded={isHomeScreenLoaded}
         showFtdTile={showFtdTile}
         appLanguage={appLanguage}
@@ -97,10 +95,10 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         activeTargets={personalisedTargets?.activeTargets || []}
       />
     )
-  }, [homeConfig?.sections])
+  }, [fullHomeConfig?.homeConfig?.sections])
 
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollToIndex({ animated: true, index: 0 })
+    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
   }).current
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -117,29 +115,22 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   return (
     <View style={styles.Container}>
-    {
-      (isRefreshing || isFetchingHomeConfig)
-        ? <HomeScreenLoader />
-        : <>
-            <CustomFlashList
-              data={homeConfig?.sections || []}
-              renderItem={renderItem}
-              estimatedItemSize={200}
-              scrollEventThrottle={16}
-              contentContainerStyle={styles.SectionParentContainer}
-              isRefreshing={isRefreshing}
-              onRefresh={onRefresh}
-              onScroll={onScrollListener}
-              forwardedRef={homeScrollRef}
-            />
-            <ScrollToTopButton
-              ref={scrollButtonRef}
-              onPress={onScrollPress}
-              useBlurViewForIOS={true}
-              containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
-            />
-          </>
-    }
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+        ref={homeScrollRef}
+        scrollEventThrottle={16}
+        onScroll={onScrollListener}
+      >
+        <View style={styles.SectionParentContainer}>{fullHomeConfig.homeConfig.sections.map((item, index) => renderItem({ item, index }))}</View>
+      </ScrollView>
+      <ScrollToTopButton
+        ref={scrollButtonRef}
+        onPress={onScrollPress}
+        useBlurViewForIOS={true}
+        containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
+      />
     </View>
   )
 })

@@ -100,7 +100,7 @@ export interface TourneyType {
   tourneyId: string
   gameId: number
   tourneyName: string
-  status: string
+  status: number
   featured: boolean
   winAmount: number
   playerCount: number
@@ -129,4 +129,5 @@ export interface TourneyType {
   lateRegEndTime?: number
   remainingPlayers?: number
   tourneyShortName?: string
+  lobbyId?: number
 }

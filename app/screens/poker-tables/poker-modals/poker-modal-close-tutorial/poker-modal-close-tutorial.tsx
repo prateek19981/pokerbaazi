@@ -7,47 +7,60 @@ import { colors } from '@theme'
 import { styles } from './poker-modal-close-tutorial.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { LearningVideos } from './components/poker-modal-close-tutorial'
 import { useStores } from '@models'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
 interface PokerModalCloseTutorialProps {}
 
-export const PokerModalCloseTutorial = observer(
-  forwardRef((props: PokerModalCloseTutorialProps, ref) => {
-    const store = useStores()
-    const navigation = useNavigation()
-    const { learningVideos } = store.AppStaticConfigStore.tutorialConfig
+export const PokerModalCloseTutorial = observer(forwardRef((props: PokerModalCloseTutorialProps, ref) => {
+  const store = useStores()
+  const navigation = useNavigation()
+  const { learningVideos } = store.AppStaticConfigStore.tutorialConfig
 
-    const closeTutorialRef = useRef(null)
+  const closeTutorialRef = useRef(null)
 
-    const goBack = useRef(() => {
-      navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
-      navigation.navigate('LobbyNavigator')
-    }).current
+  const goBack = useRef((params) => {
+    navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
+    navigation.navigate('LobbyNavigator')
 
-    const show = useRef(() => {
-      closeTutorialRef.current?.show()
-    }).current
+    if (params.openModal) {
+      return store.UserStore.setHeadToPracticeGamesModalVisible(true)
+    }
+    store.UserStore.setIsCongratulationsModalVisible(true)
+  }).current
 
-    const hide = useRef(() => {
-      closeTutorialRef.current?.hide()
-    }).current
+  const show = useRef(() => {
+    closeTutorialRef.current?.show()
+  }).current
 
-    const closeTutorial = useRef(() => {
-      const tableToExit = store.PokerTables.activeTable
-      if (tableToExit) {
-        tableToExit?.setTableExiting(true)
-        goBack()
-        store.PokerTables.exitTable(tableToExit, true)
-      }
-      hide()
-    }).current
+  const hide = useRef(() => {
+    closeTutorialRef.current?.hide()
+  }).current
 
-    useImperativeHandle(ref, () => ({ show, hide, closeTutorial }))
+  const closeTutorial = useRef((params) => {
+    const tableToExit = store.PokerTables.activeTable
+    if (tableToExit) {
+      tableToExit?.setTableExiting(true)
+      goBack(params)
+      store.PokerTables.exitTable(tableToExit, true)
+    }
+    hide()
+  }).current
 
-    return (
+  const handleCloseTutorial = useRef(() => {
+    const { tutorialScreenNo } = store.UserStore
+
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
+      screenNumber: tutorialScreenNo
+    })
+    closeTutorial({})
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide, closeTutorial }))
+
+  return (
       <SwipeModal
         tag={'PokerModalCloseTutorial'}
         ref={closeTutorialRef}
@@ -72,11 +85,11 @@ export const PokerModalCloseTutorial = observer(
           <LearningVideos videos={learningVideos} />
         </View>
         <View style={styles.LowerContainer}>
-          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={closeTutorial}>
+          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={handleCloseTutorial}>
             <Text style={styles.ContinueLaterText}>{translate('pokerTable.continueLater')}</Text>
           </CustomTouchableOpacity>
         </View>
       </SwipeModal>
-    )
-  }),
+  )
+}),
 )

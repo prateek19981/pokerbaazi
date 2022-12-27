@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref, useCallback } from 'react'
-import { TextInput, Pressable } from 'react-native'
+import { Platform, TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, useAnimatedProps, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -10,6 +10,8 @@ import { animateTiming } from '../common/common'
 import { cards, SHOW_CARD_ICON, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-cards.assets'
 import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
 export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
@@ -44,8 +46,12 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   const percentageColor = useSharedValue<string>(colors.palette.red121)
 
   const percentageStyle = useAnimatedStyle(() => {
-    return {
+    return Platform.OS === 'ios' ? {
       transform: [{ translateX: positionX.value }],
+      opacity: visibilityProgress.value,
+      backgroundColor: percentageColor.value,
+    } : {
+      translateX: positionX.value,
       opacity: visibilityProgress.value,
       backgroundColor: percentageColor.value,
     }
@@ -107,6 +113,7 @@ export interface BlockDealCardRef {
   setShowCardIcon: (value: number) => void
   setDeck: (backDeck: DeckType, frontDeck?: DeckType) => void
   setPosition: (point: StaticPoint) => void
+  setBezzel: (value: number) => void
 }
 
 export interface BlockDealCardProps {
@@ -122,6 +129,7 @@ export interface BlockDealCardProps {
   seatBlackout: SharedValue<number>
   isUserCurrent: SharedValue<number>
   showCardDetails: any,
+  showBezel?: boolean
   onPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
 
@@ -138,6 +146,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     seatOpen,
     seatBlackout,
     isUserCurrent,
+    showBezel,
     position = { x: 0, y: 0 },
     onPress,
   } = props
@@ -151,6 +160,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   const positionX = useSharedValue(position.x)
   const positionY = useSharedValue(position.y)
   const showCardIconVisible = useSharedValue(0)
+  const showCardBezzel = useSharedValue(0)
 
   const cardImageSource = cards[deckValueRef.current]['CB']
 
@@ -171,27 +181,23 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
     const open = seatOpen.value
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
-    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
-    const rotate = (open <= 0.1 ? dealAngle : 0)
     const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.1, 0.2], [1, 0, 1], Extrapolate.CLAMP)
     const offsetPointCard = interpolate(open, [0.1, 0.2], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
-    const angleOffset = (CARD_HEIGHT / 2) * scale
-    // const badgeY = 25 - (CARD_HEIGHT * scale) / 2
     const translateY = -1 * positionY.value * (1 - move) // + (open * badgeY)
     const translateX = -1 * positionX.value * (1 - move) + offsetPointCard
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity,
       transform: [
-        { perspective: 1000 },
-        { translateY },
         { translateX },
-        { translateY: +angleOffset },
-        { rotate: `${rotate}deg` },
-        { translateY: -angleOffset },
-        { scale }
+        { translateY },
       ]
+    } : {
+      opacity,
+      translateX,
+      translateY,
     }
+
   })
 
   const backgroundStyle = useAnimatedStyle(() => {
@@ -201,27 +207,49 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   })
 
   const cardFrontStyle = useAnimatedStyle(() => {
+    const open = seatOpen.value
+    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+    const rotate = (open <= 0.1 ? dealAngle : 0)
+    const angleOffset = (CARD_HEIGHT / 2) * scale
     const rotateY = interpolate(seatOpen.value, [0, 0.25, 1], [180, 180, 360], Extrapolate.CLAMP)
     return {
       opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
       transform: [
+        { perspective: 1000 },
         { rotateY: `${rotateY}deg` },
-      ]
+        { translateY: +angleOffset },
+        { rotate: `${rotate}deg` },
+        { translateY: -angleOffset },
+        { scale },
+      ],
     }
   })
 
   const cardBackStyle = useAnimatedStyle(() => {
+    const open = seatOpen.value
+    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+    const rotate = (open <= 0.1 ? dealAngle : 0)
+    const angleOffset = (CARD_HEIGHT / 2) * scale
     const rotateY = interpolate(seatOpen.value, [0, 0.25, 1], [0, 0, 180], Extrapolate.CLAMP)
     return {
       opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
       transform: [
-        { rotateY: `${rotateY}deg` }
-      ]
+        { perspective: 1000 },
+        { rotateY: `${rotateY}deg` },
+        { translateY: +angleOffset },
+        { rotate: `${rotate}deg` },
+        { translateY: -angleOffset },
+        { scale },
+      ],
     }
   })
 
   const ShowCardIconStyle = useAnimatedStyle(() => {
     return { opacity: showCardIconVisible.value }
+  })
+
+  const BezelStyle = useAnimatedStyle(() => {
+    return { opacity: showCardBezzel.value }
   })
 
   // Externally exposed methods
@@ -266,6 +294,10 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
       }
     },
 
+    setBezzel: (value) => {
+      showBezel && animateTiming(showCardBezzel, value ? 1 : 0, { duration: 500, easing: Easing.linear })
+    }
+
   }))
 
   const onHandlerPress = useCallback(async () => {
@@ -281,6 +313,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     <AnimatedPress style={[styles.Container, styles.Shadow, backgroundStyle, containerStyle]} onPress={onHandlerPress}>
       <Animated.View style={[styles.Card, cardFrontStyle]}>
         <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={cardFrontRef} source={cardImageSource} />
+        {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} />}
       </Animated.View>
       <Animated.View style={[styles.Card, cardBackStyle]}>
         <CustomFastImage style={styles.Card} resizeMode={'stretch'} ref={ cardBeckRef} source={cardImageSource} />
@@ -306,6 +339,7 @@ export interface BlockDealCardsProps {
   ref?: Ref<BlockDealCardsRef>
   duration: DURATION_TYPE
   points: PlayerPoints
+  table: PokerTableView | PokerTableViewNew
   onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
 
@@ -313,7 +347,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   props: BlockDealCardsProps,
   ref: React.RefObject<BlockDealCardsRef>) => {
 
-  const { points, onCardPress, duration: DURATION } = props
+  const { points, onCardPress, duration: DURATION, table } = props
 
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
@@ -369,7 +403,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const scale = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
       const translateX = offsetPointCards + (open.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
 
-      return {
+      return Platform.OS === 'ios' ? {
         opacity: visible.value,
         transform: [
           { translateY: coords.translateY },
@@ -377,7 +411,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           { translateX: translateX * scale },
           { scale }
         ]
+      } : {
+        opacity: visible.value,
+        translateY: coords.translateY,
+        translateX: coords.translateX + translateX * scale,
+        scaleX: scale,
+        scaleY: scale,
       }
+
     })
 
     return { open, visible, blackout, isUserCurrent, scaleProgress, style }
@@ -593,9 +634,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     dimCards: async (animate = true, seatId) => {
+      await isWait()
+
       const duration = DURATION.DEAL_CARDS_DIM
       const seat = seatValues[seatId]
-
       if (!seat) return
 
       if (animate) {
@@ -629,6 +671,16 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       await Promise.all(
         handStrengthRefs.current.map((percentage) => percentage.hide(animation))
       )
+    },
+
+    highlightCards: async (highlightCards) => {
+      cardRefs.current.forEach((cardRef) => {
+        const card = cardRef.getCard()
+
+        if (card) {
+          cardRef.setBezzel(highlightCards.includes(card))
+        }
+      })
     }
 
   }))
@@ -655,6 +707,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           numberOfSeats={points.numberOfSeats}
           dealing={dealing}
           seatOpen={seat.open}
+          showBezel={table?.isTutorial}
           seatBlackout={seat.blackout}
           isUserCurrent={seat.isUserCurrent}
           ref={(ref) => { cardRefs.current[cardId] = ref }}

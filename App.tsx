@@ -26,6 +26,8 @@ if (!Device.isDebug) {
       maxRetryAttempts: 100
     }
   })(() => (<App />))
+} else {
+  require('./app/services/debugging').setupDebuggingEnvironment()
 }
 
 export default RootComponent

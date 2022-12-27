@@ -1,11 +1,11 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
-import { Button } from 'react-native-elements'
 
 import {
   CheckboxButtonGlow,
   CircularProgress,
   CustomImage,
+  CustomPressable,
   CustomText,
   CustomTextInput,
   CustomTouchableOpacity,
@@ -299,12 +299,9 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
             <CustomText style={styles.DealInfoText}>Current ICM payouts as per stack at the starting of the hand</CustomText>
           </View>
           <View ref={rejectDealButton} style={styles.RejectButtonContainer}>
-            <Button
-              title={'Reject Deal'}
-              buttonStyle={styles.ButtonReject}
-              titleStyle={styles.RejectButtonText}
-              onPress={onRejectDeal}
-            />
+            <CustomPressable style={styles.ButtonReject} onPress={onRejectDeal}>
+              <CustomText style={styles.RejectButtonText}>Reject Deal</CustomText>
+            </CustomPressable>
             <CustomText style={styles.DealInfoText}>Deal will be auto accepted unless you reject it</CustomText>
           </View>
         </View>

@@ -170,6 +170,8 @@ async function processGameStartDetails(this: RoomHandler, params) {
 
     const dealSeatId = getDealerSeatIdInfo.call(this, params)
 
+    const userSeats = cloneDeep(this.userList)
+
     // const reJoinState = { isAutoSitout, timestamp: null }
 
     gameState.userSeatId = userSeatId
@@ -179,7 +181,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     gameState.isSitOut = isSitOut
     gameState.flopState = flopState
     // gameState.gameTotalPotAmount = gameTotalPotAmount
-    gameState.userSeats = cloneDeep(this.userList)
+    gameState.userSeats = userSeats
     gameState.sitOutNextHand = sitOutNextHand
     gameState.gameLevel = gameLevel
     gameState.handStrength = handStrength
@@ -198,6 +200,8 @@ async function processGameStartDetails(this: RoomHandler, params) {
     this.gameState.setState(gameState)
     this.fireAnimationEvent('table-details-show-leaderboard-data', {})
     this.fireAnimationEvent('table-dealer-show', dealerState)
+    this.fireAnimationEvent('table-player-init', { seats: userSeats })
+
     if (userInGame && isExtraTimeEnabled) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     }

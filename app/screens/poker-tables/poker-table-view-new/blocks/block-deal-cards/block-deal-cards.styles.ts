@@ -38,9 +38,28 @@ export const styles = StyleSheet.create({
   },
 
   Card: {
-
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
+    backfaceVisibility: 'hidden',
+    overflow: 'hidden',
+    position: 'absolute',
+  },
+
+  Bezel: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    borderColor: colors.palette.orange20,
+    backgroundColor: colors.transparent,
+    borderRadius: 4,
+    borderWidth: 2 * Device.tableScale,
+  },
+
+  BorderStyle: {
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT + 1,
     backfaceVisibility: 'hidden',
     overflow: 'hidden',
     position: 'absolute',

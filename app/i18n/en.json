@@ -376,10 +376,10 @@
     "noTicketsAvailableActionText": "VIEW OFFERS",
     "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again",
     "noClaimedTargets": "You have not claimed any rewards between this date range",
-    "noClaimedDetails": "Your completed targets and rewards will be shown here.",
+    "noClaimedDetails": "Your completed missions and rewards will be shown here.",
     "noClaimedTitle": "No Claims Yet!",
     "noTicketsFound": "No Tickets Found",
-    "noExpiredTargetsFound": "No Expired Targets Found"
+    "noExpiredTargetsFound": "No Expired Missions Found"
   },
 
   "tableTourneyMessages": {
@@ -455,7 +455,8 @@
     "canNotOpenEmptyTable": "Can not open empty table!",
     "doesNotSupportNinePlayer": "Current app does not support 9-player tables!",
     "nonEmptyTableNotFound": "Could not pick a non-empty random table!",
-    "promoBalanceNotAllowed": "Cash Bonus buy-ins not allowed"
+    "promoBalanceNotAllowed": "Cash Bonus buy-ins not allowed",
+    "searchInputPlaceholder": "Tournament Name..."
   },
 
   "pokerTable": {
@@ -522,9 +523,9 @@
     "refundTitle": "Amount has been refunded as you already have a ticket to \"__TOURNAMENT_NAME__\"",
     "removeChips": "Remove Chips",
     "rupee": "₹",
-    "removeChipsCheckboxLabel": "Automatically remove chips to buy-in amount",
+    "removeChipsCheckboxLabel": "Auto Remove Chips",
     "allinOrFold": "All-in or Fold",
-    "currentChips": "Current Chips",
+    "currentChips": "Current chip-stack",
     "postBlinds": "Play Next Game",
     "postBlindsChecked": "You'll wager a big blind irrespective of your position in the next game",
     "postBlindsUnchecked": "Waiting for blinds",
@@ -883,6 +884,19 @@
     "couldNotStartZoom":"You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby."
   },
 
+  "tutorial": {
+   "chipsAutoCredited": "Practice Chips Auto-Credited to wallet",
+   "headToPracticeTable": "Head over to Practice tables",
+   "5LacChipsCredited": "*5 Lac Practice Chips Auto-Credited to your wallet",
+   "benefitedMoreThan": "Benefited more than",
+   "totalPlayers": "2K players",
+   "startTutorial": "Start Tutorial",
+   "iamPro": "I am a Pro, take me to the games",
+   "startPlaying": "Start Playing",
+   "alreadyJoined": "Table Already Joined",
+   "alreadyActiveTable": "You already have an active table. Please close all tables before continuing"
+  },
+
   "responsibleGaming": {
     "depositLimitChangeHeader": "Confirm Limit changes",
     "depositLimitChangeMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same.",
@@ -964,6 +978,11 @@
     "startedMultipleTourneyClaimText": "__TOURNAMENT_1__ has already started and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
     "recentClaimsTourneyStarted": "__TOURNAMENT_1__ has already started. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
     "recentClaimsTourneyCancelled": "__TOURNAMENT_1__ got cancelled. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
-    "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet"
+    "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet",
+    "coinsEarnedTillNow": "COINS EARNED TILL NOW",
+    "claimButtonTitle": "CLAIM",
+    "nextMilestoneRewards": "NEXT MILESTONE REWARDS",
+    "awayFromRewards": "away from rewards",
+    "coinsToGo": "COINS TO GO"
   }
 }

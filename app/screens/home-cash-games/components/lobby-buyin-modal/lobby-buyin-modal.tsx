@@ -3,11 +3,11 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, Logger } from '@utils'
+import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { COIN_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
 
 import { LobbyBuyInModalComponentProps } from './lobby-buyin-modal.props'
@@ -15,7 +15,7 @@ import { makeStyles } from './lobby-buyin-modal.styles'
 
 const LobbyBuyInModalComponent = memo(
   forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -101,7 +101,7 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9]/g, '')
+      value = value.replace(/[^0-9.]/g, '')
       value = value ? parseInt(value) : ''
       if (value !== '') {
         if (value > buyInData.maxBuyIn) {
@@ -139,6 +139,13 @@ const LobbyBuyInModalComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount(false)
+      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+        gameType: GameVariants[gameId],
+        listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+        bigBlind,
+        buyinAmount: buyInData.sliderContent,
+        screenName: store.NavigationState.currentRouteName || "",
+      })
       onPress?.(parseInt(buyInData.sliderContent))
       // setBuyInInput(buyInData.maxBuyIn)
       // sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -149,6 +156,14 @@ const LobbyBuyInModalComponent = memo(
       if (Device.isFree) {
         store.CashierStore.claimPracticeChips()
       } else {
+        trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+          clicked_item_text: 'ADD CASH',
+          clicked_item_section: 'BuyIn Popup',
+          gameType: GameVariants[gameId],
+          listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+          screenName: store.NavigationState.currentRouteName || "",
+          bigBlind
+        })
         closeModal()
         navigation.navigate('CashierAddCash')
       }
@@ -181,7 +196,7 @@ const LobbyBuyInModalComponent = memo(
         loaderContainerStyle={styles.LoaderContainer}
         modalStyle={styles.Modal}
         avoidKeyboard={true}
-        keyboardVerticalOffset={-140}
+        keyboardVerticalOffset={keyboardVerticalOffset}
         enableSwipe={false}
         loaderRef={modalLoaderRef}
         loaderContainerRef={modalLoaderContainerRef}
@@ -221,7 +236,7 @@ const LobbyBuyInModalComponent = memo(
                   ref={inputRef}
                   style={styles.BuyInInput}
                   onChangeText={changeText}
-                  onBlur={validateBuyInAmount}
+                  onBlur={() => validateBuyInAmount(true)}
                   keyboardType={'number-pad'}
                   maxLength={7}
                   returnKeyType={'done'}
@@ -285,7 +300,9 @@ const LobbyBuyInModalComponent = memo(
   }),
 )
 
-interface ZoomModalBuyInProps {}
+interface ZoomModalBuyInProps {
+  keyboardVerticalOffset?: number
+}
 
 export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const zoomGameBuyIn = useRef(null)
@@ -508,6 +525,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
       handleBuyInData={handleBuyInData}
+      keyboardVerticalOffset={props.keyboardVerticalOffset || 0}
     />
   )
 })

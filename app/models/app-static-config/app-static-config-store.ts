@@ -61,6 +61,10 @@ export const AppStaticConfigData = {
   satelliteDescriptionConfig,
   kycConfig,
   homeConfig,
+  fullHomeConfig: {
+    homeConfig,
+    homeBanners: {}
+  },
   loaderConfig,
   moreConfig,
   moreFreeConfig,
@@ -212,16 +216,16 @@ const staticConfigActions = (self) => ({
   }),
 
   fetchAppStaticConfig: flow(function* (forceFetchSegmentKey = "") {
-    self.isFetchingHomeConfig = true
+
     yield Promise.all([
-      self.fetchConfig(DEFAULT_SEGMENT_KEY),
-      self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY)
+      new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
+      new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
     ])
+
     if (Device.isFull) {
       const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-      const response = yield CleverTap.getCTUserSegment()
-      const cleverTapUserSegment = response || self.rootStore.AppConfigStore.userCurrentSegment
-      const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment
+      const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
+      const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
       Logger.info(JSON.stringify({
         localUserSegment,
         cleverTapUserSegment,
@@ -230,12 +234,13 @@ const staticConfigActions = (self) => ({
       self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
       if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
         yield Promise.all([
-          self.fetchConfig(finalUserSegment),
-          self.rootStore.AppConfigStore.fetchConfig(finalUserSegment)
+          new Promise((resolve) => self.fetchConfig(finalUserSegment).then(resolve)),
+          new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve))
         ])
       }
     }
-    self.isFetchingHomeConfig = false
+    self.fullHomeConfig.homeConfig = self.homeConfig
+    self.fullHomeConfig.homeBanners = self.rootStore.AppConfigStore.homeBanners
   }),
 
   getErrorText: function (error, defaultErrorMessage = '') {
@@ -276,6 +281,7 @@ export const AppStaticConfigModel = types
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
+    fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
@@ -293,11 +299,8 @@ export const AppStaticConfigModel = types
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     newBlocksEnabled: types.optional(types.boolean, true),
-    riveAnimations: types.optional(types.boolean, false),
     showAllInTriangle: types.optional(types.boolean, false),
-    tableLogsEnabled: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
-    logsEnabled: types.optional(types.boolean, false),
     drawerStatus: types.optional(types.string, 'closed'),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
@@ -325,9 +328,6 @@ export const AppStaticConfigModel = types
     blockEmojisEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.emoji),
     blockStatusesEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.statuses),
   })
-  .volatile(() => ({
-    isFetchingHomeConfig: false,
-  }))
   .extend(withRootStore)
   .actions(staticConfigActions)
   .views((self) => ({
@@ -409,23 +409,17 @@ export const AppStaticConfigModel = types
     toggleNewBlocksEnabled: () => {
       self.newBlocksEnabled = !self.newBlocksEnabled
     },
-    toggleRiveAnimations: () => {
-      self.riveAnimations = !self.riveAnimations
-    },
     toggleOptionsOpen: () => {
       self.optionsOpen = !self.optionsOpen
-    },
-    toggleLogsEnabled: () => {
-      self.logsEnabled = !self.logsEnabled
     },
 
     setDrawerStatus: (status: string) => {
       self.drawerStatus = status
     },
 
-    toggleTableLogsEnabled: () => {
-      self.tableLogsEnabled = !self.tableLogsEnabled
-    },
+    // toggleTableLogsEnabled: () => {
+    //   self.tableLogsEnabled = !self.tableLogsEnabled
+    // },
 
     toggleBlockTimeExtraEnabled: () => {
       self.blockTimeExtraEnabled = !self.blockTimeExtraEnabled

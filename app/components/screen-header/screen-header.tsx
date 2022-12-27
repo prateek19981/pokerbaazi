@@ -1,16 +1,16 @@
-import React, { memo, useRef, ReactNode } from 'react'
+import React, { memo, ReactNode, useRef } from 'react'
 import { View } from 'react-native'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { palette, commonStyles, useTheme } from '@theme'
+import { commonStyles, palette, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
-import { CustomTouchableOpacity, CustomText, CustomImage } from '../custom-native-components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
@@ -65,7 +65,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {
-      navigation.dispatch(DrawerActions.openDrawer())
+      store.AppStateStore.openAppDrawer()
     }
   }).current
 

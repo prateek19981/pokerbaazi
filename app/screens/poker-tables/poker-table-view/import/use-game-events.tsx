@@ -776,7 +776,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
           gameState.setState({ chatMessages: [params.chatMessage, ...gameState.chatMessages].slice(0, 20) })
 
-          sharedComponents.chat.current?.addMessage(gameState)
+          sharedComponents.chat.current?.addMessage()
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
@@ -835,11 +835,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       else if (event === 'table-player-change-raise-amount') {
         store.PokerTables?.activeTable?.setRaisedAmount?.(params)
       }
+      else if (event === 'table-show-hand-strength-meter') {
+        modals.handStrengthMeter?.current?.show()
+      }
       else if (event === 'table-show-your-seat-image') {
         blocks.details.current?.toggleYourSeatImage(params)
+        blocks.details.current?.rotate()
       }
       else if (event === 'table-close-tutorial') {
-        modals.closeTutorial?.current?.closeTutorial()
+        modals.closeTutorial?.current?.closeTutorial({ openModal: true })
       }
     } catch (e) {
       console.error(e)

@@ -333,8 +333,9 @@ android {
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
       resValue "string", "facebook_app_id", '"500668337563975"'
-      resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
+      resValue "string", "facebook_client_token", '"f07e7253eb073e3bc0f1de572305f777"'
+      resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "clevertap_token", '632-bc6"'
       resValue "string", "truecaller_partnerKey", '"Qpv0k37d152ba471d4a5db7ee405a20b274fa"'
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
@@ -360,9 +361,10 @@ android {
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
       resValue "string", "UriScheme", '"pokerbaazitest"'
       resValue "string", "facebook_app_id", '"378086333414385"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
+      resValue "string", "facebook_client_token", '"bc54e107cd20cd40ae838477da53115d"'
       resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
       resValue "string", "clevertap_token", '"TEST-632-bca"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       resValue "string", "truecaller_partnerKey", '"aoYe33cf687bf577f43c393228c62d1da5a33"'
       resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
@@ -393,9 +395,10 @@ android {
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
       resValue "string", "facebook_app_id", '"500668337563975"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
+      resValue "string", "facebook_client_token", '"f07e7253eb073e3bc0f1de572305f777"'
       resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
@@ -411,8 +414,8 @@ android {
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-      debuggable true
-      signingConfig signingConfigs.debug
+      debuggable false
+      signingConfig signingConfigs.release
       minifyEnabled false
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
       applicationIdSuffix ".pokerbaaziqa.new"
@@ -427,10 +430,11 @@ android {
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
       resValue "string", "UriScheme", '"pokerbaazitest"'
       resValue "string", "facebook_app_id", '"378086333414385"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
+      resValue "string", "facebook_client_token", '"bc54e107cd20cd40ae838477da53115d"'
       resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
       resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
       resValue "string", "clevertap_token", '"TEST-632-bca"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
       resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
@@ -459,8 +463,9 @@ android {
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
       resValue "string", "facebook_app_id", '"500668337563975"'
-      resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
+      resValue "string", "facebook_client_token", '"f07e7253eb073e3bc0f1de572305f777"'
+      resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
@@ -484,6 +489,7 @@ android {
       resValue "string", "UriScheme", '"pokerbaazif2p"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "facebook_client_token", '"614e67f2d3289e5e62a5044d9ccaad6a"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_partnerKey", '"SCnxodaa915558a284de28920cc0943598673"'
@@ -504,6 +510,7 @@ android {
       resValue "string", "UriScheme", '"pokerbaazif2ptest"'
       resValue "string", "facebook_app_id", '"184157950400377"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "facebook_client_token", '"6876c58de1df97f168b72f46580c1b63"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
       resValue "string", "truecaller_partnerKey", '"ZrfUT661552f4bd854826ab91679f7bbe754c"'
@@ -525,6 +532,7 @@ android {
       resValue "string", "CodePushDeploymentKey", '"QH-HNcdE28UWaEUq8vFRUjQAVYdkKK5DssawW"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "facebook_client_token", '"614e67f2d3289e5e62a5044d9ccaad6a"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_partnerKey", '"VQJ7Ke56e5a712a6f472eae177ad96d36f18e"'
@@ -546,6 +554,7 @@ android {
       resValue "string", "CodePushDeploymentKey", '"HaiiF92gp-irz9JysGOZCdLl1uEjyfyRdeUJl"'
       resValue "string", "facebook_app_id", '"184157950400377"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "facebook_client_token", '"6876c58de1df97f168b72f46580c1b63"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
       resValue "string", "truecaller_partnerKey", '"7lOTK2554d87186c0495f8c2fac33238144f0"'
@@ -571,6 +580,7 @@ android {
       resValue "string", "CodePushDeploymentKey", '"cXMdYGQ6tPN0OLszy_jzikWM7MiGihgbIodV5"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "facebook_client_token", '"614e67f2d3289e5e62a5044d9ccaad6a"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_partnerKey", '"VQJ7Ke56e5a712a6f472eae177ad96d36f18e"'
@@ -591,6 +601,7 @@ android {
       resValue "string", "UriScheme", '"pokerschool"'
       resValue "string", "facebook_app_id", '"1986716021515237"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
+      resValue "string", "facebook_client_token", '"55005334a33c87ec201ca302f3b2ae1f"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
       resValue "string", "truecaller_partnerKey", '"IIXkHbea677c6f0bc478087c76506d3003711"'
@@ -611,6 +622,7 @@ android {
       resValue "string", "UriScheme", '"pokerschoolstaging"'
       resValue "string", "facebook_app_id", '"578496056538134"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
+      resValue "string", "facebook_client_token", '"95f60d560714cff5a61e04cca09fedbd"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
       resValue "string", "truecaller_partnerKey", '"hN2MD6e0db1e4bb9749439ece972d5aa7de08"'
@@ -632,6 +644,7 @@ android {
       resValue "string", "CodePushDeploymentKey", '"PQsm-3Yb5WqvVjNhjhGjXJSp6wWoEoxq7tqe7"'
       resValue "string", "facebook_app_id", '"1986716021515237"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
+      resValue "string", "facebook_client_token", '"55005334a33c87ec201ca302f3b2ae1f"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
       resValue "string", "truecaller_partnerKey", '"37Oawe3a900596a3d4d47bf0d175b841ebbf8"'
@@ -653,6 +666,7 @@ android {
       resValue "string", "CodePushDeploymentKey", '"knEo2L_sO9YBhnLDv7dPad930bNXig19FETiU"'
       resValue "string", "facebook_app_id", '"578496056538134"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
+      resValue "string", "facebook_client_token", '"95f60d560714cff5a61e04cca09fedbd"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
       resValue "string", "truecaller_partnerKey", '"CpHtGadc8aab450934e51b062f8bbd48e444e"'
@@ -678,6 +692,7 @@ android {
       resValue "string", "CodePushDeploymentKey", '"1CLgXQgfm697MMcqnVY6UWPP6OkxK_i2NaVPF"'
       resValue "string", "facebook_app_id", '"1986716021515237"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
+      resValue "string", "facebook_client_token", '"55005334a33c87ec201ca302f3b2ae1f"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
       resValue "string", "truecaller_partnerKey", '"ecaDQ899b462228c04046b0444d42c6fe7bca"'
@@ -756,8 +771,9 @@ dependencies {
   implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.4"
   implementation "com.mixpanel.android:mixpanel-android:6.2.1"
   implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
-  implementation 'com.google.android.gms:play-services-location:21.0.0'
+  implementation 'com.google.android.gms:play-services-location:21.0.1'
   implementation "com.google.android.gms:play-services-safetynet:18.0.1"
+  implementation 'com.facebook.android:facebook-android-sdk:latest.release'
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!

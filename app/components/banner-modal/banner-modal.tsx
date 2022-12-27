@@ -48,7 +48,7 @@ export const BannerModal: FunctionComponent = observer(() => {
     }
   }
 
-  if (!homeScreenBanner) return null
+  if (!homeScreenBanner && !isVisible) return null
 
   return (
     <SwipeModal
@@ -57,7 +57,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       showHeader={false}
       animationOffset={-350}
       containerStyle={styles.ParentContainer}
-      isVisible={isVisible && imageLoaded}
+      isVisible={imageLoaded}
       onModalShow={onModalShow}
       inOutAnimation={ModalAnimation.SLIDE}
       slideDirection={'right'}

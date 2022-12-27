@@ -1,4 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import { Platform } from 'react-native'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { CustomLottieView } from '@components'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
@@ -147,13 +148,19 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
     }
 
-    return {
+    return Platform.OS === 'ios' ? {
       opacity,
       transform: [
         { translateX },
         { translateY },
         { scale }
       ],
+    } : {
+      opacity,
+      translateX,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 

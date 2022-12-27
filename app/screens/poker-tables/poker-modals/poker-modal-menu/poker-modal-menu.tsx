@@ -637,6 +637,7 @@ interface PokerModalMenuProps {
 
 export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const store = useStores()
+  const navigation = useNavigation()
 
   const { settings, theme, topUp, commonModal, removeChips, tabs } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
@@ -656,7 +657,13 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
     gameMenuModalRef.current?.hide()
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  const exitZoomTable = useRef(() => {
+    if (store.PokerTables.openTables.length === 1) {
+      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+    }
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide, exitZoomTable }))
 
   return (
     <SwipeModal

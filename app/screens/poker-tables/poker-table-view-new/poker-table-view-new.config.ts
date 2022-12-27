@@ -97,7 +97,7 @@ export const Z_INDEX_BLOCKS = {
 
   WINNER_STREAK_TOP: 1,
 
-  TOP_UP: 2,
+  TOP_UP: 4,
 
   CHIPS_BOUNTY: 3,
 

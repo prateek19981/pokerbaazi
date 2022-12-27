@@ -1,346 +1,158 @@
 [
   {
-    "time": "2022-12-01T07:01:46.624Z",
-    "version": "2.2.518+staging-prod.hard",
+    "time": "2022-12-22T08:23:01.956Z",
+    "version": "2.2.551+staging-prod.hard",
+    "changes": [
+      "Re-deployed animation build"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.551.apk"
+  },
+  {
+    "time": "2022-12-22T08:20:36.256Z",
+    "version": "2.2.550+staging-prod.hard",
+    "changes": [
+      "New Animation Build Re-Deployed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.550.apk"
+  },
+  {
+    "time": "2022-12-21T11:27:41.428Z",
+    "version": "2.2.549+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.518.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.549.apk"
   },
   {
-    "time": "2022-12-01T05:59:39.097Z",
-    "version": "2.2.517+staging-test.hard",
+    "time": "2022-12-21T11:27:03.002Z",
+    "version": "2.2.548+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.548.apk"
+  },
+  {
+    "time": "2022-12-21T08:48:27.199Z",
+    "version": "2.2.547+staging-prod.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.547.apk"
+  },
+  {
+    "time": "2022-12-21T06:30:18.016Z",
+    "version": "2.2.546+staging-test.hard",
+    "changes": [
+      "Debuggable mode off"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.517.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.546.apk"
   },
   {
-    "time": "2022-11-30T11:04:52.753Z",
-    "version": "2.2.516+staging-prod.hard",
+    "time": "2022-12-19T08:27:39.595Z",
+    "version": "2.2.544+staging-test.hard",
     "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.516.apk"
-  },
-  {
-    "time": "2022-11-30T11:02:12.101Z",
-    "version": "2.2.508+staging-prod.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.508.apk"
-  },
-  {
-    "time": "2022-11-30T08:11:03.095Z",
-    "version": "2.2.507+staging-test.hard",
-    "changes": [
-      "New animations and practice games"
+      "New animationn engine changes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.507.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.544.apk"
   },
   {
-    "time": "2022-11-29T10:22:13.512Z",
-    "version": "2.2.506+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.506.apk"
-  },
-  {
-    "time": "2022-11-28T16:24:35.286Z",
-    "version": "2.2.505+staging-test.hard",
-    "changes": [
-      "Cash Practice Game integrated for new game server"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.505.apk"
-  },
-  {
-    "time": "2022-11-28T14:07:07.517Z",
-    "version": "2.2.504+staging-prod.soft",
-    "changes": [
-      "Practice Games in New Game Engine"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.504.apk"
-  },
-  {
-    "time": "2022-11-28T10:40:14.486Z",
-    "version": "2.2.503+staging-prod.hard",
+    "time": "2022-12-17T06:09:58.101Z",
+    "version": "2.2.542+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.503.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.542.apk"
   },
   {
-    "time": "2022-11-28T08:12:37.155Z",
-    "version": "2.2.502+staging-prod.hard",
+    "time": "2022-12-16T10:55:41.529Z",
+    "version": "2.2.541+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.502.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.541.apk"
   },
   {
-    "time": "2022-11-24T12:28:41.326Z",
-    "version": "2.2.501+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.501.apk"
-  },
-  {
-    "time": "2022-11-24T11:43:42.734Z",
-    "version": "2.2.500+staging-test.hard",
-    "changes": [
-      "New animation changes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.500.apk"
-  },
-  {
-    "time": "2022-11-23T07:10:00.342Z",
-    "version": "2.2.497+staging-prod.hard",
+    "time": "2022-12-14T08:12:33.961Z",
+    "version": "2.2.538+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.497.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.538.apk"
   },
   {
-    "time": "2022-11-23T03:14:02.923Z",
-    "version": "2.2.496+staging-test.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.496.apk"
-  },
-  {
-    "time": "2022-11-22T09:35:38.296Z",
-    "version": "2.2.495+staging-test.hard",
-    "changes": [
-      "New Animation changes build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.495.apk"
-  },
-  {
-    "time": "2022-11-22T07:36:28.063Z",
-    "version": "2.2.494+staging-prod.soft",
-    "changes": [
-      "New Animation build changes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.494.apk"
-  },
-  {
-    "time": "2022-11-22T07:13:23.310Z",
-    "version": "2.2.493+staging-prod.soft",
-    "changes": [
-      "New Animation build changes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.493.apk"
-  },
-  {
-    "time": "2022-11-21T12:34:13.035Z",
-    "version": "2.2.492+staging-test.hard",
-    "changes": [
-      "New Animation Build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.492.apk"
-  },
-  {
-    "time": "2022-11-21T09:57:46.927Z",
-    "version": "2.2.491+staging-prod.soft",
-    "changes": [
-      "webp Cards"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.491.apk"
-  },
-  {
-    "time": "2022-11-21T06:48:04.014Z",
-    "version": "2.2.490+staging-prod.soft",
-    "changes": [
-      "Non Animated Popups"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.490.apk"
-  },
-  {
-    "time": "2022-11-19T12:31:13.816Z",
-    "version": "2.2.489+staging-prod.hard",
+    "time": "2022-12-13T05:29:57.320Z",
+    "version": "2.2.537+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.489.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.537.apk"
   },
   {
-    "time": "2022-11-18T12:29:35.357Z",
-    "version": "2.2.488+staging-prod.soft",
-    "changes": [
-      "Enable/Disable Rive Animations From Debug Screen"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.488.apk"
-  },
-  {
-    "time": "2022-11-18T12:09:59.876Z",
-    "version": "2.2.487+staging-prod.hard",
-    "changes": [
-      "Reanimated v3"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.487.apk"
-  },
-  {
-    "time": "2022-11-18T10:01:02.148Z",
-    "version": "2.2.486+staging-prod.hard",
-    "changes": [
-      "Testing Rive Animations"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.486.apk"
-  },
-  {
-    "time": "2022-11-17T12:25:16.280Z",
-    "version": "2.2.485+staging-prod.hard",
-    "changes": [
-      "Hot Fix"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.485.apk"
-  },
-  {
-    "time": "2022-11-17T06:19:39.208Z",
-    "version": "2.2.484+staging-prod.hard",
-    "changes": [
-      "Circular tab bug fixes",
-      "Juspay SDK updated"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.484.apk"
-  },
-  {
-    "time": "2022-11-16T12:31:14.270Z",
-    "version": "2.2.481+staging-prod.soft",
-    "changes": [
-      "Reanimated Swipe Modal"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.481.apk"
-  },
-  {
-    "time": "2022-11-16T06:46:56.985Z",
-    "version": "2.2.480+staging-prod.hard",
-    "changes": [
-      "New animation build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.480.apk"
-  },
-  {
-    "time": "2022-11-14T10:10:51.271Z",
-    "version": "2.2.479+staging-prod.hard",
-    "changes": [
-      "New animation build re-deployed"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.479.apk"
-  },
-  {
-    "time": "2022-11-14T07:07:24.605Z",
-    "version": "2.2.478+staging-prod.hard",
-    "changes": [
-      "New Welcome Screen"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.478.apk"
-  },
-  {
-    "time": "2022-11-11T12:21:22.749Z",
-    "version": "2.2.477+staging-test.soft",
-    "changes": [
-      "New Infra Changes and fixes for new animation"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.475.apk"
-  },
-  {
-    "time": "2022-11-11T14:01:28.660Z",
-    "version": "2.2.474+staging-prod.hard",
+    "time": "2022-12-12T11:40:45.146Z",
+    "version": "2.2.536+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.474.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.536.apk"
   },
   {
-    "time": "2022-11-10T10:36:56.520Z",
-    "version": "2.2.473+staging-prod.soft",
+    "time": "2022-12-12T11:39:33.471Z",
+    "version": "2.2.535+staging-prod.soft",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.473.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.535.apk"
   },
   {
-    "time": "2022-11-10T06:52:44.640Z",
-    "version": "2.2.472+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.472.apk"
-  },
-  {
-    "time": "2022-11-09T13:06:34.842Z",
-    "version": "2.2.471+staging-prod.soft",
+    "time": "2022-12-12T07:25:02.235Z",
+    "version": "2.2.534+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.471.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.534.apk"
   },
   {
-    "time": "2022-11-09T05:21:53.272Z",
-    "version": "2.2.470+staging-prod.hard",
+    "time": "2022-12-09T07:55:08.053Z",
+    "version": "2.2.533+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.470.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.533.apk"
   },
   {
-    "time": "2022-11-07T11:50:31.699Z",
-    "version": "2.2.469+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.469.apk"
-  },
-  {
-    "time": "2022-11-07T09:13:37.423Z",
-    "version": "2.2.468+staging-prod.hard",
+    "time": "2022-12-08T09:00:09.145Z",
+    "version": "2.2.532+staging-prod.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.468.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.532.apk"
+  },
+  {
+    "time": "2022-12-06T13:51:35.195Z",
+    "version": "2.2.526+release.soft",
+    "changes": [
+      "The Holiday season is here. Celebrate with the new Santa Emoji.",
+      "Sending some critical performance enhancement fixes.",
+      "Happy Holidays!! 🎄🎅🏼"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.526.apk"
   },
   {
     "time": "2022-10-28T12:04:27.685Z",

@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { View } from 'react-native'
+import { FlatList, View } from 'react-native'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -11,12 +11,10 @@ import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
 import { styles } from './cash-game-list.styles'
 import { GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
-import { FlashGameListCompact } from '../../flash'
+import { FlashGameListCompact, FlashGameListItem } from '../../flash'
 import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
-import { CustomFlashList } from '../../../custom-flash-list'
-import { CARD_HEIGHT } from '../cash-game-list-item/cash-game-list-item.styles'
 import { AofGameListItem } from '../../all-in-or-fold'
 
 export interface GameListProps {
@@ -57,21 +55,29 @@ const FooterComponent = () => (
 const Loader = () => (
   config.ENABLE_SHIMMER_PLACEHOLDER
     ? <CustomShimmerPlaceholder
-      count={7}
-      style={styles.ShimmerPlaceholder}
-      containerStyle={styles.ShimmerPlaceholderContainer}
-      incrementalDelay={0}
-      duration={1500}
-    />
+        count={7}
+        style={styles.ShimmerPlaceholder}
+        containerStyle={styles.ShimmerPlaceholderContainer}
+        incrementalDelay={0}
+        duration={1500}
+      />
     : <LoadProgress visible={true} />
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
 
   const renderItem = useCallback(({ item }) => {
+    const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
+    item = {
+      ...item,
+      isActiveLeaderBoard
+    }
     if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+    }
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
+      return <FlashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
     if (Device.isFull) {
       return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
@@ -89,24 +95,24 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     )
   }, [])
 
+  const keyExtractor = (item, i) => `cash-item-${i}-${item.id}`
+
   return (
     <>
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <CustomFlashList
+          : <FlatList
               data={list}
               renderItem={renderItem}
-              isRefreshing={isRefreshing}
+              refreshing={isRefreshing}
               onRefresh={onRefresh}
-              keyExtractor={(item, _) => item.id}
+              keyExtractor={keyExtractor}
               ListEmptyComponent={EmptyComponent}
               ListHeaderComponent={HeaderComponent as any}
               ListFooterComponent={<FooterComponent/> as any}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
-              containerStyle={styles.Container}
-              estimatedItemSize={CARD_HEIGHT}
             />
       }
     </>

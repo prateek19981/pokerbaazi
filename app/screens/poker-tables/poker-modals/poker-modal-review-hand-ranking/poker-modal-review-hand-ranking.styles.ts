@@ -2,11 +2,13 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const barHeight = Math.ceil(12 * Device.tableScale)
+
 export const styles = StyleSheet.create({
   Modal: {
+    top: Device.tableHeight + Device.tableShift + 2 * Device.tableScale - barHeight,
     position: 'absolute',
-    top: Device.tableHeight + 25 * Device.tableScale,
-    left: 15 * Device.tableScale,
+    left: Device.screenWidth / 2.8,
   } as ViewStyle,
 
   Container: {
@@ -17,7 +19,6 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth / 2.1,
     height: Device.screenHeight / 10,
     paddingTop: 5,
-    paddingBottom: 10,
     paddingHorizontal: 10,
     marginLeft: 15,
     alignItems: 'center',
@@ -29,7 +30,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.regular,
     marginTop: 5,
-    textAlignVertical: 'center'
+    textAlignVertical: 'center',
   },
 
 })
