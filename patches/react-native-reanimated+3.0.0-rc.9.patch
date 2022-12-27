@@ -1,6 +1,7 @@
 diff --git a/node_modules/react-native-reanimated/.DS_Store b/node_modules/react-native-reanimated/.DS_Store
 new file mode 100644
-index 0000000..e69de29
+index 0000000..ea87b85
+Binary files /dev/null and b/node_modules/react-native-reanimated/.DS_Store differ
 diff --git a/node_modules/react-native-reanimated/Common/.DS_Store b/node_modules/react-native-reanimated/Common/.DS_Store
 new file mode 100644
 index 0000000..e69de29
@@ -100,7 +101,7 @@ index cc91187..08b9cb4 100644
    MeasureFunction measureFunction;
    ConfigurePropsFunction configurePropsFunction;
 diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
-index daa3adc..a564b67 100644
+index daa3adc..8e2ce1f 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
 +++ b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
 @@ -1,11 +1,19 @@
@@ -185,7 +186,7 @@ index daa3adc..a564b67 100644
    auto _scrollTo = [scrollTo](
                         jsi::Runtime &rt,
                         const jsi::Value &thisValue,
-@@ -327,6 +372,29 @@ void RuntimeDecorator::decorateUIRuntime(
+@@ -327,6 +372,33 @@ void RuntimeDecorator::decorateUIRuntime(
    jsi::Value setGestureStateFunction = jsi::Function::createFromHostFunction(
        rt, jsi::PropNameID::forAscii(rt, "_setGestureState"), 2, clb9);
    rt.global().setProperty(rt, "_setGestureState", setGestureStateFunction);
@@ -195,7 +196,9 @@ index daa3adc..a564b67 100644
 +                  const jsi::Value &thisValue,
 +                  const jsi::Value *args,
 +                  const size_t count) -> jsi::Value {
-+    ATrace_beginSection(args[0].asString(rt).utf8(rt).c_str());
++    #if __ANDROID__
++      ATrace_beginSection(args[0].asString(rt).utf8(rt).c_str());
++    #endif
 +    return jsi::Value::undefined();
 +  };
 +  jsi::Value fun10 = jsi::Function::createFromHostFunction(
@@ -206,7 +209,9 @@ index daa3adc..a564b67 100644
 +                  const jsi::Value &thisValue,
 +                  const jsi::Value *args,
 +                  const size_t count) -> jsi::Value {
-+    ATrace_endSection();
++    #if __ANDROID__
++      ATrace_endSection();
++    #endif
 +    return jsi::Value::undefined();
 +  };
 +  jsi::Value fun11 = jsi::Function::createFromHostFunction(
@@ -230,9 +235,10 @@ index f1d8cdd..922046a 100644
        const RemoveShadowNodeFromRegistryFunction removeShadowNodeFromRegistry,
 diff --git a/node_modules/react-native-reanimated/android/.DS_Store b/node_modules/react-native-reanimated/android/.DS_Store
 new file mode 100644
-index 0000000..e69de29
+index 0000000..2771d11
+Binary files /dev/null and b/node_modules/react-native-reanimated/android/.DS_Store differ
 diff --git a/node_modules/react-native-reanimated/android/build.gradle b/node_modules/react-native-reanimated/android/build.gradle
-index b7cdd22..325470b 100644
+index b7cdd22..def32d5 100644
 --- a/node_modules/react-native-reanimated/android/build.gradle
 +++ b/node_modules/react-native-reanimated/android/build.gradle
 @@ -448,7 +448,7 @@ apply plugin: "de.undercouch.download"
@@ -257,7 +263,7 @@ index 2d0b200..b5d9f87 100644
  
  using namespace facebook::jni;
 diff --git a/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp b/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp
-index 2ee4404..b70a189 100644
+index 2ee4404..c1910b1 100644
 --- a/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp
 +++ b/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp
 @@ -120,6 +120,24 @@ void NativeProxy::installJSIBindings(
@@ -338,7 +344,7 @@ index 2ee4404..b70a189 100644
  #ifdef RCT_NEW_ARCH_ENABLED
  // nothing
  #else
-@@ -430,22 +460,50 @@ void NativeProxy::updateProps(
+@@ -430,22 +460,52 @@ void NativeProxy::updateProps(
      jsi::Runtime &rt,
      int viewTag,
      const jsi::Object &props) {
@@ -357,6 +363,7 @@ index 2ee4404..b70a189 100644
 +    jsi::Runtime &rt,
 +    int viewTag,
 +    const jsi::Value &uiProps) {
++  SystraceSection s("NativeProxy::updateUiProps");
 +  static const auto method =
 +      javaPart_->getClass()
 +          ->getMethod<void(int, jni::local_ref<ReadableMap::javaobject>)>(
@@ -370,6 +377,7 @@ index 2ee4404..b70a189 100644
 +    jsi::Runtime &rt,
 +    int viewTag,
 +    const jsi::Value &nativeProps) {
++  SystraceSection s("NativeProxy::updateNativeProps");
 +  static const auto method =
 +      javaPart_->getClass()
 +          ->getMethod<void(int, jni::local_ref<WritableMap::javaobject>)>(
@@ -394,7 +402,7 @@ index 2ee4404..b70a189 100644
        javaPart_->getClass()->getMethod<local_ref<JArrayFloat>(int)>("measure");
    local_ref<JArrayFloat> output = method(javaPart_.get(), viewTag);
    size_t size = output->size();
-@@ -466,10 +524,10 @@ std::vector<std::pair<std::string, double>> NativeProxy::measure(int viewTag) {
+@@ -466,10 +526,10 @@ std::vector<std::pair<std::string, double>> NativeProxy::measure(int viewTag) {
  #endif // RCT_NEW_ARCH_ENABLED
  
  #ifdef RCT_NEW_ARCH_ENABLED
@@ -409,7 +417,7 @@ index 2ee4404..b70a189 100644
  
  void NativeProxy::synchronouslyUpdateUIProps(
      jsi::Runtime &rt,
-@@ -489,7 +547,7 @@ int NativeProxy::registerSensor(
+@@ -489,7 +549,7 @@ int NativeProxy::registerSensor(
      int sensorType,
      int interval,
      std::function<void(double[])> setter) {
@@ -418,7 +426,7 @@ index 2ee4404..b70a189 100644
        javaPart_->getClass()->getMethod<int(int, int, SensorSetter::javaobject)>(
            "registerSensor");
    return method(
-@@ -499,12 +557,12 @@ int NativeProxy::registerSensor(
+@@ -499,12 +559,12 @@ int NativeProxy::registerSensor(
        SensorSetter::newObjectCxxArgs(std::move(setter)).get());
  }
  void NativeProxy::unregisterSensor(int sensorId) {
@@ -433,7 +441,7 @@ index 2ee4404..b70a189 100644
        javaPart_->getClass()->getMethod<void(int, int)>("setGestureState");
    method(javaPart_.get(), handlerTag, newState);
  }
-@@ -513,7 +571,7 @@ void NativeProxy::configureProps(
+@@ -513,7 +573,7 @@ void NativeProxy::configureProps(
      jsi::Runtime &rt,
      const jsi::Value &uiProps,
      const jsi::Value &nativeProps) {
@@ -442,7 +450,7 @@ index 2ee4404..b70a189 100644
                      ->getMethod<void(
                          ReadableNativeArray::javaobject,
                          ReadableNativeArray::javaobject)>("configureProps");
-@@ -528,7 +586,7 @@ void NativeProxy::configureProps(
+@@ -528,7 +588,7 @@ void NativeProxy::configureProps(
  
  int NativeProxy::subscribeForKeyboardEvents(
      std::function<void(int, int)> keyboardEventDataUpdater) {
@@ -451,7 +459,7 @@ index 2ee4404..b70a189 100644
                      ->getMethod<int(KeyboardEventDataUpdater::javaobject)>(
                          "subscribeForKeyboardEvents");
    return method(
-@@ -539,7 +597,7 @@ int NativeProxy::subscribeForKeyboardEvents(
+@@ -539,7 +599,7 @@ int NativeProxy::subscribeForKeyboardEvents(
  }
  
  void NativeProxy::unsubscribeFromKeyboardEvents(int listenerId) {
@@ -547,12 +555,14 @@ index 2922d41..ff72756 100644
  
 diff --git a/node_modules/react-native-reanimated/ios/.DS_Store b/node_modules/react-native-reanimated/ios/.DS_Store
 new file mode 100644
-index 0000000..e69de29
+index 0000000..3fd2bfc
+Binary files /dev/null and b/node_modules/react-native-reanimated/ios/.DS_Store differ
 diff --git a/node_modules/react-native-reanimated/lib/.DS_Store b/node_modules/react-native-reanimated/lib/.DS_Store
 new file mode 100644
-index 0000000..e69de29
+index 0000000..7184f91
+Binary files /dev/null and b/node_modules/react-native-reanimated/lib/.DS_Store differ
 diff --git a/node_modules/react-native-reanimated/plugin.js b/node_modules/react-native-reanimated/plugin.js
-index 5274aaf..fb667f5 100644
+index 5274aaf..cd6cee7 100644
 --- a/node_modules/react-native-reanimated/plugin.js
 +++ b/node_modules/react-native-reanimated/plugin.js
 @@ -73,7 +73,11 @@ const globals = new Set([
@@ -759,3 +769,40 @@ index 5b35eda..a84005c 100644
      }
    }
  }
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
+index 50533d1..e9990f9 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
+@@ -485,6 +485,7 @@ export function useAnimatedStyle<T extends AnimatedStyle>(
+       };
+     }
+     const mapperId = startMapper(fun, inputs);
++    console.log('Updater: ', mapperId, updater.asString)
+     return () => {
+       stopMapper(mapperId);
+     };
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/mappers.ts b/node_modules/react-native-reanimated/src/reanimated2/mappers.ts
+index 4bb300e..10d9ac1 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/mappers.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/mappers.ts
+@@ -126,10 +126,12 @@ export function createMapperRegistry() {
+         inputs: extractInputs(inputs, []),
+         outputs,
+       };
++      console.log('Start mapper: ', mapperID, Object.keys(mapper.inputs));
+       mappers.set(mapper.id, mapper);
+       sortedMappers = [];
+       for (const sv of mapper.inputs) {
+         sv.addListener(mapper.id, () => {
++          console.log('Run mapper: ', mapper.id, sv.value);
+           mapper.dirty = true;
+           maybeRequestUpdates();
+         });
+@@ -137,6 +139,7 @@ export function createMapperRegistry() {
+       maybeRequestUpdates();
+     },
+     stop: (mapperID: number) => {
++      console.log('Stop mapper: ', mapperID);
+       const mapper = mappers.get(mapperID);
+       if (mapper) {
+         mappers.delete(mapper.id);
