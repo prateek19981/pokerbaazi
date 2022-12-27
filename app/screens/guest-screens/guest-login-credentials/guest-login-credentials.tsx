@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { BetterInput, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -138,7 +138,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
               <CustomText style={styles.ContactTextTwo}>RESET</CustomText>
             </CustomTouchableOpacity>
             <View style={styles.LoginButtonWrapperContainer}>
-              <CustomTouchableOpacity
+              <CustomPressable
                 style={[styles.NextButtonContainer, disabled && styles.NextButtonContainerDisabled]}
                 disabled={disabled}
                 onPress={onSubmit}
@@ -148,7 +148,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                     ? <ActivityIndicator color={colors.palette.white} />
                     : <CustomText style={styles.NextText}>Log In Securely</CustomText>
                 }
-              </CustomTouchableOpacity>
+              </CustomPressable>
             </View>
           </View>
           <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>

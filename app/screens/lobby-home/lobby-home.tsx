@@ -177,13 +177,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       return true
     }
 
+    let hardwareBackListener
     if (isFocused) {
       getRequiredDetails(isInitialDataFetched.current)
       isInitialDataFetched.current = true
-
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      hardwareBackListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
     } else {
-      BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+      hardwareBackListener?.remove()
+    }
+    return () => {
+      hardwareBackListener?.remove()
     }
   }, [isFocused])
 
