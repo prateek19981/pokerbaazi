@@ -166,7 +166,12 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
   return (
     <Animated.View ref={containerRef} pointerEvents={'none'} style={[styles.Container, containerStyle]}>
-      <CustomLottieView loop={true} ref={lottieRef} source={undefined} />
+      <CustomLottieView
+        loop={true}
+        ref={lottieRef}
+        source={undefined}
+        // onAnimationFinish={() => console.log('BlockEmoji: Lottie-Finish')}
+      />
     </Animated.View>
   )
 

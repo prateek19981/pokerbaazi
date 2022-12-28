@@ -25,6 +25,17 @@ import com.facebook.react.fabric.FabricJSIModuleProvider;
 import com.facebook.react.fabric.ReactNativeConfig;
 import com.facebook.react.uimanager.ViewManagerRegistry;
 
+import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage;
+import com.baazigames.pokerbaazi.nativemodules.config.BuildConfigPackage;
+import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPackage;
+import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification;
+import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage;
+import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
+import com.baazigames.pokerbaazi.nativemodules.sign3.Sign3Package;
+import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
+import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage;
+import com.baazigames.pokerbaazi.newarchitecture.MainApplicationReactNativeHost;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,6 +59,15 @@ public class MainApplicationReactNativeHost extends ReactNativeHost {
   @Override
   protected List<ReactPackage> getPackages() {
     List<ReactPackage> packages = new PackageList(this).getPackages();
+     packages.add(new BuildConfigPackage());
+        packages.add(new UtilsPackage());
+        packages.add(new CTNotificationPackage());
+        packages.add(new ShieldPackage());
+        packages.add(new Sign3Package());
+        packages.add(new TruecallerAuthPackage());
+        packages.add(new HaptikChatBotPackage());
+        packages.add(new AppUtilPackage());
+
     // Packages that cannot be autolinked yet can be added manually here, for example:
     //     packages.add(new MyReactNativePackage());
     // TurboModules must also be loaded here providing a valid TurboReactPackage implementation:

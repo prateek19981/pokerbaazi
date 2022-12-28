@@ -311,6 +311,22 @@ export const AppStaticConfigModel = types
     uatConfig: types.frozen(AppStaticConfigData.uatConfig),
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
+
+    blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
+    blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),
+    blockDetailsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.details),
+    blockRitEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.rit),
+    blockBankChipsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.moveChips),
+    blockOpenCardsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.openCards),
+    blockDealersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.dealer),
+    blockDealCardsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.dealCards),
+    blockUserChipsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.moveChips),
+    blockPlayersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.player),
+    blockTimingsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timing),
+    blockWinnersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.winner),
+    blockChatsBubbleEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.chatBubble),
+    blockEmojisEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.emoji),
+    blockStatusesEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.statuses),
   })
   .extend(withRootStore)
   .actions(staticConfigActions)
@@ -399,6 +415,70 @@ export const AppStaticConfigModel = types
 
     setDrawerStatus: (status: string) => {
       self.drawerStatus = status
+    },
+
+    // toggleTableLogsEnabled: () => {
+    //   self.tableLogsEnabled = !self.tableLogsEnabled
+    // },
+
+    toggleBlockTimeExtraEnabled: () => {
+      self.blockTimeExtraEnabled = !self.blockTimeExtraEnabled
+    },
+
+    toggleBlockHandStrengthEnabled: () => {
+      self.blockHandStrengthEnabled = !self.blockHandStrengthEnabled
+    },
+
+    toggleBlockDetailsEnabled: () => {
+      self.blockDetailsEnabled = !self.blockDetailsEnabled
+    },
+
+    toggleBlockRitEnabled: () => {
+      self.blockRitEnabled = !self.blockRitEnabled
+    },
+
+    toggleBlockBankChipsEnabled: () => {
+      self.blockBankChipsEnabled = !self.blockBankChipsEnabled
+    },
+
+    toggleBlockOpenCardsEnabled: () => {
+      self.blockOpenCardsEnabled = !self.blockOpenCardsEnabled
+    },
+
+    toggleBlockDealersEnabled: () => {
+      self.blockDealersEnabled = !self.blockDealersEnabled
+    },
+
+    toggleBlockDealCardsEnabled: () => {
+      self.blockDealCardsEnabled = !self.blockDealCardsEnabled
+    },
+
+    toggleBlockUserChipsEnabled: () => {
+      self.blockUserChipsEnabled = !self.blockUserChipsEnabled
+    },
+
+    toggleBlockPlayersEnabled: () => {
+      self.blockPlayersEnabled = !self.blockPlayersEnabled
+    },
+
+    toggleBlockTimingsEnabled: () => {
+      self.blockTimingsEnabled = !self.blockTimingsEnabled
+    },
+
+    toggleBlockWinnersEnabled: () => {
+      self.blockWinnersEnabled = !self.blockWinnersEnabled
+    },
+
+    toggleBlockChatsBubbleEnabled: () => {
+      self.blockChatsBubbleEnabled = !self.blockChatsBubbleEnabled
+    },
+
+    toggleBlockEmojisEnabled: () => {
+      self.blockEmojisEnabled = !self.blockEmojisEnabled
+    },
+
+    toggleBlockStatusesEnabled: () => {
+      self.blockStatusesEnabled = !self.blockStatusesEnabled
     },
 
     toggleShowAllInTriangle: () => {

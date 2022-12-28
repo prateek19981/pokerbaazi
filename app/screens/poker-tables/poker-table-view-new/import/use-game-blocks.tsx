@@ -21,6 +21,7 @@ import {
   BlockPlayerHandStrength,
   BlockOpenCardsTutorial,
 } from '../blocks'
+import { useStores } from '@models'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view-new.config'
 import { PlayerPoints } from './use-game-points'
@@ -51,6 +52,7 @@ const styles = StyleSheet.create({
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
   const blocksVisibility = useSharedValue(0)
+  const store = useStores()
 
   const blocks = {
     dealCards: useRef(null),
@@ -145,9 +147,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
           to fix winning percentage and hole cards ui coming below topUp button */}
           <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
         </Animated.View>
-        {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
-        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        {store.AppStaticConfigStore.blockChatsBubbleEnabled && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
+        {store.AppStaticConfigStore.blockEmojisEnabled && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
+        {store.AppStaticConfigStore.bockStatusesEnabled && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />}
       </Animated.View>
     )
   }, [])
