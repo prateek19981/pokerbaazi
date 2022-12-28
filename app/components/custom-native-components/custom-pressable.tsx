@@ -31,9 +31,12 @@ export interface CustomPressableProps extends PressableProps {
   exiting?: any
   layout?: any
   buttonType?: ButtonType
+
+  useRn?: boolean
 }
 
 const ReanimatedPressable = Reanimated.createAnimatedComponent(Pressable)
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 
 const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
 
@@ -94,12 +97,80 @@ const ReanimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:Fo
   )
 })
 
+const RNAnimatedCustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
+
+  const {
+    style,
+    onPress,
+    pressInDuration = 200,
+    pressOutDuration = 200,
+    pressInScale = 0.92,
+    pressOutScale = 1,
+    onPressIn,
+    onPressOut,
+    cardView = false,
+    buttonType = ButtonType.DEFAULT,
+    animationType = AnimationType.PRESS,
+    activeOpacity = config.BUTTON_ACTIVE_OPACITY,
+    ...rest
+  } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const TimingInConfig = { duration: pressInDuration }
+  const TimingOutConfig = { duration: pressOutDuration }
+
+  const animatedButtonScale = useRef(new Animated.Value(1)).current
+
+  const onCustomPressIn = useRef(() => {
+    if (animationType === AnimationType.OPACITY) {
+      animatedButtonScale.setValue(activeOpacity)
+    } else {
+      Animated.timing(animatedButtonScale, {
+        duration: TimingInConfig.duration,
+        toValue: pressInScale,
+        useNativeDriver: true,
+      }).start()
+    }
+  }).current
+  const onCustomPressOut = useRef(() => {
+    if (animationType === AnimationType.OPACITY) {
+      animatedButtonScale.setValue(1)
+    } else {
+      Animated.timing(animatedButtonScale, {
+        duration: TimingOutConfig.duration,
+        toValue: pressOutScale,
+        useNativeDriver: true,
+      }).start()
+    }
+  }).current
+
+  const animatedScaleStyle = useRef(
+    animationType === AnimationType.OPACITY
+      ? { opacity: animatedButtonScale }
+      : { transform: [{ scale: animatedButtonScale }] }
+  ).current
+
+  return (
+    <AnimatedPressable
+      ref={ref as any}
+      style={[animatedScaleStyle, styles.Container, cardView && styles.ContainerWithShadow, style]}
+      onPressIn={onPressIn || onCustomPressIn}
+      onPressOut={onPressOut || onCustomPressOut}
+      onPress={onPress}
+      {...rest}
+    />
+  )
+})
+
 export const CustomPressable = forwardRef((props:CustomPressableProps, ref:ForwardedRef<any>) => {
 
   const {
     onPress,
     debounceDelay = 500,
     animated = true,
+    useRn = false,
     pressInDuration = 200,
     pressOutDuration = 200,
     pressInScale = 0.92,
@@ -128,6 +199,24 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
   let customStyle = {}
   if (buttonType === ButtonType.LARGE) {
     customStyle = commonStyles.BigButton
+  }
+
+  if (useRn) {
+    return (
+      <RNAnimatedCustomPressable
+        pressInScale={pressInScale}
+        pressOutScale={pressOutScale}
+        pressInDuration={pressInDuration}
+        pressOutDuration={pressOutDuration}
+        cardView={cardView}
+        style={[style, customStyle]}
+        ref={ref}
+        onPress={onPress && onPressDebounce}
+        buttonType={buttonType}
+        animationType={animationType}
+        {...rest}
+      />
+    )
   }
 
   if (animated) {

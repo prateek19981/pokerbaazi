@@ -1,0 +1,346 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
+
+export const CARD_HEIGHT = 84
+const CARD_HEIGHT_FLASH = 116
+const CARD_MARGIN_HORIZONTAL = 16
+const CARD_BORDER_RADIUS = 12
+
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
+  PlaceholderGameTypeBadge: {
+    width: 75,
+    height: 20,
+    minWidth: 64,
+    position: 'absolute',
+    top: -9,
+    left: 16,
+    borderRadius: 2,
+  } as ViewStyle,
+
+  GameTypeBadgeBack: {
+    position: 'absolute',
+    width: 'auto',
+    height: 'auto',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  } as ViewStyle,
+
+  GameTypeBadge: {
+    minWidth: 64,
+    height: 20,
+    position: 'absolute',
+    top: -10,
+    left: 14,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+  } as ViewStyle,
+
+  ActiveBadge: {
+    minHeight: 20,
+    borderRadius: 4,
+    overflow: 'hidden',
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+    backgroundColor: colors.palette.green04,
+    width: 130,
+  } as ViewStyle,
+
+  DetailsContainer: {
+    flexDirection: 'row',
+    height: CARD_HEIGHT,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    width: '100%',
+    height: CARD_HEIGHT,
+    overflow: 'visible',
+    borderRadius: 8,
+  } as ViewStyle,
+
+  TopContent: {
+    width: 100,
+  } as ViewStyle,
+
+  MiddleContent: {
+    width: 60,
+  } as ViewStyle,
+
+  BottomContent: {
+    width: 80,
+  } as ViewStyle,
+
+  GameTypeBadgeText: {
+    lineHeight: 19,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    textTransform: 'uppercase'
+  } as TextStyle,
+
+  ActiveBadgeText: {
+    lineHeight: 12,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  PlaceholderContent: {
+    width: 50,
+    height: 20,
+  } as ViewStyle,
+
+  ContentIconContainer: {
+    position: 'absolute',
+    opacity: 0.9,
+    top: 9,
+    left: 0,
+  } as ViewStyle,
+
+  ContentIcon: {
+    width: 14,
+    height: 14,
+  } as ImageStyle,
+
+  ContentIconSvg: {
+    width: 14,
+    height: 14,
+  } as ImageStyle,
+
+  ContentValue: {
+    paddingLeft: 20,
+    fontSize: 16,
+    lineHeight: 32,
+    fontFamily: fonts.medium,
+    opacity: 0.9,
+    color: isDark ? colors.palette.white : colors.palette.black27,
+  } as TextStyle,
+
+  ShimmerValuePlaceholder: {
+    marginLeft: 20,
+    height: 16,
+    width: 30,
+    marginVertical: 8,
+    borderRadius: 100,
+  } as ViewStyle,
+
+  ContentValueTag: {
+    paddingLeft: 20,
+    fontSize: 16,
+    lineHeight: 32,
+    fontFamily: fonts.medium,
+    opacity: 0.9,
+    color: colors.palette.yellow68,
+  } as TextStyle,
+
+  ContentText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
+  } as TextStyle,
+
+  ZoomListBackgroundImg: {
+    position: 'absolute',
+    top: 17,
+    right: -3,
+    width: 34,
+    height: 50,
+  } as ImageStyle,
+
+  ZoomBadge: {
+    position: 'absolute',
+    top: -10,
+    right: 8,
+    height: 20,
+    flexDirection: 'row',
+    elevation: 1000,
+    paddingHorizontal: 10,
+    paddingVertical: 1,
+    borderRadius: 3,
+    backgroundColor: colors.palette.green2D,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  FlashLogo: {
+    width: 44,
+    height: 22,
+  } as ImageStyle,
+
+  RITBadge: {
+    position: 'absolute',
+    width: 46,
+    height: 20,
+    top: -10,
+    left: 86,
+    elevation: 1000,
+    paddingHorizontal: 10,
+    paddingVertical: 1,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
+    flexDirection: 'row',
+    marginRight: 6,
+  } as ViewStyle,
+
+  TestLabel: {
+    fontSize: 8,
+    position: 'absolute',
+    top: 12,
+    left: 8,
+    color: isDark ? colors.inverseWhiteBlackColor : colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  CardViewFlash: {
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    height: CARD_HEIGHT_FLASH,
+    borderWidth: isDark ? 0.5 : 0,
+    borderColor: colors.palette.green0F,
+    marginHorizontal: CARD_MARGIN_HORIZONTAL,
+    marginVertical: 12,
+    flexDirection: 'column',
+    borderRadius: CARD_BORDER_RADIUS,
+    flex: 1,
+  } as ViewStyle,
+
+  PracticeIndicator: {
+    backgroundColor: colors.palette.red4E,
+    width: 8,
+    borderTopLeftRadius: 12,
+    borderBottomLeftRadius: 12,
+  } as ViewStyle,
+
+  BottomContentFree: {
+    // width: 80,
+    flexDirection: 'column',
+    marginRight: 30,
+  } as ViewStyle,
+
+  BigLabelContentValue: {
+    textAlign: 'center',
+    fontSize: 14,
+    lineHeight: 24,
+    fontFamily: fonts.medium,
+    opacity: 0.9,
+    color: colors.palette.white
+  } as TextStyle,
+
+  BigLabelContentText: {
+    textAlign: 'center',
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
+  } as TextStyle,
+
+  BigLabelContainer: {
+    backgroundColor: colors.palette.green04,
+    borderRadius: 4,
+    marginVertical: 6,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  PracticeGameContainer: {
+    backgroundColor: isDark ? colors.palette.blue1CF2 : colors.palette.white,
+    flexDirection: 'row',
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
+    position: 'absolute',
+    bottom: isDark ? 0.5 : 0,
+    width: '100%'
+  } as ViewStyle,
+
+  PracticeGameBadge: {
+    backgroundColor: colors.palette.red4E,
+    borderRadius: 4,
+  } as ViewStyle,
+
+  PracticeGameBadgeText: {
+    color: colors.palette.white,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  PracticeGameBadgeHelperText: {
+    color: isDark ? colors.palette.white : colors.palette.grey1D,
+    paddingVertical: 4,
+    fontSize: 11,
+  } as TextStyle,
+
+  CardBackground: {
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+    borderRadius: CARD_BORDER_RADIUS,
+    position: 'absolute',
+    height: '100%',
+    width: '100%',
+  } as ImageStyle,
+
+  CardViewGradient: {
+    borderRadius: CARD_BORDER_RADIUS,
+    resizeMode: "center",
+    position: 'absolute',
+    flex: 1,
+    width: '100%',
+    height: '100%',
+    borderWidth: 1,
+    borderColor: colors.palette.yellowC5,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.blueE8,
+  } as ViewStyle,
+
+  VipTagView: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    overflow: 'hidden',
+    borderTopRightRadius: CARD_BORDER_RADIUS,
+  } as ImageStyle,
+
+  PlayingCountContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  PlayingIconWrapper: {
+    backgroundColor: colors.palette.green35,
+    height: 18,
+    flexDirection: 'row',
+    paddingHorizontal: 4,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    top: 6,
+    marginLeft: 8,
+  } as ViewStyle,
+
+  PlayingIcon: {
+    height: 8,
+    width: 8,
+  } as ImageStyle,
+
+  PlayingIconValue: {
+    color: colors.palette.white,
+    marginLeft: 4,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+})

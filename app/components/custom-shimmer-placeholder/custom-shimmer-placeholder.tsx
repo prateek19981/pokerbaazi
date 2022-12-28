@@ -66,7 +66,7 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
       )
     } else if (shimmerType === ShimmerType.FADE_IN_OUT) {
       return (
-        <Animated.View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, shimmerStyle]} />
+        <Animated.View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, shimmerStyle, { backgroundColor: shimmerColors[0] }]} />
       )
     } else {
       return (
@@ -78,7 +78,7 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
   useEffect(() => {
     if (shimmerType === ShimmerType.FADE_IN_OUT) {
       animatedValue.value = withRepeat(withSequence(
-        withTiming(0.3, { duration: 1000 }),
+        withTiming(0.2, { duration: 1000 }),
         withTiming(1, { duration: 1000 })
       ), 10)
     } else {

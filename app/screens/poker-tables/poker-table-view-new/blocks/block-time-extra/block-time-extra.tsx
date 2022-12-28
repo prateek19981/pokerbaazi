@@ -6,6 +6,7 @@ import { CustomFastImage } from '../../../../../components/custom-fast-image'
 import { styles } from './block-time-extra.styles'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface BlockTimeExtraProps {
   duration: DURATION_TYPE
@@ -30,12 +31,17 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   const style = useAnimatedStyle(() => {
     const scale = interpolate(bump.value, [0, 0.5, 1], [1, 1.1, 1], Extrapolation.CLAMP)
     const rotate = interpolate(bump.value, [0, 0.25, 0.5, 0.75, 1], [0, -15, 0, 15, 0], Extrapolation.CLAMP)
-    return {
+    return Device.isIOS ? {
       opacity: visibility.value,
       transform: [
         { scale },
         { rotate: `${rotate}deg` }
       ]
+    } : {
+      opacity: visibility.value,
+      scaleX: scale,
+      scaleY: scale,
+      // rotate: `${rotate}deg`,
     }
   })
 

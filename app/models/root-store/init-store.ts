@@ -112,6 +112,56 @@ function migrateStackBBSettingsOptions(settingOptions: Array<{ isSelected?: bool
   return settingOptions
 }
 
+function migrateAppConfigStore(appConfigStore) {
+  const _appConfigStore = {
+    tournamentList: [],
+    sitAndGoList: [],
+    freeRollList: [],
+    privateTablesList: [],
+    cashGamesList: [],
+    allinOrFoldList: [],
+    leaderboardTournamentList: [],
+    leaderboardCashList: [],
+    tinyCarousel: { tinyCarousel1: [{}, {}, {}] },
+    tournamentTabs: {},
+    referFriendBanner: {},
+    referFriendBannerHowItWorks: {},
+    tinyCarouselNew: [],
+    homeBanners: {
+      homeLobbyBanners: [],
+      homePopularFormats: [],
+      homeFreeGameFormats: [],
+      homeFunFormats: [],
+      homeSpecialHighlight: [],
+      homeFeatured: [],
+      homeOffers: [],
+      homeAllGames: [],
+      homeFooterImage: [],
+      homeSocialIcons: [],
+      homeBaaziStore: [],
+      homeTinyCarousel: [],
+      homeVideos: [],
+      homeLearnVideos: [],
+      homeHowToPlay: [],
+      homeSpecialHighlight2: [],
+      homeSpecialHighlight3: [],
+    },
+    rafTestimonial: [],
+    cashierBanners: [],
+    pokerSchoolIntroConfigData: {},
+  }
+  Object.keys(_appConfigStore).forEach((key) => {
+    if (key === 'homeBanners') {
+      Object.keys(_appConfigStore['homeBanners']).forEach((k) => {
+        _appConfigStore['homeBanners'][k] = appConfigStore[k]
+      })
+    } else {
+      _appConfigStore[key] = appConfigStore[key]
+    }
+  })
+  return _appConfigStore
+}
+
 export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
@@ -158,7 +208,12 @@ export async function initStore() {
           recentlyPlayedCashGames: dataFromStorage?.PokerTables.recentlyPlayedCashGames,
         }
       }
-      console.log('initStore 1')
+
+      if (!dataFromStorage?.AppConfigStore.homeBanners) {
+        dataFromStorage.AppConfigStore = migrateAppConfigStore(dataFromStorage?.AppConfigStore)
+      }
+
+      rootStore = RootStoreModel.create(dataFromStorage, env)
 
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {

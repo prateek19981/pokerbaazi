@@ -89,7 +89,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible, activeLeaderboards } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
@@ -258,6 +258,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Device.isFree) {
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
+    store.HomeCashGamesGroupsStore.getActiveLeaderboards()
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
@@ -340,6 +341,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
                 filterDetails={filterDetails}
                 banners={(listBanners && showBanners) ? listBanners : null}
+                activeLeaderboards={activeLeaderboards}
               />
             )
           }

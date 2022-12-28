@@ -1,10 +1,11 @@
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } from 'react'
-import { Platform, StyleProp, ViewStyle } from 'react-native'
+import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
 import { TOGGLE, RANDOM, AnimationConfig, animateTiming } from '../common/common'
 import { CustomFastImage, ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
+import { Device } from '@utils'
 import { styles } from './block-card.styles'
 import { StaticPoint } from '../../import/use-game-points'
 
@@ -190,7 +191,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     //   ? [{ translateY: +angleOffset }, angleRotate, { translateY: -angleOffset }]
     //   : [angleRotate]
 
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       opacity,
       transform: [
         { translateX },

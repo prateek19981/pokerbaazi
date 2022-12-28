@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle } from 'react'
-import { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, ViewStyle } from 'react-native'
 import { images, Device } from '@utils'
 import { styles } from './block-rit.styles'
@@ -26,11 +26,15 @@ export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((prop
   const visibility = useSharedValue(visible ? 1 : 0)
 
   const containerStyle = useAnimatedStyle(() => {
-    return {
+    return Device.isIOS ? {
       opacity: visibility.value,
       transform: [
         { scale: visibility.value },
       ]
+    } : {
+      opacity: visibility.value,
+      scaleX: visibility.value,
+      scaleY: visibility.value,
     }
   })
 

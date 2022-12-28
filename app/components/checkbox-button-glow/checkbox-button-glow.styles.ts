@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
+    height: 36,
   },
 
   CheckedButtonCommon: {
@@ -17,7 +18,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue48,
     borderRadius: 4,
     borderWidth: 1,
-    height: 36,
+    height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
     textAlign: 'center',

@@ -1,0 +1,237 @@
+import React, { memo, useCallback, useRef } from 'react'
+import { View } from 'react-native'
+
+import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { COIN_TYPE, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
+import { colors, useTheme } from '@theme'
+import { CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
+
+import { ListItemProps } from './flash-game-list-item.props'
+import { makeStyles } from './flash-game-list-item.styles'
+import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+import PlayersIcon from '../../../common-assets/tournament-players-icon.svg'
+import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
+import { PulsatingDot } from '../../../pulsating-dot'
+
+const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
+const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
+
+const LeaderBoardActiveBadge = () => {
+  const styles = makeStyles(colors, false)
+  return (
+    <View style={styles.ActiveBadge}>
+      <PulsatingDot />
+      <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
+    </View>
+  )
+}
+
+const PracticeBadge = () => {
+  const styles = makeStyles(colors, false)
+  return (
+    <View style={styles.PracticeGameBadge}>
+      <CustomText style={styles.PracticeGameBadgeText}>PRACTICE GAME</CustomText>
+    </View>
+  )
+}
+
+const getBlindsText = (item) => {
+  if (item) {
+    const smallBlindText = convertNumberToCommasKLC(item.smallBlind || 1, true, false, false, false)
+    const bigBlindText = convertNumberToCommasKLC(item.bigBlind || 1, true, false, false, false)
+    return `${smallBlindText}/${bigBlindText}`
+  } else {
+    return 0
+  }
+}
+
+const DataItem = (props:any) => {
+  const { type, ImageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false, iconType = 'image' } = props
+  const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
+  const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
+  const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
+  if (type === 'big-label') {
+    return (
+      <View style={containerStyle}>
+        <View style={styles.BigLabelContainer}>
+          <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
+        </View>
+        <CustomText style={styles.BigLabelContentText}>{label}</CustomText>
+      </View>
+    )
+  } else {
+    return (
+      <View style={containerStyle}>
+        <View style={styles.ContentIconContainer}>
+          {
+            iconType === 'image'
+              ? <CustomImage style={styles.ContentIcon} source={ImageSource} />
+              : <ImageSource width={14} height={14} style={styles.ContentIconSvg} />
+          }
+        </View>
+        <View style={styles.PlayingCountContainer}>
+          {
+            !isDataLoading
+              ? <CustomText style={styles.ContentValue}>{value}</CustomText>
+              : <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
+          }
+          {
+            showActiveTableBadge
+              ? (
+                <View style={styles.PlayingIconWrapper} >
+                  <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
+                  <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
+                </View>
+                )
+              : null
+          }
+        </View>
+        <CustomText style={styles.ContentText}>{label}</CustomText>
+      </View>
+    )
+  }
+}
+
+const GameTypeBadge = (props:any) => {
+  const { styles, gameId } = props
+
+  return (
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
+    </View>
+  )
+}
+
+const FlashExtraBadge = (props:any) => {
+  const { styles, showCustomPracticeBadge = false, isActiveLeaderBoard = false } = props
+  const helperText = showCustomPracticeBadge
+    ? "Play for free & practice your skills"
+    : "Fold & Switch To New Table Instantly"
+  return (
+    <View style={styles.PracticeGameContainer}>
+      <CustomText style={styles.PracticeGameBadgeHelperText}>{helperText}</CustomText>
+      { showCustomPracticeBadge
+        ? <PracticeBadge />
+        : isActiveLeaderBoard ? <LeaderBoardActiveBadge /> : null
+      }
+    </View>
+  )
+}
+
+const ZoomBadge = (props:any) => {
+  const { styles } = props
+  return (
+    <View style={styles.ZoomBadge}>
+      <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
+    </View>
+  )
+}
+
+const RITBadge = (props:any) => {
+  const { styles } = props
+  return (
+    <View style={styles.RITBadge}>
+      <CustomImage source={images['rit_icon']} height={10} width={27}/>
+    </View>
+  )
+}
+
+const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
+
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, isRit, roomName, configId, isActiveLeaderBoard } = item
+
+  const isPracticeGame = coinType === COIN_TYPE.PRACTICE
+
+  const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
+
+  const onItemPress = useCallback(() => {
+    onPress(item)
+  }, [item])
+
+  const onItemLongPress = useRef(() => {
+    onLongPress(item)
+  }).current
+
+  const dataItems = [
+    {
+      key: 'blinds',
+      type: 'default',
+      iconType: 'image',
+      ImageSource: images['image_games_chip'],
+      value: getBlindsText(item),
+      label: 'Blinds',
+      containerStyle: styles.TopContent,
+      activeTableCount
+    },
+    {
+      key: 'playing',
+      type: 'default',
+      iconType: 'svg',
+      ImageSource: PlayersIcon,
+      value: playersCount || 0,
+      label: 'Playing',
+      containerStyle: styles.MiddleContent,
+      activeTableCount
+    },
+    isPracticeGame ? {
+      key: 'min-buy-in',
+      type: 'big-label',
+      value: 'FREE',
+      label: 'Buy-in',
+      containerStyle: styles.BottomContentFree,
+      activeTableCount
+    } : {
+      key: 'min-buy-in',
+      type: 'default',
+      iconType: 'svg',
+      ImageSource: EntryIcon,
+      value: convertNumberToCommasKLC(minBuyIn, true, false, false),
+      label: 'Min Buy-in',
+      containerStyle: styles.BottomContent,
+      activeTableCount
+    }
+  ]
+
+  return (
+      <CustomPressable
+        unstable_pressDelay={50}
+        useRn={true}
+        cardView={true}
+        onPress={onItemPress}
+        onLongPress={onItemLongPress}
+        style={styles.CardViewFlash}
+      >
+
+       <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
+
+        { !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
+
+        <View style={styles.DetailsContainer}>
+
+          { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
+
+          <View style={styles.ContentContainer}>
+            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
+          </View>
+
+        </View>
+
+        <ZoomBadge styles={styles}/>
+
+        { isRit ? <RITBadge styles={styles}/> : null}
+
+        <FlashExtraBadge styles={styles} showCustomPracticeBadge={showCustomPracticeBadge} isActiveLeaderBoard={isActiveLeaderBoard} />
+
+        <GameTypeBadge gameId={gameId} styles={styles}/>
+
+      </CustomPressable>
+
+  )
+}
+
+export const FlashGameListItem = memo(FlashGameListItemComponent)

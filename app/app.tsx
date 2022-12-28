@@ -7,7 +7,7 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, Toaster } from '@components'
-import { initFonts, initIcons } from '@theme'
+import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -119,6 +119,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initRemoteImages()
     initSounds()
     getCommonParams(true)
+    initTheme()
     await Promise.all([initFonts(), initIcons()])
 
     // Initialize firebase app
@@ -260,7 +261,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       setSentryUserData(isLoggedIn)
 
       // Very basic app initialization, preloads fonts, icons, sounds, images and services

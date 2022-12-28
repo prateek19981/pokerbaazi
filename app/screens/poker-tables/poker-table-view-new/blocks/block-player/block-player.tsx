@@ -116,23 +116,31 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     )
     const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
 
-    return {
+    return Device.isIOS ? {
       transform: [
         { translateX: coords.translateX },
-        { translateY: coords.translateY },
-        { translateY: 15 * Device.tableScale },
+        { translateY: coords.translateY + 15 * Device.tableScale },
         { scale: scaleValue },
       ],
+    } : {
+      translateX: coords.translateX,
+      translateY: coords.translateY + 15 * Device.tableScale,
+      scaleX: scaleValue,
+      scaleY: scaleValue,
     }
   })
 
   const playerStyle = useAnimatedStyle(() => {
 
-    return {
-      transform: [
-        { scale: interpolate(visibilityProgress.value, [0, 1], [0.75, 1]) },
-      ],
+    const scale = interpolate(visibilityProgress.value, [0, 1], [0.75, 1])
+
+    return Device.isIOS ? {
       opacity: visibilityProgress.value,
+      transform: [{ scale }],
+    } : {
+      opacity: visibilityProgress.value,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -171,12 +179,17 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   }, [])
 
   const typesStyle = useAnimatedStyle(() => {
-    return {
-      opacity: interpolate(typesProgress.value, [0, 1], [0, 1]),
-      transform: [
-        { scale: interpolate(typesProgress.value, [0, 1], [0, 1]) },
-        { translateY: interpolate(typesProgress.value, [0, 1], [0, PLAYER_HEIGHT * 0.25]) },
-      ],
+    const opacity = interpolate(typesProgress.value, [0, 1], [0, 1])
+    const scale = interpolate(typesProgress.value, [0, 1], [0, 1])
+    const translateY = interpolate(typesProgress.value, [0, 1], [0, PLAYER_HEIGHT * 0.25])
+    return Device.isIOS ? {
+      opacity,
+      transform: [{ scale }, { translateY }],
+    } : {
+      opacity,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
     }
   }, [])
 

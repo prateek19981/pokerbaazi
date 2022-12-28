@@ -82,23 +82,6 @@ const GameTypeBadge = (props:any) => {
   )
 }
 
-// const LeaderBoardActiveBadge = (props:any) => {
-//   const { styles } = props
-//   const gradient = [colors.palette.green44A, colors.palette.green2FC]
-//   return (
-//     <CustomGradient
-//       colors={gradient}
-//       useAngle={true}
-//       angle={120}
-//       style={styles.ActiveBadge}
-//       locations={[0.1, 1]}
-//     >
-//       <PulsatingDot />
-//       <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
-//     </CustomGradient>
-//   )
-// }
-
 const PracticeGameBadge = (props:any) => {
   const { styles } = props
   return (
@@ -107,15 +90,6 @@ const PracticeGameBadge = (props:any) => {
         <CustomText style={styles.PracticeGameBadgeText}>PRACTICE GAME</CustomText>
       </View>
       <CustomText style={styles.PracticeGameBadgeHelperText}>Play for free & practice your skills</CustomText>
-    </View>
-  )
-}
-
-const ZoomBadge = (props:any) => {
-  const { styles } = props
-  return (
-    <View style={styles.ZoomBadge}>
-      <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
     </View>
   )
 }
@@ -149,7 +123,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, newGameEngine, configId } = item
 
-  const isZoomGame = item.gameType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
@@ -204,16 +177,14 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   return (
       <CustomPressable
-        unstable_pressDelay={150}
-        animated={true}
+        unstable_pressDelay={50}
+        useRn={true}
         cardView={true}
         onPress={onItemPress}
         onLongPress={onItemLongPress}
-        style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
+        style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice] }
       >
         { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
-
-        { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
         { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
 
@@ -226,10 +197,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           </View>
 
         </View>
-
-        {/* {isActiveLeaderBoard && isZoomGame ? <LeaderBoardActiveBadge styles={styles}/> : null} */}
-
-        { isZoomGame ? <ZoomBadge styles={styles}/> : null}
 
         { isRit && newGameEngine ? <RITBadge styles={styles}/> : null}
 

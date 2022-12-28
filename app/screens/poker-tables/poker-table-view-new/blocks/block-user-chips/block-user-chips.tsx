@@ -5,7 +5,7 @@ import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { animateTiming } from '../common/common'
 import { styles, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-user-chips.style'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, useAnimatedProps, useSharedValue, interpolate } from 'react-native-reanimated'
-import { images } from '@utils'
+import { Device, images } from '@utils'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { useStores } from '@models'
@@ -51,7 +51,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     const translateX = coords.translateX
     const translateY = coords.translateY
 
-    return {
+    return Device.isIOS ? {
       opacity,
       transform: [
         { translateX },
@@ -59,6 +59,12 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
         { translateX: offset },
         { scale },
       ],
+    } : {
+      opacity,
+      translateX: translateX + offset,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -68,13 +74,17 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_WIDTH, 0], Extrapolate.CLAMP)
     const offset = collectProgress.value * (-1 * BET_CHIP_WIDTH)
 
-    return {
+    return Device.isIOS ? {
       opacity,
       transform: [
-        { translateX },
-        { translateX: offset },
-        { scale }
+        { translateX: translateX + offset },
+        { scale },
       ]
+    } : {
+      opacity,
+      translateX: translateX + offset,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -82,12 +92,16 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     const rotate = interpolate(betProgress.value - collectProgress.value, [0, 1], [180, 0], Extrapolate.CLAMP)
     const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_AMOUNT_WIDTH, 0], Extrapolate.CLAMP)
 
-    return {
+    return Device.isIOS ? {
       opacity: betProgress.value,
       transform: [
         { translateX },
         { rotate: `${rotate}deg` },
       ],
+    } : {
+      opacity: betProgress.value,
+      translateX,
+      // { rotate: `${rotate}deg` },
     }
   })
 

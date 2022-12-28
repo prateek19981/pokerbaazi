@@ -7,6 +7,7 @@ import { getPointCoordinates } from '../../import/use-game-points-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { Statuses, statuses } from './block-status.assets'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface BlocStatusRef {
   show: (animate: boolean) => Promise<void>
@@ -38,15 +39,21 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
       point.points.seatShiftTimeline,
       point.points.spreadingTimeline,
     )
+    const opacity = visibility.value * rotateTranslate.value
     const translateX = coords.translateX * rotateTranslate.value
     const translateY = coords.translateY * rotateTranslate.value
-    return {
-      opacity: visibility.value * rotateTranslate.value,
+    return Device.isIOS ? {
+      opacity,
       transform: [
         { translateX },
         { translateY },
         { rotate: `${rotateTranslate.value * 360}deg` },
       ],
+    } : {
+      opacity,
+      translateX,
+      translateY,
+      // { rotate: `${rotateTranslate.value * 360}deg` },
     }
   })
 

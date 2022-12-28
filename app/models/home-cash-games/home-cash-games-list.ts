@@ -86,6 +86,7 @@ export const HomeCashGamesGroupsListModel = types
             gameId: item.miniGameTypeId,
             listType: originalListType,
             coinType: item.coinTypeId,
+            coinTypeId: item.coinTypeId,
             id: item.roomName + '_' + item.configId,
             serverAddress: address,
             newGameEngine: true,
@@ -135,6 +136,8 @@ export const HomeCashGamesGroupsListModel = types
             const key = `${item.gameId}_${item.bigBlind}`
             finalList.push({
               ...item,
+              coinTypeId: item.coinType,
+              lobbyId: LOBBY_ID.RING_GAME,
               imageUrl: cashGameListTags[key]?.imageUrl || '',
               imageWidth: cashGameListTags[key]?.imageWidth || 0,
               imageHeight: cashGameListTags[key]?.imageHeight || 0
