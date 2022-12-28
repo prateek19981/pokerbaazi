@@ -718,7 +718,7 @@ index 174405a..6bca6d6 100644
          }
        }
 +
-+      let nativeUpdatePropsFunction: typeof _updatePropsPaper;
++      let nativeUpdatePropsFunction: typeof _updatePropsPaper = _updatePropsPaper;
 +
 +      if (Platform.OS === 'android') {
 +        let hasNativeProps = false;
