@@ -261,7 +261,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,
     position: 'absolute',
-    bottom: 0,
+    bottom: isDark ? 0.5 : 0,
     width: '100%'
   } as ViewStyle,
 

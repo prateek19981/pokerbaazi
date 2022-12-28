@@ -36,7 +36,7 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
     const opacity = visibility.value
     const translateY = positionY.value
     const translateX = positionX.value
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       transform: [
         { translateX },
         { translateY }

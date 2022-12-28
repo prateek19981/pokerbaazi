@@ -7,6 +7,7 @@ import { images } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
 import { animateTiming } from '../../common/common'
 import { colors } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface StatusLabelsVars {
   actionProgress: SharedValue<number>,
@@ -88,11 +89,13 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   const actionContainerStyle = useAnimatedStyle(() => {
     const scale = interpolate(actionProgress.value, [0, 1], [0.75, 1])
-    return {
+    return Device.isIOS ? {
       opacity: actionProgress.value,
-      transform: [
-        { scale },
-      ]
+      transform: [{ scale }]
+    } : {
+      opacity: actionProgress.value,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -104,9 +107,13 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   const blackoutStyle = useAnimatedStyle(() => {
     const scale = interpolate(blackoutProgress.value, [0, 1], [0.75, 1])
-    return {
+    return Device.isIOS ? {
       opacity: blackoutProgress.value * 0.5,
       transform: [{ scale }]
+    } : {
+      opacity: blackoutProgress.value * 0.5,
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 
@@ -119,13 +126,19 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   const noteIndicatorStyle = useAnimatedStyle(() => {
     const scale = interpolate(noteIndicatorValue.value, [0, 1], [0.75, 1])
-    return {
+    return Device.isIOS ? {
       opacity: noteIndicatorValue.value,
       transform: [
-        { scale },
-        { translateY: (PLAYER_WIDTH * 0.35), },
         { translateX: (PLAYER_WIDTH * -0.49) },
+        { translateY: (PLAYER_WIDTH * 0.35), },
+        { scale },
       ],
+    } : {
+      opacity: noteIndicatorValue.value,
+      translateX: (PLAYER_WIDTH * -0.49),
+      translateY: (PLAYER_WIDTH * 0.35),
+      scaleX: scale,
+      scaleY: scale,
     }
   })
 

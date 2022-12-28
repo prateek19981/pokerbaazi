@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 
 import { CustomTouchableOpacity, CustomText } from '../custom-native-components'
 import { CustomHorizontalList } from '../custom-horizontal-list'
@@ -81,13 +81,15 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   const renderRecentlyPlayedItem = useCallback(({ item: cashGamesItem }) => {
     const recentlyPlayedItem = {
       bigBlind: cashGamesItem.bigBlind,
-      coinType: 1,
+      coinType: COIN_TYPE.CASH,
       id: 0,
       gameId: cashGamesItem.gameType,
       listType: GAME_LIST_TYPE.CASH_GAME,
       minBuyIn: 0,
       playersCount: 0,
-      smallBlind: cashGamesItem.smallBlind
+      smallBlind: cashGamesItem.smallBlind,
+      lobbyId: LOBBY_ID.RING_GAME,
+      coinTypeId: COIN_TYPE.CASH,
     }
     const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
 
@@ -98,13 +100,12 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         (item.bigBlind === cashGamesItem.bigBlind)
       )
     })
-    if (realCashGamesItem) {
-      recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
-      recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
-    } else {
-      recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
-      recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
-    }
+
+    recentlyPlayedItem.minBuyIn = realCashGamesItem?.minBuyIn || recentlyPlayedCache[cacheKey]?.minBuyIn || 0
+    recentlyPlayedItem.playersCount = realCashGamesItem?.playersCount || recentlyPlayedCache[cacheKey]?.playersCount || 0
+    recentlyPlayedItem.coinTypeId = realCashGamesItem?.coinTypeId || recentlyPlayedCache[cacheKey]?.coinTypeId || COIN_TYPE.CASH
+    recentlyPlayedItem.coinType = realCashGamesItem?.coinType || recentlyPlayedCache[cacheKey]?.coinType || COIN_TYPE.CASH
+    recentlyPlayedItem.lobbyId = realCashGamesItem?.lobbyId || recentlyPlayedCache[cacheKey]?.lobbyId || LOBBY_ID.RING_GAME
 
     recentlyPlayedCache[cacheKey] = recentlyPlayedItem
 
@@ -114,6 +115,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         item={recentlyPlayedItem}
         isPlaceholder={false}
         onPress={onPress}
+        onLongPress={() => {}}
         isLoading={isFetching && !recentlyPlayedItem.minBuyIn}
         isRecentlyPlayed={true}
       />

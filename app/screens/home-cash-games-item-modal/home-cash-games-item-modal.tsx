@@ -227,7 +227,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
     return (
       <CustomPressable
-        animated={true}
+        useRn={true}
         cardView={true}
         onPress={onPress}
         style={styles.CardContainerWrapper}

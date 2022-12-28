@@ -54,10 +54,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
           {!(section.subTitle === '') && <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>}
         </View>
         {section.sectionRedirection?.redirectionAvailable ? (
-          <CustomPressable
-            animated={true}
-            onPress={onItemPress}
-          >
+          <CustomPressable useRn={true} onPress={onItemPress}>
             <View
               style={[
                 styles.SectionHeaderRedirectionContainer,

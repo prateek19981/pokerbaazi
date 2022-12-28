@@ -26,10 +26,12 @@ export class GetActiveLeaderboards implements BaseApiHandler {
 
     const result = {}
 
-    for (const a of data) {
-      const { game_type: gameType, big_blind: bigBlind } = a
-      for (const bb of bigBlind) {
-        result[`${gameType}_${bb}`] = true
+    if (data) {
+      for (const a of data) {
+        const { game_type: gameType, big_blind: bigBlind } = a
+        for (const bb of bigBlind) {
+          result[`${gameType}_${bb}`] = true
+        }
       }
     }
 

@@ -8,6 +8,7 @@ import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { CustomLottieView } from '@components'
 import timerLottie from './assets/timer-lottie.json'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface BlockTimingProps {
   point: FloatingPoint
@@ -63,13 +64,19 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return {
+    return Device.isIOS ? {
+      opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
         { scale: 1 + finishing.value * (1 - visibility.value) },
       ],
-      opacity: visibility.value
+    } : {
+      opacity: visibility.value,
+      translateX: coords.translateX,
+      translateY: coords.translateY,
+      scaleX: 1 + finishing.value * (1 - visibility.value),
+      scaleY: 1 + finishing.value * (1 - visibility.value),
     }
   })
 

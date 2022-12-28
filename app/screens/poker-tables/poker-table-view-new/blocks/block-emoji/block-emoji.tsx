@@ -1,9 +1,9 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { Platform } from 'react-native'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { CustomLottieView } from '@components'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { styles } from './block-emoji.styles'
+import { Device } from '@utils'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
@@ -148,7 +148,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
     }
 
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       opacity,
       transform: [
         { translateX },

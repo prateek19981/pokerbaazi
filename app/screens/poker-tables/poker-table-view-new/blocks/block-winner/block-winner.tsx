@@ -1,7 +1,7 @@
 import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { Platform, StyleProp, TextInput, ViewStyle } from 'react-native'
-import { images } from '@utils'
+import { StyleProp, TextInput, ViewStyle } from 'react-native'
+import { Device, images } from '@utils'
 import { CustomImage, CustomLottieView } from '@components'
 import { styles } from './block-winner.styles'
 import { animateTiming } from '../common/common'
@@ -51,7 +51,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },

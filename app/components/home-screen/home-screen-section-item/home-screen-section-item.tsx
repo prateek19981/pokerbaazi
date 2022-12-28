@@ -1,11 +1,9 @@
 import React, { memo, useRef } from 'react'
-import Video from 'react-native-video'
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 
 import { CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
-import { parseBool } from '@baazi-games/js-common-utils'
 
 export interface HomeScreenSectionItemProps {
   item: any
@@ -15,9 +13,6 @@ export interface HomeScreenSectionItemProps {
   customButtonTextStyle: any
   navigateTo: FunctionType
 }
-
-const TimingInConfig = { duration: 200, scale: 0.92 }
-const TimingOutConfig = { duration: 200, scale: 1 }
 
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
   const {
@@ -61,42 +56,26 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
     return null
   }
 
-  const CustomImageVideo = parseBool(item.redirectionParams?.extraParams?.isVideo) ? Video : CustomImage
-  const uri = item.imageUri
-
   return (
     <CustomPressable
-      animated={true}
+      useRn={true}
       onPress={onItemPress}
-      pressInDuration={TimingInConfig.duration}
-      pressOutDuration={TimingOutConfig.duration}
-      pressInScale={TimingInConfig.scale}
-      pressOutScale={TimingOutConfig.scale}
       style={[
         styles.SectionBanner,
         section.itemShadow && styles.SectionBannerShadow,
         { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
       ]}
     >
-      <CustomImageVideo
+      <CustomImage
         style={{ width, height, borderRadius }}
         resizeMode={'cover'}
-        source={{ uri }}
-        paused={false}
-        muted={true}
-        repeat={true}
-        controls={false}
+        source={{ uri: item.imageUri }}
       />
-      {section.showTitle && (
-        <CustomText
-          style={[
-            styles.ItemTitle,
-            section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...customButtonTextStyle },
-          ]}
-        >
+      {section.showTitle ? (
+        <CustomText style={[styles.ItemTitle, section.buttonTextStyle, customButtonTextStyle]}>
           {item.buttonText}
         </CustomText>
-      )}
+      ) : null}
     </CustomPressable>
   )
 }

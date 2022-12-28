@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } from 'react'
-import { Platform, StyleProp, ViewStyle } from 'react-native'
+import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-open-cards-tutorial.assets'
 import { TOGGLE, RANDOM, AnimationConfig, animateTiming } from '../common/common'
@@ -7,15 +7,15 @@ import { CustomFastImage } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
 import { styles } from './block-open-cards-tutorial.styles'
 import { StaticPoint } from '../../import/use-game-points'
-import { images } from '@utils'
+import { Device, images } from '@utils'
 
 // Explicitly allow shadowOffset.
 // https://github.com/nandorojo/moti/issues/155#issuecomment-1018630111
 Animated.addWhitelistedUIProps({ shadowOffset: true })
 
-const FLIP_PERSPECTIVE = 250
+// const FLIP_PERSPECTIVE = 250
 const VISIBILITY_SCALE = 0.5
-const SHADE_OPACITY = 0.35
+// const SHADE_OPACITY = 0.35
 const BEZEL_OPACITY = 1.0
 
 const ALL_DECKS = Object.keys(cards) as DeckType[]
@@ -205,26 +205,26 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     const translateY = _emergence * positionY.value * (isReset ? scale : 1)
     const opacity = interpolate(_emergence, [0.5, 1], [0, 1], Extrapolate.CLAMP) * visibilityProgress.value
 
-    if (visibilityType.value === undefined || isReset) {
-      visibilityAdditionalAnimation = []
-    } else {
-      const rotationAngle = /^(top|right)/.test(visibilityType.value) ? 90 : -90
-      const translationPercent = /^(top|left)/.test(visibilityType.value) ? -1 / 2 : 1 / 2
-      const translateOption = /^(top|bottom)/.test(visibilityType.value) ? 'translateY' : 'translateX'
-      const rotateOption = /^(top|bottom)/.test(visibilityType.value) ? 'rotateX' : 'rotateY'
-      const reverseMultiplier = /(-reversed)$/.test(visibilityType.value) ? -1 : 1
-      const translationDistance = /^(top|bottom)/.test(visibilityType.value) ? sizeStyle.height : sizeStyle.width
-
-      visibilityAdditionalAnimation = [
-        { [translateOption]: (translationDistance * translationPercent) * (1 - visibilityProgress.value) },
-        { [rotateOption]: `${reverseMultiplier * rotationAngle * (1 - visibilityProgress.value)}deg` },
-        { perspective: FLIP_PERSPECTIVE },
-      ]
-
-      // if (visibilityProgress.value > 0.05 || visibilityProgress.value < 0.95) {
-      //   visibilityAdditionalAnimation.push()
-      // }
-    }
+    // if (visibilityType.value === undefined || isReset) {
+    //   visibilityAdditionalAnimation = []
+    // } else {
+    //   const rotationAngle = /^(top|right)/.test(visibilityType.value) ? 90 : -90
+    //   const translationPercent = /^(top|left)/.test(visibilityType.value) ? -1 / 2 : 1 / 2
+    //   const translateOption = /^(top|bottom)/.test(visibilityType.value) ? 'translateY' : 'translateX'
+    //   const rotateOption = /^(top|bottom)/.test(visibilityType.value) ? 'rotateX' : 'rotateY'
+    //   const reverseMultiplier = /(-reversed)$/.test(visibilityType.value) ? -1 : 1
+    //   const translationDistance = /^(top|bottom)/.test(visibilityType.value) ? sizeStyle.height : sizeStyle.width
+    //
+    //   // visibilityAdditionalAnimation = [
+    //   //   { [translateOption]: (translationDistance * translationPercent) * (1 - visibilityProgress.value) },
+    //   //   { [rotateOption]: `${reverseMultiplier * rotationAngle * (1 - visibilityProgress.value)}deg` },
+    //   //   { perspective: FLIP_PERSPECTIVE },
+    //   // ]
+    //
+    //   // if (visibilityProgress.value > 0.05 || visibilityProgress.value < 0.95) {
+    //   //   visibilityAdditionalAnimation.push()
+    //   // }
+    // }
 
     // const angleOffset = (sizeStyle.height / 2) * scaleProgress.value
     // const angleRotate = { rotateZ: `${_emergence * angleProgress.value}deg` }
@@ -232,15 +232,21 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     //   ? [{ translateY: +angleOffset }, angleRotate, { translateY: -angleOffset }]
     //   : [angleRotate]
 
-    return {
+    return Device.isIOS ? {
       opacity,
       transform: [
         { translateX },
         { translateY },
         { scale },
         // ...angleAdditionalAnimation,
-        ...visibilityAdditionalAnimation,
+        // ...visibilityAdditionalAnimation,
       ],
+    } : {
+      opacity,
+      translateX,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
     }
 
   })
@@ -259,14 +265,14 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   })
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const backFlipStyle = (!supportDoubleFace && {}) || useAnimatedStyle(() => {
-    return { transform: [{ rotateY: `${180 + flipProgress.value * 180}deg` }] }
-  })
+  // const backFlipStyle = (!supportDoubleFace && {}) || useAnimatedStyle(() => {
+  //   return { transform: [{ rotateY: `${180 + flipProgress.value * 180}deg` }] }
+  // })
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadeStyle = supportShade ? useAnimatedStyle(() => {
-    return { opacity: interpolate(shadeProgress.value, [0, 1], [0, SHADE_OPACITY]) }
-  }) : {}
+  // const shadeStyle = supportShade ? useAnimatedStyle(() => {
+  //   return { opacity: interpolate(shadeProgress.value, [0, 1], [0, SHADE_OPACITY]) }
+  // }) : {}
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const bezelStyle = supportBezel ? useAnimatedStyle(() => {

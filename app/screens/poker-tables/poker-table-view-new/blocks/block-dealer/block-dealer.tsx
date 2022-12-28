@@ -1,11 +1,11 @@
 import React, { Ref, forwardRef, useRef, useImperativeHandle, ForwardedRef } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
-import { images } from '@utils'
+import { Device, images } from '@utils'
 import { styles } from './block-dealer.styles'
 import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
 import { animateTiming } from '../common/common'
-import { Platform, StyleProp, ViewStyle } from 'react-native'
+import { StyleProp, ViewStyle } from 'react-native'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 
@@ -41,19 +41,19 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
+      opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
         { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
       ],
-      opacity: visibility.value
     } : {
+      opacity: visibility.value,
       translateX: coords.translateX,
       translateY: coords.translateY,
       scaleX: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
       scaleY: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
-      opacity: visibility.value
     }
   })
 
