@@ -106,7 +106,7 @@ const FlashExtraBadge = (props:any) => {
   const { styles, showCustomPracticeBadge = false, isActiveLeaderBoard = false } = props
   const helperText = showCustomPracticeBadge
     ? "Play for free & practice your skills"
-    : "Fold & Switch To Table Instantly"
+    : "Fold & Switch To New Table Instantly"
   return (
     <View style={styles.PracticeGameContainer}>
       <CustomText style={styles.PracticeGameBadgeHelperText}>{helperText}</CustomText>
@@ -199,8 +199,8 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
 
   return (
       <CustomPressable
-        unstable_pressDelay={150}
-        animated={true}
+        unstable_pressDelay={50}
+        useRn={true}
         cardView={true}
         onPress={onItemPress}
         onLongPress={onItemLongPress}

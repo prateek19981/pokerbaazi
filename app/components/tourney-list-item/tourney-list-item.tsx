@@ -188,11 +188,11 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
 
   return (
     <CustomPressable
-      animated={true}
+      useRn={true}
       cardView={true}
       style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
       onPress={() => onPress(tourney)}
-      unstable_pressDelay={150}
+      unstable_pressDelay={50}
     >
       <View style={styles.CardTopContainer}>
         <View style={styles.CardTopLeftContainer}>

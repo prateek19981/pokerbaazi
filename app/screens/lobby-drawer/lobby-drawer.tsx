@@ -26,13 +26,19 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const drawerRef = useRef(null)
+
   const { avatarImage, userNickname } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
   const { rewardsConfig } = store.AppStaticConfigStore
   const { isDrawerOpen } = store.AppStateStore
 
-  const closeDrawer = useRef(() => {
+  const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
+  }).current
+
+  const closeDrawer = useRef(() => {
+    drawerRef?.current.hide()
   }).current
 
   const onPressLogout = useRef(() => {
@@ -68,6 +74,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   return (
     <SwipeModal
+      ref={drawerRef}
       horizontal={true}
       animationOffset={-150}
       animationInDuration={250}
@@ -75,7 +82,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
       slideDirection={'left'}
       isVisible={isDrawerOpen}
       onBackdropPress={closeDrawer}
-      onModalHide={closeDrawer}
+      onModalHide={onModalHide}
       showHeader={false}
       containerStyle={styles.ModalContainer}
       tag={'DrawerModal'}
