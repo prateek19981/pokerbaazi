@@ -21,6 +21,7 @@ import {
   BlockPlayerHandStrength,
   BlockOpenCardsTutorial,
 } from '../blocks'
+import { useStores } from '@models'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view-new.config'
 import { PlayerPoints } from './use-game-points'
