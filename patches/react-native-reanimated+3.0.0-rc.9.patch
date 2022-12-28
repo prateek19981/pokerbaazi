@@ -375,7 +375,7 @@ index 2ee4404..c1910b1 100644
 +    jsi::Runtime &rt,
 +    int viewTag,
 +    const jsi::Value &uiProps) {
-+  SystraceSection s("NativeProxy::updateUiProps");
++  // SystraceSection s("NativeProxy::updateUiProps");
 +  static const auto method =
 +      javaPart_->getClass()
 +          ->getMethod<void(int, jni::local_ref<ReadableMap::javaobject>)>(
@@ -389,7 +389,7 @@ index 2ee4404..c1910b1 100644
 +    jsi::Runtime &rt,
 +    int viewTag,
 +    const jsi::Value &nativeProps) {
-+  SystraceSection s("NativeProxy::updateNativeProps");
++  // SystraceSection s("NativeProxy::updateNativeProps");
 +  static const auto method =
 +      javaPart_->getClass()
 +          ->getMethod<void(int, jni::local_ref<WritableMap::javaobject>)>(
