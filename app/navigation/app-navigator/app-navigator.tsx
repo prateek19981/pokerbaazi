@@ -57,6 +57,8 @@ const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
+const MainStack = createNativeStackNavigator()
+
 // const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
@@ -610,7 +612,7 @@ const GuestStackNavigator = observer((props) => {
   )
 })
 
-const MainStackNavigator = observer((props) => {
+const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
   const { colors } = useTheme()
   const appOpenScript = async () => {
@@ -662,5 +664,18 @@ const MainStackNavigator = observer((props) => {
     </MainTabs.Navigator>
   )
 })
+
+// MainStackNavigator layer is added to resolve the Fragment transaction error
+//  -> Fragment transaction error is occurring on downgrading the react-native-pager-view version to 5.1.10
+//    -> react-native-pager-view version downgraded to version 5.1.10 to fix the buyin slider issue in practice game listing on Android
+//  This is a hot-fix - Need to find a better solution to this.
+
+const MainStackNavigator = (props) => {
+  return (
+    <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
+    </MainStack.Navigator>
+  )
+}
 
 export const RootNavigator = MainStackNavigator
