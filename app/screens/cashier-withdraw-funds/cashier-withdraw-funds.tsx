@@ -89,8 +89,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [showAlert])
 
   const withdrawAmount = async () => {
-    await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
-    await store.WithDrawStore.postWithdrawAmount(screenId)
+    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount)
   }
 
   const renderLimitItem = (item) => {

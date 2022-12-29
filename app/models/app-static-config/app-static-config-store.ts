@@ -45,6 +45,7 @@ import { emojiConfig } from './static-emoji-config'
 import { uatConfig } from './static-uat-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
+import { snowfallConfig } from './snowfall-config'
 import { sessionConfig } from './session-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -91,6 +92,7 @@ export const AppStaticConfigData = {
   userAvatarConfig,
   uatConfig,
   personalisedTargetHomeConfig,
+  snowfallConfig,
   sessionConfig
 }
 
@@ -311,6 +313,7 @@ export const AppStaticConfigModel = types
     uatConfig: types.frozen(AppStaticConfigData.uatConfig),
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
+    snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
 
     blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
     blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),
