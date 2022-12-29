@@ -76,9 +76,11 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
       config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_QA
+      config.SFS_SERVER.useSSL = false
     } else {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
       config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+      config.SFS_SERVER.useSSL = true
     }
     store.AppStaticConfigStore.toggleUAT()
   }
