@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, StatusBar, View } from 'react-native'
+import { Keyboard, Platform, StatusBar, View } from 'react-native'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
@@ -8,6 +8,7 @@ import {
   AnimationType,
   CustomGradient,
   CustomImage,
+  CustomKeyboardAvoidingView,
   CustomPressable,
   CustomText,
   CustomTextInput,
@@ -839,14 +840,14 @@ const PokerModalChatComponent = memo(
         onModalHide={onModalHide}
       >
         <View style={styles.FlexOne}>
-          <KeyboardAvoidingView
+          <CustomKeyboardAvoidingView
             style={styles.FlexOne}
             behavior={'height'}
             keyboardVerticalOffset={15}
             enabled={!(Device.isAndroid && [28, 29].includes(Number(Platform.Version))) }
           >
            {chatContent()}
-          </KeyboardAvoidingView>
+          </CustomKeyboardAvoidingView>
         </View>
       </SwipeModal>
     )

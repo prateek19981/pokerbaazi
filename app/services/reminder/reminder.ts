@@ -4,6 +4,7 @@ import { Platform } from 'react-native'
 import { DATE_FORMAT, getDuration, isEmpty, Storage, subtractFromDate, TIME_HANDS } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export class Reminder {
   static _instance: Reminder
@@ -41,7 +42,7 @@ export class Reminder {
           endDate: new Date(eventData.eventDate).toISOString(),
           calendarId: calendar.id,
           alarms: [{
-            date: Platform.OS === 'ios'
+            date: Device.isIOS
               ? subtractFromDate(eventData.eventDate, 10, TIME_HANDS.MINUTES, DATE_FORMAT.YYYY_MM_DD_T_HH_mm_ss_sssZ, true)
               : getDuration(10, TIME_HANDS.MINUTES, TIME_HANDS.MINUTES),
           }],

@@ -1,8 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  Button,
+  CustomImage,
+  CustomImageBackground,
+  CustomKeyboardAvoidingView,
+  CustomText,
+  CustomTouchableOpacity,
+  ScreenHeader,
+} from '@components'
 import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -93,7 +102,7 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<LoginCred
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
       <ScreenHeader title={'Log In'} containerStyle={styles.ScreenHeaderContainer} />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
+      <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View>
             <View style={styles.EmailWrapper}>
@@ -160,7 +169,7 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<LoginCred
             </CustomTouchableOpacity>
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </CustomImageBackground>
   )
 })

@@ -1,18 +1,19 @@
 import React, { useEffect, useReducer, useState } from 'react'
-import { Image, InteractionManager, Keyboard, KeyboardAvoidingView, ScrollView, View } from 'react-native'
+import { Image, InteractionManager, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
   BetterInput,
+  Button,
   CardView,
   CustomImagePicker,
+  CustomKeyboardAvoidingView,
   CustomPicker,
-  LoadProgress,
-  Button,
-  PickerText,
   CustomText,
+  LoadProgress,
+  PickerText,
 } from '@components'
-import { colors, commonStyles, Icon } from '@theme'
+import { colors, Icon } from '@theme'
 import { Device, validate } from '@utils'
 import { useStores } from '@models'
 import { SnackbarStatus } from '@constants'
@@ -378,10 +379,10 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
 
   return (
     <>
-      <KeyboardAvoidingView style={styles.Container} behavior={Device.isIOS ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
+      <CustomKeyboardAvoidingView style={styles.Container} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
         {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
           : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
       <>
         <CustomPicker
           items={pickerItems || []}

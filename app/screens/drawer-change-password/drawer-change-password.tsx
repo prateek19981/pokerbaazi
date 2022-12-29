@@ -1,8 +1,8 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { BetterInput, Button, CardView, CustomKeyboardAvoidingView, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
@@ -241,10 +241,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Change Password'} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        style={styles.Container}
-      >
+      <CustomKeyboardAvoidingView style={styles.Container}>
         {sendingOTP && (
           <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
         )}
@@ -323,7 +320,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
           isIncorrectOtp={otpError}
           isLoading={isLoading}
         />
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </View>
   )
 })

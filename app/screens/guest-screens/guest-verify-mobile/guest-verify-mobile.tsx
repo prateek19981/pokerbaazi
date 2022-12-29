@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 
-import { BetterInput, CardView, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { countryCode } from '@utils'
 
 import { styles } from './guest-verify-mobile.styles'
@@ -29,8 +29,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Verify mobile'}/>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+      <CustomKeyboardAvoidingView
         keyboardVerticalOffset={64}
         style={styles.KeyboardView}
       >
@@ -64,7 +63,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
             </View>
           </CardView>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </View>
   )
 }

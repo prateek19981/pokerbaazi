@@ -1,10 +1,10 @@
 import React, { memo, useCallback, useEffect } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, View } from 'react-native'
+import { Keyboard, Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomText, CustomTouchableOpacity, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS, Device } from '@utils'
+import { BetterInput, CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, ScrollView, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import {
@@ -415,7 +415,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           <LoadProgress visible={true}/>
         ) : (
           <>
-            <KeyboardAvoidingView
+            <CustomKeyboardAvoidingView
               behavior={'padding'}
               style={styles.KeyboardAvoidingView}
               enabled={!(Device.isAndroid && [28, 29].includes(Number(Platform.Version))) }
@@ -437,7 +437,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                 }
               </ScrollView>
 
-            </KeyboardAvoidingView>
+            </CustomKeyboardAvoidingView>
             {
               (isEditable.countLimits || isEditable.transactionsLimits) && (
                 <CardView style={styles.FooterContainer}>

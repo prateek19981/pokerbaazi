@@ -31,7 +31,6 @@ export interface CustomPressableProps extends PressableProps {
   exiting?: any
   layout?: any
   buttonType?: ButtonType
-
   useRn?: boolean
 }
 
