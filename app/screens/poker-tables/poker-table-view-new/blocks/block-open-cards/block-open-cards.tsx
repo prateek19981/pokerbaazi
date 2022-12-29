@@ -3,6 +3,9 @@ import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockC
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import { delay, Device } from '@utils'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import { animateTiming } from '../common/common'
+import { styles } from './block-card.styles'
 
 export interface BlockOpenCardsRef {
   open: (animate: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
@@ -55,6 +58,21 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   const cardLength = useRef<number>(0)
   const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
+  const wrap = useSharedValue(0)
+
+  const style = useAnimatedStyle(() => {
+    const opacity = wrap.value
+    const scale = interpolate(wrap.value, [0, 1], [0.5, 1])
+    return Device.isIOS ? {
+      opacity,
+      transform: [{ scale }],
+    } : {
+      opacity,
+      scaleX: scale,
+      scaleY: scale,
+    }
+
+  }, [])
 
   useImperativeHandle(ref, () => ({
     open: async (
@@ -65,6 +83,8 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
       onOpenCardsAnimationFinished) => {
 
       if (!newCards.length) return null
+
+      wrap.value = 1
 
       const isPLO6 = points.numberOfCards === 6
 
@@ -189,9 +209,11 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
       cardLength.current = 0
 
+      await animateTiming(wrap, 0, { duration: DURATION.RESET })
+
       await Promise.all([
         cardRefs.current.map(async card => {
-          await card.setVisibility(false, animate && { duration: DURATION.RESET }, BlockCardVisibilityAnimationType.Reset)
+          await card.setVisibility(false, false)
           await card.setPosition({ x: 0, y: 0 }, false)
           card.setCard('CB')
         })
@@ -220,5 +242,5 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     )
   })
 
-  return (<>{components}</>)
+  return (<Animated.View pointerEvents={'none'} style={[styles.wrap, style]}>{components}</Animated.View>)
 })
