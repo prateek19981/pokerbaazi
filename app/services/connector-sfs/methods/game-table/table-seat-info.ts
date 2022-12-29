@@ -365,6 +365,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
           userSeatedState.timestamp = null
 
           this.fireAnimationEvent('table-user-seated', userSeatedState)
+          this.fireAnimationEvent('table-common-message-modal-hide', hideState)
         }
 
         this.gameState.updateGameState('table-free-seat', gameState)
