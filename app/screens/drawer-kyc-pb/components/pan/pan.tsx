@@ -158,7 +158,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
   }
 
   return (
-    <CustomKeyboardAvoidingView style={styles.Container} keyboardVerticalOffset={64} key={store.isAppMinimized}>
+    <CustomKeyboardAvoidingView style={styles.Container} keyboardVerticalOffset={64} key={store.isAppMinimized} behavior={'padding'}>
       {
         isLoadingProfileDetails
           ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)

@@ -1,5 +1,5 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, CustomKeyboardAvoidingView, LoadProgress, OtpModal, ScreenHeader } from '@components'
