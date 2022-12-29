@@ -52,7 +52,8 @@ export const handleBranchDeeplink = (navigation, params, store) => {
       (params.redirection_type === 'TOURNAMENT' && params.tournament_id && params.server_id && params.server_url) ||
       params.redirection_type === 'WEBLINK' ||
       params.redirection_type === 'GAMELISTING' ||
-      params.redirection_type === 'SCREEN'
+      params.redirection_type === 'SCREEN' ||
+      params.redirection_type === 'MODAL'
     ) {
       pendingDeeplink.navigationData = branchDeepLinkItem
       deeplinkNavigate(navigation, branchDeepLinkItem, store)

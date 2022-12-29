@@ -1,112 +1,13 @@
 [
   {
-    "time": "2022-12-29T03:43:06.796Z",
-    "version": "2.2.565+staging-test.hard",
+    "time": "2022-12-28T07:21:59.226Z",
+    "version": "2.2.563+release.soft",
     "changes": [
-      "Practice Games UAT issue fixed"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.565.apk"
-  },
-  {
-    "time": "2022-12-28T08:47:55.826Z",
-    "version": "2.2.564+staging-test.hard",
-    "changes": [
-      "Practice game build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.564.apk"
-  },
-  {
-    "time": "2022-12-28T03:21:11.443Z",
-    "version": "2.2.555+staging-test.hard",
-    "changes": [
-      "Android slider issue fixed",
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.555.apk"
-  },
-  {
-    "time": "2022-12-26T08:20:03.273Z",
-    "version": "2.2.554+staging-test.hard",
-    "changes": [
-      "Debuggable off"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.554.apk"
-  },
-  {
-    "time": "2022-12-23T09:43:08.986Z",
-    "version": "2.2.553+staging-test.hard",
-    "changes": [
-      "Practice Games build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.553.apk"
-  },
-  {
-    "time": "2022-12-23T08:21:27.912Z",
-    "version": "2.552+staging-test.hard",
-    "changes": [
-      "Practice game latest build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.552.apk"
-  },
-  {
-    "time": "2022-12-21T05:01:37.856Z",
-    "version": "2.2.545+staging-test.hard",
-    "changes": [
-      "Practice game with new game server build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.545.apk"
-  },
-  {
-    "time": "2022-12-19T07:14:35.493Z",
-    "version": "2.2.543+staging-test.hard",
-    "changes": [
-      "Practice game changes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.543.apk"
-  },
-  {
-    "time": "2022-12-15T11:04:18.357Z",
-    "version": "2.2.539+staging-prod.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
+      "A throwback to your achievements and our's with #PokerBaaziShuffled2022",
+      "Holiday spirit ka special update: Minimum withdrawal down to ₹50 from ₹100"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.539.apk"
-  },
-  {
-    "time": "2022-12-14T07:32:17.127Z",
-    "version": "2.2.538+staging-test.hard",
-    "changes": [
-      "Practice games with new game server"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.538.apk"
-  },
-  {
-    "time": "2022-12-09T15:22:44.586Z",
-    "version": "2.2.534+staging-test.hard",
-    "changes": [
-      "Practice Games with new game server and without new animation engine"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.534.apk"
-  },
-  {
-    "time": "2022-12-09T13:34:03.523Z",
-    "version": "2.2.533+staging-prod.hard",
-    "changes": [
-      "Practice Games with new game server and without new animation engine"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.533.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.563.apk"
   },
   {
     "time": "2022-12-06T13:51:35.195Z",

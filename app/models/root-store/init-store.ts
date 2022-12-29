@@ -43,6 +43,7 @@ const storesToBackup = [
   'UserStore',
   'BiometricsStore',
   'AppStateStore',
+  'PokerShuffledStore'
 ]
 function migrateBetOptionLabel(betOptions:Array<number|string>) {
   if (betOptions.length && typeof betOptions[0] === 'string') {

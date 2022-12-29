@@ -1,5 +1,6 @@
 export const palette = {
-  offWhite: '#e6e6e6',
+  offWhite: '#E6E6E6',
+  offWhite01: '#E6E6E632',
   lightGrey: '#939AA4',
   darkGrey: '#363636',
   lighterGrey: '#CDD4DA',
@@ -163,6 +164,7 @@ export const palette = {
   black80: '#4D5052',
   black2E: '#2E2E2E',
   black212: '#212427',
+  black282: '#282828',
 
   white: '#ffffff',
   whiteO1: 'rgba(255, 255, 255, 0.1)',
@@ -468,7 +470,11 @@ export const palette = {
   blue3B4: '#3B466C',
   blue1C3A: '#1C3A8A',
   blue106: '#106CB1',
-
+  blue36B: '#00136B',
+  blue1B2: '#0221B2',
+  blueE55: '#E551AB',
+  blue041: '#041367',
+  blueC4C: '##C4CAEB32',
 
   red: '#FF0000',
   red45: '#DD4545',
@@ -519,6 +525,15 @@ export const palette = {
   redFF8: '#FF8F94',
   redA00: '#A00416',
   red821: '#821224',
+  red331: '#D56331',
+  red6AB: '#CDC6AB',
+  red891: '#89185D',
+  red801: '#801657',
+  red952: '#95266A',
+  redE55: '#E55A1B',
+  red8D3: '#8D3005',
+  redB8B: '#B8B299',
+  redCF4: '#CF4F17',
 
   yellow60: '#EFBD60',
   yellow42: '#EF9F42',
@@ -562,6 +577,7 @@ export const palette = {
   yellowFFD5: '#FFD54F',
   yellowFFF9: '#FFF962',
   yellowFFE: '#FFE082',
+  yellowEAF: '#EAFF00',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',

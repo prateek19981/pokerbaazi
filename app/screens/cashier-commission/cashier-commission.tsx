@@ -98,8 +98,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const withdrawAmount = async () => {
-    await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
-    await store.WithDrawStore.postWithdrawAmount(screenId, true, isTransferring.current)
+    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, true, isTransferring.current)
   }
 
   const renderPopUpForTransactionLimitExceed = () => {
@@ -241,6 +240,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     isTransferring.current = !isWithdraw
     withdrawAmount()
   }
+
   const onOTPSubmit = (otp) => {
     otp && store.WithDrawStore.withdrawMoney(screenId, otp, true, isTransferring.current)
   }
@@ -332,10 +332,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 }}
               />
               <View style={styles.CommissionButtonContainer}>
-                <CustomTouchableOpacity style={styles.TransferButton} onPress={async () => await onTransaction()}>
+                <CustomTouchableOpacity style={styles.TransferButton} onPress={() => onTransaction()}>
                   <CustomText style={styles.ButtonText}>TRANSFER</CustomText>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={styles.WithdrawButton} onPress={async () => await onTransaction(true)}>
+                <CustomTouchableOpacity style={styles.WithdrawButton} onPress={() => onTransaction(true)}>
                   <CustomText style={styles.ButtonText}>WITHDRAW</CustomText>
                 </CustomTouchableOpacity>
               </View>

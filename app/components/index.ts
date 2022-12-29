@@ -103,6 +103,8 @@ export * from './personalised-targets-home-screen-tile'
 export * from './personalised-targets-prize-item'
 export * from './personalised-targets-milestone-achieved-modal'
 export * from './personalised-targets-progress-bar'
+export * from './shorts'
+export * from './poker-shuffled-modal'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

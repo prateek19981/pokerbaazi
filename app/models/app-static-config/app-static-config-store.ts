@@ -45,6 +45,7 @@ import { emojiConfig } from './static-emoji-config'
 import { uatConfig } from './static-uat-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
+import { snowfallConfig } from './snowfall-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -84,8 +85,8 @@ export const AppStaticConfigData = {
   emojiConfig,
   userAvatarConfig,
   uatConfig,
-  personalisedTargetHomeConfig
-
+  personalisedTargetHomeConfig,
+  snowfallConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -145,7 +146,8 @@ export const AppStaticConfigModel = types
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     uatConfig: types.frozen(AppStaticConfigData.uatConfig),
-    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig)
+    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
+    snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -306,6 +308,10 @@ export const AppStaticConfigModel = types
           if (data.emojiConfig) self.emojiConfig = data.emojiConfig
 
           if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
+
+          if (data.pokerShuffledConfig) self.rootStore.PokerShuffledStore.setPokerShuffleGenericData(data.pokerShuffledConfig)
+
+          if (data.snowfallConfig) self.snowfallConfig = data.snowfallConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {

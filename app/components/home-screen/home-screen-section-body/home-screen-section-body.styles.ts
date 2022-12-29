@@ -20,4 +20,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
   } as ViewStyle,
+
+  SingleItemPerRow: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
 })

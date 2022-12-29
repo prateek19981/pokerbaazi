@@ -53,6 +53,16 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
   }).current
 
+  const openPokerShuffleGeneric = useRef(() => {
+    closeDrawer?.()
+    store.PokerShuffledStore.setShuffleModalVisible(true, true)
+  }).current
+
+  const openPokerShuffle = useRef(() => {
+    closeDrawer?.()
+    store.PokerShuffledStore.setShuffleModalVisible(true, false)
+  }).current
+
   const onChangeIconPress = async () => {
     const res: {[key: string]: any} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
     if (res?.error && !res?.data) {
@@ -90,6 +100,14 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
   } else {
     return (
       <>
+        <CustomTouchableOpacity style={styles.Button} onPress={openPokerShuffle}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Poker Shuffle</CustomText>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={openPokerShuffleGeneric}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Poker Shuffle - New User</CustomText>
+        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressMoM3}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{store?.AppStateStore?.isM0M3User ? 'View Normal Journey' : 'View M0-M3 Journey'}</CustomText>
@@ -146,6 +164,7 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Open Interactive Tutorial</CustomText>
         </CustomTouchableOpacity>
+
       </>
     )
   }
