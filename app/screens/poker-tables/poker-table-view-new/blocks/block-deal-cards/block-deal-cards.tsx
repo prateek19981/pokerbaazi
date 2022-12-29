@@ -182,7 +182,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
     const scale = interpolate(open, [0, 0.5, 1], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
     const rotate = (open <= 0.5 ? dealAngle : 0)
-    const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
+    const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
     const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
     const angleOffset = (CARD_HEIGHT / 2) * scale
     // const badgeY = 25 - (CARD_HEIGHT * scale) / 2
@@ -206,25 +206,6 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   const backgroundStyle = useAnimatedStyle(() => {
     return {
       backgroundColor: seatBlackout.value ? colors.palette.black00 : 'transparent'
-    }
-  })
-
-  const cardFrontStyle = useAnimatedStyle(() => {
-    const open = seatOpen.value
-    const scale = interpolate(open, [0, 0.1, 0.2], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
-    const rotate = (open <= 0.1 ? dealAngle : 0)
-    const angleOffset = (CARD_HEIGHT / 2) * scale
-    const rotateY = interpolate(seatOpen.value, [0, 0.25, 1], [180, 180, 360], Extrapolate.CLAMP)
-    return {
-      opacity: interpolate(seatBlackout.value, [0, 1], [1, 0.35]),
-      transform: [
-        { perspective: 1000 },
-        { rotateY: `${rotateY}deg` },
-        { translateY: +angleOffset },
-        { rotate: `${rotate}deg` },
-        { translateY: -angleOffset },
-        { scale },
-      ],
     }
   })
 
@@ -375,8 +356,9 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const offsetPointCards = interpolate(
         open.value,
-        [0, 0.2],
+        [0, 0.5, 0.6],
         [
+          DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
           DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
           interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
         ], Extrapolate.CLAMP
