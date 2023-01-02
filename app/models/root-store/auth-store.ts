@@ -31,7 +31,7 @@ import {
   initFirebase,
   signOutFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import { Api, ERROR_CODES, API_OK, setAuthToken } from '../../services/account-api'
+import { Api, ERROR_CODES, API_OK, setAuthToken, updateFirebaseConfig } from '../../services/account-api'
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SUPPORTED_API_CODE_MAX, SUPPORTED_API_CODE_MIN } from '../../services/firebase-oauth/config'
 import { signInMfaRequiredType, SignUpFlowTypes } from '../../services/firebase-oauth/api-types'
 import { MfaChannels } from '../../services/firebase-oauth/types/others/mfa-helper'
@@ -112,7 +112,7 @@ const authSessionActions = (self) => ({
         const firebaseIdToken = yield user.getIdToken(force)
         // ApiService.getInstance(firebaseIdToken) // Initialize ApiService
         setAuthToken(firebaseIdToken)
-
+        updateFirebaseConfig()
         // const params = { key: 'info_params', value: ['personal_info'] }
         // const profileResponse = yield Api.getProfileDetails(params)
         // self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
@@ -274,7 +274,7 @@ const authSessionActions = (self) => ({
             // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
             const firebaseIdToken = yield user.getIdToken(force)
             setAuthToken(firebaseIdToken) // Initialize ApiService
-
+            updateFirebaseConfig()
             let userSessionData = null
             let gameAuthToken = ''
             if (!force) {

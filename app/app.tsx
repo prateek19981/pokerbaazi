@@ -32,6 +32,8 @@ import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sent
 import { translate } from '@translate'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import { ApiService } from './services/account-api'
+import { config } from '@config'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -90,10 +92,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const onNotificationClickedListener = useRef((remoteMessage) => {
     handleNotificationClicked(remoteMessage, store, appNavRef.current)
   }).current
+  const logout = async () => {
+    await store.logout()
+  }
 
   const appInitialize = async () => {
-    console.log('fetch confiwg')
-
     await Storage.initStorage()
     store = rootStoreRef.current = await initStore()
 
@@ -121,7 +124,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     getCommonParams(true)
     initTheme()
     await Promise.all([initFonts(), initIcons()])
-
+    ApiService.getInstance().init(Device.isProd ? 'prod' : 'qa', config)
     // Initialize firebase app
     await store.AuthStore.init()
 
@@ -140,12 +143,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.onInAppNotificationClick(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
-
+    ApiService.getInstance().logoutHandler(logout)
     return true
-  }
-
-  const logout = async () => {
-    await store.logout()
   }
 
   const appResetSession = async () => {
@@ -261,7 +260,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       setSentryUserData(isLoggedIn)
 
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
