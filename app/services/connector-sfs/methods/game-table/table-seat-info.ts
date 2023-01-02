@@ -301,9 +301,9 @@ async function processGameSeatInfo(this:RoomHandler, params) {
   }
 
   if (currentUser?.caption === 'Sitout') {
-    reJoinState.isAutoSitout = currentUser.stake === 0
+    reJoinState.isAutoSitout = currentUser.userChips === 0
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-    if (currentUser.stake === 0) {
+    if (currentUser.userChips === 0) {
       const gameState: any = { }
       gameState.gameTableMessagesDetails = {
         id: 299,
