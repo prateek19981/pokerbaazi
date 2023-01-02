@@ -6,13 +6,14 @@ import { colors } from '@theme'
 
 import { CustomText } from '../custom-native-components'
 
-import { SwipeModalProps } from './swipe-modal.props'
+import { ModalAnimation, SwipeModalProps } from './swipe-modal.props'
 import { styles } from './swipe-modal.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
-export const SwipeModalOld = memo(forwardRef((props: SwipeModalProps, ref) => {
+export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
     enableSwipe = true,
-    inOutAnimation = 'slide',
+    inOutAnimation = ModalAnimation.SLIDE,
     title,
     children,
     isVisible,
@@ -45,6 +46,7 @@ export const SwipeModalOld = memo(forwardRef((props: SwipeModalProps, ref) => {
     loaderSize = 'large',
     loaderColor = colors.palette.grey99,
     headerContainerStyle,
+    tag = "UNKNOWN_MODAL"
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -126,6 +128,7 @@ export const SwipeModalOld = memo(forwardRef((props: SwipeModalProps, ref) => {
   ).current
 
   const show = useCallback(() => {
+    Logger.info(tag, 'show', inOutAnimation)
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -137,15 +140,10 @@ export const SwipeModalOld = memo(forwardRef((props: SwipeModalProps, ref) => {
         animatedValue.setValue(1)
         onModalShow && onModalShow()
       } else if (isSlide) {
-        Animated.spring(horizontal ? gestureX : gestureY, {
+        Animated.timing(horizontal ? gestureX : gestureY, {
           toValue: 0,
           useNativeDriver: true,
-          stiffness: 1000,
-          damping: 500,
-          mass: 3,
-          overshootClamping: true,
-          restDisplacementThreshold: 0.01,
-          restSpeedThreshold: 0.01,
+          duration: animationInDuration || animationDurationRef.current,
         }).start(() => {
           onModalShow && onModalShow()
         })
@@ -172,6 +170,7 @@ export const SwipeModalOld = memo(forwardRef((props: SwipeModalProps, ref) => {
   }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
   const hide = useCallback(() => {
+    Logger.info(tag, 'hide', inOutAnimation)
     if (_isVisible.current) {
       _isVisible.current = false
       onModalClosing && onModalClosing()

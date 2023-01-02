@@ -14,7 +14,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 const AnimatedView = Reanimated.createAnimatedComponent(View)
 
-export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
+export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
     enableSwipe = true,
     inOutAnimation = ModalAnimation.SLIDE,
