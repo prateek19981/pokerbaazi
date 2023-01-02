@@ -1,5 +1,23 @@
 [
   {
+    "time": "2023-01-02T07:58:44.452Z",
+    "version": "2.2.567+staging-test.soft",
+    "changes": [
+      "Practice game fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.567.apk"
+  },
+  {
+    "time": "2022-12-29T12:57:09.705Z",
+    "version": "2.2.566+staging-test.soft",
+    "changes": [
+      "Automatic opening of TopUp/Leave seat modal for Practice Game"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.566.apk"
+  },
+  {
     "time": "2022-12-28T07:21:59.226Z",
     "version": "2.2.563+release.soft",
     "changes": [

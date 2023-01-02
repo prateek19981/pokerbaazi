@@ -301,8 +301,18 @@ async function processGameSeatInfo(this:RoomHandler, params) {
   }
 
   if (currentUser?.caption === 'Sitout') {
-    reJoinState.isAutoSitout = currentUser.stake === 0
+    reJoinState.isAutoSitout = currentUser.userChips === 0
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
+    if (currentUser.userChips === 0) {
+      const gameState: any = { }
+      gameState.gameTableMessagesDetails = {
+        id: 299,
+        message: 'You need to add more chips to the table in order to continue.',
+        timestamp: null
+      }
+      gameState.gameHandId = this.gameHandId
+      this.fireAnimationEvent('table-common-message-show', gameState)
+    }
     this.fireAnimationEvent('table-rejoin-show', reJoinState)
   } else {
     this.fireAnimationEvent('table-rejoin-hide', hideState)
@@ -357,6 +367,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
           userSeatedState.timestamp = null
 
           this.fireAnimationEvent('table-user-seated', userSeatedState)
+          this.fireAnimationEvent('table-common-message-modal-hide', hideState)
         }
 
         this.gameState.updateGameState('table-free-seat', gameState)
