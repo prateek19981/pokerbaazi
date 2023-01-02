@@ -7,13 +7,177 @@ import { Logger } from '@services'
 import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
+const withdrawActions = (self) => ({
+  toggleShowCashierRafModal: (status: boolean) => {
+    self.showCashierRafModal = status
+  },
+
+  toggleTDSDialog: (status = false): void => {
+    self.isTDSDialogOpen = status
+  },
+
+  toggleTransferConfirmDialog: (status = false): void => {
+    self.isTransferConfirmDialogOpen = status
+  },
+
+  toggleWithdrawDoneStatus: (status = false): void => {
+    self.withdrawDone = status
+  },
+
+  toggleTransferSuccessModal: (status = false, clearAmount = false): void => {
+    self.isAmountTransferred = status
+    if (clearAmount) {
+      self.intAmount = 0
+    }
+  },
+
+  updateTdsDetails: (data) => {
+    self.tdsDetails = { ...self.tdsDetails, ...data }
+  },
+
+  updateWithdrawLimits: (data) => {
+    self.perTransactionAmountLimit = data.per_transaction_amount_limit
+    self.dailyTransactionAmountLimit = data.daily_transaction_amount_limit
+    self.dailyTransactionAmountLimitUsed = data.daily_transaction_amount_limit_used
+    self.withdrawLimits = data.withdrawLimits
+    self.perTransactionAmountLimitCommission = data.commisionLimits.per_transaction_amount_limit_commision
+    self.dailyTransactionAmountLimitCommission = data.commisionLimits.daily_transaction_amount_limit_commision
+    self.dailyTransactionAmountLimitUsedCommission = data.commisionLimits.daily_transaction_amount_limit_used_commision
+    self.withdrawProcessedBy = data.withdraw_processed_by
+    self.depositBalance = data.deposit_balance
+    self.feePercentage = data.fee_percentage
+    self.winBalance = data.win_balance
+    self.tdsPercentage = data.tds_percent
+    self.minimumWithdrawLimit = data.min_withdrawable_amount_limit ?? 50
+    self.minimumCommissionWithdrawLimit = data.min_comm_withdrawable_amount_limit ?? 50
+  },
+
+  getWithdrawLimits: flow(function* () {
+    try {
+      const result = yield Api.withdrawLimits()
+      self.updateWithdrawLimits(result.msg.response.data)
+    } catch (error) {
+      Logger.log(error)
+    }
+  }),
+
+  updateAmountToWithDraw: (value: string | number = '') => {
+    const transformedString = String(value).split(',').join('')
+    const strToNum = parseInt(transformedString)
+    const num = isNaN(strToNum) ? 0 : strToNum
+    self.intAmount = num
+    self.amount = formatNumber(num)
+  },
+
+  /** account-api-invokes call for withdraw money */
+  withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false) {
+    const payload = {
+      amount: self.intAmount,
+      type: isCommission ? 'commission' : 'cash',
+      txn_type: isTransfer ? 'transfer' : 'withdraw',
+    }
+    if (!isTransfer) {
+      payload['otp'] = otp
+    }
+    // to hold the error message which is to be used in catch block
+    self.toggleWithdrawDoneStatus(false)
+    self.toggleShowCashierRafModal(false)
+    self.rootStore.OtpStore.setOtpError(false)
+    try {
+      self.isWithdrawAmountLoading = true
+      const result = yield Api.withdrawAmount(payload)
+      self.isWithdrawAmountLoading = false
+      const { msg } = result
+      self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
+      /**
+       * to save the error message to be used in catch block in case
+       * of withdraw amount validation error
+       */
+      const { response } = msg
+      self.isFraud = !!(response.data && response.data.is_fraud)
+      self.lastWithdrawTxnId = response.data && response.data.ref_no
+      if (isCommission && isTransfer) {
+        self.toggleTransferSuccessModal(true)
+      } else {
+        self.intAmount = 0
+        self.toggleWithdrawDoneStatus(true)
+      }
+      if (!isTransfer && !self.isFraud) {
+        self.rootStore.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.SUCCESS,
+          error: 'accountApi.successWithdraw',
+        })
+      }
+    } catch (error) {
+      if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
+        self.rootStore.OtpStore.setOtpError(true)
+      } else {
+        self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
+      }
+      if (error.code !== ERROR_CODES.OTP_INCORRECT) {
+        self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+      }
+      self.isWithdrawAmountLoading = false
+    }
+  }),
+
+  /**
+   * make post withdraw check account-api-invokes call
+   */
+  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, isCommission = false, isTransfer = false) {
+    self.updateAmountToWithDraw(withdrawalAmount)
+    const minimumWithdrawAllowed = isCommission ? self.minimumCommissionWithdrawLimit : self.minimumWithdrawLimit
+
+    if (isTransfer && self.intAmount < 1) {
+      self.rootStore.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postTransferAmountAtLeastFailed',
+      })
+    } else if (!isTransfer && self.intAmount < minimumWithdrawAllowed) {
+      self.rootStore.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postWithdrawAmountAtLeastFailed',
+        dynamicValues: { __AMOUNT__: minimumWithdrawAllowed },
+      })
+    } else {
+      try {
+        const payload = {
+          amount: self.intAmount,
+          type: isCommission ? 'commission' : 'cash',
+          txn_type: isTransfer ? 'transfer' : 'withdraw',
+        }
+        self.isPostWithdrawAmountLoading = true
+        const result = yield Api.postWithdrawAmount(payload)
+        const { msg } = result
+        if (isCommission && isTransfer) {
+          self.toggleTransferConfirmDialog(true)
+        } else {
+          self.toggleTDSDialog(true)
+        }
+
+        self.updateTdsDetails(msg)
+        self.amount = ''
+        self.isPostWithdrawAmountLoading = false
+      } catch (error) {
+        self.isPostWithdrawAmountLoading = false
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'postWithdrawAmountFailed',
+          sentryLogText: 'postWithdrawAmount',
+        })
+      }
+    }
+  }),
+})
+
 export const WithdrawModel = types
   .model('WithDrawStore')
   .extend(withRootStore)
+  .actions(withdrawActions)
   .volatile(() => ({
     amount: '',
     withdrawLimits: [],
-    isKYCDialogOpen: false,
     isTDSDialogOpen: false,
     isTransferConfirmDialogOpen: false,
     isWithdrawAmountLoading: false,
@@ -22,6 +186,8 @@ export const WithdrawModel = types
     withdrawDone: false,
     isAmountTransferred: false,
     isFraud: false,
+    minimumWithdrawLimit: 50,
+    minimumCommissionWithdrawLimit: 50,
     perTransactionAmountLimit: 0,
     dailyTransactionAmountLimit: 0,
     dailyTransactionAmountLimitUsed: 0,
@@ -45,167 +211,4 @@ export const WithdrawModel = types
       feeApplicableAmount: 0,
       intAmount: 0,
     },
-  }))
-  .actions((self) => ({
-    toggleShowCashierRafModal: (status: boolean) => {
-      self.showCashierRafModal = status
-    },
-
-    toggleKYCDialog: (status = false): void => {
-      self.isKYCDialogOpen = status
-    },
-
-    toggleTDSDialog: (status = false): void => {
-      self.isTDSDialogOpen = status
-    },
-
-    toggleTransferConfirmDialog: (status = false): void => {
-      self.isTransferConfirmDialogOpen = status
-    },
-
-    toggleWithdrawDoneStatus: (status = false): void => {
-      self.withdrawDone = status
-    },
-
-    toggleTransferSuccessModal: (status = false, clearAmount = false): void => {
-      self.isAmountTransferred = status
-      if (clearAmount) {
-        self.intAmount = 0
-      }
-    },
-
-    updateTdsDetails: (data) => {
-      self.tdsDetails = { ...self.tdsDetails, ...data }
-    },
-    updateWithdrawLimits: (data) => {
-      self.perTransactionAmountLimit = data.per_transaction_amount_limit
-      self.dailyTransactionAmountLimit = data.daily_transaction_amount_limit
-      self.dailyTransactionAmountLimitUsed = data.daily_transaction_amount_limit_used
-      self.withdrawLimits = data.withdrawLimits
-      self.perTransactionAmountLimitCommission = data.commisionLimits.per_transaction_amount_limit_commision
-      self.dailyTransactionAmountLimitCommission = data.commisionLimits.daily_transaction_amount_limit_commision
-      self.dailyTransactionAmountLimitUsedCommission = data.commisionLimits.daily_transaction_amount_limit_used_commision
-      self.withdrawProcessedBy = data.withdraw_processed_by
-      self.depositBalance = data.deposit_balance
-      self.feePercentage = data.fee_percentage
-      self.winBalance = data.win_balance
-      self.tdsPercentage = data.tds_percent
-    },
-  }))
-  .actions((self) => ({
-    getWithdrawLimits: flow(function* () {
-      try {
-        const result = yield Api.withdrawLimits()
-        self.updateWithdrawLimits(result.msg.response.data)
-      } catch (error) {
-        Logger.log(error)
-      }
-    }),
-
-    updateAmountToWithDraw: (value = '') => {
-      const transformedString = value.split(',').join('')
-      const strToNum = parseInt(transformedString)
-      const num = isNaN(strToNum) ? 0 : strToNum
-      self.intAmount = num
-      self.amount = formatNumber(num)
-    },
-
-    /** account-api-invokes call for withdraw money */
-    withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false) {
-      const payload = {
-        amount: self.intAmount,
-        type: isCommission ? 'commission' : 'cash',
-        txn_type: isTransfer ? 'transfer' : 'withdraw',
-      }
-      if (!isTransfer) {
-        payload['otp'] = otp
-      }
-      // to hold the error message which is to be used in catch block
-      self.toggleWithdrawDoneStatus(false)
-      self.toggleShowCashierRafModal(false)
-      self.rootStore.OtpStore.setOtpError(false)
-      try {
-        self.isWithdrawAmountLoading = true
-        const result = yield Api.withdrawAmount(payload)
-        self.isWithdrawAmountLoading = false
-        const { msg } = result
-        self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-        /**
-         * to save the error message to be used in catch block in case
-         * of withdraw amount validation error
-         */
-        const { response } = msg
-        self.isFraud = !!(response.data && response.data.is_fraud)
-        self.lastWithdrawTxnId = response.data && response.data.ref_no
-        if (isCommission && isTransfer) {
-          self.toggleTransferSuccessModal(true)
-        } else {
-          self.intAmount = 0
-          self.toggleWithdrawDoneStatus(true)
-        }
-        if (!isTransfer && !self.isFraud) {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.SUCCESS,
-            error: 'accountApi.successWithdraw',
-          })
-        }
-      } catch (error) {
-        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
-          self.rootStore.OtpStore.setOtpError(true)
-        } else {
-          self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-        }
-        if (error.code !== ERROR_CODES.OTP_INCORRECT) {
-          self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
-        }
-        self.isWithdrawAmountLoading = false
-      }
-    }),
-
-    /**
-     * make post withdraw check account-api-invokes call
-     */
-    postWithdrawAmount: flow(function* (screenId: string, isCommission = false, isTransfer = false) {
-      const payload = {
-        amount: self.intAmount,
-        type: isCommission ? 'commission' : 'cash',
-        txn_type: isTransfer ? 'transfer' : 'withdraw',
-      }
-      if (isTransfer && self.intAmount < 1) {
-        self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.postTransferAmountAtLeastFailed',
-        })
-      } else if (!isTransfer && self.intAmount < 100) {
-        self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.postWithdrawAmountAtLeastFailed',
-        })
-      } else {
-        try {
-          self.isPostWithdrawAmountLoading = true
-          const result = yield Api.postWithdrawAmount(payload)
-          const { msg } = result
-          if (isCommission && isTransfer) {
-            self.toggleTransferConfirmDialog(true)
-          } else {
-            self.toggleTDSDialog(true)
-          }
-
-          self.updateTdsDetails(msg)
-          self.amount = ''
-          self.isPostWithdrawAmountLoading = false
-        } catch (error) {
-          self.isPostWithdrawAmountLoading = false
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'postWithdrawAmountFailed',
-            sentryLogText: 'postWithdrawAmount',
-          })
-        }
-      }
-    }),
   }))

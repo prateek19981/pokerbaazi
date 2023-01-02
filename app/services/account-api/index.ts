@@ -1,1 +1,1 @@
-export * from '@baazi-games/api-services'
+export * from '@baazi-games/js-api-services'

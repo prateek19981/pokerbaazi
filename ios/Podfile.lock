@@ -1259,7 +1259,7 @@ PODS:
     - React-Core
   - react-native-otp-verify (1.1.4):
     - React-Core
-  - react-native-pager-view (6.1.2):
+  - react-native-pager-view (5.1.10):
     - React-Core
   - react-native-performance (4.0.0):
     - React-Core
@@ -2009,7 +2009,7 @@ SPEC CHECKSUMS:
   react-native-image-picker: bf34f3f516d139ed3e24c5f5a381a91819e349ea
   react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-otp-verify: d30202ea73a15bfc85026320498b20cadf041110
-  react-native-pager-view: 54bed894cecebe28cede54c01038d9d1e122de43
+  react-native-pager-view: 967d50ce0f1b72e434a2d9f3b739ddbf7d5bbf83
   react-native-performance: 224bd53e6a835fda4353302cf891d088a0af7406
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-safe-area-context: 99b24a0c5acd0d5dcac2b1a7f18c49ea317be99a

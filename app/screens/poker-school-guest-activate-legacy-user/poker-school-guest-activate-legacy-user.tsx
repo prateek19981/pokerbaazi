@@ -1,7 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 
-import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, CustomTouchableOpacity, CustomText } from '@components'
+import {
+  BetterInput,
+  Button,
+  CardView,
+  CustomKeyboardAvoidingView,
+  CustomSafeAreaView,
+  CustomText,
+  CustomTouchableOpacity,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { countryCode, Device, validate } from '@utils'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -95,7 +105,7 @@ export const PokerSchoolGuestActivateLegacyUser: React.FunctionComponent<PokerSc
             </View>
             )
           : (
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
+            <CustomKeyboardAvoidingView style={styles.KeyboardView}>
               <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
                 <CardView style={styles.CardWrapper}>
                   <View style={[styles.MarginH10, styles.MarginV15]}>
@@ -132,7 +142,7 @@ export const PokerSchoolGuestActivateLegacyUser: React.FunctionComponent<PokerSc
                   <CustomText style={styles.ContactTextTwo}>Contact Us</CustomText>
                 </CustomTouchableOpacity>
               </ScrollView>
-            </KeyboardAvoidingView>)
+            </CustomKeyboardAvoidingView>)
       }
     </CustomSafeAreaView>
   )

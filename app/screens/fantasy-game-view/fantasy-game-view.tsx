@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
 
-import { CustomSafeAreaView, CustomText, CustomLottieView, ScreenHeader } from '@components'
+import { CustomSafeAreaView, CustomText, CustomLottieView, ScreenHeader, CustomKeyboardAvoidingView } from '@components'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
@@ -124,7 +124,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
   }
 
   return gameUrl
-    ? <KeyboardAvoidingView behavior={'padding'} style={styles.Container}>
+    ? <CustomKeyboardAvoidingView behavior={'padding'} style={styles.Container}>
       <ScreenHeader leftComponent={<></>} centerComponent={<></>} barStyle={'light-content'} containerStyle={styles.StatusBarContainer} />
       <CustomSafeAreaView style={styles.FantasyWebViewContainer} edges={Device.isIOS ? ['bottom'] : []}>
         <ProgressWebView
@@ -140,6 +140,6 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
         />
       </CustomSafeAreaView>
       { loading ? <FantasyGameLoader/> : null}
-    </KeyboardAvoidingView>
+    </CustomKeyboardAvoidingView>
     : <FantasyGameLoader/>
 })

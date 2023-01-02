@@ -1,7 +1,7 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 
-import { BetterInput, CardView, ScreenHeader, Button } from '@components'
+import { BetterInput, Button, CardView, CustomKeyboardAvoidingView, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
 
@@ -205,8 +205,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Change Password'} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+      <CustomKeyboardAvoidingView
         style={styles.Container}
       >
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
@@ -274,7 +273,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
             </View>
           </CardView>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </View>
   )
 }

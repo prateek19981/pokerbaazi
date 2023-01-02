@@ -1,8 +1,8 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { InteractionManager, Keyboard, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress, Button, CustomText } from '@components'
+import { BetterInput, Button, CardView, CustomKeyboardAvoidingView, CustomText, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
@@ -12,6 +12,7 @@ import BankCard from './assets/bank-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
 
 import { styles } from './bank-account.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface BankAccountScreenProps {}
 
@@ -178,7 +179,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             errorText={formState.inputValidities.accountNumber}
             onSubmitEditing={() => cAccountNumberRef.current && cAccountNumberRef.current.focus()}
             editable={!isLoading}
-            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+            keyboardType={Device.isIOS ? 'default' : 'visible-password'}
             maxLength={20}
             // autoFocus={true}
           />
@@ -193,7 +194,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             ref={cAccountNumberRef}
             onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
             editable={!isLoading}
-            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+            keyboardType={Device.isIOS ? 'default' : 'visible-password'}
             maxLength={20}
           />
 
@@ -209,7 +210,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             onSubmitEditing={() => bankNameRef.current && bankNameRef.current.focus()}
             editable={!isLoading}
             maxLength={11}
-            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+            keyboardType={Device.isIOS ? 'default' : 'visible-password'}
           />
 
           <BetterInput
@@ -224,7 +225,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             onSubmitEditing={() => Keyboard.dismiss()}
             editable={!isLoading}
             maxLength={40}
-            keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+            keyboardType={Device.isIOS ? 'default' : 'visible-password'}
           />
         </View>
         <View style={styles.SubmitButtonContainer}>
@@ -311,9 +312,9 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={store.isAppMinimized}>
+    <CustomKeyboardAvoidingView style={styles.Container} keyboardVerticalOffset={64} key={store.isAppMinimized}>
       {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
-    </KeyboardAvoidingView>
+    </CustomKeyboardAvoidingView>
   )
 })

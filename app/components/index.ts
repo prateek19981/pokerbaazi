@@ -107,6 +107,8 @@ export * from './congratulations-modal'
 export * from './start-tutorial-modal'
 export * from './head-to-practice-table-modal'
 export * from './custom-audio-player-component'
+export * from './shorts'
+export * from './poker-shuffled-modal'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

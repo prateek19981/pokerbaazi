@@ -5,17 +5,21 @@ import { PanGestureHandler } from 'react-native-gesture-handler'
 import Animated, { useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { CustomPressable, CustomText } from '@components'
+import { CustomImage, CustomPressable, CustomText } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './debug-modal.styles'
 import { AppDebug } from '../app-debug'
+import { BlurView } from '@react-native-community/blur'
+import { images } from '@utils'
 
 const BUTTON_SIZE = 50
 const MIN_TRANSLATE_X = 0
 const MIN_TRANSLATE_Y = 100
 const MAX_TRANSLATE_X = Device.screenWidth - BUTTON_SIZE
 const MAX_TRANSLATE_Y = Device.screenHeight - BUTTON_SIZE
+
+const BackgroundView = Device.isIOS ? BlurView : View
 
 const DebugButton = React.memo(() => {
   const store = useStores()
@@ -58,8 +62,8 @@ const DebugButton = React.memo(() => {
   return (
     <PanGestureHandler onGestureEvent={onGestureEvent}>
       <Animated.View style={animatedStyle}>
-        <CustomPressable style={styles.Button} onPress={onOpenOptions}>
-          <CustomText>DEBUG</CustomText>
+        <CustomPressable useRn={true} style={styles.Button} onPress={onOpenOptions}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
         </CustomPressable>
       </Animated.View>
     </PanGestureHandler>
@@ -81,12 +85,12 @@ export const DebugModal = observer(() => {
 
   if (showDebugModal) {
     return (
-      <View style={styles.Container}>
+      <BackgroundView style={Device.isIOS ? styles.ContainerIOS : styles.Container}>
         <AppDebug />
-        <CustomPressable style={styles.CloseButton} onPress={onCloseOptions}>
-          <CustomText>CLOSE</CustomText>
+        <CustomPressable useRn={true} style={styles.CloseButton} onPress={onCloseOptions}>
+          <CustomText style={styles.CloseButtonText}>X</CustomText>
         </CustomPressable>
-      </View>
+      </BackgroundView>
     )
   } else if (showDebugButton) {
     return <DebugButton/>

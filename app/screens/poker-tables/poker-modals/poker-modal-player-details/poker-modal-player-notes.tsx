@@ -1,6 +1,6 @@
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { KeyboardAvoidingView, StatusBar, View } from 'react-native'
-import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } from '@components'
+import { StatusBar, View } from 'react-native'
+import { CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } from '@components'
 import { colors } from '@theme'
 import { styles } from './poker-modal-player-details.styles'
 
@@ -61,7 +61,7 @@ export const NotesInput = memo(
         avoidKeyboard={true}
         contentContainerStyle={styles.Flex}
       >
-        <KeyboardAvoidingView style={styles.Flex} >
+        <CustomKeyboardAvoidingView style={styles.Flex}>
           <CustomPressable animated={false} style={styles.Flex} onPress={closeModal}>
             <View style={styles.NotesInputContainer}>
               <View style={styles.NotesHeader}>
@@ -99,7 +99,7 @@ export const NotesInput = memo(
               </View>
             </View>
           </CustomPressable>
-        </KeyboardAvoidingView>
+        </CustomKeyboardAvoidingView>
       </SwipeModalNonAnimated>
     )
   }),

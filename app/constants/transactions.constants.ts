@@ -151,7 +151,7 @@ const WithdrawalConfig = {
       },
       {
         label: 'Estimated Resolution Time',
-        subLabel: '72 Hours'
+        subLabel: 'Next calendar day'
       }
     ]
 

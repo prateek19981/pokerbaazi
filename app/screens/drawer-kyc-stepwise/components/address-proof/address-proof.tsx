@@ -501,7 +501,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         isVisible={isDatePickerVisible}
         mode='date'
         // headerTextIOS={'Select Date Of Birth'}
-        display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+        display={Device.isIOS ? 'spinner' : 'default'}
         maximumDate={new Date()}
         onConfirm={onDobChange}
         onCancel={() => { setDatePickerVisibility(false) }}

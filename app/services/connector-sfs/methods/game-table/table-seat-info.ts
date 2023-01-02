@@ -121,6 +121,29 @@ function showSeatStatus(this:RoomHandler, list, params) {
 
 }
 
+function removeFlashLeftUsers(this:RoomHandler, params) {
+  if (this.userList.length > 0 && this.userList.length > params.seatResponseDataList.length) {
+    const leftUsers = this.userList.filter(user => user.username !== sfsLoginDetails.username)
+      .filter(({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1))
+
+    const foldedUsers = {
+      seatIds: leftUsers.map((users) => users.seatId),
+      userWasSeated: false,
+      timestamp: Date.now(),
+    }
+    const gameState: any = {}
+    leftUsers.forEach((user) => {
+      gameState.seatId = this.parseInt(user.seatId)
+      gameState.timestamp = params.timestamp
+
+      this.gameState.updateGameState('table-free-seat', gameState)
+    })
+
+    this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
+
+  }
+}
+
 async function processZoomSeatsInfo(this:RoomHandler, params) {
   const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null }
   const findingOpponents = { timestamp: null }
@@ -129,6 +152,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
   // isGameStarted is false in above case
   if (!params.isGameStarted || params.seatResponseDataList.length === 0) {
     this.setSeatAnimShown(false)
+    removeFlashLeftUsers.call(this, params)
     return
   } else {
     this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
@@ -210,29 +234,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
     return
   }
 
-  if (this.userList.length > 0 && this.userList.length > params.seatResponseDataList.length) {
-    const leftUsers = this.userList.filter(
-      ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
-    )
-
-    // Removing reference for sit out players
-    const removeUsers = [...leftUsers]
-    const foldedUsers = {
-      seatIds: removeUsers.map((users) => users.seatId),
-      userWasSeated: false,
-      timestamp: Date.now(),
-    }
-    const gameState: any = {}
-    removeUsers.forEach((user) => {
-      gameState.seatId = this.parseInt(user.seatId)
-      gameState.timestamp = params.timestamp
-
-      this.gameState.updateGameState('table-free-seat', gameState)
-    })
-
-    this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
-
-  }
+  removeFlashLeftUsers.call(this, params)
 
   // Not showing sit out players
   params.seatResponseDataList.forEach((user) => {

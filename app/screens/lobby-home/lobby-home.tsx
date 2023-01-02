@@ -3,17 +3,8 @@ import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  AudioPlayerComponent,
-  CustomImageBackground,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  HomeScreen,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
-} from '@components'
-import { CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, pendingDeeplink, pushNotificationPermission, Storage, trackScreenView } from '@utils'
+import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -169,11 +160,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   useEffect(() => {
+
     const onBackPress = () => {
-      Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
-        { text: 'Cancel', onPress: () => null, style: 'cancel' },
-        { text: 'YES', onPress: () => BackHandler.exitApp() },
-      ])
+      if (store.PokerShuffledStore.isShuffleModalVisible) {
+        store.PokerShuffledStore.setShuffleModalVisible(false)
+      } else {
+        Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
+          { text: 'Cancel', onPress: () => null, style: 'cancel' },
+          { text: 'YES', onPress: () => BackHandler.exitApp() },
+        ])
+      }
       return true
     }
 
@@ -203,6 +199,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AppBannersStore.fetchAppBanners()
         store.AppStaticConfigStore.fetchAppStaticConfig("")
         store.AuthStore.setAutoOpenTrueCallerModal(false)
+        store.PokerShuffledStore.fetchPokerShuffleData()
 
         trackScreenView('Home')
         // Get push notification permission for Android 13 users and track user action

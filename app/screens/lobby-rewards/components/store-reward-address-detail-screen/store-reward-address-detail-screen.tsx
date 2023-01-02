@@ -1,5 +1,5 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, View, KeyboardAvoidingView } from 'react-native'
+import { Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -10,13 +10,14 @@ import {
   Button,
   CardView,
   CheckBox,
+  CustomKeyboardAvoidingView,
   CustomPicker,
   CustomText,
   CustomTouchableOpacity,
   PickerText,
   ScreenHeader,
 } from '@components'
-import { ScrollView, validate, Device } from '@utils'
+import { Device, ScrollView, validate } from '@utils'
 import { useStores } from '@models'
 
 interface StoreRewardAddressDetailScreenProps {
@@ -289,7 +290,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
 
   return (
     <>
-      <KeyboardAvoidingView style={styles.Container} behavior={Device.isIOS ? 'padding' : null} key={rootStore.isAppMinimized}>
+      <CustomKeyboardAvoidingView style={styles.Container} key={rootStore.isAppMinimized}>
         <ScreenHeader
           title={headerText}
         />
@@ -415,7 +416,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
           onPress={onSubmit}
           loading={addressLoading}
         />
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
       <CustomPicker
         items={stateOptionList || []}
         done={'Done'}

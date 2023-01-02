@@ -193,7 +193,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
               isError={formState.inputValidities.panNumber}
               errorText={formState.inputValidities.panNumber}
               editable={!isLoading}
-              keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+              keyboardType={Device.isIOS ? 'default' : 'visible-password'}
               autoFocus={true}
             />
             <View style={styles.ImagePickerContainer}>

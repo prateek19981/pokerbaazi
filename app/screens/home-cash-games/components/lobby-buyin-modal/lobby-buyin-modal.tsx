@@ -104,16 +104,8 @@ const LobbyBuyInModalComponent = memo(
       value = value.replace(/[^0-9.]/g, '')
       value = value ? parseInt(value) : ''
       if (value !== '') {
-        if (value > buyInData.maxBuyIn) {
-          value = buyInData.maxBuyIn
-        }
-        if (value < buyInData.minBuyIn) {
-          setSliderContent(buyInData.minBuyIn)
-          sliderRef.current.setValue(buyInData.minBuyIn)
-        } else {
-          setSliderContent(value)
-          sliderRef.current.setValue(value)
-        }
+        setSliderContent(value)
+        sliderRef.current.setValue(value)
       }
 
       setBuyInInput(value)

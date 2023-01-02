@@ -7,13 +7,14 @@ import { ModalAnimation } from '../swipe-modal'
 
 import { DatePickerProps } from './date-picker.props'
 import { styles } from './date-picker.style'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const DatePicker: FunctionComponent<DatePickerProps> = (props) => {
   const { onDateChange, date, iosMode = 'date', androidMode = 'calendar', showPicker, onBackDropOrCancel, onDone, minDate, maxDate } = props
   if (!showPicker) return null
   return (
     <View style={styles.ViewContainer}>
-      { Platform.OS === 'ios' ? (
+      { Device.isIOS ? (
         <Modal
           visible={true}
           transparent

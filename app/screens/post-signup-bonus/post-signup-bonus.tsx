@@ -1,20 +1,20 @@
 import React, { useState } from 'react'
-import { View, KeyboardAvoidingView, Platform } from 'react-native'
+import { View } from 'react-native'
 
-import { BetterInput, BonusTimer, Button, CardView, CustomImage, CustomText, ScreenHeader } from '@components'
+import { BetterInput, BonusTimer, Button, CardView, CustomImage, CustomKeyboardAvoidingView, CustomText, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 import { translate } from '@translate'
 import {
-  images,
-  trackCustomEventFirebase,
-  TRACK_EVENTS,
-  TIME_HANDS,
   DATE_FORMAT,
+  getCommonParams,
   getDateDifferenceWithInputFormat,
+  images,
+  TIME_HANDS,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
   trackEventCleverTap,
-  getCommonParams
-} from "@utils"
+} from '@utils'
 
 import { styles } from './post-signup-bonus.styles'
 
@@ -93,7 +93,7 @@ export const PostSignupBonus = (props: Props) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Referral/Sign Up Bonus'} />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardAvoidingView}>
+      <CustomKeyboardAvoidingView style={styles.KeyboardAvoidingView}>
         <CardView style={styles.CardView}>
           <View style={styles.InputContainer}>
             <BetterInput
@@ -131,7 +131,7 @@ export const PostSignupBonus = (props: Props) => {
             loading={isLoading}
           />
         </View>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </View>
   )
 }

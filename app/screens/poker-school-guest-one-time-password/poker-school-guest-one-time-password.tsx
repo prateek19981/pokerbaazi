@@ -1,11 +1,19 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, KeyboardAvoidingView, ScrollView, View } from 'react-native'
+import { Clipboard, InteractionManager, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import {
+  CustomImageBackground,
+  CustomKeyboardAvoidingView,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { useTheme } from '@theme'
-import { FlowType, images, MfaType, Device } from '@utils'
+import { FlowType, images, MfaType } from '@utils'
 import { useStores } from '@models'
 
 import { useGuestOTPHook } from '../guest-screens/guest-one-time-password/guest-one-time-password-hook'
@@ -186,8 +194,7 @@ export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<LoginOneTi
   return (
       <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
         <ScreenHeader title={'OTP verification'} containerStyle={styles.ScreenHeaderContainer} />
-        <KeyboardAvoidingView
-          behavior={Device.isIOS ? 'padding' : null}
+        <CustomKeyboardAvoidingView
           style={styles.KeyboardView}
         >
           {isLoading ? (
@@ -224,7 +231,7 @@ export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<LoginOneTi
               </View>
             </ScrollView>
           )}
-        </KeyboardAvoidingView>
+        </CustomKeyboardAvoidingView>
       </CustomImageBackground>
   )
 })

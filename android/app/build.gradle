@@ -244,24 +244,52 @@ android {
       // If you wish to add a custom TurboModule or component locally,
       // you should uncomment this line.
       // preBuild.dependsOn("generateCodegenArtifactsFromSchema")
-      preDebugBuild.dependsOn(packageReactNdkDebugLibs)
-      preReleaseBuild.dependsOn(packageReactNdkReleaseLibs)
+      // preDebugBuild.dependsOn(packageReactNdkDebugLibs)
+      // preReleaseBuild.dependsOn(packageReactNdkReleaseLibs)
 
       // Due to a bug inside AGP, we have to explicitly set a dependency
       // between configureCMakeDebug* tasks and the preBuild tasks.
       // This can be removed once this is solved: https://issuetracker.google.com/issues/207403732
-      configureCMakeRelWithDebInfo.dependsOn(preReleaseBuild)
-      configureCMakeDebug.dependsOn(preDebugBuild)
-      reactNativeArchitectures().each { architecture ->
-        tasks.findByName("configureCMakeDebug[${architecture}]")?.configure {
-          dependsOn("preDebugBuild")
+      // configureCMakeRelWithDebInfo.dependsOn(preReleaseBuild)
+      // configureCMakeDebug.dependsOn(preDebugBuild)
+      // reactNativeArchitectures().each { architecture ->
+      //   tasks.findByName("configureCMakeDebug[${architecture}]")?.configure {
+      //     dependsOn("preDebugBuild")
+      //   }
+      //   tasks.findByName("configureCMakeRelWithDebInfo[${architecture}]")?.configure {
+      //     dependsOn("preReleaseBuild")
+      //   }
+      // }
+        android.applicationVariants.all { def variant ->
+          def variantName = variant.name.capitalize()
+          def preVariantBuildTask = tasks.findByName("pre${variantName}Build")
+
+          if (variantName.startsWith("Debug")) {
+              preVariantBuildTask.dependsOn(packageReactNdkDebugLibs)
+              configureCMakeDebug.dependsOn(preVariantBuildTask)
+              reactNativeArchitectures().each { architecture ->
+                  tasks.findByName("configureCMakeDebug[${architecture}]")?.configure {
+                      dependsOn(preVariantBuildTask.name)
+                  }
+              }
+          }
+          if (variantName.startsWith("Release") || variantName.startsWith("Staging")) {
+              preVariantBuildTask.dependsOn(packageReactNdkReleaseLibs)
+              configureCMakeRelWithDebInfo.dependsOn(preVariantBuildTask)
+              reactNativeArchitectures().each { architecture ->
+                  tasks.findByName("configureCMakeRelWithDebInfo[${architecture}]")?.configure {
+                      dependsOn(preVariantBuildTask.name)
+                  }
+              }
+          }
         }
-        tasks.findByName("configureCMakeRelWithDebInfo[${architecture}]")?.configure {
-          dependsOn("preReleaseBuild")
-        }
-      }
     }
   }
+     packagingOptions {
+        pickFirst '**/libc++_shared.so'
+        pickFirst '**/libfbjni.so'
+    }
+
 
   splits {
     abi {
@@ -845,7 +873,7 @@ task copyDownloadableDepsToLibs(type: Copy) {
 }
 
 
-apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle")
-applyNativeModulesAppBuildGradle(project)
 apply plugin: "com.google.gms.google-services"
 apply plugin: 'kotlin-android'
+apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle")
+applyNativeModulesAppBuildGradle(project)

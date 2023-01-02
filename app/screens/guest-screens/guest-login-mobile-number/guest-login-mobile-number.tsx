@@ -1,12 +1,32 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, View } from 'react-native'
+import { ActivityIndicator, Alert, Animated, Keyboard, StatusBar, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  AnimatedFastImage, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity,
-  ScreenHeader, TruecallerAuth,
+  AnimatedFastImage,
+  CustomImage,
+  CustomImageBackground,
+  CustomKeyboardAvoidingView,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  ScreenHeader,
+  TruecallerAuth,
 } from '@components'
-import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
+import {
+  addLoginEvent,
+  addRegisterEvent,
+  countryCode,
+  Device,
+  images,
+  initBranch,
+  SignInMethods,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  validate,
+} from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -187,7 +207,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
-      <KeyboardAvoidingView style={styles.KeyboardContainer} behavior={Device.isIOS ? 'padding' : 'padding'}>
+      <CustomKeyboardAvoidingView style={styles.KeyboardContainer} behavior={'padding'}>
         <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
@@ -263,7 +283,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
           }
 
         </View>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </CustomImageBackground>
   )
 })

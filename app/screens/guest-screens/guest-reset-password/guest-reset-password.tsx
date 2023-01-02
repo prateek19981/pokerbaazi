@@ -1,8 +1,18 @@
 import React, { useEffect, useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity, CustomImageBackground, CustomText } from '@components'
+import {
+  BetterInput,
+  Button,
+  CustomImageBackground,
+  CustomKeyboardAvoidingView,
+  CustomText,
+  CustomTouchableOpacity,
+  OtpView,
+  ProgressBar,
+  ScreenHeader,
+} from '@components'
 import { Device, getPasswordStrength, images, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -219,8 +229,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
       <ScreenHeader title={'Reset Password'} containerStyle={styles.ScreenHeaderContainer} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
+      <CustomKeyboardAvoidingView
         style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.Form}>
@@ -318,7 +327,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
             </View>
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </CustomImageBackground>
   )
 })

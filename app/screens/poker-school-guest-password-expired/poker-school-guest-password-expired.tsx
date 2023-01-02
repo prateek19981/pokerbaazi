@@ -1,7 +1,7 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 
-import { BetterInput, ScreenHeader, Button, CustomImage, CustomText } from '@components'
+import { BetterInput, Button, CustomImage, CustomKeyboardAvoidingView, CustomText, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { images, validate } from '@utils'
 
@@ -205,10 +205,7 @@ export const PokerSchoolGuestPasswordExpired: React.FunctionComponent<PokerSchoo
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Password expired'} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        style={styles.KeyboardContainer}
-      >
+      <CustomKeyboardAvoidingView style={styles.KeyboardContainer}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.ScreenContainer}>
             <View style={styles.PokerSchoolLogoTextContainer}>
@@ -290,7 +287,7 @@ export const PokerSchoolGuestPasswordExpired: React.FunctionComponent<PokerSchoo
             style={styles.BottomRightBGImage}
             source={images['poker_school_coin_card']} />
         </ScrollView>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </View>
   )
 }
