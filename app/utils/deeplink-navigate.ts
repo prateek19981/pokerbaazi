@@ -2,14 +2,15 @@ import { Alert, Linking } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 import { parseBool } from '@baazi-games/js-common-utils'
 
+import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
 import { config } from '@config'
 import { colors } from '@theme'
-import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
-import { ChatBot } from '../services/haptik-chatbot'
+import { RNBranch } from '@services'
 
+import { ChatBot } from '../services/haptik-chatbot'
 import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
-import { RNBranch } from '@services'
+import { dialPhoneNumber } from './phone-number'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber']
 
@@ -103,6 +104,10 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
   } else if (item.redirectionType === 'DEEPLINK' && item.redirectionParams.redirectionUrl) {
 
     RNBranch.default.openURL(item.redirectionParams.redirectionUrl)
+
+  } else if (item.redirectionType === 'DIAL_NUMBER' && item.redirectionParams.redirectionUrl) {
+
+    dialPhoneNumber(item.redirectionParams.redirectionUrl)
 
   } else if (item.redirectionType === 'MODAL' && item.redirectionParams.redirectionUrl) {
     // Can be used to open any modal in the app
