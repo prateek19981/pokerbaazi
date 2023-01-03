@@ -345,7 +345,17 @@ export const AppDebug = observer(() => {
           const isToggle = menuItem.type === 'toggle'
           const isNavigation = menuItem.type === 'navigation'
           return (
-            <CustomTouchableOpacity key={menuItem.key} style={styles.MenuItem} onPress={menuItem.onPress || isNavigation ? () => navigateTo(menuItem) : null} >
+            <CustomTouchableOpacity
+              key={menuItem.key}
+              style={styles.MenuItem}
+              onPress={() => {
+                if (isToggle) {
+                  menuItem.onPress()
+                } else if (isNavigation) {
+                  navigateTo(menuItem)
+                }
+              }}
+            >
               <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
               <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
               {
