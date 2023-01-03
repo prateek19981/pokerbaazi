@@ -1,5 +1,5 @@
 import { types } from 'mobx-state-tree'
-import { GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -108,7 +108,7 @@ export const HomeCashGamesListFilterModel = types
         let isAllowed = self.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
         if (isAllowed) isAllowed = !self.flash || item.gameType === GAME_LIST_TYPE.ZOOM_GAME
-        return isAllowed
+        return isAllowed || item.coinType === COIN_TYPE.PRACTICE
       })
     }
   }))

@@ -1,13 +1,9 @@
-import React, { FunctionComponent, useEffect } from 'react'
+import React, { FunctionComponent, useEffect, useRef } from 'react'
+import { Animated, Easing, View } from 'react-native'
 import { useTheme } from '@theme'
-import { observer } from 'mobx-react-lite'
-
 import { makeStyles } from './custom-shimmer-placeholder.styles'
-
 import LinearGradient from 'react-native-linear-gradient'
 import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
-import { View } from 'react-native'
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 
 export enum ShimmerType {
   SHIMMER = 'shimmer',
@@ -27,10 +23,136 @@ interface CustomShimmerPlaceholderProps {
   shimmerType?: ShimmerType
 }
 
-export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps> = observer((props) => {
+const AnimatedShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const animatedValue = useSharedValue(1)
+
+  const {
+    style,
+    shimmerColors,
+    count,
+    containerStyle,
+  } = props
+
+  const animatedValue = useRef(new Animated.Value(1)).current
+  const fadeAnimation = useRef(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(animatedValue, {
+          toValue: 0.15,
+          duration: 1000,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        }),
+        Animated.timing(animatedValue, {
+          toValue: 1,
+          duration: 1000,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        })
+      ]),
+      {
+        iterations: 100,
+      }
+    ).start()
+  }).current
+
+  useEffect(() => {
+    fadeAnimation()
+  }, [])
+
+  if (count === 1) {
+    return <Animated.View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, { opacity: animatedValue }, { backgroundColor: shimmerColors[0] }]} />
+  } else {
+    return (
+      <View style={containerStyle}>
+        {
+          new Array(count).fill(0).map((_, index) => {
+            return <Animated.View key={index} style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, { opacity: animatedValue }, { backgroundColor: shimmerColors[0] }]} />
+          })
+        }
+      </View>
+    )
+  }
+}
+
+const NonAnimatedShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const {
+    style,
+    count,
+    containerStyle,
+    shimmerColors,
+  } = props
+
+  if (count === 1) {
+    return <View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, { backgroundColor: shimmerColors[0] }]} />
+  } else {
+    return (
+      <View style={containerStyle}>
+        {
+          new Array(count).fill(0).map((_, index) => {
+            return <View key={index} style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, { backgroundColor: shimmerColors[0] }]} />
+          })
+        }
+      </View>
+    )
+  }
+}
+
+const DefaultShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const {
+    style,
+    shimmerColors,
+    count,
+    containerStyle,
+    isInteraction,
+    delay,
+    incrementalDelay,
+    duration,
+  } = props
+
+  if (count === 1) {
+    return (
+      <ShimmerPlaceHolder
+        delay={delay}
+        LinearGradient={LinearGradient}
+        style={[styles.ShimmerContainer, style]}
+        shimmerColors={shimmerColors}
+        isInteraction={isInteraction}
+        duration={duration}
+      />
+    )
+  } else {
+    return (
+      <View style={containerStyle}>
+        {
+          new Array(count).fill(0).map((_, index) => {
+            return (
+              <ShimmerPlaceHolder
+                key={index}
+                delay={index * incrementalDelay}
+                LinearGradient={LinearGradient}
+                style={[styles.ShimmerContainer, style]}
+                shimmerColors={shimmerColors}
+                isInteraction={isInteraction}
+                duration={duration}
+              />
+            )
+          })
+        }
+      </View>
+    )
+  }
+}
+
+export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps> = (props) => {
+  const { colors, isDark } = useTheme()
 
   const {
     style,
@@ -43,68 +165,39 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
     delay = 0,
     incrementalDelay = 0,
     duration = 1000,
-    shimmerType = ShimmerType.FADE_IN_OUT
+    shimmerType = ShimmerType.NONE
   } = props
 
-  const shimmerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animatedValue.value,
-    }
-  })
-
-  if (count === 1) {
-    if (shimmerType === ShimmerType.SHIMMER) {
-      return (
-        <ShimmerPlaceHolder
-          delay={delay}
-          LinearGradient={LinearGradient}
-          style={[styles.ShimmerContainer, style]}
-          shimmerColors={shimmerColors}
-          isInteraction={isInteraction}
-          duration={duration}
-        />
-      )
-    } else if (shimmerType === ShimmerType.FADE_IN_OUT) {
-      return (
-        <Animated.View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, shimmerStyle, { backgroundColor: shimmerColors[0] }]} />
-      )
-    } else {
-      return (
-        <View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView]} />
-      )
-    }
+  if (shimmerType === ShimmerType.SHIMMER) {
+    return (
+      <DefaultShimmerPlaceholder
+        style={style}
+        shimmerColors={shimmerColors}
+        count={count}
+        containerStyle={containerStyle}
+        isInteraction = {isInteraction}
+        delay={delay}
+        incrementalDelay={incrementalDelay}
+        duration={duration}
+      />
+    )
+  } else if (shimmerType === ShimmerType.FADE_IN_OUT) {
+    return (
+      <AnimatedShimmerPlaceholder
+        style={style}
+        shimmerColors={shimmerColors}
+        count={count}
+        containerStyle={containerStyle}
+      />
+    )
+  } else {
+    return (
+      <NonAnimatedShimmerPlaceholder
+        style={style}
+        count={count}
+        containerStyle={containerStyle}
+        shimmerColors={shimmerColors}
+      />
+    )
   }
-
-  useEffect(() => {
-    if (shimmerType === ShimmerType.FADE_IN_OUT) {
-      animatedValue.value = withRepeat(withSequence(
-        withTiming(0.2, { duration: 1000 }),
-        withTiming(1, { duration: 1000 })
-      ), 10)
-    } else {
-      cancelAnimation(animatedValue)
-    }
-  }, [])
-
-  return (
-    <View style={containerStyle}>
-      {new Array(count).fill(0).map((_, index) => {
-        return (
-          shimmerType === ShimmerType.SHIMMER
-            ? <ShimmerPlaceHolder
-                key={index}
-                delay={index * incrementalDelay}
-                LinearGradient={LinearGradient}
-                style={[styles.ShimmerContainer, style]}
-                shimmerColors={shimmerColors}
-                isInteraction={isInteraction}
-                duration={duration}
-              />
-            : shimmerType === ShimmerType.FADE_IN_OUT
-              ? <Animated.View key={index} style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, shimmerStyle]} />
-              : <View key={index} style={[styles.ShimmerContainer, style, styles.ShimmerContainerView]} />
-        )
-      })}
-    </View>
-  )
-})
+}

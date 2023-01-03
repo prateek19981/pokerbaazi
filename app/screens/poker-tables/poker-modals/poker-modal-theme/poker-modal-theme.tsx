@@ -223,7 +223,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
           cardsItemsList.map((item, index) => {
             return (
               <CustomPressable
-                animated={true}
+                useRn={true}
                 ref={ref => { cardRefs[index] = ref }}
                 onPress={() => { setSelectedCards(index) }}
                 key={'tab' + item.name}
@@ -248,7 +248,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
           cardBackItemsList.map((item, index) => {
             return (
               <CustomPressable
-                animated={true}
+                useRn={true}
                 ref={ref => { cardBackRefs[index] = ref }}
                 onPress={() => setSelectedCardsBack(index)}
                 key={'tab' + index}
@@ -269,10 +269,10 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const Footer = () => (
     <View style={styles.Bottom}>
       <View ref={footerButtonRef} style={styles.FooterButton}>
-        <CustomPressable animated={true} style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
+        <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
           <CustomText style={styles.ButtonText}>Reset</CustomText>
         </CustomPressable>
-        <CustomPressable animated={true} style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
+        <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
           <CustomText style={styles.ButtonText}>Apply</CustomText>
         </CustomPressable>
       </View>
@@ -328,7 +328,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         <View style={styles.TabContainer}>
           {tabItemsList.map((item, index) => (
             <CustomPressable
-              animated={true}
+              useRn={true}
               key={`theme-tab-${index}`}
               style={styles.Tabs}
               onPress={() => updateTabActiveItems(index)}

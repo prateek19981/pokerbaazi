@@ -48,13 +48,7 @@ export const handleBranchDeeplink = (navigation, params, store) => {
     } catch (error) {
       Logger.warn(error, params.extra_params)
     }
-    if (
-      (params.redirection_type === 'TOURNAMENT' && params.tournament_id && params.server_id && params.server_url) ||
-      params.redirection_type === 'WEBLINK' ||
-      params.redirection_type === 'GAMELISTING' ||
-      params.redirection_type === 'SCREEN' ||
-      params.redirection_type === 'MODAL'
-    ) {
+    if (branchDeepLinkItem.redirectionType) {
       pendingDeeplink.navigationData = branchDeepLinkItem
       deeplinkNavigate(navigation, branchDeepLinkItem, store)
     } else {

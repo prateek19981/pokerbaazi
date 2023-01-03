@@ -1,4 +1,4 @@
-import { Alert, ScrollView } from 'react-native'
+import { Alert, ScrollView, View } from "react-native"
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
@@ -23,13 +23,14 @@ export const AppDebug = observer(() => {
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
   const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
+  const [activeTab, setActiveTab] = useState('toggle')
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
 
-  const navigateTo = useRef((screen:string, params?:any) => {
-    navigation.navigate(screen, params)
+  const navigateTo = useRef((item) => {
+    deeplinkNavigate(navigation, item, store)
     store.DebuggerStore.setShowDebugModal(false)
   }).current
 
@@ -41,7 +42,7 @@ export const AppDebug = observer(() => {
     store?.AppStateStore?.isM0M3User
       ? store?.AppStateStore?.setAppSessionCount(1000)
       : store?.AppStateStore?.setAppSessionCount(0)
-    store?.AppStaticConfigStore?.fetchAppStaticConfig()
+    store?.AppStaticConfigStore?.fetchAppStaticConfig('')
   }).current
 
   const toggleUAT = () => {
@@ -62,10 +63,6 @@ export const AppDebug = observer(() => {
     codePush.default.restartApp(false)
   }
 
-  const onPressToggleTableAnimations = () => {
-    store.AppStateStore.toggleTableAnimations()
-  }
-
   const onPressToggleMMKVStorage = () => {
     setMmkvEnabled(!mmkvEnabled)
     Storage.enableMMKVStorage(!mmkvEnabled)
@@ -79,25 +76,10 @@ export const AppDebug = observer(() => {
     }
   }).current
 
-  const openChatBot = useRef(() => {
-    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
-  }).current
-
-  const openFantasyGameView = useRef(() => {
-    navigateTo('HomeNavigator', { screen: 'FantasyGameView' })
-  }).current
-
-  const openPokerSchoolIntro = useRef(() => {
-    navigateTo('HomeNavigator', { screen: 'PokerSchoolIntro' })
-  }).current
-
-  const openStorybook = useRef(() => {
-    navigateTo('Storybook')
-  }).current
-
   const openTutorial = useRef(() => {
     if (store.PokerTables.openTables.length === 0) {
-      navigateTo('PokerTableMain', {
+      store.DebuggerStore.setShowDebugModal(false)
+      navigation.navigate('PokerTableMain', {
         openTableIds: [
           {
             id: 'Tutorial',
@@ -136,170 +118,245 @@ export const AppDebug = observer(() => {
     return setImageChanged(!imageChanged)
   }
 
+  const toggleItems = [
+    {
+      key: 'storybook',
+      type: 'toggle',
+      title: 'Storybooks',
+      onPress: store.DebuggerStore.toggleStorybookEnabled,
+      value: storyBookEnabled
+    },
+    {
+      key: 'resource-usage',
+      type: 'toggle',
+      title: 'Resource Usage',
+      onPress: store.DebuggerStore.toggleShowResourceUsageModal,
+      value: showResourceUsageModal
+    },
+    {
+      key: 'debug-button',
+      type: 'toggle',
+      title: 'Debug Button',
+      onPress: store.DebuggerStore.toggleDebugButton,
+      value: showDebugButton
+    },
+    {
+      key: 'app-logs',
+      type: 'toggle',
+      title: 'App Logs',
+      onPress: store.DebuggerStore.toggleLogsEnabled,
+      value: logsEnabled
+    },
+    {
+      key: 'table-logs',
+      type: 'toggle',
+      title: 'Table Logs',
+      onPress: store.DebuggerStore.toggleTableLogsEnabled,
+      value: tableLogsEnabled
+    },
+    {
+      key: 'network-logs',
+      type: 'toggle',
+      title: 'Network Logs',
+      onPress: store.DebuggerStore.toggleNetworkLogging,
+      value: networkLoggingEnabled
+    },
+    {
+      key: 'new-poker-animations',
+      type: 'toggle',
+      title: 'New Poker Animations',
+      onPress: store.AppStaticConfigStore.toggleNewBlocksEnabled,
+      value: newBlocksEnabled
+    },
+    {
+      key: 'table-animations',
+      type: 'toggle',
+      title: 'Table Animations',
+      onPress: store.AppStateStore.toggleTableAnimations,
+      value: tableAnimations
+    },
+    {
+      key: 'show-all-in-triangle',
+      type: 'toggle',
+      title: 'Show All In Triangle on all seats',
+      onPress: store.AppStaticConfigStore.toggleShowAllInTriangle,
+      value: showAllInTriangle
+    },
+    {
+      key: 'enable-uat',
+      type: 'toggle',
+      title: 'Enable UAT',
+      onPress: toggleUAT,
+      value: uatConfig.uatEnabled
+    },
+    {
+      key: 'mmkv-storage',
+      type: 'toggle',
+      title: 'MMKV Storage',
+      onPress: onPressToggleMMKVStorage,
+      value: mmkvEnabled
+    },
+    {
+      key: 'use-bottom-tabs',
+      type: 'toggle',
+      title: 'Use Bottom Tabs',
+      onPress: onPressToggleTabs,
+      value: isBottom
+    },
+    {
+      key: 'm0-m3-journey',
+      type: 'toggle',
+      title: 'View M0-M3 Journey',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: 'all-in-or-fold',
+      type: 'toggle',
+      title: 'All-In or Fold',
+      onPress: store.AppStaticConfigStore.toggleAllinOrFoldGame,
+      value: allinOrFoldGameConfig.allinOrFoldGameEnabled
+    },
+    {
+      key: 'flash',
+      type: 'toggle',
+      title: 'Flash',
+      onPress: store.AppStaticConfigStore.toggleZoomGame,
+      value: zoomGameConfig.zoomGameEnabled
+    },
+    {
+      key: 'rewards',
+      type: 'toggle',
+      title: 'Rewards',
+      onPress: store.AppStaticConfigStore.toggleRewards,
+      value: rewardsConfig.rewardsEnabled
+    },
+    {
+      key: 'enable-biometrics-on-login',
+      type: 'toggle',
+      title: 'Enable Biometrics On Login',
+      onPress: store.AppStaticConfigStore.toggleBiometrics,
+      value: biometricsConfig.enabled
+    },
+    {
+      key: 'force-biometrics-on-login',
+      type: 'toggle',
+      title: 'Force Biometrics On Login',
+      onPress: store.AppStaticConfigStore.toggleForceBiometrics,
+      value: biometricsConfig.force
+    }
+  ]
+
+  const navigationItems = [
+    {
+      key: 'storybooks',
+      type: 'navigation',
+      title: 'Storybooks',
+      redirectionType: 'SCREEN',
+      redirectionParams: { redirectionUrl: 'Storybook' }
+    },
+    {
+      key: 'fantasy-cricket',
+      type: 'navigation',
+      title: 'Fantasy Cricket',
+      redirectionType: 'SCREEN',
+      redirectionParams: { redirectionUrl: 'FantasyGameView' }
+    },
+    {
+      key: 'poker-school-introduction',
+      type: 'navigation',
+      title: 'Poker School Introduction',
+      redirectionType: 'SCREEN',
+      redirectionParams: { redirectionUrl: 'PokerSchoolIntro' }
+    },
+    {
+      key: 'chat-bot',
+      type: 'navigation',
+      title: 'Chat Bot',
+      redirectionType: 'CHAT_BOT',
+      redirectionParams: { redirectionUrl: 'CHAT_BOT' }
+    },
+    {
+      key: 'network-logs',
+      type: 'navigation',
+      title: 'Network Logs',
+      onPress: handleOpenNetworkLogs,
+    },
+    {
+      key: 'interactive-tutorial',
+      type: 'navigation',
+      title: 'Interactive Tutorial',
+      onPress: openTutorial,
+    },
+    {
+      key: 'dial-pad',
+      type: 'navigation',
+      title: 'Dial Pad',
+      redirectionType: 'DIAL_NUMBER',
+      redirectionParams: { redirectionUrl: '+919876543210' }
+    },
+  ]
+
+  const customItems = [
+    {
+      key: 'change-app-icon',
+      type: 'custom',
+      title: 'Change App Icon',
+      onPress: onChangeIconPress
+    },
+    {
+      key: 'clear-async-storage',
+      type: 'custom',
+      title: 'Clear async storage',
+      onPress: handleResetAsyncStorage
+    },
+
+  ]
+
+  const tabs = [
+    { key: 'toggle', title: 'Toggle', selected: activeTab === 'toggle' },
+    { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
+    { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
+  ]
+
+  const menuItems = {
+    toggle: toggleItems,
+    navigation: navigationItems,
+    custom: customItems
+  }
+
   return (
 
-    <ScrollView style={styles.Container} contentContainerStyle={styles.SubContainer}>
+    <ScrollView style={styles.Container} contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
 
-        <ClevertapNativeDisplay />
+      <ClevertapNativeDisplay />
 
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={openStorybook} >
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Storybooks</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleShowResourceUsageModal} >
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Resources Usage</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-          <Switch style={styles.MenuItemSwitch} value={showResourceUsageModal} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleDebugButton} >
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Debug Button</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-          <Switch style={styles.MenuItemSwitch} value={showDebugButton} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleLogsEnabled}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Enable App Logs</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={logsEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleNewBlocksEnabled}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>New Poker Animations</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={newBlocksEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressToggleTableAnimations}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Table Animations</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={tableAnimations} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressToggleMMKVStorage}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>MMKV Storage</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={mmkvEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleShowAllInTriangle}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Show All In Triangle on all seats</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={showAllInTriangle} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={toggleUAT}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Enable UAT</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={uatConfig.uatEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressToggleTabs}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Use Bottom Tabs</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={isBottom} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressMoM3}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>View M0-M3 Journey</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={isM0M3User} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleRewards}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Enable Rewards</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={rewardsConfig.rewardsEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleZoomGame}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Enable Flash</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={zoomGameConfig.zoomGameEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleAllinOrFoldGame}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Enable All-in/Fold</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={allinOrFoldGameConfig.allinOrFoldGameEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleTableLogsEnabled}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Enable Table Logs</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={tableLogsEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleBiometrics}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Enable Biometrics On Login</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={biometricsConfig.enabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Force Biometrics On Login</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={biometricsConfig.force} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleNetworkLogging}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Network Logging</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={networkLoggingEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={store.DebuggerStore.toggleStorybookEnabled}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Storybook</CustomText>
-          <Switch style={styles.MenuItemSwitch} value={storyBookEnabled} disabled={true} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={openFantasyGameView}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Open Fantasy Cricket</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={openPokerSchoolIntro}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Open Poker School Introduction</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={openChatBot}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Open Chat Bot</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={handleOpenNetworkLogs}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Show Network Logs</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={onChangeIconPress}>
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Change App Icon</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={handleResetAsyncStorage} >
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Clear async storage</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
-        <CustomTouchableOpacity style={styles.MenuItem} onPress={openTutorial} >
-          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-          <CustomText style={styles.MenuItemText}>Interactive Tutorial</CustomText>
-          <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-        </CustomTouchableOpacity>
-
+      <View style={styles.TabsContainer}>
+        {
+          tabs.map(tab => (
+            <CustomTouchableOpacity key={tab.key} style={tab.selected ? styles.SelectedTabContainer : styles.TabContainer} onPress={() => setActiveTab(tab.key)}>
+              <CustomText style={styles.MenuItemText}>{tab.title}</CustomText>
+            </CustomTouchableOpacity>
+          ))
+        }
+      </View>
+      {
+        menuItems[activeTab]?.map(menuItem => {
+          const isToggle = menuItem.type === 'toggle'
+          const isNavigation = menuItem.type === 'navigation'
+          return (
+            <CustomTouchableOpacity key={menuItem.key} style={styles.MenuItem} onPress={menuItem.onPress || isNavigation ? () => navigateTo(menuItem) : null} >
+              <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+              <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
+              {
+                isToggle
+                  ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+                  : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+              }
+            </CustomTouchableOpacity>
+          )
+        })
+      }
     </ScrollView>
   )
 })
