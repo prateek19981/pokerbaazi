@@ -215,7 +215,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
         centerComponent={<></>}
       />
-      <ScrollView contentContainerStyle={styles.FlatListContainer}>
+      <ScrollView contentContainerStyle={styles.FlatListContainer} showsVerticalScrollIndicator={false}>
         {
           moreConfig.map((optionsCategories) => {
             if (optionsCategories.key === 'profile-options') {

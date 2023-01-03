@@ -138,7 +138,7 @@ export const AppDebug = observer(() => {
 
   return (
 
-    <ScrollView style={styles.Container} contentContainerStyle={styles.SubContainer}>
+    <ScrollView style={styles.Container} contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
 
         <ClevertapNativeDisplay />
 

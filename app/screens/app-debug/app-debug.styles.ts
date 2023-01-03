@@ -6,7 +6,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    paddingHorizontal: 20
+    marginHorizontal: 20,
+    borderRadius: BORDER_RADIUS,
   },
 
   SubContainer: {
