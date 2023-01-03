@@ -1,30 +1,25 @@
 import React from 'react'
 import { View } from 'react-native'
-import Video from 'react-native-video'
 
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 
 import { styles } from './video-container.styles'
 import { colors, Icon } from '@theme'
 
 type VideoContainerProps = {
-    link: string
     title: string
     description: string
+    id: string
     onPress?: () => void
 }
 
 export const VideoContainer = (props: VideoContainerProps) => {
-  const { link, title, description, onPress } = props
+  const { title, description, id, onPress } = props
 
   return (
     <CustomTouchableOpacity style={styles.Container} onPress={onPress}>
       <View style={styles.ImageContainer}>
-        {/* <Video source={{ uri: link }}
-       paused={true}
-controls={false}
-/> */}
-        {/* <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'}/> */}
+        <CustomImage source={{ uri: `https://img.youtube.com/vi/${id}/default.jpg` }} style={styles.Thumbnail} resizeMode={'contain'}/>
         <Icon name='play' size={18} color={colors.palette.white} style={styles.PlayIcon} />
       </View>
       <View style={styles.DetailContainer}>

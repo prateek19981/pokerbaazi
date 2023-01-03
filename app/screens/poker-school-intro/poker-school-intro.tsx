@@ -22,6 +22,12 @@ export const PokerSchoolIntro = observer(() => {
 
   const [loading, setLoading] = useState(false)
 
+  const getVideoId = (link) => {
+    const regExp = /^.*(?:(?:youtu\.be\/|v\/|vi\/|u\/\w\/|embed\/|shorts\/)|(?:(?:watch)?\?v(?:i)?=|&v(?:i)?=))([^#&?]*).*/
+    const match = link.match(regExp)
+    return match ? match[1] : null
+  }
+
   const getAppConfigData = async () => {
     setLoading(true)
     await stores.AppConfigStore.fetAppRemotePokerSchoolConfig()
@@ -37,7 +43,7 @@ export const PokerSchoolIntro = observer(() => {
   }).current
 
   const onPress = (video) => {
-    navigation.navigate('PokerSchoolVideoPlayer', { id: video, goBackRoute: 'PokerSchoolIndividualCourse' })
+    navigation.navigate('VideoPlayer', { id: getVideoId(video?.link), goBackRoute: 'PokerSchoolIntro', title: video?.title, description: video?.description })
   }
 
   return (
@@ -49,34 +55,15 @@ export const PokerSchoolIntro = observer(() => {
         title={'Poker School'}
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
-      {/* <ScreenHeader title={'Poker School'} backgroundColor={colors.palette.white} /> */}
       {
         loading ? (
           <LoadProgress />
         ) : (
         <ScrollView style={styles.Container}>
-          {/* <View style={styles.VideoListContainer}>
-            {
-              sections?.map((section, index) =>
-                <Fragment key={`${section.description}-${index}`}>
-                  <CustomText style={styles.MainDescriptionText}>{section.description}</CustomText>
-                  {
-                    section.videoParams?.map(video => (
-                      <View key={`${video.link}-poker-school-videos-${video}`} style={styles.VideoContainer}>
-                        <VideoContainer link={video?.link} title={video?.title} description={video?.description} />
-                      </View>
-                    ))
-                  }
-                </Fragment>
-              )
-            }
-
-          </View> */}
           <View style={styles.VideoListContainer}>
           {
                 sections?.length
                   ? <View>
-                    {/* <CustomText style={styles.ChapterHeader}>{translate('pokerSchoolStatic.chapter').toUpperCase()}</CustomText> */}
                     <View style={styles.ChapterContainer}>
                       {
                         sections?.map((section, index) =>
@@ -84,20 +71,12 @@ export const PokerSchoolIntro = observer(() => {
                           {section.videoParams?.map((video, videoIndex) => {
                             return (
                             <VideoContainer
-                            link={video?.link}
+                            id={getVideoId(video?.link)}
                             title={video?.title}
                             description={video?.description}
-                            onPress={() => onPress(video?.link)}
+                            onPress={() => onPress(video)}
                             key={`${index}-${videoIndex}`}
                             />
-
-                            // <PokerSchoolCourseCard courseTitle={video?.title}
-                            //   onPress={() => onPress(chapter)}
-                            //   source={chapter.chapterThumbnail}
-                            //   videoCount={0}
-                            //   quizCount={0}
-                            //   key={index}
-                            // />
                             )
                           })}
                           </Fragment>
