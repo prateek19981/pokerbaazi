@@ -76,9 +76,11 @@ export const HomeCashGamesGroupsListModel = types
     },
     convertZoomList: function (list, originalListType) {
       const finalList = []
+      const activeMiniGameTypes = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerActiveMiniGameTypes : null
+      const coinTypeId = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
+
       list.forEach((item) => {
-        const coinTypeId = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
-        if (coinTypeId === item.coinTypeId) {
+        if (coinTypeId === item.coinTypeId && (!activeMiniGameTypes.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))) {
           const [address] = item.serverAddress.split(';')
           finalList.push({
             ...item,
@@ -125,13 +127,18 @@ export const HomeCashGamesGroupsListModel = types
   }))
   .actions((self) => ({
     fetchCashGameList: flow(function* (listType: GAME_LIST_TYPE) {
+      if (listType === GAME_LIST_TYPE.PRACTICE_GAME && !self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerEnabled) {
+        return []
+      }
+
       const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response && response.success) {
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
         const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
+        const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : null
         const finalList = []
         response.list.forEach((item) => {
-          if (item.coinType === coinTypeId) {
+          if (item.coinType === coinTypeId && (!activeMiniGameTypes.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
             const key = `${item.gameId}_${item.bigBlind}`
             finalList.push({
               ...item,
@@ -157,11 +164,19 @@ export const HomeCashGamesGroupsListModel = types
           } else if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
             lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
           } else if (listType === GAME_LIST_TYPE.PRACTICE_GAME) {
-            lobbyId.push(LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.RING_GAME)
+            if (!self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerEnabled) {
+              return []
+            } else if (self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerActiveGameTypes?.length) {
+              lobbyId.push(...self.rootStore.AppStaticConfigStore.practiceGamesConfig.newServerActiveGameTypes)
+            } else {
+              lobbyId.push(LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD)
+            }
           }
-          const response = yield Api.getLobbyList({ lobbyId })
-          self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
-          return self.convertZoomList(response?.msg?.list, listType)
+          if (lobbyId.length) {
+            const response = yield Api.getLobbyList({ lobbyId })
+            self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
+            return self.convertZoomList(response?.msg?.list, listType)
+          }
         } catch (e) {
           Sentry.log(`Error in fetching lobby list -${e}`)
         }
