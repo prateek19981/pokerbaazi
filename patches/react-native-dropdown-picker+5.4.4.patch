@@ -1,20 +1,20 @@
 diff --git a/node_modules/react-native-dropdown-picker/index.d.ts b/node_modules/react-native-dropdown-picker/index.d.ts
-index 9beba11..037a1ca 100644
+index bb084f1..ab44886 100644
 --- a/node_modules/react-native-dropdown-picker/index.d.ts
 +++ b/node_modules/react-native-dropdown-picker/index.d.ts
-@@ -268,6 +268,7 @@ declare module 'react-native-dropdown-picker' {
+@@ -272,6 +272,7 @@ declare module 'react-native-dropdown-picker' {
      closeOnBackPressed?: boolean;
      hideSelectedItemIcon?: boolean;
      extendableBadgeContainer?: boolean;
 +    ScrollComponent?: any;
    }
-
+ 
    interface DropDownPickerSingleProps<T> {
 diff --git a/node_modules/react-native-dropdown-picker/src/components/Picker.js b/node_modules/react-native-dropdown-picker/src/components/Picker.js
-index 0b06940..c7fcfaf 100644
+index c769683..87458d3 100644
 --- a/node_modules/react-native-dropdown-picker/src/components/Picker.js
 +++ b/node_modules/react-native-dropdown-picker/src/components/Picker.js
-@@ -160,8 +160,10 @@ function Picker({
+@@ -162,8 +162,10 @@ function Picker({
      testID,
      closeOnBackPressed = false,
      extendableBadgeContainer = false,
@@ -26,7 +26,7 @@ index 0b06940..c7fcfaf 100644
      const [necessaryItems, setNecessaryItems] = useState([]);
      const [searchText, setSearchText] = useState('');
      const [pickerHeight, setPickerHeight] = useState(0);
-@@ -1698,22 +1700,26 @@ function Picker({
+@@ -1706,22 +1708,26 @@ function Picker({
       * The dropdown flatlist component.
       * @returns {JSX.Element}
       */
@@ -68,7 +68,7 @@ index 0b06940..c7fcfaf 100644
          _items,
          _value,
          __renderListItem,
-@@ -1729,8 +1735,9 @@ function Picker({
+@@ -1737,8 +1743,9 @@ function Picker({
       * @returns {JSX.Element}
       */
      const DropDownScrollViewComponent = useMemo(() => {
@@ -76,10 +76,10 @@ index 0b06940..c7fcfaf 100644
          return (
 -            <ScrollView ref={scrollViewRef} nestedScrollEnabled={true} stickyHeaderIndices={stickyHeaderIndices} {...scrollViewProps}>
 +            <FinalScrollView ref={scrollViewRef} nestedScrollEnabled={true} stickyHeaderIndices={stickyHeaderIndices} {...scrollViewProps}>
-                 {_items.map((item, index) => {
+                 {_items.map((item, index) => { 
                      return (
                          <Fragment key={item[_itemKey]}>
-@@ -1740,7 +1747,7 @@ function Picker({
+@@ -1748,7 +1755,7 @@ function Picker({
                      );
                  })}
                  {_items.length === 0 && _ListEmptyComponent()}
@@ -87,4 +87,4 @@ index 0b06940..c7fcfaf 100644
 +            </FinalScrollView>
          );
      }, [__renderListItem, _itemKey, scrollViewProps, _ListEmptyComponent]);
-
+ 
