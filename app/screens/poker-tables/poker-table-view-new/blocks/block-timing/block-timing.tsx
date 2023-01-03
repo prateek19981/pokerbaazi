@@ -1,5 +1,5 @@
 import React, { ComponentClass, ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
-import Animated, { Easing, runOnJS, runOnUI, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'

@@ -1,6 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { Platform, TextInput, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps, interpolate, Extrapolate } from 'react-native-reanimated'
+import { TextInput } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { Device } from '@utils'
 import { styles } from './block-chat-bubble.styles'
@@ -27,7 +27,7 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
 
   const visibility = useSharedValue(visible ? 1 : 0)
 
-  const messageValue = useSharedValue<string>(null)
+  const messageRef = useRef(null)
   const positionX = useSharedValue(0)
   const positionY = useSharedValue(0)
   const tableWidth = (Device.tableWidth / 2) * Device.tableScale
@@ -49,12 +49,6 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
     }
   })
 
-  const messageProps = useAnimatedProps(() => {
-    return {
-      text: `${messageValue.value}`
-    } as any
-  }, [])
-
   useImperativeHandle(ref, () => ({
 
     show: async (animate: boolean, message: string) => {
@@ -69,7 +63,7 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
       if (message.length > MAX_MESSAGE_LENGTH) {
         message = message.substring(0, MAX_MESSAGE_LENGTH - 3).replace(/\s*$/, '') + '...'
       }
-      messageValue.value = message
+      messageRef?.current?.setNativeProps({ text: `${message}` })
 
       const x = coords.translateX - interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [-28 * Device.tableScale, -28 * Device.tableScale, 40 * Device.tableScale])
       const y = coords.translateY - (60 * Device.tableScale)
@@ -98,7 +92,7 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
   return (
     <AnimatedTextInput
       style={[containerStyle, styles.Message]}
-      animatedProps={messageProps}
+      ref={messageRef}
       pointerEvents={'none'}
       editable={false}
       multiline={true}

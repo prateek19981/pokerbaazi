@@ -4,7 +4,7 @@ import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { animateTiming } from '../common/common'
 import { styles, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-user-chips.style'
-import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, useAnimatedProps, useSharedValue, interpolate } from 'react-native-reanimated'
+import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
 import { Device, images } from '@utils'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { getPointCoordinates } from '../../import/use-game-points-native'
@@ -32,7 +32,8 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
 
   const chipImageSource = images['image_chip_default']
 
-  const amountValue = useSharedValue<number>(null)
+  const amountValue = useRef<number>(null)
+  const amountRef = useRef(null)
   const betProgress = useSharedValue<number>(0) // 0-1 -BET, 1-2 BUMP
 
   const containerStyle = useAnimatedStyle(() => {
@@ -105,20 +106,15 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     }
   })
 
-  const amountProps = useAnimatedProps(() => {
-    return {
-      text: `${amountValue.value}`
-    } as any
-  }, [])
-
   useImperativeHandle(ref, () => ({
     betProgress,
 
-    getAmount: () => amountValue.value,
+    getAmount: () => amountValue.current,
 
     setAmount: (amount: number) => {
-      if (amountValue.value !== amount) {
-        amountValue.value = amount
+      if (amountValue.current !== amount) {
+        amountValue.current = amount
+        amountRef?.current?.setNativeProps({ text: `${amount}` })
       }
     },
 
@@ -127,7 +123,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   return (
     <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
       <ReanimatedFastImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
-      <AnimatedTextInput pointerEvents={'none'} animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
+      <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
     </AnimatedPress>
   )
 })

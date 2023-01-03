@@ -1,6 +1,6 @@
 import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref, useCallback } from 'react'
 import { TextInput, Pressable } from 'react-native'
-import Animated, { SharedValue, useSharedValue, useAnimatedStyle, useAnimatedProps, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
+import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
@@ -42,8 +42,9 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
 
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
   const positionX = useSharedValue(0)
-  const percentageValue = useSharedValue('0')
+
   const percentageColor = useSharedValue<string>(colors.palette.red121)
+  const percentageRef = useRef(null)
 
   const percentageStyle = useAnimatedStyle(() => {
     return Device.isIOS ? {
@@ -56,12 +57,6 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       backgroundColor: percentageColor.value,
     }
   })
-
-  const percentageProps = useAnimatedProps(() => {
-    return {
-      text: `${percentageValue.value}`
-    } as any
-  }, [])
 
   useImperativeHandle(ref, () => ({
     reset: async (animate = true) => {
@@ -81,7 +76,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
         ? (numberOfCards * DEAL_CARD_OFFSET_HORIZONTAL) + (PERCENTAGE_WIDTH / 2)
         : (PERCENTAGE_WIDTH * -1) + (2.5 * Device.tableScale)) + (2.5 * Device.tableScale * (isUserCurrent ? 1 : 0))
 
-      percentageValue.value = text
+      percentageRef?.current?.setNativeProps({ text: `${text}` })
       percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121
 
       if (visibilityProgress.value === 1) return
@@ -99,7 +94,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       editable={false}
       underlineColorAndroid={null}
       key={'player-percentage'}
-      animatedProps={percentageProps}
+      ref={percentageRef}
       style={[styles.Percentage, percentageStyle]}
       pointerEvents={'none'}
     />

@@ -1,6 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { Platform, TextInput, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps, interpolate, Easing } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
@@ -36,9 +36,9 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
   const gameInfoProgress = useSharedValue(0)
   const timerInfoProgress = useSharedValue(0)
-  const gameNameValue = useSharedValue<string>(null)
-  const gameInfoValue = useSharedValue<string>(null)
-  const timerInfoValue = useSharedValue<string>(null)
+  const gameNameRef = useRef(null)
+  const gameInfoRef = useRef(null)
+  const timerInfoRef = useRef(null)
   const rotateBackground = useSharedValue(0)
 
   const yourSeatImageRef = useRef(null)
@@ -63,24 +63,6 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   const timerInfoStyle = useAnimatedStyle(() => {
     return { opacity: timerInfoProgress.value }
   })
-
-  const gameNameProps = useAnimatedProps(() => {
-    return {
-      text: `${gameNameValue.value}`
-    } as any
-  }, [])
-
-  const gameInfoProps = useAnimatedProps(() => {
-    return {
-      text: `${gameInfoValue.value}`
-    } as any
-  }, [])
-
-  const timerInfoProps = useAnimatedProps(() => {
-    return {
-      text: `${timerInfoValue.value}`
-    } as any
-  }, [])
 
   const toggleYourSeatImage = useRef((params) => {
     yourSeatImageRef?.current?.setNativeProps({ display: params.show ? 'flex' : 'none' })
@@ -115,16 +97,16 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       const bigBlind = convertNumberToCommasKLC(gameBigBlind, false, false, false, false)
 
       if (isTourney) {
-        gameNameValue.value = `${gameName}`
-        gameInfoValue.value = `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}`
 
+        gameNameRef?.current?.setNativeProps({ text: `${gameName}` })
+        gameInfoRef?.current?.setNativeProps({ text: `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}` })
         if (gameInfoProgress.value === 0) {
           promises.push(
             animateTiming(gameInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }),
           )
         }
         if (timerTournament) {
-          timerInfoValue.value = `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}`
+          timerInfoRef?.current?.setNativeProps({ text: `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}` })
           if (gameInfoProgress.value === 0) {
             promises.push(
               animateTiming(timerInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }),
@@ -132,8 +114,8 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
           }
         }
       } else {
-        gameNameValue.value = `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}`
-
+        const text = `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}`
+        gameNameRef?.current?.setNativeProps({ text: `${text}` })
         if (timerInfoProgress.value === 1) {
           promises.push(
             animateTiming(timerInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }),
@@ -188,20 +170,20 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       ) : (
         <>
           <AnimatedTextInput
-            animatedProps={gameNameProps}
+            ref={gameNameRef}
             editable={false}
             underlineColorAndroid={colors.palette.transparent}
             style={styles.TableName}
           />
           <AnimatedTextInput
-            animatedProps={gameInfoProps}
+            ref={gameInfoRef}
             editable={false}
             underlineColorAndroid={colors.palette.transparent}
             style={[styles.TableName, gameInfoStyle]}
           />
           <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
           <AnimatedTextInput
-            animatedProps={timerInfoProps}
+            ref={timerInfoRef}
             editable={false}
             underlineColorAndroid={colors.palette.transparent}
             style={[styles.TableName, timerInfoStyle]}

@@ -1,6 +1,6 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, useAnimatedProps, runOnJS } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
 import { ReanimatedFastImage } from '../../../../../../components/custom-fast-image'
 import { styles, PLAYER_WIDTH } from './status-labels.styles'
 import { images } from '@utils'

@@ -1,6 +1,6 @@
-import React, { forwardRef, Ref, useImperativeHandle } from 'react'
+import React, { forwardRef, Ref, useRef, useImperativeHandle } from 'react'
 import { TextInput } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { images } from '@utils'
 import { CustomFastImage } from '../../../../../../components/custom-fast-image'
 import { styles } from './bounty-chips.styles'
@@ -25,7 +25,8 @@ export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef
 
   const visibility = useSharedValue(visible ? 1 : 0)
 
-  const amountValue = useSharedValue<number>(null)
+  const amountValue = useRef<number>(null)
+  const amountRef = useRef(null)
 
   const containerStyle = useAnimatedStyle(() => {
     return {
@@ -33,17 +34,12 @@ export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef
     }
   })
 
-  const amountProps = useAnimatedProps(() => {
-    return {
-      text: `${amountValue.value}`
-    } as any
-  }, [])
-
   useImperativeHandle(ref, () => ({
 
     show: async (animate: boolean, amount: number) => {
-      if (amountValue.value !== amount) {
-        amountValue.value = amount
+      if (amountValue.current !== amount) {
+        amountValue.current = amount
+        amountRef?.current?.setNativeProps({ text: `${amount}` })
       }
       await animateTiming(visibility, 1, animate && { duration: DURATION.BOUNTY_CHIP_SHOW })
     },
@@ -57,7 +53,7 @@ export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef
   return (
     <Animated.View style={[styles.Container, containerStyle]} >
       <CustomFastImage source={images['image_bounty_chip']} style={styles.Image} />
-      <AnimatedTextInput animatedProps={amountProps} style={styles.Text} editable={false} underlineColorAndroid={null} />
+      <AnimatedTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
     </Animated.View>
   )
 })
