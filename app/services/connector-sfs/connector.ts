@@ -163,6 +163,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     }
   }
 
+  public byteArrToString(array) {
+    return array.map(byte => String.fromCharCode(byte)).join("")
+  }
+
   sendExtensionRequest(requestId, requestData?, room?) {
     try {
       if (this.sfs) {
@@ -439,7 +443,10 @@ export class RoomHandler extends SfSBaseConnector {
       return
     }
     try {
-      const parsedResult = evtParams.cmd === CONSTANTS.GAME_HAND_HISTORY ? JSON.parse(String.fromCharCode(...evtParams.params.getByteArray('data'))) : JSON.parse(evtParams.params.getUtfString('data')) || {}
+      const parsedResult =
+        evtParams.cmd === CONSTANTS.GAME_HAND_HISTORY
+          ? JSON.parse(this.byteArrToString([...evtParams.params.getByteArray('data')]))
+          : JSON.parse(evtParams.params.getUtfString('data')) || {}
       if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
         this.tableInitialized = false
       } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
