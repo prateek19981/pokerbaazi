@@ -1,4 +1,4 @@
-import { Alert, ScrollView, View } from "react-native"
+import { Alert, ScrollView, View } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
@@ -25,9 +25,11 @@ export const AppDebug = observer(() => {
   const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
   const [activeTab, setActiveTab] = useState('toggle')
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } =
+    store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } =
+    store.DebuggerStore
 
   const navigateTo = useRef((item) => {
     deeplinkNavigate(navigation, item, store)
@@ -39,9 +41,7 @@ export const AppDebug = observer(() => {
   }).current
 
   const onPressMoM3 = useRef(() => {
-    store?.AppStateStore?.isM0M3User
-      ? store?.AppStateStore?.setAppSessionCount(1000)
-      : store?.AppStateStore?.setAppSessionCount(0)
+    store?.AppStateStore?.isM0M3User ? store?.AppStateStore?.setAppSessionCount(1000) : store?.AppStateStore?.setAppSessionCount(0)
     store?.AppStaticConfigStore?.fetchAppStaticConfig('')
   }).current
 
@@ -98,20 +98,15 @@ export const AppDebug = observer(() => {
         disableAnimation: true,
       })
       navigation.dispatch(StackActions.popToTop())
-
     } else {
-      Alert.alert(
-        translate(`tutorial.alreadyJoined`),
-        translate(`tutorial.alreadyActiveTable`),
-        [
-          { text: translate(`commonMessages.continue`), onPress: () => { } }
-        ]
-      )
+      Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+        { text: translate(`commonMessages.continue`), onPress: () => {} },
+      ])
     }
   }).current
 
   const onChangeIconPress = async () => {
-    const res: {[key: string]: any} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
+    const res: { [key: string]: any } | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
     if (res?.error && !res?.data) {
       return store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
     }
@@ -124,127 +119,127 @@ export const AppDebug = observer(() => {
       type: 'toggle',
       title: 'Storybooks',
       onPress: store.DebuggerStore.toggleStorybookEnabled,
-      value: storyBookEnabled
+      value: storyBookEnabled,
     },
     {
       key: 'resource-usage',
       type: 'toggle',
       title: 'Resource Usage',
       onPress: store.DebuggerStore.toggleShowResourceUsageModal,
-      value: showResourceUsageModal
+      value: showResourceUsageModal,
     },
     {
       key: 'debug-button',
       type: 'toggle',
       title: 'Debug Button',
       onPress: store.DebuggerStore.toggleDebugButton,
-      value: showDebugButton
+      value: showDebugButton,
     },
     {
       key: 'app-logs',
       type: 'toggle',
       title: 'App Logs',
       onPress: store.DebuggerStore.toggleLogsEnabled,
-      value: logsEnabled
+      value: logsEnabled,
     },
     {
       key: 'table-logs',
       type: 'toggle',
       title: 'Table Logs',
       onPress: store.DebuggerStore.toggleTableLogsEnabled,
-      value: tableLogsEnabled
+      value: tableLogsEnabled,
     },
     {
       key: 'network-logs',
       type: 'toggle',
       title: 'Network Logs',
       onPress: store.DebuggerStore.toggleNetworkLogging,
-      value: networkLoggingEnabled
+      value: networkLoggingEnabled,
     },
     {
       key: 'new-poker-animations',
       type: 'toggle',
       title: 'New Poker Animations',
       onPress: store.AppStaticConfigStore.toggleNewBlocksEnabled,
-      value: newBlocksEnabled
+      value: newBlocksEnabled,
     },
     {
       key: 'table-animations',
       type: 'toggle',
       title: 'Table Animations',
       onPress: store.AppStateStore.toggleTableAnimations,
-      value: tableAnimations
+      value: tableAnimations,
     },
     {
       key: 'show-all-in-triangle',
       type: 'toggle',
       title: 'Show All In Triangle on all seats',
       onPress: store.AppStaticConfigStore.toggleShowAllInTriangle,
-      value: showAllInTriangle
+      value: showAllInTriangle,
     },
     {
       key: 'enable-uat',
       type: 'toggle',
       title: 'Enable UAT',
       onPress: toggleUAT,
-      value: uatConfig.uatEnabled
+      value: uatConfig.uatEnabled,
     },
     {
       key: 'mmkv-storage',
       type: 'toggle',
       title: 'MMKV Storage',
       onPress: onPressToggleMMKVStorage,
-      value: mmkvEnabled
+      value: mmkvEnabled,
     },
     {
       key: 'use-bottom-tabs',
       type: 'toggle',
       title: 'Use Bottom Tabs',
       onPress: onPressToggleTabs,
-      value: isBottom
+      value: isBottom,
     },
     {
       key: 'm0-m3-journey',
       type: 'toggle',
       title: 'View M0-M3 Journey',
       onPress: onPressMoM3,
-      value: isM0M3User
+      value: isM0M3User,
     },
     {
       key: 'all-in-or-fold',
       type: 'toggle',
       title: 'All-In or Fold',
       onPress: store.AppStaticConfigStore.toggleAllinOrFoldGame,
-      value: allinOrFoldGameConfig.allinOrFoldGameEnabled
+      value: allinOrFoldGameConfig.allinOrFoldGameEnabled,
     },
     {
       key: 'flash',
       type: 'toggle',
       title: 'Flash',
       onPress: store.AppStaticConfigStore.toggleZoomGame,
-      value: zoomGameConfig.zoomGameEnabled
+      value: zoomGameConfig.zoomGameEnabled,
     },
     {
       key: 'rewards',
       type: 'toggle',
       title: 'Rewards',
       onPress: store.AppStaticConfigStore.toggleRewards,
-      value: rewardsConfig.rewardsEnabled
+      value: rewardsConfig.rewardsEnabled,
     },
     {
       key: 'enable-biometrics-on-login',
       type: 'toggle',
       title: 'Enable Biometrics On Login',
       onPress: store.AppStaticConfigStore.toggleBiometrics,
-      value: biometricsConfig.enabled
+      value: biometricsConfig.enabled,
     },
     {
       key: 'force-biometrics-on-login',
       type: 'toggle',
       title: 'Force Biometrics On Login',
       onPress: store.AppStaticConfigStore.toggleForceBiometrics,
-      value: biometricsConfig.force
-    }
+      value: biometricsConfig.force,
+    },
   ]
 
   const navigationItems = [
@@ -253,28 +248,28 @@ export const AppDebug = observer(() => {
       type: 'navigation',
       title: 'Storybooks',
       redirectionType: 'SCREEN',
-      redirectionParams: { redirectionUrl: 'Storybook' }
+      redirectionParams: { redirectionUrl: 'Storybook' },
     },
     {
       key: 'fantasy-cricket',
       type: 'navigation',
       title: 'Fantasy Cricket',
       redirectionType: 'SCREEN',
-      redirectionParams: { redirectionUrl: 'FantasyGameView' }
+      redirectionParams: { redirectionUrl: 'FantasyGameView' },
     },
     {
       key: 'poker-school-introduction',
       type: 'navigation',
       title: 'Poker School Introduction',
       redirectionType: 'SCREEN',
-      redirectionParams: { redirectionUrl: 'PokerSchoolIntro' }
+      redirectionParams: { redirectionUrl: 'PokerSchoolIntro' },
     },
     {
       key: 'chat-bot',
       type: 'navigation',
       title: 'Chat Bot',
       redirectionType: 'CHAT_BOT',
-      redirectionParams: { redirectionUrl: 'CHAT_BOT' }
+      redirectionParams: { redirectionUrl: 'CHAT_BOT' },
     },
     {
       key: 'network-logs',
@@ -293,7 +288,7 @@ export const AppDebug = observer(() => {
       type: 'navigation',
       title: 'Dial Pad',
       redirectionType: 'DIAL_NUMBER',
-      redirectionParams: { redirectionUrl: '+919876543210' }
+      redirectionParams: { redirectionUrl: '+919876543210' },
     },
   ]
 
@@ -302,15 +297,14 @@ export const AppDebug = observer(() => {
       key: 'change-app-icon',
       type: 'custom',
       title: 'Change App Icon',
-      onPress: onChangeIconPress
+      onPress: onChangeIconPress,
     },
     {
       key: 'clear-async-storage',
       type: 'custom',
       title: 'Clear async storage',
-      onPress: handleResetAsyncStorage
+      onPress: handleResetAsyncStorage,
     },
-
   ]
 
   const tabs = [
@@ -322,41 +316,43 @@ export const AppDebug = observer(() => {
   const menuItems = {
     toggle: toggleItems,
     navigation: navigationItems,
-    custom: customItems
+    custom: customItems,
   }
 
   return (
-
     <ScrollView style={styles.Container} contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
-
       <ClevertapNativeDisplay />
 
       <View style={styles.TabsContainer}>
-        {
-          tabs.map(tab => (
-            <CustomTouchableOpacity key={tab.key} style={tab.selected ? styles.SelectedTabContainer : styles.TabContainer} onPress={() => setActiveTab(tab.key)}>
-              <CustomText style={styles.MenuItemText}>{tab.title}</CustomText>
-            </CustomTouchableOpacity>
-          ))
-        }
+        {tabs.map((tab) => (
+          <CustomTouchableOpacity
+            key={tab.key}
+            style={tab.selected ? styles.SelectedTabContainer : styles.TabContainer}
+            onPress={() => setActiveTab(tab.key)}
+          >
+            <CustomText style={styles.MenuItemText}>{tab.title}</CustomText>
+          </CustomTouchableOpacity>
+        ))}
       </View>
-      {
-        menuItems[activeTab]?.map(menuItem => {
-          const isToggle = menuItem.type === 'toggle'
-          const isNavigation = menuItem.type === 'navigation'
-          return (
-            <CustomTouchableOpacity key={menuItem.key} style={styles.MenuItem} onPress={menuItem.onPress || isNavigation ? () => navigateTo(menuItem) : null} >
-              <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-              <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
-              {
-                isToggle
-                  ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                  : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-              }
-            </CustomTouchableOpacity>
-          )
-        })
-      }
+      {menuItems[activeTab]?.map((menuItem) => {
+        const isToggle = menuItem.type === 'toggle'
+        const isNavigation = menuItem.type === 'navigation'
+        return (
+          <CustomTouchableOpacity
+            key={menuItem.key}
+            style={styles.MenuItem}
+            onPress={menuItem.onPress || isNavigation ? () => navigateTo(menuItem) : null}
+          >
+            <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
+            {isToggle ? (
+              <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+            ) : (
+              <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+            )}
+          </CustomTouchableOpacity>
+        )
+      })}
     </ScrollView>
   )
 })

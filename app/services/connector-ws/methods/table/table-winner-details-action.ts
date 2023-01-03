@@ -182,8 +182,9 @@ function getWinTypeInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { winTypeInfo: [], timestamp: 0 }
   const userInfo: { userId: number, profit: number, tableIndex: string|number, winType: string, winTypeRIT: string }[] = source.otherDetails || { }
+  const winningUserIds = _.uniq(source.userId ? this.parseString(source.userId)?.split('|') : [])
   for (const user in userInfo) {
-    if (userInfo[user].winType) {
+    if (userInfo[user].winType && winningUserIds.includes(userInfo[user].userId.toString())) {
       result.winTypeInfo.push({
         userId: this.parseInt(userInfo[user].userId),
         seatId: this.parseInt(userInfo[user].tableIndex),
