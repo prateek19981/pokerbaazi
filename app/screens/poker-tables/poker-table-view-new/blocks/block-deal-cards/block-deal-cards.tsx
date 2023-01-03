@@ -180,9 +180,12 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
     const open = seatOpen.value
     const move = interpolate(dealing.value, [from, to > 1 ? 1 : to], [offsetMove, 1], Extrapolate.CLAMP)
-    const scale = interpolate(open, [0, 0.5, 1], [DEAL_CARD_SCALE, 0, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+
+    const scale = interpolate(open, [0, 1], [DEAL_CARD_SCALE, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+
     const rotate = (open <= 0.5 ? dealAngle : 0)
-    const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
+    // const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
+    const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
     const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
     const angleOffset = (CARD_HEIGHT / 2) * scale
     // const badgeY = 25 - (CARD_HEIGHT * scale) / 2
@@ -334,7 +337,9 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   const seatValues = points.seats.map((point) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const open = useSharedValue(0)
+    const openProgress = useSharedValue(0)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const openBool = useSharedValue(0)
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const visible = useSharedValue(0)
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -354,38 +359,44 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         point.points.spreadingTimeline,
       )
 
+      const openToggle = interpolate(openProgress.value, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
+
       const offsetPointCards = interpolate(
-        open.value,
-        [0, 0.5, 0.6],
+        openBool.value,
+        [0, 1],
         [
-          DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
           DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
           interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
         ], Extrapolate.CLAMP
       )
 
-      const scale = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
-      const translateX = offsetPointCards + (open.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
+      const opacity = visible.value * openToggle
+
+      const scaleBump = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
+
+      const scaleOpenAndBump = scaleBump * openToggle
+
+      const translateX = offsetPointCards + (openProgress.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
 
       return Device.isIOS ? {
-        opacity: visible.value,
+        opacity,
         transform: [
           { translateY: coords.translateY },
           { translateX: coords.translateX },
-          { translateX: translateX * scale },
-          { scale }
+          { translateX: translateX * scaleBump },
+          { scale: scaleOpenAndBump }
         ]
       } : {
-        opacity: visible.value,
+        opacity,
         translateY: coords.translateY,
-        translateX: coords.translateX + translateX * scale,
-        scaleX: scale,
-        scaleY: scale,
+        translateX: coords.translateX + translateX * scaleBump,
+        scaleX: scaleOpenAndBump,
+        scaleY: scaleOpenAndBump,
       }
 
     })
 
-    return { open, visible, blackout, isUserCurrent, scaleProgress, style }
+    return { openProgress, openBool, visible, blackout, isUserCurrent, scaleProgress, style }
   })
 
   const isLock = useRef<boolean>(false)
@@ -408,7 +419,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       dealing.value = 0
       seatValues.forEach((seat) => {
-        seat.open.value = 0
+        seat.openBool.value = 0
+        seat.openProgress.value = 0
         seat.visible.value = 0
         seat.blackout.value = 0
         seat.isUserCurrent.value = 0
@@ -468,45 +480,50 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
         if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) seat.isUserCurrent.value = 1
 
-        if (seat.open.value) {
-          if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
-            seat.open.value = 0.2
-            showCardDetailsValue.current = true
-            await animateTiming(seat.open, 1, { duration })
-          }
-          return
+        if (seat.openProgress.value) return
+        // if (seat.openProgress.value) {
+        //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
+        //     seat.openProgress.value = 0.2
+        //     showCardDetailsValue.current = true
+        //     await animateTiming(seat.openProgress, 1, { duration })
+        //   }
+        //   return
+        // }
+
+        const update = () => {
+          seat.openBool.value = 1
+          info.cards.forEach((card, index) => {
+            const cardId = info.seatId + index * points.numberOfSeats
+            const cardRef = cardRefs.current[cardId]
+            const point = points.seats[info.seatId]
+
+            const coords = getPointCoordinates(
+              point.params.value,
+              points.seatShiftActual,
+              points.seatShiftTarget,
+              points.seatShiftTimeline,
+              points.spreadingTimeline,
+            )
+            cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
+            cardRef.setCard(card)
+            if (card && card !== 'CB') {
+              cardRef.setDeck(frontDeckType)
+            }
+          })
         }
-
-        const update = () => info.cards.forEach((card, index) => {
-          const cardId = info.seatId + index * points.numberOfSeats
-          const cardRef = cardRefs.current[cardId]
-          const point = points.seats[info.seatId]
-
-          const coords = getPointCoordinates(
-            point.params.value,
-            points.seatShiftActual,
-            points.seatShiftTarget,
-            points.seatShiftTimeline,
-            points.spreadingTimeline,
-          )
-          cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
-          cardRef.setCard(card)
-          if (card && card !== 'CB') {
-            cardRef.setDeck(frontDeckType)
-          }
-        })
 
         seat.visible.value = 1
 
         if (animate) {
-          await animateTiming(seat.open, 0.2, { duration }, update)
-          await animateTiming(seat.open, 1, { duration })
+          await animateTiming(seat.openProgress, 0.5, { duration }, update)
+          await animateTiming(seat.openProgress, 1, { duration })
           return null
         }
 
         update()
 
-        seat.open.value = 1
+        seat.openProgress.value = 1
+        seat.openBool.value = 1
       }))
 
       onFinished && onFinished()
@@ -540,7 +557,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       if (!seat) return
 
       const end = () => {
-        seat.open.value = 0
+        seat.openBool.value = 0
+        seat.openProgress.value = 0
         seat.visible.value = 0
         seat.blackout.value = 0
         seat.isUserCurrent.value = 0
@@ -564,7 +582,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       await Promise.all(
         seatValues.map(async (seat) => {
           const end = (finished: boolean) => {
-            seat.open.value = 0
+            seat.openBool.value = 0
+            seat.openProgress.value = 0
             seat.visible.value = 0
             seat.blackout.value = 0
             seat.isUserCurrent.value = 0
@@ -626,7 +645,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     showPercentage: async (animate: boolean, seatId, text, maxWinPercent) => {
       const percentage = handStrengthRefs.current[seatId]
       const seat = seatValues[seatId]
-      if (!seat || !percentage || seat.open.value === 0) return
+      if (!seat || !percentage || seat.openBool.value === 0) return
 
       await percentage.show(text, !!seat.isUserCurrent.value, maxWinPercent, animate)
     },
@@ -670,7 +689,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           numberOfCards={points.numberOfCards}
           numberOfSeats={points.numberOfSeats}
           dealing={dealing}
-          seatOpen={seat.open}
+          seatOpen={seat.openBool}
           showBezel={table?.isTutorial}
           seatBlackout={seat.blackout}
           isUserCurrent={seat.isUserCurrent}
