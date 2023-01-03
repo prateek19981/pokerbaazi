@@ -27,7 +27,7 @@ export const sounds = {
   buttonPressAof: { file: require('./sounds/aof-button-press.mp3'), title: 'AOF Button Press', icon: '', count: 1 },
   generic: { file: require('./sounds/generic.mp3'), title: 'Generic Default', icon: '', count: 1 },
   goat: { file: require('./sounds/goat.wav'), title: 'GOAT', icon: '', count: 1 },
-  specialThemeAnthem: { file: require('./sounds/goat-theme.mp3'), title: 'GOAT', icon: 'image_nps_music_icon', count: 1 },
+  specialThemeAnthem: { file: require('./sounds/poker-shuffle.mp3'), title: 'GOAT', icon: 'image_nps_music_icon', count: 1 },
 }
 
 export const tutorialSounds = {
@@ -91,7 +91,10 @@ class Sound {
     return this.icon
   }
 
-  play(onEnd) {
+  play(onEnd, soundCategory = "") {
+    if (soundCategory) {
+      this.adapters[0].setCategory(soundCategory as any)
+    }
     this.adapters[0].play(onEnd)
     return this.adapters[0]
   }

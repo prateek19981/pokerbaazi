@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.565+staging-prod.hard",
+  "version": "2.2.571+staging-prod.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.17",
   "scripts": {
@@ -56,7 +56,6 @@
     "@react-navigation/material-top-tabs": "6.5.1",
     "@react-navigation/native": "6.1.1",
     "@react-navigation/native-stack": "6.9.6",
-    "@react-navigation/stack": "6.3.9",
     "@sentry/react-native": "5.0.0-alpha.10",
     "@shopify/flash-list": "1.4.0",
     "@sparkfabrik/react-native-idfa-aaid": "0.8.5",
@@ -109,7 +108,7 @@
     "react-native-modal-datetime-picker": "14.0.0",
     "react-native-network-logger": "1.13.0",
     "react-native-otp-verify": "1.1.4",
-    "react-native-pager-view": "6.1.2",
+    "react-native-pager-view": "5.1.10",
     "react-native-performance-stats": "0.2.3",
     "react-native-permissions": "3.6.1",
     "react-native-progress": "5.0.0",

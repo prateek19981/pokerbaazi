@@ -43,6 +43,7 @@ const storesToBackup = [
   'UserStore',
   'BiometricsStore',
   'AppStateStore',
+  'PokerShuffledStore'
 ]
 
 if (!Device.isRelease) {

@@ -432,7 +432,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     return null
   }
 
-  console.log('TABS RE-RENDERED')
+  // console.log('TABS RE-RENDERED')
   return (
     <View style={styles.TableTabs}>
         {tabsInfo.map((tabInfo, index) => (

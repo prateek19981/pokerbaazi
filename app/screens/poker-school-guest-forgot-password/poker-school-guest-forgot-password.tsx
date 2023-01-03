@@ -1,9 +1,17 @@
 import React, { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, ScreenHeader, Button, CustomTouchableOpacity, CustomImageBackground, CustomText } from '@components'
-import { Device, images, validate } from '@utils'
+import {
+  BetterInput,
+  Button,
+  CustomImageBackground,
+  CustomKeyboardAvoidingView,
+  CustomText,
+  CustomTouchableOpacity,
+  ScreenHeader,
+} from '@components'
+import { images, validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
@@ -59,7 +67,7 @@ export const PokerSchoolGuestForgotPassword: React.FunctionComponent<GuestForgot
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
       <ScreenHeader title={'Enter Email or Username'} containerStyle={styles.ScreenHeaderContainer} />
-      <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
+      <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.CardWrapper}>
             <View style={styles.InputWrapper}>
@@ -100,7 +108,7 @@ export const PokerSchoolGuestForgotPassword: React.FunctionComponent<GuestForgot
             </CustomTouchableOpacity>
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </CustomImageBackground>
   )
 })

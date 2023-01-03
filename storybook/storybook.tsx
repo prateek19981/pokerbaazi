@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react'
 import { StatusBar, StyleSheet } from 'react-native'
-import { createStackNavigator } from '@react-navigation/stack'
 import { useNavigation } from '@react-navigation/native'
+import { createNativeStackNavigator } from "@react-navigation/native-stack"
 
 import { IconHeader } from '@components'
 import { colors } from '@theme'
@@ -9,7 +9,7 @@ import { colors } from '@theme'
 import { Welcome } from './views'
 import { Stories } from './storybook-registry'
 
-const Stack = createStackNavigator()
+const Stack = createNativeStackNavigator()
 
 const styles = StyleSheet.create({
   HeaderLeft: {
@@ -30,7 +30,7 @@ export const Storybook: FunctionComponent = () => {
 
   const headerLeft = () => (
     <IconHeader
-      onPress={() => navigation.goBack()}
+      onPress={navigation.goBack}
       icon='header-back'
       size={41}
       color={colors.palette.white}

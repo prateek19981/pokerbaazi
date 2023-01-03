@@ -25,6 +25,7 @@ import {
   IconFooter,
   PersonalisedTargetsBottomModal,
   PersonalisedTargetsMilestoneAchievedModal,
+  PokerShuffledModal,
   ScreenBlocker,
   StartTutorialModal,
   UsernameUpdateConfirmationModal,
@@ -63,6 +64,9 @@ const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
+const MainStack = createNativeStackNavigator()
+
+// const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
@@ -397,21 +401,22 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
         {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
       </LobbyStack.Navigator>
-       <ActiveTableBadge/>
-       <AppBlockModal />
-       <BannerModal />
-       <BonusModal/>
-       <PersonalisedTargetsBottomModal />
-       <UsernameUpdateModal />
-       <UsernameUpdateConfirmationModal/>
-       <HeadToPracticeTableModal />
-       <StartTutorialModal />
-       <CongratulationsModal />
-       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
-       <Screens.PokerSetTables />
-       <Screens.AuthorizationGame />
-       <VideoHome />
-       <PersonalisedTargetsMilestoneAchievedModal />
+      <ActiveTableBadge/>
+      <AppBlockModal />
+      <BannerModal />
+      <BonusModal/>
+      <PersonalisedTargetsBottomModal />
+      <UsernameUpdateModal />
+      <UsernameUpdateConfirmationModal/>
+      <HeadToPracticeTableModal />
+      <StartTutorialModal />
+      <CongratulationsModal />
+      <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
+      <Screens.PokerSetTables />
+      <Screens.AuthorizationGame />
+      <VideoHome />
+      <PersonalisedTargetsMilestoneAchievedModal />
+      <PokerShuffledModal/>
     </>
   )
 })
@@ -468,7 +473,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
         <LobbyFreeStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.modalConfig}/>
+        <LobbyFreeStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
       </LobbyFreeStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
@@ -544,7 +549,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
-        <LobbySchoolStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.modalConfig}/>
+        <LobbySchoolStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='Cashier' component={Screens.CashierMain} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='CashierVerifyAccount' component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig}/>
       </LobbySchoolStack.Navigator>
@@ -596,7 +601,7 @@ const GuestStackNavigator = observer((props) => {
   )
 })
 
-const MainStackNavigator = observer((props) => {
+const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
   const { colors } = useTheme()
   const appOpenScript = async () => {
@@ -652,5 +657,18 @@ const MainStackNavigator = observer((props) => {
     </>
   )
 })
+
+// MainStackNavigator layer is added to resolve the Fragment transaction error
+//  -> Fragment transaction error is occurring on downgrading the react-native-pager-view version to 5.1.10
+//    -> react-native-pager-view version downgraded to version 5.1.10 to fix the buyin slider issue in practice game listing on Android
+//  This is a hot-fix - Need to find a better solution to this.
+
+const MainStackNavigator = (props) => {
+  return (
+    <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
+    </MainStack.Navigator>
+  )
+}
 
 export const RootNavigator = MainStackNavigator

@@ -1,3 +1,5 @@
+import { Linking } from 'react-native'
+
 export const countryCode = '+91'
 
 /**
@@ -12,4 +14,8 @@ export const getPhoneNumberWithoutCountryCode = (phoneNumber: string): string =>
 export const getPhoneNumberWithCountryCode = (phoneNumber: string): string => {
   if (!phoneNumber) return null
   return `${countryCode}${phoneNumber}`
+}
+
+export const dialPhoneNumber = (phoneNumber: string) => {
+  Linking.openURL(`tel:${phoneNumber}`)
 }

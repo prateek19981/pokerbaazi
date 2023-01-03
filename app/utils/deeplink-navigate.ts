@@ -1,13 +1,14 @@
 import { Alert, Linking } from 'react-native'
 import { parseBool } from '@baazi-games/js-common-utils'
 
+import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
 import { config } from '@config'
 import { colors } from '@theme'
-import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
 import { RNBranch, ChatBot } from '@services'
 
 import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
+import { dialPhoneNumber } from './phone-number'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber']
 
@@ -102,9 +103,16 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
 
     RNBranch.default.openURL(item.redirectionParams.redirectionUrl)
 
-  } else if (item.redirectionType === 'MODAL' && item.redirectionParams.redirectionUrl) {
+  } else if (item.redirectionType === 'DIAL_NUMBER' && item.redirectionParams.redirectionUrl) {
 
+    dialPhoneNumber(item.redirectionParams.redirectionUrl)
+
+  } else if (item.redirectionType === 'MODAL' && item.redirectionParams.redirectionUrl) {
     // Can be used to open any modal in the app
+    if (item.redirectionParams.redirectionUrl === 'PokerShuffledModal') {
+      const showGeneric = parseBool(item.redirectionParams.extraParams?.showGeneric)
+      store.PokerShuffledStore.setShuffleModalVisible(true, showGeneric)
+    }
 
   } else if (item.redirectionType === 'GAMELISTING') {
     if (item.redirectionParams.gameType) {

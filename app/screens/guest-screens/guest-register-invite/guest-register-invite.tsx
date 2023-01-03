@@ -1,9 +1,18 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity, CustomText } from '@components'
-import { countryCode, Device, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
+import {
+  BetterInput,
+  Button,
+  CardView,
+  CustomKeyboardAvoidingView,
+  CustomSafeAreaView,
+  CustomText,
+  CustomTouchableOpacity,
+  ScreenHeader,
+} from '@components'
+import { countryCode, Device, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { config } from '@config'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -143,7 +152,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Invite'} />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
+      <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         <ScrollView
           contentContainerStyle={styles.ContentContainer}
           keyboardShouldPersistTaps={'handled'}
@@ -232,7 +241,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
             </CustomTouchableOpacity>
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </CustomSafeAreaView>
   )
 }

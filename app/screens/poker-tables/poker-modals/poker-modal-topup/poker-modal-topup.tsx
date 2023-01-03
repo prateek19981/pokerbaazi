@@ -215,16 +215,8 @@ const PokerModalTopupComponent = memo(
       value = value ? parseInt(value) : ''
 
       if (value !== '') {
-        if (value > topUpData.maxBuyIn) {
-          value = topUpData.maxBuyIn
-        }
-        if (value < topUpData.minBuyIn) {
-          setSliderContent(topUpData.minBuyIn)
-          sliderRef.current.setValue(topUpData.minBuyIn)
-        } else {
-          setSliderContent(value)
-          sliderRef.current.setValue(value)
-        }
+        setSliderContent(value)
+        sliderRef.current.setValue(value)
       }
 
       setSliderValue(value)
@@ -290,6 +282,7 @@ const PokerModalTopupComponent = memo(
                   ref={inputRef}
                   style={styles.TopUpInput}
                   onChangeText={text => changeText(text)}
+                  onBlur={validateTopUpAmount}
                   keyboardType="number-pad"
                   maxLength={7}
                   returnKeyType={'done'}

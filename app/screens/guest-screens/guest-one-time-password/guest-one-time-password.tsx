@@ -1,11 +1,19 @@
 import React, { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, KeyboardAvoidingView, ScrollView, View } from 'react-native'
+import { Clipboard, InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import {
+  CustomImageBackground,
+  CustomKeyboardAvoidingView,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { useTheme } from '@theme'
-import { FlowType, images, MfaType, Device } from '@utils'
+import { FlowType, images, MfaType } from '@utils'
 import { useStores } from '@models'
 
 import { useGuestOTPHook } from './guest-one-time-password-hook'
@@ -193,7 +201,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']}>
       <ScreenHeader title={'OTP verification'} containerStyle={styles.ScreenHeaderContainer} />
-      <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
+      <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
@@ -226,7 +234,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
             </View>
           </ScrollView>
         )}
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </CustomImageBackground>
   )
 })

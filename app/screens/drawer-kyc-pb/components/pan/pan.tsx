@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { InteractionManager, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress, Button, CustomText } from '@components'
+import { BetterInput, Button, CardView, CustomKeyboardAvoidingView, CustomText, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { validate } from '@utils'
@@ -11,6 +11,7 @@ import PanCard from './assets/pan-card.svg'
 import UnderProcess from './assets/under-process.svg'
 
 import { styles } from './pan.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface PanScreenProps {}
 
@@ -102,7 +103,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
           errorText={errorMsgForPan}
           editable={!isLoading}
           onSubmitEditing={() => Keyboard.dismiss()}
-          keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+          keyboardType={Device.isIOS ? 'default' : 'visible-password'}
         />
       </View>
       <View style={styles.VerifyButtonContainer}>
@@ -157,12 +158,12 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={store.isAppMinimized}>
+    <CustomKeyboardAvoidingView style={styles.Container} keyboardVerticalOffset={64} key={store.isAppMinimized} behavior={'padding'}>
       {
         isLoadingProfileDetails
           ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
           : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>
       }
-    </KeyboardAvoidingView>
+    </CustomKeyboardAvoidingView>
   )
 })

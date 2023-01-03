@@ -131,7 +131,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
       if (user.username === sfsLoginDetails.username) {
         user.cards = getFormattedCards.call(this, userCards)
       } else {
-        user.cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(user.state) ? [] : new Array(gameNumberOfCards).fill('CB')
+        user.cards = ['fold', 'sitOut', 'waitingForBlinds', 'reserved'].includes(user.state) ? [] : new Array(gameNumberOfCards).fill('CB')
       }
     })
 
@@ -200,7 +200,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     this.gameState.setState(gameState)
     this.fireAnimationEvent('table-details-show-leaderboard-data', {})
     this.fireAnimationEvent('table-dealer-show', dealerState)
-    this.fireAnimationEvent('table-player-init', { seats: userSeats })
+    this.fireAnimationEvent('table-player-init', { seats: userSeats.filter(user => user.state !== 'reserved') })
 
     if (userInGame && isExtraTimeEnabled) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)

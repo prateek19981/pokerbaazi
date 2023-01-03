@@ -147,7 +147,8 @@ export const AppConfigData = {
     homeLearnVideos: [],
     homeHowToPlay: [],
     homeSpecialHighlight2: [],
-    homeSpecialHighlight3: []
+    homeSpecialHighlight3: [],
+    homePokerShuffled: []
   },
   rafTestimonial: [],
   cashierBanners: [],

@@ -268,7 +268,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
       tableToExit?.setTableExiting(true)
 
-      if (store.PokerTables.openTables.length <= 1) {
+      if (store.PokerTables?.openTables.length <= 1) {
         goBack()
       }
 

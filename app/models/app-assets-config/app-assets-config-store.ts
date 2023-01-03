@@ -35,6 +35,7 @@ const assetsActions = (self) => ({
         const { assetsUpdatedTimestamp, tableThemesConfig } = data
 
         if (assetsUpdatedTimestamp && String(self.assetsUpdatedTimestamp) !== String(assetsUpdatedTimestamp)) {
+          self.rootStore.PokerShuffledStore.setShuffleLastUpdated(0)
           yield self.clearAssetsCache(assetsUpdatedTimestamp)
         }
 

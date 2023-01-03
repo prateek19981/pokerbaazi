@@ -1,9 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, View } from 'react-native'
+import { ActivityIndicator, Alert, Animated, Keyboard, StatusBar, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, TruecallerAuth } from '@components'
-import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
+import {
+  AnimatedFastImage,
+  CustomImage,
+  CustomImageBackground,
+  CustomKeyboardAvoidingView,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  TruecallerAuth,
+} from '@components'
+import {
+  addLoginEvent,
+  addRegisterEvent,
+  countryCode,
+  Device,
+  images,
+  initBranch,
+  SignInMethods,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  validate,
+} from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -186,7 +207,7 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<Props> =
 
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['poker_school_image_welcome_background']}>
-      <KeyboardAvoidingView style={styles.KeyboardContainer} behavior={Device.isIOS ? 'padding' : 'padding'}>
+      <CustomKeyboardAvoidingView style={styles.KeyboardContainer} behavior={'padding'}>
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
             <AnimatedFastImage resizeMode={'contain'} source={images['poker_school_signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
@@ -258,7 +279,7 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<Props> =
           }
 
         </View>
-      </KeyboardAvoidingView>
+      </CustomKeyboardAvoidingView>
     </CustomImageBackground>
   )
 })

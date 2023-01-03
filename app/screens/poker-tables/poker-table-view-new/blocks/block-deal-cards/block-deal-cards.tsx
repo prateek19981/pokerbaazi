@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, ComponentClass, useImperativeHandle, Ref, useCallback } from 'react'
-import { Platform, TextInput, Pressable } from 'react-native'
+import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, useAnimatedProps, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -46,7 +46,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   const percentageColor = useSharedValue<string>(colors.palette.red121)
 
   const percentageStyle = useAnimatedStyle(() => {
-    return Platform.OS === 'ios' ? {
+    return Device.isIOS ? {
       transform: [{ translateX: positionX.value }],
       opacity: visibilityProgress.value,
       backgroundColor: percentageColor.value,
@@ -367,7 +367,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const scale = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
       const translateX = offsetPointCards + (open.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
 
-      return Platform.OS === 'ios' ? {
+      return Device.isIOS ? {
         opacity: visible.value,
         transform: [
           { translateY: coords.translateY },

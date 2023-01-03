@@ -259,7 +259,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 errorText={formState.inputValidities.accountNumber}
                 onSubmitEditing={() => cAccountNumberRef.current && cAccountNumberRef.current.focus()}
                 editable={!isLoading}
-                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+                keyboardType={Device.isIOS ? 'default' : 'visible-password'}
                 maxLength={20}
               />
 
@@ -273,7 +273,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 ref={cAccountNumberRef}
                 onSubmitEditing={() => ifscNumberRef.current && ifscNumberRef.current.focus()}
                 editable={!isLoading}
-                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+                keyboardType={Device.isIOS ? 'default' : 'visible-password'}
                 maxLength={20}
               />
 
@@ -288,7 +288,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 onSubmitEditing={() => bankNameRef.current && bankNameRef.current.focus()}
                 editable={!isLoading}
                 maxLength={11}
-                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+                keyboardType={Device.isIOS ? 'default' : 'visible-password'}
               />
 
               <BetterInput
@@ -302,7 +302,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 onSubmitEditing={() => Keyboard.dismiss()}
                 editable={!isLoading}
                 maxLength={40}
-                keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
+                keyboardType={Device.isIOS ? 'default' : 'visible-password'}
               />
             </View>
 

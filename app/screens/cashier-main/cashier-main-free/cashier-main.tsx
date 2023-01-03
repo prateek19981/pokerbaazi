@@ -70,9 +70,15 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
 
   const onWithdrawPress = () => {
     const mobile = store.UserStore.personalInformation.mobile
+
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    if (totalBalance < 100) {
-      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.postWithdrawAmountAtLeastFailed' })
+    if (totalBalance < store.WithDrawStore.minimumWithdrawLimit) {
+      store.ToasterStore.showSnackbar(
+        {
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.postWithdrawAmountAtLeastFailed',
+          dynamicValues: { '__AMOUNT__': store.WithDrawStore.minimumWithdrawLimit }
+        })
     } else {
       store.AppBannersStore.showBanner(true)
     }
