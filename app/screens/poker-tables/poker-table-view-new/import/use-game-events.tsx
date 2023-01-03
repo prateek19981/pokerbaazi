@@ -136,7 +136,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         await playerStatus.showBlackout(animate, false)
       }
 
-      if (playerTurnValue.curren === status && status !== 'none') return
+      if (playerTurnValue.current === status && status !== 'none') return
 
       if (status === 'allin') {
         indicatorStatus.show(animate)
@@ -1564,6 +1564,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.closeTutorial?.current?.closeTutorial({ openModal: true })
       } else if (event === 'table-highlight-user-cards-update') {
         blocks.dealCards?.current?.highlightCards(params.highlights)
+      } else if (event === 'table-tutorial-reset-audio') {
+        modals.narratorText?.current?.resetHandler()
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)

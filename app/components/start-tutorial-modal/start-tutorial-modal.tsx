@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal, StatusBar } from '@components'
+import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal, StatusBar, Switch } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -19,6 +19,7 @@ export const StartTutorialModal = observer(() => {
   const buttonAnimationRef = useRef(null)
 
   const { isStartTutorialVisible } = store.AppStateStore
+  const { tutorialInHindi, setTutorialInHindi, setTutorialClosed } = store.AppStateStore
 
   useFocusEffect(
     useCallback(() => {
@@ -29,13 +30,12 @@ export const StartTutorialModal = observer(() => {
   )
 
   const hide = useRef(() => {
-    store.AppStateStore.setTutorialClosed(true)
-    buttonAnimationRef.current.resetAnimation()
+    setTutorialClosed(true)
+    buttonAnimationRef.current?.resetAnimation()
   }).current
 
   const startTutorial = useRef((userClicked?: boolean) => {
-    const { tutorialScreenNo, isStartTutorialVisible } = store.UserStore
-
+    const { tutorialScreenNo, isStartTutorialVisible } = store.AppStateStore
     if (!isStartTutorialVisible) {
       return
     }
@@ -65,6 +65,10 @@ export const StartTutorialModal = observer(() => {
     })
     navigation.dispatch(StackActions.popToTop())
   }).current
+
+  const onToggleSwitchHandler = () => {
+    setTutorialInHindi(!tutorialInHindi)
+  }
 
   if (!isStartTutorialVisible) {
     return null
@@ -103,6 +107,10 @@ export const StartTutorialModal = observer(() => {
                     <Text style={styles.NumberOfPlayersText}>{translate('tutorial.benefitedMoreThan')}</Text>
                     <Text style={styles.NumberOfPlayersText}>{translate('tutorial.totalPlayers')}</Text>
                   </View>
+                </View>
+                <View style={styles.LearnInHindi}>
+                  <Text style={styles.HindiText}>{translate('tutorial.learnInHindi')}</Text>
+                  <Switch value={tutorialInHindi} onValueChange={onToggleSwitchHandler}/>
                 </View>
                 <View style={styles.ButtonContainer}>
                   <CustomAnimatedButtonWithLottie
