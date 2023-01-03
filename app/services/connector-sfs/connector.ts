@@ -318,6 +318,7 @@ export class RoomHandler extends SfSBaseConnector {
   previousUserSeatId = null
   gameState = new GameState()
   serverAddress: string
+  bustOutModalShown = false
 
   get roomProperties(): any {
     return this._roomProperties
