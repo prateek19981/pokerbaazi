@@ -58,19 +58,19 @@ export interface StatusLabelsProps {
 }
 
 const badges = [
-  { value: StatusLabelsType.Call, title: 'Call', style: Object.assign({}, styles.Badge, styles.BadgeCall, styles.FontMiddle), },
-  { value: StatusLabelsType.Fold, title: 'Fold', style: Object.assign({}, styles.Badge, styles.BadgeFold, styles.FontMiddle), },
-  { value: StatusLabelsType.Raise, title: 'Raise', style: Object.assign({}, styles.Badge, styles.BadgeCall, styles.BadgeRaise, styles.FontMiddle), },
-  { value: StatusLabelsType.Check, title: 'Check', style: Object.assign({}, styles.Badge, styles.BadgeCheck, styles.FontMiddle), },
-  { value: StatusLabelsType.AllIn, title: 'All in', style: Object.assign({}, styles.Badge, styles.BadgeAllIn, styles.FontMiddle), },
-  { value: StatusLabelsType.Straddle, title: 'Straddle', style: Object.assign({}, styles.Badge, styles.BadgeStraddle, styles.FontMiddle), },
-  { value: StatusLabelsType.SB, title: 'SB', style: Object.assign({}, styles.Badge, styles.BadgeSB, styles.FontMiddle), },
-  { value: StatusLabelsType.BB, title: 'BB', style: Object.assign({}, styles.Badge, styles.BadgeBB, styles.FontMiddle), },
-  { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.Badge, styles.BadgeMuck, styles.FontMiddle), },
-  { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', style: Object.assign({}, styles.Badge, styles.BadgeWaitingForBlinds, styles.FontSmall), },
-  { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', style: Object.assign({}, styles.Badge, styles.BadgeWaitingForRebuy, styles.FontSmall), },
-  { value: StatusLabelsType.ExtraTime, title: 'Extra Time', style: Object.assign({}, styles.Badge, styles.BadgeExtraTime, styles.FontSmall), },
-  { value: StatusLabelsType.DisconnectedTime, title: 'Disconnect Time', style: Object.assign({}, styles.Badge, styles.BadgeDisconnectedTime, styles.FontSmall), }
+  { value: StatusLabelsType.Call, title: 'Call', style: Object.assign({}, styles.BadgeCall, styles.FontMiddle), },
+  { value: StatusLabelsType.Fold, title: 'Fold', style: Object.assign({}, styles.BadgeFold, styles.FontMiddle), },
+  { value: StatusLabelsType.Raise, title: 'Raise', style: Object.assign({}, styles.BadgeCall, styles.BadgeRaise, styles.FontMiddle), },
+  { value: StatusLabelsType.Check, title: 'Check', style: Object.assign({}, styles.BadgeCheck, styles.FontMiddle), },
+  { value: StatusLabelsType.AllIn, title: 'All in', style: Object.assign({}, styles.BadgeAllIn, styles.FontMiddle), },
+  { value: StatusLabelsType.Straddle, title: 'Straddle', style: Object.assign({}, styles.BadgeStraddle, styles.FontMiddle), },
+  { value: StatusLabelsType.SB, title: 'SB', style: Object.assign({}, styles.BadgeSB, styles.FontMiddle), },
+  { value: StatusLabelsType.BB, title: 'BB', style: Object.assign({}, styles.BadgeBB, styles.FontMiddle), },
+  { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.BadgeMuck, styles.FontMiddle), },
+  { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', style: Object.assign({}, styles.BadgeWaitingForBlinds, styles.FontSmall), },
+  { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', style: Object.assign({}, styles.BadgeWaitingForRebuy, styles.FontSmall), },
+  { value: StatusLabelsType.ExtraTime, title: 'Extra Time', style: Object.assign({}, styles.BadgeExtraTime, styles.FontSmall), },
+  { value: StatusLabelsType.DisconnectedTime, title: 'Disconnect Time', style: Object.assign({}, styles.BadgeDisconnectedTime, styles.FontSmall), }
 ]
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
