@@ -34,10 +34,11 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   const { point, visible = false, duration: DURATION } = props
 
   const tickCallback = useRef(null)
+  const timingTextValue = useRef(null)
+  const timingTextRef = useRef(null)
   const lottieRef = useRef(null)
   const intervalRef = useRef(null)
 
-  const spinningText = useSharedValue(null)
   const finishing = useSharedValue(0)
   const visibility = useSharedValue(visible ? 1 : 0)
 
@@ -46,12 +47,9 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
   const updateCallback = useCallback((value) => {
+    timingTextRef.current?.setNativeProps({ text: `0${value}`.slice(-2) })
     tickCallback.current && tickCallback.current(value)
   }, [])
-
-  const textLabelProps = useAnimatedProps(() => {
-    return { text: `0${spinningText.value}`.slice(-2) } as TextInputProps
-  })
 
   const cutoffStyle = useAnimatedStyle(() => ({
     height: finishing.value ? TIMING_HEIGHT : TIMING_CUTOFF,
@@ -95,31 +93,36 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       point.seatId = seatId
 
-      spinningText.value = Math.floor(Math.max(0, milliseconds - 10) / 1000)
+      const endingTimestamp = Date.now() + milliseconds
+      let timingTextValue = Math.round(Math.max(0, milliseconds) / 1000)
+
       finishing.value = 0
       visibility.value = 0
       tickCallback.current = callback
 
       lottieRef.current?.pause()
       lottieRef.current?.reset()
-      lottieRef.current?.setNativeProps({
-        sourceJson: JSON.stringify(timerLottie),
-        speed: TIMER_LOTTIE_SPEED / milliseconds
-      })
+      lottieRef.current?.setNativeProps({ speed: TIMER_LOTTIE_SPEED / milliseconds })
 
-      const endingTimestamp = Date.now() + milliseconds
+      // setTimeout is required to:
+      // 1) Fix non-playing lotties bug
+      // 2) Delay lottie playback
+      // 3) Sync lottie with text
+      setTimeout(() => { lottieRef.current?.play() }, 50)
 
+      updateCallback(timingTextValue)
+
+      // The work of setIntrval in JS is not always consistent and there
+      // might be dozens of milliseconds delays. Therefore, we want to
+      // compensate these potential delays, assuming it'll be up to 50 ms.
       setTimeout(() => {
 
-        // Make a 50 ms delay after setNativeProps and before starting the playback.
-        // Hopefully, this will resolve issues with non-starting lottie animation.
-        lottieRef.current?.play()
-
         intervalRef.current = setInterval(async () => {
-          const currentTime = Math.floor(Math.max(0, endingTimestamp - Date.now()) / 1000)
+          const currentTime = Math.round(Math.max(0, endingTimestamp - Date.now()) / 1000)
 
-          if (spinningText.value !== currentTime) {
-            spinningText.value = currentTime
+          if (timingTextValue !== currentTime) {
+
+            timingTextValue = currentTime
             updateCallback(currentTime)
 
             if (currentTime === 0) {
@@ -194,23 +197,20 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   }))
 
   return (
-    <>
-      <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
-        <Animated.View style={[styles.Overflow, cutoffStyle]}>
-          <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textLabelProps} editable={false} underlineColorAndroid={null}/>
-          <CustomLottieView
-              style={styles.SpinnerLottie}
-              containerStyle={styles.ContainerSpinnerLottie}
-              ref={lottieRef}
-              source={undefined}
-              loop={false}
-              autoPlay={false}
-              resizeMode={'contain'}
-              // onAnimationFinish={() => console.log('BlockTiming: Lottie-Finish')}
-            />
-        </Animated.View>
+    <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
+      <Animated.View style={[styles.Overflow, cutoffStyle]}>
+        <AnimatedTextInput ref={timingTextRef} style={styles.AmountTextInput} editable={false} underlineColorAndroid={null}/>
+        <CustomLottieView
+            style={styles.SpinnerLottie}
+            containerStyle={styles.ContainerSpinnerLottie}
+            ref={lottieRef}
+            source={timerLottie}
+            loop={false}
+            autoPlay={false}
+            resizeMode={'contain'}
+          />
       </Animated.View>
-    </>
+    </Animated.View>
   )
 
 })
