@@ -20,6 +20,18 @@ import { autorun } from 'mobx'
 
 const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
+let gcLastRunTime = Date.now()
+let gcISRun = false
+
+const garberCollection = () => {
+  const timePassed = Date.now() - gcLastRunTime
+  if (timePassed <= 1000 || gcISRun) return
+  gcISRun = true
+  global.gc()
+  gcLastRunTime = Date.now()
+  gcISRun = false
+}
+
 export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameState, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
 
   const store = useStores()
@@ -108,7 +120,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       const indicatorStatus = blocks.status?.current?.getByIndex(seatId)
 
-      if (!player || !indicatorStatus) return
+      if (!player) return
 
       const playerSeat = player.getSeat()
       const playerStatus = player.getStatus()
@@ -138,7 +150,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       if (playerTurnValue.current === status && status !== 'none') return
 
-      if (status === 'allin') {
+      if (status === 'allin' && indicatorStatus) {
         indicatorStatus.show(animate)
       }
 
@@ -643,6 +655,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
             await status.reset(shouldAnimateOnReset)
           }) || [])
         ])?.catch(onCatch)
+
+        garberCollection()
 
         // blocks.player?.current?.clean(false, false, true)
         // blocks.handStrength?.current?.hide()

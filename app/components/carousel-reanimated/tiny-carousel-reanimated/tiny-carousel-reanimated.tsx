@@ -45,7 +45,7 @@ const LeaderboardView = (props: any) => {
 const Banner = (props: any) => {
   const { styles, onItemPress, imageUri, height, width } = props
   return (
-    <CustomPressable pressInScale={0.97} animated={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
+    <CustomPressable pressInScale={0.97} useRn={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
       <CustomImage resizeMode={'cover'} source={{ uri: imageUri, isLocal: true }} style={[styles.BannerImage, { height, width }]} />
     </CustomPressable>
   )

@@ -82,9 +82,9 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const blackoutProgress = useSharedValue(0)
   const sitoutProgress = useSharedValue(0)
 
-  const inputValue = useSharedValue({ title: '', status: '', style: {} })
   const noteIndicatorValue = useSharedValue(0)
 
+  const badgeRef = useRef<TextInput>(null)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
   const actionContainerStyle = useAnimatedStyle(() => {
@@ -117,13 +117,6 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     }
   })
 
-  const inputProps = useAnimatedProps(() => {
-    return {
-      text: `${inputValue.value.title}`,
-      ...inputValue.value.style,
-    } as any
-  }, [])
-
   const noteIndicatorStyle = useAnimatedStyle(() => {
     const scale = interpolate(noteIndicatorValue.value, [0, 1], [0.75, 1])
     return Device.isIOS ? {
@@ -154,6 +147,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     },
 
     showPlayerTurn: async (animate, status: BlockPlayerTurnsBadge) => {
+
       if (!status || status === 'waitingForBlinds') {
         playerTurnValue.current = null
         await animateTiming(actionProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
@@ -166,7 +160,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       const title = badge?.title || ''
 
       playerTurnValue.current = status
-      inputValue.value = { title, status, style: badge.style }
+
+      badgeRef.current.setNativeProps({ text: `${title}`, ...badge.style })
 
       await animateTiming(actionProgress, 1, animate && { duration: DURATION.PLAYER_BADGE_SHOW })
     },
@@ -234,7 +229,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       <ReanimatedFastImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
       <ReanimatedFastImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
-      <AnimatedTextInput animatedProps={inputProps} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
+      <AnimatedTextInput ref={badgeRef} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
       {props.children}
     </Animated.View>
