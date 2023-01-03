@@ -10,6 +10,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: BORDER_RADIUS,
   },
 
+  TabsContainer: {
+    flexDirection: 'row',
+  },
+
+  SelectedTabContainer: {
+    flex: 1,
+    alignItems: 'center',
+    borderBottomWidth: 2,
+    borderColor: colors.inverseBlackWhiteColor,
+  },
+
+  TabContainer: {
+    flex: 1,
+    alignItems: 'center',
+  },
+
   SubContainer: {
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.cardViewBackgroundColor,
