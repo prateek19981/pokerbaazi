@@ -1,13 +1,14 @@
-import React from 'react'
+import React, { useRef } from "react"
 import { Animated, View } from 'react-native'
 
 import { CardView, CustomAnimatedText, CustomImage, CustomTouchableOpacity, FilterButtonsNew } from '@components'
-import { Device, images, TRACK_EVENTS } from '@utils'
+import { debounce, Device, images, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './tabs.styles'
 import { TOURNEY_FILTERS } from '@constants'
+import { FilterSearchInput } from '../../../../components/filter-buttons-new/filter-search-input'
 
 const windowWidth = Device.screenWidth
 
@@ -20,6 +21,8 @@ export interface TabsProps {
   setTables?: any
   onViewAllFiltersPress: () => void
 }
+
+const SEARCH_FILTER_KEY = 'searchText'
 
 export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
   const store = useStores()
@@ -109,6 +112,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
     }
   }
 
+  const onSearchFilter = debounce((searchQuery) => {
+    store.HomeTourneysListStore.filterDetails.applyFilter({ [SEARCH_FILTER_KEY]: searchQuery })
+  })
+
+  const onClearSearchFilter = useRef(() => {
+    store.HomeTourneysListStore.filterDetails.applyFilter({ [SEARCH_FILTER_KEY]: '' })
+  }).current
+
   return (
     <View>
       <CardView style={styles.Container}>
@@ -169,6 +180,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
         filters={TOURNEY_FILTERS}
         eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
       />
+      <FilterSearchInput onSearchFilter={onSearchFilter} onClearSearchFilter={onClearSearchFilter} />
     </View>
   )
 }
