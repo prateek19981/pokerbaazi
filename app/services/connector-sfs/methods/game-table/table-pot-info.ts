@@ -19,7 +19,7 @@ function getSplitPotsInfo(this: RoomHandler, params: any) {
 
 function getRITInfo(this:RoomHandler, params) {
   const result = { runItTwice: false, timestamp: null }
-  result.runItTwice = params.potAmountListRit?.length && this.roomProperties.isRit
+  result.runItTwice = !!params.potAmountListRit?.length
   result.timestamp = params.timestamp
   return result
 }

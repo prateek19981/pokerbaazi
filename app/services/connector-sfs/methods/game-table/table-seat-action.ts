@@ -103,7 +103,7 @@ function processUserCallAction(this: RoomHandler, params: any) {
     // username to be changed to userId later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
     this.fireAnimationEvent('table-player-advance-action-reset-checkbox', advanceAction)
-    if (this.parseString(params.caption) === 'BB') {
+    if (['SB', 'BB'].includes(this.parseString(params.caption))) {
       const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: params.timestamp }
       this.fireAnimationEvent('table-post-blinds-hide', result)
     }

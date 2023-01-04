@@ -2,9 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { ButtonType, CustomImage, CustomPressable, CustomText, StatusBar } from '@components'
-import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { AppLogo, CustomText, CustomPressable, StatusBar } from '@components'
 import { config } from '@config'
 
 import { styles } from './guest-auto-logout.styles'
@@ -25,10 +23,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
   return (
     <View style={styles.Wrapper}>
       <StatusBar hidden={isFocused}/>
-      <View style={styles.LogoContainer}>
-        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
-        <Icon name={'pokerbaazi-text'} size={24} color={colors.palette.white} />
-      </View>
+      <AppLogo showSubTitle={false}/>
       <CustomText style={styles.ErrorTitle}>Logged Out</CustomText>
       <CustomText style={styles.ErrorDetail}>
         You have been logged out from this device since you logged in from another device
