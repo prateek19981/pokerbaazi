@@ -76,7 +76,7 @@ export const HomeCashGamesGroupsListModel = types
     },
     convertZoomList: function (list, originalListType) {
       const finalList = []
-      const activeMiniGameTypes = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerActiveMiniGameTypes : null
+      const activeMiniGameTypes = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerActiveMiniGameTypes : []
       const coinTypeId = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
 
       list.forEach((item) => {
@@ -135,7 +135,7 @@ export const HomeCashGamesGroupsListModel = types
       if (response && response.success) {
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
         const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
-        const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : null
+        const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : []
         const finalList = []
         response.list.forEach((item) => {
           if (item.coinType === coinTypeId && (!activeMiniGameTypes.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
