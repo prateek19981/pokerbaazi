@@ -32,7 +32,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   UserTurnNotification: {
-    position: 'absolute',
+    position: 'relative',
+    display: 'none',
     width: 18,
     height: 18,
     top: -5.65,
