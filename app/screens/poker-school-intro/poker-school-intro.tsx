@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useRef, useState } from 'react'
 import { View, ScrollView, TouchableOpacity, Linking } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, LoadProgress, ScreenHeader, HowToPlayTile, CustomText } from '@components'
+import { CustomImage, CustomImageBackground, LoadProgress, ScreenHeader, HowToPlayTile, CustomText, CustomSafeAreaView, PokerSchoolCourseCard } from '@components'
 import { colors } from '@theme'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
@@ -11,14 +11,22 @@ import { config } from '@config'
 import { VideoContainer } from './components/video-container'
 
 import { styles } from './poker-school-intro.styles'
+import { useNavigation } from '@react-navigation/native'
 
 export const PokerSchoolIntro = observer(() => {
   const stores = useStores()
 
   const { pokerSchoolIntroConfigData = {} } = stores.AppConfigStore
   const { sections = [] } = pokerSchoolIntroConfigData || {}
+  const navigation = useNavigation()
 
   const [loading, setLoading] = useState(false)
+
+  const getVideoId = (link) => {
+    const regExp = /^.*(?:(?:youtu\.be\/|v\/|vi\/|u\/\w\/|embed\/|shorts\/)|(?:(?:watch)?\?v(?:i)?=|&v(?:i)?=))([^#&?]*).*/
+    const match = link.match(regExp)
+    return match ? match[1] : null
+  }
 
   const getAppConfigData = async () => {
     setLoading(true)
@@ -34,35 +42,52 @@ export const PokerSchoolIntro = observer(() => {
     Linking.openURL(config.POKERBAAZI_SCHOOL_PLAY_STORE)
   }).current
 
+  const onPress = (video) => {
+    navigation.navigate('VideoPlayer', { id: getVideoId(video?.link), goBackRoute: 'PokerSchoolIntro', title: video?.title, description: video?.description })
+  }
+
   return (
-    <CustomImageBackground
-      source={images['poker_school_intro_bg']}
-      edges={Device.isIOS ? ['bottom'] : []}
-      style={styles.ImageBackgroundContainer}
-    >
-      <ScreenHeader title={'Poker School'} backgroundColor={colors.palette.white} />
+      <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
+
+      <ScreenHeader
+        titleColor={colors.palette.white}
+        backButtonColor={colors.palette.white}
+        title={'Poker School'}
+        barStyle={'dark-content'}
+        backgroundColor={colors.palette.white} />
       {
         loading ? (
           <LoadProgress />
         ) : (
         <ScrollView style={styles.Container}>
           <View style={styles.VideoListContainer}>
-            {
-              sections?.map((section, index) =>
-                <Fragment key={`${section.description}-${index}`}>
-                  <CustomText style={styles.MainDescriptionText}>{section.description}</CustomText>
-                  {
-                    section.videoParams?.map(video => (
-                      <View key={`${video.link}-poker-school-videos-${video}`} style={styles.VideoContainer}>
-                        <VideoContainer link={video?.link} title={video?.title} description={video?.description} />
-                      </View>
-                    ))
-                  }
-                </Fragment>
-              )
-            }
+          {
+                sections?.length
+                  ? <View>
+                    <View style={styles.ChapterContainer}>
+                      {
+                        sections?.map((section, index) =>
+                          <Fragment key={`${section.description}-${index}`}>
+                          {section.videoParams?.map((video, videoIndex) => {
+                            return (
+                            <VideoContainer
+                            id={getVideoId(video?.link)}
+                            title={video?.title}
+                            description={video?.description}
+                            onPress={() => onPress(video)}
+                            key={`${index}-${videoIndex}`}
+                            />
+                            )
+                          })}
+                          </Fragment>
 
-          </View>
+                        )
+                      }
+                    </View>
+                  </View>
+                  : null
+              }
+              </View>
           <View style={styles.ImageContainer}>
             <CustomImage resizeMode={'contain'} source={images['poker_school_icon']} style={styles.Image} />
           </View>
@@ -78,6 +103,6 @@ export const PokerSchoolIntro = observer(() => {
         </ScrollView>
         )
       }
-    </CustomImageBackground>
+    </CustomSafeAreaView>
   )
 })
