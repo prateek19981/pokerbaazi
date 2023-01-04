@@ -189,6 +189,9 @@ export const AppConfigModel = types
   }))
   .views(self => ({
     get displaySegmentBannerBaseUrl() {
+      if (typeof self.userCurrentSegment?.segmentKey !== 'string') {
+        self.userCurrentSegment = { segmentKey: 'default' }
+      }
       return config.APP_REMOTE_CONFIG.baseUrl + (self.userCurrentSegment?.segmentKey ? `${self.userCurrentSegment.segmentKey}` : '')
     }
   }))
