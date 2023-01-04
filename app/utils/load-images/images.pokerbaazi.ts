@@ -129,7 +129,6 @@ export const images = {
   'image_guest_auto_logout': getSource(require('../../screens/guest-screens/guest-auto-logout/assets/guest-auto-logout.png')),
   'image_welcome_background': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
   'image_pokerbaazi_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/pokerbaazi-logo.webp')),
-  'image_pokerbaazi_logo_white': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/pokerbaazi-logo-white.webp')),
   'image_alarm_clock': getSource(require('../../screens/home-tourney-details/assets/alarm-clock.png')),
   'image_game_cards': getSource(require('../../screens/home-tourney-details/assets/game-cards.png')),
   'image_games_chip': getSource(require('../../screens/home-tourney-details/assets/games-chip.png')),
@@ -802,6 +801,7 @@ export const images = {
   'how_to_play_tile_background': getSource(require('../../components/how-to-play-tile-view/assets/banner-illustration.webp')),
   'how_to_play_tile_arrow': getSource(require('../../components/how-to-play-tile-view/assets/button-arrow.webp')),
   'logo_pb': getSource(require('../../screens/guest-screens/guest-welcome/assets/pb-logo.png')),
+  'logo_pb_white': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/pokerbaazi-logo-white.webp')),
 
   'close_icon': getSource(require('../../components/video-home/assets/close-icon.webp')),
   'full_screen_icon': getSource(require('../../components/video-home/assets/full-screen-icon.webp')),

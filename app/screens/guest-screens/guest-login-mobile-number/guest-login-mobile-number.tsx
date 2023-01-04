@@ -2,10 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  AnimatedFastImage, CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity,
-  ScreenHeader, TruecallerAuth
-} from '@components'
+import { AnimatedFastImage, AppLogo, CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, ScreenHeader, TruecallerAuth } from '@components'
 import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -192,7 +189,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
             <AnimatedFastImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
-            <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
+            <AppLogo containerStyle={[styles.TitleLogo, { opacity: imageLogoOpacity }]} animated={true}/>
           </CustomTouchableOpacity>
 
           {

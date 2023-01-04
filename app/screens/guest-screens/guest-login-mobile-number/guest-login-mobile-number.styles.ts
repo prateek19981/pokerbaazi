@@ -178,9 +178,26 @@ export const styles = StyleSheet.create({
 
   TitleLogo: {
     position: 'absolute',
-    height: 60,
-    width: 300,
   },
+
+  MainLogo: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  LogoImage: {
+    width: 54,
+    height: 54,
+    marginRight: 10,
+  } as ImageStyle,
+
+  SubLogoText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 20,
+    marginTop: 10,
+  } as TextStyle,
 
   InputContainer: {
     marginTop: 20,

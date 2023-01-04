@@ -105,6 +105,7 @@ export * from './personalised-targets-milestone-achieved-modal'
 export * from './personalised-targets-progress-bar'
 export * from './shorts'
 export * from './poker-shuffled-modal'
+export * from './app-logo'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

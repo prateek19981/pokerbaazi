@@ -1,15 +1,15 @@
 import React, { useCallback, useRef } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-
-import { styles } from './guest-welcome.styles'
-import { Device, images } from '@utils'
+import { BlurView } from '@react-native-community/blur'
 import Video from 'react-native-video'
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+
+import { AppLogo, CustomText, CustomTouchableOpacity } from '@components'
+import { Device } from '@utils'
 import { translate } from '@translate'
 import { config } from '@config'
-import { colors, Icon } from '@theme'
-import { BlurView } from '@react-native-community/blur'
+
+import { styles } from './guest-welcome.styles'
 
 export interface GuestWelcomeProps { }
 
@@ -53,13 +53,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   return (
     <View style={styles.Wrapper}>
       <BackgroundComponent />
-      <View style={styles.LogoContainer}>
-        <View style={styles.MainLogo}>
-          <CustomImage source={images['logo_pb']} style={styles.LogoImage} />
-          <Icon name={'pokerbaazi-text'} size={22} style={styles.LogoText} color={colors.palette.white} />
-        </View>
-        <CustomText style={styles.SubLogoText}>India's Biggest Poker Platform</CustomText>
-      </View>
+      <AppLogo containerStyle={styles.LogoContainer}/>
       <CustomBlurView style={styles.BottomContainer} blurAmount={0} blurType={'dark'}>
         <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onStartPlaying}>
           <CustomText style={styles.NextText}>Start Playing Now</CustomText>

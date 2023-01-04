@@ -1,12 +1,13 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { Animated, ActivityIndicator, View } from 'react-native'
+import { ActivityIndicator, Animated, View } from 'react-native'
 
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { images, randomNumberGenerator } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity } from '../custom-native-components'
+import { AppLogo } from '../app-logo'
 
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { styles } from './screen-blocker.styles'
@@ -149,11 +150,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   return (
     <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor }]}>
 
-      <View style={styles.RowContainer}>
-        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo_white']}/>
-        <Icon name={'pokerbaazi-icon'} color={colors.palette.white} size={36}/>
-      </View>
-
+      <AppLogo pbIcon={'white'} showSubTitle={false} containerStyle={styles.AppLogoContainer}/>
       <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={true} />
 
       <CustomTextInput
