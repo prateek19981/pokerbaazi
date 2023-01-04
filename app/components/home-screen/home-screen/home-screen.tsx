@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
+import { FlatList, NativeScrollEvent, NativeSyntheticEvent } from "react-native"
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -18,7 +18,6 @@ import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-but
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
-import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -98,7 +97,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }, [fullHomeConfig?.homeConfig?.sections])
 
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+    homeScrollRef?.current?.scrollToIndex({ animated: true, index: 0 })
   }).current
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -114,24 +113,26 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }
 
   return (
-    <View style={styles.Container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
-        ref={homeScrollRef}
+    <>
+      <FlatList
+        data={fullHomeConfig?.homeConfig?.sections || []}
+        renderItem={renderItem}
         scrollEventThrottle={16}
+        contentContainerStyle={styles.SectionParentContainer}
+        refreshing={isRefreshing}
+        onRefresh={onRefresh}
         onScroll={onScrollListener}
-      >
-        <View style={styles.SectionParentContainer}>{fullHomeConfig.homeConfig.sections.map((item, index) => renderItem({ item, index }))}</View>
-      </ScrollView>
+        ref={homeScrollRef}
+        showsVerticalScrollIndicator={false}
+        initialNumToRender={3}
+      />
       <ScrollToTopButton
         ref={scrollButtonRef}
         onPress={onScrollPress}
         useBlurViewForIOS={true}
         containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
       />
-    </View>
+    </>
   )
 })
 
