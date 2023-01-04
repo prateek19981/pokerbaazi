@@ -4,7 +4,6 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   interpolate,
-  useAnimatedProps,
   Easing,
 } from 'react-native-reanimated'
 import { CustomFastImage } from '../../../../../components/custom-fast-image'
@@ -92,9 +91,13 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const statusRef = useRef<StatusLabelsRef>(null)
   const bountyChipRef = useRef<BountyChipsRef>(null)
 
-  const typesValue = useSharedValue([])
-  const usernameValue = useSharedValue(username)
-  const balanceValue = useSharedValue(`${balance}`)
+  const typesRef = useRef(null)
+  const usernameValue = useRef(username)
+  const balanceValue = useRef(`${balance}`)
+
+  const usernameRef = useRef(null)
+  const balanceRef = useRef(null)
+
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
   const scaleProgress = useSharedValue(0)
   const flipProgress = useSharedValue(0)
@@ -154,29 +157,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     }
   })
 
-  const usernameProps = useAnimatedProps(() => {
-    return {
-      text: `${usernameValue.value}`
-    } as any
-  }, [])
-
-  const balanceProps = useAnimatedProps(() => {
-    return {
-      text: `${balanceValue.value || 0}`
-    } as any
-  }, [])
-
   const badgeStyle = useAnimatedStyle(() => {
     return {
       borderColor: badgeColor.value,
     }
   })
-
-  const typesProps = useAnimatedProps(() => {
-    return {
-      text: typesValue.value.join('\n'),
-    } as any
-  }, [])
 
   const typesStyle = useAnimatedStyle(() => {
     const opacity = interpolate(typesProgress.value, [0, 1], [0, 1])
@@ -197,25 +182,27 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   useImperativeHandle(ref, () => ({
 
     getUsername: () => {
-      return usernameValue.value
+      return usernameValue.current
     },
 
     setUsername: (value: string) => {
       if (value.length > 10) {
         value = value.substring(0, 7).replace(/\s*$/, '') + '...'
       }
-      if (value !== usernameValue.value) {
-        usernameValue.value = value
+      if (value !== usernameValue.current) {
+        usernameValue.current = value
+        usernameRef?.current?.setNativeProps({ text: `${value}`, })
       }
     },
 
     getBalance: () => {
-      return balanceValue.value
+      return balanceValue.current
     },
 
     setBalance: (value: string) => {
-      if (value !== balanceValue.value) {
-        balanceValue.value = value
+      if (value !== balanceValue.current) {
+        balanceValue.current = value
+        balanceRef?.current?.setNativeProps({ text: `${value || 0}`, })
       }
     },
 
@@ -265,8 +252,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     handStrength: async (animate, types: []) => {
       const value = types.filter((type: string) => type && type.length)
-
-      typesValue.value = value
+      typesRef?.current?.setNativeProps({ text: value.join('\n'), })
 
       if (value.length) {
         await animateTiming(typesProgress, 1, animate && { duration: 250, easing: Easing.linear })
@@ -293,7 +279,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <SeatButton duration={DURATION} ref={seatRef} />
         <Animated.View style={[styles.TypesContainer, typesStyle]}>
           <CustomFastImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
-          <AnimatedTextInput style={styles.Types} animatedProps={typesProps} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
+          <AnimatedTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
           <CustomFastImage style={styles.TypesDivider} source={dividerWinnerSource} />
         </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
@@ -302,9 +288,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
             <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
           </Animated.View >
           <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>
-            <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>
+            <AnimatedTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
             <CustomFastImage source={dividerSource} style={styles.Divider} />
-            <AnimatedTextInput animatedProps={balanceProps} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null}/>
+            <AnimatedTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
           </Animated.View>
         </Animated.View>
       </AnimatedPress>

@@ -1,6 +1,6 @@
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
 import { Platform, ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
-import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle, useAnimatedProps } from 'react-native-reanimated'
+import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { Device, images, isNumber } from '@utils'
 import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -131,7 +131,8 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
   const visibilityType = useSharedValue<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default)
   const scaleProgress = useSharedValue(scale)
-  const amountValue = useSharedValue<number>(amount)
+  const amountRef = useRef(null)
+  const amountValueRef = useRef<number>(null)
 
   // const chipImageSource = useSharedValue(images[type].uri)
   const chipImageRef = useRef(null)
@@ -207,18 +208,6 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     }
   })
 
-  const amountProps = useAnimatedProps(() => {
-    return {
-      text: `${amountValue.value} `
-    } as any
-  }, [])
-
-  // const chipImageProps = useAnimatedProps(() => {
-  //   return {
-  //     source: { isLocal: true, uri: chipImageSource.value }
-  //   } as any
-  // }, [])
-
   useImperativeHandle(ref, () => ({
     reset: () => {
       positionX.value = 0
@@ -226,8 +215,8 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       scaleProgress.value = 1
       visibilityProgress.value = 0
       visibilityType.value = BlockBankChipVisibilityAnimationType.Default
-
-      amountValue.value = 0
+      amountRef?.current?.setNativeProps({ text: `${0}` })
+      amountValueRef.current = 0
       scaleValueRef.current = 1
       visibilityValueRef.current = false
       positionValueRef.current = { x: 0, y: 0 }
@@ -241,11 +230,12 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       visibilityProgress,
     }),
 
-    getAmount: () => amountValue.value,
+    getAmount: () => amountValueRef.current,
 
     setAmount: (amount: number) => {
-      if (amountValue.value !== amount) {
-        amountValue.value = amount
+      if (amountValueRef.current !== amount) {
+        amountValueRef.current = amount
+        amountRef?.current?.setNativeProps({ text: `${amount}` })
       }
     },
 
@@ -321,7 +311,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
 
   return (
     <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
-      <AnimatedTextInput pointerEvents={'none'} animatedProps={amountProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
+      <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
       <ReanimatedFastImage pointerEvents={'none'} /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
     </AnimatedPress>
   )
@@ -377,7 +367,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   } = props
 
   const store = useStores()
-  const totalPotAmount = useSharedValue<number>(0)
+  const totalPotAmount = useRef<number>(0)
+  const totalPotRef = useRef(null)
   const totalPotOpacity = useSharedValue<number>(0)
   const collectProgress = useSharedValue<number>(0)
 
@@ -391,8 +382,9 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     const noAmount = amount === '0' || amount === '0BB'
     const opacity = (hidePot || noAmount) ? 0 : 1
 
-    if (totalPotAmount.value !== amount && opacity === 1) {
-      totalPotAmount.value = amount
+    if (totalPotAmount.current !== amount && opacity === 1) {
+      totalPotAmount.current = amount
+      totalPotRef?.current?.setNativeProps({ text: `Pot: ${amount}` })
     }
 
     if (totalPotOpacity.value !== opacity) {
@@ -405,12 +397,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     return {
       opacity: totalPotOpacity.value,
     }
-  }, [])
-
-  const totalPotProps = useAnimatedProps(() => {
-    return {
-      text: `Pot: ${totalPotAmount.value}`
-    } as any
   }, [])
 
   const getPotInfo = (index: number) => {
@@ -694,7 +680,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     })
   ).concat([
     <AnimatedTextInput
-      animatedProps={totalPotProps}
+      ref={totalPotRef}
       key={'total-pot-amount'}
       style={[styles.TotalPot, totalPotStyle]}
       editable={false}

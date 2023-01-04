@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import Animated, { Extrapolation, interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { TextInput } from 'react-native'
 import { images } from '@utils'
 import { CustomFastImage } from '../../../../../components/custom-fast-image'
@@ -25,7 +25,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   const { duration: DURATION } = props
 
   const visibility = useSharedValue(0)
-  const spinning = useSharedValue('00')
+  const spinningRef = useRef(null)
   const bump = useSharedValue(0)
 
   const style = useAnimatedStyle(() => {
@@ -46,14 +46,9 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   })
 
   const updateTextAmount = (time: number) => {
-    spinning.value = `0${time}`.slice(-2)
+    const text = `0${time}`.slice(-2)
+    spinningRef?.current?.setNativeProps({ text: `${text}` })
   }
-
-  const spinningValue = useAnimatedProps(() => {
-    return {
-      text: `${spinning.value}`
-    } as any
-  }, [])
 
   useImperativeHandle(ref, () => ({
 
@@ -78,7 +73,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   return (
     <Animated.View style={[styles.Container, style]}>
       <CustomFastImage style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']} />
-      <AnimatedTextInput animatedProps={spinningValue} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} />
+      <AnimatedTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} value='00' />
     </Animated.View>
   )
 

@@ -18,16 +18,18 @@ export const styles = StyleSheet.create({
   Badge: {
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
     position: 'absolute',
-    textAlign: 'center',
+    bottom: PLAYER_WIDTH * 0.60,
+    left: 0.75 * Device.tableScale,
     color: colors.palette.white,
     fontFamily: fonts.regular,
     borderRadius: 2.2 * Device.tableScale,
-    alignSelf: 'flex-start',
-    width: 'auto',
-    left: 0.75 * Device.tableScale,
-    // right: 2 * Device.tableScale,
     borderColor: colors.palette.white,
     borderWidth: 0.5 * Device.tableScale,
+    alignSelf: 'center',
+    textAlign: 'center',
+    paddingHorizontal: 4 * Device.tableScale,
+    paddingVertical: 0,
+    height: 14 * Device.tableScale,
   },
 
   NoteIndicator: {
@@ -45,26 +47,10 @@ export const styles = StyleSheet.create({
 
   FontSmall: {
     fontSize: 6.5 * Device.tableScale,
-    paddingHorizontal: 4 * Device.tableScale,
-    paddingVertical: 2.5 * Device.tableScale,
-    lineHeight: 8 * Device.tableScale,
-    top: PLAYER_WIDTH * 0.65,
   },
 
   FontMiddle: {
     fontSize: 10 * Device.tableScale,
-    paddingHorizontal: 4 * Device.tableScale,
-    lineHeight: 12 * Device.tableScale,
-    paddingVertical: 0,
-    top: PLAYER_WIDTH * 0.67,
-  },
-
-  FontLarge: {
-    fontSize: 12 * Device.tableScale,
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-    lineHeight: 14 * Device.tableScale,
-    top: PLAYER_WIDTH * 0.65,
   },
 
   Icon: {
@@ -82,17 +68,17 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
   },
 
-  BadgeAllIn: { backgroundColor: colors.palette.redA8, color: colors.palette.white },
-  BadgeRaise: { backgroundColor: colors.palette.orangeD3, color: colors.palette.white },
-  BadgeFold: { backgroundColor: colors.palette.green36, color: colors.palette.black21, borderColor: colors.palette.black21, },
-  BadgeCall: { backgroundColor: colors.palette.green4C, color: colors.palette.white },
-  BadgeCheck: { backgroundColor: colors.palette.green4C, color: colors.palette.white },
-  BadgeStraddle: { backgroundColor: colors.palette.blueC9, color: colors.palette.white },
-  BadgeSB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white },
-  BadgeBB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white },
-  BadgeMuck: { backgroundColor: colors.palette.black75, color: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeWaitingForBlinds: { backgroundColor: colors.palette.black75, color: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeExtraTime: { backgroundColor: colors.palette.black75, color: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeDisconnectedTime: { backgroundColor: colors.palette.black75, color: colors.palette.white, width: PLAYER_WIDTH },
-  BadgeWaitingForRebuy: { backgroundColor: colors.palette.black75, color: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeAllIn: { backgroundColor: colors.palette.redA8, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeRaise: { backgroundColor: colors.palette.orangeD3, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeFold: { backgroundColor: colors.palette.green36, color: colors.palette.black21, borderColor: colors.palette.black21, width: 'auto' },
+  BadgeCall: { backgroundColor: colors.palette.green4C, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeCheck: { backgroundColor: colors.palette.green4C, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeStraddle: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeSB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeBB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeMuck: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeWaitingForBlinds: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeExtraTime: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeDisconnectedTime: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
+  BadgeWaitingForRebuy: { backgroundColor: colors.palette.black75, color: colors.palette.white, borderColor: colors.palette.white, width: PLAYER_WIDTH },
 })
