@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { AppLogo, CustomText, CustomPressable, StatusBar } from '@components'
+import { AppLogo, CustomText, CustomPressable, StatusBar, ButtonType } from "@components"
 import { config } from '@config'
 
 import { styles } from './guest-auto-logout.styles'
