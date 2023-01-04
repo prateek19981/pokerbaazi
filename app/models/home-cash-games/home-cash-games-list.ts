@@ -80,7 +80,7 @@ export const HomeCashGamesGroupsListModel = types
       const coinTypeId = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
 
       list.forEach((item) => {
-        if (coinTypeId === item.coinTypeId && (!activeMiniGameTypes.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))) {
+        if (coinTypeId === item.coinTypeId && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))) {
           const [address] = item.serverAddress.split(';')
           finalList.push({
             ...item,
@@ -139,7 +139,7 @@ export const HomeCashGamesGroupsListModel = types
         const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : null
         const finalList = []
         response.list.forEach((item) => {
-          if (item.coinType === coinTypeId && (!activeMiniGameTypes.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
+          if (item.coinType === coinTypeId && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
             const key = `${item.gameId}_${item.bigBlind}`
             finalList.push({
               ...item,
@@ -181,6 +181,7 @@ export const HomeCashGamesGroupsListModel = types
             return self.convertZoomList(response?.msg?.list, listType)
           }
         } catch (e) {
+          console.log(e)
           Sentry.log(`Error in fetching lobby list -${e}`)
         }
       }

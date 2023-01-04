@@ -6,7 +6,6 @@ import { styles, PLAYER_WIDTH } from './status-labels.styles'
 import { images } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
 import { animateTiming } from '../../common/common'
-import { colors } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export interface StatusLabelsVars {
