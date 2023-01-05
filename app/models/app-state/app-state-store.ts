@@ -30,6 +30,7 @@ export const AppStateModel = types
     achievedMilestone: null,
     isDrawerOpen: false,
     isStartTutorialVisible: false,
+    tutorialInHindi: false
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -157,6 +158,10 @@ export const AppStateModel = types
 
     setStartTutorialVisible: (status: boolean) => {
       self.isStartTutorialVisible = status
+    },
+
+    setTutorialInHindi: (status: boolean) => {
+      self.tutorialInHindi = status
     },
 
     setTutorialClosed: (status: boolean) => {

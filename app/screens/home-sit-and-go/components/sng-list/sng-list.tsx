@@ -58,7 +58,8 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
         lobbyId: tourney.lobbyId,
-        gameId: tourney.gameId
+        gameId: tourney.gameId,
+        tourneyShortName: tourney.tourneyShortName
       }
     })
   }).current

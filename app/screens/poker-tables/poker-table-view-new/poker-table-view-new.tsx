@@ -27,6 +27,7 @@ import { TableLogsButton } from '../poker-table-view/components/table-logs-butto
 import { TableCloseButton } from '../poker-table-view-new/components/table-close-button/table-close-button'
 import { CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
+import { LOBBY_ID } from '@constants'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -232,6 +233,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
           table.eventQueueManager.executeInitEvent()
 
           trackTableOpened()
+
+          if (table.lobbyId === LOBBY_ID.TUTORIAL) {
+            await table.playTutorial()
+          }
 
         }
 
