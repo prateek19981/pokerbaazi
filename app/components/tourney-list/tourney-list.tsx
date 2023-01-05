@@ -228,6 +228,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           gameType: tourney.gameType,
           serverUrl: tourney.serverUrl,
           tourneyName: tourney.tourneyName,
+          tourneyShortName: tourney.tourneyShortName,
           listType
         },
       })
