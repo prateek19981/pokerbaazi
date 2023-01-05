@@ -20,6 +20,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     listHeight = '100%',
     listWidth = width,
     isRefreshing = false,
+    refreshControl,
     onRefresh,
     renderItem,
     forwardedRef = null,
@@ -41,7 +42,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     showsHorizontalScrollIndicator = false,
     scrollEventThrottle = 16,
     stickyHeaderIndices,
-    initialScrollIndex
+    initialScrollIndex,
   } = props
 
   const renderEmptyComponent = () => {
@@ -81,6 +82,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
           data={data}
           renderItem={renderItem}
           onRefresh={onRefresh}
+          refreshControl={refreshControl}
           estimatedItemSize={estimatedItemSize}
           ListEmptyComponent={isLoading ? null : renderEmptyComponent}
           keyExtractor={keyExtractor}

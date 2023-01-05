@@ -1,6 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from "@baazi-games/rn-utils-device"
+import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from "@navigation"
 
+export const FILTERS_CONTAINER_HEIGHT = 100
+export const BANNERS_CONTAINER_HEIGHT = 106
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TitleContainer: {
     flexDirection: 'row',
@@ -8,21 +12,35 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center'
   },
   Container: {
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
     height: '100%',
     padding: 0,
   } as ViewStyle,
-  ShadowWrapper: {
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
+
+  FiltersListParentContainer: {
+    flex: 1
   } as ViewStyle,
+
+  FiltersContainer: {
+    overflow: 'hidden',
+    position: 'absolute',
+    zIndex: 99,
+    height: FILTERS_CONTAINER_HEIGHT + BANNERS_CONTAINER_HEIGHT,
+    top: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
+  } as ViewStyle,
+
+  FiltersAnimatedContainer: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    width: Device.screenWidth,
+    zIndex: 1
+  } as ViewStyle,
+
+  BannersAnimatedContainer: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    width: Device.screenWidth,
+  } as ViewStyle,
+
   DropDownContainer: {
     backgroundColor: colors.inverseWhiteBlackColor,
     shadowColor: colors.palette.shadowColor,
@@ -45,11 +63,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
     flex: 1,
     justifyContent: 'space-between',
-  } as ViewStyle,
-  FiltersContainer: {
-    top: 0,
-    marginVertical: 6,
-    zIndex: 1,
   } as ViewStyle,
 
   Wrapper: {
@@ -258,5 +271,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  TabImage: {
+    width: 20,
+    height: 20,
+  } as ImageStyle,
+
+  TabView: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 })

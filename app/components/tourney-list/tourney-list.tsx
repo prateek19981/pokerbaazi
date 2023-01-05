@@ -1,25 +1,25 @@
-import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
-import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import React, { FunctionComponent, memo, useMemo, useRef } from "react"
+import { RefreshControl, View } from "react-native"
+import { useNavigation } from "@react-navigation/native"
 
-import { colors, Icon, useTheme } from '@theme'
-import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { translate } from '@translate'
-import { useStores } from '@models'
-import { GAME_LIST_TYPE, GameVariants } from '@constants'
-import { config } from '@config'
-import { CustomFlashList } from '../custom-flash-list'
-import { SngListCompact } from '../sng'
-import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
+import { colors, Icon, useTheme } from "@theme"
+import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from "@utils"
+import { translate } from "@translate"
+import { useStores } from "@models"
+import { GAME_LIST_TYPE, GameVariants } from "@constants"
+import { config } from "@config"
+import { CustomFlashList } from "../custom-flash-list"
+import { SngListCompact } from "../sng"
+import { CustomText, CustomTouchableOpacity } from "../custom-native-components"
+import { CustomShimmerPlaceholder } from "../custom-shimmer-placeholder"
 
-import SectionRedirection from '../common-assets/section-redirection.svg'
+import SectionRedirection from "../common-assets/section-redirection.svg"
 
-import { TourneysListProps } from './tourney-list.props'
-import { makeStyles } from './tourney-list.styles'
-import { TinyCarouselReanimated } from '../carousel-reanimated'
-import { TourneyListItem } from '../tourney-list-item'
-import { CustomGradient } from '../custom-gradient'
+import { TourneysListProps } from "./tourney-list.props"
+import { makeStyles } from "./tourney-list.styles"
+import { TourneyListItem } from "../tourney-list-item"
+import { CustomGradient } from "../custom-gradient"
+import { BANNERS_CONTAINER_HEIGHT, FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
 
 enum TITLE {
   NO_TITLE = -1,
@@ -103,7 +103,7 @@ const SngListComponent = (props: any) => {
 }
 
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
-  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, banners, listType } = props
+  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, listType, onScrollListener, HeaderComponent } = props
 
   const store = useStores()
   const tabFocusedRef = useRef(tabFocused)
@@ -235,13 +235,10 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   }).current
 
   const ListHeader = useMemo(() => {
-    if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
-      return (
-        <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
-      )
-    } else {
-      return null
+    if (HeaderComponent) {
+      return <HeaderComponent />
     }
+    return <View style={styles.HeaderContainer} />
   }, [])
 
   const renderItem = ({ item }) => {
@@ -272,8 +269,14 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         data={data}
         estimatedItemSize={134}
         renderItem={renderItem}
-        isRefreshing={isRefreshing}
-        onRefresh={onRefresh}
+        refreshControl={
+          <RefreshControl
+            onRefresh={onRefresh}
+            refreshing={isRefreshing}
+            progressViewOffset={FILTERS_CONTAINER_HEIGHT + BANNERS_CONTAINER_HEIGHT}
+          />
+        }
+        onScroll={onScrollListener}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}

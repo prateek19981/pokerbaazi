@@ -29,7 +29,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   InputContainer: {
     flex: 1,
-    marginLeft: 12,
     color: colors.inverseBlackWhiteColor
   },
 
@@ -47,6 +46,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 10,
     right: 10
   } as Insets,
+
+  FilterOverlayIcon: {
+    marginRight: 6,
+  },
 
   ClearSearchIcon: {
 

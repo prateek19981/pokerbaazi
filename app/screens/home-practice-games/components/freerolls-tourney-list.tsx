@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useRef, useState } from "react"
+import { observer } from "mobx-react-lite"
 
-import { TourneyList, GenericErrorLottie } from '@components'
-import { useStores } from '@models'
-import { translate } from '@translate'
-import { images } from '@utils'
+import { GenericErrorLottie, TinyCarouselReanimated, TourneyList } from "@components"
+import { useStores } from "@models"
+import { translate } from "@translate"
+import { images } from "@utils"
 
-import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
-import { useFocusEffect } from '@react-navigation/native'
+import { GAME_LIST_TYPE, LOBBY_TYPE } from "@constants"
+import { useFocusEffect } from "@react-navigation/native"
 
 interface FreerollsTourneyListProps {
   navigation: any
@@ -51,6 +51,16 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
     }
   }, [])
 
+  const HeaderComponent = useCallback(() => {
+    if (!store.AppStaticConfigStore.playStoreHideDetails && store?.AppConfigStore?.tournamentList?.length) {
+      return (
+        <TinyCarouselReanimated tournamentBanners={store?.AppConfigStore?.tournamentList} from={GAME_LIST_TYPE.FREE_ROLL} showHowToPlay={true}/>
+      )
+    } else {
+      return null
+    }
+  }, [])
+
   return (
     <>
       {
@@ -70,7 +80,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
               onRefresh={onTourneyRefresh}
               isRefreshing={isRefreshing}
               isPlaceholderVisible={isLoading && !list?.length}
-              banners={store?.AppConfigStore?.freeRollList}
+              HeaderComponent={HeaderComponent}
               listType={GAME_LIST_TYPE.FREE_ROLL}
             />)
       }
