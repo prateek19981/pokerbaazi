@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
 
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
-  const blocksVisibility = useSharedValue(0)
+  const blocksVisibility = useSharedValue(0, true)
   const store = useStores()
 
   const blocks = {
