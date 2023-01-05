@@ -303,7 +303,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
   if (currentUser?.caption === 'Sitout') {
     reJoinState.isAutoSitout = currentUser.userChips === 0
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-    if (currentUser.userChips === 0) {
+    if (currentUser.userChips === 0 && !this.bustOutModalShown) {
       const gameState: any = { }
       gameState.gameTableMessagesDetails = {
         id: 299,
@@ -312,9 +312,13 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       }
       gameState.gameHandId = this.gameHandId
       this.fireAnimationEvent('table-common-message-show', gameState)
+      this.bustOutModalShown = true
     }
     this.fireAnimationEvent('table-rejoin-show', reJoinState)
   } else {
+    if (this.bustOutModalShown) {
+      this.bustOutModalShown = false
+    }
     this.fireAnimationEvent('table-rejoin-hide', hideState)
   }
 
@@ -368,6 +372,9 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
           this.fireAnimationEvent('table-user-seated', userSeatedState)
           this.fireAnimationEvent('table-common-message-modal-hide', hideState)
+          if (this.bustOutModalShown) {
+            this.bustOutModalShown = false
+          }
         }
 
         this.gameState.updateGameState('table-free-seat', gameState)

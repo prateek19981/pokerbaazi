@@ -20,9 +20,7 @@ export const styles = StyleSheet.create({
     opacity: 1,
   } as ViewStyle,
 
-  RowContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  AppLogoContainer: {
     marginTop: 25,
   } as ViewStyle,
 
@@ -33,17 +31,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     width: '70%',
   } as TextStyle,
-
-  PokerBaaziImage: {
-    height: 63,
-    width: 72,
-  } as ImageStyle,
-
-  GameTypeImage: {
-    display: 'none',
-    height: 150,
-    width: 184,
-  } as ImageStyle,
 
   ButtonContainer: {
     height: 50,

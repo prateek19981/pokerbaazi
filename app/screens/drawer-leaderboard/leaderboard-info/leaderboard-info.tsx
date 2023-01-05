@@ -489,7 +489,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           </SwipeModal>
         </>
       )}
-      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} isBottomTab={true} />
+      <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} />
     </View>
   )
 },)

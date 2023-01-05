@@ -109,6 +109,7 @@ export * from './head-to-practice-table-modal'
 export * from './custom-audio-player-component'
 export * from './shorts'
 export * from './poker-shuffled-modal'
+export * from './app-logo'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

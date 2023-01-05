@@ -4,6 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import {
   AnimatedFastImage,
+  AppLogo,
   CustomImage,
   CustomImageBackground,
   CustomKeyboardAvoidingView,
@@ -212,7 +213,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
             <AnimatedFastImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
-            <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
+            <AppLogo containerStyle={[styles.TitleLogo, { opacity: imageLogoOpacity }]} animated={true}/>
           </CustomTouchableOpacity>
 
           {
