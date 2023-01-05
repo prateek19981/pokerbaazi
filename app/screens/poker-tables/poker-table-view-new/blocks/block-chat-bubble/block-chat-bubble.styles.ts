@@ -1,5 +1,5 @@
 import { Device } from '@utils'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle } from "react-native"
 import { colors, fonts } from '@theme'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 
@@ -18,8 +18,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     paddingHorizontal: 5 * Device.tableScale,
     includeFontPadding: false,
-    textAlignVertical: 'vertical',
+    textAlignVertical: "center",
     paddingVertical: 5 * Device.tableScale,
-  },
+  } as TextStyle,
 
 })

@@ -80,7 +80,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
     if (user.username === sfsLoginDetails.username) {
       user.cards = getFormattedCards.call(this, userCards)
     } else {
-      user.cards = ['fold', 'sitOut', 'waitingForBlinds', 'reserved'].includes(user.state) ? [] : new Array(gameNumberOfCards).fill('CB')
+      user.cards = ['fold', 'sitOut', 'waitingForBlinds', 'reserved', 'disconnected'].includes(user.state) ? [] : new Array(gameNumberOfCards).fill('CB')
     }
   })
 
