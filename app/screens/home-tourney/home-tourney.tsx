@@ -237,59 +237,61 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     </View>
   )
 
-  const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+  const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const newScrollYPosition = e?.nativeEvent?.contentOffset?.y
 
-    if (newScrollYPosition < FILTERS_CONTAINER_HEIGHT) {
-      return
+    if (newScrollYPosition > FILTERS_CONTAINER_HEIGHT) {
+
+      const direction = newScrollYPosition > scrollYPosition.current ? 'up' : 'down'
+      const animationArray = []
+      console.log({ newScrollYPosition, direction, isFiltersVisible, isBannersVisible })
+
+      if (direction === "up") {
+
+        if (isFiltersVisible.current) {
+          isFiltersVisible.current = false
+          animationArray.push(Animated.timing(translateY, {
+            toValue: -FILTERS_CONTAINER_HEIGHT,
+            useNativeDriver: true,
+            duration: 500
+          }))
+        }
+
+        if (isBannersVisible.current) {
+          isBannersVisible.current = false
+          animationArray.push(Animated.timing(translateYBanners, {
+            toValue: -(BANNERS_CONTAINER_HEIGHT + FILTERS_CONTAINER_HEIGHT),
+            useNativeDriver: true,
+            duration: 500
+          }))
+        }
+
+      } else if (direction === "down") {
+        if (!isFiltersVisible.current) {
+          isFiltersVisible.current = true
+          animationArray.push(Animated.timing(translateY, {
+            toValue: 0,
+            useNativeDriver: true,
+            duration: 500
+          }))
+        }
+
+        if (!isBannersVisible.current) {
+          isBannersVisible.current = true
+          animationArray.push(Animated.timing(translateYBanners, {
+            toValue: 0,
+            useNativeDriver: true,
+            duration: 500
+          }))
+        }
+      }
+      if (animationArray.length) {
+        Animated.parallel(animationArray).start()
+      }
+      scrollYPosition.current = newScrollYPosition
     }
 
-    const animationArray = []
-
-    if (newScrollYPosition > scrollYPosition.current) {
-
-      if (isFiltersVisible.current) {
-        isFiltersVisible.current = false
-        animationArray.push(Animated.timing(translateY, {
-          toValue: -FILTERS_CONTAINER_HEIGHT,
-          useNativeDriver: true,
-          duration: 500
-        }))
-      }
-
-      if (isBannersVisible.current) {
-        isBannersVisible.current = false
-        animationArray.push(Animated.timing(translateYBanners, {
-          toValue: -(BANNERS_CONTAINER_HEIGHT + FILTERS_CONTAINER_HEIGHT),
-          useNativeDriver: true,
-          duration: 500
-        }))
-      }
-
-    } else if (newScrollYPosition < scrollYPosition.current) {
-      if (!isFiltersVisible.current) {
-        isFiltersVisible.current = true
-        animationArray.push(Animated.timing(translateY, {
-          toValue: 0,
-          useNativeDriver: true,
-          duration: 500
-        }))
-      }
-
-      if (!isBannersVisible.current && newScrollYPosition < (FILTERS_CONTAINER_HEIGHT + BANNERS_CONTAINER_HEIGHT)) {
-        isBannersVisible.current = true
-        animationArray.push(Animated.timing(translateYBanners, {
-          toValue: 0,
-          useNativeDriver: true,
-          duration: 500
-        }))
-      }
-    }
-    if (animationArray.length) {
-      Animated.parallel(animationArray).start()
-    }
-    scrollYPosition.current = newScrollYPosition
-  }
+  }).current
 
   const onSearchFilter = debounce((searchQuery) => {
     store.HomeTourneysListStore.filterDetails.applyFilter({ [SEARCH_FILTER_KEY]: searchQuery })
