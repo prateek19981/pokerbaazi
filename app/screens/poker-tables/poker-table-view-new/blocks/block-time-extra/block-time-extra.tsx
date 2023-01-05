@@ -24,9 +24,9 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<BlockTimeExtraRef>) => {
   const { duration: DURATION } = props
 
-  const visibility = useSharedValue(0)
+  const visibility = useSharedValue(0, true)
   const spinningRef = useRef(null)
-  const bump = useSharedValue(0)
+  const bump = useSharedValue(0, true)
 
   const style = useAnimatedStyle(() => {
     const scale = interpolate(bump.value, [0, 0.5, 1], [1, 1.1, 1], Extrapolation.CLAMP)

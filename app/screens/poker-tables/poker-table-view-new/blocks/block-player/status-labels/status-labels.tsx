@@ -78,11 +78,11 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
   const { style, duration: DURATION } = props
 
-  const actionProgress = useSharedValue(0)
-  const blackoutProgress = useSharedValue(0)
-  const sitoutProgress = useSharedValue(0)
+  const actionProgress = useSharedValue(0, true)
+  const blackoutProgress = useSharedValue(0, true)
+  const sitoutProgress = useSharedValue(0, true)
 
-  const noteIndicatorValue = useSharedValue(0)
+  const noteIndicatorValue = useSharedValue(0, true)
 
   const badgeRef = useRef<TextInput>(null)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)

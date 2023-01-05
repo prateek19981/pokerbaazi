@@ -98,12 +98,12 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const usernameRef = useRef(null)
   const balanceRef = useRef(null)
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
-  const scaleProgress = useSharedValue(0)
-  const flipProgress = useSharedValue(0)
-  const typesProgress = useSharedValue(0)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
+  const scaleProgress = useSharedValue(0, true)
+  const flipProgress = useSharedValue(0, true)
+  const typesProgress = useSharedValue(0, true)
 
-  const badgeColor = useSharedValue(colors.palette.grey70)
+  const badgeColor = useSharedValue(colors.palette.grey70, true)
 
   const avatarValueRef = useRef<number>(avatar)
   const visibilityValueRef = useRef<boolean>(visibility)

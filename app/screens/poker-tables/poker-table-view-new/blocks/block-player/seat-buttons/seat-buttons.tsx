@@ -38,7 +38,7 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
 
   const typeImageSource = SEAT_TYPES[type]
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
 
   const typeValueRef = useRef<SeatType>(type)
   const typeImageRef = useRef(null)

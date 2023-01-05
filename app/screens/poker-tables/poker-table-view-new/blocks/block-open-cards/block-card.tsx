@@ -135,32 +135,32 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   const cardImageRef = useRef(null)
   const backImageRef = useRef(null)
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
 
-  const visibilityType = useSharedValue(undefined)
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
-  const angleType = useSharedValue(BlockCardAngleAnimationType.Default)
-  const angleProgress = useSharedValue(angle)
-  const scaleProgress = useSharedValue(scale)
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const flipProgress = supportFlip && useSharedValue(flip ? 1 : 0)
+  const visibilityType = useSharedValue(undefined, true)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
+  const angleType = useSharedValue(BlockCardAngleAnimationType.Default, true)
+  const angleProgress = useSharedValue(angle, true)
+  const scaleProgress = useSharedValue(scale, true)
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const flipType = supportFlip && useSharedValue(BlockCardFlipAnimationType.Right)
+  const flipProgress = supportFlip && useSharedValue(flip ? 1 : 0, true)
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadeProgress = supportShade && useSharedValue(shade ? 1 : 0)
+  const flipType = supportFlip && useSharedValue(BlockCardFlipAnimationType.Right, true)
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const bezelProgress = supportBezel && useSharedValue(bezel ? 1 : 0)
+  const shadeProgress = supportShade && useSharedValue(shade ? 1 : 0, true)
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadowProgress = supportShadowAnimation && useSharedValue(0)
+  const bezelProgress = supportBezel && useSharedValue(bezel ? 1 : 0, true)
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const enableElevation = supportShadowAnimation && useSharedValue(1)
+  const shadowProgress = supportShadowAnimation && useSharedValue(0, true)
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const enableElevation = supportShadowAnimation && useSharedValue(1, true)
 
   const cardValueRef = useRef<CardType>(card as CardType)
   const deckBackValueRef = useRef<DeckType>(deck as DeckType)

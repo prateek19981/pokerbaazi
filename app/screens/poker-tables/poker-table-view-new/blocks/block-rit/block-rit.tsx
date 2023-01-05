@@ -23,7 +23,7 @@ export interface BlockRitProps {
 export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((props, ref) => {
   const { visible = false, duration: DURATION } = props
 
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
   const containerStyle = useAnimatedStyle(() => {
     return Device.isIOS ? {

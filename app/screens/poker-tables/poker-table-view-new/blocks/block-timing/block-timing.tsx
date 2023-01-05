@@ -39,8 +39,9 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   const lottieRef = useRef(null)
   const intervalRef = useRef(null)
 
-  const finishing = useSharedValue(0)
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const finishing = useSharedValue(0, true)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
+  const visibilityRef = useRef(!!visible)
 
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
@@ -98,6 +99,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       finishing.value = 0
       visibility.value = 0
+      visibilityRef.current = false
       tickCallback.current = callback
 
       lottieRef.current?.pause()
@@ -130,6 +132,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
               intervalRef.current = null
               finishing.value = 1
               await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
+              visibilityRef.current = false
               finishing.value = 0
             }
           }
@@ -139,11 +142,12 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       }, 50)
 
       await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
+      visibilityRef.current = true
 
     },
 
     hide: async (animate = true) => {
-      if (!visibility.value) return
+      if (!visibilityRef.current) return
 
       await isWait()
 
@@ -157,6 +161,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
 
       if (finished) {
+        visibilityRef.current = false
         lottieRef.current?.reset()
         lottieRef.current?.setNativeProps({ sourceJson: null })
         tickCallback.current = null
@@ -169,7 +174,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     },
 
     reset: async (animate = true) => {
-      if (!visibility.value) return
+      if (!visibilityRef.current) return
 
       await isWait()
 
@@ -183,6 +188,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
 
       if (finished) {
+        visibilityRef.current = false
         lottieRef.current?.reset()
         lottieRef.current?.setNativeProps({ sourceJson: null })
         tickCallback.current = null

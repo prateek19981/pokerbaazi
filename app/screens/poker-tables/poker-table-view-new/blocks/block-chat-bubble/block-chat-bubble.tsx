@@ -25,11 +25,11 @@ const MAX_MESSAGE_LENGTH = 46
 export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props, ref) => {
   const { point, visible = false, duration: DURATION } = props
 
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
   const messageRef = useRef(null)
-  const positionX = useSharedValue(0)
-  const positionY = useSharedValue(0)
+  const positionX = useSharedValue(0, true)
+  const positionY = useSharedValue(0, true)
   const tableWidth = (Device.tableWidth / 2) * Device.tableScale
 
   const containerStyle = useAnimatedStyle(() => {
