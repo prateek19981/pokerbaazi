@@ -149,7 +149,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         </Animated.View>
         {store.AppStaticConfigStore.blockChatsBubbleEnabled && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
         {store.AppStaticConfigStore.blockEmojisEnabled && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
-        {store.AppStaticConfigStore.bockStatusesEnabled && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />}
+        {store.AppStaticConfigStore.blockStatusesEnabled && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />}
       </Animated.View>
     )
   }, [])
