@@ -44,7 +44,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     : customSubTitleStyle
   const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
 
-  const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key) }).current
+  const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key, true) }).current
 
   return (
     <>
