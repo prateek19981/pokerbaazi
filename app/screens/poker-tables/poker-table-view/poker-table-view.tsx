@@ -334,7 +334,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableFTDBonusButton gameState={gameState} table={table} />
       <TableLogsButton modals={modals} table={table} gameState={gameState}/>
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
-      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} roomId={roomId} />
 
       <View style={styles.TableContainer}>
         <CustomImage
