@@ -676,6 +676,7 @@ dependencies {
   // Required for Xiomi Push notifications
   implementation 'com.clevertap.android:clevertap-xiaomi-sdk:1.5.0'
   implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
+  implementation 'com.clevertap.android:clevertap-rendermax-sdk:1.0.1'
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!
