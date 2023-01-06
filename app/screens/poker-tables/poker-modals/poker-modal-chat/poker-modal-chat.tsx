@@ -37,6 +37,7 @@ const CancelButton = props => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
       <CustomPressable
+        useRn={true}
         animationType={AnimationType.OPACITY} onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
         <CustomText style={styles.ChatPhrasesFooterText}>Cancel</CustomText>
       </CustomPressable>
@@ -277,6 +278,7 @@ const PokerModalChatComponent = memo(
     const chatPhrasesItems = ({ item, index }) => {
       return (
         <CustomPressable
+          useRn={true}
           animationType={AnimationType.OPACITY}
           style={[
             styles.ChatPhrasesContainer,
@@ -333,6 +335,7 @@ const PokerModalChatComponent = memo(
     const chatOptions = ({ item, index }) => {
       return (
         <CustomPressable
+          useRn={true}
           animationType={AnimationType.OPACITY}
           style={[
             styles.ChatPhrasesContainer,
@@ -359,6 +362,7 @@ const PokerModalChatComponent = memo(
 
     const renderUsers = useRef(({ item, index }) => (
       <CustomPressable
+        useRn={true}
         animationType={AnimationType.OPACITY}
         style={[
           styles.ChatPhrasesContainer,
@@ -625,6 +629,7 @@ const PokerModalChatComponent = memo(
                   editable={false}
                 />
                 <CustomPressable
+                  useRn={true}
                   animationType={AnimationType.OPACITY} onPress={closeReplyBox} hitSlop={{ top: 20, bottom: 30, left: 30, right: 20 }}>
                   <Icon name={'header-cross'} size={10} color={colors.palette.greyC9} />
                 </CustomPressable>
@@ -635,11 +640,13 @@ const PokerModalChatComponent = memo(
           <View style={styles.ChatActionContainer}>
             <View ref={msgOptionRef} style={styles.MessageOptionContainer}>
               <CustomPressable
+                useRn={true}
                 animationType={AnimationType.OPACITY} style={styles.MessageOptionBlock} onPress={onClickReplyOption}>
                 <CustomImage source={images['image_reply_chat']} style={styles.MessageOptionIcon} />
                 <CustomText style={styles.MessageOptionText}>Reply</CustomText>
               </CustomPressable>
               <CustomPressable
+                useRn={true}
                 animationType={AnimationType.OPACITY} ref={copyRef} style={[styles.MessageOptionBlock, styles.CopyOption]} onPress={onClickCopyOption}>
                 <CustomImage source={images['image_clipboard']} style={styles.MessageOptionIcon} />
                 <CustomText style={styles.MessageOptionText}>Copy</CustomText>
@@ -655,6 +662,7 @@ const PokerModalChatComponent = memo(
               >
                 <View style={styles.AudioContainer} ref={audioContainerRef}>
                   <CustomPressable
+                    useRn={true}
                     animationType={AnimationType.OPACITY} onPress={onDeleteAudio} onLongPress={onDeleteAudio}>
                     <CustomImage source={images['image_bin']} style={styles.BinImage} />
                   </CustomPressable>
@@ -668,7 +676,7 @@ const PokerModalChatComponent = memo(
                   />
                   <View ref={sendAudioRef} style={styles.SendAudioImage}>
                     <CustomPressable
-                      animationType={AnimationType.OPACITY} onPress={onSendAudio}>
+                      animationType={AnimationType.OPACITY} onPress={onSendAudio} useRn={true}>
                       <CustomImage
                         source={images['image_send_button']}
                         style={styles.SendButton}
@@ -680,6 +688,7 @@ const PokerModalChatComponent = memo(
                 <View style={styles.RowCentred} ref={textContainerRef}>
                   <CustomPressable
                     animationType={AnimationType.OPACITY}
+                    useRn={true}
                     style={styles.TagUserContainer}
                     onPress={openUserList}
                     disabled={users.length === 0}
