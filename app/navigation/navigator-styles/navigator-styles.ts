@@ -31,4 +31,5 @@ export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = 
     backgroundColor: colors.tabBarBackgroundColor,
     height: tabBarHeight,
   },
+  lazyPreloadDistance: 0,
 })

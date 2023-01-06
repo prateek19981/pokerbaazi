@@ -8,7 +8,6 @@ import FilterSearchIcon from "../assets/lobby-filter-search-icon.svg"
 
 interface FilterSearchInputProps {
   onSearchFilter: any
-  onClearSearchFilter: ()=> void
 }
 
 const showProps = { display: 'flex', style: { position: 'relative' } }
@@ -19,7 +18,7 @@ export const FilterSearchInput: React.FunctionComponent<FilterSearchInputProps> 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { onSearchFilter, onClearSearchFilter } = props
+  const { onSearchFilter } = props
   const searchQueryRef = useRef(null)
   const clearSearchRef = useRef(null)
 
@@ -32,14 +31,11 @@ export const FilterSearchInput: React.FunctionComponent<FilterSearchInputProps> 
     Keyboard.dismiss()
     clearSearchRef.current?.setNativeProps(hideProps)
     searchQueryRef?.current?.setNativeProps({ text: '' })
-    onClearSearchFilter()
+    onSearchFilter('')
   }).current
 
   useEffect(() => {
-
-    return () => {
-      handleClearSearchButton()
-    }
+    handleClearSearchButton()
   }, [])
 
   return (
