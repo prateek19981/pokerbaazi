@@ -56,7 +56,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
     filterValues.forEach((el, index) => {
       childButtonsRef[index]?.toggleFilter(el.value ? 1 : 0)
     })
-  }, [])
+  }, [filterValues])
 
   useEffect(() => {
     if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
