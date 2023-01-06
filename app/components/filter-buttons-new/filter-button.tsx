@@ -1,12 +1,11 @@
-import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 
-import { AnimationType, CustomPressable, CustomReanimatedText, CustomText } from '@components'
+import { AnimationType, CustomAnimatedText, CustomPressable, CustomText } from '@components'
 import { Icon, useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
-import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
+import { Animated } from 'react-native'
 
 export interface ButtonChildProps {
   onPress: any
@@ -23,49 +22,54 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedValue = useSharedValue(0)
+  const animatedValue = useRef(new Animated.Value(0)).current
+  const animatedValueRef = useRef(0)
 
-  const titleColorStyle = useAnimatedStyle(() => {
-    const color = interpolateColor(animatedValue.value, [0, 1], [colors.filterInactiveTextColor, colors.filterActiveTextColor])
-    return { color }
-  })
+  const titleColorStyle = {
+    color: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [colors.filterInactiveTextColor, colors.filterActiveTextColor]
+    })
+  }
 
-  const borderColorStyle = useAnimatedStyle(() => {
-    const borderColor = interpolateColor(animatedValue.value, [0, 1], [colors.filterInactiveBorderColor, colors.filterActiveBorderColor])
-    return { borderColor }
-  })
+  const borderColorStyle = {
+    borderColor: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [colors.filterInactiveBorderColor, colors.filterActiveBorderColor]
+    })
+  }
 
-  const iconContainerStyle = useAnimatedStyle(() => {
-    const width = animatedValue.value * 16
-    return {
-      width,
-      opacity: animatedValue.value,
-      transform: [{ scale: animatedValue.value }],
-    }
-  })
+  const iconContainerStyle = {
+    width: Animated.multiply(animatedValue, 16),
+    opacity: animatedValue,
+    transform: [{ scale: animatedValue }],
+  }
 
-  const filtersContainerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animatedValue.value,
-      transform: [{ scale: animatedValue.value }]
-    }
-  })
+  const filtersContainerStyle = {
+    opacity: animatedValue,
+    transform: [{ scale: animatedValue }]
+  }
 
-  const filtersIconStyle = useAnimatedStyle(() => {
-    return {
-      opacity: 1 - animatedValue.value,
-      transform: [{ scale: 1 - animatedValue.value }]
-    }
-  })
+  const filtersIconStyle = {
+    opacity: Animated.subtract(1, animatedValue),
+    transform: [{ scale: Animated.subtract(1, animatedValue) }]
+  }
 
   const toggleFilter = async (value) => {
-    await animateTiming(animatedValue, value, { duration: ANIMATION_DURATION })
+    animatedValueRef.current = value
+    return new Promise((resolve) => {
+      Animated.timing(animatedValue, {
+        toValue: value,
+        duration: ANIMATION_DURATION,
+        useNativeDriver: false,
+      }).start(resolve)
+    })
   }
 
   useImperativeHandle(ref, () => ({ toggleFilter }))
 
   useEffect(() => {
-    if (!totalFilterCount !== !animatedValue.value) {
+    if (!totalFilterCount !== !animatedValueRef.current) {
       toggleFilter(totalFilterCount ? 1 : 0)
     }
 
@@ -73,11 +77,11 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
 
   return (
     <CustomPressable
-      animated={true}
+      useRn={true}
       animationType={AnimationType.OPACITY}
       key={'button-' + index}
       style={styles.ButtonContainer}
-      onPress={() => !!onPress && onPress(index, animatedValue.value)}
+      onPress={() => !!onPress && onPress(index, animatedValueRef.current)}
     >
       <Animated.View style={styles.ButtonBackground}>
         <Animated.View style={[styles.ButtonBorder, borderColorStyle]}>
@@ -96,7 +100,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
               </Animated.View>
             </>
           ) : null}
-          <CustomReanimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomReanimatedText>
+          <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
           {iconPosition === 'right' ? (
             <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
               <Icon
