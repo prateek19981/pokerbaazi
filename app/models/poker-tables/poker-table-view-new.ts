@@ -112,10 +112,10 @@ const pokerTableModelHooks = (self) => ({
 
   initializeConnector: () => {
     self.isDummy = false
-    const [address] = self.serverAddress.split(';')
-    self.connector = config.SFS_SERVER.address === address ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(address)
-    if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
-      self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
+    self.serverAddress = self.serverAddress.split(';')
+    self.connector = config.SFS_SERVER.address === self.serverAddress ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(self.serverAddress)
+    if (config.SFS_SERVER.address === self.serverAddress && !self.env.sfsConnector[self.serverAddress]) {
+      self.env.sfsConnector[self.serverAddress] = self.env.getSfsLobbyConnector()
     }
     self.initializeRoom()
     if (!self.connector?.listeners('connected').length) {
