@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-01-09T19:12:29.243Z",
+    "version": "2.2.583+staging-test.hard",
+    "changes": [
+      "Practice game build"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.583.apk"
+  },
+  {
     "time": "2023-01-04T10:27:50.241Z",
     "version": "2.2.576+staging-test.soft",
     "changes": [
