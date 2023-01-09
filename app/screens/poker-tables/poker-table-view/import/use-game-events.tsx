@@ -266,6 +266,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {
+          blocks.commonValues.current?.setZoomGame(true)
           blocks.player.current?.init(null, [], [], true)
           table?.setTableClosed(true)
           modals.tourneyMessage.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })

@@ -188,7 +188,16 @@ const rootAppStateActions = (self) => {
             } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsMainLobbyConnector?.onReconnect()
-            } else {
+            } else if (reason === SFS_IDLE_DISCONNECTION) {
+              self.sfsMainLobbyConnector.removeAllListeners()
+              self.sfsMainLobbyConnector.removeAllSfsListeners()
+              Object.values(self.zoomLobbyConnector).forEach((address:string) => {
+                self.zoomLobbyConnector[address].removeAllListeners()
+                self.zoomLobbyConnector[address].removeAllSfsListeners()
+                self.setZoomLobbyConnector(null, address)
+                delete self.zoomLobbyConnector[address]
+                delete self.isZoomLobbyConnected[address]
+              })
               self.setSfsMainLobbyConnector(null)
             }
           })

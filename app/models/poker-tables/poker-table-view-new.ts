@@ -112,7 +112,7 @@ const pokerTableModelHooks = (self) => ({
 
   initializeConnector: () => {
     self.isDummy = false
-    self.serverAddress = self.serverAddress.split(';')
+    self.serverAddress = self.serverAddress.split(';')[0]
     self.connector = config.SFS_SERVER.address === self.serverAddress ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(self.serverAddress)
     if (config.SFS_SERVER.address === self.serverAddress && !self.env.sfsConnector[self.serverAddress]) {
       self.env.sfsConnector[self.serverAddress] = self.env.getSfsLobbyConnector()
@@ -259,7 +259,7 @@ const pokerTableModelHooks = (self) => ({
           playerHide.seatId = seatId
         }
         const tableGameState = self.room.gameState
-        tableGameState.setState({ userInGame: false, userSeated: false })
+        tableGameState.setState({ userInGame: false, userSeated: false, gameNumberOfSeats: 6, gameNumberOfCards: 2 })
         self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
         self.room.fireAnimationEvent('table-player-hide', playerHide)
         self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })

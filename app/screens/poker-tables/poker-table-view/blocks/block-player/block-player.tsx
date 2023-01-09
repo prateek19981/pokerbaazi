@@ -345,7 +345,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
-    const status = (time: number, seatId: number, statusName: string, isSitOut: boolean = false) => {
+    const status = (time: number, seatId: number, statusName: string, isSitOut = false) => {
       const meta = metadata[seatId]
       if (meta) {
         // if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
@@ -364,7 +364,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         // if(meta.sta)
 
         // Fade player image and badge
-        if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName) || isSitOut) {
+        if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(statusName) || isSitOut) {
           meta.status.isFade.setValue(1)
         } else {
           meta.status.isFade.setValue(0)
