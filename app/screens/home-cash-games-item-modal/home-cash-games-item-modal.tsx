@@ -4,6 +4,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
+  AnimationType,
   CustomAnimatedText,
   CustomImage,
   CustomPressable,
@@ -228,6 +229,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     return (
       <CustomPressable
         useRn={true}
+        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
         cardView={true}
         onPress={onPress}
         style={styles.CardContainerWrapper}
