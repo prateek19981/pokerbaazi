@@ -141,6 +141,16 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async () => {
+      if (store.AuthStore.isLoggedIn && store.sfsMainLobbyConnector) {
+        store.sfsMainLobbyConnector.on('zoomLobbyConnector', handleTourneyStarting)
+      } else {
+        store.sfsMainLobbyConnector && store.sfsMainLobbyConnector.removeListener('zoomLobbyConnector', handleTourneyStarting)
+      }
+    })()
+  }, [store.AuthStore.isLoggedIn, store.sfsMainLobbyConnector])
+
+  useEffect(() => {
+    (async () => {
       if (store.AuthStore.isLoggedIn && store.isLobbyConnected) {
         // Upon receiving this event, we should display a prompt asking
         // user whether he wants to join tournament, which is starting.
@@ -155,13 +165,13 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async () => {
-      if (store.PokerTables.loadUserTables) {
+      if (store.PokerTables.loadUserTables && store.isLobbyConnected) {
         // Automatically open game tables, where user is currently playing.
-        store.lobbyConnector.isConnected && (await store.PokerTables.fetchAutoOpenTables())
+        await store.AuthStore.checkNewLobbyConnection()
         store.PokerTables.setLoadUserTables(false)
       }
     })()
-  }, [store.PokerTables.loadUserTables])
+  }, [store.PokerTables.loadUserTables, store.isLobbyConnected])
 
   return null
 })
