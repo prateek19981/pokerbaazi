@@ -27,6 +27,7 @@ import {
   handleNotification,
   handleNotificationClicked,
   pushNotificationPermission,
+  appTrackingTransparency,
 } from '@utils'
 import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, Sign3, startNetworkLogging } from '@services'
 import { translate } from '@translate'
@@ -131,6 +132,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
     addNotificationListener(appNotificationListener)
+    appTrackingTransparency()
     pushNotificationPermission()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 

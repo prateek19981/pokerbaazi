@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import {
   appendTextForSingular,
-  convertNumberToCommasKLC,
+  convertNumberToCommasKLC, Device,
   getDate,
   getDateDiffInMilliseconds,
   getSuperScript,
@@ -14,7 +14,7 @@ import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomPressable, CustomText } from '../custom-native-components'
+import { AnimationType, CustomImage, CustomPressable, CustomText } from '../custom-native-components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
@@ -75,10 +75,12 @@ const FirstPrizeTicket = (props:any) => {
       {
         prize > 1
           ? <View style={styles.MultipleTicketsContainer}>
-              <CustomText style={styles.FirstPrizeTicketText}>1</CustomText>
-              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
-              <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
-              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>
+                1
+                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
+                <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
+                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
+              </CustomText>
             </View>
           : <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
       }
@@ -108,13 +110,11 @@ const BottomContainerData = (props:any) => {
             : <FirstPrizeAmount styles={styles} firstRankPrize={firstRankPrize} />
         }
       </View>
-      <View style={styles.CardBottomEndTime}>
-        {
-          completionTime
-            ? <CustomText style={styles.TournamentEndText}>{`Takes ~${completionTimeText} to complete`}</CustomText>
-            : null
-        }
-      </View>
+      {
+        completionTime
+          ? <CustomText style={styles.TournamentEndText}>{`Takes ~${completionTimeText} to complete`}</CustomText>
+          : null
+      }
     </View>
   )
 }
@@ -189,19 +189,16 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   return (
     <CustomPressable
       useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       cardView={true}
       style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
       onPress={() => onPress(tourney)}
       unstable_pressDelay={50}
     >
       <View style={styles.CardTopContainer}>
-        <View style={styles.CardTopLeftContainer}>
-          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
-        </View>
+        <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
         <View style={styles.CardTopRightContainer}>
-          <View style={styles.TournamentNameContainer}>
-            <CustomText numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
-          </View>
+          <CustomText numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
           <View style={styles.TournamentInfoContainer}>
             <View style={styles.TournamentPrizeContainer}>
               <PrizeIcon width={16} height={16} style={styles.TournamentPrizeIcon} />
@@ -223,22 +220,19 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               </CustomText>
             </View>
           </View>
-          <View style={styles.TournamentTimeStatusContainer}>
-            <View
-              style={[
-                styles.TournamentTimeStatusView,
-                { borderColor: TourneyPresets[status]?.borderColor },
-                { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
-              ]}
-            >
-              <View style={styles.TournamentTimeView}>
-                <CustomText style={styles.TournamentDateText}>{date}</CustomText>
-                <CustomText style={styles.TournamentTimeText}>{time}</CustomText>
-              </View>
-              <View style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
-                <CustomText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
-                <View style={styles.TournamentStatusArrow}/>
-              </View>
+          <View
+            style={[
+              styles.TournamentTimeStatusView,
+              { borderColor: TourneyPresets[status]?.borderColor },
+              { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
+            ]}
+          >
+            <CustomText style={styles.TournamentDateText}>
+              {date}<CustomText style={styles.TournamentTimeText}> {time}</CustomText>
+            </CustomText>
+            <View style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
+              <CustomText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
+              <View style={styles.TournamentStatusArrow}/>
             </View>
           </View>
         </View>

@@ -349,7 +349,7 @@ export const AppDebug = observer(() => {
               key={menuItem.key}
               style={styles.MenuItem}
               onPress={() => {
-                if (isToggle) {
+                if (menuItem.onPress) {
                   menuItem.onPress()
                 } else if (isNavigation) {
                   navigateTo(menuItem)

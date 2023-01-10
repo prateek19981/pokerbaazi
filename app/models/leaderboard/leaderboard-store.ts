@@ -239,7 +239,7 @@ const leaderboardActions = self => ({
         const cashGame = cashListData.find((game) => String(game.id) === String(groupId))
         params = self.getFilterUserParams(cashGame || {}, filter)
       } else {
-        const tournamentGame = self.tournamentLeaderboardData.find((game) => game.id === self.selectedIndex)
+        const tournamentGame = self.tournamentLeaderboardData[selectedPromotionIndex]
         params = self.getFilterUserParams(tournamentGame || {}, filter)
       }
 

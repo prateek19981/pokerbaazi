@@ -9,15 +9,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   VideoContainer: {
-    width: Device.screenWidth / 2.7,
+    width: '100%',
   },
   PlayButton: {
-    height: 30,
-    width: 30,
+    height: 32,
+    width: 32,
   },
   VideoImage: {
-    height: 100,
-    borderRadius: 4,
+    height: 200,
     marginBottom: 4,
     alignItems: 'center',
     justifyContent: 'center',

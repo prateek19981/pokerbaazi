@@ -63,7 +63,7 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     }
 
     return (
-      <CustomPressable ref={containerRef} style={styles.Container} onPress={onReJoinPress}>
+      <CustomPressable useRn={true} ref={containerRef} style={styles.Container} onPress={onReJoinPress}>
         <CustomText style={styles.ReJoinButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</CustomText>
       </CustomPressable>
     )

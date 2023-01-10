@@ -10,8 +10,7 @@ import { FREEROLL_PRACTICE_TABS, HAND_HISTORY_TABS, LEADERBOARD_TABS } from '@co
 import { AnimationType, CustomPressable, CustomText } from '../custom-native-components'
 
 import { makeStyles } from './active-table-badge.style'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateSpring } from '../../screens/poker-tables/poker-table-view-new/blocks'
+import { Animated, View } from "react-native"
 
 interface ActiveTableBadgeProps {}
 
@@ -44,6 +43,9 @@ const NormalScreens = [
   'PersonalisedTargetExpiredTargetsList', 'PersonalisedTargetDetails',
 ]
 
+const showProps = { display: 'flex', style: { position: 'absolute' } }
+const hideProps = { display: 'none', style: { position: 'relative' } }
+
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
 
   const { colors, isDark } = useTheme()
@@ -52,8 +54,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const store = useStores()
   const navigation = useNavigation()
 
-  const turnIndicatorOpacity = useSharedValue(0)
-  const translateY = useSharedValue(0)
+  const turnIndicatorRef = useRef(null)
+  const translateY = useRef(new Animated.Value(0)).current
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
@@ -74,24 +76,19 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     navigation.dispatch(StackActions.popToTop())
   }).current
 
-  const turnIndicatorStyle = useAnimatedStyle(() => {
-    return {
-      opacity: turnIndicatorOpacity.value,
-      transform: [{ scale: turnIndicatorOpacity.value }]
-    }
-  })
-
-  const containerStyle = useAnimatedStyle(() => {
-    return { transform: [{ translateY: translateY.value }] }
-  })
+  const containerStyle = { transform: [{ translateY }] }
 
   useEffect(() => {
-    animateSpring(turnIndicatorOpacity, isUserTurn ? 1 : 0)
+    turnIndicatorRef.current?.setNativeProps(isUserTurn ? showProps : hideProps)
   }, [isUserTurn])
 
   useEffect(() => {
     if (currentRouteName !== 'PokerTableMain') {
-      animateSpring(translateY, isBottomTab ? -45 : 0)
+      Animated.timing(translateY, {
+        toValue: isBottomTab ? -45 : 0,
+        duration: 250,
+        useNativeDriver: true,
+      }).start()
     }
   }, [isBottomTab, isAllowedScreen])
 
@@ -103,12 +100,12 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   return useMemo(() => {
     return isVisible ? (
-      <CustomPressable animated={true} animationType={AnimationType.OPACITY} style={[styles.OpenTable, containerStyle]} onPress={openGameTables} >
+      <CustomPressable useRn={true} animationType={AnimationType.OPACITY} style={[styles.OpenTable, containerStyle]} onPress={openGameTables} >
         <CustomText style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</CustomText>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
-        <Animated.View style={[styles.UserTurnNotification, turnIndicatorStyle]}>
+        <View ref={turnIndicatorRef} style={styles.UserTurnNotification}>
           <CustomText style={styles.Exclamation}>!</CustomText>
-        </Animated.View>
+        </View>
       </CustomPressable>
     ) : null
   }, [isVisible, activeTablesCount])

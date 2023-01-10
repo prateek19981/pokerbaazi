@@ -1,8 +1,8 @@
 import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, TextInput, ViewStyle } from 'react-native'
+import { StyleProp, ViewStyle } from 'react-native'
 import { Device, images } from '@utils'
-import { CustomImage, CustomLottieView } from '@components'
+import { CustomImage, CustomLottieView, CustomTextInput } from "@components"
 import { styles } from './block-winner.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
@@ -25,8 +25,6 @@ export interface BlockWinnerRef {
   jump: (toSeatId: number, showImmediately?: boolean) => void
   reset: (animate?: boolean) => Promise<void>
 }
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
@@ -133,7 +131,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
   return (
     <Animated.View ref={containerRef} style={[styles.Container, containerStyle]} pointerEvents={'none'}>
-      <AnimatedTextInput style={styles.Amount} ref={amountRef} editable={false} underlineColorAndroid={null}/>
+      <CustomTextInput style={styles.Amount} ref={amountRef} editable={false} underlineColorAndroid={null}/>
       <CustomImage ref={glowRef} style={styles.Backer} resizeMode={'contain'} source={glowSource} />
       <CustomLottieView style={styles.LottieContainer} ref={lottieRef} source={undefined} loop={true} />
     </Animated.View>

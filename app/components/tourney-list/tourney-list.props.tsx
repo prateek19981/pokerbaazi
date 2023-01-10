@@ -8,4 +8,5 @@ export interface TourneysListProps {
   tabFocused: boolean
   banners?: any[]
   listType?: string
+  onScrollListener?: FunctionType
 }

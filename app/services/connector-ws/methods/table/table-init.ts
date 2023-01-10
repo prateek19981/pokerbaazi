@@ -367,7 +367,11 @@ function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
 
-  Object.values(source.potBetOrder || { }).forEach(pot => result.push(this.parseInt(pot)))
+  // calculate ante amount in case of table-init and pass it in gamePots, since we do not get totalAnteAmount here
+  if (Object.values(source.potBetOrder).length > 0)
+    Object.values(source.potBetOrder).forEach(pot => result.push(this.parseInt(pot)))
+  else if (source.ante > 0)
+    result.push(Object.values(source.spectators?.details).length * this.parseInt(source.ante))
 
   return result
 }

@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useCallback, useImperativeHandle, ForwardedRef, Ref } from 'react'
-import { StyleProp, TextInput, ViewStyle, Pressable } from 'react-native'
+import { StyleProp, ViewStyle, Pressable } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -7,7 +7,6 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated'
 import { CustomFastImage } from '../../../../../components/custom-fast-image'
-import { avatars } from './block-player.assets'
 import { styles, PLAYER_HEIGHT } from './block-player.styles'
 import { TOGGLE, animateTiming } from '../common/common'
 import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
@@ -19,6 +18,7 @@ import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { colors } from '@theme'
 import { useStores } from '@models'
+import { CustomTextInput } from "@components"
 
 export interface BlockPlayerProps {
   username?: string
@@ -50,11 +50,6 @@ export interface BlockPlayerRef {
   handStrength: (animate: boolean, types: string[]) => void
 }
 
-export enum BlockPlayerPositionAnimationType {
-  ContinuousMovement = 'continuous-movement',
-  HideRepositionShow = 'hide-reposition-show',
-}
-
 export interface BlockPlayersProps {
   points: PlayerPoints
   duration: DURATION_TYPE
@@ -66,10 +61,7 @@ export interface BlockPlayersRef {
   getAll: () => BlockPlayerRef[]
 }
 
-const ALL_AVATARS = Object.keys(avatars)
-
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export { BlockPlayerTurnsBadge }
 
@@ -279,7 +271,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <SeatButton duration={DURATION} ref={seatRef} />
         <Animated.View style={[styles.TypesContainer, typesStyle]}>
           <CustomFastImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
-          <AnimatedTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
+          <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
           <CustomFastImage style={styles.TypesDivider} source={dividerWinnerSource} />
         </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
@@ -288,9 +280,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
             <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
           </Animated.View >
           <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>
-            <AnimatedTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
+            <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
             <CustomFastImage source={dividerSource} style={styles.Divider} />
-            <AnimatedTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
+            <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
           </Animated.View>
         </Animated.View>
       </AnimatedPress>

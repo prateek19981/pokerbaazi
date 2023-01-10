@@ -204,7 +204,7 @@ export async function initStore() {
         }
       }
 
-      if (!dataFromStorage?.AppConfigStore.homeBanners) {
+      if (!dataFromStorage?.AppConfigStore?.homeBanners) {
         dataFromStorage.AppConfigStore = migrateAppConfigStore(dataFromStorage?.AppConfigStore)
       }
 

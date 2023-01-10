@@ -20,6 +20,7 @@ export const PokerModalNarratorText = observer(
     const store = useStores()
     const animatedTextOpacity = useSharedValue(1)
     const animatedTextTranslate = useSharedValue(0)
+    const { tutorialInHindi } = store.AppStateStore
 
     const TextContainerStyle = useAnimatedStyle(() => {
       return {
@@ -37,9 +38,8 @@ export const PokerModalNarratorText = observer(
     }).current
 
     const updateText = async (params) => {
-      const { tutorialInEnglish } = store.AppStaticConfigStore.tutorialConfig
       const { text, sound } = params
-      const languagePreferred = tutorialInEnglish ? 'english' : 'hindi'
+      const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
       audioPlayerRef.current.resetAudio()
 
       await Promise.all([
@@ -63,15 +63,19 @@ export const PokerModalNarratorText = observer(
 
     }
 
+    const resetHandler = () => {
+      audioPlayerRef.current.resetAudio()
+    }
+
     const handleNarratorText = () => {
       const textArr = narratorText.split(/<color>|<icon>/)
       const updatedText = []
 
       for (const text of textArr) {
-        if (text.includes('<blue>')) {
+        if (text.includes('<yellow>')) {
           updatedText.push(
             <Text key={text} style={styles.ColoredText}>
-              {text.replace('<blue>', '')}
+              {text.replace('<yellow>', '')}
             </Text>,
           )
         } else if (text === 'chip-icon') {
@@ -83,7 +87,7 @@ export const PokerModalNarratorText = observer(
       return updatedText
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, updateText }))
+    useImperativeHandle(ref, () => ({ show, hide, updateText, resetHandler }))
 
     return (
       <SwipeModal

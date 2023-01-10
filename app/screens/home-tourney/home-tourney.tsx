@@ -1,30 +1,33 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Animated, InteractionManager, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  FilterButtonsNew,
   GenericErrorLottie,
+  HeaderAddCashButton,
   IconHeader,
   ScreenHeader,
-  TourneyList,
   Tooltip,
-  HeaderAddCashButton,
-  CustomTouchableOpacity,
-  CustomText,
+  TourneyList,
 } from '@components'
-import { images } from '@utils'
+import { images, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
-import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_TYPE, TOURNEY_FILTERS } from '@constants'
 
 import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
 
 import { HomeTourneyProps } from './home-tourney.props'
-import { makeStyles } from './home-tourney.styles'
+import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-tourney.styles'
 import { HomeTourneyFilterModal } from '../home-tourney-filter-modal/home-tourney-filter-modal'
+import { FilterSearchInput } from '../../components/filter-buttons-new/filter-search-input/filter-search-input'
 
 const customProps = {
   title: 'Tournaments',
@@ -73,13 +76,34 @@ const dropDownData = [
   }
 ]
 
+const TournamentTabIcon = ({ imageUri }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={styles.TabView}>
+      <CustomImage style={styles.TabImage} source={
+        imageUri
+          ? { uri: imageUri }
+          : images['image_all_active_icon']
+      } />
+    </View>
+  )
+}
+
+const SEARCH_FILTER_KEY = 'searchText'
+
 export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const tooltipRef = useRef(null)
+  const isFiltersVisible = useRef(true)
+  const scrollYPosition = useRef(0)
   const { isFailed, filteredList, plsList, nlpList, satelliteList, isFilterModalVisible } = store.HomeTourneysListStore
+
+  const translateY = useRef(new Animated.Value(0)).current
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -153,18 +177,28 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     }
   }, [])
 
+  const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
+
   const tabs = [{
     name: 'TAB1',
-    list: filteredList
+    list: filteredList,
+    label: tournamentTabsData?.tab1?.name || "All",
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab1?.imageUri} />,
   }, {
     name: 'TAB2',
-    list: satelliteList
+    list: satelliteList,
+    label: tournamentTabsData?.tab2?.name || "Satellites",
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab2?.imageUri} />,
   }, {
     name: 'TAB3',
-    list: nlpList
+    list: nlpList,
+    label: tournamentTabsData?.tab3?.name || "Specials",
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab3?.imageUri} />,
   }, {
     name: 'TAB4',
-    list: plsList
+    list: plsList,
+    label: tournamentTabsData?.tab4?.name || "Events",
+    image: <TournamentTabIcon imageUri={tournamentTabsData?.tab4?.imageUri} />,
   }]
 
   const renderPopover = () => (
@@ -199,6 +233,58 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     </View>
   )
 
+  const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const newScrollYPosition = e?.nativeEvent?.contentOffset?.y
+    Keyboard.dismiss()
+
+    if (newScrollYPosition > FILTERS_CONTAINER_HEIGHT && newScrollYPosition !== scrollYPosition.current) {
+
+      const direction = newScrollYPosition > scrollYPosition.current ? 'up' : 'down'
+
+      if (direction === "up") {
+
+        if (isFiltersVisible.current) {
+          isFiltersVisible.current = false
+          Animated.timing(translateY, {
+            toValue: -FILTERS_CONTAINER_HEIGHT,
+            useNativeDriver: true,
+            duration: 500
+          }).start()
+        }
+
+      } else if (direction === "down") {
+        if (!isFiltersVisible.current) {
+          isFiltersVisible.current = true
+          Animated.timing(translateY, {
+            toValue: 0,
+            useNativeDriver: true,
+            duration: 500
+          }).start()
+        }
+      }
+      scrollYPosition.current = newScrollYPosition
+    }
+
+  }).current
+
+  const onSearchFilter = useRef((searchQuery) => {
+    store.HomeTourneysListStore.filterDetails.applyFilter({ [SEARCH_FILTER_KEY]: searchQuery })
+  }).current
+
+  const AnimatedFilters = useMemo(() => (
+    <View style={styles.FiltersContainer} pointerEvents={"box-none"}>
+      <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
+        <FilterButtonsNew
+          filterDetails={store.HomeTourneysListStore.filterDetails}
+          onViewAllFiltersPress={onViewAllFiltersPress}
+          filters={TOURNEY_FILTERS}
+          eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
+        />
+         <FilterSearchInput onSearchFilter={onSearchFilter} />
+      </Animated.View>
+    </View>
+  ), [])
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -207,38 +293,41 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
         showTitleDropDown
         onBackButtonPress={onBackButtonPress}
       />
-      <HomeTourneyTopNavigator
-        tabs={tabs}
-        {...props}
-        onViewAllFiltersPress={onViewAllFiltersPress}
-        renderScreen={(props, tab) => (
-          <>
-            {
-              isFailed
-                ? (
-                  <GenericErrorLottie
-                    detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                    actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                    lottieSource={images['image_no_internet']}
-                    isLottie={false}
-                    isImage={true}
-                    onPress={fetchTourneyList}
-                  />
-                  ) : (
-                  <TourneyList
-                    tabFocused={props.navigation.isFocused()}
-                    tourneyList={tab.list}
-                    onRefresh={onTourneyRefresh}
-                    isRefreshing={isRefreshing}
-                    isPlaceholderVisible={isLoading}
-                    banners={store?.AppConfigStore?.tournamentList}
-                    listType={GAME_LIST_TYPE.TOURNAMENT}
-                  />
-                  )
-            }
-          </>
-        )}
-      />
+      <View style={styles.FiltersListParentContainer}>
+        {AnimatedFilters}
+        <HomeTourneyTopNavigator
+          tabs={tabs}
+          {...props}
+          renderScreen={(props, tab) => (
+            <>
+              {
+                isFailed
+                  ? (
+                    <GenericErrorLottie
+                      detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                      actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                      lottieSource={images['image_no_internet']}
+                      isLottie={false}
+                      isImage={true}
+                      onPress={fetchTourneyList}
+                    />
+                    ) : (
+                    <TourneyList
+                      onScrollListener={onScrollListener}
+                      tabFocused={props.navigation.isFocused()}
+                      tourneyList={tab.list}
+                      onRefresh={onTourneyRefresh}
+                      isRefreshing={isRefreshing}
+                      isPlaceholderVisible={isLoading}
+                      listType={GAME_LIST_TYPE.TOURNAMENT}
+                      banners={store?.AppConfigStore?.tournamentList}
+                    />
+                    )
+              }
+            </>
+          )}
+        />
+      </View>
       <HomeTourneyFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
     </View>
   )

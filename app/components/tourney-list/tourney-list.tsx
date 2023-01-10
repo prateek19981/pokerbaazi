@@ -1,25 +1,27 @@
-import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
-import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import React, { FunctionComponent, memo, useMemo, useRef } from "react"
+import { RefreshControl, View } from "react-native"
+import { useNavigation } from "@react-navigation/native"
 
-import { colors, Icon, useTheme } from '@theme'
-import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { translate } from '@translate'
-import { useStores } from '@models'
-import { GAME_LIST_TYPE, GameVariants } from '@constants'
-import { config } from '@config'
-import { CustomFlashList } from '../custom-flash-list'
-import { SngListCompact } from '../sng'
-import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
+import { colors, Icon, useTheme } from "@theme"
+import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from "@utils"
+import { translate } from "@translate"
+import { useStores } from "@models"
+import { GAME_LIST_TYPE, GameVariants } from "@constants"
+import { config } from "@config"
+import { CustomFlashList } from "../custom-flash-list"
+import { SngListCompact } from "../sng"
+import { CustomText, CustomTouchableOpacity } from "../custom-native-components"
+import { CustomShimmerPlaceholder } from "../custom-shimmer-placeholder"
 
-import SectionRedirection from '../common-assets/section-redirection.svg'
+import SectionRedirection from "../common-assets/section-redirection.svg"
 
-import { TourneysListProps } from './tourney-list.props'
-import { makeStyles } from './tourney-list.styles'
-import { TinyCarouselReanimated } from '../carousel-reanimated'
-import { TourneyListItem } from '../tourney-list-item'
-import { CustomGradient } from '../custom-gradient'
+import { TourneysListProps } from "./tourney-list.props"
+import { makeStyles } from "./tourney-list.styles"
+import { TourneyListItem } from "../tourney-list-item"
+import { CustomGradient } from "../custom-gradient"
+import { FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
+import { TinyCarouselReanimated } from "../carousel-reanimated"
+import { observer } from "mobx-react-lite"
 
 enum TITLE {
   NO_TITLE = -1,
@@ -80,8 +82,13 @@ const titleDetails = [
   }
 ]
 
-const SngListComponent = (props: any) => {
+const SngListComponent = observer((props: any) => {
   const { styles, onHeaderPress, colors } = props
+  const store = useStores()
+
+  if (store.HomeTourneysListStore.filterDetails.searchText) {
+    return null
+  }
 
   return (
     <View style={styles.SectionContainer}>
@@ -100,10 +107,10 @@ const SngListComponent = (props: any) => {
       <SngListCompact />
     </View>
   )
-}
+})
 
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
-  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, banners, listType } = props
+  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, listType, onScrollListener, banners } = props
 
   const store = useStores()
   const tabFocusedRef = useRef(tabFocused)
@@ -228,19 +235,22 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           gameType: tourney.gameType,
           serverUrl: tourney.serverUrl,
           tourneyName: tourney.tourneyName,
+          tourneyShortName: tourney.tourneyShortName,
           listType
         },
       })
     }
   }).current
 
-  const ListHeader = useMemo(() => {
+  const HeaderComponent = useMemo(() => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
-      return (
-        <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
-      )
+      return listType === GAME_LIST_TYPE.TOURNAMENT ? (
+        <View style={styles.HeaderContainer}>
+          <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={false}/>
+        </View>
+      ) : <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={true}/>
     } else {
-      return null
+      return listType === GAME_LIST_TYPE.TOURNAMENT ? <View style={styles.HeaderContainer} /> : null
     }
   }, [])
 
@@ -272,12 +282,18 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         data={data}
         estimatedItemSize={134}
         renderItem={renderItem}
-        isRefreshing={isRefreshing}
-        onRefresh={onRefresh}
+        refreshControl={
+          <RefreshControl
+            onRefresh={onRefresh}
+            refreshing={isRefreshing}
+            progressViewOffset={listType === GAME_LIST_TYPE.TOURNAMENT ? FILTERS_CONTAINER_HEIGHT : 0}
+          />
+        }
+        onScroll={onScrollListener}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-        ListHeaderComponent={ListHeader as any}
+        ListHeaderComponent={HeaderComponent as any}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />

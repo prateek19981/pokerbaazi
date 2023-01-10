@@ -1,11 +1,11 @@
 import React, { forwardRef, Ref, useRef, useImperativeHandle } from 'react'
-import { TextInput } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { images } from '@utils'
 import { CustomFastImage } from '../../../../../../components/custom-fast-image'
 import { styles } from './bounty-chips.styles'
 import { animateTiming } from '../../common/common'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
+import { CustomTextInput } from "@components"
 
 export interface BountyChipsRef {
   show: (animate: boolean, amount: number) => Promise<void>
@@ -17,8 +17,6 @@ export interface BountyChipsProps {
   duration: DURATION_TYPE
   visible?: boolean
 }
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef((props, ref) => {
   const { visible = false, duration: DURATION } = props
@@ -53,7 +51,7 @@ export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef
   return (
     <Animated.View style={[styles.Container, containerStyle]} >
       <CustomFastImage source={images['image_bounty_chip']} style={styles.Image} />
-      <AnimatedTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
+      <CustomTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
     </Animated.View>
   )
 })

@@ -90,10 +90,10 @@ export const NotesInput = memo(
               <CustomText style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</CustomText>
 
               <View style={styles.ButtonContainer}>
-                <CustomPressable onPress={closeModal} style={[styles.CancelButton, styles.CancelSaveButton]}>
+                <CustomPressable useRn={true} onPress={closeModal} style={[styles.CancelButton, styles.CancelSaveButton]}>
                   <CustomText style={styles.ButtonText}>Cancel</CustomText>
                 </CustomPressable>
-                <CustomPressable onPress={onSavePress} style={[styles.SaveButton, styles.CancelSaveButton]}>
+                <CustomPressable useRn={true} onPress={onSavePress} style={[styles.SaveButton, styles.CancelSaveButton]}>
                   <CustomText style={styles.ButtonText}>Save</CustomText>
                 </CustomPressable>
               </View>

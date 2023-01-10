@@ -112,5 +112,20 @@ export const styles = StyleSheet.create({
   CloseImage: {
     width: '100%',
     height: '100%'
+  },
+
+  LearnInHindi: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignSelf: 'center',
+    alignItems: 'center',
+    top: Device.screenHeight / 1.70,
+  },
+
+  HindiText: {
+    fontSize: 16,
+    fontFamily: fonts.bold,
+    color: colors.palette.white,
+    marginRight: 8
   }
 })

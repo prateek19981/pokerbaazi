@@ -351,7 +351,7 @@ const PokerModalBuyInComponent = memo(
                       underlineColorAndroid={null}
                     />
                   </View>
-                  <CustomPressable animated={true} style={styles.AddCashButton} onPress={onPressAddCashError}>
+                  <CustomPressable useRn={true} style={styles.AddCashButton} onPress={onPressAddCashError}>
                     <CustomText style={styles.SmallText}>
                       {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
                     </CustomText>
@@ -409,7 +409,7 @@ const PokerModalBuyInComponent = memo(
                   sliderMin={buyInData.minBuyIn}
                 />
               </View>
-              <CustomPressable ref={buyInButtonRef} animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
+              <CustomPressable ref={buyInButtonRef} useRn={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
               </CustomPressable>
               <CustomTextInput
@@ -441,7 +441,7 @@ const PokerModalBuyInComponent = memo(
             <View style={styles.ErrorButtonContainer}>
               <View ref={addCashButtonRef}>
                 <View style={styles.AddCashButtonContainer}>
-                  <CustomPressable animated={true} style={styles.AddCashErrorButton} onPress={onPressAddCash}>
+                  <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={onPressAddCash}>
                     <CustomText style={styles.AddCashButtonText}>
                       {!Device.isFull ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>
@@ -457,7 +457,7 @@ const PokerModalBuyInComponent = memo(
                 </View>
               </View>
               <View ref={closeButtonRef}>
-                <CustomPressable animated={true} style={styles.CloseErrorButton} onPress={hide}>
+                <CustomPressable useRn={true} style={styles.CloseErrorButton} onPress={hide}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.close')}</CustomText>
                 </CustomPressable>
               </View>

@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
 
   WatchTips: {
     fontSize: 16,
-    paddingTop: 20,
+    paddingTop: 15,
     paddingBottom: 10,
     color: colors.palette.white70,
     fontFamily: fonts.regular,
@@ -53,11 +53,12 @@ export const styles = StyleSheet.create({
 
   LowerContainer: {
     paddingTop: 20,
-    paddingBottom: 32,
+    paddingBottom: 25,
     paddingHorizontal: 28,
     borderBottomLeftRadius: 16,
     borderBottomRightRadius: 16,
     backgroundColor: colors.palette.blue232,
+    alignItems: 'center'
   },
 
   ButtonContainer: {
@@ -69,6 +70,13 @@ export const styles = StyleSheet.create({
   },
 
   ContinueLaterText: {
+    color: colors.palette.whiteD3,
+    fontSize: 18,
+    fontFamily: fonts.regular,
+    paddingTop: 18,
+  },
+
+  TakeMeBackText: {
     color: colors.palette.whiteD3,
     fontSize: 18,
     fontFamily: fonts.regular,

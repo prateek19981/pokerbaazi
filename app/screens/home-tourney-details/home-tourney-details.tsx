@@ -221,7 +221,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         numberOfLines={1}
         style={[styles.HeaderTitleText, tourney.tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}
       >
-        {tourney.tourneyName}
+        {tourney.tourneyShortName || tourney.tourneyName}
       </CustomText>
     </View>
   )

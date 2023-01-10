@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     paddingTop: 5,
     paddingBottom: 10,
     paddingHorizontal: 10,
-    borderColor: colors.palette.greenFE0,
+    borderColor: colors.palette.yellow875,
     borderWidth: 1,
     borderRadius: 8,
     marginLeft: 15,
@@ -53,9 +53,9 @@ export const styles = StyleSheet.create({
   },
 
   ColoredText: {
-    color: colors.palette.greenFF6,
+    color: colors.palette.yellow875,
     fontSize: 13,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.bold,
   },
 
   ChipsIcon: {

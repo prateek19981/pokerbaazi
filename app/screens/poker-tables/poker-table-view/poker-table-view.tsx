@@ -50,6 +50,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const appStateHandler = async (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
+      // Firing dummy table-connect to clear open cards
+      table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
       table.room.initRequest()
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
       table.setInitialized(false)
@@ -332,7 +334,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableFTDBonusButton gameState={gameState} table={table} />
       <TableLogsButton modals={modals} table={table} gameState={gameState}/>
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
-      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} roomId={roomId} />
 
       <View style={styles.TableContainer}>
         <CustomImage

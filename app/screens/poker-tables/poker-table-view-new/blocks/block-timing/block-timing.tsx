@@ -1,12 +1,12 @@
-import React, { ComponentClass, ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
+import { StyleProp, ViewStyle } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { CustomLottieView } from '@components'
+import { CustomLottieView, CustomTextInput } from "@components"
 import timerLottie from './assets/timer-lottie.json'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -27,14 +27,11 @@ const TIMER_LOTTIE_FRAMERATE = 60
 const TIMER_LOTTIE_FRAMES = 60
 const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput as ComponentClass<TextInputProps, unknown>)
-
 export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRef<BlockTimingRef>) => {
 
   const { point, visible = false, duration: DURATION } = props
 
   const tickCallback = useRef(null)
-  const timingTextValue = useRef(null)
   const timingTextRef = useRef(null)
   const lottieRef = useRef(null)
   const intervalRef = useRef(null)
@@ -205,7 +202,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   return (
     <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
       <Animated.View style={[styles.Overflow, cutoffStyle]}>
-        <AnimatedTextInput ref={timingTextRef} style={styles.AmountTextInput} editable={false} underlineColorAndroid={null}/>
+        <CustomTextInput ref={timingTextRef} style={styles.AmountTextInput} editable={false} underlineColorAndroid={null}/>
         <CustomLottieView
             style={styles.SpinnerLottie}
             containerStyle={styles.ContainerSpinnerLottie}

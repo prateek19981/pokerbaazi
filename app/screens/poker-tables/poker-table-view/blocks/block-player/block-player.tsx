@@ -364,7 +364,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         // if(meta.sta)
 
         // Fade player image and badge
-        if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName) || isSitOut) {
+        if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(statusName) || isSitOut) {
           meta.status.isFade.setValue(1)
         } else {
           meta.status.isFade.setValue(0)
