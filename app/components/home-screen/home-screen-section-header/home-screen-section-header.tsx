@@ -3,12 +3,13 @@ import { View } from 'react-native'
 
 import { useTheme } from '@theme'
 
-import { CustomPressable, CustomText } from '../../custom-native-components'
+import { AnimationType, CustomPressable, CustomText } from '../../custom-native-components'
 import { LangToggle } from '../../lang-toggle'
 
 import SectionRedirection from '../../common-assets/section-redirection.svg'
 
 import { makeStyles } from './home-screen-section-header.styles'
+import { Device } from '@utils'
 
 export interface HomeScreenSectionHeaderProps {
   section: any
@@ -54,7 +55,11 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
           {!(section.subTitle === '') && <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>}
         </View>
         {section.sectionRedirection?.redirectionAvailable ? (
-          <CustomPressable useRn={true} onPress={onItemPress}>
+          <CustomPressable
+            useRn={true}
+            animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+            onPress={onItemPress}
+          >
             <View
               style={[
                 styles.SectionHeaderRedirectionContainer,

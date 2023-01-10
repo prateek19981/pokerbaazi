@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomPressable, CustomText, LinearGradientProgress, Tooltip } from '@components'
+import { AnimationType, CustomImage, CustomPressable, CustomText, LinearGradientProgress, Tooltip } from '@components'
 import { convertNumberToCommasKLC, Device, getSplitDateTime, images } from '@utils'
 import { useTheme } from '@theme'
 import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
@@ -80,7 +80,8 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   return (
     <CustomPressable
       style={styles.ShadowWrapper}
-      animated={true}
+      useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       cardView={true}
       onPress={() => onPress(tourney)}
       unstable_pressDelay={150}

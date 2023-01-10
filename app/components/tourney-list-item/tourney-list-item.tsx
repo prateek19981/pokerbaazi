@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import {
   appendTextForSingular,
-  convertNumberToCommasKLC,
+  convertNumberToCommasKLC, Device,
   getDate,
   getDateDiffInMilliseconds,
   getSuperScript,
@@ -14,7 +14,7 @@ import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomPressable, CustomText } from '../custom-native-components'
+import { AnimationType, CustomImage, CustomPressable, CustomText } from '../custom-native-components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
@@ -189,6 +189,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   return (
     <CustomPressable
       useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       cardView={true}
       style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
       onPress={() => onPress(tourney)}

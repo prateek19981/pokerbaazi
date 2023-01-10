@@ -2,7 +2,7 @@ import React, { memo, useRef } from 'react'
 import { Device } from '@utils'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
+import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
 
 export interface HomeScreenSectionItemProps {
@@ -59,6 +59,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   return (
     <CustomPressable
       useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       onPress={onItemPress}
       style={[
         styles.SectionBanner,
