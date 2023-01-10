@@ -67,7 +67,8 @@ const Loader = () => (
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
 
-  const renderItem = useCallback(({ item }) => {
+  const renderItem = useCallback(({ item, index }) => {
+
     const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
     item = {
       ...item,
@@ -104,6 +105,9 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           ? <Loader />
           : <FlatList
               data={list}
+              initialNumToRender={10}
+              windowSize={2}
+              maxToRenderPerBatch={10}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}

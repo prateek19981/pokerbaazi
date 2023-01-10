@@ -125,6 +125,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         ref={homeScrollRef}
         showsVerticalScrollIndicator={false}
         initialNumToRender={3}
+        windowSize={2}
+        maxToRenderPerBatch={3}
       />
       <ScrollToTopButton
         ref={scrollButtonRef}

@@ -198,7 +198,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }, [ITEM_HEIGHT])
 
-  const _renderListItem = ({ item }) => {
+  const _renderListItem = ({ item, index }) => {
     const averageStackValue = item.averageStack
     const currentPlayersCount = item.currentPlayersCount
     const maxPlayersCount = item.maxPlayersCount
@@ -280,6 +280,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ListContainer}>
             <FlatList
               ref={scrollViewRef}
+              initialNumToRender={10}
+              windowSize={2}
+              maxToRenderPerBatch={10}
               contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
               style={styles.FlatListStyle}
               data={itemTables}
