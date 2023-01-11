@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -208,6 +208,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
       // To resume clevertap in-app notifications once the app has initialised
       CleverTap.resumeInAppNotification()
+      // Get permission for notifications on Android 13 or higher
+      pushNotificationPermission(store.AuthStore)
 
       if (pendingDeeplink.navigationData) {
         deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)

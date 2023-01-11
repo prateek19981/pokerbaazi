@@ -27,7 +27,6 @@ import {
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS,
   handleNotification,
-  pushNotificationPermission,
   handleNotificationClicked,
 } from '@utils'
 import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging, addNotificationListener } from '@services'
@@ -125,7 +124,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
     addNotificationListener(appNotificationListener)
     appTrackingTransparency()
-    pushNotificationPermission()
     store.AppConfigStore.fetchAppConfig()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 

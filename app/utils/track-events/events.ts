@@ -130,6 +130,7 @@ export const TRACK_EVENTS = {
   KYC_BANK_DETAILS_ENTERED: 'kyc_bank_details_entered',
   KYC_SUCCESSFUL: 'kyc_successful',
   SHARE: 'share',
+  PUSH_PERMISSION: 'push_permission',
 
   // TRUECALLER EVENTS
   TRUECALLER_INITIATED_BY_USER: 'truecaller_initiated_by_user',
