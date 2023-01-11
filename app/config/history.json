@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-01-11T10:54:39.437Z",
+    "version": "2.2.585+staging-test.soft",
+    "changes": [
+      "Join wait list button hidden for new game server"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.585.apk"
+  },
+  {
     "time": "2023-01-11T08:29:54.008Z",
     "version": "2.2.584+staging-test.soft",
     "changes": [
