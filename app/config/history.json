@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-01-11T14:08:34.433Z",
+    "version": "2.2.586+staging-test.soft",
+    "changes": [
+      "Practice game bust out top up issue fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.586.apk"
+  },
+  {
     "time": "2023-01-11T10:54:39.437Z",
     "version": "2.2.585+staging-test.soft",
     "changes": [
