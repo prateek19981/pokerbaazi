@@ -20,6 +20,11 @@ export const tableDesks = {
   tourneyDesk10: images['image_desk_tourney_10'],
   tourneyDesk11: images['image_desk_tourney_11'],
   tourneyDesk12: images['image_desk_tourney_12'],
+  tourneyDesk13: images['image_desk_tourney_13'],
+  tourneyDesk14: images['image_desk_tourney_14'],
+  tourneyDesk15: images['image_desk_tourney_15'],
+  tourneyDesk16: images['image_desk_tourney_16'],
+  tourneyDesk17: images['image_desk_tourney_17'],
   tourneyDeskZoom: images['image_desk_tourney_zoom'],
   tourneyDeskAof: images['image_desk_tourney_aof'],
 }
@@ -43,6 +48,11 @@ export const tableBackgrounds = {
   tourneyBackground10: images['image_background_tourney_10'],
   tourneyBackground11: images['image_background_tourney_11'],
   tourneyBackground12: images['image_background_tourney_12'],
+  tourneyBackground13: images['image_background_tourney_13'],
+  tourneyBackground14: images['image_background_tourney_14'],
+  tourneyBackground15: images['image_background_tourney_15'],
+  tourneyBackground16: images['image_background_tourney_16'],
+  tourneyBackground17: images['image_background_tourney_17'],
   tourneyBackgroundZoom: images['image_background_tourney_zoom'],
   tourneyBackgroundAof: images['image_background_tourney_aof'],
 }
