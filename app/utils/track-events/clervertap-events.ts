@@ -38,6 +38,17 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
   firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
 }
 
+export const trackClevertapScreenViewedEvent = async(eventName, authDetails: any, extraParams: any = {}, firebaseEvent = true) => {
+  CleverTap.recordEvent(eventName,
+    {
+      userId: parseString(authDetails?.userId),
+      timeStamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)),
+      ...extraParams
+    }
+  )
+  firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
+}
+
 export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string, method?: string) => {
   const advertisingId = await getDeviceAdId()
   const onBoardData: any = {

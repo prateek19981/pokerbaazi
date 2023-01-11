@@ -199,6 +199,7 @@ export const TRACK_EVENTS = {
 
   // Poker shuffled events
   POKER_SHUFFLED_SHARE_CLICKED: 'poker_shuffled_share_clicked',
+  SCREEN_VIEWED: 'SCREEN_VIEWED',
 
   // Poker school events
   POKERSCHOOL_MSITE_CLICKED: 'pokerschool_msite_clicked',
