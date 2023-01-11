@@ -103,7 +103,7 @@ function processUserCallAction(this: RoomHandler, params: any) {
     // username to be changed to userId later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
     this.fireAnimationEvent('table-player-advance-action-reset-checkbox', advanceAction)
-    if (['SB', 'BB'].includes(this.parseString(params.caption))) {
+    if (['SB', 'BB', 'AutoBB'].includes(this.parseString(params.caption))) {
       const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: params.timestamp }
       this.fireAnimationEvent('table-post-blinds-hide', result)
     }
@@ -232,13 +232,6 @@ function processUserInuseCaption(this:RoomHandler, params:any) {
   }
 }
 
-function processUserAutoBB(this: RoomHandler, params:any) {
-  if (this.parseString(params.userName) === sfsLoginDetails.username) {
-    const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: params.timestamp }
-    this.fireAnimationEvent('table-post-blinds-hide', result)
-  }
-}
-
 const ACTION_TO_PERFORM = {
   Call: processUserCallAction,
   AllIn: processUserAllInAction,
@@ -249,7 +242,7 @@ const ACTION_TO_PERFORM = {
   BB: processUserCallAction,
   Straddle: processUserCallAction,
   Inuse: processUserInuseCaption,
-  AutoBB: processUserAutoBB
+  AutoBB: processUserCallAction
 }
 
 async function processSeatAction(this: RoomHandler, params: any) {
