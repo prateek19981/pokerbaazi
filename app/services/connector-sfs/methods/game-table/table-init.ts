@@ -802,11 +802,11 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show/Hide waiting list
-    if (!userSeated && waitingListDetails.showCheckbox) {
-      this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
-    } else {
-      this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
-    }
+    // if (!userSeated && waitingListDetails.showCheckbox) {
+    //   this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
+    // } else {
+    //   this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
+    // }
 
     // Show hide user tab indicator
     if (userInGame && (turnSeatId === gameState.userSeatId)) {
