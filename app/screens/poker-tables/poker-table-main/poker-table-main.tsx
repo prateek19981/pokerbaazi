@@ -322,14 +322,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
+        reanimated={false}
         onActiveIndexChange={onActiveIndexChange}
-        renderTabs={(props) =>
-          sharedComponents.tableTabs({
-            ...props,
-            handleOpenTable,
-            handleJoinSimilarTable: handleJoinTable,
-            onActiveScreenChange,
-          })
+        renderTabs={
+        isTutorial
+          ? () => null
+          : props => sharedComponents.tableTabs({ ...props, handleOpenTable, onActiveScreenChange, handleJoinSimilarTable: handleJoinTable })
         }
       />
     )
