@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-01-11T08:29:54.008Z",
+    "version": "2.2.584+staging-test.soft",
+    "changes": [
+      "Fixed AutoBB bet chips issue for practice game"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.584.apk"
+  },
+  {
     "time": "2023-01-09T19:12:29.243Z",
     "version": "2.2.583+staging-test.hard",
     "changes": [
