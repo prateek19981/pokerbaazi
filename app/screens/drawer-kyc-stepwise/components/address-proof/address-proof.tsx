@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton, CustomText } from '@components'
 import { useStores } from '@models'
-import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { Icon, useTheme } from '@theme'
 
@@ -79,6 +79,12 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       }
     }
   }, [releaseDocument, addressProof?.address?.state, states])
+
+  useEffect(() => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_ADDRESS_PROOF_STARTED, store.AuthStore, {
+      status: documentStatus
+    })
+  }, [])
 
   useEffect(() => {
     const docType = formState.inputValues.documentType
@@ -189,12 +195,6 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }
 
   const onSuccess = async () => {
-    trackCustomEventFirebase(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
-      {
-        clicked_item_text: buttonText,
-        document_type: formState.inputValues.documentType || ''
-      }
-    )
     await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof'])
     const kyc = await store.UserStore.getKycRemainingSteps()
     const status = kyc?.docDetails?.address?.documentStatus
@@ -216,7 +216,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const onSubmit = async () => {
     Keyboard.dismiss()
-    trackCustomEventFirebase(TRACK_EVENTS.KYC_ADDRESS_PROOF_STARTED, store.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
       {
         clicked_item_text: buttonText,
         document_type: formState.inputValues.documentType || ''
@@ -447,6 +447,9 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                     onSelect={(imageInfo) => {
                       setFrontImage(imageInfo)
                       textChangeHandler('frontImageName', 'front')
+                      trackEventCleverTap(TRACK_EVENTS.KYC_DOCUMENT_SELECTED, store.AuthStore, {
+                        documentType: formState.inputValues.documentType
+                      })
                     }}
                     selectedImage={frontImage}
                     isDisabled={isLoading}
@@ -517,6 +520,9 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
           onValueChange={(value, itemIndex) => {
             textChangeHandler('documentType', itemIndex)
             setSelectedIndexPicker(itemIndex)
+            trackEventCleverTap(TRACK_EVENTS.KYC_DOCUMENT_TYPE, store.AuthStore, {
+              selected: itemIndex
+            })
             Device.isAndroid && setShow(false)
           }}
           onBackdropPress={() => setShow(false)}

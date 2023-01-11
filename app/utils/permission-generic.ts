@@ -1,11 +1,11 @@
 import { request, check, RESULTS, PERMISSIONS } from 'react-native-permissions'
 import { Device } from '@baazi-games/rn-utils-device'
 import { Sentry } from '../services/sentry'
-import { trackCustomEventFirebase, TRACK_EVENTS } from './track-events'
+import { trackEventCleverTap, TRACK_EVENTS } from './track-events'
 
 export const requestPermission = async (permission, authStore = null) => {
   request(permission).then((result) => {
-    authStore && trackCustomEventFirebase(TRACK_EVENTS.PUSH_PERMISSION, authStore, {
+    authStore && trackEventCleverTap(TRACK_EVENTS.PUSH_PERMISSION, authStore, {
       status: result
     })
   })

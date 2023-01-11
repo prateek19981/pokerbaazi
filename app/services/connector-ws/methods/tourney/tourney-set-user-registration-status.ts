@@ -29,7 +29,7 @@ function processTourneyRegStatus(this: TourneyConnector, response: any) {
 
   }
 
-  const regFlag = result.data.regMessage === 'Tournament UnRegistration closed'
+  const regFlag = result.data.regMessage === 'Tournament unregistration closed'
 
   result.data.lateRegAvailable = this.parseBool(source.lateRegistration)
   result.data.tourneyStatus = result.data.isUserRegistered ? ((result.data.lateRegAvailable || regFlag) ? 0 : 2) : 1
