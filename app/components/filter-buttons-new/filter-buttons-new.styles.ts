@@ -6,8 +6,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     zIndex: 1,
     flexDirection: 'row',
-    paddingTop: 16,
+    height: 48,
+    alignItems: 'center',
     backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  FilterButtonsScroll: {
+    paddingRight: 16,
+    paddingLeft: 28,
   } as ViewStyle,
 
   FilterPanelContentContainer: {
@@ -53,17 +59,58 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 6,
   },
 
-  ButtonContainer: {
-    marginLeft: 16,
+  ButtonLeft: {
+    overflow: 'hidden',
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueEFF,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    height: 48,
+    justifyContent: 'center',
+    width: 70,
   } as ViewStyle,
 
-  ButtonBackground: {
-    borderRadius: 6,
+  Triangle: {
+    position: 'absolute',
+    width: 10,
+    height: 48,
+    left: 70,
+    zIndex: 1,
+    backgroundColor: colors.palette.transparent,
+    borderStyle: "solid",
+    borderRightWidth: 24,
+    borderTopWidth: 48,
+    borderRightColor: colors.palette.transparent,
+    borderTopColor: isDark ? colors.palette.black00 : colors.palette.blueEFF,
+  } as ViewStyle,
+
+  ButtonBorder: {
+    borderRadius: 8,
     overflow: 'hidden',
     backgroundColor: colors.filtersButtonBackgroundColor,
+    borderWidth: 1,
+    borderColor: colors.filterInactiveBorderColor,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    height: 32,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  ButtonBorderNormal: {
+    marginRight: 12
   } as ViewStyle,
 
   TableButtonTitle: {
+    color: colors.filterInactiveTextColor,
+    lineHeight: 17,
+    fontSize: 12,
+    marginVertical: 5,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TableButtonTitleMain: {
+    marginLeft: 2,
     color: colors.filterInactiveTextColor,
     lineHeight: 17,
     fontSize: 12,
@@ -78,15 +125,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TableRoundButton: {
     marginLeft: 3,
   },
-
-  ButtonBorder: {
-    borderWidth: 1,
-    borderRadius: 6.35,
-    borderColor: colors.filterInactiveBorderColor,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 7,
-  } as ViewStyle,
 
   DropdownNumberOfFilters: {
     backgroundColor: colors.numberOfFiltersBackgroundColor,
@@ -138,9 +176,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RadioButtonTitleSelected: {
     color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
   } as TextStyle,
+
   DownArrowIcon: {
-    marginLeft: 5
+    marginLeft: 5,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
   },
+
   SearchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',

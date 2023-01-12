@@ -24,7 +24,7 @@ import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_
 import { LobbyBuyinModal, AOFModalBuyIn } from './components'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
-import { HomeCashGamesFilterModal } from '../home-cash-games-filter-modal/home-cash-games-filter-modal'
+import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
@@ -313,6 +313,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 onPress={store.isNewServerFull ? showServerFullDialog : null}
                 onViewAllFiltersPress={onViewAllFiltersPress}
                 eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
+                mainFilterTitle={'Sort'}
               />
             </>
           ) : null
@@ -346,7 +347,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             )
           }
         </View>
-        <HomeCashGamesFilterModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
+        <HomeCashGamesSortModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
       {!isFetchingData
         ? <>

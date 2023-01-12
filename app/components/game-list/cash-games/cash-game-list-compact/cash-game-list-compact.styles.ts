@@ -13,6 +13,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 16,
     flexGrow: 1,
     flexDirection: 'row',
+    paddingLeft: 140,
   } as ViewStyle,
 
   SectionContainer: {
@@ -22,6 +23,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'column',
     paddingVertical: 10,
     backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK
+  } as ViewStyle,
+
+  AnimatedDescription: {
+    position: 'absolute',
+    height: 100,
+    width: 120,
+    borderRadius: 10,
+    top: 20,
+    left: 16,
+    // borderWidth: 1,
+    // borderColor: colors.palette.black00,
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   SectionHeader: {
@@ -47,6 +61,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  SectionMainTitleNew: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
+    marginTop: 10,
+    textAlign: 'center',
   } as TextStyle,
 
   SectionSubTitle: {

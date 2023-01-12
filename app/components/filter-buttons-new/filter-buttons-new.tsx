@@ -17,10 +17,11 @@ export interface FilterButtonsProps {
   onPress?: () => void | null
   onViewAllFiltersPress: () => void | null
   eventName?: string
+  mainFilterTitle?: string
 }
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails, onPress, onViewAllFiltersPress, filters, eventName } = props
+  const { filterDetails, onPress, onViewAllFiltersPress, filters, eventName, mainFilterTitle = 'Filter' } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
@@ -112,7 +113,12 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
 
   const FilterButtons = useMemo(() => {
     return (
-      <ScrollView showsHorizontalScrollIndicator={false} overScrollMode={'always'} horizontal={true}>
+      <ScrollView
+        showsHorizontalScrollIndicator={false}
+        overScrollMode={'always'}
+        horizontal={true}
+        contentContainerStyle={styles.FilterButtonsScroll}
+      >
         { filters.map((filter, index) => {
           if (filter.key === 'buyIn')
             return (
@@ -146,7 +152,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
       <FilterButton
         ref={mainButtonRef}
         key={'button-Filter'}
-        title="Filter"
+        title={mainFilterTitle}
         index={-1}
         onPress={onViewAllFiltersPress}
         totalFilterCount={totalFilterCount}

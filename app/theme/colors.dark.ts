@@ -61,7 +61,7 @@ export const darkColors = {
 
   /**
    * Storybook background for Text stories, or any stories where
-   * the text color is color.text, which is white by default, and does not show
+   * the text color is color. Text, which is white by default, and does not show
    * in Stories against the default white background
    */
   storybookDarkBg: palette.black,
@@ -115,6 +115,8 @@ export const darkColors = {
   numberOfFiltersBackgroundColor: palette.white,
   numberOfFiltersTextColor: palette.black00,
   filtersButtonBackgroundColor: palette.transparent,
+  filtersButtonActiveBackgroundColor: palette.black00,
+  filtersButtonInactiveBackgroundColor: palette.transparent,
   filterInactiveTextColor: palette.grey9E,
   filterActiveTextColor: palette.white,
   filterCrossColor: palette.white,

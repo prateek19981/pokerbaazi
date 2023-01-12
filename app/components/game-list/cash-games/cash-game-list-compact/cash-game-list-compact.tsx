@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useRef } from 'react'
-import { View } from 'react-native'
+import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
@@ -12,6 +12,7 @@ import { CustomHorizontalList } from '../../../custom-horizontal-list'
 import { CustomText } from '../../../custom-native-components'
 
 import { makeStyles } from './cash-game-list-compact.styles'
+import RecommendedIcon from '../../../common-assets/recommended.svg'
 
 interface CashGameListCompactProps {
   showCustomScrollbar?: boolean
@@ -35,6 +36,9 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
   const { list } = store.HomeCashGamesGroupsStore
   const { openTablesConfigIds } = store.PokerTables
   const { cashGameConfig } = store.AppStaticConfigStore
+
+  const scrollXPosition = useRef(0)
+  const animatedValue = useRef(new Animated.Value(0)).current
 
   const beginnerGameList = list.filter(item => {
     let isAllowed = false
@@ -88,15 +92,45 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
     )
   }, [beginnerGameList])
 
+  const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const newScrollXPosition = e?.nativeEvent?.contentOffset?.x
+
+    if (newScrollXPosition > 0 && newScrollXPosition !== scrollXPosition.current) {
+
+      const direction = newScrollXPosition > scrollXPosition.current ? 'left' : 'right'
+      console.log(direction, newScrollXPosition)
+      animatedValue.setValue(newScrollXPosition)
+      if (direction === "left") {
+
+      } else if (direction === "right") {
+
+      }
+      scrollXPosition.current = newScrollXPosition
+    }
+
+  }
+
   if (!store?.AppStateStore?.isM0M3User || !cashGameConfig?.beginnerTagsEnabled || !beginnerGameList.length || gameListType === GAME_LIST_TYPE.PRACTICE_GAME) {
     return null
   }
 
   return (
     <View style={styles.SectionContainer}>
-      <View style={[styles.SectionHeader, beginnerGameList?.length === 1 && styles.SectionHeaderSingle]}>
-        <CustomText style={styles.SectionMainTitle}>Recommended for beginners</CustomText>
-      </View>
+      {/* <View style={[styles.SectionHeader, beginnerGameList?.length === 1 && styles.SectionHeaderSingle]}> */}
+      {/*  <CustomText style={styles.SectionMainTitle}>Recommended for beginners</CustomText> */}
+      {/* </View> */}
+      <Animated.View
+        style={[styles.AnimatedDescription, {
+          opacity: animatedValue.interpolate({
+            inputRange: [0, 80],
+            outputRange: [1, 0],
+            extrapolate: 'clamp',
+          }),
+        }]}
+      >
+        <RecommendedIcon height={24} width={24} />
+        <CustomText style={styles.SectionMainTitleNew}>Recommended{`\n`}for beginners</CustomText>
+      </Animated.View>
       {
         beginnerGameList?.length === 1
           ? renderItem({ item: beginnerGameList[0] })
@@ -108,6 +142,7 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
               data={beginnerGameList}
               renderItem={renderItem}
               showIndicator={beginnerGameList?.length > 1 ? showCustomScrollbar : false}
+              onScroll={onScrollListener}
             />
       }
     </View>
