@@ -335,6 +335,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
   gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
+  gameState.isHandFinished = false
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel
