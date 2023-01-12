@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 const BORDER_RADIUS = 20
@@ -98,6 +98,39 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     lineHeight: 32,
     color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  AppSessionContainer: {
+    position: 'absolute',
+    right: 20,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  MenuItemInput: {
+    fontSize: 14,
+    color: colors.inverseBlackWhiteColor,
+    backgroundColor: colors.screenBackgroundColorLow,
+    width: 54,
+    textAlign: 'center',
+    height: 34,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    marginRight: 4,
+  } as TextStyle,
+
+  AppSessionSave: {
+    backgroundColor: colors.palette.green04,
+    width: 60,
+    height: 34,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AppSessionSaveText: {
+    fontSize: 12,
+    color: colors.palette.white
   } as TextStyle,
 
   MenuItemSwitch: {
