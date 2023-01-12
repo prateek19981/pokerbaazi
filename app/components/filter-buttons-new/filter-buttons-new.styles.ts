@@ -59,6 +59,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 6,
   },
 
+  ButtonContainer: {
+    zIndex: 1,
+  } as ViewStyle,
+
   ButtonLeft: {
     overflow: 'hidden',
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueEFF,

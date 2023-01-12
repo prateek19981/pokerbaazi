@@ -86,6 +86,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
         animationType={AnimationType.OPACITY}
         key={'button-' + index}
         onPress={() => !!onPress && onPress(index, animatedValueRef.current)}
+        style={styles.ButtonContainer}
       >
         <View style={styles.ButtonLeft}>
           <Animated.View style={[styles.NumberOfFiltersContainer, filtersContainerStyle]}>
