@@ -431,6 +431,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     removeChipsRef?.current && removeChipsRef?.current.show(gameState)
   }
 
+  const onHtpPress = useRef(() => {
+    hide()
+    store.AppStateStore.setShowFloatingVideoPlayer(true, "FoMlSB6ftQg")
+  }).current
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -602,6 +607,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
                 containerStyle={styles.HowToPlayTile}
                 source={'POKER_TABLE'}
                 lastButtonTitle={'HEAD BACK TO THE TABLE'}
+                onPress={onHtpPress}
               />
             : null
         }

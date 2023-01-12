@@ -27,6 +27,8 @@ export const AppStateModel = types
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+    showFloatingVideoPlayer: false,
+    floatingVideoPlayerUrl: "",
     achievedMilestone: null,
     isDrawerOpen: false,
     isStartTutorialVisible: false,
@@ -106,6 +108,17 @@ export const AppStateModel = types
         self.videoPlayedCount = 1
       } else {
         self.videoPlayedCount++
+      }
+    },
+
+    setShowFloatingVideoPlayer: (value: boolean, videoUrl: string) => {
+      if (self.showFloatingVideoPlayer !== value) {
+        self.showFloatingVideoPlayer = value
+      }
+      if (self.showFloatingVideoPlayer) {
+        self.floatingVideoPlayerUrl = videoUrl
+      } else {
+        self.floatingVideoPlayerUrl = ""
       }
     },
 

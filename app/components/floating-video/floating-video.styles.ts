@@ -1,7 +1,10 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const BORDER_RADIUS = 16
+export const videoWidth = 200
+export const videoHeight = 300
 
 export const styles = StyleSheet.create({
 
@@ -15,6 +18,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     elevation: 6,
     zIndex: 11,
+    width: videoWidth,
+    height: videoHeight
   } as ViewStyle,
 
   VideoContainerFull: {
@@ -27,6 +32,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     elevation: 6,
     zIndex: 11,
+    paddingBottom: 100,
+    width: Device.screenWidth,
+    height: Device.screenHeight
   } as ViewStyle,
 
   ButtonsContainer: {
@@ -41,8 +49,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ButtonsContainerFullScreen: {
-    paddingTop: 40,
+    paddingTop: Device.statusBarHeight,
     paddingHorizontal: 24,
+    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   ButtonHitSlop: {
@@ -64,13 +73,22 @@ export const styles = StyleSheet.create({
 
   VideoStyle: {
     position: 'absolute',
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.black00,
     borderRadius: BORDER_RADIUS,
     top: 0,
     left: 0,
     bottom: 0,
     right: 0,
     overflow: 'hidden',
+    width: videoWidth,
+    height: videoHeight,
+    paddingBottom: 10,
+  },
+
+  VideoStyleFull: {
+    width: Device.screenWidth,
+    height: Device.screenHeight,
+    paddingBottom: 50,
   },
 
 })

@@ -168,6 +168,9 @@ export const TRACK_EVENTS = {
   HOME_VIDEO_MAXIMIZE_CLICKED: 'home_video_maximize_clicked',
   HOME_VIDEO_MINIMIZE_CLICKED: 'home_video_minimize_clicked',
   HOME_VIDEO_CLOSE_CLICKED: 'home_video_close_clicked',
+  FLOATING_VIDEO_MAXIMIZE_CLICKED: 'floating_video_maximize_clicked',
+  FLOATING_VIDEO_MINIMIZE_CLICKED: 'floating_video_minimize_clicked',
+  FLOATING_VIDEO_CLOSE_CLICKED: 'floating_video_close_clicked',
   VIDEO_VIEWED: 'video_viewed',
 
   POKER_TABLE_SCREEN_NAME: 'PokerTable',
