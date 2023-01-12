@@ -33,6 +33,7 @@ async function processPotInfo(this:RoomHandler, params) {
 
   totalPot.gameTotalPotAmount = this.parseFloat(params.totalPotAmount)
   totalPot.gameHandId = this.parseInt(this.gameHandId)
+  totalPot.isHandFinished = false
 
   totalPot.timestamp = params.timestamp
 

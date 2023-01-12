@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, Toaster } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
@@ -321,6 +321,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               <Toaster navigationRef={appNavRef}/>
               <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
               <NetworkLogs />
+              <FloatingVideo />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
             </CustomSafeAreaAssets.SafeAreaProvider>
           </CustomThemeProvider>

@@ -334,7 +334,7 @@ export class RoomHandler extends SfSBaseConnector {
   sendChatMessage = sendChatMessage.requestMethod
   sendEmoji = sendEmoji.requestMethod
   userSitOut = sitOut.requestMethod
-  waitingListRequest = waitingList.requestMethod
+  joinWaitingList = waitingList.requestMethod
   showCardsRequest = showCardsRequest.requestMethod
   setWaitForBigBlindState = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
@@ -705,7 +705,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   handleExtensionResponse(evtParams: any) {
     try {
-      if ([CONSTANTS.LOBBY_DUMMY_REQUEST, CONSTANTS.LOBBY_DETAILS_REQUEST, CONSTANTS.ZOOM_LOBBY_MENU].includes(evtParams.cmd)) {
+      if ([CONSTANTS.LOBBY_DUMMY_REQUEST, CONSTANTS.LOBBY_DETAILS_REQUEST, CONSTANTS.ZOOM_LOBBY_MENU, CONSTANTS.WAIT_LIST_STATUS_REQUEST, CONSTANTS.WAITING_LIST_REQUEST].includes(evtParams.cmd)) {
         return
       }
 

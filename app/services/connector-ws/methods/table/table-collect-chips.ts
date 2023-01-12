@@ -43,6 +43,7 @@ function processCollectChips(this: TableConnector, response: any) {
 
   totalPot.gameTotalPotAmount = this.parseFloat(source.potAmount)
   totalPot.gameHandId = this.parseInt(source.playGroupId)
+  totalPot.isHandFinished = false
 
   totalPot.timestamp = source.timestamp
 

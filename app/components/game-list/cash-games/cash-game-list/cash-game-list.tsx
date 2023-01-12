@@ -16,6 +16,7 @@ import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
+import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
 
 export interface GameListProps {
   isLoading: boolean
@@ -92,6 +93,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       <>
         {banners ? <TinyCarouselReanimated tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
+        <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
       </>
     )
   }, [])

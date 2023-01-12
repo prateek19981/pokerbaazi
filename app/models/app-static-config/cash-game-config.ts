@@ -36,5 +36,23 @@ export const cashGameConfig = {
       bigBlind: 25,
       buyInPercent: 50
     }
+  ],
+  beginnerTagsEnabled: false,
+  beginnerTagInfo: [
+    {
+      gameId: 1,
+      bigBlind: 1,
+      zoom: false
+    },
+    {
+      gameId: 1,
+      bigBlind: 2,
+      zoom: false
+    },
+    {
+      gameId: 1,
+      bigBlind: 5,
+      zoom: false
+    }
   ]
 }
