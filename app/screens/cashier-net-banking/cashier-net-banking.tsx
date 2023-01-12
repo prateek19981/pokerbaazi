@@ -6,7 +6,7 @@ import { CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, Scre
 import { convertNumberToCommasKLC, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { Juspay } from '@services'
+import { PaymentService } from '@services'
 import { TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-net-banking.styles'
@@ -25,7 +25,6 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
-  const isJuspay = selectedPaymentMode === 'juspay'
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
@@ -34,8 +33,8 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
     })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
+    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash()
+    if (clientTokenExpiry > +new Date() && orderId && cb && !isPayU) {
       await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
@@ -54,7 +53,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      return await Juspay.netBanking(orderId, clientAuthToken, bank.value)
+      return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.value)
     })
   }
 

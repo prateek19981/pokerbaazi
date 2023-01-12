@@ -190,7 +190,7 @@
     "failedToSavePaymentDetails": "Unable to save payment details",
     "failedToBeTopUser": "You are not in top 50. Play more to get spot in this leaderboard.",
     "belongToBannedState": "Resident of STATE_NAME are restricted to make deposits",
-    "juspayError": "juspayError",
+    "paymentCustomError": "customError",
     "invalidExpiryYear": "Expiry year should be of 4 digits",
     "privateTableShareTitle": "Join my private game on PokerBaazi",
     "privateTableShareMessage": "I have created a private table on PokerBaazi. Join my private table with the code __PRIVATE_TABLE_CODE__ at __LINK__. I'll see you at the felts!",

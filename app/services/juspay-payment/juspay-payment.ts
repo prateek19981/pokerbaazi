@@ -69,7 +69,7 @@ const JuspayCore = {
       } else {
         juspayError = capitalize(errorMessage.split('_').join(' '))
       }
-      JuspayCore.errorListener({ isAborted, juspayError, errorCode, error, errorMessage })
+      JuspayCore.errorListener({ isAborted, customError: juspayError, errorCode, error, errorMessage })
     } else if (orderId && action) {
       JuspayCore.successListener(payload)
     }
