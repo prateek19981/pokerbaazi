@@ -116,6 +116,8 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       // compensate these potential delays, assuming it'll be up to 50 ms.
       setTimeout(() => {
 
+        clearInterval(intervalRef.current)
+
         intervalRef.current = setInterval(async () => {
           const currentTime = Math.round(Math.max(0, endingTimestamp - Date.now()) / 1000)
 
