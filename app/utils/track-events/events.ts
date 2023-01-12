@@ -32,7 +32,6 @@ export const TRACK_EVENTS = {
   RAF_CODE_COPY: 'raf_code_copy',
   FANTASY_CLICK: 'fantasy_click',
   CLAIM_PRACTICE_CHIPS: 'claim_practice_chips',
-  DEPOSIT_ATTEMPT: 'deposit_attempt',
   FREE_GAMES_CLICK: 'free_games_click',
   GAME_TABLE_OPEN: 'game_table_open',
   ADD_CASH_FAILED: 'add_cash_failed',
@@ -101,6 +100,7 @@ export const TRACK_EVENTS = {
   LOGIN_MOBILE_ENTERED: 'login_mobile_entered',
   LOGIN_EMAIL_DETAILS_ENTERED: 'login_email_details_entered',
   LOGIN: 'login',
+  AUTO_LOGIN: 'auto_login',
   SIGNUP_SUCCESS: 'SIGNUP_SUCCESS',
 
   ADD_CASH_BUTTON_CLICK: 'add_cash_button_click',
