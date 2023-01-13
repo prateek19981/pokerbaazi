@@ -32,7 +32,6 @@ export const TRACK_EVENTS = {
   RAF_CODE_COPY: 'raf_code_copy',
   FANTASY_CLICK: 'fantasy_click',
   CLAIM_PRACTICE_CHIPS: 'claim_practice_chips',
-  DEPOSIT_ATTEMPT: 'deposit_attempt',
   FREE_GAMES_CLICK: 'free_games_click',
   GAME_TABLE_OPEN: 'game_table_open',
   ADD_CASH_FAILED: 'add_cash_failed',
@@ -101,6 +100,7 @@ export const TRACK_EVENTS = {
   LOGIN_MOBILE_ENTERED: 'login_mobile_entered',
   LOGIN_EMAIL_DETAILS_ENTERED: 'login_email_details_entered',
   LOGIN: 'login',
+  AUTO_LOGIN: 'auto_login',
   SIGNUP_SUCCESS: 'SIGNUP_SUCCESS',
 
   ADD_CASH_BUTTON_CLICK: 'add_cash_button_click',
@@ -122,6 +122,8 @@ export const TRACK_EVENTS = {
   WITHDRAW_REVERT_REQUESTED: 'withdraw_revert_requested',
   EMAIL_ADDRESS_VERIFIED: 'email_address_verified',
   KYC_POPUP_CLICK: 'kyc_popup_click',
+  KYC_DOCUMENT_TYPE: 'kyc_clicked_document_type',
+  KYC_DOCUMENT_SELECTED: 'kyc_document_selected',
   KYC_ADDRESS_PROOF_ENTERED: 'kyc_address_proof_entered',
   KYC_ADDRESS_PROOF_STARTED: 'kyc_address_proof_started',
   KYC_PAN_DETAILS_STARTED: 'kyc_pan_details_started',
@@ -130,6 +132,7 @@ export const TRACK_EVENTS = {
   KYC_BANK_DETAILS_ENTERED: 'kyc_bank_details_entered',
   KYC_SUCCESSFUL: 'kyc_successful',
   SHARE: 'share',
+  PUSH_PERMISSION: 'push_permission',
 
   // TRUECALLER EVENTS
   TRUECALLER_INITIATED_BY_USER: 'truecaller_initiated_by_user',
@@ -198,6 +201,12 @@ export const TRACK_EVENTS = {
 
   // Poker shuffled events
   POKER_SHUFFLED_SHARE_CLICKED: 'poker_shuffled_share_clicked',
+  SCREEN_VIEWED: 'SCREEN_VIEWED',
+
+  // Poker school events
+  POKERSCHOOL_MSITE_CLICKED: 'pokerschool_msite_clicked',
+  POKERSCHOOL_MSITE_VIDEO_CLICKED: 'pokerschool_msite_video_clicked',
+  POKERSCHOOL_MSITE_VIDEO_PLAYED: 'pokerschool_msite_video_played',
 
   ...TRACK_EVENTS_SCHOOL
 }

@@ -1,7 +1,15 @@
 import { colors, fonts } from '@theme'
-import { StyleSheet, TextStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
+  MainContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
+  ChapterContainer: {
+    paddingBottom: 24
+  } as ViewStyle,
   Container: {
     flex: 1
   },

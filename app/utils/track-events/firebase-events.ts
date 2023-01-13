@@ -8,7 +8,6 @@ import { Storage } from '../storage'
 import { Sentry } from '../../services/sentry'
 import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
-import { SignInMethods } from '../oauth-constants'
 import { getCommonParams } from '../oauth-params'
 
 export const getAppInstanceId = async () => {
@@ -35,7 +34,6 @@ export const trackCustomEventFirebase = async (eventName = 'customEvent', authDe
     if (authDetails?.userId) {
       analytics().setUserId(parseString((authDetails.userId)))
     }
-    eventName = eventName + (Device.isProd ? '' : '_fe')
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
@@ -65,7 +63,7 @@ export const trackEventFirebaseRegistration = async (userId, username, signUpCod
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 
-  trackCustomEventFirebase(TRACK_EVENTS.SIGNUP_SUCCESS, { username, userId, isLoggedIn: true }, eventData)
+  trackCustomEventFirebase(TRACK_EVENTS.SIGNUP_SUCCESS, { username, userId, isLoggedIn: true }, {method: parseString(method), ...eventData})
 }
 
 export const trackEventFirebaseLogin = async (userId, username, method, user, deviceParams) => {
@@ -79,14 +77,7 @@ export const trackEventFirebaseLogin = async (userId, username, method, user, de
     Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 
-  let eventMethod = ''
-
-  if (method === SignInMethods.SignInPhoneNumber) eventMethod = 'signInPhoneNumber'
-  else if (method === SignInMethods.SignInCredentials) eventMethod = 'signInEmail'
-  else if (method === SignInMethods.SignUpNormal) eventMethod = 'signUpPhoneNumber'
-  else if (method === SignInMethods.SignInTrueCaller) eventMethod = 'signInTrueCaller'
-
-  const eventData = { clicked_item_text: 'Login', clicked_item_section: 'LoginScreen', method: eventMethod }
+  const eventData = { clicked_item_text: 'Login', clicked_item_section: 'LoginScreen', method }
   trackCustomEventFirebase(TRACK_EVENTS.LOGIN, { userId, isLoggedIn: true }, eventData)
 
 }

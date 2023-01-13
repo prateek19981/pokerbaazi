@@ -17,7 +17,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams, screenId)
   trackEventShieldRegistration(userId, username, signUpCode, method, deviceParams)
-  trackEventCleverTapRegistration(userId, username, user, signUpCode, method)
+  trackEventCleverTapRegistration(userId, username, user, signUpCode, method, deviceParams)
   trackCustomEventFB(TRACK_EVENTS.REGISTRATION, { userNickname: username, userId })
 
   if (method === translate(SignInMethods.SignInTrueCaller)) {
@@ -28,18 +28,23 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
 
 export const trackEventLogin = async (userId, username, user, method) => {
   const deviceParams = await getCommonParams()
+  trackEventShieldLogin(userId, username, method, user, deviceParams)
+  if (method === translate(SignInMethods.AutoLogin)) {
+    trackEventCleverTap(TRACK_EVENTS.AUTO_LOGIN, { userNickname: username, userId }, {
+      LOGIN_VIA_CHANNEL: method,
+    USERID: userId,
+    USERNAME: username
+    })
+    return
+  }
   trackEventBranchLogin(userId, username, method, user, deviceParams)
   trackEventFirebaseLogin(userId, username, method, user, deviceParams)
-  trackEventShieldLogin(userId, username, method, user, deviceParams)
-  trackEventCleverTapOnBoard(userId, username, user)
+  trackEventCleverTapOnBoard(userId, username, user, deviceParams)
   trackEventCleverTap(TRACK_EVENTS.LOGIN, { userNickname: username, userId }, {
     LOGIN_VIA_CHANNEL: method,
     USERID: userId,
     USERNAME: username
   }, false)
 
-  if (method === translate(SignInMethods.SignInTrueCaller)) {
-    trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userNickname: username, userId, isLoggedIn: true })
-  }
 
 }
