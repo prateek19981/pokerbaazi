@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
-import { styles } from './table-close-button-styles'
+import { styles } from './table-close-button.styles'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { useStores } from '@models'
 

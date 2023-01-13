@@ -25,6 +25,8 @@ import { tableBackgrounds, tableDesks } from './assets'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
 import { GameVariants, GAME_LIST_TYPE } from '@constants'
+import { TableNextButton } from './components/table-next-button/table-next-button'
+import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -333,8 +335,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
       <TableLogsButton modals={modals} table={table} gameState={gameState}/>
+      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} roomId={roomId} />
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
-      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      <TableNextButton modals={modals} table={table} gameState={gameState}/>
+      <TableSoundButton modals={modals} table={table} gameState={gameState}/>
 
       <View style={styles.TableContainer}>
         <CustomImage

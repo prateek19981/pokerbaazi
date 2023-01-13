@@ -4,7 +4,6 @@ import { Device } from "@baazi-games/rn-utils-device"
 import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from "@navigation"
 
 export const FILTERS_CONTAINER_HEIGHT = 100
-export const BANNERS_CONTAINER_HEIGHT = 106
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TitleContainer: {
     flexDirection: 'row',
@@ -26,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
     position: 'absolute',
     zIndex: 99,
-    height: FILTERS_CONTAINER_HEIGHT + BANNERS_CONTAINER_HEIGHT,
+    height: FILTERS_CONTAINER_HEIGHT,
     top: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
   } as ViewStyle,
 

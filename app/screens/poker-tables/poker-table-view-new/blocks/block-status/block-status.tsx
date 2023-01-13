@@ -26,8 +26,8 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
   const { point, duration: DURATION } = props
 
   const imageRef = useRef(null)
-  const visibility = useSharedValue(0)
-  const rotateTranslate = useSharedValue(0)
+  const visibility = useSharedValue(0, true)
+  const rotateTranslate = useSharedValue(0, true)
 
   const source = statuses[Statuses.All_In]
 

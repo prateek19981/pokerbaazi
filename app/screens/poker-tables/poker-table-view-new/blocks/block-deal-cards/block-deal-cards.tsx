@@ -40,10 +40,11 @@ export interface BlockHandStrengthProps {
 export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> = forwardRef((props, ref) => {
   const { duration: DURATION, point, numberOfCards, visibility = false } = props
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
-  const positionX = useSharedValue(0)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
+  const visibilityRef = useRef(!!visibility)
+  const positionX = useSharedValue(0, true)
 
-  const percentageColor = useSharedValue<string>(colors.palette.red121)
+  const percentageColor = useSharedValue<string>(colors.palette.red121, true)
   const percentageRef = useRef(null)
 
   const percentageStyle = useAnimatedStyle(() => {
@@ -60,6 +61,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
 
   useImperativeHandle(ref, () => ({
     reset: async (animate = true) => {
+      visibilityRef.current = false
       await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.RESET })
     },
 
@@ -79,12 +81,14 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       percentageRef?.current?.setNativeProps({ text: `${text}` })
       percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121
 
-      if (visibilityProgress.value === 1) return
+      if (visibilityRef.current) return
+      visibilityRef.current = true
       await animateTiming(visibilityProgress, 1, animate && { duration: DURATION.PERCENTAGE_SHOW })
 
     },
 
     hide: async (animate = true) => {
+      visibilityRef.current = false
       await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.PERCENTAGE_HIDE })
     }
   }))
@@ -151,10 +155,10 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
   const cardImageRef = useRef<any>(null)
   const showCardSelected = useRef(false)
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
-  const showCardIconVisible = useSharedValue(0)
-  const showCardBezzel = useSharedValue(0)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
+  const showCardIconVisible = useSharedValue(0, true)
+  const showCardBezzel = useSharedValue(0, true)
 
   const cardImageSource = cards[deckValueRef.current][cardValueRef.current]
 
@@ -328,21 +332,25 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     ? -(DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards - 1)) / 2
     : (PLAYER_WIDTH / 2) - (DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards))
 
-  const dealing = useSharedValue(0)
+  const dealing = useSharedValue(0, true)
 
   const seatValues = points.seats.map((point) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const openProgress = useSharedValue(0)
+    const openProgress = useSharedValue(0, true)
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const openBool = useSharedValue(0)
+    const openBool = useSharedValue(0, true)
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const visible = useSharedValue(0)
+    const openRef = useRef(false)
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const blackout = useSharedValue(0)
+    const visible = useSharedValue(0, true)
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const isUserCurrent = useSharedValue(0)
+    const blackout = useSharedValue(0, true)
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const scaleProgress = useSharedValue(0)
+    const isUserCurrent = useSharedValue(0, true)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const isUserCurrentRef = useRef(true)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const scaleProgress = useSharedValue(0, true)
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
 
@@ -391,7 +399,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     })
 
-    return { openProgress, openBool, visible, blackout, isUserCurrent, scaleProgress, style }
+    return { openProgress, openBool, openRef, isUserCurrentRef, visible, blackout, isUserCurrent, scaleProgress, style }
   })
 
   const isLock = useRef<boolean>(false)
@@ -419,6 +427,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.visible.value = 0
         seat.blackout.value = 0
         seat.isUserCurrent.value = 0
+        seat.isUserCurrentRef.current = false
       })
 
       const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length + points.numberOfCards)
@@ -432,6 +441,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
         if (userCurrentSeatId === seatId) {
           seat.isUserCurrent.value = 1
+          seat.isUserCurrentRef.current = true
         }
 
         Array(points.numberOfCards).fill(0).forEach((v, cardIndex) => {
@@ -473,9 +483,12 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
         if (cards.length <= 0) return
 
-        if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) seat.isUserCurrent.value = 1
+        if (!seat.isUserCurrentRef.current && userCurrentSeatId === info.seatId) {
+          seat.isUserCurrent.value = 1
+          seat.isUserCurrentRef.current = true
+        }
 
-        if (seat.openProgress.value) return
+        if (seat.openRef.current) return
         // if (seat.openProgress.value) {
         //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
         //     seat.openProgress.value = 0.2
@@ -487,6 +500,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
         const update = () => {
           seat.openBool.value = 1
+          seat.openRef.current = true
           info.cards.forEach((card, index) => {
             const cardId = info.seatId + index * points.numberOfSeats
             const cardRef = cardRefs.current[cardId]
@@ -519,6 +533,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
         seat.openProgress.value = 1
         seat.openBool.value = 1
+        seat.openRef.current = true
       }))
 
       onFinished && onFinished()
@@ -553,10 +568,12 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const end = () => {
         seat.openBool.value = 0
+        seat.openRef.current = false
         seat.openProgress.value = 0
         seat.visible.value = 0
         seat.blackout.value = 0
         seat.isUserCurrent.value = 0
+        seat.isUserCurrentRef.current = false
       }
       if (animate) {
         await animateTiming(seat.visible, 0, { duration }, end)
@@ -578,10 +595,12 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seatValues.map(async (seat) => {
           const end = (finished: boolean) => {
             seat.openBool.value = 0
+            seat.openRef.current = false
             seat.openProgress.value = 0
             seat.visible.value = 0
             seat.blackout.value = 0
             seat.isUserCurrent.value = 0
+            seat.isUserCurrentRef.current = false
           }
 
           if (animate) {
@@ -640,9 +659,9 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     showPercentage: async (animate: boolean, seatId, text, maxWinPercent) => {
       const percentage = handStrengthRefs.current[seatId]
       const seat = seatValues[seatId]
-      if (!seat || !percentage || seat.openBool.value === 0) return
+      if (!seat || !percentage || seat.openRef.current) return
 
-      await percentage.show(text, !!seat.isUserCurrent.value, maxWinPercent, animate)
+      await percentage.show(text, !seat.isUserCurrentRef.current, maxWinPercent, animate)
     },
 
     hidePercentage: async (animation = true) => {

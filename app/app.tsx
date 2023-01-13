@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, Toaster } from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
@@ -27,6 +27,7 @@ import {
   handleNotification,
   handleNotificationClicked,
   pushNotificationPermission,
+  appTrackingTransparency,
 } from '@utils'
 import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, Sign3, startNetworkLogging } from '@services'
 import { translate } from '@translate'
@@ -131,6 +132,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
     addNotificationListener(appNotificationListener)
+    appTrackingTransparency()
     pushNotificationPermission()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
@@ -319,6 +321,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               <Toaster navigationRef={appNavRef}/>
               <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
               <NetworkLogs />
+              <FloatingVideo />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
             </CustomSafeAreaAssets.SafeAreaProvider>
           </CustomThemeProvider>

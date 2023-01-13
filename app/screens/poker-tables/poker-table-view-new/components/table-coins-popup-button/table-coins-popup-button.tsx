@@ -30,8 +30,8 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
   const { coinsToEarn, progressPercentage } = personalisedTargetTablePopupData || {}
 
   // Shared animated value
-  const sharedAnimatedValue = useSharedValue(0)
-  const newSharedValue = useSharedValue(0)
+  const sharedAnimatedValue = useSharedValue(0, true)
+  const newSharedValue = useSharedValue(0, true)
 
   // Animated Styles
   const progressContainerStyle = useAnimatedStyle(() => {

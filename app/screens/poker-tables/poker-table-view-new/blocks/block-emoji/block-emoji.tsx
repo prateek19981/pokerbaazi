@@ -28,10 +28,10 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
   const lottieRef = useRef(null)
   const containerRef = useRef(null)
 
-  const visibility = useSharedValue(0)
-  const large = useSharedValue(0)
-  const movement = useSharedValue(0)
-  const coordinates = useSharedValue<any>(null)
+  const visibility = useSharedValue(0, true)
+  const large = useSharedValue(0, true)
+  const movement = useSharedValue(0, true)
+  const coordinates = useSharedValue<any>(null, true)
 
   useImperativeHandle(ref, () => ({
 

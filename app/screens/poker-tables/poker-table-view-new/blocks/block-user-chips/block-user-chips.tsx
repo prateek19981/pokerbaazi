@@ -34,7 +34,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
 
   const amountValue = useRef<number>(null)
   const amountRef = useRef(null)
-  const betProgress = useSharedValue<number>(0) // 0-1 -BET, 1-2 BUMP
+  const betProgress = useSharedValue<number>(0, true) // 0-1 -BET, 1-2 BUMP
 
   const containerStyle = useAnimatedStyle(() => {
 
@@ -152,7 +152,7 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
   } = props
 
   const chipsRefs = useRef<BlockUserChipRef[]>([])
-  const collectProgress = useSharedValue<number>(0)
+  const collectProgress = useSharedValue<number>(0, true)
   const store = useStores()
 
   useImperativeHandle(ref, () => ({

@@ -1,20 +1,20 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TouchableWithoutFeedback, View } from 'react-native'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from "react"
+import { TouchableWithoutFeedback, View } from "react-native"
 
-import { CustomLottieView, CustomPressable, CustomText, Input, RangeSlider } from '@components'
-import { AudioPlayer, SoundType } from '@utils'
-import { colors } from '@theme'
-import { useStores } from '@models'
-import { config } from '@config'
-import { Logger } from '@services'
+import { AnimationType, CustomLottieView, CustomPressable, CustomText, Input, RangeSlider } from "@components"
+import { AudioPlayer, SoundType } from "@utils"
+import { colors } from "@theme"
+import { useStores } from "@models"
+import { config } from "@config"
+import { Logger } from "@services"
 
-import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
-import { styles } from './poker-modal-player-raise-action.styles'
-import { PresetButton, SliderButton } from './components'
-import pointerLottie from './assets/finger-gesture.json'
-import pulseLottie from './assets/pulse.json'
-import Animated, { useAnimatedStyle, interpolate, useSharedValue, withDelay } from 'react-native-reanimated'
-import { animateTiming } from '../../poker-table-view-new/blocks'
+import { PokerModalPlayerRaiseActionProps } from "./poker-modal-player-raise-action.props"
+import { styles } from "./poker-modal-player-raise-action.styles"
+import { PresetButton, SliderButton } from "./components"
+import pointerLottie from "./assets/finger-gesture.json"
+import pulseLottie from "./assets/pulse.json"
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated"
+import { animateTiming } from "../../poker-table-view-new/blocks"
 
 const ALL_IN_LABEL = `All-in`
 const POT_LABEL = `Pot`
@@ -287,7 +287,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                   </View>
                 </View>
               </TouchableWithoutFeedback>
-              <CustomPressable animated={true} onPress={onRaiseRequest} style={styles.ButtonRaise}>
+              <CustomPressable useRn={true} animationType={AnimationType.OPACITY} onPress={onRaiseRequest} style={styles.ButtonRaise}>
                 <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
               </CustomPressable>
             </View>

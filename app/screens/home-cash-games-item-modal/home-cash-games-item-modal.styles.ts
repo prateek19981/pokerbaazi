@@ -17,7 +17,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: '100%',
     width: '100%',
     margin: 0,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
     zIndex: 3,
   } as ViewStyle,
 
@@ -30,12 +30,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
+    flex: 1,
     height: '100%',
     backgroundColor: isDark ? colors.palette.black42 : colors.palette.white,
-  } as ViewStyle,
-
-  ModalWrapper: {
-    flex: 1,
   } as ViewStyle,
 
   ModalCustom: {
@@ -59,14 +56,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
   } as ViewStyle,
 
-  FlatListStyle: {} as ViewStyle,
-
   FooterContainer: {
     height: Device.isIphoneX ? 100 : 80,
   } as ViewStyle,
 
-  FlatListContentContainer: {
-    paddingBottom: 0,
+  FlatListContainer: {
+    paddingBottom: 4,
+    paddingTop: 5,
   } as ViewStyle,
 
   FlatListContainerHeight: {
@@ -104,6 +100,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -8,
     borderRadius: 2,
     overflow: 'hidden',
+  } as ViewStyle,
+
+  ModalHeader: {
+    backgroundColor: isDark ? colors.palette.black42 : colors.palette.blue2SK,
   } as ViewStyle,
 
   ModalHeaderContainer: {
@@ -172,13 +172,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     right: 2,
     width: 14,
     height: 14,
-  } as ImageStyle,
-
-  ContentIconSvgRow: {
-    right: 5,
-    top: 1,
-    width: 16,
-    height: 16,
   } as ImageStyle,
 
   ContentValue: {
@@ -300,11 +293,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   // ---------- FlatList Styles ---------//
 
-  FlatListContainer: {
-    flex: 1,
-    paddingBottom: 4,
-  } as ViewStyle,
-
   ListHeaderComponent: {
     height: 5,
     // borderBottomWidth: 3,
@@ -313,81 +301,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   // ---------- FlatListCard Styles -------- //
 
-  CardContainerWrapper: {
-    // borderTopWidth: 0.5,
-    marginHorizontal: 8,
-    marginVertical: 6,
-    backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 12,
-  } as ViewStyle,
-
-  CardContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    height: 65,
-  } as ViewStyle,
-
-  TableContentIcon: {
-    alignSelf: 'center',
-    marginTop: 7,
-  } as ImageStyle,
-
-  TableDetailsContainer: {
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    width: '19%',
-  } as ViewStyle,
-
-  BottomTableDetailsContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 99,
-    elevation: 99,
-  } as ViewStyle,
-
-  MinBuyinContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
   MinBuyinIcon: {
     marginRight: 4,
   } as ImageStyle,
-
-  TableDetails: {
-    fontSize: 16,
-    lineHeight: 19,
-    marginTop: 5,
-    marginBottom: 4,
-    fontFamily: fonts.regular,
-    color: colors.cardViewSectionHeaderValueColor,
-  } as TextStyle,
-
-  TableDetailsValues: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey9D,
-  } as TextStyle,
-
-  TableDetailsValuesRit: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey9D,
-    marginTop: 2,
-    width: 60,
-    textAlign: 'center',
-  } as TextStyle,
-
-  TableDetailsValuesMiddle: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey9D,
-    marginTop: -2,
-  } as TextStyle,
 
   HitSlop: {
     top: 20,
@@ -401,12 +317,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
   } as TextStyle,
 
-  ListContainer: {
-    paddingTop: 5,
-    backgroundColor: colors.screenBackgroundColorLow,
-    flex: 1,
-  } as ViewStyle,
-
   LowerStrip: {
     height: 3,
     width: 7,
@@ -416,20 +326,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0.25,
     transform: [{ rotate: '13deg' }],
   } as ViewStyle,
-
-  TurboContainer: {
-    position: 'absolute',
-    top: -6,
-    left: 2,
-  } as ViewStyle,
-
-  TurboBackgroundImg: {
-    position: 'absolute',
-    top: 15,
-    right: 0,
-    width: 24,
-    height: 36,
-    opacity: 0.2,
-  } as ImageStyle,
 
 })

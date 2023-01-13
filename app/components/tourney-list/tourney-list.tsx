@@ -19,7 +19,9 @@ import { TourneysListProps } from "./tourney-list.props"
 import { makeStyles } from "./tourney-list.styles"
 import { TourneyListItem } from "../tourney-list-item"
 import { CustomGradient } from "../custom-gradient"
-import { BANNERS_CONTAINER_HEIGHT, FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
+import { FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
+import { TinyCarouselReanimated } from "../carousel-reanimated"
+import { observer } from "mobx-react-lite"
 
 enum TITLE {
   NO_TITLE = -1,
@@ -80,8 +82,13 @@ const titleDetails = [
   }
 ]
 
-const SngListComponent = (props: any) => {
+const SngListComponent = observer((props: any) => {
   const { styles, onHeaderPress, colors } = props
+  const store = useStores()
+
+  if (store.HomeTourneysListStore.filterDetails.searchText) {
+    return null
+  }
 
   return (
     <View style={styles.SectionContainer}>
@@ -100,10 +107,10 @@ const SngListComponent = (props: any) => {
       <SngListCompact />
     </View>
   )
-}
+})
 
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
-  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, listType, onScrollListener, HeaderComponent } = props
+  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, listType, onScrollListener, banners } = props
 
   const store = useStores()
   const tabFocusedRef = useRef(tabFocused)
@@ -235,11 +242,16 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
   }).current
 
-  const ListHeader = useMemo(() => {
-    if (HeaderComponent) {
-      return <HeaderComponent />
+  const HeaderComponent = useMemo(() => {
+    if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
+      return listType === GAME_LIST_TYPE.TOURNAMENT ? (
+        <View style={styles.HeaderContainer}>
+          <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={false}/>
+        </View>
+      ) : <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={true}/>
+    } else {
+      return listType === GAME_LIST_TYPE.TOURNAMENT ? <View style={styles.HeaderContainer} /> : null
     }
-    return <View style={styles.HeaderContainer} />
   }, [])
 
   const renderItem = ({ item }) => {
@@ -274,14 +286,14 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           <RefreshControl
             onRefresh={onRefresh}
             refreshing={isRefreshing}
-            progressViewOffset={FILTERS_CONTAINER_HEIGHT + BANNERS_CONTAINER_HEIGHT}
+            progressViewOffset={listType === GAME_LIST_TYPE.TOURNAMENT ? FILTERS_CONTAINER_HEIGHT : 0}
           />
         }
         onScroll={onScrollListener}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-        ListHeaderComponent={ListHeader as any}
+        ListHeaderComponent={HeaderComponent as any}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />

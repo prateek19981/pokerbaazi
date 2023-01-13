@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import { observer } from "mobx-react-lite"
 
-import { GenericErrorLottie, TinyCarouselReanimated, TourneyList } from "@components"
+import { GenericErrorLottie, TourneyList } from "@components"
 import { useStores } from "@models"
 import { translate } from "@translate"
 import { images } from "@utils"
@@ -51,16 +51,6 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
     }
   }, [])
 
-  const HeaderComponent = useCallback(() => {
-    if (!store.AppStaticConfigStore.playStoreHideDetails && store?.AppConfigStore?.tournamentList?.length) {
-      return (
-        <TinyCarouselReanimated tournamentBanners={store?.AppConfigStore?.tournamentList} from={GAME_LIST_TYPE.FREE_ROLL} showHowToPlay={true}/>
-      )
-    } else {
-      return null
-    }
-  }, [])
-
   return (
     <>
       {
@@ -80,7 +70,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
               onRefresh={onTourneyRefresh}
               isRefreshing={isRefreshing}
               isPlaceholderVisible={isLoading && !list?.length}
-              HeaderComponent={HeaderComponent}
+              banners={store?.AppConfigStore?.freeRollList}
               listType={GAME_LIST_TYPE.FREE_ROLL}
             />)
       }

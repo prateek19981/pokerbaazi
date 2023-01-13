@@ -200,7 +200,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
           themeItemsList.map((item, index) => {
             return (
               <CustomPressable
-                animated={true}
+                useRn={true}
                 key={'tab' + index}
                 ref={ref => { deskRefs[index] = ref }}
                 onPress={() => setSelectedTheme(index)}

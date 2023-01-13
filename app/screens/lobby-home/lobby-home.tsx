@@ -279,10 +279,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     )
   }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
 
-  if (store.isTableFocused) {
-    return null
-  }
-
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>

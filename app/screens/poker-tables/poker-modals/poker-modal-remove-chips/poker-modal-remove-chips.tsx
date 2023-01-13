@@ -227,7 +227,7 @@ const RemoveChipsModalComponent = memo(
                   containerStyle={styles.CheckBoxContainer}
                   titleStyle={styles.CheckboxLabel}
                 />
-                <CustomPressable style={[styles.ActionButton, styles.ButtonOkay]} onPress={handleOkButton}>
+                <CustomPressable useRn={true} style={[styles.ActionButton, styles.ButtonOkay]} onPress={handleOkButton}>
                   <CustomText style={styles.ButtonText}>{translate('pokerTable.ok')}</CustomText>
                 </CustomPressable>
               </View>

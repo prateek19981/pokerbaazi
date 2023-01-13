@@ -16,6 +16,7 @@ import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
+import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
 
 export interface GameListProps {
   isLoading: boolean
@@ -67,7 +68,8 @@ const Loader = () => (
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
 
-  const renderItem = useCallback(({ item }) => {
+  const renderItem = useCallback(({ item, index }) => {
+
     const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
     item = {
       ...item,
@@ -84,13 +86,14 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     } else {
       return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
-  }, [onItemPress, openTablesConfigIds.length])
+  }, [onItemPress, activeLeaderboards, openTablesConfigIds.length])
 
   const HeaderComponent = useMemo(() => {
     return (
       <>
         {banners ? <TinyCarouselReanimated tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
+        <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
       </>
     )
   }, [])
@@ -104,6 +107,9 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           ? <Loader />
           : <FlatList
               data={list}
+              initialNumToRender={10}
+              windowSize={2}
+              maxToRenderPerBatch={10}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}
@@ -113,6 +119,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               ListFooterComponent={<FooterComponent/> as any}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
+              showsVerticalScrollIndicator={false}
             />
       }
     </>

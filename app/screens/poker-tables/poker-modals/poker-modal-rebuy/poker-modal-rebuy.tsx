@@ -204,12 +204,12 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
         <View style={styles.ReBuyButtonContainer}>
           <View style={styles.TopUpButtonContainer}>
-            <CustomPressable style={styles.TopUpButton} onPress={() => reBuy(false) }>
+            <CustomPressable useRn={true} style={styles.TopUpButton} onPress={() => reBuy(false) }>
               <CustomText style={styles.TopUpButtonText}>Rebuy</CustomText>
             </CustomPressable>
           </View>
           <View ref={doubleRebuyButtonRef} style={styles.TopUpButtonContainer}>
-            <CustomPressable style={styles.TopUpButton} onPress={() => reBuy(true) }>
+            <CustomPressable useRn={true} style={styles.TopUpButton} onPress={() => reBuy(true) }>
               <CustomText style={styles.TopUpButtonText}>Double Rebuy</CustomText>
             </CustomPressable>
           </View>

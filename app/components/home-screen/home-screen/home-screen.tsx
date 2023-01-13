@@ -49,7 +49,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const isScrollToTopVisible = useRef(false)
   const scrollButtonRef = useRef<ScrollToTopButtonRef>()
 
-  const navigateTo = useRef((data, sectionName = '') => {
+  const navigateTo = useRef((data, sectionName = '', isHeader = false) => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
 
     if (sectionName === 'SIT_AND_GO') {
@@ -68,8 +68,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       })
     }
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
-      bannerName: data.name || '',
-      bannerText: data.buttonText || '',
+      bannerName: isHeader ? 'Section header' : data.name || '',
+      bannerText: isHeader ? 'View All' : data.buttonText || '',
       bannerType: sectionName,
     })
     deeplinkNavigate(navigation, data, store, sectionName)
@@ -125,6 +125,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         ref={homeScrollRef}
         showsVerticalScrollIndicator={false}
         initialNumToRender={3}
+        windowSize={2}
+        maxToRenderPerBatch={3}
       />
       <ScrollToTopButton
         ref={scrollButtonRef}
