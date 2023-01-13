@@ -168,6 +168,9 @@ export const TRACK_EVENTS = {
   HOME_VIDEO_MAXIMIZE_CLICKED: 'home_video_maximize_clicked',
   HOME_VIDEO_MINIMIZE_CLICKED: 'home_video_minimize_clicked',
   HOME_VIDEO_CLOSE_CLICKED: 'home_video_close_clicked',
+  FLOATING_VIDEO_MAXIMIZE_CLICKED: 'floating_video_maximize_clicked',
+  FLOATING_VIDEO_MINIMIZE_CLICKED: 'floating_video_minimize_clicked',
+  FLOATING_VIDEO_CLOSE_CLICKED: 'floating_video_close_clicked',
   VIDEO_VIEWED: 'video_viewed',
 
   POKER_TABLE_SCREEN_NAME: 'PokerTable',
@@ -177,6 +180,7 @@ export const TRACK_EVENTS = {
   SNG_COMPACT_LIST_TOURNEY_CLICKED: 'sng_compact_list_tourney_clicked',
   SNG_COMPACT_LIST_VIEW_ALL_CLICKED: 'sng_compact_list_view_all_clicked',
   FLASH_COMPACT_LIST_ITEM_CLICKED: 'flash_compact_list_item_clicked',
+  BEGINNER_COMPACT_LIST_ITEM_CLICKED: 'beginner_compact_list_item_clicked',
   APP_LANGUAGE_CHANGED: 'app_language_changed',
 
   // Personalised target events

@@ -5,19 +5,18 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { MAX_OPEN_TABLES } from '@constants'
 
-import { Tabs } from '../tabs/tabs'
+import { Tabs } from '../tabs'
 
 import { TableTabsProps } from './table-tabs.props'
-import { TabsRef } from '../tabs/tabs.props'
 import { styles } from './table-tabs.styles'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwardRef((props: TableTabsProps, ref) => {
-  const { position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = MAX_OPEN_TABLES } = props
+  const { position, reanimated, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = MAX_OPEN_TABLES } = props
   const store = useStores()
 
   const openTables = store.PokerTables.openTables
 
-  const tabsRef = useRef<TabsRef>(null)
+  const tabsRef = useRef<any>(null)
   const screensCount = useRef({ current: 0, prev: 0 }).current
   const onTabPress = useRef((index) => { handleOpenTable && index < store.PokerTables.openTables.length && handleOpenTable(store.PokerTables.openTables[index]) }).current
 
@@ -82,6 +81,7 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
         openTables={openTables}
         position={position}
         onActiveScreenChange={onActiveScreenChange}
+        reanimated={reanimated}
       />
     </View>
   )

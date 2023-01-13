@@ -4,4 +4,5 @@ export interface CustomHorizontalListProps extends FlatListProps<any> {
   data: any[]
   showIndicator?: boolean
   containerStyle?: ViewStyle
+  onScroll?: FunctionType
 }

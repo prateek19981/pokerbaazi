@@ -188,6 +188,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     gameState.timestamp = null
     gameState.isChatBlocked = false
     gameState.isAutoSitout = isAutoSitout
+    gameState.isHandFinished = false
 
     dealerState.dealSeatId = dealSeatId
     dealerState.timestamp = params.timestamp

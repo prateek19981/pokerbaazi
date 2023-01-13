@@ -15,18 +15,26 @@ interface HowToPlayTileProps {
   width?: number
   source?: string
   lastButtonTitle?: string
+  onPress?: FunctionType
 }
 
 export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props) => {
   const navigation = useNavigation()
   const {
+    onPress,
     containerStyle,
     width = Device.screenWidth,
     source = 'HOME_TILE',
     lastButtonTitle = 'HEAD OVER TO THE PRACTICE TABLES',
   } = props
   const height = width * (80 / 322)
-  const onContainerPress = () => navigation.navigate('HowToPlayPokerModal', { source, lastButtonTitle })
+  const onContainerPress = () => {
+    if (onPress) {
+      onPress()
+    } else {
+      navigation.navigate('HowToPlayPokerModal', { source, lastButtonTitle })
+    }
+  }
 
   return (
     <CardView style={[styles.Container, containerStyle, { width, height }]} onPress={onContainerPress} isTouchable={true}>

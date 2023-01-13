@@ -27,6 +27,8 @@ export const AppStateModel = types
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+    showFloatingVideoPlayer: false,
+    floatingVideoPlayerUrl: "",
     achievedMilestone: null,
     isDrawerOpen: false,
     isStartTutorialVisible: false,
@@ -35,13 +37,11 @@ export const AppStateModel = types
   .extend(withRootStore)
   .views((self) => ({
     get isM0M3User() {
-      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)
+      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)
     },
     get userSessionType() {
       if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
         return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
-      } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
-        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
       }
       return DEFAULT_SEGMENT_KEY
     }
@@ -54,20 +54,20 @@ export const AppStateModel = types
       }
     },
     updateAppSessionCount: flow(function* () {
+      const date = Date.now()
       try {
-        const date = Date.now()
         const firebaseUserData = yield Firestore.getUserData()
         if (firebaseUserData?.appSessionCount > 0) {
           self.appSessionCount = firebaseUserData.appSessionCount
         }
-        const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
-        if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
-          self.lastSessionTimeStamp = date
-          self.appSessionCount += 1
-          yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
-        }
       } catch (e) {
         Sentry.log(`updateAppSessionCount ERROR ${e}`)
+      }
+      const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
+      if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
+        self.lastSessionTimeStamp = date
+        self.appSessionCount += 1
+        yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
       }
       Logger.info('updateAppSessionCount', JSON.stringify({
         appSessionCount: self.appSessionCount
@@ -108,6 +108,17 @@ export const AppStateModel = types
         self.videoPlayedCount = 1
       } else {
         self.videoPlayedCount++
+      }
+    },
+
+    setShowFloatingVideoPlayer: (value: boolean, videoUrl: string) => {
+      if (self.showFloatingVideoPlayer !== value) {
+        self.showFloatingVideoPlayer = value
+      }
+      if (self.showFloatingVideoPlayer) {
+        self.floatingVideoPlayerUrl = videoUrl
+      } else {
+        self.floatingVideoPlayerUrl = ""
       }
     },
 

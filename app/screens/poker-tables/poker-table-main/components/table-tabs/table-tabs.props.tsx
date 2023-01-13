@@ -22,4 +22,5 @@ export interface TableTabsProps {
   handleOpenTable?: (route: any) => void
   navigation?: MaterialTopTabNavigationProp<any>
   onActiveScreenChange?: (activeScreens: number[]) => void
+  reanimated?: boolean
 }
