@@ -85,8 +85,6 @@ export const FloatingVideo = observer(() => {
     setIsMaximised(!isMaximised)
   }, [isMaximised])
 
-  console.log('re-render')
-
   if (!showFloatingVideoPlayer || !floatingVideoPlayerUrl) {
     return null
   }
