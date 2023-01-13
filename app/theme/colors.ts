@@ -110,7 +110,7 @@ export const colors = {
   genericErrorComponentInfoColor: palette.grey70,
 
   filterBackgroundColor: palette.transparent,
-  filterInactiveBorderColor: palette.grey9E,
+  filterInactiveBorderColor: palette.greyD6,
   filterActiveBorderColor: palette.blue04,
   numberOfFiltersBackgroundColor: palette.blue04,
   numberOfFiltersTextColor: palette.white,

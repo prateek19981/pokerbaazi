@@ -111,7 +111,7 @@ export const HomeCashGamesSortModal = observer((props:HomeCashGamesFilterModalPr
       onPress={onModalClose}
       icon={'header-cross'}
       size={34}
-      color={colors.palette.white}
+      color={colors.inverseBlackWhiteColor}
       style={styles.IconBack}
     />
   )
@@ -127,15 +127,16 @@ export const HomeCashGamesSortModal = observer((props:HomeCashGamesFilterModalPr
     >
       <View style={styles.ContentContainer}>
         <ScreenHeader
-          title={'Filters'}
+          title={'Sort By'}
           rightComponent={getRightComponent()}
           leftComponent={getLeftComponent()}
           containerStyle={styles.HeaderContainer}
+          titleColor={colors.inverseBlackWhiteColor}
         />
 
         <SortSection sortBy={form.sortBy} onPress={updateValue} />
         <View style={styles.ModalButtonContainer}>
-          <CustomPressable useRn={true} buttonType={ButtonType.LARGE} style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
+          <CustomPressable useRn={true} style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
             <CustomText style={styles.ApplyFilter}>Apply</CustomText>
           </CustomPressable>
         </View>

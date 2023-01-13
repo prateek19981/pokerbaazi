@@ -3,6 +3,12 @@ import { fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const MENU_ITEM_HEIGHT = 48
+const MODAL_BORDER_RADIUS = 46
+const MODAL_HEIGHT = 360
+const MODAL_MARGIN_HORIZONTAL = 8
+const MODAL_MARGIN_BOTTOM = 16
+const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
+const MODAL_WIDTH = MODAL_MAX_WIDTH - (2 * MODAL_MARGIN_HORIZONTAL)
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Flex: {
@@ -72,6 +78,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     justifyContent: 'flex-end',
+    alignItems: 'center',
   } as ViewStyle,
 
   ContentContainer: {
@@ -79,6 +86,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
     paddingBottom: 10,
+    borderRadius: MODAL_BORDER_RADIUS,
+    height: MODAL_HEIGHT,
+    width: MODAL_WIDTH,
+    marginBottom: MODAL_MARGIN_BOTTOM,
   } as ViewStyle,
 
   IconBack: {
@@ -87,11 +98,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.headerColor,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
     paddingTop: 0,
-    maxHeight: 60
+    maxHeight: 60,
+    borderBottomWidth: 1,
+    borderBottomColor: isDark ? colors.palette.grey21 : colors.palette.greyE2,
   } as ViewStyle,
 
   BackDropContainer: {
@@ -182,7 +195,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ApplyFilter: {
-    fontSize: 14,
+    fontSize: 16,
     color: colors.palette.white,
     fontFamily: fonts.medium,
     lineHeight: 42,
@@ -203,6 +216,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 8,
     marginTop: 16,
+    width: 200,
+    height: 50,
   } as ViewStyle,
 
   FilterOptionsTab: {
@@ -217,12 +232,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderColor: isDark ? colors.palette.grey21 : colors.palette.grey9E,
+    borderColor: isDark ? colors.palette.grey21 : colors.palette.greyE2,
     marginTop: 4,
   } as ViewStyle,
 
   SelectionTitle: {
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.regular,
     lineHeight: 16,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey70

@@ -119,6 +119,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               ListFooterComponent={<FooterComponent/> as any}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
+              showsVerticalScrollIndicator={false}
             />
       }
     </>
