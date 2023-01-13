@@ -84,11 +84,15 @@ export const CustomAudioPlayerComponent = observer(
       }
     }
 
-    const resetAudio = () => {
+    const resetAudio = async() => {
       removeProgressListener()
       store.CustomAudioPlayerStore.setPlaying(false)
       store.CustomAudioPlayerStore.setCurrentTime(0)
-      stopAudio()
+      await stopAudio()
+    }
+
+    const setAudioVolume = (volume?: number) => {
+      audioManager.setVolume(volume)
     }
 
     useEffect(() => {
@@ -138,7 +142,7 @@ export const CustomAudioPlayerComponent = observer(
       }
     }, [])
 
-    useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio, resetAudio }))
+    useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio, resetAudio, setAudioVolume }))
     return children ? (
       <>
         {children}
@@ -148,7 +152,7 @@ export const CustomAudioPlayerComponent = observer(
           size={childProgressSize}
           width={3}
           value={0}
-          tintColor={colors.palette.orange}
+          tintColor={colors.palette.green646}
           backgroundColor={colors.palette.transparent}
         />
       </>

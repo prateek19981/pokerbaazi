@@ -153,7 +153,7 @@ export const Z_INDEX_BLOCKS = {
 
   TABLE_LOGS: 2,
 
-  CLOSE_BUTTON: 15
+  COMMON_BUTTON: 15
 
 }
 
