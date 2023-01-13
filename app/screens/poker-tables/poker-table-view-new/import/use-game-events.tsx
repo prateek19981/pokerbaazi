@@ -923,7 +923,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           })
         )?.catch(onCatch)
       } else if (event === 'table-zoom-players-show') {
-        console.log(params, 'table-zoom-players-show')
+        // console.log(params, 'table-zoom-players-show')
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
           return { ...user, stake }
@@ -1580,6 +1580,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         blocks.dealCards?.current?.highlightCards(params.highlights)
       } else if (event === 'table-tutorial-reset-audio') {
         modals.narratorText?.current?.resetHandler()
+      } else if (event === 'table-mute-unmute-audio') {
+        modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
+      } else if (event === 'table-tutorial-toggle-next-button') {
+        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)

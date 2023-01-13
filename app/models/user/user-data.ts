@@ -171,7 +171,8 @@ export const userInitialData = {
   personalisedModalTargetIdToBeSeen: 0,
   isCongratulationsModalVisible: false,
   headToPracticeGamesModalVisible: false,
-  tutorialScreenNo: 0
+  tutorialScreenNo: 0,
+  skipTutorial: false
 }
 
 export const KycStep = {
