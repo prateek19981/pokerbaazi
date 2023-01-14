@@ -739,6 +739,42 @@ index 50533d1..6677c4d 100644
      state.last = Object.assign({}, oldValues, newValues);
      if (diff) {
        updateProps(viewDescriptors, newValues, maybeViewRef);
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts
+index 667ba24..cf3d9ee 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts
+@@ -176,25 +176,15 @@ export function canApplyOptimalisation(upadterFn: WorkletFunction): number {
+ 
+ export function isAnimated(prop: NestedObjectValues<AnimationObject>): boolean {
+   'worklet';
+-  const propsToCheck: NestedObjectValues<AnimationObject>[] = [prop];
+-  while (propsToCheck.length > 0) {
+-    const currentProp: NestedObjectValues<AnimationObject> =
+-      propsToCheck.pop() as NestedObjectValues<AnimationObject>;
+-    if (Array.isArray(currentProp)) {
+-      for (const item of currentProp) {
+-        propsToCheck.push(item);
+-      }
+-    } else if (currentProp?.onFrame !== undefined) {
++  if (Array.isArray(prop)) {
++    return prop.some(isAnimated);
++  } else if (typeof prop === 'object') {
++    if (prop.onFrame !== undefined) {
+       return true;
+-    } else if (typeof currentProp === 'object') {
+-      for (const item of Object.values(currentProp)) {
+-        propsToCheck.push(item);
+-      }
++    } else {
++      return Object.values(prop).some(isAnimated);
+     }
+-    // if none of the above, it's not the animated prop, check next one
+   }
+-
+-  // when none of the props were animated return false
+   return false;
+ }
+ 
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/initializers.ts b/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
 index 9b7efdb..b4aac0c 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
