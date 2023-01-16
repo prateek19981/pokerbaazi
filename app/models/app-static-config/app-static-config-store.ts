@@ -11,6 +11,7 @@ import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
+import { homeFaqConfig } from './static-home-faq-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
 import { registerScreenConfig } from './static-auth-config'
 import { socialMedia } from './social-media-config'
@@ -93,7 +94,8 @@ export const AppStaticConfigData = {
   uatConfig,
   personalisedTargetHomeConfig,
   snowfallConfig,
-  sessionConfig
+  sessionConfig,
+  homeFaqConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -180,6 +182,8 @@ const staticConfigActions = (self) => ({
         if (data.emojiConfig) self.emojiConfig = data.emojiConfig
 
         if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
+
+        if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
 
         const homeConfig = data.homeConfig
 
@@ -314,6 +318,7 @@ export const AppStaticConfigModel = types
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
     snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
+    homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
 
     blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
     blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),

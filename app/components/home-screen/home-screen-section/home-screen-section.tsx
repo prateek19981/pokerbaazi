@@ -10,6 +10,7 @@ import { LeaderboardDailyWinnings } from '../../leaderboard-daily-winnings'
 import { UpdateUsernameTileView } from '../../update-username-tile-view'
 import { Device } from '@utils'
 import { PersonalisedTargetsHomeScreenTile } from '../../../components/personalised-targets-home-screen-tile'
+import { HomeFAQ } from '../home-faq/home-faq'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -73,6 +74,21 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
 
   if (section.key) {
     switch (section.key) {
+      case 'FAQ':
+        return (
+          <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+            <HomeScreenSectionHeader
+              section={section}
+              customMainTitleStyle={homeConfigTheme.mainTitleStyle}
+              customSubTitleStyle={homeConfigTheme.subTitleStyle}
+              customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
+              customRedirectionTextStyle={homeConfigTheme.redirectionTextStyle}
+              customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
+              navigateTo={navigateTo}
+            />
+            <HomeFAQ />
+          </View>
+        )
       case 'RECENTLY_PLAYED':
         if (recentlyPlayedCashGames?.length) {
           return (
