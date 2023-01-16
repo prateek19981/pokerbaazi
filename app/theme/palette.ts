@@ -392,6 +392,7 @@ export const palette = {
   green04A: '#04A022',
   greenE27: '#023E27',
   greenD93: '#7FDD93',
+  green646: '#0ED646',
 
   blue: '#0175E3',
   blue112: '#11242E',

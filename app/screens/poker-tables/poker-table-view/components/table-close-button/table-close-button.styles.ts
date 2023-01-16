@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 55,
     right: 10,
-    zIndex: Z_INDEX_BLOCKS.CLOSE_BUTTON,
+    zIndex: Z_INDEX_BLOCKS.COMMON_BUTTON,
     padding: 15,
   } as ViewStyle,
 

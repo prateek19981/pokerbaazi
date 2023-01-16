@@ -23,7 +23,7 @@ export const PokerModalCloseTutorial = observer(forwardRef((props: PokerModalClo
 
   const goBack = useRef((params) => {
     navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
-    navigation.navigate('LobbyNavigator')
+    navigation.navigate('HomeNavigator')
 
     if (params.openModal) {
       return store.UserStore.setHeadToPracticeGamesModalVisible(true)

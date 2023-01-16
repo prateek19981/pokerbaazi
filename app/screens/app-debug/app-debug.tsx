@@ -89,28 +89,9 @@ export const AppDebug = observer(() => {
   }).current
 
   const openTutorial = useRef(() => {
-    if (store.PokerTables.openTables.length === 0) {
+    if (store.PokerTables.openTables.length < 1) {
       store.DebuggerStore.setShowDebugModal(false)
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [
-          {
-            id: 'Tutorial',
-            roomId: 'Tutorial',
-            serverAddress: '',
-            lobbyId: LOBBY_ID.TUTORIAL,
-            gameId: 1,
-            uniquePlayerId: 100,
-            zoomConfigId: 1,
-            numberOfSeats: 3,
-            isSitOutDummyTable: false,
-            isDummy: true,
-            showTutorial: true,
-          },
-        ],
-        disableAnimation: true,
-      })
-      navigation.dispatch(StackActions.popToTop())
-
+      store.AppStateStore.setStartTutorialVisible(true)
     } else {
       Alert.alert(
         translate(`tutorial.alreadyJoined`),

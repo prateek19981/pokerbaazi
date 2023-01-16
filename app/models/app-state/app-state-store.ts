@@ -22,6 +22,9 @@ export const AppStateModel = types
     showHowToUnlockFtd: types.optional(types.boolean, true),
     isBottom: types.optional(types.boolean, false),
     tableAnimations: types.optional(types.boolean, true),
+    isStartTutorialVisible: types.optional(types.boolean, false),
+    tutorialInHindi: types.optional(types.boolean, false),
+    muteTutorialAudio: types.optional(types.boolean, false),
   })
   .volatile(() => ({
     isSplashVisible: true,
@@ -30,9 +33,7 @@ export const AppStateModel = types
     showFloatingVideoPlayer: false,
     floatingVideoPlayerUrl: "",
     achievedMilestone: null,
-    isDrawerOpen: false,
-    isStartTutorialVisible: false,
-    tutorialInHindi: false
+    isDrawerOpen: false
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -173,6 +174,10 @@ export const AppStateModel = types
 
     setTutorialInHindi: (status: boolean) => {
       self.tutorialInHindi = status
+    },
+
+    setMuteTutorialAudio: (status: boolean) => {
+      self.muteTutorialAudio = status
     },
 
     setTutorialClosed: (status: boolean) => {

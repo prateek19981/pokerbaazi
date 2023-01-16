@@ -846,6 +846,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       else if (event === 'table-close-tutorial') {
         modals.closeTutorial?.current?.closeTutorial({ openModal: true })
       }
+      else if (event === 'table-mute-unmute-audio') {
+        modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
+      } else if (event === 'table-tutorial-toggle-next-button') {
+        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
+      }
     } catch (e) {
       console.error(e)
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)

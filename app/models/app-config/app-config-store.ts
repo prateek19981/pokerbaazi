@@ -73,7 +73,7 @@ const appStaticActions = self => ({
         self.homeBanners.homeSpecialHighlight3 = data.homeSpecialHighlight3 || []
 
         // Preloading all banner images
-        CustomFastImage.preload(imageUriData)
+        // CustomFastImage.preload(imageUriData)
       }
     } catch (err) {
       Sentry.log(`Fetch app config: ${err}`)
