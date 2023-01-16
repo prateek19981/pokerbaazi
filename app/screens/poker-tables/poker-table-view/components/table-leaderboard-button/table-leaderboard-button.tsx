@@ -40,6 +40,11 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
 
+    //  If leaderboard api fails, do not navigate when user clicks leaderboard button
+    if (!leaderboardData.success) {
+      return
+    }
+
     if (leaderboardData?.leaderboardId) {
       const { promotionType, selectedPromotionIndex, leaderboardId, groupId } = leaderboardData
       navigation.navigate('LeaderboardInfo', {
