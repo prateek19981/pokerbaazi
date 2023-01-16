@@ -16,7 +16,6 @@ import {
   Device,
   getPackVersion,
   getCommonParams,
-  initRemoteImages,
   initSounds,
   setRootNavigation,
   Storage,
@@ -115,7 +114,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       await store.AppAssetsConfigStore.fetchAppAssetsConfig()
     }
 
-    initRemoteImages()
     initSounds()
     getCommonParams(true)
     initTheme()

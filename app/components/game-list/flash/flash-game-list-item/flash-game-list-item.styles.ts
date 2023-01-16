@@ -162,6 +162,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -10,
     right: 8,
     height: 20,
+    width: 60,
     flexDirection: 'row',
     elevation: 1000,
     paddingHorizontal: 10,
@@ -173,8 +174,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlashLogo: {
-    width: 44,
-    height: 22,
+    width: 42,
+    height: 17,
   } as ImageStyle,
 
   RITBadge: {

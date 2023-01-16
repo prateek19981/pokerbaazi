@@ -360,6 +360,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 2,
   } as ViewStyle,
 
+  cardIconRitContainer: {
+    flexDirection: 'column'
+  } as ViewStyle,
+
   cardIconRIT: {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
