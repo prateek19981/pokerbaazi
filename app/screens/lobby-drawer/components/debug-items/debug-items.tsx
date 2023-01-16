@@ -116,6 +116,10 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>Poker School Intro</CustomText>
         </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.Button} onPress={() => navigation.navigate('HomePracticeGames')}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <CustomText style={styles.MenuItemText}>Practice Games</CustomText>
+        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleLogsEnabled}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <CustomText style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</CustomText>
