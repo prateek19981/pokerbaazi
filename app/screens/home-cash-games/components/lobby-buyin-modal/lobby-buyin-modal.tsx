@@ -101,9 +101,9 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9.]/g, '')
+      value = value.replace(/^(?:0|[1-9]\d+|)?(?:.?\d{0,2})?$/g, '')
       value = value ? parseInt(value) : ''
-      if (value !== '') {
+      if (value !== '' && !isNaN(value)) {
         if (value > buyInData.maxBuyIn) {
           value = buyInData.maxBuyIn
         }
@@ -153,9 +153,7 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const goToAddCash = () => {
-      if (Device.isFree) {
-        store.CashierStore.claimPracticeChips()
-      } else {
+      if (Device.isFull) {
         trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
           clicked_item_text: 'ADD CASH',
           clicked_item_section: 'BuyIn Popup',
@@ -166,6 +164,8 @@ const LobbyBuyInModalComponent = memo(
         })
         closeModal()
         navigation.navigate('CashierAddCash')
+      } else {
+        store.CashierStore.claimPracticeChips()
       }
     }
 
@@ -226,7 +226,7 @@ const LobbyBuyInModalComponent = memo(
                 </View>
                 <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                   <CustomText style={styles.SmallText}>
-                    {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                    {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
                   </CustomText>
                 </CustomPressable>
               </View>

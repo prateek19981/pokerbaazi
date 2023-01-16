@@ -190,9 +190,9 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9.]/g, '')
+      value = value.replace(/^(?:0|[1-9]\d+|)?(?:.?\d{0,2})?$/g, '')
       let updatedValue = value ? parseInt(value) : ''
-      if (value !== '') {
+      if (value !== '' && !isNaN(value)) {
         updatedValue = validateValue(value)
         setSliderContent(updatedValue)
         sliderRef.current?.setValue(updatedValue)
