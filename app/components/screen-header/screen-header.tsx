@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { palette, commonStyles, useTheme } from '@theme'
+import { commonStyles, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
@@ -16,6 +16,10 @@ import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const {
     containerStyle,
     leftContainerStyle,
@@ -29,8 +33,8 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     avatarImage,
     showUsername = false,
     onUserAvatarPress,
-    backButtonColor = palette.white,
-    titleColor = palette.white,
+    backButtonColor = colors.headerTitleColor,
+    titleColor = colors.headerTitleColor,
     barStyle = Device.isSchool ? 'dark-content' : 'light-content',
     isModal = false
   } = props
@@ -44,9 +48,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const { zoomOnlinePlayers } = store.HomeCashGamesGroupsStore
 
   const totalOnlinePlayers = totalPlayers + zoomOnlinePlayers
-
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
 
   const getBackButtonComponent = (backButtonColor) => (
     <IconHeader
