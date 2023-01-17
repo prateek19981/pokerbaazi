@@ -756,8 +756,8 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             Object.keys(emojiConfig?.sections).map(sectionKey => {
               let imageUrl = emojiConfig?.sections[sectionKey].imageUrl
               if (!imageUrl) {
-                const sectionConfig = EmojiPreset.lotties.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
-                imageUrl = sectionConfig?.image || EmojiPreset.lotties[0].image
+                const sectionConfig = EmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
+                imageUrl = sectionConfig?.image || EmojiPreset.emojis[0].image
               } else {
                 imageUrl = { uri: imageUrl }
               }

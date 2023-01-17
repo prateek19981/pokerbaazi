@@ -66,7 +66,6 @@ import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 import removeUserChips from './methods/game-table/remove-chips-request'
 import joinGameRequest from './methods/game-table/join-game-request'
 import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
-import showActiveTableLogs from './methods/game-table/show-active-table-logs'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
@@ -86,7 +85,6 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
   private _LOBBY_ROOM_NAME = 'Lobby'
-  showActiveTableLogs = showActiveTableLogs
 
   get LOBBY_ROOM_NAME(): string {
     return this._LOBBY_ROOM_NAME
@@ -450,10 +448,6 @@ export class RoomHandler extends SfSBaseConnector {
         evtParams.cmd === CONSTANTS.GAME_HAND_HISTORY
           ? JSON.parse(this.byteArrToString([...evtParams.params.getByteArray('data')]))
           : JSON.parse(evtParams.params.getUtfString('data')) || {}
-      this.showActiveTableLogs({
-        logs: `Backend Event - ${evtParams.cmd} params - ${parsedResult || {}}`,
-        title: evtParams?.room?.name,
-      })
       if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
         this.tableInitialized = false
       } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
@@ -1026,9 +1020,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onReconnect() {
-    this.showActiveTableLogs({
-      logs: `Reconnecting - ${this.address} \nServer Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`,
-    })
     Logger.log(`Reconnecting - ${this.address}`)
     Logger.log(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
     if (!this.isConnectionInProgress && !this.isLoginInProgress && !this.sfs?.isConnected) {

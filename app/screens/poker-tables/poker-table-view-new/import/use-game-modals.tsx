@@ -28,14 +28,12 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalHandId,
-  ActiveTableLogs,
   PokerModalNarratorText,
   PokerModalReviewHandRanking,
   PokerModalCloseTutorial
 } from '../../poker-modals'
 import { LobbyBuyinModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
 import { Device } from '@baazi-games/rn-utils-device'
-import { useStores } from '@models'
 interface Blocks {
   show: (...args) => void
   hide: (...args) => void
@@ -43,8 +41,6 @@ interface Blocks {
 }
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
-  const store = useStores()
-
   const modals = {
     playerAction: useRef<Blocks>(null),
     raiseAction: useRef<Blocks>(null),
@@ -128,7 +124,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.closeTutorial && table?.isTutorial && <PokerModalCloseTutorial ref={modals.closeTutorial}/>}
 
       {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
-      {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.DebuggerStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>}
+      {/* {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.DebuggerStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>} */}
     </>
   ), [])
 
