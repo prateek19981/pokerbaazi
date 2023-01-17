@@ -203,10 +203,6 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     )
   }
 
-  if (store.isTableFocused) {
-    return null
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader

@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useRef, useState } from "react"
+import { observer } from "mobx-react-lite"
 
-import { TourneyList, GenericErrorLottie } from '@components'
-import { useStores } from '@models'
-import { translate } from '@translate'
-import { images } from '@utils'
+import { GenericErrorLottie, TourneyList } from "@components"
+import { useStores } from "@models"
+import { translate } from "@translate"
+import { images } from "@utils"
 
-import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
-import { useFocusEffect } from '@react-navigation/native'
+import { GAME_LIST_TYPE, LOBBY_TYPE } from "@constants"
+import { useFocusEffect } from "@react-navigation/native"
 
 interface FreerollsTourneyListProps {
   navigation: any

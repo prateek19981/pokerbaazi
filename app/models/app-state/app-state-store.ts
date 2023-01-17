@@ -4,7 +4,7 @@ import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
-const APP_SESSION_DURATION = 1
+const APP_SESSION_DURATION = 1800000
 
 export enum AppLanguage {
   ENGLISH = 'en',
@@ -22,25 +22,27 @@ export const AppStateModel = types
     showHowToUnlockFtd: types.optional(types.boolean, true),
     isBottom: types.optional(types.boolean, false),
     tableAnimations: types.optional(types.boolean, true),
+    isStartTutorialVisible: types.optional(types.boolean, false),
+    tutorialInHindi: types.optional(types.boolean, false),
+    muteTutorialAudio: types.optional(types.boolean, false),
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+    showFloatingVideoPlayer: false,
+    floatingVideoPlayerUrl: "",
     achievedMilestone: null,
-    isDrawerOpen: false,
-    isStartTutorialVisible: false,
+    isDrawerOpen: false
   }))
   .extend(withRootStore)
   .views((self) => ({
     get isM0M3User() {
-      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)
+      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)
     },
     get userSessionType() {
       if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
         return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
-      } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
-        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
       }
       return DEFAULT_SEGMENT_KEY
     }
@@ -53,20 +55,20 @@ export const AppStateModel = types
       }
     },
     updateAppSessionCount: flow(function* () {
+      const date = Date.now()
       try {
-        const date = Date.now()
         const firebaseUserData = yield Firestore.getUserData()
         if (firebaseUserData?.appSessionCount > 0) {
           self.appSessionCount = firebaseUserData.appSessionCount
         }
-        const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
-        if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
-          self.lastSessionTimeStamp = date
-          self.appSessionCount += 1
-          yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
-        }
       } catch (e) {
         Sentry.log(`updateAppSessionCount ERROR ${e}`)
+      }
+      const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
+      if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
+        self.lastSessionTimeStamp = date
+        self.appSessionCount += 1
+        yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
       }
       Logger.info('updateAppSessionCount', JSON.stringify({
         appSessionCount: self.appSessionCount
@@ -107,6 +109,17 @@ export const AppStateModel = types
         self.videoPlayedCount = 1
       } else {
         self.videoPlayedCount++
+      }
+    },
+
+    setShowFloatingVideoPlayer: (value: boolean, videoUrl: string) => {
+      if (self.showFloatingVideoPlayer !== value) {
+        self.showFloatingVideoPlayer = value
+      }
+      if (self.showFloatingVideoPlayer) {
+        self.floatingVideoPlayerUrl = videoUrl
+      } else {
+        self.floatingVideoPlayerUrl = ""
       }
     },
 
@@ -157,6 +170,14 @@ export const AppStateModel = types
 
     setStartTutorialVisible: (status: boolean) => {
       self.isStartTutorialVisible = status
+    },
+
+    setTutorialInHindi: (status: boolean) => {
+      self.tutorialInHindi = status
+    },
+
+    setMuteTutorialAudio: (status: boolean) => {
+      self.muteTutorialAudio = status
     },
 
     setTutorialClosed: (status: boolean) => {

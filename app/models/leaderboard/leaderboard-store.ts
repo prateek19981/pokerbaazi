@@ -35,8 +35,8 @@ const leaderboardActions = (self) => ({
     const gameListData = isFinished
       ? self.finishedLeaderboards
       : gameType === 'cash'
-        ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
-        : self.tournamentLeaderboardData
+      ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
+      : self.tournamentLeaderboardData
 
     const game = gameListData?.find((game) => game.id === groupId)
     if (game) {
@@ -91,11 +91,13 @@ const leaderboardActions = (self) => ({
         }
       }
       self.isLoading = false
+      return { success: true }
     } catch (error) {
       self.isLoading = false
       if (!hideError) {
         self.rootStore.showApiError({ error, defaultError: 'getLeaderboardFailed', sentryLogText: 'getLeaderboard' })
       }
+      return { success: false }
     }
   }),
 
@@ -251,7 +253,7 @@ const leaderboardActions = (self) => ({
         const cashGame = cashListData.find((game) => String(game.id) === String(groupId))
         params = self.getFilterUserParams(cashGame || {}, filter)
       } else {
-        const tournamentGame = self.tournamentLeaderboardData.find((game) => game.id === self.selectedIndex)
+        const tournamentGame = self.tournamentLeaderboardData[selectedPromotionIndex]
         params = self.getFilterUserParams(tournamentGame || {}, filter)
       }
 
@@ -286,30 +288,37 @@ const leaderboardActions = (self) => ({
   }),
 
   fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, hideError = false) {
-    const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind)
-    if (data?.groupId) {
-      const { groupId } = data
-      const gameType = LeaderboardGameType.CashLeaderboard
+    try {
+      const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind)
+      if (data?.groupId) {
+        const { groupId } = data
+        const gameType = LeaderboardGameType.CashLeaderboard
 
-      yield self.fetchLeaderboardData(gameType, hideError)
+        const response = yield self.fetchLeaderboardData(gameType, hideError)
+        if (!response.success) {
+          return { success: false }
+        }
+        const cashPromotionIndex = self.cashLeaderboardData.findIndex((promotion) =>
+          promotion.leaderboardGroup.find((group) => group.id === groupId),
+        )
+        const cashPromotion = self.cashLeaderboardData[cashPromotionIndex]
+        if (!cashPromotion) {
+          return { success: false }
+        }
+        const leaderboard = cashPromotion?.leaderboardGroup?.find((group) => group.id === groupId) || {}
+        const { paidPlaces, userData } = leaderboard || {}
 
-      const cashPromotionIndex = self.cashLeaderboardData.findIndex((promotion) =>
-        promotion.leaderboardGroup.find((group) => group.id === groupId),
-      )
-      const cashPromotion = self.cashLeaderboardData[cashPromotionIndex]
-      if (!cashPromotion) {
-        return
+        data.paidPlaces = paidPlaces
+        data.userRank = userData?.rank
+        data.promotionName = cashPromotion.promotionName || ''
+        data.promotionType = cashPromotion.promotionType || ''
+        data.selectedPromotionIndex = cashPromotionIndex || 0
+        data.success = response.success
       }
-      const leaderboard = cashPromotion?.leaderboardGroup?.find((group) => group.id === groupId) || {}
-      const { paidPlaces, userData } = leaderboard || {}
-
-      data.paidPlaces = paidPlaces
-      data.userRank = userData?.rank
-      data.promotionName = cashPromotion.promotionName || ''
-      data.promotionType = cashPromotion.promotionType || ''
-      data.selectedPromotionIndex = cashPromotionIndex || 0
+      return data
+    } catch (err) {
+      return { success: false }
     }
-    return data
   }),
 })
 

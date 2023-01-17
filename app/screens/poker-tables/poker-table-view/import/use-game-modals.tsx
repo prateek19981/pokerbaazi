@@ -29,12 +29,10 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalHandId,
-  ActiveTableLogs,
   PokerModalNarratorText,
   PokerModalCloseTutorial
 } from '../../poker-modals'
 import { LobbyBuyinModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
-import { useStores } from '@models'
 import { PokerModalReviewHandRanking } from '../../poker-modals/poker-modal-review-hand-ranking/poker-modal-review-hand-ranking'
 
 interface Blocks {
@@ -44,8 +42,6 @@ interface Blocks {
 }
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
-
-  const store = useStores()
 
   const modals = {
     playerAction: useRef<Blocks>(null),
@@ -130,7 +126,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.closeTutorial && table?.isTutorial && <PokerModalCloseTutorial ref={modals.closeTutorial}/>}
 
       {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
-      {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.DebuggerStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>}
+      {/* {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.DebuggerStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>} */}
 
     </>
   ), [])

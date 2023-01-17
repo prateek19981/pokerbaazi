@@ -1,7 +1,10 @@
-import React, { FunctionComponent } from 'react'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Tabs } from '../../screens/home-tourney/components'
-import { Device } from '@utils'
+import React, { FunctionComponent } from "react"
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs"
+import { Device } from "@utils"
+import { useTheme } from "@theme"
+import { makeTopTabBarScreenOptions, TAB_BAR_TOURNEY_DETAILS_HEIGHT } from "@navigation"
+import { CustomText } from '@components'
+import { styles } from './home-tourney-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -9,28 +12,42 @@ interface HomeTourneyTopNavigatorProps {
   tabs: any[]
   route
   renderScreen: (a: any, b: any) => React.ReactNode
-  onViewAllFiltersPress: () => void
 }
 
 const width = Device.screenWidth
 
 export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorProps> = (props) => {
-  const { tabs, route, renderScreen, onViewAllFiltersPress } = props
+  const { tabs, route, renderScreen } = props
   const { tab } = route?.params || { tab: 'AllTourneysList' }
+
+  const { colors, isDark } = useTheme()
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 4, TAB_BAR_TOURNEY_DETAILS_HEIGHT)
 
   return (
     <Tab.Navigator
-      screenOptions={{ lazy: false }}
+      screenOptions={topTabBarScreenOptions}
       initialLayout={{ width, height: 100 }}
-      tabBar={props => <Tabs {...props} onViewAllFiltersPress={onViewAllFiltersPress}/>}
+      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
       initialRouteName={tab}
     >
       {
-        tabs.map(tab => (
-          <Tab.Screen name={tab.name} key={tab.name}>
-            {(props) => renderScreen(props, tab)}
-          </Tab.Screen>
-        ))
+        tabs.map(tab => {
+          return (
+            <Tab.Screen name={tab.name}
+              key={tab.name}
+              options={{
+                tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, {
+                  color: focused
+                    ? colors.bottomTabNavigatorIconColorActive
+                    : colors.bottomTabNavigatorIconColorInactive
+                }]}>{tab.label}</CustomText>,
+                tabBarIcon: () => tab.image,
+              }}
+            >
+              {(props) => renderScreen(props, tab)}
+            </Tab.Screen>
+          )
+        })
       }
     </Tab.Navigator>
   )

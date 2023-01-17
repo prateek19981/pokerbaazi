@@ -299,7 +299,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
             <CustomText style={styles.DealInfoText}>Current ICM payouts as per stack at the starting of the hand</CustomText>
           </View>
           <View ref={rejectDealButton} style={styles.RejectButtonContainer}>
-            <CustomPressable style={styles.ButtonReject} onPress={onRejectDeal}>
+            <CustomPressable useRn={true} style={styles.ButtonReject} onPress={onRejectDeal}>
               <CustomText style={styles.RejectButtonText}>Reject Deal</CustomText>
             </CustomPressable>
             <CustomText style={styles.DealInfoText}>Deal will be auto accepted unless you reject it</CustomText>

@@ -237,6 +237,10 @@ const userActions = (self) => ({
     self.tutorialScreenNo = screenNo
   },
 
+  setSkipTutorial(status: number) {
+    self.skipTutorial = status
+  },
+
   getCashierRelatedData: flow(function* () {
     try {
       const result = yield Api.getCashierData(['personal_info'])

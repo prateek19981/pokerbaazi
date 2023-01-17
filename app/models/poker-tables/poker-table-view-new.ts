@@ -112,10 +112,10 @@ const pokerTableModelHooks = (self) => ({
 
   initializeConnector: () => {
     self.isDummy = false
-    const [address] = self.serverAddress.split(';')
-    self.connector = config.SFS_SERVER.address === address ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(address)
-    if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
-      self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
+    self.serverAddress = self.serverAddress.split(';')[0]
+    self.connector = config.SFS_SERVER.address === self.serverAddress ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(self.serverAddress)
+    if (config.SFS_SERVER.address === self.serverAddress && !self.env.sfsConnector[self.serverAddress]) {
+      self.env.sfsConnector[self.serverAddress] = self.env.getSfsLobbyConnector()
     }
     self.initializeRoom()
     if (!self.connector?.listeners('connected').length) {
@@ -259,7 +259,7 @@ const pokerTableModelHooks = (self) => ({
           playerHide.seatId = seatId
         }
         const tableGameState = self.room.gameState
-        tableGameState.setState({ userInGame: false, userSeated: false })
+        tableGameState.setState({ userInGame: false, userSeated: false, gameNumberOfSeats: 6, gameNumberOfCards: 2 })
         self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
         self.room.fireAnimationEvent('table-player-hide', playerHide)
         self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
@@ -389,7 +389,9 @@ const pokerTableModelHooks = (self) => ({
               minBuyIn: zoomLobbyProperties.minBuyIn,
               roomName: zoomLobbyProperties.lobbyName,
               serverAddress: zoomLobbyProperties.lobbyAddress,
-              sitOutRefId: self.sitOutRefId
+              sitOutRefId: self.sitOutRefId,
+              prevUniquePlayerId: self.uniquePlayerId,
+              lobbyId: self.lobbyId
             }
             const gameState: any = {}
 

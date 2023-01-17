@@ -145,6 +145,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
+        tourneyShortName: tourney.tourneyShortName,
       }
     })
   }).current

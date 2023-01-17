@@ -1173,7 +1173,7 @@ export const NewTableAnimationStory = () => {
       try {
         await Promise.all(
           winners.map(index => {
-            return blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton)
+            return blocks.winner.current.getByIndex(index).show(true, index, '+88.88K', isWinTheButton)
           })
         )
       } catch (err) {
@@ -1597,6 +1597,7 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <WinnerUseCase/>
             <StatusUseCase/>
             <DealCardsUseCase/>
             <ChatsBubbleUseCase/>
@@ -1604,7 +1605,6 @@ export const NewTableAnimationStory = () => {
             <BankUseCase/>
             <ChipsUseCase/>
             <BankUseCase/>
-            <WinnerUseCase/>
             <TimingUseCase/>
             <DealerUseCase/>
             <OpenCardsUseCase/>

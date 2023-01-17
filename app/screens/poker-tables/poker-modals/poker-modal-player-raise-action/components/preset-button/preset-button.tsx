@@ -1,15 +1,16 @@
-import React, { FunctionComponent, memo } from 'react'
+import React, { FunctionComponent, memo } from "react"
 
-import { PresetButtonProps } from './preset-button.props'
-import { CustomPressable, CustomText } from '@components'
-import { styles } from './preset-button.styles'
+import { PresetButtonProps } from "./preset-button.props"
+import { AnimationType, CustomPressable, CustomText } from "@components"
+import { styles } from "./preset-button.styles"
 
 const PresetButtonComponent: FunctionComponent<PresetButtonProps> = (props) => {
   const { title, onPress, disabled } = props
 
   return (
     <CustomPressable
-      animated={true}
+      useRn={true}
+      animationType={AnimationType.OPACITY}
       style={[styles.ButtonCommon, disabled && styles.ButtonRaiseCommonDisabled]}
       onPress={onPress}
       disabled={disabled}

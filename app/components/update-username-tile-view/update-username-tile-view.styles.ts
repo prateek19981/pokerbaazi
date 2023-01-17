@@ -14,26 +14,24 @@ export const styles = StyleSheet.create({
   },
 
   ImageBgImageStyle: {
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
+    borderRadius: 16,
   },
 
   ImageBgStyle: {
-    height: 72,
+    height: 104,
   },
 
   TileFooter: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
     height: 32,
-    borderBottomLeftRadius: 8,
-    borderBottomEndRadius: 8,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderColor: colors.palette.white
   },
 
   NoWinningPlayEarnText: {
-    color: colors.palette.blue04,
+    color: colors.palette.white,
     fontSize: 14,
     fontFamily: fonts.regular,
     marginEnd: 5
@@ -115,7 +113,7 @@ export const styles = StyleSheet.create({
   Divider: {
     height: '100%',
     borderRightWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: colors.palette.white,
   } as ViewStyle
 
 })

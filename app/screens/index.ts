@@ -104,6 +104,7 @@ export * from './personalised-targets-coins-ledger'
 export * from './personalised-targets-target-details'
 export * from './personalised-targets-expired-targets'
 export * from './personalised-target-summary'
+export * from './video-player'
 
 //* ***************************************************************************************
 // POKER SCHOOL SCREENS

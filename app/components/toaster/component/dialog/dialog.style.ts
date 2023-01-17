@@ -94,15 +94,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ListItemDescriptionText: {
+    textAlign: 'center',
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC,
-    fontSize: 14
+    color: isDark ? colors.palette.greyC3 : colors.palette.greyFC,
+    fontSize: 14,
+    marginBottom: 24
   } as TextStyle,
 
   ListItemLabelText: {
+    textAlign: 'center',
     fontFamily: fonts.medium,
-    color: colors.palette.greyB3,
-    fontSize: 12,
-    marginBottom: 3
+    color: isDark ? colors.palette.white : colors.palette.black00,
+    fontSize: 16,
+    marginBottom: 16
   } as TextStyle,
 })

@@ -19,6 +19,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-around',
   } as ViewStyle,
 
+  SectionMainTitleContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  IconQuestion: {
+    marginLeft: -6,
+  },
+
   SectionHeaderTextContainer: {
     flex: 1,
     flexDirection: 'column',

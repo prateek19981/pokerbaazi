@@ -7,7 +7,7 @@ import { Device } from '@utils'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
+import { getLottieSource } from '../../../poker-modals/poker-modal-player-details'
 
 export interface BlockEmojiRef {
   hide: () => void
@@ -28,10 +28,10 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
   const lottieRef = useRef(null)
   const containerRef = useRef(null)
 
-  const visibility = useSharedValue(0)
-  const large = useSharedValue(0)
-  const movement = useSharedValue(0)
-  const coordinates = useSharedValue<any>(null)
+  const visibility = useSharedValue(0, true)
+  const large = useSharedValue(0, true)
+  const movement = useSharedValue(0, true)
+  const coordinates = useSharedValue<any>(null, true)
 
   useImperativeHandle(ref, () => ({
 
@@ -62,10 +62,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
         pointY1: coords.translateY,
       }
 
-      const lottie = EmojiPreset.lotties.find(lottie => lottie.id === emojiId)
-      const source = lottie?.source || EmojiPreset.lotties[0].source
-
-      lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(source) })
+      lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(getLottieSource(emojiId, true)) })
 
       lottieRef.current?.play()
       await animateTiming(visibility, 1, { duration: DURATION.EMOJI_SHOW })
@@ -106,10 +103,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
         pointY2: coordsTarget.translateY,
       }
 
-      const throwingObject = EmojiPreset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
-      const source = throwingObject?.source || EmojiPreset.throwingObjects[0].source
-
-      lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(source) })
+      lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(getLottieSource(objectId, true)) })
 
       lottieRef.current?.play()
       await animateTiming(visibility, 1, { duration: DURATION.THROW_OBJECT_SHOW })

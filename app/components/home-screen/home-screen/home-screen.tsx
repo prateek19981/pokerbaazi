@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, View } from 'react-native'
+import { FlatList, NativeScrollEvent, NativeSyntheticEvent } from "react-native"
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -18,12 +18,10 @@ import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-but
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
-import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
   onRefresh: FunctionType
-  isHomeScreenLoaded?: boolean
   showFtdTile?: boolean
   appLanguage?: any
   isNudgeVisible?: boolean
@@ -35,22 +33,23 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible } = props
+  const { isRefreshing, onRefresh, isNudgeVisible } = props
 
-  const { fullHomeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
-  const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
+  const { isUsernameChangeAllowed, personalisedTargets, kycRemainingSteps } = store.UserStore
   const { userNickname = '' } = store.AuthStore
   const { ftdBonus } = store.UserStore
 
-  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
+  const showFtdTile = !ftdBonus.ftdStatus && !!ftdBonus.ftdFeaturedCode
+  const showKycTile = !!kycRemainingSteps?.kycRemainingStep
 
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)
   const scrollButtonRef = useRef<ScrollToTopButtonRef>()
 
-  const navigateTo = useRef((data, sectionName = '') => {
+  const navigateTo = useRef((data, sectionName = '', isHeader = false) => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
 
     if (sectionName === 'SIT_AND_GO') {
@@ -69,8 +68,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       })
     }
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
-      bannerName: data.name || '',
-      bannerText: data.buttonText || '',
+      bannerName: isHeader ? 'Section header' : data.name || '',
+      bannerText: isHeader ? 'View All' : data.buttonText || '',
       bannerType: sectionName,
     })
     deeplinkNavigate(navigation, data, store, sectionName)
@@ -88,8 +87,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         isUsernameChangeAllowed={isUsernameChangeAllowed}
         userNickname={userNickname}
         homeBanners={fullHomeConfig.homeBanners}
-        isHomeScreenLoaded={isHomeScreenLoaded}
         showFtdTile={showFtdTile}
+        ftdFeaturedCode={ftdBonus.ftdFeaturedCode}
+        showKycTile={showKycTile}
         appLanguage={appLanguage}
         key={`section-${item.key}-${index}`}
         activeTargets={personalisedTargets?.activeTargets || []}
@@ -98,7 +98,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }, [fullHomeConfig?.homeConfig?.sections])
 
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+    homeScrollRef?.current?.scrollToIndex({ animated: true, index: 0 })
   }).current
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -114,24 +114,28 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }
 
   return (
-    <View style={styles.Container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
-        ref={homeScrollRef}
+    <>
+      <FlatList
+        data={fullHomeConfig?.homeConfig?.sections || []}
+        renderItem={renderItem}
         scrollEventThrottle={16}
+        contentContainerStyle={styles.SectionParentContainer}
+        refreshing={isRefreshing}
+        onRefresh={onRefresh}
         onScroll={onScrollListener}
-      >
-        <View style={styles.SectionParentContainer}>{fullHomeConfig.homeConfig.sections.map((item, index) => renderItem({ item, index }))}</View>
-      </ScrollView>
+        ref={homeScrollRef}
+        showsVerticalScrollIndicator={false}
+        initialNumToRender={3}
+        windowSize={2}
+        maxToRenderPerBatch={3}
+      />
       <ScrollToTopButton
         ref={scrollButtonRef}
         onPress={onScrollPress}
         useBlurViewForIOS={true}
         containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
       />
-    </View>
+    </>
   )
 })
 

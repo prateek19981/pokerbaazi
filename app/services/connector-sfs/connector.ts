@@ -66,7 +66,6 @@ import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 import removeUserChips from './methods/game-table/remove-chips-request'
 import joinGameRequest from './methods/game-table/join-game-request'
 import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
-import showActiveTableLogs from './methods/game-table/show-active-table-logs'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
@@ -86,7 +85,6 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
   private _LOBBY_ROOM_NAME = 'Lobby'
-  showActiveTableLogs = showActiveTableLogs
 
   get LOBBY_ROOM_NAME(): string {
     return this._LOBBY_ROOM_NAME
@@ -163,6 +161,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     } else {
       this.removeAllListeners('sfsConnector')
     }
+  }
+
+  public byteArrToString(array) {
+    return array.map(byte => String.fromCharCode(byte)).join("")
   }
 
   sendExtensionRequest(requestId, requestData?, room?) {
@@ -316,6 +318,7 @@ export class RoomHandler extends SfSBaseConnector {
   previousUserSeatId = null
   gameState = new GameState()
   serverAddress: string
+  bustOutModalShown = false
 
   get roomProperties(): any {
     return this._roomProperties
@@ -329,7 +332,7 @@ export class RoomHandler extends SfSBaseConnector {
   sendChatMessage = sendChatMessage.requestMethod
   sendEmoji = sendEmoji.requestMethod
   userSitOut = sitOut.requestMethod
-  waitingListRequest = waitingList.requestMethod
+  joinWaitingList = waitingList.requestMethod
   showCardsRequest = showCardsRequest.requestMethod
   setWaitForBigBlindState = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
@@ -441,12 +444,10 @@ export class RoomHandler extends SfSBaseConnector {
       return
     }
     try {
-      const parsedResult = evtParams.cmd === CONSTANTS.GAME_HAND_HISTORY ? JSON.parse(String.fromCharCode(...evtParams.params.getByteArray('data'))) : JSON.parse(evtParams.params.getUtfString('data')) || {}
-      this.showActiveTableLogs({
-        logs: `Backend Event - ${evtParams.cmd} params - ${parsedResult || {}}`,
-        title: evtParams?.room?.name,
-      })
-
+      const parsedResult =
+        evtParams.cmd === CONSTANTS.GAME_HAND_HISTORY
+          ? JSON.parse(this.byteArrToString([...evtParams.params.getByteArray('data')]))
+          : JSON.parse(evtParams.params.getUtfString('data')) || {}
       if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
         this.tableInitialized = false
       } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
@@ -698,7 +699,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   handleExtensionResponse(evtParams: any) {
     try {
-      if ([CONSTANTS.LOBBY_DUMMY_REQUEST, CONSTANTS.LOBBY_DETAILS_REQUEST, CONSTANTS.ZOOM_LOBBY_MENU].includes(evtParams.cmd)) {
+      if ([CONSTANTS.LOBBY_DUMMY_REQUEST, CONSTANTS.LOBBY_DETAILS_REQUEST, CONSTANTS.ZOOM_LOBBY_MENU, CONSTANTS.WAIT_LIST_STATUS_REQUEST, CONSTANTS.WAITING_LIST_REQUEST].includes(evtParams.cmd)) {
         return
       }
 
@@ -1019,9 +1020,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onReconnect() {
-    this.showActiveTableLogs({
-      logs: `Reconnecting - ${this.address} \nServer Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`,
-    })
     Logger.log(`Reconnecting - ${this.address}`)
     Logger.log(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
     if (!this.isConnectionInProgress && !this.isLoginInProgress && !this.sfs?.isConnected) {

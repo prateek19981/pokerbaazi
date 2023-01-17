@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
-import { CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
+import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
 
 import { ListItemProps } from './cash-game-list-item.props'
 import { makeStyles } from './cash-game-list-item.styles'
@@ -179,6 +179,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       <CustomPressable
         unstable_pressDelay={50}
         useRn={true}
+        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
         cardView={true}
         onPress={onItemPress}
         onLongPress={onItemLongPress}

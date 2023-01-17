@@ -123,7 +123,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
-  const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
   const isFocused = useIsFocused()
 
@@ -236,8 +235,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
         }
 
-        setLoaded(true)
-
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
         if (!store.AppStateStore.isTutorialClosed && !store.PokerTables.openTables.length && store?.AppStateStore?.appSessionCount < 3) {
@@ -272,16 +269,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       <HomeScreen
         isRefreshing={isRefreshing}
         onRefresh={getAppConfig}
-        isHomeScreenLoaded={isLoaded}
         isNudgeVisible={showUpdatePrompt}
 
       />
     )
-  }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
-
-  if (store.isTableFocused) {
-    return null
-  }
+  }, [isRefreshing, showUpdatePrompt, isDark])
 
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>

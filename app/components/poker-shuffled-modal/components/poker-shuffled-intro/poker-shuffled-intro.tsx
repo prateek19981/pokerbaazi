@@ -4,8 +4,8 @@ import { View } from 'react-native'
 import { images } from '@utils'
 import { colors } from '@theme'
 
-import { AnimatedFastImage, CustomText } from '../../../custom-native-components'
-import { CustomFastImage } from '../../../custom-fast-image'
+import { CustomText } from '../../../custom-native-components'
+import { AnimatedFastImage, CustomFastImage } from '../../../custom-fast-image'
 import { PokerShuffledUnderline } from '../poker-shuffled-underline'
 
 import { styles } from './poker-shuffled-intro.styles'

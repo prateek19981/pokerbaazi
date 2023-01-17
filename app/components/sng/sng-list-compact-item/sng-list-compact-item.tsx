@@ -2,10 +2,10 @@ import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { GameVariants } from '@constants'
 
-import { CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
+import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
 import { LinearGradientProgress } from '../../linear-gradient-progress'
 import { Tooltip } from '../../tooltip'
 import Presets from './sng-list-compact-item.presets'
@@ -72,6 +72,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
       style={styles.ShadowWrapper}
       cardView={true}
       useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       onPress={() => onPress(tourney)}
       unstable_pressDelay={50}
     >

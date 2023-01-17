@@ -1,6 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { Platform, TextInput, TextStyle, StyleProp } from 'react-native'
-import Animated, { useAnimatedStyle, useAnimatedProps, useSharedValue } from 'react-native-reanimated'
+import { TextInput, TextStyle, StyleProp } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-player-hand-strength.styles'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -23,9 +23,10 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 export const BlockPlayerHandStrength: React.FunctionComponent<BlocPlayerHandStrengthProps> = forwardRef((props, ref) => {
   const { visible = false, style, duration: DURATION } = props
 
-  const inputValue = useSharedValue<string>('0')
+  const inputPotRef = useRef(null)
 
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
+  const visibilityRef = useRef(!!visible)
 
   const containerStyle = useAnimatedStyle(() => {
     return {
@@ -33,34 +34,31 @@ export const BlockPlayerHandStrength: React.FunctionComponent<BlocPlayerHandStre
     }
   })
 
-  const inputPotProps = useAnimatedProps(() => {
-    return {
-      text: `${inputValue.value}`
-    } as any
-  }, [])
-
   useImperativeHandle(ref, () => ({
 
     show: async (animate, handStrength) => {
-      inputValue.value = handStrength
+      inputPotRef?.current?.setNativeProps({ text: `${handStrength}` })
       await animateTiming(visibility, 1, animate && { duration: DURATION.PLAYER_HAND_STRENGTH_SHOW })
+      visibilityRef.current = true
     },
 
     hide: async (animate = true) => {
       await animateTiming(visibility, 0, animate && { duration: DURATION.PLAYER_HAND_STRENGTH_HIDE })
-      inputValue.value = `0`
+      inputPotRef?.current?.setNativeProps({ text: `${0}` })
+      visibilityRef.current = false
     },
 
     reset: async (animate = true) => {
-      if (visibility.value === 0) return
+      if (!visibilityRef.current) return
+      visibilityRef.current = false
       await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
-      inputValue.value = `0`
+      inputPotRef?.current?.setNativeProps({ text: `${0}` })
     },
   }))
 
   return (
     <AnimatedTextInput
-      animatedProps={inputPotProps}
+      ref={inputPotRef}
       style={[styles.HandStrengthInput, style, containerStyle]}
       editable={false}
       underlineColorAndroid={null}

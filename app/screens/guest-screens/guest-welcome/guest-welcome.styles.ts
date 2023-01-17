@@ -58,10 +58,6 @@ export const styles = StyleSheet.create({
     marginRight: 10,
   } as ImageStyle,
 
-  LogoText: {
-
-  },
-
   BottomContainer: {
     width: Device.screenWidth,
     paddingHorizontal: PADDING_HORIZONTAL,

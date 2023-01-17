@@ -1,12 +1,11 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { CustomFastImage } from '@components'
 import { Device } from '@baazi-games/rn-utils-device'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 // TODO: remove Device.isProd check when BO code moves to prod
-export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? '' : 'default') : ''
+export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? 'base' : 'default') : ''
 
 const appStaticActions = self => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
@@ -15,25 +14,6 @@ const appStaticActions = self => ({
       const data = response.msg
 
       if (data) {
-        const imageUriData = []
-        const formattedTinyCarousel = []
-
-        Object.keys(data).forEach((item) => {
-          if (item === 'tinyCarousel') {
-            const tinyCarouselData = Object.keys(response.msg[item])
-            tinyCarouselData.forEach((carousel) => {
-              formattedTinyCarousel.push(...response.msg[item][carousel])
-              imageUriData.push(...response.msg[item][carousel].map((i) => ({ uri: i?.imageUri })))
-            })
-          } else if (item === 'tournamentTabs') {
-            const tabsData = Object.keys(response.msg[item])
-            tabsData.forEach((tab) => {
-              imageUriData.push({ uri: response.msg[item][tab]?.imageUri })
-            })
-          } else {
-            imageUriData.push(...response.msg[item].map((i) => ({ uri: i?.imageUri })))
-          }
-        })
 
         self.tournamentList = data.tournamentList || []
         self.sitAndGoList = data.sitAndGoList || []
@@ -47,7 +27,6 @@ const appStaticActions = self => ({
         self.tournamentTabs = data.tournamentTabs || {}
         self.cashSmashBanners = data.cashSmash || []
         self.licBanners = data.lic || []
-        self.tinyCarouselNew = formattedTinyCarousel
         self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
         self.referFriendBannerHowItWorks =
           (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
@@ -71,9 +50,9 @@ const appStaticActions = self => ({
         self.homeBanners.homeHowToPlay = data.homeHowToPlay || []
         self.homeBanners.homeSpecialHighlight2 = data.homeSpecialHighlight2 || []
         self.homeBanners.homeSpecialHighlight3 = data.homeSpecialHighlight3 || []
+        self.homeBanners.homeFtd = data.homeFtd || []
+        self.homeBanners.homeKyc = data.homeKyc || []
 
-        // Preloading all banner images
-        CustomFastImage.preload(imageUriData)
       }
     } catch (err) {
       Sentry.log(`Fetch app config: ${err}`)
@@ -148,7 +127,9 @@ export const AppConfigData = {
     homeHowToPlay: [],
     homeSpecialHighlight2: [],
     homeSpecialHighlight3: [],
-    homePokerShuffled: []
+    homePokerShuffled: [],
+    homeFtd: [],
+    homeKyc: []
   },
   rafTestimonial: [],
   cashierBanners: [],

@@ -145,7 +145,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
             key={index}
             style={styles.ButtonContainer}
             onPress={item.handler}
-            animated={true}
+            useRn={true}
           >
             <CustomText style={styles.ButtonText}>{item.label}</CustomText>
           </CustomPressable>

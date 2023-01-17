@@ -269,7 +269,7 @@ const PokerModalTopupComponent = memo(
               />
             </View>
             <View style={styles.AddCashContainer}>
-              <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
+              <CustomPressable useRn={true} style={styles.AddCashButton} onPress={goToAddCash}>
                 <CustomText style={styles.SmallText}>{Device.isFull ? 'ADD CASH' : 'CLAIM FREE CHIPS'}</CustomText>
               </CustomPressable>
             </View>
@@ -312,7 +312,7 @@ const PokerModalTopupComponent = memo(
 
               <View style={styles.TopUpButtonContainer}>
                 <CustomPressable
-                  animated={true}
+                  useRn={true}
                   buttonType={ButtonType.LARGE}
                   style={styles.TopUpButton}
                   onPress={() => {
@@ -341,15 +341,15 @@ const PokerModalTopupComponent = memo(
               />
             </View>
             <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
-              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.TopUpButtonOverride]} onPress={overrideTopUp} buttonType={ButtonType.LARGE}>
+              <CustomPressable useRn={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.TopUpButtonOverride]} onPress={overrideTopUp} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
               </CustomPressable>
-              <CustomPressable animated={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton, styles.TopUpButtonOverride]} onPress={() => closeModal()} buttonType={ButtonType.LARGE}>
+              <CustomPressable useRn={true} style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton, styles.TopUpButtonOverride]} onPress={() => closeModal()} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
               </CustomPressable>
             </View>
             <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
-              <CustomPressable animated={true} style={styles.AddCashErrorButton} onPress={goToAddCash}>
+              <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={goToAddCash}>
                 <CustomText style={styles.TopUpButtonText}>ADD CASH</CustomText>
               </CustomPressable>
             </View>

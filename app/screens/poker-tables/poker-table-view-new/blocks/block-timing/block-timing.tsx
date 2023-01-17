@@ -1,12 +1,12 @@
-import React, { ComponentClass, ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
-import Animated, { Easing, runOnJS, runOnUI, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { StyleProp, ViewStyle } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { CustomLottieView } from '@components'
+import { CustomLottieView, CustomTextInput } from "@components"
 import timerLottie from './assets/timer-lottie.json'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -27,31 +27,27 @@ const TIMER_LOTTIE_FRAMERATE = 60
 const TIMER_LOTTIE_FRAMES = 60
 const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput as ComponentClass<TextInputProps, unknown>)
-
 export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRef<BlockTimingRef>) => {
 
   const { point, visible = false, duration: DURATION } = props
 
   const tickCallback = useRef(null)
+  const timingTextRef = useRef(null)
   const lottieRef = useRef(null)
   const intervalRef = useRef(null)
 
-  const spinningText = useSharedValue(null)
-  const finishing = useSharedValue(0)
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const finishing = useSharedValue(0, true)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
+  const visibilityRef = useRef(!!visible)
 
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
   const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
   const updateCallback = useCallback((value) => {
+    timingTextRef.current?.setNativeProps({ text: `0${value}`.slice(-2) })
     tickCallback.current && tickCallback.current(value)
   }, [])
-
-  const textLabelProps = useAnimatedProps(() => {
-    return { text: `0${spinningText.value}`.slice(-2) } as TextInputProps
-  })
 
   const cutoffStyle = useAnimatedStyle(() => ({
     height: finishing.value ? TIMING_HEIGHT : TIMING_CUTOFF,
@@ -95,31 +91,39 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       point.seatId = seatId
 
-      spinningText.value = Math.floor(Math.max(0, milliseconds - 10) / 1000)
+      const endingTimestamp = Date.now() + milliseconds
+      let timingTextValue = Math.round(Math.max(0, milliseconds) / 1000)
+
       finishing.value = 0
       visibility.value = 0
+      visibilityRef.current = false
       tickCallback.current = callback
 
       lottieRef.current?.pause()
       lottieRef.current?.reset()
-      lottieRef.current?.setNativeProps({
-        sourceJson: JSON.stringify(timerLottie),
-        speed: TIMER_LOTTIE_SPEED / milliseconds
-      })
+      lottieRef.current?.setNativeProps({ speed: TIMER_LOTTIE_SPEED / milliseconds })
 
-      const endingTimestamp = Date.now() + milliseconds
+      // setTimeout is required to:
+      // 1) Fix non-playing lotties bug
+      // 2) Delay lottie playback
+      // 3) Sync lottie with text
+      setTimeout(() => { lottieRef.current?.play() }, 50)
 
+      updateCallback(timingTextValue)
+
+      // The work of setIntrval in JS is not always consistent and there
+      // might be dozens of milliseconds delays. Therefore, we want to
+      // compensate these potential delays, assuming it'll be up to 50 ms.
       setTimeout(() => {
 
-        // Make a 50 ms delay after setNativeProps and before starting the playback.
-        // Hopefully, this will resolve issues with non-starting lottie animation.
-        lottieRef.current?.play()
+        clearInterval(intervalRef.current)
 
         intervalRef.current = setInterval(async () => {
-          const currentTime = Math.floor(Math.max(0, endingTimestamp - Date.now()) / 1000)
+          const currentTime = Math.round(Math.max(0, endingTimestamp - Date.now()) / 1000)
 
-          if (spinningText.value !== currentTime) {
-            spinningText.value = currentTime
+          if (timingTextValue !== currentTime) {
+
+            timingTextValue = currentTime
             updateCallback(currentTime)
 
             if (currentTime === 0) {
@@ -127,6 +131,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
               intervalRef.current = null
               finishing.value = 1
               await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
+              visibilityRef.current = false
               finishing.value = 0
             }
           }
@@ -136,11 +141,12 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       }, 50)
 
       await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
+      visibilityRef.current = true
 
     },
 
     hide: async (animate = true) => {
-      if (!visibility.value) return
+      if (!visibilityRef.current) return
 
       await isWait()
 
@@ -154,6 +160,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
 
       if (finished) {
+        visibilityRef.current = false
         lottieRef.current?.reset()
         lottieRef.current?.setNativeProps({ sourceJson: null })
         tickCallback.current = null
@@ -166,7 +173,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     },
 
     reset: async (animate = true) => {
-      if (!visibility.value) return
+      if (!visibilityRef.current) return
 
       await isWait()
 
@@ -180,6 +187,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
 
       if (finished) {
+        visibilityRef.current = false
         lottieRef.current?.reset()
         lottieRef.current?.setNativeProps({ sourceJson: null })
         tickCallback.current = null
@@ -194,23 +202,20 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   }))
 
   return (
-    <>
-      <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
-        <Animated.View style={[styles.Overflow, cutoffStyle]}>
-          <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textLabelProps} editable={false} underlineColorAndroid={null}/>
-          <CustomLottieView
-              style={styles.SpinnerLottie}
-              containerStyle={styles.ContainerSpinnerLottie}
-              ref={lottieRef}
-              source={undefined}
-              loop={false}
-              autoPlay={false}
-              resizeMode={'contain'}
-              // onAnimationFinish={() => console.log('BlockTiming: Lottie-Finish')}
-            />
-        </Animated.View>
+    <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
+      <Animated.View style={[styles.Overflow, cutoffStyle]}>
+        <CustomTextInput ref={timingTextRef} style={styles.AmountTextInput} editable={false} underlineColorAndroid={null}/>
+        <CustomLottieView
+            style={styles.SpinnerLottie}
+            containerStyle={styles.ContainerSpinnerLottie}
+            ref={lottieRef}
+            source={timerLottie}
+            loop={false}
+            autoPlay={false}
+            resizeMode={'contain'}
+          />
       </Animated.View>
-    </>
+    </Animated.View>
   )
 
 })

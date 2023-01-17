@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+import { FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -107,12 +108,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ShimmerPlaceholderContainer: {
     position: 'absolute',
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingHorizontal: 20
+    paddingHorizontal: 20,
+    paddingTop: FILTERS_CONTAINER_HEIGHT
   } as ViewStyle,
 
   ShimmerPlaceholder: {
     width: Device.screenWidth - 40,
     borderRadius: 16,
     marginVertical: 8,
+  } as ViewStyle,
+
+  HeaderContainer: {
+    paddingTop: FILTERS_CONTAINER_HEIGHT
   } as ViewStyle,
 })

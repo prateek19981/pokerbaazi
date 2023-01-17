@@ -1,0 +1,921 @@
+diff --git a/node_modules/react-native-reanimated/.DS_Store b/node_modules/react-native-reanimated/.DS_Store
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
+index e6ee90d..5a3e0f3 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
+@@ -99,7 +99,7 @@ NativeReanimatedModule::NativeReanimatedModule(
+   };
+ 
+   auto makeShareableClone = [this](jsi::Runtime &rt, const jsi::Value &value) {
+-    return this->makeShareableClone(rt, value);
++    return this->makeShareableClone(rt, value, jsi::Value::undefined());
+   };
+ 
+   auto updateDataSynchronously =
+@@ -246,7 +246,8 @@ jsi::Value NativeReanimatedModule::getDataSynchronously(
+ 
+ jsi::Value NativeReanimatedModule::makeShareableClone(
+     jsi::Runtime &rt,
+-    const jsi::Value &value) {
++    const jsi::Value &value,
++    const jsi::Value &shouldRetainRemote) {
+   std::shared_ptr<Shareable> shareable;
+   if (value.isObject()) {
+     auto object = value.asObject(rt);
+@@ -258,15 +259,24 @@ jsi::Value NativeReanimatedModule::makeShareableClone(
+       shareable = std::make_shared<ShareableRemoteFunction>(
+           runtimeHelper, rt, object.asFunction(rt));
+     } else if (object.isArray(rt)) {
+-      shareable = std::make_shared<ShareableArray>(
+-          runtimeHelper, rt, object.asArray(rt));
++      if (shouldRetainRemote.isBool() && shouldRetainRemote.getBool()) {
++        shareable = std::make_shared<RetainingShareable<ShareableArray>>(
++            runtimeHelper, rt, object.asArray(rt));
++      } else {
++        shareable = std::make_shared<ShareableArray>(rt, object.asArray(rt));
++      }
+ #ifdef RCT_NEW_ARCH_ENABLED
+     } else if (object.isHostObject<ShadowNodeWrapper>(rt)) {
+       shareable = std::make_shared<ShareableShadowNodeWrapper>(
+           runtimeHelper, rt, object);
+ #endif
+     } else {
+-      shareable = std::make_shared<ShareableObject>(runtimeHelper, rt, object);
++      if (shouldRetainRemote.isBool() && shouldRetainRemote.getBool()) {
++        shareable = std::make_shared<RetainingShareable<ShareableObject>>(
++            runtimeHelper, rt, object);
++      } else {
++        shareable = std::make_shared<ShareableObject>(rt, object);
++      }
+     }
+   } else if (value.isString()) {
+     shareable = std::make_shared<ShareableString>(rt, value.asString(rt));
+diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
+index d15f196..0d8d8b6 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
++++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
+@@ -52,8 +52,10 @@ class NativeReanimatedModule : public NativeReanimatedModuleSpec,
+       const jsi::Value &callGuard,
+       const jsi::Value &valueUnpacker) override;
+ 
+-  jsi::Value makeShareableClone(jsi::Runtime &rt, const jsi::Value &value)
+-      override;
++  jsi::Value makeShareableClone(
++      jsi::Runtime &rt,
++      const jsi::Value &value,
++      const jsi::Value &shouldRetainRemote) override;
+ 
+   jsi::Value makeSynchronizedDataHolder(
+       jsi::Runtime &rt,
+diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.cpp b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.cpp
+index 5489f55..738ed9d 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.cpp
+@@ -24,7 +24,7 @@ static jsi::Value SPEC_PREFIX(makeShareableClone)(
+     const jsi::Value *args,
+     size_t count) {
+   return static_cast<NativeReanimatedModuleSpec *>(&turboModule)
+-      ->makeShareableClone(rt, std::move(args[0]));
++      ->makeShareableClone(rt, std::move(args[0]), std::move(args[1]));
+ }
+ 
+ // Sync methods
+@@ -165,7 +165,7 @@ NativeReanimatedModuleSpec::NativeReanimatedModuleSpec(
+       MethodMetadata{2, SPEC_PREFIX(installCoreFunctions)};
+ 
+   methodMap_["makeShareableClone"] =
+-      MethodMetadata{1, SPEC_PREFIX(makeShareableClone)};
++      MethodMetadata{2, SPEC_PREFIX(makeShareableClone)};
+ 
+   methodMap_["makeSynchronizedDataHolder"] =
+       MethodMetadata{1, SPEC_PREFIX(makeSynchronizedDataHolder)};
+diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.h b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.h
+index 387004d..bfb5758 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.h
++++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.h
+@@ -30,7 +30,8 @@ class JSI_EXPORT NativeReanimatedModuleSpec : public TurboModule {
+   // SharedValue
+   virtual jsi::Value makeShareableClone(
+       jsi::Runtime &rt,
+-      const jsi::Value &value) = 0;
++      const jsi::Value &value,
++      const jsi::Value &shouldRetainRemote) = 0;
+ 
+   // Synchronized data objects
+   virtual jsi::Value makeSynchronizedDataHolder(
+diff --git a/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.cpp b/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.cpp
+index 8708b04..611842e 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.cpp
+@@ -11,8 +11,10 @@ CoreFunction::CoreFunction(
+   jsi::Runtime &rt = *runtimeHelper->rnRuntime();
+   auto workletObject = workletValue.asObject(rt);
+   rnFunction_ = std::make_unique<jsi::Function>(workletObject.asFunction(rt));
+-  functionBody_ =
+-      workletObject.getProperty(rt, "asString").asString(rt).utf8(rt);
++  functionBody_ = workletObject.getPropertyAsObject(rt, "__initData")
++                      .getProperty(rt, "code")
++                      .asString(rt)
++                      .utf8(rt);
+   location_ = "worklet_" +
+       std::to_string(static_cast<unsigned long long>(
+           workletObject.getProperty(rt, "__workletHash").getNumber()));
+@@ -59,61 +61,8 @@ std::shared_ptr<Shareable> extractShareableOrThrow(
+ 
+ Shareable::~Shareable() {}
+ 
+-#if HAS_JS_WEAK_OBJECTS
+-
+-jsi::Value RetainingShareable::getJSValue(jsi::Runtime &rt) {
+-  jsi::Value value;
+-  if (runtimeHelper_->isRNRuntime(rt)) {
+-    // TODO: it is suboptimal to generate new object every time getJS is called
+-    // on host runtime – the objects we are generating already exists and we
+-    // should possibly just grab a hold of such object and use it here instead
+-    // of creating a new JS representation. As far as I understand the only
+-    // case where it can be realistically called this way is when a shared
+-    // value is created and then accessed on the same runtime
+-    return toJSValue(rt);
+-  } else if (remoteValue_ == nullptr) {
+-    value = toJSValue(rt);
+-    remoteValue_ = std::make_unique<jsi::WeakObject>(rt, value.asObject(rt));
+-  } else {
+-    value = remoteValue_->lock(rt);
+-    if (value.isUndefined()) {
+-      value = toJSValue(rt);
+-      remoteValue_ = std::make_unique<jsi::WeakObject>(rt, value.asObject(rt));
+-    }
+-  }
+-  return value;
+-}
+-
+-RetainingShareable::~RetainingShareable() {
+-  if (runtimeHelper_->uiRuntimeDestroyed) {
+-    // The below use of unique_ptr.release prevents the smart pointer from
+-    // calling the destructor of the kept object. This effectively results in
+-    // leaking some memory. We do this on purpose, as sometimes we would keep
+-    // references to JSI objects past the lifetime of its runtime (e.g., shared
+-    // values references from the RN VM holds reference to JSI objects on the
+-    // UI runtime). When the UI runtime is terminated, the orphaned JSI objects
+-    // would crash the app when their destructors are called, because they
+-    // call into a memory that's managed by the terminated runtime. We accept
+-    // the tradeoff of leaking memory here, as it has a limited impact. This
+-    // scenario can only occur when the React instance is torn down which
+-    // happens in development mode during app reloads, or in production when the
+-    // app is being shut down gracefully by the system. An alternative solution
+-    // would require us to keep track of all JSI values that are in use which
+-    // would require additional data structure and compute spent on bookkeeping
+-    // that only for the sake of destroying the values in time before the
+-    // runtime is terminated. Note that the underlying memory that jsi::Value
+-    // refers to is managed by the VM and gets freed along with the runtime.
+-    remoteValue_.release();
+-  }
+-}
+-
+-#endif // HAS_JS_WEAK_OBJECTS
+-
+-ShareableArray::ShareableArray(
+-    const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+-    jsi::Runtime &rt,
+-    const jsi::Array &array)
+-    : RetainingShareable(runtimeHelper, rt, ArrayType) {
++ShareableArray::ShareableArray(jsi::Runtime &rt, const jsi::Array &array)
++    : Shareable(ArrayType) {
+   auto size = array.size(rt);
+   data_.reserve(size);
+   for (size_t i = 0; i < size; i++) {
+@@ -121,11 +70,8 @@ ShareableArray::ShareableArray(
+   }
+ }
+ 
+-ShareableObject::ShareableObject(
+-    const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+-    jsi::Runtime &rt,
+-    const jsi::Object &object)
+-    : RetainingShareable(runtimeHelper, rt, ObjectType) {
++ShareableObject::ShareableObject(jsi::Runtime &rt, const jsi::Object &object)
++    : Shareable(ObjectType) {
+   auto propertyNames = object.getPropertyNames(rt);
+   auto size = propertyNames.size(rt);
+   data_.reserve(size);
+diff --git a/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.h b/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.h
+index 7484141..911d149 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.h
++++ b/node_modules/react-native-reanimated/Common/cpp/SharedItems/Shareables.h
+@@ -14,7 +14,7 @@
+ #include "RuntimeManager.h"
+ #include "Scheduler.h"
+ 
+-#define HAS_JS_WEAK_OBJECTS (JS_RUNTIME_HERMES || JS_RUNTIME_V8)
++// #define HAS_JS_WEAK_OBJECTS (JS_RUNTIME_HERMES || JS_RUNTIME_V8)
+ 
+ using namespace facebook;
+ 
+@@ -141,34 +141,57 @@ class Shareable {
+   ValueType valueType_;
+ };
+ 
+-class RetainingShareable : public Shareable {
+- protected:
+-  std::shared_ptr<JSRuntimeHelper> runtimeHelper_;
+-
+-#if HAS_JS_WEAK_OBJECTS
+-
++template <typename BaseClass>
++class RetainingShareable : virtual public BaseClass {
+  private:
+-  std::unique_ptr<jsi::WeakObject> remoteValue_;
+-
+- public:
+-  jsi::Value getJSValue(jsi::Runtime &rt) final;
+-
+-  RetainingShareable(
+-      const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+-      jsi::Runtime &rt,
+-      ValueType valueType)
+-      : Shareable(valueType), runtimeHelper_(runtimeHelper) {}
+-
+-  ~RetainingShareable();
+-#else
++  std::shared_ptr<JSRuntimeHelper> runtimeHelper_;
++  std::unique_ptr<jsi::Value> remoteValue_;
+ 
+  public:
++  template <typename... Args>
+   RetainingShareable(
+       const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+-      jsi::Runtime &rt,
+-      ValueType valueType)
+-      : Shareable(valueType), runtimeHelper_(runtimeHelper) {}
+-#endif
++      Args &&...args)
++      : BaseClass(std::forward<Args>(args)...), runtimeHelper_(runtimeHelper) {}
++  jsi::Value getJSValue(jsi::Runtime &rt) {
++    if (runtimeHelper_->isRNRuntime(rt)) {
++      // TODO: it is suboptimal to generate new object every time getJS is
++      // called on host runtime – the objects we are generating already exists
++      // and we should possibly just grab a hold of such object and use it here
++      // instead of creating a new JS representation. As far as I understand the
++      // only case where it can be realistically called this way is when a
++      // shared value is created and then accessed on the same runtime
++      return BaseClass::toJSValue(rt);
++    } else if (remoteValue_ == nullptr) {
++      auto value = BaseClass::toJSValue(rt);
++      remoteValue_ = std::make_unique<jsi::Value>(rt, value);
++      return value;
++    }
++    return jsi::Value(rt, *remoteValue_);
++  }
++  ~RetainingShareable() {
++    if (runtimeHelper_->uiRuntimeDestroyed) {
++      // The below use of unique_ptr.release prevents the smart pointer from
++      // calling the destructor of the kept object. This effectively results in
++      // leaking some memory. We do this on purpose, as sometimes we would keep
++      // references to JSI objects past the lifetime of its runtime (e.g.,
++      // shared values references from the RN VM holds reference to JSI objects
++      // on the UI runtime). When the UI runtime is terminated, the orphaned JSI
++      // objects would crash the app when their destructors are called, because
++      // they call into a memory that's managed by the terminated runtime. We
++      // accept the tradeoff of leaking memory here, as it has a limited impact.
++      // This scenario can only occur when the React instance is torn down which
++      // happens in development mode during app reloads, or in production when
++      // the app is being shut down gracefully by the system. An alternative
++      // solution would require us to keep track of all JSI values that are in
++      // use which would require additional data structure and compute spent on
++      // bookkeeping that only for the sake of destroying the values in time
++      // before the runtime is terminated. Note that the underlying memory that
++      // jsi::Value refers to is managed by the VM and gets freed along with the
++      // runtime.
++      remoteValue_.release();
++    }
++  }
+ };
+ 
+ class ShareableJSRef : public jsi::HostObject {
+@@ -210,12 +233,9 @@ std::shared_ptr<T> extractShareableOrThrow(
+   return res;
+ }
+ 
+-class ShareableArray : public RetainingShareable {
++class ShareableArray : public Shareable {
+  public:
+-  ShareableArray(
+-      const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+-      jsi::Runtime &rt,
+-      const jsi::Array &array);
++  ShareableArray(jsi::Runtime &rt, const jsi::Array &array);
+ 
+   jsi::Value toJSValue(jsi::Runtime &rt) override {
+     auto size = data_.size();
+@@ -230,12 +250,9 @@ class ShareableArray : public RetainingShareable {
+   std::vector<std::shared_ptr<Shareable>> data_;
+ };
+ 
+-class ShareableObject : public RetainingShareable {
++class ShareableObject : public Shareable {
+  public:
+-  ShareableObject(
+-      const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+-      jsi::Runtime &rt,
+-      const jsi::Object &object);
++  ShareableObject(jsi::Runtime &rt, const jsi::Object &object);
+   jsi::Value toJSValue(jsi::Runtime &rt) override {
+     auto obj = jsi::Object(rt);
+     for (size_t i = 0, size = data_.size(); i < size; i++) {
+@@ -271,12 +288,15 @@ class ShareableShadowNodeWrapper : public Shareable {
+ #endif
+ 
+ class ShareableWorklet : public ShareableObject {
++ private:
++  std::shared_ptr<JSRuntimeHelper> runtimeHelper_;
++
+  public:
+   ShareableWorklet(
+       const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+       jsi::Runtime &rt,
+       const jsi::Object &worklet)
+-      : ShareableObject(runtimeHelper, rt, worklet) {
++      : ShareableObject(rt, worklet), runtimeHelper_(runtimeHelper) {
+     valueType_ = WorkletType;
+   }
+   jsi::Value toJSValue(jsi::Runtime &rt) override {
+@@ -286,18 +306,20 @@ class ShareableWorklet : public ShareableObject {
+ };
+ 
+ class ShareableRemoteFunction
+-    : public RetainingShareable,
++    : public Shareable,
+       public std::enable_shared_from_this<ShareableRemoteFunction> {
+  private:
+   jsi::Function function_;
++  std::shared_ptr<JSRuntimeHelper> runtimeHelper_;
+ 
+  public:
+   ShareableRemoteFunction(
+       const std::shared_ptr<JSRuntimeHelper> &runtimeHelper,
+       jsi::Runtime &rt,
+       jsi::Function &&function)
+-      : RetainingShareable(runtimeHelper, rt, RemoteFunctionType),
+-        function_(std::move(function)) {}
++      : Shareable(RemoteFunctionType),
++        function_(std::move(function)),
++        runtimeHelper_(runtimeHelper) {}
+   jsi::Value toJSValue(jsi::Runtime &rt) override {
+     if (runtimeHelper_->isUIRuntime(rt)) {
+ #ifdef DEBUG
+@@ -326,8 +348,7 @@ class ShareableHandle : public Shareable {
+       jsi::Runtime &rt,
+       const jsi::Object &initializerObject)
+       : Shareable(HandleType), runtimeHelper_(runtimeHelper) {
+-    initializer_ =
+-        std::make_unique<ShareableObject>(runtimeHelper, rt, initializerObject);
++    initializer_ = std::make_unique<ShareableObject>(rt, initializerObject);
+   }
+   ~ShareableHandle() {
+     if (runtimeHelper_->uiRuntimeDestroyed) {
+diff --git a/node_modules/react-native-reanimated/android/.DS_Store b/node_modules/react-native-reanimated/android/.DS_Store
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/react-native-reanimated/plugin.js b/node_modules/react-native-reanimated/plugin.js
+index af332b7..46dc2da 100644
+--- a/node_modules/react-native-reanimated/plugin.js
++++ b/node_modules/react-native-reanimated/plugin.js
+@@ -148,8 +148,6 @@ const blacklistedFunctions = new Set([
+   'includes',
+ ]);
+ 
+-const possibleOptFunction = new Set(['interpolate']);
+-
+ const gestureHandlerGestureObjects = new Set([
+   // from https://github.com/software-mansion/react-native-gesture-handler/blob/new-api/src/handlers/gestures/gestureObjects.ts
+   'Tap',
+@@ -429,7 +427,6 @@ function makeWorklet(t, fun, state) {
+ 
+   const closure = new Map();
+   const closureGenerator = new ClosureGenerator();
+-  const options = {};
+ 
+   // remove 'worklet'; directive before generating string
+   fun.traverse({
+@@ -471,13 +468,6 @@ function makeWorklet(t, fun, state) {
+     inputSourceMap: codeObject.map,
+   });
+ 
+-  if (
+-    fun.parent &&
+-    fun.parent.callee &&
+-    fun.parent.callee.name === 'useAnimatedStyle'
+-  ) {
+-    options.optFlags = isPossibleOptimization(transformed.ast);
+-  }
+   traverse(transformed.ast, {
+     ReferencedIdentifier(path) {
+       const name = path.node.name;
+@@ -552,6 +542,35 @@ function makeWorklet(t, fun, state) {
+     lineOffset -= closure.size + 2;
+   }
+ 
++  const pathForStringDefinitions = fun.parentPath.isProgram()
++    ? fun
++    : fun.findParent((path) => path.parentPath.isProgram());
++
++  const initDataId =
++    pathForStringDefinitions.parentPath.scope.generateUidIdentifier(
++      `worklet_${workletHash}_init_data`
++    );
++
++  const initDataObjectExpression = t.objectExpression([
++    t.objectProperty(t.identifier('code'), t.stringLiteral(funString)),
++    t.objectProperty(t.identifier('location'), t.stringLiteral(location)),
++  ]);
++
++  if (sourceMapString) {
++    initDataObjectExpression.properties.push(
++      t.objectProperty(
++        t.identifier('__sourceMap'),
++        t.stringLiteral(sourceMapString)
++      )
++    );
++  }
++
++  pathForStringDefinitions.insertBefore(
++    t.variableDeclaration('const', [
++      t.variableDeclarator(initDataId, initDataObjectExpression),
++    ])
++  );
++
+   const statements = [
+     t.variableDeclaration('const', [
+       t.variableDeclarator(privateFunctionId, funExpression),
+@@ -563,22 +582,15 @@ function makeWorklet(t, fun, state) {
+         closureGenerator.generate(t, variables, closure.keys())
+       )
+     ),
+-    t.expressionStatement(
+-      t.assignmentExpression(
+-        '=',
+-        t.memberExpression(privateFunctionId, t.identifier('asString'), false),
+-        t.stringLiteral(funString)
+-      )
+-    ),
+     t.expressionStatement(
+       t.assignmentExpression(
+         '=',
+         t.memberExpression(
+           privateFunctionId,
+-          t.identifier('__workletHash'),
++          t.identifier('__initData'),
+           false
+         ),
+-        t.numericLiteral(workletHash)
++        initDataId
+       )
+     ),
+     t.expressionStatement(
+@@ -586,30 +598,14 @@ function makeWorklet(t, fun, state) {
+         '=',
+         t.memberExpression(
+           privateFunctionId,
+-          t.identifier('__location'),
++          t.identifier('__workletHash'),
+           false
+         ),
+-        t.stringLiteral(location)
++        t.numericLiteral(workletHash)
+       )
+     ),
+   ];
+ 
+-  if (sourceMapString) {
+-    statements.push(
+-      t.expressionStatement(
+-        t.assignmentExpression(
+-          '=',
+-          t.memberExpression(
+-            privateFunctionId,
+-            t.identifier('__sourceMap'),
+-            false
+-          ),
+-          t.stringLiteral(sourceMapString)
+-        )
+-      )
+-    );
+-  }
+-
+   if (!isRelease()) {
+     statements.unshift(
+       t.variableDeclaration('const', [
+@@ -638,22 +634,6 @@ function makeWorklet(t, fun, state) {
+     );
+   }
+ 
+-  if (options && options.optFlags) {
+-    statements.push(
+-      t.expressionStatement(
+-        t.assignmentExpression(
+-          '=',
+-          t.memberExpression(
+-            privateFunctionId,
+-            t.identifier('__optimalization'),
+-            false
+-          ),
+-          t.numericLiteral(options.optFlags)
+-        )
+-      )
+-    );
+-  }
+-
+   statements.push(t.returnStatement(privateFunctionId));
+ 
+   const newFun = t.functionExpression(fun.id, [], t.blockStatement(statements));
+@@ -872,32 +852,6 @@ function processWorklets(t, path, state) {
+   }
+ }
+ 
+-const FUNCTIONLESS_FLAG = 0b00000001;
+-const STATEMENTLESS_FLAG = 0b00000010;
+-
+-function isPossibleOptimization(fun) {
+-  let isFunctionCall = false;
+-  let isStatement = false;
+-  traverse(fun, {
+-    CallExpression(path) {
+-      if (!possibleOptFunction.has(path.node.callee.name)) {
+-        isFunctionCall = true;
+-      }
+-    },
+-    IfStatement() {
+-      isStatement = true;
+-    },
+-  });
+-  let flags = 0;
+-  if (!isFunctionCall) {
+-    flags = flags | FUNCTIONLESS_FLAG;
+-  }
+-  if (!isStatement) {
+-    flags = flags | STATEMENTLESS_FLAG;
+-  }
+-  return flags;
+-}
+-
+ module.exports = function ({ types: t }) {
+   return {
+     pre() {
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/NativeReanimated/NativeReanimated.ts b/node_modules/react-native-reanimated/src/reanimated2/NativeReanimated/NativeReanimated.ts
+index 7897e08..cabeae6 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/NativeReanimated/NativeReanimated.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/NativeReanimated/NativeReanimated.ts
+@@ -36,8 +36,14 @@ export class NativeReanimated {
+     );
+   }
+ 
+-  makeShareableClone<T>(value: T): ShareableRef<T> {
+-    return this.InnerNativeModule.makeShareableClone(value);
++  makeShareableClone<T>(
++    value: T,
++    shouldPersistRemote: boolean
++  ): ShareableRef<T> {
++    return this.InnerNativeModule.makeShareableClone(
++      value,
++      shouldPersistRemote
++    );
+   }
+ 
+   makeSynchronizedDataHolder<T>(
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts b/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
+index 174405a..aa6960e 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
+@@ -1,4 +1,4 @@
+-/* global _updatePropsPaper _updatePropsFabric */
++/* global _updatePropsPaper _updatePropsBatchedPaper _updatePropsFabric */
+ import { MutableRefObject } from 'react';
+ import { processColor } from './Colors';
+ import { AnimatedStyle, SharedValue, StyleProps } from './commonTypes';
+@@ -7,6 +7,7 @@ import { Descriptor } from './hook/commonTypes';
+ import { _updatePropsJS } from './js-reanimated';
+ import { shouldBeUseWeb } from './PlatformChecker';
+ import { ViewRefSet } from './ViewDescriptorsSet';
++import { _beginSection, _endSection } from './core';
+ 
+ // copied from react-native/Libraries/Components/View/ReactNativeStyleAttributes
+ export const colorProps = [
+@@ -69,11 +70,15 @@ if (shouldBeUseWeb()) {
+     ): void => {
+       'worklet';
+ 
++      _beginSection('processColor');
+       for (const key in updates) {
+         if (ColorProperties.indexOf(key) !== -1) {
+           updates[key] = processColor(updates[key]);
+         }
+       }
++      _endSection();
++
++      _beginSection('updateProps');
+       viewDescriptors.value.forEach((viewDescriptor) => {
+         _updatePropsPaper(
+           viewDescriptor.tag,
+@@ -81,6 +86,7 @@ if (shouldBeUseWeb()) {
+           updates
+         );
+       });
++      _endSection();
+     };
+   }
+ }
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/core.ts b/node_modules/react-native-reanimated/src/reanimated2/core.ts
+index f1a19e0..6cc7f6c 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/core.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/core.ts
+@@ -199,3 +199,62 @@ export function configureProps(uiProps: string[], nativeProps: string[]): void {
+     NativeReanimatedModule.configureProps(uiProps, nativeProps);
+   }
+ }
++
++export function _beginSection(label: string, limit: number = 10000) {
++  'worklet';
++
++  if (!global._WORKLET) return;
++
++  if (!global['profiling']) global['profiling'] = {};
++  if (!global['callStack']) global['callStack'] = [];
++
++  const profiling: any = global['profiling'];
++  const callStack: any = global['callStack'];
++
++  const section = (!profiling[label]) ?
++    (profiling[label] = { label, limit, ticks: [] }) :
++    (profiling[label]);
++
++  section.start = performance.now();
++
++  callStack.unshift(section);
++
++  // console.log('_beginSection, callStack.length: ', callStack.length);
++
++}
++
++export function _endSection() {
++  'worklet';
++
++  if (!global._WORKLET) return;
++
++  const profiling: any = global['profiling'];
++  const callStack: any = global['callStack'];
++
++  // console.log('_endSection, callStack.length: ', callStack.length);
++
++  const section = callStack.shift();
++  const ticks = section.ticks;
++
++  ticks.push(performance.now() - section.start);
++
++  if (ticks.length >= section.limit) {
++
++    let max = ticks[0];
++    let min = ticks[0];
++    let sum = ticks[0];
++    let cnt = ticks.length;
++
++    for (var i = 1; i < ticks.length; i++) {
++      if (ticks[i] > max) max = ticks[i];
++      if (ticks[i] < min) min = ticks[i];
++      sum = sum + ticks[i];
++    }
++
++    console.info(`Section ${section.label}: ${sum / cnt}ms * ${cnt} = ${sum}ms, min = ${min}ms, max = ${max}ms`)
++
++    delete profiling[section.label];
++
++  }
++
++}
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
+index 50533d1..6677c4d 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
+@@ -2,6 +2,7 @@
+ import { MutableRefObject, useEffect, useRef } from 'react';
+ 
+ import { startMapper, stopMapper, makeRemote, getTimestamp } from '../core';
++import { _beginSection, _endSection } from '../core';
+ import updateProps, { updatePropsJestWrapper } from '../UpdateProps';
+ import { initialUpdaterRun } from '../animation';
+ import NativeReanimatedModule from '../NativeReanimated';
+@@ -180,10 +181,14 @@ function styleUpdater(
+   animationsActive: SharedValue<boolean>
+ ): void {
+   'worklet';
++
+   const animations = state.animations ?? {};
++  _beginSection('updater');
+   const newValues = updater() ?? {};
++  _endSection();
+   const oldValues = state.last;
+ 
++  _beginSection('prepareAnimation');
+   let hasAnimations = false;
+   for (const key in newValues) {
+     const value = newValues[key];
+@@ -195,6 +200,7 @@ function styleUpdater(
+       delete animations[key];
+     }
+   }
++  _endSection();
+ 
+   if (hasAnimations) {
+     const frame = (_timestamp?: Timestamp) => {
+@@ -253,7 +259,10 @@ function styleUpdater(
+     state.isAnimationCancelled = true;
+     state.animations = [];
+ 
++    _beginSection('styleDiff');
+     const diff = styleDiff(oldValues, newValues);
++    _endSection();
++
+     state.last = Object.assign({}, oldValues, newValues);
+     if (diff) {
+       updateProps(viewDescriptors, newValues, maybeViewRef);
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts
+index 667ba24..cf3d9ee 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/hook/utils.ts
+@@ -176,25 +176,15 @@ export function canApplyOptimalisation(upadterFn: WorkletFunction): number {
+ 
+ export function isAnimated(prop: NestedObjectValues<AnimationObject>): boolean {
+   'worklet';
+-  const propsToCheck: NestedObjectValues<AnimationObject>[] = [prop];
+-  while (propsToCheck.length > 0) {
+-    const currentProp: NestedObjectValues<AnimationObject> =
+-      propsToCheck.pop() as NestedObjectValues<AnimationObject>;
+-    if (Array.isArray(currentProp)) {
+-      for (const item of currentProp) {
+-        propsToCheck.push(item);
+-      }
+-    } else if (currentProp?.onFrame !== undefined) {
++  if (Array.isArray(prop)) {
++    return prop.some(isAnimated);
++  } else if (typeof prop === 'object') {
++    if (prop.onFrame !== undefined) {
+       return true;
+-    } else if (typeof currentProp === 'object') {
+-      for (const item of Object.values(currentProp)) {
+-        propsToCheck.push(item);
+-      }
++    } else {
++      return Object.values(prop).some(isAnimated);
+     }
+-    // if none of the above, it's not the animated prop, check next one
+   }
+-
+-  // when none of the props were animated return false
+   return false;
+ }
+ 
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/initializers.ts b/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
+index 9b7efdb..b4aac0c 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
+@@ -29,18 +29,20 @@ function valueUnpacker(objectToUnpack: any, category?: string): any {
+     workletsCache = global.__workletsCache = new Map();
+     handleCache = global.__handleCache = new WeakMap();
+   }
+-  if (objectToUnpack.__workletHash) {
+-    let workletFun = workletsCache.get(objectToUnpack.__workletHash);
++  const workletHash = objectToUnpack.__workletHash;
++  if (workletHash !== undefined) {
++    let workletFun = workletsCache.get(workletHash);
+     if (workletFun === undefined) {
++      const initData = objectToUnpack.__initData;
+       if (global.evalWithSourceMap) {
+         // if the runtime (hermes only for now) supports loading source maps
+         // we want to use the proper filename for the location as it guarantees
+         // that debugger understands and loads the source code of the file where
+         // the worklet is defined.
+         workletFun = global.evalWithSourceMap(
+-          '(' + objectToUnpack.asString + '\n)',
+-          objectToUnpack.__location,
+-          objectToUnpack.__sourceMap
++          '(' + initData.code + '\n)',
++          initData.location,
++          initData.sourceMap
+         ) as (...args: any[]) => any;
+       } else if (global.evalWithSourceUrl) {
+         // if the runtime doesn't support loading source maps, in dev mode we
+@@ -48,17 +50,17 @@ function valueUnpacker(objectToUnpack: any, category?: string): any {
+         // the actual file location we use worklet hash, as it the allows us to
+         // properly symbolicate traces (see errors.ts for details)
+         workletFun = global.evalWithSourceUrl(
+-          '(' + objectToUnpack.asString + '\n)',
+-          `worklet_${objectToUnpack.__workletHash}`
++          '(' + initData.code + '\n)',
++          `worklet_${workletHash}`
+         ) as (...args: any[]) => any;
+       } else {
+         // in release we use the regular eval to save on JSI calls
+         // eslint-disable-next-line no-eval
+-        workletFun = eval('(' + objectToUnpack.asString + '\n)') as (
++        workletFun = eval('(' + initData.code + '\n)') as (
+           ...args: any[]
+         ) => any;
+       }
+-      workletsCache.set(objectToUnpack.__workletHash, workletFun);
++      workletsCache.set(workletHash, workletFun);
+     }
+     const functionInstance = workletFun.bind(objectToUnpack);
+     objectToUnpack._recur = functionInstance;
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/shareables.ts b/node_modules/react-native-reanimated/src/reanimated2/shareables.ts
+index dc7e77c..c86b045 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/shareables.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/shareables.ts
+@@ -12,7 +12,7 @@ const USE_STUB_IMPLEMENTATION = shouldBeUseWeb();
+ const _shareableCache = new WeakMap<
+   Record<string, unknown>,
+   ShareableRef<any> | symbol
+->();
++  >();
+ // the below symbol is used to represent a mapping from the value to itself
+ // this is used to allow for a converted shareable to be passed to makeShareableClone
+ const _shareableFlag = Symbol('shareable flag');
+@@ -28,13 +28,18 @@ export function registerShareableMapping(
+ }
+ 
+ export function makeShareableShadowNodeWrapper<T>(shadowNodeWrapper: T): T {
+-  const adoptedSNW =
+-    NativeReanimatedModule.makeShareableClone(shadowNodeWrapper);
++  const adoptedSNW = NativeReanimatedModule.makeShareableClone(
++    shadowNodeWrapper,
++    false
++  );
+   registerShareableMapping(shadowNodeWrapper, adoptedSNW);
+   return shadowNodeWrapper;
+ }
+ 
+-export function makeShareableCloneRecursive<T>(value: any): ShareableRef<T> {
++export function makeShareableCloneRecursive<T>(
++  value: any,
++  shouldPersistRemote = false
++): ShareableRef<T> {
+   if (USE_STUB_IMPLEMENTATION) {
+     return value;
+   }
+@@ -54,13 +59,28 @@ export function makeShareableCloneRecursive<T>(value: any): ShareableRef<T> {
+         // this is a remote function
+         toAdapt = value;
+       } else {
+-        if (__DEV__ && value.__workletHash !== undefined) {
+-          registerWorkletStackDetails(
+-            value.__workletHash,
+-            value.__stackDetails
++        toAdapt = {};
++        if (value.__workletHash !== undefined) {
++          // we are converting a worklet
++          if (__DEV__) {
++            registerWorkletStackDetails(
++              value.__workletHash,
++              value.__stackDetails
++            );
++            delete value.__stackDetails;
++          }
++          // to save on transferring static __initData field of worklet structure
++          // we request shareable value to persist its UI counterpart. This means
++          // that the __initData field that contains long strings represeting the
++          // worklet code, source map, and location, will always be
++          // serialized/deserialized once.
++          toAdapt.__initData = makeShareableCloneRecursive(
++            value.__initData,
++            true
+           );
++          delete value.__initData;
+         }
+-        toAdapt = {};
++
+         for (const [key, element] of Object.entries(value)) {
+           toAdapt[key] = makeShareableCloneRecursive(element);
+         }
+@@ -71,16 +91,19 @@ export function makeShareableCloneRecursive<T>(value: any): ShareableRef<T> {
+         // shareable. Meaning that they may be doing a faulty assumption in their
+         // code expecting that the updates are going to automatically populate to
+         // the object sent to the UI thread. If the user really wants some objects
+-        // to be mutable they should use share values instead.
++        // to be mutable they should use shared values instead.
+         Object.freeze(value);
+       }
+-      const adopted = NativeReanimatedModule.makeShareableClone(toAdapt);
++      const adopted = NativeReanimatedModule.makeShareableClone(
++        toAdapt,
++        shouldPersistRemote
++      );
+       _shareableCache.set(value, adopted);
+       _shareableCache.set(adopted, _shareableFlag);
+       return adopted;
+     }
+   }
+-  return NativeReanimatedModule.makeShareableClone(value);
++  return NativeReanimatedModule.makeShareableClone(value, shouldPersistRemote);
+ }
+ 
+ export function makeShareableCloneOnUIRecursive<T>(value: T): ShareableRef<T> {

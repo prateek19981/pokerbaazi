@@ -456,7 +456,7 @@
     "doesNotSupportNinePlayer": "Current app does not support 9-player tables!",
     "nonEmptyTableNotFound": "Could not pick a non-empty random table!",
     "promoBalanceNotAllowed": "Cash Bonus buy-ins not allowed",
-    "searchInputPlaceholder": "Tournament Name..."
+    "searchInputPlaceholder": "Search tournaments..."
   },
 
   "pokerTable": {
@@ -530,9 +530,6 @@
     "postBlindsChecked": "You'll wager a big blind irrespective of your position in the next game",
     "postBlindsUnchecked": "Waiting for blinds",
     "reviewHandRanking": "Click here to review hand rankings.",
-    "wantToQuit": "Do you really want to quit?",
-    "learnFaster": "Watch tips by pro players to learn faster",
-    "continueLater": "Yes, I’ll continue later",
     "antiBankingHeader": "What is Antibanking?",
     "antiBankingInfo": "If you leave the seat and Buyin again within the antibanking time of this table, you will have to rebuy with your same stack as was at the time of leaving seat.",
     "unfairPolicyHeader": "Unfair gameplay policies",
@@ -894,7 +891,12 @@
    "iamPro": "I am a Pro, take me to the games",
    "startPlaying": "Start Playing",
    "alreadyJoined": "Table Already Joined",
-   "alreadyActiveTable": "You already have an active table. Please close all tables before continuing"
+   "alreadyActiveTable": "You already have an active table. Please close all tables before continuing",
+   "learnInHindi": "हिन्दी में सीखें",
+   "wantToQuit": "Do you really want to skip?",
+   "quickVideo": "or instead watch this 2min quick video",
+   "takeMeBack": "Take me back to tutorial",
+   "continueLater": "Yes, I’ll continue later"
   },
 
   "responsibleGaming": {
@@ -978,7 +980,6 @@
     "startedMultipleTourneyClaimText": "__TOURNAMENT_1__ has already started and you already have ticket to __TOURNAMENT_2__. A refund of __PRIZE_1__ and __PRIZE_2__ will be credited in __PRIZE_TYPE_1__ and __PRIZE_TYPE_2__ respectively.",
     "recentClaimsTourneyStarted": "__TOURNAMENT_1__ has already started. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
     "recentClaimsTourneyCancelled": "__TOURNAMENT_1__ got cancelled. A refund of __PRIZE_1__  __PRIZE_TYPE_1__ has been credited to your wallet.",
-    "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet",
     "coinsEarnedTillNow": "COINS EARNED TILL NOW",
     "claimButtonTitle": "CLAIM",
     "nextMilestoneRewards": "NEXT MILESTONE REWARDS",

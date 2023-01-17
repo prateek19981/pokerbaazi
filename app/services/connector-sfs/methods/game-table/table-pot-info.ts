@@ -19,7 +19,7 @@ function getSplitPotsInfo(this: RoomHandler, params: any) {
 
 function getRITInfo(this:RoomHandler, params) {
   const result = { runItTwice: false, timestamp: null }
-  result.runItTwice = params.potAmountListRit?.length && this.roomProperties.isRit
+  result.runItTwice = !!params.potAmountListRit?.length
   result.timestamp = params.timestamp
   return result
 }
@@ -33,6 +33,7 @@ async function processPotInfo(this:RoomHandler, params) {
 
   totalPot.gameTotalPotAmount = this.parseFloat(params.totalPotAmount)
   totalPot.gameHandId = this.parseInt(this.gameHandId)
+  totalPot.isHandFinished = false
 
   totalPot.timestamp = params.timestamp
 

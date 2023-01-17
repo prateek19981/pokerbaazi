@@ -278,6 +278,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {
+          blocks.commonValues.current?.setZoomGame(true)
           blocks.player.current?.init(null, [], [], true)
           table?.setTableClosed(true)
           modals.tourneyMessage.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
@@ -844,6 +845,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
       else if (event === 'table-close-tutorial') {
         modals.closeTutorial?.current?.closeTutorial({ openModal: true })
+      }
+      else if (event === 'table-mute-unmute-audio') {
+        modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
+      } else if (event === 'table-tutorial-toggle-next-button') {
+        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
       }
     } catch (e) {
       console.error(e)

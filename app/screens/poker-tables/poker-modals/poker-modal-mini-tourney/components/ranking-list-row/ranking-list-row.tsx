@@ -82,7 +82,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
       {
         showTableIcon
           ? <CustomPressable
-              animated={true}
+              useRn={true}
               style={styles.TableLabel}
               hitSlop={styles.TableLabelHitSlop}
               onPress={() => {

@@ -26,13 +26,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
-  CardTopLeftContainer: {
-    width: 66,
-    alignItems: 'center',
-    paddingTop: 16,
-  } as ViewStyle,
-
   TournamentImage: {
+    marginTop: 16,
+    marginHorizontal: 6,
     width: 54,
     height: 54,
   } as ImageStyle,
@@ -142,6 +138,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'space-between',
     flexDirection: 'row',
+    marginRight: 12,
+    alignItems: 'center'
   } as ViewStyle,
 
   TournamentTimeView: {
@@ -156,8 +154,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
     fontSize: 11,
-    lineHeight: 13,
     marginRight: 5,
+    flex: 1,
+    textAlignVertical: 'center',
+    alignItems: 'center',
+    paddingLeft: 8,
   } as TextStyle,
 
   TournamentTimeText: {
@@ -169,6 +170,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TournamentStatusView: {
     width: 96,
+    height: '100%',
     borderTopRightRadius: 5,
     borderBottomRightRadius: 5,
     justifyContent: 'center',
@@ -247,12 +249,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.greyA2 : colors.palette.grey50,
   } as TextStyle,
-
-  CardBottomEndTime: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-  } as ViewStyle,
 
   TournamentEndText: {
     fontSize: 11,

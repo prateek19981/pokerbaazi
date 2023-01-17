@@ -27,6 +27,9 @@ import { TableLogsButton } from '../poker-table-view/components/table-logs-butto
 import { TableCloseButton } from '../poker-table-view-new/components/table-close-button/table-close-button'
 import { CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
+import { LOBBY_ID } from '@constants'
+import { TableSoundButton } from './components/table-sound-button/table-sound-button'
+import { TableNextButton } from './components/table-next-button/table-next-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -233,6 +236,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
           trackTableOpened()
 
+          if (table.lobbyId === LOBBY_ID.TUTORIAL) {
+            await table.playTutorial()
+          }
+
         }
 
       })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}, ${store.PokerTables.isJoinSimilarInProgress}, ${store.isAppMinimized}`)
@@ -383,8 +390,11 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
       <TableLogsButton modals={modals} table={table} gameState={gameState}/>
-      <TableCloseButton modals={modals} table={table} gameState={gameState}/>
       <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} roomId={roomId} table={table} />
+      <TableCloseButton modals={modals} table={table} gameState={gameState}/>
+      <TableNextButton modals={modals} table={table} gameState={gameState}/>
+      <TableSoundButton modals={modals} table={table} gameState={gameState}/>
+
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
         <CustomFastImage

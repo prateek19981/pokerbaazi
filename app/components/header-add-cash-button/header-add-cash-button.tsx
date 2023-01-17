@@ -52,7 +52,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
         color={colors.palette.white}
         onPress={() => {
           AudioPlayer.playClickSound()
-          navigation.navigate('Cashier')
+          navigation.navigate('LobbyNavigator', { screen: 'Cashier' })
         }}
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}

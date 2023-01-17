@@ -27,9 +27,8 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
 
   const { point, visible = false, duration: DURATION } = props
 
-  const containerRef = useRef(null)
   const imageSource = images['image_dealer_button']
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
   const containerStyle = useAnimatedStyle(() => {
 

@@ -6,7 +6,7 @@ import { CustomHorizontalListProps } from './custom-horizontal-list.props'
 
 const CustomHorizontalListComponent = (props: CustomHorizontalListProps) => {
 
-  const { showIndicator = true, containerStyle, ...rest } = props
+  const { showIndicator = true, containerStyle, onScroll, ...rest } = props
 
   const indicator = useRef(new Animated.Value(0)).current
   const wholeWidth = useRef(new Animated.Value(0)).current
@@ -21,7 +21,7 @@ const CustomHorizontalListComponent = (props: CustomHorizontalListProps) => {
         onContentSizeChange={showIndicator && ((width) => { wholeWidth.setValue(width) })}
         onLayout={showIndicator && (({ nativeEvent: { layout: { width } } }) => { visibleWidth.setValue(width) })}
         scrollEventThrottle={16}
-        onScroll={showIndicator && Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], { useNativeDriver: true })}
+        onScroll={showIndicator && Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], { useNativeDriver: true, listener: onScroll })}
         {...rest}
       />
       {

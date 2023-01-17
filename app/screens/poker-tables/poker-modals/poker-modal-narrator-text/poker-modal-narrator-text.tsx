@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 import { CustomImage, SwipeModal, Text, CustomAudioPlayerComponent } from '@components'
 import { colors } from '@theme'
@@ -20,6 +20,7 @@ export const PokerModalNarratorText = observer(
     const store = useStores()
     const animatedTextOpacity = useSharedValue(1)
     const animatedTextTranslate = useSharedValue(0)
+    const { tutorialInHindi } = store.AppStateStore
 
     const TextContainerStyle = useAnimatedStyle(() => {
       return {
@@ -36,31 +37,53 @@ export const PokerModalNarratorText = observer(
       narratorModalRef.current?.hide()
     }).current
 
+    /**
+     * Updating the text according to sound of the narrator
+     * @param params: { text: string, sound: string }
+     */
     const updateText = async (params) => {
-      const { tutorialInEnglish } = store.AppStaticConfigStore.tutorialConfig
       const { text, sound } = params
-      const languagePreferred = tutorialInEnglish ? 'english' : 'hindi'
-      audioPlayerRef.current.resetAudio()
+      const { muteTutorialAudio } = store.AppStateStore
+      const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
+      const audio = sound?.[languagePreferred]
 
+      await audioPlayerRef.current.resetAudio()
+      if (audio) {
+        setSound(audio)
+      }
+
+      /** animating previous text from bottom to top */
       await Promise.all([
         animateTiming(animatedTextTranslate, 1, { duration: 200 }),
         animateTiming(animatedTextOpacity, 0, { duration: 200 }),
       ])
-      await Promise.all([animateTiming(animatedTextOpacity, 0, { duration: 0 }), animateTiming(animatedTextTranslate, -1, { duration: 0 })])
+
+      /** resetting animation so that new animation can be animated again */
+      await Promise.all([
+        animateTiming(animatedTextOpacity, 0, { duration: 0 }),
+        animateTiming(animatedTextTranslate, -1, { duration: 0 })
+      ])
 
       if (text?.[languagePreferred]) {
         setNarratorText(text[languagePreferred])
       }
+
+      /** animating new text from bottom to top */
       await Promise.all([
         animateTiming(animatedTextTranslate, 0, { duration: 200 }),
         animateTiming(animatedTextOpacity, 1, { duration: 200 }),
       ])
 
-      if (sound?.[languagePreferred]) {
-        setSound(sound[languagePreferred])
+      /** playing audio at the end when animation and state of new sound has been set. */
+      if (audio) {
         audioPlayerRef.current.play()
+        audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
       }
 
+    }
+
+    const resetHandler = () => {
+      audioPlayerRef.current.resetAudio()
     }
 
     const handleNarratorText = () => {
@@ -68,10 +91,10 @@ export const PokerModalNarratorText = observer(
       const updatedText = []
 
       for (const text of textArr) {
-        if (text.includes('<blue>')) {
+        if (text.includes('<yellow>')) {
           updatedText.push(
             <Text key={text} style={styles.ColoredText}>
-              {text.replace('<blue>', '')}
+              {text.replace('<yellow>', '')}
             </Text>,
           )
         } else if (text === 'chip-icon') {
@@ -83,7 +106,11 @@ export const PokerModalNarratorText = observer(
       return updatedText
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, updateText }))
+    const handleMuteUnmuteAudio = (volume?: number) => {
+      audioPlayerRef.current.setAudioVolume(volume)
+    }
+
+    useImperativeHandle(ref, () => ({ show, hide, updateText, resetHandler, handleMuteUnmuteAudio }))
 
     return (
       <SwipeModal

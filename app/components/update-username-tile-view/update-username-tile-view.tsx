@@ -90,8 +90,8 @@ export const UpdateUsernameTileView = observer(() => {
         imageStyle={styles.ImageBgImageStyle}
       >
         <TileView />
+        <BannerFooter config={buttonsConfig} handleUsername={useSystemUserName} />
       </ImageBackground>
-      <BannerFooter config={buttonsConfig} handleUsername={useSystemUserName} />
     </CardView>
   )
 })

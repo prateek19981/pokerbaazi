@@ -180,7 +180,6 @@ const authSessionActions = (self) => ({
     if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
       const sfsConnector = self.env.getSfsLobbyConnector()
       self.rootStore.setSfsMainLobbyConnector(sfsConnector)
-      self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
       try {
         yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
         if (sfsConnector.listeners('lobby-auto-logout').length === 0) {

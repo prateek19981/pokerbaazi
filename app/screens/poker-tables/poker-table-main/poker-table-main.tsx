@@ -273,36 +273,34 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, []),
   )
 
-  useFocusEffect(
-    useCallback(() => {
-      if (!store.PokerTables.isReady) {
-        Logger.log(`PokerTableMain - BLOCK`)
-        if (store.PokerTables.isReplacingTable) {
-          blockerRef?.current?.show('Shifting to new table...')
-        } else if (store.PokerTables.isCannotConnect) {
-          blockerRef?.current?.show('Cannot connect...')
-        } else if (store.PokerTables.isReconnecting) {
-          blockerRef?.current?.show('Reconnecting...')
-        } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          blockerRef?.current?.show('Initializing...')
-        } else if (store.PokerTables.isJoiningSimilarTable) {
-          blockerRef?.current?.show('Joining a table...')
-        }
-      } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
-        Logger.log(`PokerTableMain - UNBLOCK`)
-        store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-        blockerRef?.current?.hide()
+  useEffect(() => {
+    if (!store.PokerTables.isReady) {
+      Logger.log(`PokerTableMain - BLOCK`)
+      if (store.PokerTables.isReplacingTable) {
+        blockerRef?.current?.show('Shifting to new table...')
+      } else if (store.PokerTables.isCannotConnect) {
+        blockerRef?.current?.show('Cannot connect...')
+      } else if (store.PokerTables.isReconnecting) {
+        blockerRef?.current?.show('Reconnecting...')
+      } else if (!store.PokerTables.isJoinSimilarInProgress) {
+        blockerRef?.current?.show('Initializing...')
+      } else if (store.PokerTables.isJoiningSimilarTable) {
+        blockerRef?.current?.show('Joining a table...')
       }
-    }, [
-      store.PokerTables.isReady,
-      store.PokerTables.isReconnecting,
-      store.PokerTables.isCannotConnect,
-      store.PokerTables.blocksReady,
-      store.PokerTables.isReplacingTable,
-      store.PokerTables.openTables.length,
-      store.PokerTables.isJoiningSimilarTable,
-    ]),
-  )
+    } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
+      Logger.log(`PokerTableMain - UNBLOCK`)
+      store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+      blockerRef?.current?.hide()
+    }
+  }, [
+    store.PokerTables.isReady,
+    store.PokerTables.isReconnecting,
+    store.PokerTables.isCannotConnect,
+    store.PokerTables.blocksReady,
+    store.PokerTables.isReplacingTable,
+    store.PokerTables.openTables.length,
+    store.PokerTables.isJoiningSimilarTable,
+  ])
 
   const renderTable = useRef(({ item }) => {
     return (store.AppStaticConfigStore.newBlocksEnabled)
@@ -322,14 +320,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
+        reanimated={false}
         onActiveIndexChange={onActiveIndexChange}
-        renderTabs={(props) =>
-          sharedComponents.tableTabs({
-            ...props,
-            handleOpenTable,
-            handleJoinSimilarTable: handleJoinTable,
-            onActiveScreenChange,
-          })
+        renderTabs={
+        isTutorial
+          ? () => null
+          : props => sharedComponents.tableTabs({ ...props, handleOpenTable, onActiveScreenChange, handleJoinSimilarTable: handleJoinTable })
         }
       />
     )

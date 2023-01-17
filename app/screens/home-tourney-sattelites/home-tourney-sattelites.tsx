@@ -38,6 +38,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatellitesL
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
+        tourneyShortName: tourney.tourneyShortName,
       }
     })
   }).current
