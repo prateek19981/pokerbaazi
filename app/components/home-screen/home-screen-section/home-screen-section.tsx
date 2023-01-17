@@ -42,6 +42,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     homeBanners,
     showFtdTile = false,
     ftdFeaturedCode = "",
+    showKycTile = false,
     appLanguage,
     activeTargets = []
   } = props
@@ -187,6 +188,32 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
 
       case 'FTD':
         if (showFtdTile && section.itemsKey && homeBanners[section.itemsKey]?.length) {
+          return (
+            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+              <HomeScreenSectionHeader
+                section={section}
+                customMainTitleStyle={homeConfigTheme.mainTitleStyle}
+                customSubTitleStyle={homeConfigTheme.subTitleStyle}
+                customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
+                customRedirectionTextStyle={homeConfigTheme.redirectionTextStyle}
+                customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
+                navigateTo={navigateTo}
+              />
+              <HomeScreenSectionBody
+                section={section}
+                screenMargin={screenMargin}
+                customButtonTextStyle={homeConfigTheme.buttonTextStyle}
+                navigateTo={onFtdPress}
+                appLanguage={appLanguage}
+                homeBanners={homeBanners}
+              />
+            </View>
+          )
+        }
+        return null
+
+      case 'KYC':
+        if (showKycTile && section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
               <HomeScreenSectionHeader
