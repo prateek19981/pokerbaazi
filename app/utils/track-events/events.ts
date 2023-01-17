@@ -122,8 +122,6 @@ export const TRACK_EVENTS = {
   WITHDRAW_REVERT_REQUESTED: 'withdraw_revert_requested',
   EMAIL_ADDRESS_VERIFIED: 'email_address_verified',
   KYC_POPUP_CLICK: 'kyc_popup_click',
-  KYC_DOCUMENT_TYPE: 'kyc_clicked_document_type',
-  KYC_DOCUMENT_SELECTED: 'kyc_document_selected',
   KYC_ADDRESS_PROOF_ENTERED: 'kyc_address_proof_entered',
   KYC_ADDRESS_PROOF_STARTED: 'kyc_address_proof_started',
   KYC_PAN_DETAILS_STARTED: 'kyc_pan_details_started',
