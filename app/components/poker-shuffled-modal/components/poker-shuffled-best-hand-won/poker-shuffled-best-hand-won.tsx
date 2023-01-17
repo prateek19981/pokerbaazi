@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { images, formatDate, convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { GameVariants } from '@constants'
-import { LottieView } from '@components'
+import { CustomLottieView } from '@components'
 
 import { CustomImageBackground, CustomText } from '../../../custom-native-components'
 import { CustomFastImage } from '../../../custom-fast-image'
@@ -49,7 +49,7 @@ export const PokerShuffledBestHandWon = () => {
         resizeMode={'contain'}
         source={images.poker_shuffled_background_heart_rays_top}
       >
-        <LottieView
+        <CustomLottieView
           source={require('./shuffled-chest.json')}
           resizeMode={'contain'}
           style={styles.TreasureChest}

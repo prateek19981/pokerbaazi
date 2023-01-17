@@ -4,12 +4,12 @@ import { View } from 'react-native'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { LottieView } from '@components'
+import { CustomLottieView } from '@components'
 
 import { CustomImageBackground, CustomText } from '../../../custom-native-components'
 import { CustomFastImage } from '../../../custom-fast-image'
-import { EmojiPreset } from '../../../../screens/poker-tables/poker-modals/poker-modal-player-details'
 import { PokerShuffledUnderline } from '../poker-shuffled-underline'
+import { getLottieSource } from '../../../../screens/poker-tables/poker-modals/poker-modal-player-details'
 
 import { styles } from './poker-shuffled-most-used-emoji.styles'
 
@@ -44,10 +44,10 @@ export const PokerShuffledMostUsedEmoji = () => {
         <View style={styles.EmojiBackgroundContainer}>
           <View style={styles.EmojiBackground}/>
         </View>
-        <LottieView
+        <CustomLottieView
           loop={true}
           autoPlay={true}
-          source={(EmojiPreset.lotties[mostUsedByAllEmojiId] || EmojiPreset.lotties[1]).source}
+          source={getLottieSource(mostUsedByAllEmojiId, true)}
           style={styles.Emoji}
         />
       </CustomImageBackground>

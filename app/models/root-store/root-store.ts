@@ -298,9 +298,6 @@ const rootNavStateActions = (self) => {
         previousRouteName,
       }
     },
-    initialNavState: () => {
-      return self.NavigationState.state
-    },
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
     }),

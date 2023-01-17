@@ -5,10 +5,11 @@ import { images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
-import { AnimatedFastImage, CustomText } from '../../../custom-native-components'
+import { CustomText } from '../../../custom-native-components'
 import { PokerShuffledUnderline } from '../poker-shuffled-underline'
 
 import { styles } from './poker-shuffled-tourney-winner.styles'
+import { AnimatedFastImage } from '@components'
 
 export const PokerShuffledTourneyWinner = ({ animatedValue }: any) => {
 

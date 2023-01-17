@@ -93,7 +93,6 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
-import showActiveTableLogs from './methods/table/show-active-table-logs'
 
 export const RESPONSE_TIMEOUT = 15000
 
@@ -138,9 +137,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   protected getAutoResponseModules() {
     return { }
-  }
-
-  protected showActiveTableLogs(params) {
   }
 
   get isConnected () {
@@ -230,10 +226,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (json.classObj.actionPerformed) {
         action += ':' + json.classObj.actionPerformed
       }
-      this.showActiveTableLogs({
-        logs: `${action} params - ${JSON.stringify(json.classObj)}`,
-        title: json?.classObj?.roomId || ''
-      })
       this.logAutoResponse(action, json)
       // Adding the timestamp of receiving the response
       json.classObj.timestamp = Date.now()
@@ -590,7 +582,6 @@ export class TableConnector extends BaseConnector {
   setShowCards = tableSetShowCards.requestMethod
   getDealMakingData = tableDealMakingButton.requestMethod
   agreeDealMaking = tableDealMakingAction.requestMethod
-  showActiveTableLogs = showActiveTableLogs
 
   // Added to remove linting errors
   reserveSeatRequest = (..._) => {}
