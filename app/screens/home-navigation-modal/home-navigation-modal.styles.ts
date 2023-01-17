@@ -1,14 +1,21 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
-export const styles = StyleSheet.create({
+const MARGIN_HORIZONTAL = 10
+const IMAGE_WIDTH = 160
+const IMAGE_HEIGHT = IMAGE_WIDTH * 100 / 160
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     width: '100%',
     height: '100%',
     justifyContent: 'center',
     position: 'absolute',
     alignItems: 'center',
-    backgroundColor: colors.palette.black28,
+  } as ViewStyle,
+
+  ContainerAndroid: {
+    backgroundColor: colors.palette.blackT80,
   } as ViewStyle,
 
   ContentContainer: {
@@ -16,7 +23,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: '70%',
     width: '100%',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   ContentWrapper: {
@@ -46,6 +53,16 @@ export const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center'
-  }
+  },
+
+  GameTypeImageContainer: {
+    marginHorizontal: MARGIN_HORIZONTAL,
+    marginVertical: 12,
+  } as ViewStyle,
+
+  GameTypeImage: {
+    width: IMAGE_WIDTH,
+    height: IMAGE_HEIGHT,
+  },
 
 })

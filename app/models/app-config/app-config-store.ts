@@ -32,6 +32,7 @@ const appStaticActions = self => ({
           (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
         self.rafTestimonial = data.rafTestimonial || []
         self.cashierBanners = data.cashierBanners || []
+        self.appAllGames = data.appAllGames || []
 
         self.homeBanners.homeLobbyBanners = data.homeLobbyBanners || []
         self.homeBanners.homePopularFormats = data.homePopularFormats || []
@@ -133,6 +134,7 @@ export const AppConfigData = {
   },
   rafTestimonial: [],
   cashierBanners: [],
+  appAllGames: [],
   pokerSchoolIntroConfigData: {}
 }
 
@@ -156,6 +158,7 @@ export const AppConfigModel = types
     homeBanners: types.maybe(types.frozen()),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
+    appAllGames: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
     userCurrentSegment: types.maybe(types.frozen({ segmentKey: DEFAULT_SEGMENT_KEY }))
   })

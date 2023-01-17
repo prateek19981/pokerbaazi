@@ -27,7 +27,7 @@ import { FilterButton } from '../../components/filter-buttons-new/filter-button'
 
 const arrFiltersOldGame = [
   // { title: 'Heads Up', key: 'headsUp' },
-  { title: '🔥 Turbo Tables', key: 'turbo' },
+  { title: '🔥 Turbo', key: 'turbo' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
   { title: 'Hide Full', key: 'hideFullTables' }
 ]
