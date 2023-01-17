@@ -1,7 +1,8 @@
 import React, { useRef } from 'react'
-import { Linking, ScrollView, View } from 'react-native'
+import { Linking, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { ScrollView } from 'react-native-gesture-handler'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, SwipeModal } from '@components'
 import { useStores } from '@models'
