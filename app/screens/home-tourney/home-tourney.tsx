@@ -285,6 +285,13 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     </View>
   ), [])
 
+  const showFilters = useRef(() => {
+    if (!isFiltersVisible.current) {
+      isFiltersVisible.current = true
+      translateY.setValue(0)
+    }
+  }).current
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -297,6 +304,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
         {AnimatedFilters}
         <HomeTourneyTopNavigator
           tabs={tabs}
+          tabPress={showFilters}
           {...props}
           renderScreen={(props, tab) => (
             <>

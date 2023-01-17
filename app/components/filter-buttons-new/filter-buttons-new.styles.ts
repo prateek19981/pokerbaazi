@@ -65,7 +65,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonLeft: {
     overflow: 'hidden',
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueEFF,
+    backgroundColor: isDark ? colors.palette.black18 : colors.palette.blueEFF,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
@@ -85,7 +85,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRightWidth: 24,
     borderTopWidth: 48,
     borderRightColor: colors.palette.transparent,
-    borderTopColor: isDark ? colors.palette.black00 : colors.palette.blueEFF,
+    borderTopColor: isDark ? colors.palette.black18 : colors.palette.blueEFF,
   } as ViewStyle,
 
   ButtonBorder: {

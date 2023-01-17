@@ -1,6 +1,6 @@
 import React, { FunctionComponent } from "react"
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs"
-import { Device } from "@utils"
+import { Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from "@theme"
 import { makeTopTabBarScreenOptions, TAB_BAR_TOURNEY_DETAILS_HEIGHT } from "@navigation"
 import { CustomText } from '@components'
@@ -12,12 +12,13 @@ interface HomeTourneyTopNavigatorProps {
   tabs: any[]
   route
   renderScreen: (a: any, b: any) => React.ReactNode
+  tabPress: FunctionType
 }
 
 const width = Device.screenWidth
 
 export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorProps> = (props) => {
-  const { tabs, route, renderScreen } = props
+  const { tabs, route, renderScreen, tabPress } = props
   const { tab } = route?.params || { tab: 'AllTourneysList' }
 
   const { colors, isDark } = useTheme()
@@ -42,6 +43,14 @@ export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorP
                     : colors.bottomTabNavigatorIconColorInactive
                 }]}>{tab.label}</CustomText>,
                 tabBarIcon: () => tab.image,
+              }}
+              listeners={{
+                tabPress: e => {
+                  tabPress(e)
+                },
+                swipeStart: e => {
+                  tabPress(e)
+                }
               }}
             >
               {(props) => renderScreen(props, tab)}
