@@ -198,7 +198,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AppBannersStore.fetchAppBanners()
         store.AppStaticConfigStore.fetchAppStaticConfig("")
         store.AuthStore.setAutoOpenTrueCallerModal(false)
-        store.PokerShuffledStore.fetchPokerShuffleData()
 
         trackScreenView('Home')
         // Get push notification permission for Android 13 users and track user action
