@@ -1,6 +1,6 @@
 [
   {
-    "time": "2023-01-17T10:38:56.536Z",
+    "time": "2023-01-17T10:54:36.417Z",
     "version": "2.2.593+release.soft",
     "changes": [
       "Performance improvements & bug fixes"
@@ -9,130 +9,22 @@
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.593.apk"
   },
   {
-    "time": "2023-01-16T12:57:48.927Z",
-    "version": "2.2.592+staging-test.hard",
-    "changes": [
-      "Fixed app crash on tapping decimal button multiple times in buy in modal"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.592.apk"
-  },
-  {
-    "time": "2023-01-13T08:35:58.071Z",
-    "version": "2.2.589+staging-prod.hard",
+    "time": "2023-01-09T08:34:24.416Z",
+    "version": "2.2.575+release.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.589.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.575.apk"
   },
   {
-    "time": "2023-01-13T07:40:33.017Z",
-    "version": "2.2.588+staging-test.hard",
+    "time": "2023-01-06T13:17:48.321Z",
+    "version": "2.2.574+release.soft",
     "changes": [
       "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.588.apk"
-  },
-  {
-    "time": "2023-01-13T07:21:14.447Z",
-    "version": "2.2.587+staging-test.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.587.apk"
-  },
-  {
-    "time": "2023-01-11T14:08:34.433Z",
-    "version": "2.2.586+staging-test.soft",
-    "changes": [
-      "Practice game bust out top up issue fixed"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.586.apk"
-  },
-  {
-    "time": "2023-01-11T10:54:39.437Z",
-    "version": "2.2.585+staging-test.soft",
-    "changes": [
-      "Join wait list button hidden for new game server"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.585.apk"
-  },
-  {
-    "time": "2023-01-11T08:29:54.008Z",
-    "version": "2.2.584+staging-test.soft",
-    "changes": [
-      "Fixed AutoBB bet chips issue for practice game"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.584.apk"
-  },
-  {
-    "time": "2023-01-09T19:12:29.243Z",
-    "version": "2.2.583+staging-test.hard",
-    "changes": [
-      "Practice game build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.583.apk"
-  },
-  {
-    "time": "2023-01-04T10:27:50.241Z",
-    "version": "2.2.576+staging-test.soft",
-    "changes": [
-      "Fixed community card issue - Practice game build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.576.apk"
-  },
-  {
-    "time": "2023-01-03T16:36:02.300Z",
-    "version": "2.2.574+staging-test.hard",
-    "changes": [
-      "Practice game fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.574.apk"
-  },
-  {
-    "time": "2023-01-03T10:57:29.746Z",
-    "version": "2.2.573+staging-prod.hard",
-    "changes": [
-      "Leaderboard hotfix"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.573.apk"
-  },
-  {
-    "time": "2023-01-03T10:22:34.040Z",
-    "version": "2.2.572+staging-test.hard",
-    "changes": [
-      "Practice game build"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.572.apk"
-  },
-  {
-    "time": "2023-01-02T07:58:44.452Z",
-    "version": "2.2.567+staging-test.soft",
-    "changes": [
-      "Practice game fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.567.apk"
-  },
-  {
-    "time": "2022-12-29T12:57:09.705Z",
-    "version": "2.2.566+staging-test.soft",
-    "changes": [
-      "Automatic opening of TopUp/Leave seat modal for Practice Game"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.566.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.574.apk"
   },
   {
     "time": "2022-12-28T07:21:59.226Z",
