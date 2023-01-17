@@ -22,7 +22,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
         userId: this.parseInt(winner.userId),
         amount: prizeAmount,
         dealDone: this.parseBool(winner.dealMakingAccepted),
-        isPrizeTicket: prizeAmount === 0 || (source.parentTournamentDetails && prizeAmount === 1),
+        isPrizeTicket: prizeAmount === 0 || (source.details?.prizeCoinType === 8 && source.parentTournamentDetails && prizeAmount === 1),
         winPercent: this.parseFloat((prizeAmount / this.parseFloat(source?.details?.tournmentPrize)) * 100)
       })
     })
