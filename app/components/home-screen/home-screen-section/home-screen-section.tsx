@@ -1,8 +1,7 @@
-import React, { FunctionComponent, memo, useEffect, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import React, { FunctionComponent, memo, useRef } from 'react'
+import { View } from 'react-native'
 import { useTheme } from '@theme'
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './home-screen-section.styles'
-import { FTDBonusTileView } from '../../ftd-bonus-tile-view'
 import { HomeScreenSectionBody } from '../home-screen-section-body/home-screen-section-body'
 import { HomeScreenSectionHeader } from '../home-screen-section-header/home-screen-section-header'
 import { HowToPlayTile } from '../../how-to-play-tile-view'
@@ -11,6 +10,7 @@ import { UpdateUsernameTileView } from '../../update-username-tile-view'
 import { Device } from '@utils'
 import { PersonalisedTargetsHomeScreenTile } from '../../../components/personalised-targets-home-screen-tile'
 import { HomeFAQ } from '../home-faq/home-faq'
+import { useNavigation } from '@react-navigation/native'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -22,8 +22,9 @@ export interface HomeScreenSectionProps {
   isUsernameChangeAllowed: boolean
   userNickname: string
   homeBanners: any
-  isHomeScreenLoaded: boolean
   showFtdTile: boolean
+  ftdFeaturedCode?: string
+  showKycTile: boolean
   appLanguage: any
   activeTargets: Array<any>
 }
@@ -39,38 +40,22 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     isUsernameChangeAllowed,
     userNickname,
     homeBanners,
-    isHomeScreenLoaded = false,
     showFtdTile = false,
+    ftdFeaturedCode = "",
     appLanguage,
     activeTargets = []
   } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const navigation = useNavigation()
 
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
-  const animatedHeight = useRef(new Animated.Value(0)).current
-  const height = 104
-
-  const ftdAnimatedStyle = useRef({
-    height: Animated.multiply(animatedHeight, height),
-    marginBottom: Animated.multiply(animatedHeight, 24),
-    marginTop: Animated.multiply(animatedHeight, 6),
-    opacity: animatedHeight,
+  const onFtdPress = useRef(() => {
+    navigation.navigate('CashierAddCash', { couponApplied: ftdFeaturedCode, couponMinDeposit: 0 })
   }).current
-
-  useEffect(() => {
-    if (isHomeScreenLoaded) {
-      Animated.timing(animatedHeight, {
-        delay: 1000,
-        duration: 500,
-        toValue: showFtdTile ? 1 : 0,
-        useNativeDriver: false,
-      }).start()
-    }
-  }, [isHomeScreenLoaded, showFtdTile])
 
   if (section.key) {
     switch (section.key) {
@@ -200,12 +185,31 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         }
         return null
 
-      case 'FTD_HOME_TILE':
-        return (
-          <Animated.View key={`section-${section.key}-${sectionIndex}`} style={[styles.SectionContainer, ftdAnimatedStyle]}>
-            <FTDBonusTileView />
-          </Animated.View>
-        )
+      case 'FTD':
+        if (showFtdTile && section.itemsKey && homeBanners[section.itemsKey]?.length) {
+          return (
+            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+              <HomeScreenSectionHeader
+                section={section}
+                customMainTitleStyle={homeConfigTheme.mainTitleStyle}
+                customSubTitleStyle={homeConfigTheme.subTitleStyle}
+                customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
+                customRedirectionTextStyle={homeConfigTheme.redirectionTextStyle}
+                customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
+                navigateTo={navigateTo}
+              />
+              <HomeScreenSectionBody
+                section={section}
+                screenMargin={screenMargin}
+                customButtonTextStyle={homeConfigTheme.buttonTextStyle}
+                navigateTo={onFtdPress}
+                appLanguage={appLanguage}
+                homeBanners={homeBanners}
+              />
+            </View>
+          )
+        }
+        return null
 
       case 'PERSONALISED_TARGET_HOME_TILE':
         if (activeTargets.length) {

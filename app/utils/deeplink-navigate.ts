@@ -9,6 +9,7 @@ import { RNBranch, ChatBot } from '@services'
 import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
+import { translate } from '@translate'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber']
 
@@ -112,6 +113,18 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     if (item.redirectionParams.redirectionUrl === 'PokerShuffledModal') {
       const showGeneric = parseBool(item.redirectionParams.extraParams?.showGeneric)
       store.PokerShuffledStore.setShuffleModalVisible(true, showGeneric)
+    } else if (item.redirectionParams.redirectionUrl === 'InteractiveTutorial') {
+      if (store.PokerTables.openTables.length < 1) {
+        store.AppStateStore.setStartTutorialVisible(true)
+      } else {
+        Alert.alert(
+          translate(`tutorial.alreadyJoined`),
+          translate(`tutorial.alreadyActiveTable`),
+          [
+            { text: translate(`commonMessages.continue`), onPress: () => { } }
+          ]
+        )
+      }
     }
 
   } else if (item.redirectionType === 'GAMELISTING') {

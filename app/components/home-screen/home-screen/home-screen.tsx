@@ -22,7 +22,6 @@ import { styles } from './home-screen.styles'
 export interface HomeScreenProps {
   isRefreshing: boolean
   onRefresh: FunctionType
-  isHomeScreenLoaded?: boolean
   showFtdTile?: boolean
   appLanguage?: any
   isNudgeVisible?: boolean
@@ -34,16 +33,17 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isRefreshing, onRefresh, isHomeScreenLoaded, isNudgeVisible } = props
+  const { isRefreshing, onRefresh, isNudgeVisible } = props
 
-  const { fullHomeConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage } = store.AppStateStore
-  const { isUsernameChangeAllowed, personalisedTargets } = store.UserStore
+  const { isUsernameChangeAllowed, personalisedTargets, kycRemainingSteps } = store.UserStore
   const { userNickname = '' } = store.AuthStore
   const { ftdBonus } = store.UserStore
 
-  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
+  const showFtdTile = !ftdBonus.ftdStatus && !!ftdBonus.ftdFeaturedCode
+  const showKycTile = !!kycRemainingSteps?.kycRemainingStep
 
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)
@@ -87,8 +87,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         isUsernameChangeAllowed={isUsernameChangeAllowed}
         userNickname={userNickname}
         homeBanners={fullHomeConfig.homeBanners}
-        isHomeScreenLoaded={isHomeScreenLoaded}
         showFtdTile={showFtdTile}
+        ftdFeaturedCode={ftdBonus.ftdFeaturedCode}
+        showKycTile={showKycTile}
         appLanguage={appLanguage}
         key={`section-${item.key}-${index}`}
         activeTargets={personalisedTargets?.activeTargets || []}

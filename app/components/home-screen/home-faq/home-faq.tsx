@@ -6,6 +6,8 @@ import { Icon, palette, useTheme } from '@theme'
 import { makeStyles } from './home-faq.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { deeplinkNavigate } from '@utils'
+import { useNavigation } from '@react-navigation/native'
 
 interface HomeFAQProps {
 
@@ -17,10 +19,15 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer((props) =
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const navigation = useNavigation()
 
   const { homeFaqConfig } = store.AppStaticConfigStore
 
   const [activeSections, setActiveSections] = useState([])
+
+  const openChatBot = useRef(() => {
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+  }).current
 
   const _renderHeader = useRef((section, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive || index === homeFaqConfig?.faq?.length - 1 ? 0 : 1
@@ -66,7 +73,7 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer((props) =
       </View>
       <View style={styles.FAQFooterContainer}>
         <CustomText style={styles.ChatHelperText}>Still Need Help?</CustomText>
-        <CustomPressable useRn={true} style={styles.ChatButton}>
+        <CustomPressable useRn={true} style={styles.ChatButton} onPress={openChatBot}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
           <CustomText style={styles.ChatText}>CHAT WITH US</CustomText>
         </CustomPressable>
