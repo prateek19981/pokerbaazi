@@ -5,7 +5,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 // TODO: remove Device.isProd check when BO code moves to prod
-export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? '' : 'default') : ''
+export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? 'base' : 'default') : ''
 
 const appStaticActions = self => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {

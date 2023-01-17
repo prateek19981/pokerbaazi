@@ -4,7 +4,7 @@ import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
-const APP_SESSION_DURATION = 1
+const APP_SESSION_DURATION = 1800000
 
 export enum AppLanguage {
   ENGLISH = 'en',
