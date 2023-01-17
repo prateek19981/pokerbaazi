@@ -6,7 +6,7 @@ import { CustomText, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { API_GAME_TYPES, TOURNEY_TYPE } from '@constants'
+import { API_GAME_NAME_TYPES } from '@constants'
 
 import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
 
@@ -36,7 +36,7 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
   useEffect(() => {
     (async () => {
       setLoading(true)
-      await store.GamingHistoryStore.getHandHistoryDetail(API_GAME_TYPES[TOURNEY_TYPE[sessionData.tourTypeId]] || sessionData.gameName, handId)
+      await store.GamingHistoryStore.getHandHistoryDetail(API_GAME_NAME_TYPES[sessionData.gameName] || sessionData.gameName, handId)
       setLoading(false)
     })()
   }, [handId])
