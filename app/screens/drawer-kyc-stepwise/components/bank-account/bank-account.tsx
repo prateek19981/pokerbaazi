@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomButton, CustomImage, CustomText } from '@components'
-import { images, TRACK_EVENTS, validate, getAppInstanceId, Device, trackEventCleverTap } from '@utils'
+import { images, trackCustomEventFirebase, TRACK_EVENTS, validate, getAppInstanceId, Device } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import {
@@ -52,11 +52,6 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       }
     }
   }, [isEditable])
-  useEffect(() => {
-    trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore, {
-      status: documentStatus
-    })
-  })
   const hasValidValues = () => {
     let isValid = true
     const errors = validate(
@@ -91,6 +86,11 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
 
   const onSuccess = () => {
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
     openDialog(
       'Update Bank Success',
       'All your pending withdrawal requests will be credited to your previous bank account unless reverted',
@@ -118,7 +118,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       app_type: Device.appType
     }
     setIsLoading(true)
-    trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
       {
         clicked_item_text: buttonText
       }
@@ -158,7 +158,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
 
     setIsLoading(true)
-    trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
       {
         clicked_item_text: buttonText
       }
