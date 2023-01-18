@@ -636,7 +636,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
           blocks.dealCards?.current?.reset(shouldAnimateOnReset),
           blocks.userChips?.current?.reset(shouldAnimateOnReset),
-          // blocks.bankChips?.current?.reset(shouldAnimateOnReset),
+          blocks.bankChips?.current?.reset(shouldAnimateOnReset),
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex()?.reset(shouldAnimateOnReset),
           blocks.handStrength?.current?.reset(shouldAnimateOnReset),
