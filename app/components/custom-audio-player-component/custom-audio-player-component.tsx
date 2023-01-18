@@ -48,7 +48,7 @@ export const CustomAudioPlayerComponent = observer(
       audioAdapter = audioManager?.play(onEnd)
       store.CustomAudioPlayerStore.setPlaying(true)
       store.CustomAudioPlayerStore.setTitle(audioManager.getTitle())
-      store.CustomAudioPlayerStore.setTotalDuration(Math.round(audioManager.getTotalDuration()))
+      store.CustomAudioPlayerStore.setTotalDuration(Math.floor(audioManager.getTotalDuration()))
     }
 
     const pauseAudio = async () => {

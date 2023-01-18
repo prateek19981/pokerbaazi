@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -158,6 +158,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     setShowUpdatePrompt(!showUpdatePrompt)
   }
 
+  const handleDeviceLanguage = () => {
+    const { setTutorialInHindi } = store.AppStateStore
+    const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
+    if (deviceLanguage === 'hi_US' || deviceLanguage === 'hi-US') {
+      setTutorialInHindi(true)
+    } else {
+      setTutorialInHindi(false)
+    }
+  }
+
   useEffect(() => {
 
     const onBackPress = () => {
@@ -238,6 +248,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
+        handleDeviceLanguage()
         if (!store.AppStateStore.isTutorialClosed && !store.PokerTables.openTables.length && store?.AppStateStore?.appSessionCount < 3) {
           store.AppStateStore.setStartTutorialVisible(true)
         }

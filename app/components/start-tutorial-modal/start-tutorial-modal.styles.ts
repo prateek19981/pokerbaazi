@@ -126,6 +126,13 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.bold,
     color: colors.palette.white,
-    marginRight: 8
-  }
+    marginRight: 8,
+    // marginLeft to removed when extra padding in lottie is removed
+    marginLeft: -18
+  },
+
+  ArrowLottie: {
+    width: 80,
+    height: 80,
+  },
 })

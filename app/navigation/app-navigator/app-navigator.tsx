@@ -17,7 +17,6 @@ import {
   AppBlockModal,
   BannerModal,
   BonusModal,
-  CongratulationsModal,
   CustomImage,
   CustomLottieView,
   CustomText,
@@ -313,7 +312,10 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+        <LobbyStack.Screen name='WelcomeUser' component={Screens.WelcomeUser} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='LoadingExperience' component={Screens.LoadingExperience} options={styles.fadeScreenConfig}/>
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyTabsNavigator} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesJoinTableModal' component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
@@ -321,7 +323,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierTdsCertificatePreviewModal' component={Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesShareTableModal' component={Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeSitAndGo' component={Screens.HomeSitAndGo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
@@ -411,7 +412,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <UsernameUpdateConfirmationModal/>
       <HeadToPracticeTableModal />
       <StartTutorialModal />
-      <CongratulationsModal />
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
@@ -455,9 +455,9 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-        <LobbyFreeStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='TourneySatelliteListing' component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig}/>
@@ -482,7 +482,6 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <UsernameUpdateModal />
       <HeadToPracticeTableModal />
       <StartTutorialModal />
-      <CongratulationsModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />

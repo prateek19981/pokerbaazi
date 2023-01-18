@@ -1,0 +1,87 @@
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../../poker-table-view-new/poker-table-view-new.config'
+
+export const styles = StyleSheet.create({
+  Modal: {
+    position: 'absolute',
+    top: 0,
+    alignItems: 'center',
+    backgroundColor: colors.palette.black55,
+    zIndex: Z_INDEX_MODALS.COMMON_MODAL,
+  } as ViewStyle,
+
+  ModalContainer: {
+    justifyContent: 'center',
+  },
+
+  Container: {
+    width: Device.screenWidth - 50,
+    backgroundColor: colors.palette.blueA3F,
+    padding: 18,
+    alignItems: 'center',
+    borderRadius: 12
+  },
+
+  CloseButtonContainer: {
+    padding: 3,
+    paddingRight: 0,
+    alignSelf: 'flex-end',
+  },
+
+  CloseButton: {
+    height: 15,
+    width: 15,
+    alignSelf: 'flex-end',
+  } as ImageStyle,
+
+  Title: {
+    color: colors.palette.white,
+    fontSize: 16,
+    fontFamily: fonts.medium,
+  },
+
+  Image: {
+    paddingTop: 10,
+    paddingBottom: 10,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    backgroundColor: colors.palette.blue131,
+    alignItems: 'center',
+    marginVertical: 20,
+    borderRadius: 5,
+    width: '100%'
+  },
+
+  ButtonContainer: {
+    paddingVertical: 12,
+    borderRadius: 8,
+    width: '100%',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blue18B,
+    marginBottom: 10
+  },
+
+  PracticePokerImage: {
+    width: '100%',
+    height: Device.screenWidth / 1.5,
+  },
+
+  AnotherRound: {
+    color: colors.palette.grayF9,
+    fontSize: 15,
+    fontFamily: fonts.medium,
+  },
+
+  CustomButton: {
+    width: '100%',
+    marginVertical: 10
+  },
+
+  GreenButton: {
+    backgroundColor: colors.palette.green536,
+    marginTop: 10,
+    marginBottom: 20
+  }
+})
