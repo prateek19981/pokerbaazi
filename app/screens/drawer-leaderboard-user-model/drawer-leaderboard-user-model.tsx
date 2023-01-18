@@ -3,9 +3,9 @@ import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView, Header, IconAvatar, CustomTouchableOpacity, CustomText } from '@components'
+import { CustomImage, CardView, Header, IconAvatar, CustomTouchableOpacity, CustomText, Icon } from '@components'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images } from '@utils'
 
 import TotalPoints from './assets/points-icon.svg'

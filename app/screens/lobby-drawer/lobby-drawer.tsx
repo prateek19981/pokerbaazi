@@ -4,9 +4,9 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
 import { config } from '@config'
 

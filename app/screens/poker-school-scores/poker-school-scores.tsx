@@ -2,32 +2,16 @@ import React, { useEffect, useRef, useState } from 'react'
 import { View, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
+import { useIsFocused } from '@react-navigation/native'
 
-import {
-  Button,
-  LoadProgress,
-  ScreenHeader,
-  PokerSchoolBottomListModal,
-  PokerSchoolBottomTile,
-  CustomSafeAreaView,
-  CustomText,
-  // PokerSchoolBadgeEarnedModal,
-  // PokerSchoolEarnedBadgeCard,
-} from '@components'
-import {
-  CustomSvg,
-  ScrollView,
-  Device,
-  TRACK_EVENTS,
-  trackPokerSchoolEvent,
-} from '@utils'
-import { colors, Icon } from '@theme'
+import { Button, LoadProgress, ScreenHeader, PokerSchoolBottomListModal, PokerSchoolBottomTile, CustomSafeAreaView, CustomText, Icon, /* PokerSchoolBadgeEarnedModal, PokerSchoolEarnedBadgeCard, */ } from '@components'
+import { CustomSvg, ScrollView, Device, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
+import { colors } from '@theme'
 import { AnswerType, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-scores.styles'
-import { useIsFocused } from '@react-navigation/native'
 
 interface PokerSchoolScoresProps {
   route: {

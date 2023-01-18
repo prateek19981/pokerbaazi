@@ -3,9 +3,9 @@ import { Animated, Easing, FlatList, InteractionManager, Keyboard, ScrollView, V
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomButton, CustomImage, CustomText, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomButton, CustomImage, CustomText, CustomTouchableOpacity, Icon, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, TRACK_EVENTS, transformDateTime } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'

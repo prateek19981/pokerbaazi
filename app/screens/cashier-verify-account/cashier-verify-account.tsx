@@ -3,8 +3,8 @@ import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button, CustomTouchableOpacity, CustomText } from '@components'
-import { colors, Icon } from '@theme'
+import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button, CustomTouchableOpacity, CustomText, Icon } from '@components'
+import { colors } from '@theme'
 import { trackCustomEventFirebase, TRACK_EVENTS, validate, Device } from '@utils'
 import { useStores } from '@models'
 

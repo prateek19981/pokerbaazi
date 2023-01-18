@@ -2,25 +2,11 @@ import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'rea
 import { ScrollView, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  Button,
-  CardView,
-  CustomImage,
-  CustomSafeAreaView,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  IconAvatar,
-  LoadProgress,
-  OtpView,
-  ScreenHeader,
-  HowToPlayTile,
-  CustomText,
-  CustomTextInput,
-} from '@components'
+import { Button, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, LoadProgress, OtpView, ScreenHeader, HowToPlayTile, CustomText, CustomTextInput, Icon, } from '@components'
 import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { colors, Icon, useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { translate } from '@translate'
 import { DIALOG_STATE } from '@constants'

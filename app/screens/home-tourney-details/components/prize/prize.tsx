@@ -3,9 +3,9 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFlashList, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Tooltip } from '@components'
+import { CustomFlashList, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Icon, Tooltip } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, fixedToDecimal, images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { TourneyType } from '@constants'
 
@@ -68,7 +68,6 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const currentUser = prizeList?.find(item => item.userId === store.AuthStore.userId)
 
   const onItemPress = useRef((userId, userName) => {
-    console.log({ userId, userName })
     navigation.navigate('DrawerMyCareer', { userId, userName })
   }).current
 

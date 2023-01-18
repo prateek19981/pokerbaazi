@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CardView, CustomText, CustomTouchableOpacity, FilterButtons, GenericErrorLottie, Icon, LoadProgress } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { translate } from '@translate'
@@ -11,36 +11,70 @@ import { TRANSACTION_FILTERS, TRANSACTION_ITEM_HEIGHT, TRANSACTION_LIMIT, TRANS_
 
 import InviteBanner from '../invite-banner/invite-banner'
 import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-friend-navigator'
-import FilterButtons from '../components/filter-buttons/filter-buttons'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 
 import { TransactionsProps } from './transaction-raf.props'
 import { makeStyles } from './transaction-raf.styles'
 
-const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
+const TabView = observer((props:any) => {
+
   const store = useStores()
   const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { referralTransaction, transactionSelectedFilter } = store.ReferralStore
+
+  const { activeTab, setActiveTab, setPageNum } = props
+
+  const onPressFilterButtons = useRef((filter) => {
+    setPageNum(TRANS_INITIAL_PAGE_NUM)
+    if (filter?.selected) {
+      store.ReferralStore.updateTransactionSelectedFilter(filter)
+      store.ReferralStore.fetchReferralTransaction(filter?.name, TRANS_INITIAL_PAGE_NUM)
+    } else {
+      store.ReferralStore.updateTransactionSelectedFilter({})
+      store.ReferralStore.fetchReferralTransaction('', TRANS_INITIAL_PAGE_NUM)
+    }
+  }).current
+
+  const filters = useMemo(() => {
+    return TRANSACTION_FILTERS.map((filter) => ({
+      ...filter,
+      selected: filter.name === transactionSelectedFilter.name,
+    }))
+  }, [transactionSelectedFilter])
+
+  return (
+    <View>
+      <ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />
+      {
+        referralTransaction.length ? (
+          <View style={styles.FilterContainer}>
+            <FilterButtons filters={filters} onFilterPress={onPressFilterButtons} />
+          </View>
+        ) : null
+      }
+    </View>
+  )
+})
+
+const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
+
+  const store = useStores()
+  const { colors, isDark } = useTheme()
+
   const styles = makeStyles(colors, isDark)
   const [isLoading, setIsLoading] = useState(true)
   const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(TRANS_INITIAL_PAGE_NUM)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
-  const {
-    fetchReferralTransaction,
-    referralTransaction,
-    totalRecords,
-    transactionSelectedFilter,
-    updateTransactionSelectedFilter,
-  } = store.ReferralStore
-  const headerComponentData = [
-    { section: 'topBanner' },
-    { section: 'tabs' },
-    { section: 'loader' },
-    { section: 'emptyList' },
-  ]
+
+  const { referralCode, referralTransaction, totalRecords, transactionSelectedFilter } = store.ReferralStore
+
+  const headerComponentData = [{ section: 'topBanner' }, { section: 'tabs' }, { section: 'loader' }, { section: 'emptyList' }]
   const data = [...headerComponentData, ...referralTransaction]
-  const { referralCode } = store.ReferralStore
-  const { onPressCommissionIcon, onPressRCBIcon, tabChange, activeTab, setActiveTab } = props
+
+  const { onPressCommissionIcon, onPressRCBIcon, tabChange, activeTab } = props
 
   /**
    * Will show error for given key thrown by API call
@@ -54,47 +88,29 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
 
   useEffect(() => {
     if (activeTab === 'Transactions') {
-      setPageToInitialNum()
-      ;(async () => {
+      (async () => {
+        setPageToInitialNum()
         setIsLoading(true)
-        await fetchReferralTransaction(
-          translate(`inviteAndEarn.transactions.screenId`),
-          transactionSelectedFilter?.key,
-          TRANS_INITIAL_PAGE_NUM,
-        )
+        await store.ReferralStore.fetchReferralTransaction(transactionSelectedFilter?.name, TRANS_INITIAL_PAGE_NUM,)
         setIsLoading(false)
       })()
     }
   }, [activeTab])
 
-  useEffect(() => {
-    if (isLoading) return
-    if (pageRefresh) {
+  const onRefresh = useCallback(async () => {
+    if (!isLoading) {
+      setPageRefresh(true)
       setPageToInitialNum()
-      updateTransactionSelectedFilter({})
-      ;(async () => {
-        await fetchReferralTransaction(
-          translate(`inviteAndEarn.transactions.screenId`),
-          transactionSelectedFilter?.key,
-          TRANS_INITIAL_PAGE_NUM,
-        )
-        setPageRefresh(false)
-      })()
+      store.ReferralStore.updateTransactionSelectedFilter({})
+      await store.ReferralStore.fetchReferralTransaction(transactionSelectedFilter?.name, TRANS_INITIAL_PAGE_NUM)
     }
-  }, [pageRefresh])
-
-  const onRefresh = useCallback(() => {
-    setPageRefresh(true)
+    setPageRefresh(false)
   }, [])
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || totalRecords < TRANSACTION_LIMIT * (pageNum + 1)) return
     setIsRefreshingFromBottom(true)
-    await fetchReferralTransaction(
-      translate(`inviteAndEarn.transactions.screenId`),
-      transactionSelectedFilter?.key,
-      pageNum + 1,
-    )
+    await store.ReferralStore.fetchReferralTransaction(transactionSelectedFilter?.name, pageNum + 1)
     setIsRefreshingFromBottom(false)
     setPageNum(pageNum + 1)
   }
@@ -165,39 +181,13 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
       </View>
     ) : null
 
-  const handleFilterSelect = (checked, index) => {
-    setPageNum(TRANS_INITIAL_PAGE_NUM)
-    if (!checked) {
-      const filter = TRANSACTION_FILTERS[index]
-      updateTransactionSelectedFilter(filter)
-      fetchReferralTransaction(translate(`inviteAndEarn.transactions.screenId`), filter?.key, TRANS_INITIAL_PAGE_NUM)
-    } else {
-      updateTransactionSelectedFilter({})
-      fetchReferralTransaction(translate(`inviteAndEarn.transactions.screenId`), '', TRANS_INITIAL_PAGE_NUM)
-    }
-  }
-
-  const getFilters = () => {
-    return TRANSACTION_FILTERS.map((filter) => filter.label)
-  }
-
   const renderItem = ({ item }) => {
     if (item.section === 'topBanner') {
       return <InviteBanner />
     } else if (item.section === 'tabs') {
-      return <View><ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />{referralTransaction.length ? (
-        <View style={styles.FilterContainer}>
-          <FilterButtons
-            filters={getFilters()}
-            onPress={handleFilterSelect}
-            filterApplied={transactionSelectedFilter}
-          />
-        </View>
-      ) : null}</View>
+      return <TabView {...item} {...props} setPageNum={setPageNum}/>
     } else if (item.section === 'loader') {
-      return isLoading && !pageRefresh ? (
-        <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
-      ) : null
+      return isLoading && !pageRefresh ? (<LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>) : null
     } else if (item.section === 'emptyList') {
       return <EmptyListComponent />
     } else {

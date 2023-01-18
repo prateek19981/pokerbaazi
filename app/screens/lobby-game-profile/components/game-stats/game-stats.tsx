@@ -1,27 +1,15 @@
 import React, { useMemo, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
-
-import {
-  CardView,
-  CareerProgressBar,
-  CircleProgress,
-  CircleProgressLabelValue,
-  CustomImage, CustomText,
-  CustomTouchableOpacity,
-  Filter,
-  IconCard,
-  LoadProgress,
-  UserHandStats,
-} from '@components'
-import { colors, Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
+import { CardView, CareerProgressBar, CircleProgress, CircleProgressLabelValue, CustomImage, CustomText, CustomTouchableOpacity, Filter, IconCard, LoadProgress, UserHandStats, Icon } from '@components'
+import { colors, useTheme } from '@theme'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, GameVariantColorPresets, GameVariants } from '@constants'
 
 import { makeStyles } from './game-stats.styles'
 import { GameStatsProps } from './game-stats.props'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 
 const filters = [
   // { name: 'All', id: 0 },

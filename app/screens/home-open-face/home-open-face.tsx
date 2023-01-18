@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomText, CustomTouchableOpacity, LoadProgress } from '@components'
-import { colors, Icon } from '@theme'
+import { CardView, CustomText, CustomTouchableOpacity, Icon, LoadProgress } from '@components'
+import { colors } from '@theme'
 import { Logger } from '@services'
 
 import { LobbyOfcList } from './components'

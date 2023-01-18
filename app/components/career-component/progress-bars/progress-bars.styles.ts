@@ -15,6 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   ProgressContainer: {
     height: 6,
+    width: 0,
     backgroundColor: colors.palette.orangeFF9,
     top: -1,
     bottom: 0,

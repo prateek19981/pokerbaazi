@@ -207,5 +207,12 @@
 	<string>$(SHIELD_SITE_ID)</string>
 	<key>supportsAlternateIcons</key>
 	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>FiraSans-Bold.ttf</string>
+		<string>FiraSans-Medium.ttf</string>
+		<string>FiraSans-Regular.ttf</string>
+		<string>FiraSans-SemiBold.ttf</string>
+	</array>
 </dict>
 </plist>

@@ -2,9 +2,9 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFastImage, CustomTouchableOpacity } from '@components'
+import { CustomFastImage, CustomTouchableOpacity, Icon } from '@components'
 import { getAudioManager, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './poker-shuffled-overlay.styles'

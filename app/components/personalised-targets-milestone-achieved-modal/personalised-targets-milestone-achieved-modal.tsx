@@ -3,22 +3,14 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CustomImage,
-  CustomImageBackground,
-  CustomLottieView,
-  CustomText,
-  CustomTouchableOpacity,
-  PersonalisedTargetsPrizeItem,
-  SwipeModal,
-} from '@components'
+import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, Icon, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { styles } from './personalised-targets-milestone-achieved-modal.styles'
 import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
+import { styles } from './personalised-targets-milestone-achieved-modal.styles'
 
 export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
 

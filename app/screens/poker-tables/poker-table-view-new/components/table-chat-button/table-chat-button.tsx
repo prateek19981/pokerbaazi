@@ -1,8 +1,8 @@
 import React, { useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomTouchableOpacity, Icon } from '@components'
+import { colors } from '@theme'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 

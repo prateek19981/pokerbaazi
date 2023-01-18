@@ -1,9 +1,8 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText } from '@components'
+import { CustomImage, CustomText, Icon } from '@components'
 import { useStores } from '@models'
-import { Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import Preset from './tourney-header.presets'

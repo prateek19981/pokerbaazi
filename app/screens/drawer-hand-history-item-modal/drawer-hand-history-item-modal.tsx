@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, OverlapCardHolder, ScreenHeader } from '@components'
+import { CustomText, Icon, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { API_GAME_NAME_TYPES } from '@constants'
 

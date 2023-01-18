@@ -3,22 +3,12 @@ import { Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './store-reward-address-detail-screen.styles'
-import { colors, Icon } from '@theme'
-import {
-  BetterInput,
-  Button,
-  CardView,
-  CheckBox,
-  CustomKeyboardAvoidingView,
-  CustomPicker,
-  CustomText,
-  CustomTouchableOpacity,
-  PickerText,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, Button, CardView, CheckBox, CustomKeyboardAvoidingView, CustomPicker, CustomText, CustomTouchableOpacity, PickerText, ScreenHeader, Icon } from '@components'
 import { Device, ScrollView, validate } from '@utils'
 import { useStores } from '@models'
+import { colors } from '@theme'
+
+import { styles } from './store-reward-address-detail-screen.styles'
 
 interface StoreRewardAddressDetailScreenProps {
   route?: {

@@ -2,10 +2,10 @@ import React, { useCallback, useRef } from 'react'
 import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomGradient, CustomImage, CustomText, GenericErrorLottie } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, GenericErrorLottie, Icon } from '@components'
 import { checkDateInBetween, checkIsAfter, convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getDateDifference, getDateFromTime, getDateInUTC, getFormattedDate, images, TIME_HANDS } from '@utils'
 import { translate } from '@translate'
-import { colors, Icon, useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { LeaderboardGameType } from '@constants'
 

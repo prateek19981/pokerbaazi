@@ -2,10 +2,10 @@ import React, { useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { addCommasToNumber, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { PersonalisedTargetSummaryOverallStats } from './personalised-target-summary-overall-stats'
 

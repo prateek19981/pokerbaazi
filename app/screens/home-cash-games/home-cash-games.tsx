@@ -2,29 +2,20 @@ import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { parseBool } from '@baazi-games/js-common-utils'
 
-import {
-  CashGameList,
-  CustomImageBackground,
-  CustomText,
-  CustomTouchableOpacity,
-  FilterButtonsNew,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
+import { CashGameList, CustomImageBackground, CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, Icon } from '@components'
 import { translate } from '@translate'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+
 import { LobbyBuyinModal, AOFModalBuyIn } from './components'
-import { makeStyles } from './home-cash-games.styles'
-import { parseBool } from '@baazi-games/js-common-utils'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
+
+import { makeStyles } from './home-cash-games.styles'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {

@@ -95,7 +95,7 @@ export const ReferralModel = types
       }
     })
 
-    const fetchReferralTransaction = flow(function*(screenId: string, tranxPeriod?: string, pageNum?: number) {
+    const fetchReferralTransaction = flow(function*(tranxPeriod?: string, pageNum?: number) {
       const params = [
         { key: 'txn_period', value: tranxPeriod },
         { key: 'limit', value: TRANSACTION_LIMIT },
@@ -135,7 +135,7 @@ export const ReferralModel = types
       }
     }
 
-    const fetchReferralList = flow(function*(screenId: string, filterCriteria?: string, pageNum?: number) {
+    const fetchReferralList = flow(function*(filterCriteria?: string, pageNum?: number) {
       try {
         const params = []
         if (filterCriteria) {

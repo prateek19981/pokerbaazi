@@ -2,17 +2,17 @@ import React, { ForwardedRef, forwardRef, Fragment, memo, useEffect, useImperati
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, IconAvatar, SwipeModalNonAnimated } from '@components'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, IconAvatar, Icon, SwipeModalNonAnimated } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, FlatList, formatDate, getAvatarIcon, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/allin-or-fold-circular-stats'
 import { EmojiPreset } from './poker-modal-player-details.presets'
 
-import { NO_OF_EMOJIS_PER_ROW, PROGRESS_WIDTH, styles } from './poker-modal-player-details.styles'
 import { POPUP_WIDTH } from '../constants'
+import { NO_OF_EMOJIS_PER_ROW, PROGRESS_WIDTH, styles } from './poker-modal-player-details.styles'
 
 interface PlayerInfoProps {
   hideModal: any

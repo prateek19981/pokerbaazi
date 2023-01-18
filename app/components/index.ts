@@ -111,6 +111,7 @@ export * from './shorts'
 export * from './poker-shuffled-modal'
 export * from './app-logo'
 export * from './floating-video'
+export * from './icon'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

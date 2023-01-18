@@ -1,9 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomText } from '@components'
+import { CardView, CustomImage, CustomText, Icon } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { GameVariantColorPresets, GameVariants } from '@constants'
 

@@ -1,17 +1,18 @@
 import React, { FunctionComponent, memo, useRef } from 'react'
 import { View } from 'react-native'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
+import { Device } from '@utils'
+import { DIALOG_STATE } from '@constants'
+import { useStores } from '@models'
 
 import { AnimationType, CustomPressable, CustomText } from '../../custom-native-components'
+import { Icon } from '../../icon'
 import { LangToggle } from '../../lang-toggle'
 
 import SectionRedirection from '../../common-assets/section-redirection.svg'
 
 import { makeStyles } from './home-screen-section-header.styles'
-import { Device } from '@utils'
-import { DIALOG_STATE } from '@constants'
-import { useStores } from '@models'
 
 export interface HomeScreenSectionHeaderProps {
   section: any

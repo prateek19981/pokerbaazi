@@ -3,10 +3,10 @@ import { Alert, BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, ScreenBlocker, StatusBar } from '@components'
+import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar } from '@components'
 import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 

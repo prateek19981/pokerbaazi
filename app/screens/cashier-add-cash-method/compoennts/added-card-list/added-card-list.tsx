@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, ScrollableItem } from '@components'
+import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, ScrollableItem } from '@components'
 import { getCardType, images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
 

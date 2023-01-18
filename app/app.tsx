@@ -7,7 +7,7 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
-import { initFonts, initIcons, initTheme } from '@theme'
+import { initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -117,9 +117,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initSounds()
     getCommonParams(true)
     initTheme()
-
-    initFonts()
-    initIcons()
 
     // Initialize firebase app
     await store.AuthStore.init()

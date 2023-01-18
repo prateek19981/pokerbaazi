@@ -1,9 +1,10 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { PokerSchoolHomeCourseCardProps } from './poker-school-home-course-card.props'
 import { styles } from './poker-school-home-course-card.style'

@@ -3,20 +3,11 @@ import { InteractionManager, View } from 'react-native'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  GenericErrorLottie,
-  IconHeader,
-  ScreenHeader,
-  Tooltip,
-  TinyCarousel,
-  HeaderAddCashButton,
-  CustomTouchableOpacity,
-  CustomText,
-} from '@components'
+import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel, HeaderAddCashButton, CustomTouchableOpacity, CustomText, Icon } from '@components'
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 

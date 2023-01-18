@@ -1,9 +1,9 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { InteractionManager, Keyboard, Platform, ScrollView, View } from 'react-native'
+import { InteractionManager, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, CustomKeyboardAvoidingView, CustomText, LoadProgress } from '@components'
-import { colors, Icon } from '@theme'
+import { BetterInput, Button, CardView, CustomKeyboardAvoidingView, CustomText, Icon, LoadProgress } from '@components'
+import { colors } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
 

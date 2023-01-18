@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react'
 import Accordion from 'react-native-collapsible/Accordion'
 import { View } from 'react-native'
-import { CustomPressable, CustomText } from '@components'
-import { Icon, palette, useTheme } from '@theme'
+import { CustomPressable, CustomText, Icon } from '@components'
+import { palette, useTheme } from '@theme'
 import { makeStyles } from './home-faq.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -13,7 +13,7 @@ interface HomeFAQProps {
 
 }
 
-export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer((props) => {
+export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)

@@ -1,8 +1,8 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomText, CustomTouchableOpacity, Icon, SwipeModal } from '@components'
+import { colors } from '@theme'
 
 import { styles } from './how-it-works-modal.styles'
 
@@ -21,7 +21,7 @@ export const HowItWorksModal: React.FunctionComponent<HowItWorksModalProps> = (p
 
   return (
     <SwipeModal
-      tag={'RAFHowItWorksodal'}
+      tag={'RAFHowItWorksModal'}
       isVisible={visible}
       showHeader={false}
       contentContainerStyle={styles.SwipeContentStyle}

@@ -3,27 +3,19 @@ import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, IconHeader, LinearGradientProgress, Nudge, Tooltip } from '@components'
-import {
-  convertNumberToCommasKLC,
-  DATE_FORMAT,
-  Device,
-  getDateDiffInMilliseconds,
-  getMillis,
-  getSplitDateTime,
-  getTimeInHMS,
-  images,
-} from '@utils'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, IconHeader, Icon, LinearGradientProgress, Nudge, Tooltip } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, getDateDiffInMilliseconds, getMillis, getSplitDateTime, getTimeInHMS, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { colors, Icon, useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { TourneyType } from '@constants'
 
-import { makeStyles } from './details.styles'
 import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
 import PrizeIcon from '../../../../components/common-assets/tournament-prize-icon.svg'
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { Loader } from '../loader/loader'
+
+import { makeStyles } from './details.styles'
 
 export interface DetailsScreenProps {
   tourney: TourneyType

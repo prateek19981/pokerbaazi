@@ -3,9 +3,10 @@ import { Animated, Easing, View } from 'react-native'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { CustomAnimatedText, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 import { Input } from '../rn-elements/rn-elements'
 
 import { BetterInputProps } from './better-input.props'

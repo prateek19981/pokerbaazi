@@ -3,10 +3,10 @@ import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTextInput, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { styles } from './cashier-upi-list.styles'
 

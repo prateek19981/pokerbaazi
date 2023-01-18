@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CustomText, CustomTouchableOpacity, RNDateTimePickerModal } from '@components'
+import { CustomText, CustomTouchableOpacity, Icon, RNDateTimePickerModal } from '@components'
 import { DATE_FORMAT, Device, formatDate } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './filters.styles'

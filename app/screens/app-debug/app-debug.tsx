@@ -1,22 +1,14 @@
 import { Alert, ScrollView, View } from "react-native"
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
-import {
-  ClevertapNativeDisplay,
-  CustomImage,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  Switch,
-} from '@components'
+import { ClevertapNativeDisplay, CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Switch, Icon } from '@components'
 import { useStores } from '@models'
 import { codePush, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
-import { Icon, useTheme } from '@theme'
-import { LOBBY_ID, SnackbarStatus } from '@constants'
+import { useTheme } from '@theme'
+import { SnackbarStatus } from '@constants'
 import { config } from '@config'
 import { translate } from '@translate'
 

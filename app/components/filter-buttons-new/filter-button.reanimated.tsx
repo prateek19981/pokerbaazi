@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
 
-import { AnimationType, CustomPressable, CustomReanimatedText, CustomText } from '@components'
-import { Icon, useTheme } from '@theme'
+import { AnimationType, CustomPressable, CustomReanimatedText, CustomText, Icon } from '@components'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'

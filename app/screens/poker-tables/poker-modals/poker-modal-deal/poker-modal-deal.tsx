@@ -1,24 +1,16 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import {
-  CheckboxButtonGlow,
-  CircularProgress,
-  CustomImage,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  SwipeModalNonAnimated,
-} from '@components'
-import { colors, Icon } from '@theme'
+import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModalNonAnimated, Icon } from '@components'
+import { colors } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 
-import { PokerModalDealProps } from './poker-modal-deal.props'
-import { styles } from './poker-modal-deal.style'
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming } from '../../poker-table-view-new/blocks'
+
+import { PokerModalDealProps } from './poker-modal-deal.props'
+import { styles } from './poker-modal-deal.style'
 
 const tableHeader = ['Rank', 'Player', 'Stack', 'Payout', 'ICM', 'Deal']
 const maximumPlayer = 8

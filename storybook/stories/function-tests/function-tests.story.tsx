@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { View } from 'react-native'
 
-import { CheckBox, CustomButton, CustomText, Input } from '@components'
+import { CheckBox, CustomButton, CustomText, Input, Icon } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { Story, UseCase } from '../../views'
 

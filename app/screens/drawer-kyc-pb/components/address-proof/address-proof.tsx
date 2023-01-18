@@ -2,18 +2,8 @@ import React, { useEffect, useReducer, useState } from 'react'
 import { Image, InteractionManager, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  Button,
-  CardView,
-  CustomImagePicker,
-  CustomKeyboardAvoidingView,
-  CustomPicker,
-  CustomText,
-  LoadProgress,
-  PickerText,
-} from '@components'
-import { colors, Icon } from '@theme'
+import { BetterInput, Button, CardView, CustomImagePicker, CustomKeyboardAvoidingView, CustomPicker, CustomText, LoadProgress, PickerText, Icon } from '@components'
+import { colors } from '@theme'
 import { Device, validate } from '@utils'
 import { useStores } from '@models'
 import { SnackbarStatus } from '@constants'

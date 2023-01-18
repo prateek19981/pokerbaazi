@@ -1,17 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { ButtonType, CustomImage, CustomPressable, CustomText, SwipeModal } from '@components'
-import {
-  convertNumberToCommasKLC,
-  images,
-  TRACK_EVENTS,
-  trackCustomBranchEvent,
-  trackCustomEventFirebase,
-  trackEventCleverTap,
-} from '@utils'
+import { ButtonType, CustomImage, CustomPressable, CustomText, Icon, SwipeModal } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap, } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { GameVariants, LOBBY_TYPE, TourneyType } from '@constants'
 

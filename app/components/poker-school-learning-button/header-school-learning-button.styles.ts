@@ -45,6 +45,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 36,
   } as ViewStyle,
 
+  BadgeIcon: {
+    backgroundColor: colors.transparent
+  } as ViewStyle,
+
+  BadgeIconFaded: {
+    backgroundColor: colors.transparent,
+    opacity: 0.5
+  } as ViewStyle,
+
   IconText: {
     textAlign: 'center',
     color: colors.palette.greyFC,

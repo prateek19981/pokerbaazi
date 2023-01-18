@@ -3,8 +3,8 @@ import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomPressable, CustomTouchableOpacity } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CustomImage, CustomPressable, CustomTouchableOpacity, Icon } from '@components'
+import { useTheme } from '@theme'
 import { deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
 
@@ -28,7 +28,7 @@ const CustomBlurView = Device.isIOS ? BlurView : View
 //   { routeName: 'Private Tables', navigateTo: 'HomePrivateGames', params: { } },
 // ]
 
-export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
+export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(() => {
   const navigation: any = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()

@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, PieChart, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon, GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { FlatList, getPercent, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
