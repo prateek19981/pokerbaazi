@@ -187,6 +187,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
+      StatusBar.setHidden(false, 'fade')
       StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
     }
   }, [isDark, isFocused])

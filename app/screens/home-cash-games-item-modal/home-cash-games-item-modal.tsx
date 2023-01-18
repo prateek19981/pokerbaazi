@@ -242,9 +242,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           extraData={item}
           getItemLayout={getItemLayout}
           ListEmptyComponent={ListEmptyComponent}
-          initialNumToRender={10}
-          windowSize={2}
-          maxToRenderPerBatch={10}
         />
       )
     }
