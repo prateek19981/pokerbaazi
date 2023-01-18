@@ -57,13 +57,7 @@ export const coreEnv = {
     stagingConfigFileName: 'app-static-config.json',
     timeout: 15000,
   },
-  APP_REMOTE_ASSETS_CONFIG: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-assets-config.json',
-    stagingConfigFileName: 'app-assets-config.json',
-    timeout: 5000,
-    assetsTimestampStorageKey: 'ASSETS_UPDATED_TIMESTAMP',
-  },
+
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     maxTimesBannerShouldShow: 3,
