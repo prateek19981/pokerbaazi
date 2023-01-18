@@ -130,7 +130,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       <ScrollToTopButton
         ref={scrollButtonRef}
         onPress={onScrollPress}
-        useBlurViewForIOS={true}
         containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
       />
     </>
