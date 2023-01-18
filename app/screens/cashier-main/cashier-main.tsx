@@ -15,5 +15,11 @@ const getCashierScreen = () => {
 
 export const CashierMain: React.FunctionComponent<CashierMainProps> = observer(() => {
   const CashierScreen = getCashierScreen()
+  const store = useStores()
+
+  if (store.isTableFocused) {
+    return null
+  }
+
   return <CashierScreen />
 })

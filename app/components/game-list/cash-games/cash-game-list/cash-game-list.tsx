@@ -108,8 +108,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           : <FlatList
               data={list}
               initialNumToRender={10}
-              windowSize={2}
-              maxToRenderPerBatch={10}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}

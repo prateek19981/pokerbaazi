@@ -190,6 +190,10 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
       : <LoadProgress visible={true} />
   }
 
+  if (store.isTableFocused) {
+    return null
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
