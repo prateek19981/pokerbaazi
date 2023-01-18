@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
-import { FlatList, NativeScrollEvent, NativeSyntheticEvent } from "react-native"
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -98,7 +98,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }, [fullHomeConfig?.homeConfig?.sections])
 
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollToIndex({ animated: true, index: 0 })
+    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
   }).current
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -115,20 +115,18 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   return (
     <>
-      <FlatList
-        data={fullHomeConfig?.homeConfig?.sections || []}
-        renderItem={renderItem}
-        scrollEventThrottle={16}
-        contentContainerStyle={styles.SectionParentContainer}
-        refreshing={isRefreshing}
-        onRefresh={onRefresh}
-        onScroll={onScrollListener}
-        ref={homeScrollRef}
+      <ScrollView
         showsVerticalScrollIndicator={false}
-        initialNumToRender={3}
-        windowSize={2}
-        maxToRenderPerBatch={3}
-      />
+        showsHorizontalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+        ref={homeScrollRef}
+        scrollEventThrottle={16}
+        onScroll={onScrollListener}
+        contentContainerStyle={styles.SectionParentContainer}
+        horizontal={false}
+      >
+        {fullHomeConfig?.homeConfig?.sections?.map((item, index) => renderItem({ item, index }))}
+      </ScrollView>
       <ScrollToTopButton
         ref={scrollButtonRef}
         onPress={onScrollPress}
