@@ -158,11 +158,11 @@ def reactNativeArchitectures() {
 }
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 53
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 56
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "2.2.574"
+  return project.hasProperty('versionName') ? versionName : "2.2.593"
 }
 
 def isNewArchitectureEnabled() {
@@ -754,7 +754,7 @@ dependencies {
   implementation 'com.shield.android:shield-fraud:1.5.+'
   //Mandatory for haptik chatbot
   implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
-  implementation 'com.truecaller.android.sdk:truecaller-sdk:2.6.0'
+  implementation 'com.truecaller.android.sdk:truecaller-sdk:2.8.0'
   // Required for animated webp support
   implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
   implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
