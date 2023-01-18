@@ -1,6 +1,13 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger } from '@utils'
+import {
+  Device,
+  getActiveRouteName,
+  TRACK_EVENTS,
+  trackScreenView,
+  Logger,
+  trackClevertapScreenViewedEvent,
+} from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
@@ -286,8 +293,10 @@ const rootNavStateActions = (self) => {
           const gameType = ''
           self.AppStateStore.setShowVideoPlayer(false, "")
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         } else {
           trackScreenView(currentRouteName)
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         }
         Device.isDebug && Logger.tron.log(currentRouteName)
       }

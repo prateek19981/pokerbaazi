@@ -34,7 +34,7 @@ const leaderboardActions = self => ({
 
   getLeaderboardTypeDetails: (gameType, selectedPromotionIndex, groupId, isFinished) => {
     const gameListData =
-      isFinished
+      (isFinished && gameType === 'cash')
         ? self.finishedLeaderboards
         : gameType === 'cash'
           ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup

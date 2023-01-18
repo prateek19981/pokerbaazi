@@ -526,15 +526,6 @@ function getExtraTimer(this: RoomHandler, params: any) {
 
 }
 
-function getExtraTimeAvailability(this: RoomHandler, params) {
-  let isExtraTimeEnabled = false
-  if (params.extraTurnTimeResponseData) {
-    isExtraTimeEnabled = params.extraTurnTimeResponseData.isExtraTimeEnabled
-  }
-  this.setRoomProperties('isExtraTimeEnabled', isExtraTimeEnabled)
-  return isExtraTimeEnabled
-}
-
 function getJoinSimilarData(this:RoomHandler) {
   const result = {
     isJoinSimilarTableAllowed: false,
@@ -592,7 +583,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const showCards = getShowCardsInfo.call(this, params)
     const extraTimeSeat = getExtraTimer.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
-    const showExtraTimer = getExtraTimeAvailability.call(this, params)
     const betChips = getBetChipsInfo.call(this, params)
     const removeChipsData = getRemoveChipsData.call(this, params)
 
@@ -746,7 +736,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show extra timer icon
-    if (userInGame && showExtraTimer && extraTime.availableExtraTime !== null) {
+    if (userInGame && extraTime.availableExtraTime !== null) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     } else {
       this.fireAnimationEvent('table-player-extra-timer-hide', extraTime)

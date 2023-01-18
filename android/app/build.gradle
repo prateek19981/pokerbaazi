@@ -158,11 +158,11 @@ def reactNativeArchitectures() {
 }
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 52
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 53
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "2.2.445"
+  return project.hasProperty('versionName') ? versionName : "2.2.574"
 }
 
 def isNewArchitectureEnabled() {
@@ -758,6 +758,7 @@ dependencies {
   // Required for animated webp support
   implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
   implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
+  implementation 'com.clevertap.android:clevertap-rendermax-sdk:1.0.1'
   // Required for PayU payment gateway
   implementation 'in.payu:payu-checkout-pro:1.8.2'
   // sign3 SDK

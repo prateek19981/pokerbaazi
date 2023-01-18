@@ -200,11 +200,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
-        // Get push notification permission for Android 13 users and track user action
-        pushNotificationPermission(store.AuthStore)
         branchUnsubscribe.current = await initBranch(navigation, store)
+
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
+        // Get permission for notifications on Android 13 or higher
+        pushNotificationPermission(store.AuthStore)
 
         if (pendingDeeplink.navigationData) {
           deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)

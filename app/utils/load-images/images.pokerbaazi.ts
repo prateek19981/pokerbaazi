@@ -31,6 +31,11 @@ export const remoteImages = {
   'image_background_tourney_10': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-10.jpg`),
   'image_background_tourney_11': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-11.jpg`),
   'image_background_tourney_12': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-12.jpg`),
+  'image_background_tourney_13': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/backgrounds/background-tourney-13.jpg`),
+  'image_background_tourney_14': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/backgrounds/background-tourney-14.jpg`),
+  'image_background_tourney_15': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/backgrounds/background-tourney-15.jpg`),
+  'image_background_tourney_16': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/backgrounds/background-tourney-16.jpg`),
+  'image_background_tourney_17': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/backgrounds/background-tourney-17.jpg`),
   'image_background_tourney_zoom': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-zoom.jpg`),
   'image_background_tourney_aof': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-aof.jpg`),
   'image_background_tutorial_0': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tutorial.jpg`),
@@ -47,6 +52,11 @@ export const remoteImages = {
   'image_desk_tourney_10': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-10.webp`),
   'image_desk_tourney_11': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-11.webp`),
   'image_desk_tourney_12': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-12.webp`),
+  'image_desk_tourney_13': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/desks/desk-tourney-13.webp`),
+  'image_desk_tourney_14': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/desks/desk-tourney-14.webp`),
+  'image_desk_tourney_15': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/desks/desk-tourney-15.webp`),
+  'image_desk_tourney_16': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/desks/desk-tourney-16.webp`),
+  'image_desk_tourney_17': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-table/desks/desk-tourney-17.webp`),
   'image_desk_tourney_zoom': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-zoom-1.webp`),
   'image_desk_tourney_aof': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-aof-1.webp`),
   'image_desk_tutorial_0': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tutorial.webp`),
@@ -62,6 +72,7 @@ export const remoteImages = {
   'image_table_thumb_4': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-4.jpg`),
   'image_table_thumb_5': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-5.jpg`),
   'image_table_thumb_6': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-6.jpg`),
+  'my_career_header_bg_image': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-profile/career-header-image.webp`),
 }
 
 export const images = {
