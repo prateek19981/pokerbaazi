@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     height: 30,
   },
 
-  downArrowLottie: {
+  DownArrowLottie: {
     marginTop: 10,
     width: 85,
     height: 85,

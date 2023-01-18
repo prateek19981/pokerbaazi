@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 
 import { CustomImage, SwipeModal, Text, CustomAudioPlayerComponent } from '@components'
 import { colors } from '@theme'
@@ -47,8 +47,8 @@ export const PokerModalNarratorText = observer(
       const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
       const audio = sound?.[languagePreferred]
 
-      await audioPlayerRef.current.resetAudio()
       if (audio) {
+        await audioPlayerRef.current.resetAudio()
         setSound(audio)
       }
 
@@ -84,6 +84,7 @@ export const PokerModalNarratorText = observer(
 
     const resetHandler = () => {
       audioPlayerRef.current.resetAudio()
+      setSound('')
     }
 
     const handleNarratorText = () => {
@@ -106,8 +107,12 @@ export const PokerModalNarratorText = observer(
       return updatedText
     }
 
+    /**
+     * mute or unmute volume
+     * @param volume : { volume lies between 0(min) to 1(max) }
+     */
     const handleMuteUnmuteAudio = (volume?: number) => {
-      audioPlayerRef.current.setAudioVolume(volume)
+      audioPlayerRef?.current?.setAudioVolume?.(volume)
     }
 
     useImperativeHandle(ref, () => ({ show, hide, updateText, resetHandler, handleMuteUnmuteAudio }))

@@ -106,6 +106,9 @@ export * from './personalised-targets-expired-targets'
 export * from './personalised-target-summary'
 export * from './video-player'
 
+export * from './welcome-user'
+export * from './loading-experience'
+
 //* ***************************************************************************************
 // POKER SCHOOL SCREENS
 //* ***************************************************************************************

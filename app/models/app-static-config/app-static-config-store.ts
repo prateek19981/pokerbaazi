@@ -48,6 +48,7 @@ import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 import { snowfallConfig } from './snowfall-config'
 import { sessionConfig } from './session-config'
+import { achievementsConfig } from './achievements-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
@@ -95,7 +96,8 @@ export const AppStaticConfigData = {
   personalisedTargetHomeConfig,
   snowfallConfig,
   sessionConfig,
-  homeFaqConfig
+  homeFaqConfig,
+  achievementsConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -184,6 +186,8 @@ const staticConfigActions = (self) => ({
         if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
         if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
+
+        if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
 
         const homeConfig = data.homeConfig
 
@@ -319,6 +323,7 @@ export const AppStaticConfigModel = types
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
     snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
     homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
+    achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
 
     blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
     blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),

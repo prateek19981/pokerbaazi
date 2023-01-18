@@ -8,7 +8,7 @@ import { styles } from './poker-modal-close-tutorial.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { LearningVideos } from './components/poker-modal-close-tutorial'
+import { LearningVideos } from './components/learning-videos'
 import { useStores } from '@models'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
@@ -25,10 +25,9 @@ export const PokerModalCloseTutorial = observer(forwardRef((props: PokerModalClo
     navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
     navigation.navigate('HomeNavigator')
 
-    if (params.openModal) {
+    if (params?.openModal) {
       return store.UserStore.setHeadToPracticeGamesModalVisible(true)
     }
-    store.UserStore.setIsCongratulationsModalVisible(true)
   }).current
 
   const show = useRef(() => {
