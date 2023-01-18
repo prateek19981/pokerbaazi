@@ -102,13 +102,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const isFlashList = applyFilters && parseBool(route?.params?.flash)
   const filterDetails = isAof ? aofFilterDetails : (isFlashList ? zoomFilterDetails : cashFilterDetails)
   const filteredList = isAof ? aofGameList : (isFlashList ? zoomGameList : cashGameList)
+  const filteredListUpdated = filteredList.filter((item) => item.coinType === 1)
 
   const gameSelected = useRef(null)
   const buyInModalRef = useRef(null)
   const aofModalRef = useRef(null)
 
-  const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
-  const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
+  const practiceGamesItem = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -324,7 +324,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
-                list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
+                list={practiceGamesItem ? [practiceGamesItem, ...filteredListUpdated] : filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
                 onLongPress={onLongPress}
