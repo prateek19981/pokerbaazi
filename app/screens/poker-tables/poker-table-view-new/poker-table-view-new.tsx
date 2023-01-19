@@ -158,6 +158,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const appStateHandler = async (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
+      // Firing dummy table-connect to clear open cards
+      table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
       table.room.initRequest()
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
       table.setInitialized(false)
