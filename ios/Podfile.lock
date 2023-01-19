@@ -625,7 +625,7 @@ PODS:
   - DoubleConversion (1.1.6)
   - EXApplication (5.0.1):
     - ExpoModulesCore
-  - EXAV (13.1.0):
+  - EXAV (13.0.2):
     - ExpoModulesCore
     - ReactCommon/turbomodule/core
   - EXConstants (14.0.2):
@@ -636,7 +636,7 @@ PODS:
     - ExpoModulesCore
   - EXFont (11.0.1):
     - ExpoModulesCore
-  - Expo (47.0.13):
+  - Expo (47.0.8):
     - ExpoModulesCore
   - ExpoAdapterFBSDKNext (11.1.0):
     - ExpoModulesCore
@@ -1915,12 +1915,12 @@ SPEC CHECKSUMS:
   CTNotificationService: 844eb0cf5a6260b76e05420dde49312b72c5ad7c
   DoubleConversion: 5189b271737e1565bdce30deb4a08d647e3f5f54
   EXApplication: 034b1c40a8e9fe1bff76a1e511ee90dff64ad834
-  EXAV: 4b92292fb107520a25956bea940a94a3bb4911ca
+  EXAV: 9a45d37772c5329294c054a041dcc39931fc5032
   EXConstants: 3c86653c422dd77e40d10cbbabb3025003977415
   EXErrorRecovery: ae43433feb0608a64dc5b1c8363b3e7769a9ea24
   EXFileSystem: 60602b6eefa6873f97172c684b7537c9760b50d6
   EXFont: 319606bfe48c33b5b5063fb0994afdc496befe80
-  Expo: b9fa98bf260992312ee3c424400819fb9beadafe
+  Expo: 36b5f625d36728adbdd1934d4d57182f319ab832
   ExpoAdapterFBSDKNext: cb13ee1823c70383d17a82e7e2385053fa917d01
   ExpoHaptics: 5a56d30a87ea213dd00b09566dc4b441a4dff97f
   ExpoKeepAwake: 69b59d0a8d2b24de9f82759c39b3821fec030318
