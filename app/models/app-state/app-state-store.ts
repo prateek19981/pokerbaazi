@@ -30,8 +30,12 @@ export const AppStateModel = types
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
-    showFloatingVideoPlayer: false,
-    floatingVideoPlayerUrl: "",
+    floatingVideoPlayerDetails: {
+      isVisible: false,
+      videoUrl: "",
+      videoWidth: 200,
+      videoHeight: 300
+    },
     achievedMilestone: null,
     isDrawerOpen: false,
     isStartTutorialVisible: false,
@@ -113,14 +117,9 @@ export const AppStateModel = types
       }
     },
 
-    setShowFloatingVideoPlayer: (value: boolean, videoUrl: string) => {
-      if (self.showFloatingVideoPlayer !== value) {
-        self.showFloatingVideoPlayer = value
-      }
-      if (self.showFloatingVideoPlayer) {
-        self.floatingVideoPlayerUrl = videoUrl
-      } else {
-        self.floatingVideoPlayerUrl = ""
+    showFloatingVideoPlayer: (isVisible, videoUrl = '', videoWidth = 200, videoHeight = 300) => {
+      self.floatingVideoPlayerDetails = {
+        isVisible, videoUrl, videoWidth, videoHeight
       }
     },
 

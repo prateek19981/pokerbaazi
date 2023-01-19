@@ -175,6 +175,7 @@ const staticConfigActions = (self) => ({
 
         if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
+        self.tutorialConfig = AppStaticConfigData.tutorialConfig
         if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
 
         if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
