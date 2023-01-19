@@ -129,7 +129,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         store.PokerTables.setJoinSimilarInProgress(true)
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
         if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef?.current) {
-          await blockerRef.current.show(200, 'Joining a table...', 'cash')
+          await blockerRef.current.show('Joining a table...')
         }
         store.PokerTables.setJoinSimilarInProgress(false)
         if (joinSimilarResponse?.errorCode) {
