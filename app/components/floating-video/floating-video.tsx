@@ -1,14 +1,15 @@
-import React, { useRef, useEffect, memo } from 'react'
+import React, { useRef, useEffect, memo, useCallback } from 'react'
 import { GestureEvent, PanGestureHandler, PanGestureHandlerEventPayload } from 'react-native-gesture-handler'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { AnimationType, CustomImage, CustomPressable, CustomVideo } from '@components'
 import { styles } from './floating-video.styles'
 import { Animated, View } from 'react-native'
-import { images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { State } from 'react-native-gesture-handler/src/State'
+import { VideoFullscreenUpdateEvent } from 'expo-av/src/Video.types'
 
 const MIN_TRANSLATE_X = 20
 const MIN_TRANSLATE_Y = 0
@@ -66,13 +67,19 @@ const FloatingVideoComponent = observer(() => {
     ],
   }).current
 
-  const onClose = useRef(() => {
+  const hidePlayer = useRef(async () => {
+    await videoRef.current?.setIsMutedAsync(true)
+    await videoRef.current?.stopAsync()
+    store.AppStateStore.showFloatingVideoPlayer(false)
+  }).current
+
+  const onClose = useRef(async () => {
     trackCustomEventFirebase(
       TRACK_EVENTS.FLOATING_VIDEO_CLOSE_CLICKED,
       store.AuthStore,
       { video_url: floatingVideoPlayerDetails.videoUrl }
     )
-    store.AppStateStore.showFloatingVideoPlayer(false)
+    hidePlayer()
   }).current
 
   const onFullScreen = useRef(() => {
@@ -84,6 +91,11 @@ const FloatingVideoComponent = observer(() => {
     videoRef.current?.presentFullscreenPlayer()
     videoRef.current?.playAsync()
   }).current
+
+  const onError = useCallback((error) => {
+    Logger.info('error', error)
+    hidePlayer()
+  }, [])
 
   if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl) {
     return null
@@ -108,6 +120,8 @@ const FloatingVideoComponent = observer(() => {
           source={{ uri: floatingVideoPlayerDetails.videoUrl }}
           isLooping={false}
           useNativeControls={true}
+          onError={onError}
+          shouldPlay={true}
         />
         <TopButtons onClose={onClose} onFullScreen={onFullScreen} />
       </View>
