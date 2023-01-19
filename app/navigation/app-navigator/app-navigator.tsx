@@ -38,6 +38,7 @@ import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
+import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -282,7 +283,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
 
 const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
-  const blockerRef = useRef(null)
+  const blockerRef = useRef<ScreenBlockerType>(null)
 
   const show = useCallback(() => {
     blockerRef.current && blockerRef.current.show('Reconnecting...')
