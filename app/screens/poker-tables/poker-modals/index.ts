@@ -34,3 +34,6 @@ export * from './poker-modal-player-action-tutorial/poker-modal-player-action-tu
 export * from './poker-modal-review-hand-ranking/poker-modal-review-hand-ranking'
 export * from './poker-modal-close-tutorial/poker-modal-close-tutorial'
 export * from './poker-modal-personalised-target/poker-modal-personalised-target'
+export * from './poker-tooltip-modal/poker-tooltip-modal'
+export * from './poker-table-tutorial-animations/poker-table-tutorial-animations'
+export * from './poker-tutorial-second-hand-modal/poker-tutorial-second-hand-modal'

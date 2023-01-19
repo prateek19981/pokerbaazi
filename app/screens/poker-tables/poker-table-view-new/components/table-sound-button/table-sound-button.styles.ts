@@ -1,5 +1,5 @@
+import { Device } from '@utils'
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 
 export const styles = StyleSheet.create({
   TableSoundButton: {
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    top: 145,
+    top: Device.tableShift - 5 * Device.tableScale,
     right: 10,
     zIndex: 11,
     padding: 15,

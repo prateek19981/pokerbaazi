@@ -546,7 +546,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
           {Array(5)
             .fill('')
             .map((_, index) => (
-              <CustomFastImage key={index} source={images['image_shadow_card']} style={shadowCardDimensions} />
+              <CustomFastImage key={index} source={images['image_shadow_card']} style={shadowCardDimensions} resizeMode={'contain'}/>
             ))}
         </Animated.View>
       )}

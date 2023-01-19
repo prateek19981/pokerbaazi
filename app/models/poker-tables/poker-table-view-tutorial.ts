@@ -103,7 +103,9 @@ const pokerTableModelHooks = (self) => ({
   },
 
   handleTutorialEvents: ({ cmd, params }) => {
-    if (cmd === 'game.show_hand_strength_meter') {
+    if (cmd === 'game.show_narrator_modal') {
+      self.room.fireAnimationEvent('table-show-narrator-modal')
+    } else if (cmd === 'game.show_hand_strength_meter') {
       self.room.fireAnimationEvent('table-show-hand-strength-meter', params)
     } else if (cmd === 'game.show_your_seat_image') {
       self.room.fireAnimationEvent('table-show-your-seat-image', params)
@@ -124,6 +126,26 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-highlight-user-cards-update', params)
     } else if (cmd === 'game.toggle_next_button') {
       self.room.fireAnimationEvent('table-tutorial-toggle-next-button', params)
+    } else if (cmd === 'game.show_tooltip') {
+      self.room.fireAnimationEvent('table-show-tooltip', params)
+    } else if (cmd === 'game.hide_tooltip') {
+      self.room.fireAnimationEvent('table-hide-tooltip', params)
+    } else if (cmd === 'game.show_arrows') {
+      self.room.fireAnimationEvent('table-show-arrows')
+    } else if (cmd === 'game.hide_arrows') {
+      self.room.fireAnimationEvent('table-hide-arrows')
+    } else if (cmd === 'game.show_flop_placeholder') {
+      self.room.fireAnimationEvent('table-show-flop-placeholder')
+    } else if (cmd === 'game.show_turn_placeholder') {
+      self.room.fireAnimationEvent('table-show-turn-placeholder')
+    } else if (cmd === 'game.show_river_placeholder') {
+      self.room.fireAnimationEvent('table-show-river-placeholder')
+    } else if (cmd === 'game.hide_placeholders') {
+      self.room.fireAnimationEvent('table-hide-placeholders')
+    } else if (cmd === 'game.show_first_hand_ending_modal') {
+      self.room.fireAnimationEvent('table-show-first-hand-ending-modal')
+    } else if (cmd === 'game.hide_first_hand_ending_modal') {
+      self.room.fireAnimationEvent('table-hide-first-hand-ending-modal')
     }
   },
 
@@ -200,6 +222,7 @@ const pokerTableModelHooks = (self) => ({
 
         { cmd: 'game.show_message', params: { text: { english: "Rahul has <color><yellow>Q & 10<color>, which makes a <color><yellow>Straight<color>, but <color><yellow>your Flush is a much stronger combination<color> so you win this hand. ", hindi: "राहुल के पास <color><yellow>'Q' और '10'<color> हैं जो  एक <color><yellow>'स्ट्रेट' (Straight)<color> होता है। लेकिन आपके पास <color><yellow>'फ्लश'<color> है जो एक अधिक मजबूत <color><yellow>Combination<color> है। इसलिए आप ये <color><yellow>'हैंड'<color> जीत जाते हैं।" }, sound: { english: 'H1D21English', hindi: 'H1D21Hindi' } }, delay: { english: 5000, hindi: 6000 }, screenNo: 20 },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `Winner-Info: ${tutorialUsersData.userName.currentUser} Actual: ${(self.raisedValue) - 3.36} From Pot: ${150.00 + (2 * self.raisedValue) - 3.36} with Two Pair: Pair of 12 and 7` }, delay: { english: 0, hindi: 0 }, },
+        { cmd: 'game.hide_placeholders', params: {}, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.cumulativeWinnerInfo', params: { "cumulativePotAmount": 150.00 + (2 * self.raisedValue), "cumulativePotAmountWithoutRake": 150.00 + (2 * self.raisedValue) - 3.36, "winnersData": [{ "userName": tutorialUsersData.userName.currentUser, "seatId": 0, "cumulativeProfitLoss": (2 * self.raisedValue) - 3.36 }] }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 1, "caption": "Inuse", "userChips": 180.00 + self.raisedValue - 3.36, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Raise", "isPlaying": true }, { "seatId": 2, "caption": "Inuse", "userChips": 180 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, { "seatId": 3, "caption": "Fold", "userChips": 240.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Fold", "isPlaying": false }], "isGameStarted": true }, delay: { english: 2500, hindi: 4500 }, },
       ]

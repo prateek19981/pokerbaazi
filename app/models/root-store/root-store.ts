@@ -8,7 +8,7 @@ import {
   Logger,
   trackClevertapScreenViewedEvent,
 } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -63,6 +63,8 @@ import { AppUpdateModel } from '../app-update'
 import { PersonalisedTargetModel } from '../personalised-targets'
 import { PokerShuffledModel } from '../poker-shuffle'
 import { CustomAudioPlayerModel } from '../custom-audio-player'
+import { Alert } from 'react-native'
+import { translate } from '@translate'
 
 const rootStoreProps = {
 
@@ -231,6 +233,17 @@ const rootAppStateActions = (self) => {
           })
 
           self.sfsMainLobbyConnector?.on('join-zoom-lobby', (data) => {
+
+            /** Exiting the tutorial if user has already joined rooms for new game server  */
+            const tableToExit = self.PokerTables.activeTable
+            if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
+              tableToExit?.setTableExiting?.(true)
+              self.PokerTables?.exitTable?.(tableToExit, true)
+              Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+                { text: translate(`commonMessages.continue`), onPress: () => { } },
+              ])
+            }
+
             self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
           })
         }
