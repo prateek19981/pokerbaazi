@@ -9,7 +9,7 @@ import { images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleve
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { State } from 'react-native-gesture-handler/src/State'
-import { VideoFullscreenUpdateEvent } from 'expo-av/src/Video.types'
+import { Audio } from 'expo-av'
 
 const MIN_TRANSLATE_X = 20
 const MIN_TRANSLATE_Y = 0
@@ -98,7 +98,14 @@ const FloatingVideoComponent = observer(() => {
   }, [])
 
   if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl) {
+    Audio.setAudioModeAsync({
+      playsInSilentModeIOS: false,
+    })
     return null
+  } else {
+    Audio.setAudioModeAsync({
+      playsInSilentModeIOS: true,
+    })
   }
 
   return (
