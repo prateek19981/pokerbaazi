@@ -5,29 +5,32 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   ArrowLottiesContainer: {
     position: 'absolute',
-    top: Device.tableShift - 10
+    width: Device.screenWidth,
+    height: Device.screenHeight,
+    top: Device.tableShift - 40 * Device.tableScale
   } as ViewStyle,
 
   Arrow1: {
     position: 'absolute',
-    top: 65,
-    left: 82,
-    height: Device.tableHeight / 1.6,
-    width: 180,
+    top: Device.isIOS ? Device.tableHeight / 9.5 : Device.tableHeight / 6.5,
+    right: 0,
+    height: Device.screenHeight / 2,
+    width: Device.screenWidth / 2.3,
   },
 
   Arrow2: {
     position: 'absolute',
-    top: 70,
-    left: 5,
-    height: Device.tableHeight / 1.7,
-    width: 180,
+    top: Device.isIOS ? Device.tableHeight / 7.5 : Device.tableHeight / 5.1,
+    left: 5 * Device.tableScale,
+    height: Device.screenHeight / 2.5,
+    width: Device.screenWidth / 2.3,
   },
 
   Arrow3: {
     position: 'absolute',
-    height: 175,
-    width: Device.screenWidth,
+    height: Device.screenWidth / 1.9,
+    width: Device.screenWidth - 10,
+    transform: [{ rotate: '-1deg' }]
   },
 
   PlaceholderContainer: {

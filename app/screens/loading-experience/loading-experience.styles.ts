@@ -4,7 +4,6 @@ import { StyleSheet, TextStyle, ViewStyle } from "react-native"
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.blue,
     alignItems: 'center',
     paddingTop: 55
   } as ViewStyle,
