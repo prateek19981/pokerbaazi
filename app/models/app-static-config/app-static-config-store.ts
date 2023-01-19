@@ -175,6 +175,7 @@ const staticConfigActions = (self) => ({
 
         if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
+        // refreshing tutorialConfig after ever app start
         self.tutorialConfig = AppStaticConfigData.tutorialConfig
         if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
 

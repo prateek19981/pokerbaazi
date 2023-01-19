@@ -19,6 +19,7 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomTabView } from '../../../components/custom-tab-view'
+import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -26,7 +27,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const store = useStores()
   const navigation = useNavigation()
-  const blockerRef = useRef(null)
+  const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
   // This monitors game table tab switching, tracks in-between-tables state
