@@ -92,7 +92,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         serverId: item.serverId,
         tourneyId: item.tourneyId,
         gameType: item.gameType,
-        lobbyId: item.lobbyId,
+        lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
         serverUrl: item.serverUrl,
         numberOfSeats: item.maxPlayersCount,
         newGameEngine,
