@@ -209,7 +209,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
       cardLength.current = 0
 
-      await animateTiming(wrap, 0, { duration: DURATION.RESET })
+      await animateTiming(wrap, 0, animate && { duration: DURATION.RESET })
 
       await Promise.all([
         cardRefs.current.map(async card => {
