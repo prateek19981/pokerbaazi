@@ -68,7 +68,7 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
           onChange={_updateSections}
           underlayColor={'transparent'}
           sectionContainerStyle={styles.SectionContainerStyle}
-          renderAsFlatList={true}
+          renderAsFlatList={false}
         />
       </View>
       <View style={styles.FAQFooterContainer}>

@@ -129,7 +129,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       } else if (table?.newGameEngine) {
         store.PokerTables.setJoinSimilarInProgress(true)
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
-        if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef?.current) {
+        if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef.current) {
           await blockerRef.current.show('Joining a table...')
         }
         store.PokerTables.setJoinSimilarInProgress(false)
@@ -146,7 +146,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           store.PokerTables.setJoinSimilarInProgress(false)
           showJoinSimilarError()
         } else {
-          blockerRef?.current?.show('Joining a table...')
+          blockerRef.current?.show('Joining a table...')
           store.PokerTables.setJoinSimilarInProgress(false)
           store.PokerTables.setActiveTable(table)
         }
@@ -165,14 +165,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const onBlockerTimeout = useRef(() => {
-    blockerRef?.current?.showButton()
+    blockerRef.current?.showButton()
   }).current
 
   const onBlockerButtonPress = useRef(() => {
     store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
-    blockerRef?.current?.hideButton()
+    blockerRef.current?.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
@@ -274,37 +274,39 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, []),
   )
 
-  useEffect(() => {
-    if (!store.PokerTables.isReady) {
-      Logger.log(`PokerTableMain - BLOCK`)
-      if (store.PokerTables.isReplacingTable) {
-        blockerRef?.current?.show('Shifting to new table...')
-      } else if (store.PokerTables.isCannotConnect) {
-        blockerRef?.current?.show('Cannot connect...')
-      } else if (store.PokerTables.isReconnecting) {
-        blockerRef?.current?.show('Reconnecting...')
-      } else if (!store.PokerTables.isJoinSimilarInProgress) {
-        blockerRef?.current?.show('Initializing...')
-      } else if (store.PokerTables.isJoiningSimilarTable) {
-        blockerRef?.current?.show('Joining a table...')
+  useFocusEffect(
+    useCallback(() => {
+      if (!store.PokerTables.isReady) {
+        Logger.log(`PokerTableMain - BLOCK`)
+        if (store.PokerTables.isReplacingTable) {
+          blockerRef.current?.show('Shifting to new table...')
+        } else if (store.PokerTables.isCannotConnect) {
+          blockerRef.current?.show('Cannot connect...')
+        } else if (store.PokerTables.isReconnecting) {
+          blockerRef.current?.show('Reconnecting...')
+        } else if (!store.PokerTables.isJoinSimilarInProgress) {
+          blockerRef.current?.show('Initializing...')
+        } else if (store.PokerTables.isJoiningSimilarTable) {
+          blockerRef.current?.show('Joining a table...')
+        }
+      } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
+        Logger.log(`PokerTableMain - UNBLOCK`)
+        store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+        blockerRef.current?.hide()
       }
-    } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
-      Logger.log(`PokerTableMain - UNBLOCK`)
-      store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-      blockerRef?.current?.hide()
-    }
-  }, [
-    store.PokerTables.isReady,
-    store.PokerTables.isReconnecting,
-    store.PokerTables.isCannotConnect,
-    store.PokerTables.blocksReady,
-    store.PokerTables.isReplacingTable,
-    store.PokerTables.openTables.length,
-    store.PokerTables.isJoiningSimilarTable,
-  ])
+    }, [
+      store.PokerTables.isReady,
+      store.PokerTables.isReconnecting,
+      store.PokerTables.isCannotConnect,
+      store.PokerTables.blocksReady,
+      store.PokerTables.isReplacingTable,
+      store.PokerTables.openTables.length,
+      store.PokerTables.isJoiningSimilarTable,
+    ]),
+  )
 
   const renderTable = useRef(({ item }) => {
-    return (store.AppStaticConfigStore.newBlocksEnabled)
+    return (!store.AppStaticConfigStore.newBlocksEnabled)
       ? <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
       : <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
   }).current

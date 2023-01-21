@@ -38,7 +38,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref:Ref
   const showButton = useRef(() => {
     clearTimeout(timeoutRef.current)
     timeoutRef.current = null
-    buttonRef.current && buttonRef.current.setNativeProps({ display: 'flex' })
+    buttonRef.current?.setNativeProps({ display: 'flex' })
   }).current
 
   const hideButton = useRef(() => {
@@ -48,7 +48,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref:Ref
   }).current
 
   const show = useRef((message = 'Initializing...') => {
-
     !!onOpen && onOpen()
     blockerMessageRef.current?.setNativeProps({ text: message })
     blockerContainerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
