@@ -1,6 +1,6 @@
-import * as codePush from 'react-native-code-push'
+import CodePush, { RemotePackage } from 'react-native-code-push'
 
 export {
-
-  codePush
+  CodePush,
+  RemotePackage
 }

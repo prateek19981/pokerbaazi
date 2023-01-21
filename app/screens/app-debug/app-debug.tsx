@@ -14,7 +14,7 @@ import {
   Switch,
 } from '@components'
 import { useStores } from '@models'
-import { codePush, deeplinkNavigate, images, Storage } from '@utils'
+import { CodePush, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
@@ -72,7 +72,7 @@ export const AppDebug = observer(() => {
 
   const onPressToggleTabs = () => {
     store.AppStateStore.toggleTabType()
-    codePush.default.restartApp(false)
+    CodePush.restartApp(false)
   }
 
   const onPressToggleMMKVStorage = () => {
