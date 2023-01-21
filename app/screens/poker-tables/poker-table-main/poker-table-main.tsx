@@ -306,7 +306,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   const renderTable = useRef(({ item }) => {
-    return (!store.AppStaticConfigStore.newBlocksEnabled)
+    return (store.AppStaticConfigStore.newBlocksEnabled)
       ? <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
       : <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
   }).current
