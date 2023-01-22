@@ -180,9 +180,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }).current
 
-  const fetchData = useRef(async () => {
+  const fetchData = async () => {
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
-  }).current
+  }
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
@@ -237,7 +237,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected])
+  }, [store.isLobbyConnected, gameListType, isFlashList])
 
   useEffect(() => {
     if (applyFilters) {
@@ -253,7 +253,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
-  }, [])
+  }, [gameListType, isFlashList])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
