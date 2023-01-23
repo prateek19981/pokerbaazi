@@ -237,7 +237,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected, gameListType, isFlashList])
+  }, [store.isLobbyConnected, route?.params])
 
   useEffect(() => {
     if (applyFilters) {
@@ -253,7 +253,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
-  }, [gameListType, isFlashList])
+  }, [route?.params])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
