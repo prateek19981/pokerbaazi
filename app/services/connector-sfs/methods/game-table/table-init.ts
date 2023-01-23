@@ -2,7 +2,7 @@ import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
 import { Sentry } from '../../../sentry'
 import { RoomHandler } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
-import { ACTION_ID } from '../../constants'
+import { ACTION_ID, HAND_RANK } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 import { joinRoomQueue } from '@services'
@@ -470,8 +470,8 @@ function getHandStrengthInfo(this: RoomHandler, params: any) {
 
   const result: any = { }
 
-  if (this.parseBool(params.handStrength)) {
-    result.handStrength = this.parseString(params.handStrength)
+  if (params.playerInfoResponseData?.userBestHand) {
+    result.handStrength = this.parseString(HAND_RANK[params.playerInfoResponseData.userBestHand.handRank])
   }
 
   result.timestamp = params.timestamp
@@ -575,7 +575,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const flopState = getFlopStateInfo.call(this, params)
     const dealSeatId = getDealerSeatIdInfo.call(this, params)
     const waitingListDetails = getWaitingListInfo.call(this, params)
-    const handStrength = getHandStrengthInfo.call(this, params)
+    const handStrengthInfo = getHandStrengthInfo.call(this, params)
     const userTurnOptions = getTurnInfo.call(this, params)
     const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, params)
     const postBlinds = getPostBlindInfo.call(this, params)
@@ -605,7 +605,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameStraddleAllowed,
       isAutoSitout,
       gameLevel,
-      showHandStrength,
       sitOutNextHand,
       gameId,
       isTourney,
@@ -680,7 +679,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameMinBuyIn = gameMinBuyIn
     gameState.isHandFinished = false
 
-    gameState.handStrength = handStrength
+    gameState.handStrength = handStrengthInfo
     gameState.isInit = isInit
 
     gameState.gameLevel = gameLevel
@@ -767,14 +766,14 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show hand strength
-    if (showHandStrength) {
-      this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
+    if (handStrengthInfo.handStrength) {
+      this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
     }
 
     if (userSeated) {
-      this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrength)
+      this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthInfo)
     } else {
-      this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
+      this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrengthInfo)
     }
 
     // Show/Hide rejoin
