@@ -52,8 +52,8 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
 
   const playAudio = async () => {
     audioAdapter = audioManager?.play(onEnd)
-    store.AudioPlayerStore.setTitle(audioManager.getTitle())
-    store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.getTotalDuration()))
+    store.AudioPlayerStore.setTitle(audioManager?.getTitle())
+    store.AudioPlayerStore.setTotalDuration(Math.round(audioManager?.getTotalDuration()))
   }
 
   const pauseAudio = async () => {
