@@ -189,6 +189,8 @@ const staticConfigActions = (self) => ({
 
         if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
 
+        // refreshing achievementsConfig after ever app start
+        self.achievementsConfig = AppStaticConfigData.achievementsConfig
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
 
         const homeConfig = data.homeConfig

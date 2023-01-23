@@ -24,10 +24,11 @@ export const styles = StyleSheet.create({
 
   AchievementBadgeBg: {
     flexDirection: 'row',
-    width: Device.screenWidth / 1.2,
+    width: Device.screenWidth / 1.15,
     height: 130,
     marginTop: 25,
     alignItems: 'center',
+    paddingBottom: 5,
   },
 
   ListContainer: {
@@ -36,11 +37,11 @@ export const styles = StyleSheet.create({
   },
 
   ListingImage: {
-    width: 105,
-    height: 115,
-    marginBottom: 40,
+    width: Device.screenWidth / 3.2,
+    height: Device.screenWidth / 3.2,
+    marginBottom: 26,
     marginLeft: 40,
-    marginRight: 13
+    marginRight: 6
   },
 
   ListingTitle: {
@@ -61,7 +62,6 @@ export const styles = StyleSheet.create({
     height: 3,
     marginTop: 15,
     borderRadius: 4,
-    backgroundColor: colors.palette.white,
     alignSelf: 'flex-start'
   }
 })

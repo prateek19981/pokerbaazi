@@ -10,6 +10,7 @@ import { translate } from '@translate'
 import { images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { FREEROLL_PRACTICE_TABS } from '@constants'
+import { useStores } from '@models'
 
 interface PokerTutorialSecondHandModalProps {
   table?: any
@@ -19,14 +20,19 @@ interface PokerTutorialSecondHandModalProps {
 export const PokerTutorialSecondHandModal = observer(
   forwardRef((props: PokerTutorialSecondHandModalProps, ref) => {
     const { table, modals } = props
+    const store = useStores()
     const navigation = useNavigation()
     const secondRoundModalRef = useRef(null)
 
     const show = useRef(() => {
+      const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
+      setTutorialModalOpened(true)
       secondRoundModalRef.current?.show()
     }).current
 
     const hide = useRef(() => {
+      const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
+      setTutorialModalOpened(false)
       table.c.onPressFirstHandModalButtonClick()
       secondRoundModalRef.current?.hide()
     }).current
@@ -59,8 +65,8 @@ export const PokerTutorialSecondHandModal = observer(
           <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={hide}>
             <CustomImage source={images['image_close']} style={styles.CloseButton} />
           </CustomTouchableOpacity>
-          <Text style={styles.Title}>{translate('tutorial.thanksForCompleting')}</Text>
-          <Text style={styles.Title}>{translate('tutorial.nowStartPlaying')}</Text>
+          <Text style={styles.Title}>{translate('tutorial.congratulations').toUpperCase()}</Text>
+          <Text style={styles.SubTitle}>{translate('tutorial.nowStartPlaying')}</Text>
           <View style={styles.Image}>
             <CustomFastImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
           </View>

@@ -88,6 +88,7 @@ export const palette = {
   white171: '#757171',
   white25: 'rgba(109, 110, 113, 0.25)',
   whiteF5: '#F5F5D3',
+  white357: '#1AF357',
 
   grayF7: '#F6F6F7',
   grayD1: '#D1D1D1',
@@ -523,6 +524,7 @@ export const palette = {
   blue03D: '#08203D',
   blue131: "#022131",
   blueA3F: '#012A3F',
+  blue8FF: '#E1E8FF',
 
   red: '#FF0000',
   red45: '#DD4545',

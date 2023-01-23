@@ -1607,6 +1607,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.tutorialSecondHand?.current?.show()
       } else if (event === 'table-hide-first-hand-ending-modal') {
         modals.tutorialSecondHand?.current?.hide()
+      } else if (event === 'table-animate-dealer') {
+        blocks.dealer?.current?.getByIndex()?.scaleUp()?.catch(onCatch)
+      } else if (event === 'table-toggle-pause-gameplay') {
+        store.PokerTables?.activeTable?.setShowPauseButton?.(!store.PokerTables?.activeTable?.showPauseButton)
+      } else if (event === 'table-tutorial-toggle-audio') {
+        modals.narratorText?.current?.toggleAudio(params)
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)

@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native'
+import { Alert, ScrollView, View } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -21,6 +21,7 @@ import { SnackbarStatus } from '@constants'
 import { config } from '@config'
 
 import { makeStyles } from './app-debug.styles'
+import { translate } from '@translate'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -85,6 +86,21 @@ export const AppDebug = observer(() => {
       await Storage.clear()
     } catch (err) {
       Logger.error('Error while clearing async-storage: ', err)
+    }
+  }).current
+
+  const openTutorial = useRef(() => {
+    if (store.PokerTables.openTables.length < 1) {
+      store.DebuggerStore.setShowDebugModal(false)
+      navigation.navigate('WelcomeUser')
+    } else {
+      Alert.alert(
+        translate(`tutorial.alreadyJoined`),
+        translate(`tutorial.alreadyActiveTable`),
+        [
+          { text: translate(`commonMessages.continue`), onPress: () => { } }
+        ]
+      )
     }
   }).current
 
@@ -265,7 +281,7 @@ export const AppDebug = observer(() => {
       type: 'navigation',
       title: 'Interactive Tutorial',
       redirectionType: 'SCREEN',
-      redirectionParams: { redirectionUrl: 'WelcomeUser' }
+      onPress: openTutorial
     },
     {
       key: 'dial-pad',

@@ -23,10 +23,12 @@ export const TableSoundButton = observer((props: TableSoundButtonProps) => {
     table.c.fireAnimationEvent('table-mute-unmute-audio', { volume: !muteTutorialAudio ? 0 : 1 })
   }
 
-  const handleLongPress = (event) => {
+  const handleLongPress = () => {
     table.c.fireAnimationEvent('table-show-tooltip', {
       title: 'sound',
       modalContainerStyle: { top: Device.tableShift - 2 * Device.tableScale },
+      customImageName: 'image_right_arrow_tooltip',
+      slideInDirection: 'right'
     })
   }
 

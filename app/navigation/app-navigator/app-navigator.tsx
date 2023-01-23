@@ -314,10 +314,10 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyTabsNavigator} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='WelcomeUser' component={Screens.WelcomeUser} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='LoadingExperience' component={Screens.LoadingExperience} options={styles.fadeScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='WelcomeUser' component={Screens.WelcomeUser} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='LoadingExperience' component={Screens.LoadingExperience} options={styles.fadeScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesJoinTableModal' component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesCreateTableModal' component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig}/>

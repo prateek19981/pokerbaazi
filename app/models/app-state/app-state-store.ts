@@ -14,7 +14,6 @@ export enum AppLanguage {
 export const AppStateModel = types
   .model('AppStateModel', {
     appSessionCount: types.optional(types.number, 0),
-    isTutorialClosed: types.optional(types.boolean, false),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
@@ -39,6 +38,7 @@ export const AppStateModel = types
     achievedMilestone: null,
     isDrawerOpen: false,
     isStartTutorialVisible: false,
+    isTutorialClosed: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -186,7 +186,6 @@ export const AppStateModel = types
 
     setTutorialClosed: (status: boolean) => {
       self.isTutorialClosed = status
-      self.isStartTutorialVisible = false
     },
 
     clearAchievedMilestone: () => {

@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 import { CustomImage, SwipeModal, Text, CustomAudioPlayerComponent } from '@components'
 import { colors } from '@theme'
@@ -87,6 +87,14 @@ export const PokerModalNarratorText = observer(
       setSound('')
     }
 
+    const toggleAudio = (state) => {
+      if (state?.pause) {
+        audioPlayerRef.current.pause()
+      } else {
+        audioPlayerRef.current.play()
+      }
+    }
+
     const handleNarratorText = () => {
       const textArr = narratorText.split(/<color>|<icon>/)
       const updatedText = []
@@ -115,7 +123,13 @@ export const PokerModalNarratorText = observer(
       audioPlayerRef?.current?.setAudioVolume?.(volume)
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, updateText, resetHandler, handleMuteUnmuteAudio }))
+    useEffect(() => {
+      if (store.AppStateStore.isTutorialClosed) {
+        resetHandler()
+      }
+    }, [store.AppStateStore.isTutorialClosed])
+
+    useImperativeHandle(ref, () => ({ show, hide, updateText, resetHandler, handleMuteUnmuteAudio, toggleAudio }))
 
     return (
       <SwipeModal

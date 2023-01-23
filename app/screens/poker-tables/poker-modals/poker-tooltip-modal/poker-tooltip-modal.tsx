@@ -10,14 +10,13 @@ import { images } from '@utils'
 import { useStores } from '@models'
 
 const INITIAL_STATE = {
-  customImageName: 'image_tooltip',
+  customImageName: '',
   slideInDirection: 'right',
   modalContainerStyle: {},
-  title: ''
+  title: '',
 }
 
-interface PokerToolTipModalProps {
-}
+interface PokerToolTipModalProps {}
 
 export const PokerToolTipModal = observer(
   forwardRef((props: PokerToolTipModalProps, ref) => {
@@ -28,10 +27,17 @@ export const PokerToolTipModal = observer(
     const { muteTutorialAudio } = store.AppStateStore
 
     const show = (data) => {
+      const { pauseGameplay } = store.PokerTables.activeTable
+
       if (data.title === 'sound') {
-        data.title = muteTutorialAudio ? "Unmute" : "Mute"
+        data.title = muteTutorialAudio ? 'Unmute' : 'Mute'
       }
-      setState({ ...state, ...data })
+      if (data.title === 'pause') {
+        data.title = pauseGameplay ? ' Play' : ' Pause'
+      }
+      setState(() => {
+        return { ...state, ...data }
+      })
       tooltipModalRef.current?.show()
     }
 
@@ -55,9 +61,9 @@ export const PokerToolTipModal = observer(
         containerStyle={styles.Container}
         slideDirection={slideInDirection}
       >
-      <CustomImageBackground source={images[customImageName]} resizeMode={"contain"} style={styles.TextContainer}>
-        <Text style={styles.HandRankingText}>{title}</Text>
-      </CustomImageBackground>
+        <CustomImageBackground source={images[customImageName]} resizeMode={'contain'} style={styles.TextContainer}>
+          <Text style={styles.HandRankingText}>{title}</Text>
+        </CustomImageBackground>
       </SwipeModal>
     )
   }),

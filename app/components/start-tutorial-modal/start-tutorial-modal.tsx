@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { Text, View, Alert } from 'react-native'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -11,7 +11,7 @@ import {
   SwipeModal,
   StatusBar,
   Switch,
-  CustomLottieView
+  CustomLottieView,
 } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { colors } from '@theme'
@@ -23,13 +23,11 @@ import { styles } from './start-tutorial-modal.styles'
 import arrowLottie from './assets/arrowRight.json'
 
 export const StartTutorialModal = observer(() => {
-
   const navigation = useNavigation()
   const store = useStores()
   const buttonAnimationRef = useRef(null)
 
-  const { isStartTutorialVisible } = store.AppStateStore
-  const { tutorialInHindi, setTutorialInHindi, setTutorialClosed } = store.AppStateStore
+  const { isStartTutorialVisible, setStartTutorialVisible, tutorialInHindi, setTutorialInHindi } = store.AppStateStore
 
   useFocusEffect(
     useCallback(() => {
@@ -40,14 +38,24 @@ export const StartTutorialModal = observer(() => {
   )
 
   const hide = useRef(() => {
-    setTutorialClosed(true)
+    setStartTutorialVisible(false)
     buttonAnimationRef.current?.resetAnimation()
   }).current
 
   const startTutorial = useRef((userClicked?: boolean) => {
-    const { tutorialScreenNo, isStartTutorialVisible, setStartTutorialVisible } = store.AppStateStore
+    const { tutorialScreenNo, isStartTutorialVisible, setTutorialClosed } = store.AppStateStore
+    if (store.PokerTables.openTables.length) {
+      Alert.alert(
+        translate(`tutorial.alreadyJoined`),
+        translate(`tutorial.alreadyActiveTable`),
+        [
+          { text: translate(`commonMessages.continue`), onPress: () => { } }
+        ]
+      )
+      return
+    }
 
-    if (!isStartTutorialVisible || store.PokerTables.openTables.length) {
+    if (!isStartTutorialVisible) {
       setStartTutorialVisible(false)
       return
     }
@@ -56,7 +64,7 @@ export const StartTutorialModal = observer(() => {
       source: userClicked ? 'manual' : 'auto',
       screenNumber: tutorialScreenNo,
     })
-    hide()
+
     navigation.navigate('PokerTableMain', {
       openTableIds: [
         {
@@ -76,6 +84,8 @@ export const StartTutorialModal = observer(() => {
       disableAnimation: true,
     })
     navigation.dispatch(StackActions.popToTop())
+    setTutorialClosed(true)
+    buttonAnimationRef.current?.resetAnimation()
   }).current
 
   const onToggleSwitchHandler = useCallback(() => {
@@ -116,8 +126,8 @@ export const StartTutorialModal = observer(() => {
               <View style={styles.NumberOfPlayersContainer}>
                 <CustomFastImage source={images['image_light_bulb']} style={styles.LightBulbImage} resizeMode={'contain'} />
                 <View>
-                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.benefitedMoreThan')}</Text>
-                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.totalPlayers')}</Text>
+                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.newPlayers')}</Text>
+                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.helpful')}</Text>
                 </View>
               </View>
               <View style={styles.LearnInHindi}>

@@ -30,11 +30,11 @@ export const PokerTableTutorialAnimations = observer(
       timerOneRef.current = setTimeout(() => {
         arrowTwoLottieRef.current?.setNativeProps({ display: 'flex' })
         arrowTwoLottieRef.current?.play()
-      }, 2000)
+      }, 1700)
       timerTwoRef.current = setTimeout(() => {
         arrowThreeLottieRef.current?.setNativeProps({ display: 'flex' })
         arrowThreeLottieRef.current?.play()
-      }, 4000)
+      }, 3300)
     }).current
 
     const hideArrowLottie = useRef(() => {

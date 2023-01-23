@@ -11,8 +11,12 @@ import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { LearningVideos } from './components/learning-videos'
 import { useStores } from '@models'
 import { CommonActions, useNavigation } from '@react-navigation/native'
+import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 
-interface PokerModalCloseTutorialProps {}
+interface PokerModalCloseTutorialProps {
+  table: PokerTableView | PokerTableViewNew
+}
 
 export const PokerModalCloseTutorial = observer(forwardRef((props: PokerModalCloseTutorialProps, ref) => {
   const store = useStores()
@@ -30,11 +34,36 @@ export const PokerModalCloseTutorial = observer(forwardRef((props: PokerModalClo
     }
   }).current
 
+  /** Looping through all the events that are ongoing to pause or resume all those events
+   * @param pause: { 'true' to pause and 'false' to resume all the events }
+  */
+  const handlePauseTutorialEvents = (pause: boolean) => {
+    const { tutorialTimer, setPauseGameplay, setShowPauseButton } = store.PokerTables?.activeTable || {}
+    const { table } = props
+
+    if (!tutorialTimer) return
+
+    for (const key of Object.keys(tutorialTimer)) {
+      if (pause) {
+        tutorialTimer?.[key]?.pause()
+      } else {
+        tutorialTimer?.[key]?.resume()
+      }
+    }
+    setShowPauseButton(!pause)
+    setPauseGameplay(pause)
+    table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause })
+  }
+
   const show = useRef(() => {
+    const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
+    handlePauseTutorialEvents(true)
+    setTutorialModalOpened(true)
     closeTutorialRef.current?.show()
   }).current
 
   const hide = useRef(() => {
+    handlePauseTutorialEvents(false)
     closeTutorialRef.current?.hide()
   }).current
 
@@ -46,6 +75,9 @@ export const PokerModalCloseTutorial = observer(forwardRef((props: PokerModalClo
       store.PokerTables.exitTable(tableToExit, true)
       tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
     }
+    store.AppStateStore.setTutorialClosed(false)
+    store.AppStateStore.setStartTutorialVisible(false)
+
     hide()
   }).current
 

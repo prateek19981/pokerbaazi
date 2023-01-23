@@ -262,6 +262,10 @@ export class DummyRoomHandler extends DummyBaseConnector {
     this.emit('userClicked')
   }
 
+  onPressPlay() {
+    this.emit('userClicked')
+  }
+
   public handleExtensionResponse = (evtParams: any) => {
     try {
       const parsedResult = evtParams.params

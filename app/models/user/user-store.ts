@@ -222,8 +222,12 @@ const userActions = self => ({
     self.tutorialScreenNo = screenNo
   },
 
-  setSkipTutorial(status: number) {
+  setSkipTutorial(status: boolean) {
     self.skipTutorial = status
+  },
+
+  setPauseGameplay(status: boolean) {
+    self.pauseGameplay = status
   },
 
   getCashierRelatedData: flow(function* () {

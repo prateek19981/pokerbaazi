@@ -1,13 +1,15 @@
 import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { Device, images } from '@utils'
 import React, { observer } from 'mobx-react-lite'
-import { FunctionComponent } from 'react'
+import { FunctionComponent, useEffect } from 'react'
 import { View } from 'react-native'
 import { styles } from './welcome-user.styles'
 import mainArrowLottie from './assets/main-arrow.json'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { animateTiming } from '../poker-tables/poker-table-view-new/blocks'
 
 interface WelcomeUserProps {}
 
@@ -15,45 +17,158 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
   const navigation = useNavigation()
   const store = useStores()
   const { setProPlayerStatus } = store.AppStateStore
+  const proButtonTranslateX = useSharedValue(0)
+  const begButtonTranslateX = useSharedValue(0)
+  const proAvatarTranslateY = useSharedValue(0)
+  const proAvatarOpacity = useSharedValue(0)
+  const begAvatarTranslateY = useSharedValue(0)
+  const begAvatarOpacity = useSharedValue(0)
+  const proButtonScaleBackground = useSharedValue(1)
+  const begButtonScaleBackground = useSharedValue(1)
+  const buttonTextOpacity = useSharedValue(1)
+  const begButtonContainerOpacity = useSharedValue(1)
+
+  useFocusEffect(() => {
+    return async() => {
+      await animateTiming(buttonTextOpacity, 1, { duration: 3000 })
+      animateTiming(begAvatarOpacity, 1, { duration: 1000 })
+      animateTiming(begButtonContainerOpacity, 1, { duration: 1000 })
+      animateTiming(proButtonScaleBackground, 1, { duration: 0 })
+      animateTiming(begButtonScaleBackground, 1, { duration: 0 })
+    }
+  })
 
   const navigateTo = () => {
     navigation.navigate('LoadingExperience', { disableAnimation: true, swipeEnabled: false })
   }
 
-  const handleProUserStatus = () => {
+  useEffect(() => {
+    animateTiming(proButtonTranslateX, 1, { duration: 800 })
+    animateTiming(begButtonTranslateX, 1, { duration: 800 }).then(() => {
+      animateTiming(proAvatarTranslateY, 1, { duration: 200 })
+      animateTiming(begAvatarTranslateY, 1, { duration: 200 })
+      animateTiming(proAvatarOpacity, 1, { duration: 500 })
+      animateTiming(begAvatarOpacity, 1, { duration: 500 })
+    })
+  }, [])
+
+  const handleProUserStatus = async () => {
+    animateTiming(buttonTextOpacity, 0, { duration: 100 })
+    animateTiming(begAvatarOpacity, 0, { duration: 100 })
+    animateTiming(begButtonContainerOpacity, 0, { duration: 100 })
+    await animateTiming(proButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(true)
     navigateTo()
   }
 
-  const handleBegUserStatus = () => {
+  const handleBegUserStatus = async () => {
+    animateTiming(buttonTextOpacity, 0, { duration: 100 })
+    await animateTiming(begButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(false)
     navigateTo()
   }
+
+  const ProButtonContainerStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        {
+          translateX: interpolate(proButtonTranslateX.value, [0, 1], [-Device.screenWidth / 1.8, 0]),
+        },
+      ],
+    }
+  })
+
+  const BegButtonContainerStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        {
+          translateX: interpolate(begButtonTranslateX.value, [0, 1], [Device.screenWidth / 1.8, 0]),
+        },
+      ],
+      opacity: begButtonContainerOpacity.value,
+    }
+  })
+
+  const ProAvatarStyle = useAnimatedStyle(() => {
+    return {
+      opacity: proAvatarOpacity.value,
+      transform: [{ translateY: interpolate(proAvatarTranslateY.value, [0, 1], [100, 0]) }],
+    }
+  })
+
+  const BegAvatarStyle = useAnimatedStyle(() => {
+    return {
+      opacity: begAvatarOpacity.value,
+      transform: [{ translateY: interpolate(begAvatarTranslateY.value, [0, 1], [100, 0]) }],
+    }
+  })
+
+  const BegButtonScaleBgStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        { translateY: interpolate(begButtonScaleBackground.value, [0, 1], [Device.tableHeight / 6.5, 0]) },
+        {
+          scale: begButtonScaleBackground.value,
+        },
+      ],
+    }
+  })
+
+  const ProButtonScaleBgStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        { translateY: interpolate(proButtonScaleBackground.value, [0, 1], [Device.tableHeight / 6.5, 0]) },
+        {
+          scale: proButtonScaleBackground.value,
+        },
+      ],
+    }
+  })
+
+  const ButtonTextOpacity = useAnimatedStyle(() => {
+    return {
+      opacity: buttonTextOpacity.value,
+    }
+  })
 
   return (
     <CustomImageBackground source={images['welcome_page']} style={styles.Container}>
       <CustomText style={styles.WelcomeText}>{translate('tutorial.welcome')}</CustomText>
       <CustomImage source={images['image_pokerbaazi']} style={styles.PokerbaaziImage} resizeMode={'contain'} />
+      <View style={styles.Divider}/>
+      <CustomText style={styles.BiggestPlatformText}>{translate('tutorial.biggestPlatform')}</CustomText>
       <CustomText style={styles.UnderstandPokerText}>{translate('tutorial.understandPoker')}</CustomText>
       <CustomLottieView style={styles.MainArrowLottie} source={mainArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
 
       <View style={styles.Flex}>
         <View>
-          <CustomImage source={images['pro_player_avatar']} style={styles.ProPlayerAvatar} resizeMode={'contain'} />
+          <Animated.View style={ProAvatarStyle}>
+            <CustomImage source={images['pro_player_avatar']} style={styles.ProPlayerAvatar} resizeMode={'contain'} />
+          </Animated.View>
           <CustomTouchableOpacity style={styles.ZIndex} activeOpacity={1} onPress={handleProUserStatus}>
-            <CustomImageBackground source={images['pro_player_button']} style={styles.ProPlayerButton} resizeMode={'contain'}>
-              <CustomText style={styles.ButtonText}>{translate('tutorial.pro')}</CustomText>
-              <CustomImage source={images['arrow_select']} style={styles.ArrowNext} resizeMode={'contain'} />
-            </CustomImageBackground>
+            <Animated.View style={[ProButtonContainerStyle, ProButtonScaleBgStyle]}>
+              <CustomImageBackground source={images['pro_player_button']} style={styles.ProPlayerButton} resizeMode={'contain'}>
+                <Animated.View style={[styles.Center, ButtonTextOpacity]}>
+                  <CustomText style={styles.ButtonText}>{translate('tutorial.pro')}</CustomText>
+                  <CustomImage source={images['arrow_select']} style={styles.ArrowNext} resizeMode={'contain'} />
+                </Animated.View>
+              </CustomImageBackground>
+            </Animated.View>
           </CustomTouchableOpacity>
         </View>
         <View>
-          <CustomImage source={images['beg_player_avatar']} style={styles.BegPlayerAvatar} resizeMode={'contain'} />
+          <Animated.View style={BegAvatarStyle}>
+            <CustomImage source={images['beg_player_avatar']} style={styles.BegPlayerAvatar} resizeMode={'contain'} />
+          </Animated.View>
           <CustomTouchableOpacity style={styles.ZIndex} activeOpacity={1} onPress={handleBegUserStatus}>
-            <CustomImageBackground source={images['beg_player_button']} style={styles.BegPlayerButton} resizeMode={'contain'}>
-              <CustomText style={styles.ButtonText}>{translate('tutorial.beg')}</CustomText>
-              <CustomImage source={images['arrow_select']} style={styles.ArrowNext} resizeMode={'contain'} />
-            </CustomImageBackground>
+            <Animated.View style={[BegButtonContainerStyle, BegButtonScaleBgStyle]}>
+              <CustomImageBackground source={images['beg_player_button']} style={styles.BegPlayerButton} resizeMode={'contain'}>
+                <Animated.View style={[styles.Center, ButtonTextOpacity]}>
+                  <CustomText style={styles.ButtonText}>{translate('tutorial.beg')}</CustomText>
+                  <CustomImage source={images['arrow_select']} style={styles.ArrowNext} resizeMode={'contain'} />
+                </Animated.View>
+              </CustomImageBackground>
+            </Animated.View>
           </CustomTouchableOpacity>
         </View>
       </View>

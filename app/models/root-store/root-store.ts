@@ -237,6 +237,8 @@ const rootAppStateActions = (self) => {
             /** Exiting the tutorial if user has already joined rooms for new game server  */
             const tableToExit = self.PokerTables.activeTable
             if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
+              self.rootStore.AppStateStore.setTutorialClosed(false)
+              self.rootStore.AppStateStore.setStartTutorialVisible(false)
               tableToExit?.setTableExiting?.(true)
               self.PokerTables?.exitTable?.(tableToExit, true)
               Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [

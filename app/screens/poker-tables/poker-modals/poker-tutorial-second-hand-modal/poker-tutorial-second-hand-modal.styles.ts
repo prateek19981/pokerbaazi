@@ -38,8 +38,19 @@ export const styles = StyleSheet.create({
 
   Title: {
     color: colors.palette.white,
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: fonts.medium,
+    textAlign: 'center',
+    marginHorizontal: 10,
+    marginBottom: 8
+  },
+
+  SubTitle: {
+    color: colors.palette.white,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    flexWrap: 'wrap',
+    textAlign: 'center',
   },
 
   Image: {
