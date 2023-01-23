@@ -1,8 +1,20 @@
 diff --git a/node_modules/react-native-reanimated/.DS_Store b/node_modules/react-native-reanimated/.DS_Store
 new file mode 100644
 index 0000000..e69de29
+diff --git a/node_modules/react-native-reanimated/Common/cpp/Fabric/ReanimatedUIManagerBinding.cpp b/node_modules/react-native-reanimated/Common/cpp/Fabric/ReanimatedUIManagerBinding.cpp
+index a847614..1cfd935 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/Fabric/ReanimatedUIManagerBinding.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/Fabric/ReanimatedUIManagerBinding.cpp
+@@ -115,7 +115,6 @@ jsi::Value ReanimatedUIManagerBinding::get(
+ 
+   // based on implementation from UIManagerBinding.cpp
+   auto methodName = name.utf8(runtime);
+-  SystraceSection s("ReanimatedUIManagerBinding::get", "name", methodName);
+   UIManager *uiManager = uiManager_.get();
+   NewestShadowNodesRegistry *newestShadowNodesRegistry =
+       newestShadowNodesRegistry_.get();
 diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
-index e6ee90d..5a3e0f3 100644
+index e6ee90d..5649204 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
 +++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
 @@ -99,7 +99,7 @@ NativeReanimatedModule::NativeReanimatedModule(
@@ -14,7 +26,16 @@ index e6ee90d..5a3e0f3 100644
    };
  
    auto updateDataSynchronously =
-@@ -246,7 +246,8 @@ jsi::Value NativeReanimatedModule::getDataSynchronously(
+@@ -146,6 +146,8 @@ NativeReanimatedModule::NativeReanimatedModule(
+       dispatchCommand,
+ #else
+       platformDepMethodsHolder.updatePropsFunction,
++      platformDepMethodsHolder.updateUiPropsFunction,
++      platformDepMethodsHolder.updateNativePropsFunction,
+       platformDepMethodsHolder.measureFunction,
+       platformDepMethodsHolder.scrollToFunction,
+ #endif
+@@ -246,7 +248,8 @@ jsi::Value NativeReanimatedModule::getDataSynchronously(
  
  jsi::Value NativeReanimatedModule::makeShareableClone(
      jsi::Runtime &rt,
@@ -24,7 +45,7 @@ index e6ee90d..5a3e0f3 100644
    std::shared_ptr<Shareable> shareable;
    if (value.isObject()) {
      auto object = value.asObject(rt);
-@@ -258,15 +259,24 @@ jsi::Value NativeReanimatedModule::makeShareableClone(
+@@ -258,15 +261,24 @@ jsi::Value NativeReanimatedModule::makeShareableClone(
        shareable = std::make_shared<ShareableRemoteFunction>(
            runtimeHelper, rt, object.asFunction(rt));
      } else if (object.isArray(rt)) {
@@ -53,7 +74,7 @@ index e6ee90d..5a3e0f3 100644
    } else if (value.isString()) {
      shareable = std::make_shared<ShareableString>(rt, value.asString(rt));
 diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
-index d15f196..0d8d8b6 100644
+index d15f196..056691d 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
 +++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.h
 @@ -52,8 +52,10 @@ class NativeReanimatedModule : public NativeReanimatedModuleSpec,
@@ -69,6 +90,15 @@ index d15f196..0d8d8b6 100644
  
    jsi::Value makeSynchronizedDataHolder(
        jsi::Runtime &rt,
+@@ -104,6 +106,8 @@ class NativeReanimatedModule : public NativeReanimatedModuleSpec,
+ 
+   void maybeRequestRender();
+   UpdatePropsFunction updatePropsFunction;
++  UpdateUiPropsFunction updateUiPropsFunction;
++  UpdateNativePropsFunction updateNativePropsFunction;
+ 
+   bool handleEvent(
+       const std::string &eventName,
 diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.cpp b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.cpp
 index 5489f55..738ed9d 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModuleSpec.cpp
@@ -375,14 +405,303 @@ index 7484141..911d149 100644
    }
    ~ShareableHandle() {
      if (runtimeHelper_->uiRuntimeDestroyed) {
+diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h b/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h
+index cc91187..419cbee 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h
++++ b/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h
+@@ -43,6 +43,13 @@ using UpdatePropsFunction = std::function<void(
+     int viewTag,
+     const jsi::Value &viewName,
+     const jsi::Object &object)>;
++using UpdateUiPropsFunction =
++    std::function<void(jsi::Runtime &rt, const jsi::Value &updates)>;
++using UpdateNativePropsFunction = std::function<void(
++    jsi::Runtime &rt,
++    int viewTag,
++    const jsi::Value &viewName,
++    const jsi::Value &nativeProps)>;
+ using ScrollToFunction = std::function<void(int, double, double, bool)>;
+ using MeasureFunction =
+     std::function<std::vector<std::pair<std::string, double>>(int)>;
+@@ -75,6 +82,8 @@ struct PlatformDepMethodsHolder {
+   SynchronouslyUpdateUIPropsFunction synchronouslyUpdateUIPropsFunction;
+ #else
+   UpdatePropsFunction updatePropsFunction;
++  UpdateUiPropsFunction updateUiPropsFunction;
++  UpdateNativePropsFunction updateNativePropsFunction;
+   ScrollToFunction scrollToFunction;
+   MeasureFunction measureFunction;
+   ConfigurePropsFunction configurePropsFunction;
+diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
+index daa3adc..189bd66 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
+@@ -103,6 +103,8 @@ void RuntimeDecorator::decorateRuntime(
+ void RuntimeDecorator::decorateUIRuntime(
+     jsi::Runtime &rt,
+     const UpdatePropsFunction updateProps,
++    const UpdateUiPropsFunction updateUiProps,
++    const UpdateNativePropsFunction updateNativeProps,
+     const MeasureFunction measure,
+ #ifdef RCT_NEW_ARCH_ENABLED
+     const RemoveShadowNodeFromRegistryFunction removeShadowNodeFromRegistry,
+@@ -176,7 +178,7 @@ void RuntimeDecorator::decorateUIRuntime(
+     return measure(rt, args[0]);
+   };
+ #else
+-  auto clb = [updateProps](
++  auto clbUpdateProps = [updateProps](
+                  jsi::Runtime &rt,
+                  const jsi::Value &thisValue,
+                  const jsi::Value *args,
+@@ -188,9 +190,42 @@ void RuntimeDecorator::decorateUIRuntime(
+     return jsi::Value::undefined();
+   };
+   jsi::Value updatePropsHostFunction = jsi::Function::createFromHostFunction(
+-      rt, jsi::PropNameID::forAscii(rt, "_updatePropsPaper"), 3, clb);
++      rt, jsi::PropNameID::forAscii(rt, "_updatePropsPaper"), 3, clbUpdateProps);
+   rt.global().setProperty(rt, "_updatePropsPaper", updatePropsHostFunction);
+ 
++  auto clbUpdateUiProps = [updateUiProps](
++                  jsi::Runtime &rt,
++                  const jsi::Value &thisValue,
++                  const jsi::Value *args,
++                  const size_t count) -> jsi::Value {
++    const auto &updates = args[0];
++    updateUiProps(rt, updates);
++    return jsi::Value::undefined();
++  };
++  jsi::Value updateUiPropsHostFunction = jsi::Function::createFromHostFunction(
++      rt, jsi::PropNameID::forAscii(rt, "_updateUiPropsPaper"), 1, clbUpdateUiProps);
++  rt.global().setProperty(rt, "_updateUiPropsPaper", updateUiPropsHostFunction);
++
++  auto clbUpdateNativeProps = [updateNativeProps](
++                   jsi::Runtime &rt,
++                   const jsi::Value &thisValue,
++                   const jsi::Value *args,
++                   const size_t count) -> jsi::Value {
++    const auto viewTag = args[0].asNumber();
++    const auto &viewName = args[1];
++    const auto &nativeProps = args[2];
++    updateNativeProps(rt, viewTag, viewName, nativeProps);
++    return jsi::Value::undefined();
++  };
++  jsi::Value updateNativePropsHostFunction =
++      jsi::Function::createFromHostFunction(
++          rt,
++          jsi::PropNameID::forAscii(rt, "_updateNativePropsPaper"),
++          2,
++          clbUpdateNativeProps);
++  rt.global().setProperty(
++      rt, "_updateNativePropsPaper", updateNativePropsHostFunction);
++
+   auto _scrollTo = [scrollTo](
+                        jsi::Runtime &rt,
+                        const jsi::Value &thisValue,
+diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h
+index f1d8cdd..922046a 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h
++++ b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h
+@@ -38,6 +38,8 @@ class RuntimeDecorator {
+   static void decorateUIRuntime(
+       jsi::Runtime &rt,
+       const UpdatePropsFunction updateProps,
++      const UpdateUiPropsFunction updateUiProps,
++      const UpdateNativePropsFunction updateNativeProps,
+       const MeasureFunction measure,
+ #ifdef RCT_NEW_ARCH_ENABLED
+       const RemoveShadowNodeFromRegistryFunction removeShadowNodeFromRegistry,
 diff --git a/node_modules/react-native-reanimated/android/.DS_Store b/node_modules/react-native-reanimated/android/.DS_Store
 new file mode 100644
 index 0000000..e69de29
+diff --git a/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp b/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp
+index 2cfec9f..21f0020 100644
+--- a/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp
++++ b/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.cpp
+@@ -114,6 +114,20 @@ void NativeProxy::installJSIBindings(
+     this->updateProps(rt, viewTag, props);
+   };
+ 
++  auto updateUiPropsFunction =
++      [this](jsi::Runtime &rt, const jsi::Value &updates) {
++        this->updateUiProps(rt, updates);
++      };
++
++  auto updateNativePropsFunction = [this](
++                                       jsi::Runtime &rt,
++                                       int viewTag,
++                                       const jsi::Value &viewName,
++                                       const jsi::Value &nativeProps) {
++    // viewName is for iOS only, we skip it here
++    this->updateNativeProps(rt, viewTag, nativeProps);
++  };
++
+   auto measureFunction =
+       [this](int viewTag) -> std::vector<std::pair<std::string, double>> {
+     return measure(viewTag);
+@@ -249,6 +263,8 @@ void NativeProxy::installJSIBindings(
+       synchronouslyUpdateUIPropsFunction,
+ #else
+       updatePropsFunction,
++      updateUiPropsFunction,
++      updateNativePropsFunction,
+       scrollToFunction,
+       measureFunction,
+       configurePropsFunction,
+@@ -416,6 +432,16 @@ void NativeProxy::registerEventHandler(
+       EventHandler::newObjectCxxArgs(std::move(handler)).get());
+ }
+ 
++inline jni::local_ref<ReadableMap::javaobject> castReadableMap(
++    jni::local_ref<ReadableNativeMap::javaobject> const &nativeMap) {
++  return make_local(reinterpret_cast<ReadableMap::javaobject>(nativeMap.get()));
++}
++
++inline jni::local_ref<WritableMap::javaobject> castWritableMap(
++    jni::local_ref<WritableNativeMap::javaobject> const &nativeMap) {
++  return make_local(reinterpret_cast<WritableMap::javaobject>(nativeMap.get()));
++}
++
+ #ifdef RCT_NEW_ARCH_ENABLED
+ // nothing
+ #else
+@@ -430,6 +456,30 @@ void NativeProxy::updateProps(
+       javaPart_.get(), viewTag, JNIHelper::ConvertToPropsMap(rt, props).get());
+ }
+ 
++void NativeProxy::updateUiProps(jsi::Runtime &rt, const jsi::Value &updates) {
++  static const auto method =
++      javaPart_->getClass()
++          ->getMethod<void(jni::local_ref<ReadableMap::javaobject>)>(
++              "updateUiProps");
++  jni::local_ref<ReadableMap::javaobject> javaUpdates = castReadableMap(
++      ReadableNativeMap::newObjectCxxArgs(jsi::dynamicFromValue(rt, updates)));
++  method(javaPart_.get(), javaUpdates);
++}
++
++void NativeProxy::updateNativeProps(
++    jsi::Runtime &rt,
++    int viewTag,
++    const jsi::Value &nativeProps) {
++  static const auto method =
++      javaPart_->getClass()
++          ->getMethod<void(int, jni::local_ref<WritableMap::javaobject>)>(
++              "updateNativeProps");
++  jni::local_ref<WritableMap::javaobject> javaNativeProps =
++      castWritableMap(WritableNativeMap::newObjectCxxArgs(
++          jsi::dynamicFromValue(rt, nativeProps)));
++  method(javaPart_.get(), viewTag, javaNativeProps);
++}
++
+ void NativeProxy::scrollTo(int viewTag, double x, double y, bool animated) {
+   auto method =
+       javaPart_->getClass()->getMethod<void(int, double, double, bool)>(
+diff --git a/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.h b/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.h
+index 70a9c9a..69574ef 100644
+--- a/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.h
++++ b/node_modules/react-native-reanimated/android/src/main/cpp/NativeProxy.h
+@@ -188,10 +188,6 @@ class NativeProxy : public jni::HybridClass<NativeProxy> {
+   void installJSIBindings(
+       jni::alias_ref<JavaMessageQueueThread::javaobject> messageQueueThread,
+       jni::alias_ref<JFabricUIManager::javaobject> fabricUIManager);
+-  void synchronouslyUpdateUIProps(
+-      jsi::Runtime &rt,
+-      Tag viewTag,
+-      const jsi::Value &uiProps);
+ #else
+   void installJSIBindings(
+       jni::alias_ref<JavaMessageQueueThread::javaobject> messageQueueThread);
+@@ -215,9 +211,17 @@ class NativeProxy : public jni::HybridClass<NativeProxy> {
+       std::function<void(int, int)> keyboardEventDataUpdater);
+   void unsubscribeFromKeyboardEvents(int listenerId);
+ #ifdef RCT_NEW_ARCH_ENABLED
+-  // nothing
++  void synchronouslyUpdateUIProps(
++      jsi::Runtime &rt,
++      Tag viewTag,
++      const jsi::Value &uiProps);
+ #else
+   void updateProps(jsi::Runtime &rt, int viewTag, const jsi::Object &props);
++  void updateUiProps(jsi::Runtime &rt, const jsi::Value &updates);
++  void updateNativeProps(
++      jsi::Runtime &rt,
++      int viewTag,
++      const jsi::Value &nativeProps);
+   void scrollTo(int viewTag, double x, double y, bool animated);
+   std::vector<std::pair<std::string, double>> measure(int viewTag);
+ #endif
+diff --git a/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/NodesManager.java b/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/NodesManager.java
+index 1d18851..d107598 100644
+--- a/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/NodesManager.java
++++ b/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/NodesManager.java
+@@ -29,6 +29,7 @@ import com.facebook.react.uimanager.events.RCTEventEmitter;
+ import com.swmansion.reanimated.layoutReanimation.AnimationsManager;
+ import java.util.ArrayList;
+ import java.util.Collections;
++import java.util.Iterator;
+ import java.util.LinkedList;
+ import java.util.List;
+ import java.util.Map;
+@@ -366,6 +367,24 @@ public class NodesManager implements EventDispatcherListener {
+     }
+   }
+ 
++  public void updateUiProps(ReadableMap updates) {
++    Iterator<Map.Entry<String, Object>> iterator = updates.getEntryIterator();
++    while (iterator.hasNext()) {
++      Map.Entry<String, Object> entry = (Map.Entry<String, Object>) iterator.next();
++      String key = (String) entry.getKey();
++      int viewTag = Integer.parseInt(key);
++      Object props = entry.getValue();
++      ReactStylesDiffMap reactStylesDiffMap = new ReactStylesDiffMap((ReadableMap) props);
++      mUIImplementation.synchronouslyUpdateViewOnUIThread(viewTag, reactStylesDiffMap);
++    }
++  }
++
++  public void updateNativeProps(int viewTag, WritableMap nativeProps) {
++    if (viewTag != View.NO_ID) {
++      enqueueUpdateViewOnNativeThread(viewTag, nativeProps, true);
++    }
++  }
++
+   public void synchronouslyUpdateUIProps(int viewTag, ReadableMap uiProps) {
+     compatibility.synchronouslyUpdateUIProps(viewTag, uiProps);
+   }
+diff --git a/node_modules/react-native-reanimated/android/src/paper/java/com/swmansion/reanimated/NativeProxy.java b/node_modules/react-native-reanimated/android/src/paper/java/com/swmansion/reanimated/NativeProxy.java
+index 2922d41..47225ce 100644
+--- a/node_modules/react-native-reanimated/android/src/paper/java/com/swmansion/reanimated/NativeProxy.java
++++ b/node_modules/react-native-reanimated/android/src/paper/java/com/swmansion/reanimated/NativeProxy.java
+@@ -194,6 +194,16 @@ public class NativeProxy {
+     mNodesManager.updateProps(viewTag, props);
+   }
+ 
++  @DoNotStrip
++  private void updateUiProps(ReadableMap updates) {
++    mNodesManager.updateUiProps(updates);
++  }
++
++  @DoNotStrip
++  private void updateNativeProps(int viewTag, WritableMap nativeProps) {
++    mNodesManager.updateNativeProps(viewTag, nativeProps);
++  }
++
+   @DoNotStrip
+   private void synchronouslyUpdateUIProps(int viewTag, ReadableMap uiProps) {
+     mNodesManager.synchronouslyUpdateUIProps(viewTag, uiProps);
 diff --git a/node_modules/react-native-reanimated/plugin.js b/node_modules/react-native-reanimated/plugin.js
-index af332b7..46dc2da 100644
+index af332b7..4b5a19f 100644
 --- a/node_modules/react-native-reanimated/plugin.js
 +++ b/node_modules/react-native-reanimated/plugin.js
-@@ -148,8 +148,6 @@ const blacklistedFunctions = new Set([
+@@ -73,6 +73,8 @@ const globals = new Set([
+   '_updateDataSynchronously',
+   'eval',
+   '_updatePropsPaper',
++  '_updateUiPropsPaper',
++  '_updateNativePropsPaper',
+   '_updatePropsFabric',
+   '_removeShadowNodeFromRegistry',
+   'RegExp',
+@@ -148,8 +150,6 @@ const blacklistedFunctions = new Set([
    'includes',
  ]);
  
@@ -391,7 +710,7 @@ index af332b7..46dc2da 100644
  const gestureHandlerGestureObjects = new Set([
    // from https://github.com/software-mansion/react-native-gesture-handler/blob/new-api/src/handlers/gestures/gestureObjects.ts
    'Tap',
-@@ -429,7 +427,6 @@ function makeWorklet(t, fun, state) {
+@@ -429,7 +429,6 @@ function makeWorklet(t, fun, state) {
  
    const closure = new Map();
    const closureGenerator = new ClosureGenerator();
@@ -399,7 +718,7 @@ index af332b7..46dc2da 100644
  
    // remove 'worklet'; directive before generating string
    fun.traverse({
-@@ -471,13 +468,6 @@ function makeWorklet(t, fun, state) {
+@@ -471,13 +470,6 @@ function makeWorklet(t, fun, state) {
      inputSourceMap: codeObject.map,
    });
  
@@ -413,7 +732,7 @@ index af332b7..46dc2da 100644
    traverse(transformed.ast, {
      ReferencedIdentifier(path) {
        const name = path.node.name;
-@@ -552,6 +542,35 @@ function makeWorklet(t, fun, state) {
+@@ -552,6 +544,35 @@ function makeWorklet(t, fun, state) {
      lineOffset -= closure.size + 2;
    }
  
@@ -449,7 +768,7 @@ index af332b7..46dc2da 100644
    const statements = [
      t.variableDeclaration('const', [
        t.variableDeclarator(privateFunctionId, funExpression),
-@@ -563,22 +582,15 @@ function makeWorklet(t, fun, state) {
+@@ -563,22 +584,15 @@ function makeWorklet(t, fun, state) {
          closureGenerator.generate(t, variables, closure.keys())
        )
      ),
@@ -474,7 +793,7 @@ index af332b7..46dc2da 100644
        )
      ),
      t.expressionStatement(
-@@ -586,30 +598,14 @@ function makeWorklet(t, fun, state) {
+@@ -586,30 +600,14 @@ function makeWorklet(t, fun, state) {
          '=',
          t.memberExpression(
            privateFunctionId,
@@ -507,7 +826,7 @@ index af332b7..46dc2da 100644
    if (!isRelease()) {
      statements.unshift(
        t.variableDeclaration('const', [
-@@ -638,22 +634,6 @@ function makeWorklet(t, fun, state) {
+@@ -638,22 +636,6 @@ function makeWorklet(t, fun, state) {
      );
    }
  
@@ -530,7 +849,7 @@ index af332b7..46dc2da 100644
    statements.push(t.returnStatement(privateFunctionId));
  
    const newFun = t.functionExpression(fun.id, [], t.blockStatement(statements));
-@@ -872,32 +852,6 @@ function processWorklets(t, path, state) {
+@@ -872,32 +854,6 @@ function processWorklets(t, path, state) {
    }
  }
  
@@ -585,7 +904,7 @@ index 7897e08..cabeae6 100644
  
    makeSynchronizedDataHolder<T>(
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts b/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
-index 174405a..aa6960e 100644
+index 174405a..c668cfa 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
 +++ b/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
 @@ -1,4 +1,4 @@
@@ -602,7 +921,133 @@ index 174405a..aa6960e 100644
  
  // copied from react-native/Libraries/Components/View/ReactNativeStyleAttributes
  export const colorProps = [
-@@ -69,11 +70,15 @@ if (shouldBeUseWeb()) {
+@@ -28,6 +29,125 @@ export const colorProps = [
+ 
+ export const ColorProperties = !isConfigured() ? [] : makeShareable(colorProps);
+ 
++const uiPropsSet = Object.keys({
++  opacity: true,
++  transform: true,
++  /* colors */
++  backgroundColor: true,
++  borderRightColor: true,
++  borderBottomColor: true,
++  borderColor: true,
++  borderEndColor: true,
++  borderLeftColor: true,
++  borderStartColor: true,
++  borderTopColor: true,
++  /* ios styles */
++  shadowOpacity: true,
++  shadowRadius: true,
++  /* legacy android transform properties */
++  scaleX: true,
++  scaleY: true,
++  translateX: true,
++  translateY: true,
++});
++
++const nativePropsSet = Object.keys({
++  borderBottomWidth: true,
++  borderEndWidth: true,
++  borderLeftWidth: true,
++  borderRightWidth: true,
++  borderStartWidth: true,
++  borderTopWidth: true,
++  borderWidth: true,
++  bottom: true,
++  flex: true,
++  flexGrow: true,
++  flexShrink: true,
++  height: true,
++  left: true,
++  margin: true,
++  marginBottom: true,
++  marginEnd: true,
++  marginHorizontal: true,
++  marginLeft: true,
++  marginRight: true,
++  marginStart: true,
++  marginTop: true,
++  marginVertical: true,
++  maxHeight: true,
++  maxWidth: true,
++  minHeight: true,
++  minWidth: true,
++  padding: true,
++  paddingBottom: true,
++  paddingEnd: true,
++  paddingHorizontal: true,
++  paddingLeft: true,
++  paddingRight: true,
++  paddingStart: true,
++  paddingTop: true,
++  paddingVertical: true,
++  right: true,
++  start: true,
++  top: true,
++  width: true,
++  zIndex: true,
++  borderBottomEndRadius: true,
++  borderBottomLeftRadius: true,
++  borderBottomRightRadius: true,
++  borderBottomStartRadius: true,
++  borderRadius: true,
++  borderTopEndRadius: true,
++  borderTopLeftRadius: true,
++  borderTopRightRadius: true,
++  borderTopStartRadius: true,
++  elevation: true,
++  fontSize: true,
++  lineHeight: true,
++  textShadowRadius: true,
++  letterSpacing: true,
++  /* strings */
++  display: true,
++  backfaceVisibility: true,
++  overflow: true,
++  resizeMode: true,
++  fontStyle: true,
++  fontWeight: true,
++  textAlign: true,
++  textDecorationLine: true,
++  fontFamily: true,
++  textAlignVertical: true,
++  fontVariant: true,
++  textDecorationStyle: true,
++  textTransform: true,
++  writingDirection: true,
++  /* text color */
++  color: true,
++  tintColor: true,
++  shadowColor: true,
++  placeholderTextColor: true,
++});
++
++function updateUiPropsPaperBatched(
++  tag: number,
++  _name: string,
++  updates: StyleProps | AnimatedStyle
++) {
++  'worklet';
++  if (!global.uiPropUpdates) global.uiPropUpdates = {};
++  if (!global.uiPropUpdatesCount) global.uiPropUpdatesCount = { count: 0 };
++  global.uiPropUpdates[tag] = updates;
++  global.uiPropUpdatesCount.count = (global.uiPropUpdatesCount.count || 0) + 1;
++  if (global.uiPropUpdatesCount.count === 1) {
++    global.setImmediate(() => {
++      'worklet';
++      _updateUiPropsPaper(global.uiPropUpdates);
++      global.uiPropUpdates = {};
++      global.uiPropUpdatesCount.count = 0;
++    });
++  }
++}
++
+ let updatePropsByPlatform;
+ if (shouldBeUseWeb()) {
+   updatePropsByPlatform = (
+@@ -69,18 +189,49 @@ if (shouldBeUseWeb()) {
      ): void => {
        'worklet';
  
@@ -614,11 +1059,38 @@ index 174405a..aa6960e 100644
        }
 +      _endSection();
 +
++      _beginSection('hasJsNativeProps');
++      let hasNativeProps = false;
++      let hasJsProps = false;
++      for (const key of Object.keys(updates)) {
++        if (uiPropsSet.includes(key)) {
++          // do nothing
++        } else if (nativePropsSet.includes(key)) {
++          hasNativeProps = true;
++        } else {
++          hasJsProps = true;
++        }
++      }
++      _endSection();
++
++      let nativeUpdatePropsFunction: typeof _updatePropsPaper;
++      if (!hasNativeProps && !hasJsProps) {
++        // only UI props
++        nativeUpdatePropsFunction = updateUiPropsPaperBatched;
++      } else if (!hasJsProps) {
++        // only UI or native props
++        nativeUpdatePropsFunction = _updateNativePropsPaper;
++      } else {
++        // has JS props, use general implementation
++        nativeUpdatePropsFunction = _updatePropsPaper;
++      }
++
 +      _beginSection('updateProps');
        viewDescriptors.value.forEach((viewDescriptor) => {
-         _updatePropsPaper(
+-        _updatePropsPaper(
++        nativeUpdatePropsFunction(
            viewDescriptor.tag,
-@@ -81,6 +86,7 @@ if (shouldBeUseWeb()) {
+           viewDescriptor.name || 'RCTView',
            updates
          );
        });
@@ -693,6 +1165,56 @@ index f1a19e0..6cc7f6c 100644
 +  }
 +
 +}
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts b/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts
+index 5b35eda..5df7bad 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/globals.d.ts
+@@ -45,6 +45,14 @@ declare global {
+     name: string,
+     updates: StyleProps | AnimatedStyle
+   ) => void;
++  const _updateUiPropsPaper: (
++    updates: Record<number, StyleProps | AnimatedStyle>
++  ) => void;
++  const _updateNativePropsPaper: (
++    tag: number,
++    name: string,
++    updates: StyleProps | AnimatedStyle
++  ) => void;
+   const _updatePropsFabric: (
+     shadowNodeWrapper: ShadowNodeWrapper,
+     props: StyleProps | AnimatedStyle
+@@ -75,6 +83,7 @@ declare global {
+   const _frameCallbackRegistry: FrameCallbackRegistryUI;
+   const requestAnimationFrame: (callback: (time: number) => void) => number;
+   const console: Console;
++  const _setImmediateFunction: (() => void) | undefined;
+ 
+   namespace NodeJS {
+     interface Global {
+@@ -105,6 +114,14 @@ declare global {
+         name: string,
+         updates: StyleProps | AnimatedStyle
+       ) => void;
++      _updateUiPropsPaper: (
++        updates: Record<number, StyleProps | AnimatedStyle>
++      ) => void;
++      _updateNativePropsPaper: (
++        tag: number,
++        name: string,
++        updates: StyleProps | AnimatedStyle
++      ) => void;
+       _updatePropsFabric: (
+         shadowNodeWrapper: ShadowNodeWrapper,
+         props: StyleProps | AnimatedStyle
+@@ -141,6 +158,7 @@ declare global {
+       __mapperRegistry?: MapperRegistry;
+       requestAnimationFrame: (callback: (time: number) => void) => number;
+       console: Console;
++      _setImmediateFunction: (() => void) | undefined;
+     }
+   }
+ }
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
 index 50533d1..6677c4d 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
@@ -776,7 +1298,7 @@ index 667ba24..cf3d9ee 100644
  }
  
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/initializers.ts b/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
-index 9b7efdb..b4aac0c 100644
+index 9b7efdb..b6229e3 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
 +++ b/node_modules/react-native-reanimated/src/reanimated2/initializers.ts
 @@ -29,18 +29,20 @@ function valueUnpacker(objectToUnpack: any, category?: string): any {
@@ -827,6 +1349,28 @@ index 9b7efdb..b4aac0c 100644
      }
      const functionInstance = workletFun.bind(objectToUnpack);
      objectToUnpack._recur = functionInstance;
+@@ -130,6 +132,10 @@ export function initializeUIRuntime() {
+             const currentCallbacks = callbacks;
+             callbacks = [];
+             currentCallbacks.forEach((f) => f(timestamp));
++            if (global._setImmediateFunction !== undefined) {
++              global._setImmediateFunction();
++              global._setImmediateFunction = undefined;
++            }
+           });
+         }
+         // Reanimated currently does not support cancelling calbacks requested with
+@@ -138,6 +144,10 @@ export function initializeUIRuntime() {
+         // attempt to store the value returned from rAF and use it for cancelling.
+         return -1;
+       };
++      // @ts-ignore fix types
++      global.setImmediate = (callback: () => void) => {
++        global._setImmediateFunction = callback;
++      };
+     }
+   })();
+ }
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/shareables.ts b/node_modules/react-native-reanimated/src/reanimated2/shareables.ts
 index dc7e77c..c86b045 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/shareables.ts
