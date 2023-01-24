@@ -21,7 +21,6 @@ export const PokerSetTables = observer(() => {
         openTableIds: [table],
         disableAnimation: true,
       })
-      RootNavigation.dispatch(StackActions.popToTop())
 
     } else {
       if (table.isZoom) {
@@ -31,7 +30,6 @@ export const PokerSetTables = observer(() => {
             openTableIds: [table],
             disableAnimation: true,
           })
-          RootNavigation.dispatch(StackActions.popToTop())
         } else {
           Alert.alert(
             translate(`zoomGame.startingZoom`),
@@ -63,7 +61,6 @@ export const PokerSetTables = observer(() => {
         openTableIds: data,
         disableAnimation: true,
       })
-      RootNavigation.dispatch(StackActions.popToTop())
     } else if (event === 'zoom-go-to-table') {
       try {
         const { zoomTable } = data

@@ -78,7 +78,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
     if ((prevIndex !== index) || force) {
       requestAnimationFrame(() => {
-        sceneViewContainerRef.current.scrollTo({ x: tabPositionData.initialScrollOffset + (index * width), animated })
+        sceneViewContainerRef.current?.scrollTo({ x: tabPositionData.initialScrollOffset + (index * width), animated })
       })
     }
   }).current
@@ -114,7 +114,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
       if (Math.ceil(Math.abs(scrollXValue)) % Math.ceil(width) === 0) {
 
         requestAnimationFrame(() => {
-          sceneViewContainerRef.current.scrollTo({ x: tabPositionData.initialScrollOffset + (tabPositionData.activeIndex * width), animated: false })
+          sceneViewContainerRef.current?.scrollTo({ x: tabPositionData.initialScrollOffset + (tabPositionData.activeIndex * width), animated: false })
           shiftTabs(false, false)
         })
 

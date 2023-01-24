@@ -311,7 +311,7 @@ const pokerTableModelHooks = (self) => ({
 
           self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
           self.room.setSeatAnimShown(false)
-          if (self.rootStore.PokerTables.openTables.length === 0) {
+          if (self.rootStore.PokerTables?.openTables?.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
           if (![TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID, TABLE_QUIT_REASON.DUE_TO_SITOUT].includes(data.code)) {
@@ -439,7 +439,7 @@ const pokerTableModelHooks = (self) => ({
     if (reasonCode === LOBBY_QUIT_REASON.SITOUT_TIME_EXPIRED) {
       self.setUserKickedOut(true)
       self.sitOutRefId = null
-      const currentIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === self.roomId)
+      const currentIndex = self.rootStore.PokerTables?.openTables?.findIndex(table => table.roomId === self.roomId)
       const roomId = `Zoom-buy-in-${currentIndex}`
       const playerHide = { timestamp: null, seatId: 0 }
       const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
@@ -948,7 +948,7 @@ const pokerTableEventActions = (self) => ({
 const pokerTableViews = (self) => ({
 
   get tableIndex () {
-    return self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAnimationShiftSeats() {

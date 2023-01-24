@@ -1440,7 +1440,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const roomId = table.roomId
         const leaveSeatAction = () => {
           try {
-            const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+            const table = store.PokerTables?.openTables?.find((table) => table.roomId === roomId)
             table.quitLobby(gameState?.userSeatId)
             modals.commonMessage.current?.hide()
           } catch (error) {

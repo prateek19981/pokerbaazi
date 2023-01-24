@@ -38,7 +38,7 @@ export function getFirebaseUser () {
 }
 export const getDecodedToken: any = () => {
   return new Promise((resolve, reject) => {
-    getFirebaseInstance().auth().currentUser.getIdTokenResult().then((result) => {
+    getFirebaseInstance().auth().currentUser?.getIdTokenResult().then((result) => {
       resolve(result)
     }).catch((err) => {
       reject(err)

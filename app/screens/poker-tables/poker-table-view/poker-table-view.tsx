@@ -35,8 +35,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const { roomId, sharedComponents } = props
 
   const store = useStores()
-  const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-  const tableIndex = store.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
+  const table = store.PokerTables?.openTables?.find((table) => table.roomId === roomId)
+  const tableIndex = store.PokerTables?.openTables?.findIndex((table) => table.roomId === roomId)
   const gameState = table?.c?.gameState
   const prevRoomId = useRef<number>(null)
   // numberOfCards, numberOfSeats - params added in table store
