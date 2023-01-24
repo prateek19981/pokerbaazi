@@ -850,7 +850,8 @@ const pokerTableEventActions = (self) => ({
         gameState.gameTableMessagesDetails = {
           id: 299,
           message: 'You need to add more chips to the table in order to continue.',
-          timestamp: null
+          timestamp: null,
+          isAllInFold: self.isTableAllInFold
         }
         gameState.gameHandId = self.room.gameState.gameHandId
 
