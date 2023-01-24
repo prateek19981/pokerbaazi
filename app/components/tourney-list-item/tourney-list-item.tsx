@@ -112,7 +112,7 @@ const BottomContainerData = (props:any) => {
       </View>
       {
         completionTime
-          ? <CustomText style={styles.TournamentEndText}>{`Takes ~${completionTimeText} to complete`}</CustomText>
+          ? <CustomText style={styles.TournamentEndText}>{`Takes ~ ${completionTimeText} to complete`}</CustomText>
           : null
       }
     </View>

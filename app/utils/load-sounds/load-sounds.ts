@@ -233,7 +233,7 @@ class Sound {
    * @param volume: { value lies between 0(min) to 1(max) }
    */
   setVolume(volume = 1) {
-    this.adapters[0].setVolume(volume)
+    this.adapters[0]?.setVolume(volume)
   }
 }
 
