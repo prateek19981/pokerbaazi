@@ -184,11 +184,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
   }
 
-  const onRefresh = useRef(async () => {
+  const onRefresh = async () => {
     setRefreshing(true)
     await fetchData()
     setRefreshing(false)
-  }).current
+  }
 
   const onViewAllFiltersPress = useRef(() => {
     store.HomeCashGamesGroupsStore.setIsFilterModalVisible(true)

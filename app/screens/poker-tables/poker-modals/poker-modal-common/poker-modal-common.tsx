@@ -56,7 +56,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     if (data.id === MESSAGE_ID.NO_BALANCE) {
       data = {
         buttons: [
-          { label: 'Top-up', handler: data.topUpAction },
+          !data.isAllInFold && { label: 'Top-up', handler: data.topUpAction },
           { label: Device.isFull ? 'Buy chips' : 'Claim Chips', handler: buyChips },
           { label: 'Leave seat', handler: data.leaveSeatAction }
         ],

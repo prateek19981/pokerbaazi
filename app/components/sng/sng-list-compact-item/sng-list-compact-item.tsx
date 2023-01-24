@@ -74,7 +74,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
       useRn={true}
       animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       onPress={() => onPress(tourney)}
-      unstable_pressDelay={50}
+      unstable_pressDelay={150}
     >
       <View style={styles.UserInfoContainer}>
         <View style={styles.CenterSpacedRow}>

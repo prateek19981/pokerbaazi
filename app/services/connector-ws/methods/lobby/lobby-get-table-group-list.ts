@@ -222,6 +222,9 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
             timerTournamentEndLevel: this.parseInt(tourney.timerTournamentEndLevel),
             tournamentMinPlayers: this.parseInt(tourney.tournamentMinPlayers),
             tournamentEndTime: this.parseInt(tourney.tournamentEndTime),
+            completionTime: this.parseInt(tourney.approximateRuntime),
+            lateRegEndTime: this.parseInt(tourney.lateRegistrationEndTime),
+            tourneyShortName: this.parseString(tourney.lobbyName),
           })
         })
     }
@@ -341,6 +344,9 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
           firstRankPrize: this.parseInt(tourney.firstPrizeAmount),
           isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
           prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
+          completionTime: this.parseInt(tourney.approximateRuntime),
+          lateRegEndTime: this.parseInt(tourney.lateRegistrationEndTime),
+          tourneyShortName: this.parseString(tourney.lobbyName),
         })
       })
     })

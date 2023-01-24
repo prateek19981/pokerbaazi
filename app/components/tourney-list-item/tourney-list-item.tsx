@@ -112,7 +112,7 @@ const BottomContainerData = (props:any) => {
       </View>
       {
         completionTime
-          ? <CustomText style={styles.TournamentEndText}>{`Takes ~${completionTimeText} to complete`}</CustomText>
+          ? <CustomText style={styles.TournamentEndText}>{`Takes ~ ${completionTimeText} to complete`}</CustomText>
           : null
       }
     </View>
@@ -193,7 +193,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       cardView={true}
       style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
       onPress={() => onPress(tourney)}
-      unstable_pressDelay={50}
+      unstable_pressDelay={150}
     >
       <View style={styles.CardTopContainer}>
         <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>

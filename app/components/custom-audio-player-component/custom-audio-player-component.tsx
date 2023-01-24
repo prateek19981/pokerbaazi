@@ -47,8 +47,8 @@ export const CustomAudioPlayerComponent = observer(
     const playAudio = async () => {
       audioAdapter = audioManager?.play(onEnd)
       store.CustomAudioPlayerStore.setPlaying(true)
-      store.CustomAudioPlayerStore.setTitle(audioManager.getTitle())
-      store.CustomAudioPlayerStore.setTotalDuration(Math.floor(audioManager.getTotalDuration()))
+      store.CustomAudioPlayerStore.setTitle(audioManager?.getTitle())
+      store.CustomAudioPlayerStore.setTotalDuration(Math.floor(audioManager?.getTotalDuration()))
     }
 
     const pauseAudio = async () => {
@@ -92,7 +92,7 @@ export const CustomAudioPlayerComponent = observer(
     }
 
     const setAudioVolume = (volume?: number) => {
-      audioManager.setVolume(volume)
+      audioManager?.setVolume(volume)
     }
 
     useEffect(() => {

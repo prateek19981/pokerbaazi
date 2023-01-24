@@ -59,7 +59,7 @@ export class EventQueueManager {
     if (drainMode) {
       while (true) {
 
-        const index = this.eventQueue.findIndex(e => (e.params.timestamp < (Date.now() - (getEventExpiry(e) || 0))))
+        const index = this.eventQueue.findIndex(e => (e.params?.timestamp < (Date.now() - (getEventExpiry(e) || 0))))
         const event = index >= 0 ? this.eventQueue.splice(index, 1)[0] : null
 
         if (event) this.events.emit('model', event.type, { ...event.params, timestamp: null }); else break
