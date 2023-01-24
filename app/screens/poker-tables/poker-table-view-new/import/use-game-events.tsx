@@ -1067,7 +1067,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-move-chips-win-chips') {
         (async () => {
           try {
-            await blocks.bankChips?.current?.isWait()
+            // await blocks.bankChips?.current?.isWait()
             // await Promise.all([
             //   blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
             //   blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
