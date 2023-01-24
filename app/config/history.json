@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-01-24T10:13:08.939Z",
+    "version": "2.2.608+staging-test.soft",
+    "changes": [
+      "Fixed - Chips not going to winner"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.608.apk"
+  },
+  {
     "time": "2023-01-23T13:45:28.130Z",
     "version": "2.2.607+staging-test.soft",
     "changes": [
