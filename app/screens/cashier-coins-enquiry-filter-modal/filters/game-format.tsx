@@ -1,8 +1,8 @@
 import React, { useRef } from 'react'
 import { View } from 'react-native'
 
-import { CheckBox } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CheckBox, Icon } from '@components'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './filters.styles'
 import { useStores } from '@models'

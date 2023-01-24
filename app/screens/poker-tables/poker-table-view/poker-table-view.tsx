@@ -24,9 +24,10 @@ import { TableCoinsPopupButton } from '../poker-table-view-new/components/table-
 import { tableBackgrounds, tableDesks } from './assets'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
-import { GameVariants, GAME_LIST_TYPE } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
+import { TablePauseButton } from './components/table-pause-button/table-pause-button'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -156,7 +157,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           (table.lobbyId === 11 && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
           (table.isEventQueueEnabled &&
             (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) &&
-            params.timestamp))
+            params?.timestamp))
       ) {
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
@@ -339,6 +340,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
       <TableNextButton modals={modals} table={table} gameState={gameState}/>
       <TableSoundButton modals={modals} table={table} gameState={gameState}/>
+      <TablePauseButton modals={modals} table={table} gameState={gameState}/>
 
       <View style={styles.TableContainer}>
         <CustomImage

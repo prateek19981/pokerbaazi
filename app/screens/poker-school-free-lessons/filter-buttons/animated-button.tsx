@@ -1,8 +1,8 @@
 import React, { FunctionComponent } from 'react'
 import { Animated } from 'react-native'
 
-import { CustomAnimatedText, CustomText, CustomTouchableOpacity } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomAnimatedText, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { colors } from '@theme'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 

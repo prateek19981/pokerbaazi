@@ -91,7 +91,7 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
       case 'SIT_AND_GO':
         return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar} />
       case 'HOME_POKER_SHUFFLED':
-        section.items = bannerStore[section.itemsKey].filter(banner => parseBool(banner.redirectionParams.extraParams?.showGeneric) || !store.PokerShuffledStore.isNewUser)
+        section.items = homeBanners[section.itemsKey].filter(banner => parseBool(banner.redirectionParams.extraParams?.showGeneric) || !store.PokerShuffledStore.isNewUser)
         if (section?.items?.length === 1) {
           overrideConfig.showCustomScrollbar = false
           overrideConfig.isHorizontal = false

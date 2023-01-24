@@ -9,20 +9,19 @@
 // It's easier just to leave it here.
 import * as React from 'react'
 import App from './app/app'
-import { Device } from '@utils'
+import { CodePush, Device } from '@utils'
 import { Sentry } from '@services'
 
 let RootComponent = App
 
 if (!Device.isDebug) {
   Sentry.init()
-  const codePush = require('react-native-code-push')
-  RootComponent = codePush({
-    checkFrequency: codePush.CheckFrequency.MANUAL,
-    installMode: codePush.InstallMode.ON_NEXT_RESTART,
-    mandatoryInstallMode: codePush.InstallMode.ON_NEXT_RESTART,
+  RootComponent = CodePush({
+    checkFrequency: CodePush.CheckFrequency.MANUAL,
+    installMode: CodePush.InstallMode.ON_NEXT_RESTART,
+    mandatoryInstallMode: CodePush.InstallMode.ON_NEXT_RESTART,
     rollbackRetryOptions: {
-      delayInHours: 1,
+      delayInHours: 0,
       maxRetryAttempts: 100
     }
   })(() => (<App />))

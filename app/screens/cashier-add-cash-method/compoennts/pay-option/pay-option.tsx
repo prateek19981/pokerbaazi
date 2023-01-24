@@ -1,9 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { images, payOptionImageName } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './pay-option.styles'
 

@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Pressable, StatusBar, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTextInput, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTextInput, Icon, SwipeModal } from '@components'
 import { AppHaptics, Device, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { GameVariants } from '@constants'
 
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'

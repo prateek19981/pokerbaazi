@@ -1,8 +1,11 @@
 import * as React from 'react'
 import { View } from 'react-native'
 
+import { useTheme } from '@theme'
+
+import { Icon } from '../icon'
+
 import { IconFooterProps } from './icon-footer.props'
-import { colors, Icon, useTheme } from '@theme'
 
 export const IconFooter: React.FunctionComponent<IconFooterProps> = (props) => {
   const { icon, active, style } = props

@@ -3,18 +3,9 @@ import { Clipboard, Share, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  ButtonType,
-  CardView,
-  CustomLottieView,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  Header,
-} from '@components'
+import { ButtonType, CardView, CustomLottieView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Header, Icon } from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 

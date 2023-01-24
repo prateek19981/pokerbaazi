@@ -3,19 +3,11 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  AnimatedNumber,
-  CustomImage,
-  CustomImageBackground,
-  CustomText,
-  CustomTouchableOpacity,
-  getPrizeString,
-  IconAvatar,
-} from '@components'
+import { AnimatedNumber, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, getPrizeString, IconAvatar, Icon } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, ScrollView, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { PersonalisedTargetProgressBar } from './components/personalised-targets-target-details-target-progress-bar/personalised-targets-target-details-target-progress-bar'
 import { PersonalisedTargetMilestone } from './components/personalised-targets-target-details-target-milestone/personalised-targets-target-details-target-milestone'

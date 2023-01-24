@@ -1,9 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomTextInput, CustomTouchableOpacity, Icon } from '@components'
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { styles } from './poker-modal-deal-message.styles'
 

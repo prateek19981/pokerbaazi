@@ -4,12 +4,13 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { Device, images } from '@utils'
-import { useTheme, Icon } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { Tooltip } from '../tooltip'
+import { Icon } from '../icon'
 
 import { makeStyles } from './header-school-learning-button.styles'
 
@@ -49,7 +50,13 @@ export const HeaderSchoolLearningButton = observer(() => {
                 }}
                 style={styles.Icon}
               >
-                <CustomImage style={{ opacity: item.status === 2 ? 0.5 : null, backgroundColor: colors.transparent }} source={getRenderIcon(item.badgeName, item.status)} height={48.96} width={59} resizeMode={'contain'}/>
+                <CustomImage
+                  style={item.status === 2 ? styles.BadgeIcon : styles.BadgeIconFaded}
+                  source={getRenderIcon(item.badgeName, item.status)}
+                  height={48.96}
+                  width={59}
+                  resizeMode={'contain'}
+                />
               </CustomTouchableOpacity>
               <CustomText style={[styles.IconText, styles.MT8]}>{item.badgeName}</CustomText>
               <CustomText style={styles.IconText}>{translate('pokerSchoolStatic.baazigar')}</CustomText>

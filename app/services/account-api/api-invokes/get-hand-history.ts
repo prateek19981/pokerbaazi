@@ -30,7 +30,8 @@ export class GetHandHistory implements BaseApiHandler {
       tourTypeId: null,
       bigBlind: null,
       smallBlind: null,
-      tableRit: false
+      tableRit: false,
+      gameName: ''
     }
     if (response?.data) {
 
@@ -45,6 +46,7 @@ export class GetHandHistory implements BaseApiHandler {
         result.winLoss = tournamentDetail.win_loss
         result.tourTypeId = tournamentDetail.tour_type_id
         result.rank = tournamentDetail.rank
+        result.gameName = tournamentDetail.game_name
       }
 
       const [smallBlind, bigBlind] = (result.blinds || '').toString().split('/')

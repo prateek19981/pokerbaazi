@@ -1,18 +1,18 @@
 import { CleverTap } from '../../services/clevertap'
-import { getCommonParams, getDeviceAdId } from '../oauth-params'
+import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { setFireBaseUserProperty, trackCustomEventFirebase } from './firebase-events'
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
-export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
+export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, deviceParams?) => {
   const onBoardData: any = {
     Identity: userId,
     Name: username,
     Email: user?.email || '',
     Phone: user?.phoneNumber || '',
     medium: 'App',
-    signUpCode: signUpCode || ''
+    deviceAdIdentifier: parseString(deviceParams?.device_ad_identifier)
   }
 
   CleverTap.onUserLogin(onBoardData)
@@ -38,8 +38,18 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
   firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
 }
 
-export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string, method?: string) => {
-  const advertisingId = await getDeviceAdId()
+export const trackClevertapScreenViewedEvent = async(eventName, authDetails: any, extraParams: any = {}, firebaseEvent = true) => {
+  CleverTap.recordEvent(eventName,
+    {
+      userId: parseString(authDetails?.userId),
+      timeStamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)),
+      ...extraParams
+    }
+  )
+  firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
+}
+
+export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string, method?: string, deviceParams?) => {
   const onBoardData: any = {
     Identity: userId,
     Name: username,
@@ -48,7 +58,7 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
     signUpCode: signUpCode || '',
     medium: 'App',
     source: method || '',
-    deviceAdId: advertisingId
+    deviceAdIdentifier: parseString(deviceParams?.device_ad_identifier)
   }
 
   CleverTap.onUserLogin(onBoardData)

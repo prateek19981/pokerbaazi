@@ -2,10 +2,10 @@ import React, { forwardRef, memo, Ref, useCallback, useRef } from 'react'
 import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { config } from '@config'
 
 import LeaderboardTwo from '../../../assets/winner-two-icon.svg'

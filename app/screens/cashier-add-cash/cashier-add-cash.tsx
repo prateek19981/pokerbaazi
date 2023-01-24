@@ -3,21 +3,10 @@ import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  ButtonType,
-  CardView,
-  CustomHorizontalList,
-  CustomImage,
-  CustomPressable,
-  CustomText,
-  CustomTouchableOpacity,
-  LoadProgress,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { SNACKBAR_STATUS } from '@constants'
 import { config } from '@config'
 
@@ -124,7 +113,6 @@ const AddCashCardView = observer(({ amount }: any) => {
     } else {
       const isValid = await store.PaymentStore.validateDepositAmount()
       if (isValid) {
-        trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore)
         appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
           clicked_item_text: 'Add Cash',
           deposit_code: appliedDepositCode

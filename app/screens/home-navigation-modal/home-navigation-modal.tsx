@@ -1,68 +1,73 @@
-import React from 'react'
-import { View } from 'react-native'
+import React, { useCallback, useEffect, useRef } from 'react'
+import { Animated, FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomText, CustomTouchableOpacity } from '@components'
-import { colors, Icon } from '@theme'
-import { GAME_LIST_TYPE } from '@constants'
-import { AudioPlayer } from '@utils'
+import { CustomImage, CustomPressable, CustomTouchableOpacity, Icon } from '@components'
+import { useTheme } from '@theme'
+import { deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './home-navigation-modal.styles'
+import { makeStyles } from './home-navigation-modal.styles'
+import { BlurView } from '@react-native-community/blur'
 
 export interface ModalProps {
   activeRoute?: string
   route?: any
 }
 
-const routes = [
-  { routeName: 'Home', navigateTo: 'LobbyNavigator', params: { } },
-  { routeName: 'Cash Games', navigateTo: 'HomeCashGames', params: { gameListType: GAME_LIST_TYPE.CASH_GAME } },
-  { routeName: 'All-in or Fold', navigateTo: 'HomeCashGames', itemKey: "AOF", params: { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD } },
-  { routeName: 'Tournaments', navigateTo: 'HomeTourney', params: { } },
-  { routeName: 'Sit & Go', navigateTo: 'HomeSitAndGo', params: { } },
-  { routeName: 'Freerolls & Practice', navigateTo: 'HomePracticeGames', params: { } },
-  { routeName: 'Private Tables', navigateTo: 'HomePrivateGames', params: { } },
-]
+const CustomBlurView = Device.isIOS ? BlurView : View
 
-export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
+export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(() => {
   const navigation: any = useNavigation()
   const store = useStores()
-  const { activeRoute = 'GuestLoginMobileNumber' } = props.route?.params || {}
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-  const handleNavigate = (item) => {
-    AudioPlayer.playClickSound()
-    if (item.routeName === activeRoute) {
-      navigation.goBack()
-      return
-    }
-    if (item.routeName === 'Home') {
-      navigation.navigate(item.navigateTo)
-    } else {
-      navigation.goBack()
-      activeRoute === item.routeName ? navigation.navigate(item.navigateTo, item.params) : navigation.replace(item.navigateTo, item.params)
-    }
-  }
+  const appAllGamesBanners = store.AppConfigStore.appAllGames
+  const animatedValue = useRef(new Animated.Value(0)).current
 
-  const filteredRoutes = store.AppStaticConfigStore.allinOrFoldGameConfig.allinOrFoldGameEnabled ? routes : routes.filter(route => route.routeName !== "All-in or Fold")
+  const onPress = useRef((item) => {
+    navigation.goBack()
+    deeplinkNavigate(navigation, item, store, 'HomeNavigationModal')
+  }).current
+
+  const renderItem = useCallback(({ item }) => {
+
+    return (
+      <CustomPressable useRn={true} style={[styles.GameTypeImageContainer, { transform: [{ scale: animatedValue }], opacity: animatedValue }]} onPress={() => { onPress(item) }}>
+        <CustomImage source={{ uri: item.imageUri }} style={styles.GameTypeImage} />
+      </CustomPressable>
+    )
+  }, [])
+
+  const animation = useRef(Animated.spring(animatedValue, {
+    toValue: 1,
+    useNativeDriver: true,
+    bounciness: 10,
+  })).current
+
+  useEffect(() => {
+    animation.start()
+  }, [])
+
+  const ListFooter = () => (
+    <CustomTouchableOpacity onPress={navigation.goBack} style={styles.CrossIconStyle}>
+      <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
+    </CustomTouchableOpacity>
+  )
 
   return (
-    <View style={styles.Container}>
-      <CustomTouchableOpacity activeOpacity={1} onPress={navigation.goBack}>
-        <View style={styles.contentWrapper} >
-          <View style={styles.ContentContainer}>
-            {filteredRoutes.map((item, index) => (
-              <CustomTouchableOpacity key={index} onPress={() => handleNavigate(item)}>
-                <CustomText style={[styles.Text, activeRoute === item.routeName && styles.ActiveText]}>{item.routeName}</CustomText>
-              </CustomTouchableOpacity>
-            ))}
-            <CustomTouchableOpacity onPress={() => { navigation.goBack() }} style={styles.CrossIconStyle}>
-              <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
-            </CustomTouchableOpacity>
-          </View>
-        </View>
-      </CustomTouchableOpacity>
-    </View>
+    <CustomBlurView blurAmount={isDark ? 10 : 16} blurType={isDark ? 'dark' : 'light'} style={[styles.Container, Device.isAndroid && styles.ContainerAndroid]}>
+      <CustomPressable animated={false} onPress={navigation.goBack} style={styles.ContentWrapper}>
+        <FlatList
+          data={appAllGamesBanners?.length ? appAllGamesBanners : []}
+          renderItem={renderItem}
+          numColumns={2}
+          ListFooterComponent={ListFooter}
+          contentContainerStyle={styles.FlatListContainer}
+        />
+      </CustomPressable>
+    </CustomBlurView>
   )
 })

@@ -1,9 +1,9 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable, Icon } from '@components'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { FlatList, images } from '@utils'
 
 import { TableListProps } from './table-list.props'

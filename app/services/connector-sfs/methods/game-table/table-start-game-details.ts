@@ -37,7 +37,6 @@ function getGameStateInfo(this: RoomHandler) {
   return {
     handStrength: null,
     flopState: 'preFlop',
-    availableExtraTime: this.parseInt(this.roomProperties.extraTime),
     userSeated: this.parseBool(userSeated),
     userInGame: this.parseBool(userInGame),
     userSeatId: this.parseInt(userSeatId),
@@ -48,7 +47,6 @@ function getGameStateInfo(this: RoomHandler) {
     isAutoSitout: false,
     // gameName: this.parseString(source.tournamentName),
     gameHandId: this.parseInt(this.gameHandId),
-    isExtraTimeEnabled: this.parseBool(this.roomProperties.isExtraTimeEnabled),
     // isProgressiveBounty,
     gameId,
   }
@@ -150,7 +148,6 @@ async function processGameStartDetails(this: RoomHandler, params) {
     const gameState: any = {}
     const dealerState: any = {}
     const userSeatedState: any = {}
-    const extraTime: any = {}
     // const hideState: any = { }
     const dealCardsInfo = getDealCardsInfo.call(this, params)
 
@@ -163,8 +160,6 @@ async function processGameStartDetails(this: RoomHandler, params) {
       handStrength,
       sitOutNextHand,
       isAutoSitout,
-      availableExtraTime,
-      isExtraTimeEnabled
     } = getGameStateInfo.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
 
@@ -195,17 +190,10 @@ async function processGameStartDetails(this: RoomHandler, params) {
 
     userSeatedState.userSeated = userSeated
 
-    extraTime.availableExtraTime = availableExtraTime
-    extraTime.timestamp = params.timestamp
-
     this.gameState.setState(gameState)
     this.fireAnimationEvent('table-details-show-leaderboard-data', {})
     this.fireAnimationEvent('table-dealer-show', dealerState)
     this.fireAnimationEvent('table-player-init', { seats: userSeats.filter(user => user.state !== 'reserved') })
-
-    if (userInGame && isExtraTimeEnabled) {
-      this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
-    }
 
     // If current user is seating on table
     // firing deal cards when we get table player info event

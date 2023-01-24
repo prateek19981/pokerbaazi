@@ -3,13 +3,14 @@ import { View, Share } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { config } from '@config'
 import { Sentry } from '@services'
 import { translate } from '@translate'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
+import { Icon } from '../icon'
 
 import GenericBadgeInfo from '../../screens/poker-school-home/assets/genric-badge-info.svg'
 

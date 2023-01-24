@@ -28,7 +28,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     body,
     title,
     showHeader = true,
-    headerColor = colors.palette.blue04,
+    headerColor = colors.headerColor,
     onNavigationStateChange,
     injectedJavaScript = '',
     avoidKeyboard = false,

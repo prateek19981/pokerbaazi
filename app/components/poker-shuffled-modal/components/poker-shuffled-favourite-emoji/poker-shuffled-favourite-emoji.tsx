@@ -4,11 +4,11 @@ import { View } from 'react-native'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { LottieView } from '@components'
+import { CustomLottieView } from '@components'
 
 import { CustomImageBackground, CustomText } from '../../../custom-native-components'
 import { CustomFastImage } from '../../../custom-fast-image'
-import { EmojiPreset } from '../../../../screens/poker-tables/poker-modals/poker-modal-player-details'
+import { EmojiPreset, getLottieSource } from '../../../../screens/poker-tables/poker-modals/poker-modal-player-details'
 import { PokerShuffledUnderline } from '../poker-shuffled-underline'
 
 import { styles } from './poker-shuffled-favourite-emoji.styles'
@@ -28,8 +28,8 @@ export const PokerShuffledFavouriteEmoji = () => {
   if (emojiIdCount) {
     emojiId = emojiId.replace("emojiId-", "")
   } else {
-    const index = Number(store.AuthStore.userId) % EmojiPreset.lotties.length
-    emojiId = EmojiPreset.lotties[index].id
+    const index = Number(store.AuthStore.userId) % EmojiPreset.emojis.length
+    emojiId = EmojiPreset.emojis[index].id
   }
 
   const { favouriteEmojiId } = store.PokerShuffledStore
@@ -49,10 +49,10 @@ export const PokerShuffledFavouriteEmoji = () => {
         resizeMode={'contain'}
         source={images.poker_shuffled_background_heart_rays_top}
       >
-        <LottieView
+        <CustomLottieView
           loop={true}
           autoPlay={true}
-          source={(EmojiPreset.lotties[favouriteEmojiId] || EmojiPreset.lotties[Number(emojiId)] || EmojiPreset.lotties[0]).source}
+          source={getLottieSource(favouriteEmojiId) || getLottieSource(Number(emojiId), true)}
           style={styles.Emoji}
         />
 

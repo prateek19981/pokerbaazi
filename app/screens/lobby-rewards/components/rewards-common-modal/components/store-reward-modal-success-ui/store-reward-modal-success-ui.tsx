@@ -1,8 +1,8 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { Button, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { colors, Icon } from '@theme'
+import { Button, CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { colors } from '@theme'
 import { images } from '@utils'
 
 import { styles } from './store-reward-modal-success-ui.styles'

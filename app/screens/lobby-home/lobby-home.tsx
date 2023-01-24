@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -123,7 +123,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
-  const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
   const isFocused = useIsFocused()
 
@@ -159,6 +158,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     setShowUpdatePrompt(!showUpdatePrompt)
   }
 
+  const handleDeviceLanguage = () => {
+    const { setTutorialInHindi } = store.AppStateStore
+    const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
+    if (deviceLanguage === 'hi_US' || deviceLanguage === 'hi-US') {
+      setTutorialInHindi(true)
+    } else {
+      setTutorialInHindi(false)
+    }
+  }
+
   useEffect(() => {
 
     const onBackPress = () => {
@@ -188,6 +197,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
+      StatusBar.setHidden(false, 'fade')
       StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
     }
   }, [isDark, isFocused])
@@ -199,14 +209,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AppBannersStore.fetchAppBanners()
         store.AppStaticConfigStore.fetchAppStaticConfig("")
         store.AuthStore.setAutoOpenTrueCallerModal(false)
-        store.PokerShuffledStore.fetchPokerShuffleData()
 
         trackScreenView('Home')
-        // Get push notification permission for Android 13 users and track user action
-        pushNotificationPermission(store.AuthStore)
         branchUnsubscribe.current = await initBranch(navigation, store)
+
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
+        // Get permission for notifications on Android 13 or higher
+        pushNotificationPermission(store.AuthStore)
 
         if (pendingDeeplink.navigationData) {
           deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
@@ -236,13 +246,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
         }
 
-        setLoaded(true)
-
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
-        if (!store.AppStateStore.isTutorialClosed && !store.PokerTables.openTables.length && store?.AppStateStore?.appSessionCount < 3) {
-          store.AppStateStore.setStartTutorialVisible(true)
-        }
+        handleDeviceLanguage()
 
       } catch (err) {
         console.log('ERROR', err)
@@ -272,12 +278,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       <HomeScreen
         isRefreshing={isRefreshing}
         onRefresh={getAppConfig}
-        isHomeScreenLoaded={isLoaded}
         isNudgeVisible={showUpdatePrompt}
 
       />
     )
-  }, [isRefreshing, isLoaded, showUpdatePrompt, isDark])
+  }, [isRefreshing, showUpdatePrompt, isDark])
 
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>

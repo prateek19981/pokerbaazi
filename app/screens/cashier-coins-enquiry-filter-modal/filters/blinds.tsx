@@ -4,9 +4,9 @@ import { observer } from 'mobx-react-lite'
 import DropDownPicker from 'react-native-dropdown-picker'
 import { FlatList } from 'react-native-gesture-handler'
 
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { convertNumberToCommasKLC } from "@utils"
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './filters.styles'

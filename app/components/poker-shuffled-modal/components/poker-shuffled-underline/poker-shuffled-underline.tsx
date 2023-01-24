@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react'
 import { Animated, Easing, View, ViewStyle } from 'react-native'
 
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
+
+import { Icon } from '../../../icon'
 
 import { styles } from './poker-shuffled-underline.styles'
 

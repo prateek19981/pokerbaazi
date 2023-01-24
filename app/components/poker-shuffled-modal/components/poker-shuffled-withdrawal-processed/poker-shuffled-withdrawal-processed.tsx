@@ -5,8 +5,9 @@ import { images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
-import { AnimatedFastImage, CustomText } from '../../../custom-native-components'
+import { CustomText } from '../../../custom-native-components'
 import { PokerShuffledUnderline } from '../poker-shuffled-underline'
+import { AnimatedFastImage } from '../../../custom-fast-image'
 
 import { styles } from './poker-shuffled-withdrawal-processed.styles'
 

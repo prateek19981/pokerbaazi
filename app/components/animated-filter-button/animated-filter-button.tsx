@@ -1,9 +1,10 @@
-import React, { FunctionComponent, useRef } from 'react'
+import React, { FunctionComponent, useMemo } from 'react'
 import { Animated } from 'react-native'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { CustomAnimatedText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { AnimatedFilterButtonProps } from './animated-filter-button.props'
 import { makeStyles } from './animated-filter-button.styles'
@@ -14,33 +15,27 @@ const AnimatedFilterButtonComponent: FunctionComponent<AnimatedFilterButtonProps
 
   const { isSelected, onPress, title } = props
 
-  const titleColorAnimationConfig = useRef({
+  const titleColorAnimationConfig = useMemo(() => ({
     inputRange: [0, 1],
-    outputRange: [colors.palette.white86, isDark ? colors.palette.black00 : colors.palette.blue0A],
-  }).current
+    outputRange: [colors.palette.white86, isDark ? colors.palette.whiteEA : colors.palette.blue0A],
+  }), [isDark])
 
-  const borderColorAnimationConfig = useRef({
+  const borderColorAnimationConfig = useMemo(() => ({
     inputRange: [0, 1],
     outputRange: [colors.palette.greyCAC, isDark ? colors.palette.whiteEA : colors.palette.blue04],
-  }).current
+  }), [isDark])
 
-  const backgroundColorAnimationConfig = useRef({
-    inputRange: [0, 1],
-    outputRange: [colors.palette.transparent, isDark ? colors.palette.whiteEA : colors.palette.transparent],
-  }).current
-
-  const titleColor = useRef(isSelected.interpolate(titleColorAnimationConfig)).current
-  const borderColor = useRef(isSelected.interpolate(borderColorAnimationConfig)).current
-  const backgroundColor = useRef(isSelected.interpolate(backgroundColorAnimationConfig)).current
-  const iconContainerStyle = useRef({
+  const titleColor = useMemo(() => isSelected.interpolate(titleColorAnimationConfig), [isDark])
+  const borderColor = useMemo(() => isSelected.interpolate(borderColorAnimationConfig), [isDark])
+  const iconContainerStyle = useMemo(() => ({
     width: Animated.multiply(isSelected, 14),
     opacity: isSelected,
     transform: [{ scale: isSelected }],
-  }).current
+  }), [isDark])
 
   return (
     <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onPress}>
-      <Animated.View style={[styles.ButtonBackground, { backgroundColor }]}>
+      <Animated.View style={styles.ButtonBackground}>
         <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
           <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
           <Animated.View style={[styles.IconContainer, iconContainerStyle]}>

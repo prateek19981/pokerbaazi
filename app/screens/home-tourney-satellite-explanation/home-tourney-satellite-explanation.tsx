@@ -2,8 +2,8 @@ import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
+import { useTheme } from '@theme'
 import { FlatList, images } from '@utils'
 import { translate } from '@translate'
 

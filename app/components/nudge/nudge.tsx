@@ -2,9 +2,10 @@ import React from 'react'
 import { View } from 'react-native'
 
 import { images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { makeStyles } from './nudge.style'
 

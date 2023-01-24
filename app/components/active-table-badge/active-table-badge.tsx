@@ -4,10 +4,11 @@ import { observer } from 'mobx-react-lite'
 
 import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { FREEROLL_PRACTICE_TABS, HAND_HISTORY_TABS, LEADERBOARD_TABS } from '@constants'
 
 import { AnimationType, CustomPressable, CustomText } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { makeStyles } from './active-table-badge.style'
 import { Animated, View } from "react-native"

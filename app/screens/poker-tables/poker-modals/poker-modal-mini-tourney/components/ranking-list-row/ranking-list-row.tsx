@@ -1,11 +1,14 @@
 import React, { FunctionComponent, memo } from 'react'
-import { CustomImageBackground, CustomPressable, CustomText, IconHeader } from '@components'
-import { styles } from './ranking-list-row.styles'
-import { RankingListRowProps } from './ranking-list-row.props'
-import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
-import { colors, Icon } from '@theme'
-import EntryIcon from '../../../../../../components/common-assets/tournament-entry-icon.svg'
 import { View } from 'react-native'
+
+import { CustomImageBackground, CustomPressable, CustomText, IconHeader, Icon } from '@components'
+import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
+import { colors } from '@theme'
+
+import EntryIcon from '../../../../../../components/common-assets/tournament-entry-icon.svg'
+
+import { RankingListRowProps } from './ranking-list-row.props'
+import { styles } from './ranking-list-row.styles'
 
 const ChipStackContainer = (props: any) => {
   const { isHighlight, walletAmount } = props

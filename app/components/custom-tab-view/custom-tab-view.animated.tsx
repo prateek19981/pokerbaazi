@@ -53,7 +53,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const animatedTranslation = useMemo(() => {
     return {
       firstTab: new Animated.Value(0),
-      lastTab: new Animated.Value(0)
+      lastTab: new Animated.Value(0),
+      firstTabValue: 0,
+      lastTabValue: 0
     }
   }, [])
 
@@ -84,6 +86,21 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     onActiveIndexChange?.(tabPositionData.activeIndex)
   }
 
+  /*
+  * firstTab : 1 for shifting, 0 for resetting
+  * lastTab : 1 for shifting, 0 for resetting
+  */
+  const shiftTabs = (firstTab = 0, lastTab = 0) => {
+    if (animatedTranslation.firstTabValue !== firstTab) {
+      animatedTranslation.firstTabValue = firstTab
+      animatedTranslation.firstTab.setValue(firstTab)
+    }
+    if (animatedTranslation.lastTabValue !== lastTab) {
+      animatedTranslation.lastTabValue = lastTab
+      animatedTranslation.lastTab.setValue(lastTab)
+    }
+  }
+
   const onScrollListener = useCallback(({ nativeEvent }) => {
     const scrollX = nativeEvent.contentOffset.x - tabPositionData.initialScrollOffset
 
@@ -95,20 +112,16 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
         requestAnimationFrame(() => {
           sceneViewContainerRef.current.scrollTo({ x: tabPositionData.initialScrollOffset + (tabPositionData.activeIndex * width), animated: false })
-          animatedTranslation.firstTab.setValue(0)
-          animatedTranslation.lastTab.setValue(0)
+          shiftTabs(0, 0)
         })
 
       } else {
         if (scrollX > (width * (tabPositionData.currentTabsLength - 1))) {
-          animatedTranslation.firstTab.setValue(1)
-          animatedTranslation.lastTab.setValue(0)
+          shiftTabs(1, 0)
         } else if (scrollX < 0) {
-          animatedTranslation.firstTab.setValue(0)
-          animatedTranslation.lastTab.setValue(1)
+          shiftTabs(0, 1)
         } else {
-          animatedTranslation.firstTab.setValue(0)
-          animatedTranslation.lastTab.setValue(0)
+          shiftTabs(0, 0)
         }
       }
     }

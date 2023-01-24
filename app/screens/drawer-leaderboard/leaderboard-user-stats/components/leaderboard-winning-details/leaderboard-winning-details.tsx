@@ -2,9 +2,9 @@ import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { View, Animated, Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, CustomLottieView } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, CustomLottieView, Icon } from '@components'
 import { addCommasToNumber, checkDateInBetween, DATE_FORMAT, images, transformDateTime } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'

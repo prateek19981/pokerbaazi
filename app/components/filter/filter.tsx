@@ -1,9 +1,10 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { makeStyles } from './filter.style'
 

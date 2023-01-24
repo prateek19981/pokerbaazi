@@ -4,11 +4,12 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { Device, convertNumberToCommasKLC, images, AudioPlayer } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { IconHeader } from '../icon-header'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { makeStyles } from './header-add-cash-button.style'
 

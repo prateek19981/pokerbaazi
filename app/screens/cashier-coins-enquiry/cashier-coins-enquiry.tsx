@@ -2,21 +2,11 @@ import React, { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  AnimatedNumber,
-  CustomImage,
-  CustomSafeAreaView,
-  CustomText,
-  CustomTouchableOpacity,
-  GenericErrorLottie,
-  LoadProgress,
-  RNDateTimePickerModal,
-  ScreenHeader,
-} from '@components'
+import { AnimatedNumber, CustomImage, CustomSafeAreaView, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, LoadProgress, RNDateTimePickerModal, ScreenHeader } from '@components'
 import { addCommasToNumber, DATE_FORMAT, Device, fixedToDecimal, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import CoinsAccumulated from './assets/coins-accumulated.svg'
 import { DATE_FILTERS } from '../cashier-coins-enquiry-filter-modal/filters'

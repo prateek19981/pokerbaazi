@@ -2,11 +2,12 @@ import React, { memo, } from 'react'
 import { View } from 'react-native'
 
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { StatusType } from '@constants'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { CircularProgress } from '../circular-progress'
+import { Icon } from '../icon'
 
 import { PokerSchoolCourseQuizCardProps } from './poker-school-course-quiz-card.props'
 import { styles } from './poker-school-course-quiz-card.style'

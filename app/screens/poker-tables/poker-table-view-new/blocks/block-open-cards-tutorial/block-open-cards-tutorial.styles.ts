@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
+    zIndex: 5
   },
 
   ContainerLarge: {
@@ -97,6 +98,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     position: 'absolute',
     top: Device.tableHeight / 2.73,
-    zIndex: 10
+    zIndex: 10,
+    shadowColor: colors.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 16,
+    elevation: 5,
   }
 })

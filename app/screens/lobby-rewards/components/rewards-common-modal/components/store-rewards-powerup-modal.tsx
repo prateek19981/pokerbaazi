@@ -1,9 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { colors, Icon } from '@theme'
-import { Button, CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
+import { Button, CustomImage, CustomText, CustomTouchableOpacity, Icon, SwipeModal } from '@components'
 import { images } from '@utils'
+import { colors } from '@theme'
 
 import { styles } from './store-reward-modal-ui/store-reward-modal-ui.styles'
 import { styles as SwipeModalStyles } from '../rewards-common-modal.styles'

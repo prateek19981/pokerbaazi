@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { CardView, CustomText, CustomTouchableOpacity, OverlapCardHolder } from '@components'
+import { CardView, CustomText, CustomTouchableOpacity, Icon, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
 import { useNavigation } from '@react-navigation/native'

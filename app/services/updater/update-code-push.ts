@@ -1,8 +1,10 @@
-import { codePush } from '@utils'
-import { UpdateInfo, Version, Options } from './types'
+import { SemVer } from 'semver'
 import semverParse from 'semver/functions/parse'
 import satisfies from 'semver/functions/satisfies'
-import { SemVer } from 'semver'
+
+import { UpdateInfo, Options } from './types'
+
+import { CodePush, RemotePackage } from '@utils'
 
 export class UpdaterCodePush {
   private static instance: UpdaterCodePush
@@ -25,7 +27,8 @@ export class UpdaterCodePush {
   }
 
   async checkForUpdate (remoteVersion: SemVer) {
-    const remotePackage:codePush.RemotePackage = await codePush.default.checkForUpdate()
+    CodePush.allowRestart()
+    const remotePackage:RemotePackage = await CodePush.checkForUpdate()
     if (remotePackage?.downloadUrl) {
       const codePushVersion = semverParse(remotePackage.description)
       return satisfies(codePushVersion.version, `= ${remoteVersion.version}`)
@@ -41,21 +44,21 @@ export class UpdaterCodePush {
     })
   }
 
-  syncStatusChangedCallback = (status: codePush.default.SyncStatus) => {
+  syncStatusChangedCallback = (status: CodePush.SyncStatus) => {
     if (![
-      codePush.default.SyncStatus.SYNC_IN_PROGRESS,
-      codePush.default.SyncStatus.DOWNLOADING_PACKAGE,
-      codePush.default.SyncStatus.CHECKING_FOR_UPDATE
+      CodePush.SyncStatus.SYNC_IN_PROGRESS,
+      CodePush.SyncStatus.DOWNLOADING_PACKAGE,
+      CodePush.SyncStatus.CHECKING_FOR_UPDATE
     ].includes(status)) {
       this.promisesResolvers.forEach(promisesResolver => promisesResolver())
     }
   }
 
-  download = async (store, installMode = codePush.default.InstallMode.IMMEDIATE) => {
+  download = async (store, installMode = CodePush.InstallMode.IMMEDIATE) => {
     return new Promise((resolve) => {
       this.promisesResolvers.push(resolve)
       this.store = store
-      codePush.default.sync(
+      CodePush.sync(
         { installMode },
         this.syncStatusChangedCallback,
         this.downloadProgressCallback

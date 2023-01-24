@@ -5,7 +5,7 @@ import { CustomTouchableOpacity, CustomLottieView } from '@components'
 import { isNumber } from '@utils'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
+import { EmojiPreset, getLottieSource } from '../../../poker-modals/poker-modal-player-details'
 
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 import { styles } from './block-emoji.styles'
@@ -60,11 +60,11 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
   }).current
 
   const showEmoji = useRef((emojiId, selfEmoji) => {
+    const lottiePreset = EmojiPreset.emojis.find((preset) => preset.id === emojiId)
     hideEmoji()
-    const lottie = EmojiPreset.lotties.find(lottie => lottie.id === emojiId)
     setEmojiSource({
-      lottieSource: lottie?.source || EmojiPreset.lotties[0].source,
-      stubImage: lottie?.image || EmojiPreset.lotties[0].image,
+      lottieSource: getLottieSource(emojiId, true),
+      stubImage: lottiePreset?.image || EmojiPreset.emojis[0].image,
       selfEmoji,
     })
 

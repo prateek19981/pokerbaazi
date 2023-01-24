@@ -3,31 +3,20 @@ import { View, FlatList, RefreshControl, Alert } from 'react-native'
 import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomTouchableOpacity,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  ScreenHeader,
-  TinyCarousel,
-  Tooltip,
-  LoadProgress,
-  CustomShimmerPlaceholder,
-  CustomText,
-} from '@components'
+import { CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip, LoadProgress, CustomShimmerPlaceholder, CustomText, Icon } from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import { ListItem } from './components/list-item/list-item'
-import { makeStyles } from './home-private-games.style'
-
 import CreateIcon from './assets/create.svg'
 import JoinIcon from './assets/join.svg'
+
+import { makeStyles } from './home-private-games.style'
 
 export interface HomePrivateGamesProps {
   navigation: any
