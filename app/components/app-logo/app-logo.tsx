@@ -1,12 +1,12 @@
 import React from 'react'
 import { Animated, TextStyle, View } from 'react-native'
-import { CustomImage, CustomText } from '@components'
+import { ImageStyle } from 'react-native-fast-image'
 
+import { CustomImage, CustomText, Icon } from '@components'
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { styles } from './app-logo.styles'
-import { ImageStyle } from 'react-native-fast-image'
 
 interface AppLogoProps {
   textLogoSize? : number

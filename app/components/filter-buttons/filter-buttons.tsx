@@ -39,14 +39,14 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
 
   }
 
-  const onAnimatedButtonPress = (filterItem, index) => {
+  const onAnimatedButtonPress = (index) => {
     previousFilters.current[index].selected = !previousFilters.current[index].selected
     Animated.timing(buttons[index], {
       duration: ANIMATION_DURATION,
       useNativeDriver: false,
       toValue: previousFilters.current[index].selected ? 1 : 0,
     }).start(() => {
-      onFilterPress(filterItem, index)
+      onFilterPress(previousFilters.current[index], index)
     })
 
   }
@@ -61,7 +61,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
             <AnimatedFilterButton
               key={`filter-button-${index}`}
               isSelected={buttons[index]}
-              onPress={() => onAnimatedButtonPress(filterItem, index)}
+              onPress={() => onAnimatedButtonPress(index)}
               title={filterItem.title}
             />
           ))
@@ -75,6 +75,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
       <ScrollView style={style} horizontal={true} overScrollMode={'always'} showsHorizontalScrollIndicator={false}>
         <View style={styles.EmptyView}/>
         {animatedButtons}
+        <View style={styles.EmptyView}/>
       </ScrollView>
     </View>
 

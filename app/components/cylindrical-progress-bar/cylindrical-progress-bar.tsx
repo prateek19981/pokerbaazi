@@ -1,10 +1,11 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './cylindrical-progress-bar.styles'
 import { CustomText } from '../custom-native-components'
+import { Icon } from '../icon'
 
 interface CylindricalProgressBarProps {
   height?: number
@@ -33,9 +34,9 @@ export const CylindricalProgressBar: React.FunctionComponent<CylindricalProgress
 
   const finalHeight = orientation ? width : height
   const finalWidth = orientation ? height : width
-
+  const direction = orientation ? 'row' : 'column'
   return (
-    <View style={[styles.Container, { flexDirection: orientation ? 'row' : 'column' }]}>
+    <View style={[styles.Container, { flexDirection: direction }]}>
       {!orientation && showPercentage && <CustomText style={styles.PercentageText}>{percentage}</CustomText>}
       <View
         style={[styles.ContentContainer, { width: finalWidth, height: finalHeight }]}>
@@ -52,7 +53,7 @@ export const CylindricalProgressBar: React.FunctionComponent<CylindricalProgress
         <View
           style={[
             styles.ProgressBarContainer,
-            orientation ? { width: percentage, justifyContent: 'center' } : { height: percentage },
+            orientation ? { width: percentage, ...styles.JustifyCenter } : { height: percentage },
             orientation ? { height: finalHeight } : { width },
             orientation ? styles.LeftAlign : styles.BottomAlign,
           ]}
@@ -60,7 +61,7 @@ export const CylindricalProgressBar: React.FunctionComponent<CylindricalProgress
           <View
             style={[
               styles.ProgressBar,
-              { opacity: ellipse ? 0 : 0.5 },
+              ellipse && styles.Hidden,
               orientation ? { ...styles.FullWidth, height: finalHeight } : { ...styles.FullHeight, width },
               { backgroundColor },
               orientation ? styles.LeftAlign : styles.BottomAlign,

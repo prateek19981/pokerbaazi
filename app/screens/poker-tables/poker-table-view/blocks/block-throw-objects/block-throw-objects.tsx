@@ -3,7 +3,7 @@ import { Animated, Easing } from 'react-native'
 
 import { CustomTouchableOpacity, CustomLottieView } from '@components'
 
-import { EmojiPreset } from '../../../poker-modals/poker-modal-player-details'
+import { EmojiPreset, getLottieSource } from '../../../poker-modals/poker-modal-player-details'
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from './block-throw-objects.props'
@@ -80,7 +80,7 @@ const ThrowObject = memo(
       const throwingObject = EmojiPreset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
 
       setThrowObjectSource({
-        lottieSource: throwingObject?.source || EmojiPreset.throwingObjects[0].source,
+        lottieSource: getLottieSource(objectId, true),
         stubImage: throwingObject?.image || EmojiPreset.throwingObjects[0].image,
         selfObject,
         toSeatId

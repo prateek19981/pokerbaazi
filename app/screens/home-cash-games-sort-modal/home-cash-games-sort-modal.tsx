@@ -3,17 +3,8 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import {
-  AnimationType,
-  ButtonType,
-  CustomPressable,
-  CustomText,
-  CustomTouchableOpacity,
-  IconHeader,
-  ScreenHeader,
-  SwipeModal,
-} from '@components'
-import { Icon, useTheme } from '@theme'
+import { AnimationType, CustomPressable, CustomText, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal, Icon } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './home-cash-games-sort-modal.styles'

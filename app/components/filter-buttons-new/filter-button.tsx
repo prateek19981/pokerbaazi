@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 
-import { AnimationType, CustomAnimatedText, CustomPressable, CustomText } from '@components'
-import { Icon, useTheme } from '@theme'
+import { AnimationType, CustomAnimatedText, CustomPressable, CustomText, Icon } from '@components'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'

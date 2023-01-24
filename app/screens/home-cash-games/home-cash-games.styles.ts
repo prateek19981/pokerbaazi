@@ -19,7 +19,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ImageContainer: {
     width: BACKGROUND_IMAGE_WIDTH,
-    height: viewportHeight
+    height: viewportHeight,
+    flex: 1,
   } as ImageStyle,
 
   ListContainer: {

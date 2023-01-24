@@ -89,7 +89,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     if (circularRequired.value) {
 
       if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
-
         requestAnimationFrame(() => {
           scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
           lastTab.value = 0

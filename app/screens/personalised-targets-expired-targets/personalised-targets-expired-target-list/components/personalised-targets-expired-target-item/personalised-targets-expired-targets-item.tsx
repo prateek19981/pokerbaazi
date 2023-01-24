@@ -1,9 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomText } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, Icon } from '@components'
 import { images, addCommasToNumber, fixedToDecimal, convertNumberToCommasKLC } from '@utils'
-import { Icon, colors } from '@theme'
+import { colors } from '@theme'
 import { styles } from './personalised-targets-expired-target-items.styles'
 import { translate } from '@translate'
 

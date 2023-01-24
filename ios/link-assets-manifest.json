@@ -1,0 +1,21 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/FiraSans-Bold.ttf",
+      "sha1": "6231a8191dcf7b0b9508b9bd82a420ef34832b04"
+    },
+    {
+      "path": "assets/fonts/FiraSans-Medium.ttf",
+      "sha1": "5a7846a120fcc87bf6deba0480c0a7eaf258bc40"
+    },
+    {
+      "path": "assets/fonts/FiraSans-Regular.ttf",
+      "sha1": "0f6723e7f44952f28ebb73c627a181843c199f59"
+    },
+    {
+      "path": "assets/fonts/FiraSans-SemiBold.ttf",
+      "sha1": "b4ed82467765f68ce57669202bd639c90cf589d8"
+    }
+  ]
+}

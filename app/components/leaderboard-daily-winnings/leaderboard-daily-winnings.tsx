@@ -5,12 +5,13 @@ import { observer } from 'mobx-react-lite'
 
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
 
 import { CardView } from '../card-view'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { styles } from './leaderboard-daily-winnings.styles'
 

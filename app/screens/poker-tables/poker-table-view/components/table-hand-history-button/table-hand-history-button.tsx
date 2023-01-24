@@ -1,16 +1,15 @@
 import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity } from '@components'
+import { CustomTouchableOpacity, Icon } from '@components'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-hand-history-button.styles'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
-import { LOBBY_ID } from '@constants'
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef

@@ -60,7 +60,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, onLongPress, activeTableCount = 0 } = props
+  const { item, onPress, activeTableCount = 0, onLongPress } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0 } = item
 
@@ -107,8 +107,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       isTouchable={true}
       shadowRatio={0.1}
       onPress={onItemPress}
-      onLongPress={onItemLongPress}
       style={styles.CardView}
+      onLongPress={onItemLongPress}
     >
       <GameTypeBadge gameId={gameId} styles={styles}/>
       <View style={styles.GameDetailsContainer}>

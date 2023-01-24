@@ -1,6 +1,8 @@
 import { palette } from './palette'
 import { Device } from '@utils'
 
+const colorsSchool = Device.isSchool ? require('./colors.school').colors : {}
+const colorsFree = Device.isFree ? require('./colors.free').colors : {}
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
  * to change things.
@@ -140,5 +142,8 @@ export const colors = {
   paginationDotsColor: palette.black,
 
   scrollIndicatorColor: palette.blue04,
-  scrollIndicatorBackgroundColor: palette.greyD3
+  scrollIndicatorBackgroundColor: palette.greyD3,
+
+  ...colorsFree,
+  ...colorsSchool
 }

@@ -1,7 +1,14 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import {
+  Device,
+  getActiveRouteName,
+  TRACK_EVENTS,
+  trackScreenView,
+  Logger,
+  trackClevertapScreenViewedEvent,
+} from '@utils'
+import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -56,6 +63,8 @@ import { AppUpdateModel } from '../app-update'
 import { PersonalisedTargetModel } from '../personalised-targets'
 import { PokerShuffledModel } from '../poker-shuffle'
 import { CustomAudioPlayerModel } from '../custom-audio-player'
+import { Alert } from 'react-native'
+import { translate } from '@translate'
 
 const rootStoreProps = {
 
@@ -224,6 +233,19 @@ const rootAppStateActions = (self) => {
           })
 
           self.sfsMainLobbyConnector?.on('join-zoom-lobby', (data) => {
+
+            /** Exiting the tutorial if user has already joined rooms for new game server  */
+            const tableToExit = self.PokerTables.activeTable
+            if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
+              self.rootStore.AppStateStore.setTutorialClosed(false)
+              self.rootStore.AppStateStore.setStartTutorialVisible(false)
+              tableToExit?.setTableExiting?.(true)
+              self.PokerTables?.exitTable?.(tableToExit, true)
+              Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+                { text: translate(`commonMessages.continue`), onPress: () => { } },
+              ])
+            }
+
             self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
           })
         }
@@ -286,8 +308,10 @@ const rootNavStateActions = (self) => {
           const gameType = ''
           self.AppStateStore.setShowVideoPlayer(false, "")
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         } else {
           trackScreenView(currentRouteName)
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         }
         Device.isDebug && Logger.tron.log(currentRouteName)
       }
@@ -297,9 +321,6 @@ const rootNavStateActions = (self) => {
         currentRouteName,
         previousRouteName,
       }
-    },
-    initialNavState: () => {
-      return self.NavigationState.state
     },
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }

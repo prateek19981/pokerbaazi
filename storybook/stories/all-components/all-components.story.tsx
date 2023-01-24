@@ -1,13 +1,13 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomButton, CustomImage, CustomLottieView, PieChart, RangeSlider, Switch } from '@components'
-import { colors, Icon } from '@theme'
+import { CardView, CustomButton, CustomImage, CustomLottieView, PieChart, RangeSlider, Icon, Switch } from '@components'
+import { colors } from '@theme'
 import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
-import IconObject from '../../../app/theme/fonts/IcoMoon-Config.json'
+import IconObject from '../../../app/components/icon/IcoMoon-Config.json'
 import { Story, UseCase } from '../../views'
 
 import { styles } from './all-components.story.styles'

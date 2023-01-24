@@ -1,5 +1,5 @@
 import React from 'react'
-import { ThemeProvider, Text, Divider, Input, CheckBox as RealCheckBox, Header, Button, HeaderProps } from 'react-native-elements'
+import { Text, Divider, Input, CheckBox as RealCheckBox, Header, Button, HeaderProps } from 'react-native-elements'
 
 import { images } from '@utils'
 
@@ -19,7 +19,6 @@ const CheckBox = (props) => {
 }
 
 export {
-  ThemeProvider,
   Text,
   Divider,
   Input,

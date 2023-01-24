@@ -2,11 +2,11 @@ import React from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { useTheme, Icon } from '@theme'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './bonus-earned-banner.styles'
 

@@ -2,15 +2,15 @@ import React, { Fragment } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-
-import { styles } from './bonus-breakup.styles'
-import { colors, Icon } from '@theme'
-import { BonusBreakupProps } from './bonus-breakup.props'
+import { colors } from '@theme'
 import { RAF_BONUS_EARNED_ACTIVITY } from '@constants'
 import { translate } from '@translate'
+
+import { BonusBreakupProps } from './bonus-breakup.props'
+import { styles } from './bonus-breakup.styles'
 
 const BonusBreakup: React.FunctionComponent<BonusBreakupProps> = observer(props => {
   const store = useStores()

@@ -4,32 +4,21 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
-import {
-  AnimationType,
-  CustomGradient,
-  CustomImage,
-  CustomKeyboardAvoidingView,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  GenericErrorLottie,
-  IconAvatar,
-  ReanimatedFastImage,
-  SwipeModal,
-} from '@components'
+import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedFastImage, SwipeModal, Icon } from '@components'
 import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
 import { Logger } from '@services'
 
-import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
-import { styles } from './poker-modal-chat.style'
 import { MODAL_WIDTH } from '../constants'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming } from '../../poker-table-view-new/blocks'
 import { ChatItem, RecordingAnimation } from './components'
+
+import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
+import { styles } from './poker-modal-chat.style'
 
 const CHAT_OPTION_ITEM_HEIGHT = 50
 

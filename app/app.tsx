@@ -7,26 +7,26 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
-import { initFonts, initIcons, initTheme } from '@theme'
+import { initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
   AndroidUtils,
-  Device,
-  getPackVersion,
-  getCommonParams,
-  initSounds,
-  setRootNavigation,
-  Storage,
-  useBackButtonHandler,
+  appTrackingTransparency,
   Biometrics,
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS,
+  Device,
+  getCommonParams,
+  getPackVersion,
   handleNotification,
   handleNotificationClicked,
+  initSounds,
   pushNotificationPermission,
-  appTrackingTransparency,
+  setRootNavigation,
+  Storage,
+  useBackButtonHandler,
 } from '@utils'
 import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, Sign3, startNetworkLogging } from '@services'
 import { translate } from '@translate'
@@ -117,10 +117,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initSounds()
     getCommonParams(true)
     initTheme()
-    await Promise.all([
-      initFonts(),
-      initIcons(),
-    ])
 
     // Initialize firebase app
     await store.AuthStore.init()
@@ -305,19 +301,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       CustomSafeAreaAssets.initialWindowMetrics?.insets && (CustomSafeAreaAssets.initialWindowMetrics.insets.bottom = 0)
     }
 
-    // Get initial navigation state from AsyncStorage.
-    const initialState = store.initialNavState()
-
     return (
       <GestureHandlerRootView style={GestureRootViewStyle}>
         <RootStoreProvider value={store}>
           <CustomThemeProvider>
             <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+              <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
                 <RootNavigator />
               </NavigationContainer>
-              <Toaster navigationRef={appNavRef}/>
-              <AppStarter ref={starterRef} onRendered={performInitialChecks} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+              <Toaster navigationRef={appNavRef} />
+              <AppStarter ref={starterRef}
+                onRendered={performInitialChecks}
+                onUpdateLaterPress={startApp}
+                onRetryPress={performInitialChecks} />
               <NetworkLogs />
               <FloatingVideo />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
@@ -328,7 +324,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     )
 
   }, [canRenderApp])
-
 })
 
 export default App

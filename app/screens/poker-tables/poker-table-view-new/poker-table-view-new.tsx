@@ -30,6 +30,7 @@ import { TableCoinsPopupButton } from './components/table-coins-popup-button/tab
 import { LOBBY_ID } from '@constants'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TableNextButton } from './components/table-next-button/table-next-button'
+import { TablePauseButton } from './components/table-pause-button/table-pause-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -158,7 +159,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const appStateHandler = async (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
-      table.room.initRequest()
+      // Firing dummy table-connect to clear open cards
+      table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
       table.setInitialized(false)
     }
@@ -167,7 +169,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   useEffect(() => {
     let appStateListener
-    if (table.newGameEngine && !table.isZoom) {
+    if (table.newGameEngine && !table.isZoom && !table.isTutorial) {
       appStateListener = AppState.addEventListener('change', appStateHandler)
     }
 
@@ -236,7 +238,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
           trackTableOpened()
 
-          if (table.lobbyId === LOBBY_ID.TUTORIAL) {
+          if (table.lobbyId === LOBBY_ID.TUTORIAL && !store.PokerTables?.activeTable?.playingTutorial) {
             await table.playTutorial()
           }
 
@@ -394,6 +396,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
       <TableNextButton modals={modals} table={table} gameState={gameState}/>
       <TableSoundButton modals={modals} table={table} gameState={gameState}/>
+      <TablePauseButton modals={modals} table={table} gameState={gameState}/>
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 

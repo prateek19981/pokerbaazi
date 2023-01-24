@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
 import { images, isEmpty } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { StatusType } from '@constants'
 import { translate } from '@translate'
 
@@ -12,6 +12,7 @@ import { CardView } from '../card-view'
 import { CustomLottieView } from '../custom-lottie-view'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
 import { CustomImage, CustomText } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import CorrectAnswer from './assets/correct-answer.json'
 import InCorrectAnswer from './assets/incorrect-answer.json'

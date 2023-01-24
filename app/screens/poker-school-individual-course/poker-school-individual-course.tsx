@@ -3,9 +3,9 @@ import { View, ScrollView, RefreshControl, InteractionManager } from 'react-nati
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, PokerSchoolCourseCard, GenericErrorLottie, ReadMoreReadLess, CustomText } from '@components'
+import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, PokerSchoolCourseCard, GenericErrorLottie, ReadMoreReadLess, CustomText, Icon } from '@components'
 import { Device, images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 

@@ -16,8 +16,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   FilterContainer: {
-    marginHorizontal: 10,
-    marginTop: 5
+    backgroundColor: colors.screenBackgroundColorLow,
+    paddingTop: 10,
+    paddingBottom: 6,
   },
 
   CardContainer: {

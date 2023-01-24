@@ -4,8 +4,8 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, images, formatDate } from '@utils'
 import { useStores } from '@models'
 
-import { AnimatedFastImage, CustomImageBackground, CustomText } from '../../../custom-native-components'
-import { CustomFastImage } from '../../../custom-fast-image'
+import { CustomImageBackground, CustomText } from '../../../custom-native-components'
+import { AnimatedFastImage, CustomFastImage } from '../../../custom-fast-image'
 
 import { styles } from './poker-shuffled-biggest-tourney.styles'
 

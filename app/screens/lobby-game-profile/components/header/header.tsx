@@ -3,8 +3,8 @@ import { ActivityIndicator, Animated, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedFastImage, CustomAnimatedText, CustomText, CustomTouchableOpacity } from '@components'
-import { Icon, useTheme } from '@theme'
+import { AnimatedFastImage, CustomAnimatedText, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 

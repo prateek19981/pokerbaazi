@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomTextInput, SwipeModalNonAnimated, Timer } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomTextInput, SwipeModalNonAnimated, Timer, Icon } from '@components'
+import { colors } from '@theme'
 
 import { styles } from './poker-modal-tourney-break.styles'
 

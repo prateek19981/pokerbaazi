@@ -173,7 +173,9 @@ export const API_PATH = {
   RETRIEVE_USER_EXPIRED_TARGETS: '/user/target/expired',
   CLAIM_TARGET_MILESTONE: '/user/target/claim',
 
-  POKER_SHUFFLE: '/user/year-end-review'
+  POKER_SHUFFLE: '/user/year-end-review',
+
+  APP_ASSETS_CONFIG: '/app-assets-config.json'
 }
 
 // Axios config

@@ -135,11 +135,18 @@ export const HomeCashGamesGroupsListModel = types
       const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response?.success) {
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
-        const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
+        // const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
+        const coinTypeIds = []
+        if (listType === GAME_LIST_TYPE.CASH_GAME) {
+          coinTypeIds.push(COIN_TYPE.CASH)
+        }
+        if (listType === GAME_LIST_TYPE.PRACTICE_GAME || self.rootStore.CashierStore.totalBalance < 10) {
+          coinTypeIds.push(COIN_TYPE.PRACTICE)
+        }
         const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : []
         const finalList = []
         response.list.forEach((item) => {
-          if (item.coinType === coinTypeId && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
+          if (coinTypeIds.includes(item.coinType) && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
             const key = `${item.gameId}_${item.bigBlind}`
             finalList.push({
               ...item,

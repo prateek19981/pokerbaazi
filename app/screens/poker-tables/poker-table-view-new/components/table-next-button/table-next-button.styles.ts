@@ -1,4 +1,7 @@
+import { Device } from '@baazi-games/rn-utils-device'
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+
+const barHeight = Math.ceil(12 * Device.tableScale)
 
 export const styles = StyleSheet.create({
   TableNextButton: {
@@ -7,7 +10,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    bottom: 60,
+    top: Device.tableHeight + 1.25 * Device.tableShift + 2 * Device.tableScale - barHeight,
     right: 10,
     zIndex: 11,
     padding: 15,

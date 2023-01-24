@@ -2,14 +2,17 @@ import React, { FunctionComponent, memo, useRef } from 'react'
 import { View } from 'react-native'
 
 import { useTheme } from '@theme'
+import { Device } from '@utils'
+import { DIALOG_STATE } from '@constants'
+import { useStores } from '@models'
 
 import { AnimationType, CustomPressable, CustomText } from '../../custom-native-components'
+import { Icon } from '../../icon'
 import { LangToggle } from '../../lang-toggle'
 
 import SectionRedirection from '../../common-assets/section-redirection.svg'
 
 import { makeStyles } from './home-screen-section-header.styles'
-import { Device } from '@utils'
 
 export interface HomeScreenSectionHeaderProps {
   section: any
@@ -34,6 +37,9 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
+
+  const showHelper = section.sectionRedirection?.showHelper && section.sectionRedirection?.helperMessageList?.length
 
   const customHeaderMainTitleStyle = section.mainTitleStyle
     ? { ...customMainTitleStyle, ...section.mainTitleStyle }
@@ -47,11 +53,35 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
 
   const onItemPress = useRef(() => { navigateTo(section.sectionRedirection.deeplinkParams, section.key, true) }).current
 
+  const onTitlePress = useRef(() => {
+    if (showHelper) {
+      store.ToasterStore.showDialog({
+        status: DIALOG_STATE.NONE,
+        header: section.sectionRedirection?.helperHeader || "",
+        messageList: section.sectionRedirection?.helperMessageList,
+      })
+    }
+  }).current
+
   return (
     <>
       <View style={styles.SectionHeader}>
         <View style={styles.SectionHeaderTextContainer}>
-          {!(section.mainTitle === '') && <CustomText style={headerMainTitleStyle}>{section.mainTitle}</CustomText>}
+          {!(section.mainTitle === '')
+            ? <CustomPressable useRn={true} onPress={onTitlePress} animationType={AnimationType.OPACITY} style={styles.SectionMainTitleContainer}>
+                <CustomText style={headerMainTitleStyle}>{section.mainTitle}</CustomText>
+                { showHelper
+                  ? <Icon
+                      name={"header-question"}
+                      color={isDark ? colors.inverseBlackWhiteColor : colors.palette.grey88}
+                      size={26}
+                      style={styles.IconQuestion}
+                    />
+                  : null
+                }
+              </CustomPressable>
+            : null
+          }
           {!(section.subTitle === '') && <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>}
         </View>
         {section.sectionRedirection?.redirectionAvailable ? (

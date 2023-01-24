@@ -105,6 +105,9 @@ export default {
     reviewHandRanking: enableViewModals && true,
     closeTutorial: enableViewModals && true,
     personalisedTarget: enableViewModals && true,
+    tooltip: enableViewModals && true,
+    tableTutorialAnimations: enableViewModals && true,
+    tutorialSecondHand: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,

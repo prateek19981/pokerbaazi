@@ -2,8 +2,8 @@ import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CheckBox } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CheckBox, Icon } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './filters.styles'

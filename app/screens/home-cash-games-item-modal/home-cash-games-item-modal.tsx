@@ -27,7 +27,7 @@ import { FilterButton } from '../../components/filter-buttons-new/filter-button'
 
 const arrFiltersOldGame = [
   // { title: 'Heads Up', key: 'headsUp' },
-  { title: '🔥 Turbo Tables', key: 'turbo' },
+  { title: '🔥 Turbo', key: 'turbo' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
   { title: 'Hide Full', key: 'hideFullTables' }
 ]
@@ -86,14 +86,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     } else {
 
       // navigation.goBack()
-
       const params = {
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
         tourneyId: item.tourneyId,
         gameType: item.gameType,
-        lobbyId: LOBBY_ID.RING_GAME,
+        lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
         serverUrl: item.serverUrl,
         numberOfSeats: item.maxPlayersCount,
         newGameEngine,

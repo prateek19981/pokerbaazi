@@ -143,3 +143,12 @@ export const API_GAME_TYPES = {
   ZOOM: 'zoompoker',
   ALL_IN: 'zoompoker',
 }
+
+export const API_GAME_NAME_TYPES = {
+  cash: 'cash',
+  tournament: 'tournament',
+  ofc: 'ofc',
+  zoom: 'zoompoker',
+  all_in_fold: 'zoompoker',
+  ring: 'zoompoker'
+}

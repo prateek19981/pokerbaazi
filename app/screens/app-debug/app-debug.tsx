@@ -1,7 +1,7 @@
-import { Alert, ScrollView, View } from "react-native"
+import { Alert, ScrollView, View } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
 import {
   ClevertapNativeDisplay,
@@ -10,17 +10,18 @@ import {
   CustomText,
   CustomTextInput,
   CustomTouchableOpacity,
+  Icon,
   Switch,
 } from '@components'
 import { useStores } from '@models'
-import { codePush, deeplinkNavigate, images, Storage } from '@utils'
+import { CodePush, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
-import { Icon, useTheme } from '@theme'
-import { LOBBY_ID, SnackbarStatus } from '@constants'
+import { useTheme } from '@theme'
+import { SnackbarStatus } from '@constants'
 import { config } from '@config'
-import { translate } from '@translate'
 
 import { makeStyles } from './app-debug.styles'
+import { translate } from '@translate'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -72,7 +73,7 @@ export const AppDebug = observer(() => {
 
   const onPressToggleTabs = () => {
     store.AppStateStore.toggleTabType()
-    codePush.default.restartApp(false)
+    CodePush.restartApp(false)
   }
 
   const onPressToggleMMKVStorage = () => {
@@ -91,7 +92,7 @@ export const AppDebug = observer(() => {
   const openTutorial = useRef(() => {
     if (store.PokerTables.openTables.length < 1) {
       store.DebuggerStore.setShowDebugModal(false)
-      store.AppStateStore.setStartTutorialVisible(true)
+      navigation.navigate('WelcomeUser')
     } else {
       Alert.alert(
         translate(`tutorial.alreadyJoined`),
@@ -279,7 +280,8 @@ export const AppDebug = observer(() => {
       key: 'interactive-tutorial',
       type: 'navigation',
       title: 'Interactive Tutorial',
-      onPress: openTutorial,
+      redirectionType: 'SCREEN',
+      onPress: openTutorial
     },
     {
       key: 'dial-pad',

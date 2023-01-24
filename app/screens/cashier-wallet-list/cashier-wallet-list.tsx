@@ -2,10 +2,10 @@ import React, { useCallback, useState } from 'react'
 import { FlatList, Keyboard, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader, Icon } from '@components'
 import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { Juspay } from '@services'
 import { TransactionSuccessRate } from '@constants'
 

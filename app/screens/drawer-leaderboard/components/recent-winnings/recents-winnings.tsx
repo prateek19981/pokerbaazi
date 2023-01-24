@@ -3,10 +3,10 @@ import { View, ImageBackground, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { addCommasToNumber, formatDateRange, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { styles } from './recents-winnings.styles'

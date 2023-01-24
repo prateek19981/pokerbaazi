@@ -4,7 +4,7 @@ import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
-const APP_SESSION_DURATION = 1
+const APP_SESSION_DURATION = 1800000
 
 export enum AppLanguage {
   ENGLISH = 'en',
@@ -14,7 +14,6 @@ export enum AppLanguage {
 export const AppStateModel = types
   .model('AppStateModel', {
     appSessionCount: types.optional(types.number, 0),
-    isTutorialClosed: types.optional(types.boolean, false),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
@@ -22,18 +21,24 @@ export const AppStateModel = types
     showHowToUnlockFtd: types.optional(types.boolean, true),
     isBottom: types.optional(types.boolean, false),
     tableAnimations: types.optional(types.boolean, true),
-    isStartTutorialVisible: types.optional(types.boolean, false),
     tutorialInHindi: types.optional(types.boolean, false),
     muteTutorialAudio: types.optional(types.boolean, false),
+    isProPlayer: types.optional(types.boolean, false),
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
-    showFloatingVideoPlayer: false,
-    floatingVideoPlayerUrl: "",
+    floatingVideoPlayerDetails: {
+      isVisible: false,
+      videoUrl: "",
+      videoWidth: 200,
+      videoHeight: 300
+    },
     achievedMilestone: null,
-    isDrawerOpen: false
+    isDrawerOpen: false,
+    isStartTutorialVisible: false,
+    isTutorialClosed: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -112,14 +117,9 @@ export const AppStateModel = types
       }
     },
 
-    setShowFloatingVideoPlayer: (value: boolean, videoUrl: string) => {
-      if (self.showFloatingVideoPlayer !== value) {
-        self.showFloatingVideoPlayer = value
-      }
-      if (self.showFloatingVideoPlayer) {
-        self.floatingVideoPlayerUrl = videoUrl
-      } else {
-        self.floatingVideoPlayerUrl = ""
+    showFloatingVideoPlayer: (isVisible, videoUrl = '', videoWidth = 200, videoHeight = 300) => {
+      self.floatingVideoPlayerDetails = {
+        isVisible, videoUrl, videoWidth, videoHeight
       }
     },
 
@@ -180,9 +180,12 @@ export const AppStateModel = types
       self.muteTutorialAudio = status
     },
 
+    setProPlayerStatus: (status: boolean) => {
+      self.isProPlayer = status
+    },
+
     setTutorialClosed: (status: boolean) => {
       self.isTutorialClosed = status
-      self.isStartTutorialVisible = false
     },
 
     clearAchievedMilestone: () => {

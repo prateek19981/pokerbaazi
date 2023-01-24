@@ -333,7 +333,6 @@ export interface BlockBankChipsRef {
   ) => Promise<void>
   updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => Promise<void>
   reset: (animate: boolean) => Promise<void>
-  isWait: () => Promise<void>
 }
 
 export interface BlockBankChipsProps {
@@ -378,6 +377,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
+
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
   const setTotalPotAmount = async (amount, hidePot = false, animate = true) => {
     const noAmount = amount === '0' || amount === '0BB'
@@ -456,14 +457,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }
 
   useImperativeHandle(ref, () => ({
-    isWait: async () => {
-      if (isLock.current) {
-        return new Promise((resolve) => {
-          queueRef.current.push(resolve)
-        })
-      }
-    },
-
     winChips: async (animate = true, chips = [], play) => {
 
       const mergeDuration = DURATION.BANK_CHIPS_WIN_MERGE
@@ -506,6 +499,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     },
 
     updatePotsAmounts: async (animate = true, potsInfo, normalize) => {
+      await isWait()
+
       const { pots = [], potsRit = [] } = potsInfo || {}
 
       const amounts = []
@@ -641,8 +636,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     },
 
     reset: async (animate = true) => {
+      isLock.current = true
       await animateTiming(totalPotOpacity, 0, animate && { duration: DURATION.RESET })
       isLock.current = false
+      queueRef.current.forEach(resolve => resolve(true))
       queueRef.current = []
       potChips.forEach(chip => chip.reset())
       winChips.forEach(chip => {

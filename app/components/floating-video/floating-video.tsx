@@ -1,119 +1,140 @@
-import React, { useCallback, useRef, useState } from 'react'
-import { PanGestureHandler } from 'react-native-gesture-handler'
-import Animated, { useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import React, { useRef, useEffect, memo, useCallback } from 'react'
+import { GestureEvent, PanGestureHandler, PanGestureHandlerEventPayload } from 'react-native-gesture-handler'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { AnimationType, CustomImage, CustomPressable } from '@components'
-import { styles, videoHeight, videoWidth } from './floating-video.styles'
-import { View } from 'react-native'
-import { images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AnimationType, CustomImage, CustomPressable, CustomVideo } from '@components'
+import { styles } from './floating-video.styles'
+import { Animated, View } from 'react-native'
+import { images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import ProgressWebView from 'react-native-progress-webview'
 import { observer } from 'mobx-react-lite'
+import { State } from 'react-native-gesture-handler/src/State'
+import { Audio } from 'expo-av'
 
 const MIN_TRANSLATE_X = 20
-const MIN_TRANSLATE_Y = 100
-const MAX_TRANSLATE_X = Device.screenWidth - videoWidth
-const MAX_TRANSLATE_Y = Device.screenHeight - videoHeight
+const MIN_TRANSLATE_Y = 0
 
-export const FloatingVideo = observer(() => {
+const TopButtons = (props: {onClose: FunctionType, onFullScreen: FunctionType}) => {
+  const { onClose, onFullScreen } = props
+  return (
+    <View style={styles.ButtonsContainer}>
+      <CustomPressable useRn={true} animationType={AnimationType.OPACITY} hitSlop={styles.ButtonHitSlop} onPress={onClose}>
+        <CustomImage style={styles.CloseStyle} source={images['close_icon']} />
+      </CustomPressable>
+      <CustomPressable useRn={true} animationType={AnimationType.OPACITY} hitSlop={styles.ButtonHitSlop} onPress={onFullScreen}>
+        <CustomImage style={styles.ExpandStyle} source={images['full_screen_icon']} />
+      </CustomPressable>
+    </View>
+  )
+}
+
+const FloatingVideoComponent = observer(() => {
   const store = useStores()
 
-  const { showFloatingVideoPlayer, floatingVideoPlayerUrl } = store.AppStateStore
+  const { floatingVideoPlayerDetails } = store.AppStateStore
 
-  const [isMaximised, setIsMaximised] = useState(false)
+  const MAX_TRANSLATE_X = Device.screenWidth - floatingVideoPlayerDetails.videoWidth
+  const MAX_TRANSLATE_Y = Device.screenHeight - floatingVideoPlayerDetails.videoHeight
 
-  const translateX = useSharedValue(MAX_TRANSLATE_X)
-  const translateY = useSharedValue((Device.screenHeight - videoHeight) / 2)
+  const translateX = useRef(new Animated.Value(MAX_TRANSLATE_X)).current
+  const translateY = useRef(new Animated.Value((Device.screenHeight - floatingVideoPlayerDetails.videoHeight) / 2)).current
 
-  const onGestureEvent = useAnimatedGestureHandler({
-    onStart: (_, ctx:any) => {
-      if (!isMaximised) {
-        ctx.startX = translateX.value
-        ctx.startY = translateY.value
-      }
-    },
+  const startX = useRef(MAX_TRANSLATE_X)
+  const startY = useRef((Device.screenHeight - floatingVideoPlayerDetails.videoHeight) / 2)
 
-    onActive: (event, ctx) => {
-      if (!isMaximised) {
-        translateX.value = Math.min(Math.max(ctx.startX + event.translationX, MIN_TRANSLATE_X), MAX_TRANSLATE_X)
-        translateY.value = Math.min(Math.max(ctx.startY + event.translationY, MIN_TRANSLATE_Y), MAX_TRANSLATE_Y)
-      }
-    },
+  const videoRef = useRef(null)
 
-  })
-
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      height: videoHeight,
-      width: videoWidth,
-      position: 'absolute',
-      transform: [
-        { translateX: translateX.value },
-        { translateY: translateY.value },
-      ],
+  const handleGestureStateChange = useRef(({ nativeEvent }) => {
+    if (nativeEvent.state === State.END) {
+      startX.current += nativeEvent.translationX
+      startY.current += nativeEvent.translationY
     }
-  })
+  }).current
 
-  const onClose = useRef(() => {
+  const onGestureEvent = useRef((event: GestureEvent<PanGestureHandlerEventPayload>) => {
+    translateX.setValue(
+      Math.min(Math.max(startX.current + event.nativeEvent.translationX, MIN_TRANSLATE_X), MAX_TRANSLATE_X)
+    )
+    translateY.setValue(
+      Math.min(Math.max(startY.current + event.nativeEvent.translationY, MIN_TRANSLATE_Y), MAX_TRANSLATE_Y)
+    )
+  }).current
+
+  const animatedStyle = useRef({
+    transform: [
+      { translateX },
+      { translateY },
+    ],
+  }).current
+
+  const hidePlayer = useRef(async () => {
+    await videoRef.current?.setIsMutedAsync(true)
+    await videoRef.current?.stopAsync()
+    store.AppStateStore.showFloatingVideoPlayer(false)
+  }).current
+
+  const onClose = useRef(async () => {
     trackCustomEventFirebase(
       TRACK_EVENTS.FLOATING_VIDEO_CLOSE_CLICKED,
       store.AuthStore,
-      { video_url: floatingVideoPlayerUrl }
+      { video_url: floatingVideoPlayerDetails.videoUrl }
     )
-    store.AppStateStore.setShowFloatingVideoPlayer(false, "")
+    hidePlayer()
   }).current
 
-  const onFullScreen = useCallback(() => {
-    if (!isMaximised) {
-      trackEventCleverTap(
-        TRACK_EVENTS.FLOATING_VIDEO_MAXIMIZE_CLICKED,
-        store.AuthStore,
-        { video_url: floatingVideoPlayerUrl }
-      )
-      translateX.value = 0
-      translateY.value = 0
-    } else {
-      trackCustomEventFirebase(
-        TRACK_EVENTS.FLOATING_VIDEO_MINIMIZE_CLICKED,
-        store.AuthStore,
-        { video_url: floatingVideoPlayerUrl }
-      )
-      translateX.value = MAX_TRANSLATE_X
-      translateY.value = (Device.screenHeight - videoHeight) / 2
-    }
-    setIsMaximised(!isMaximised)
-  }, [isMaximised])
+  const onFullScreen = useRef(() => {
+    trackEventCleverTap(
+      TRACK_EVENTS.HOME_VIDEO_MAXIMIZE_CLICKED,
+      store.AuthStore,
+      { video_url: floatingVideoPlayerDetails.videoUrl }
+    )
+    videoRef.current?.presentFullscreenPlayer()
+    videoRef.current?.playAsync()
+  }).current
 
-  if (!showFloatingVideoPlayer || !floatingVideoPlayerUrl) {
+  const onError = useCallback((error) => {
+    Logger.info('error', error)
+    hidePlayer()
+  }, [])
+
+  if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl) {
+    Audio.setAudioModeAsync({
+      playsInSilentModeIOS: false,
+    })
     return null
+  } else {
+    Audio.setAudioModeAsync({
+      playsInSilentModeIOS: true,
+    })
   }
 
   return (
-    <PanGestureHandler onGestureEvent={onGestureEvent}>
-      <Animated.View style={animatedStyle}>
-        <View style={isMaximised ? styles.VideoContainerFull : styles.VideoContainer}>
-          <View style={[styles.VideoStyle, isMaximised && styles.VideoStyleFull]}>
-            <ProgressWebView
-              source={{ uri: `https://www.youtube.com/embed/${floatingVideoPlayerUrl}?autoplay=1`, method: 'GET' }}
-              javaScriptEnabled={true}
-              domStorageEnabled={true}
-              startInLoadingState={true}
-              originWhitelist={['*']}
-              ignoreSilentHardwareSwitch={true}
-              mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
-            />
-          </View>
-          <View style={[styles.ButtonsContainer, isMaximised && styles.ButtonsContainerFullScreen]}>
-            <CustomPressable useRn={true} animationType={AnimationType.OPACITY} hitSlop={styles.ButtonHitSlop} onPress={onClose}>
-              <CustomImage style={styles.CloseStyle} source={images['close_icon']} />
-            </CustomPressable>
-            <CustomPressable useRn={true} animationType={AnimationType.OPACITY} hitSlop={styles.ButtonHitSlop} onPress={onFullScreen}>
-              <CustomImage style={styles.ExpandStyle} source={images['full_screen_icon']} />
-            </CustomPressable>
-          </View>
-        </View>
+    <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={handleGestureStateChange}>
+      <Animated.View style={[styles.GestureHandlerStyle, animatedStyle, {
+        width: floatingVideoPlayerDetails.videoWidth,
+        height: floatingVideoPlayerDetails.videoHeight
+      }]}>
+        <View style={[styles.VideoContainer, {
+          width: floatingVideoPlayerDetails.videoWidth,
+          height: floatingVideoPlayerDetails.videoHeight
+        }]}>
+        <CustomVideo
+          ref={videoRef}
+          style={[styles.VideoStyle, {
+            width: floatingVideoPlayerDetails.videoWidth,
+            height: floatingVideoPlayerDetails.videoHeight
+          }]}
+          source={{ uri: floatingVideoPlayerDetails.videoUrl }}
+          isLooping={false}
+          useNativeControls={true}
+          onError={onError}
+          shouldPlay={true}
+        />
+        <TopButtons onClose={onClose} onFullScreen={onFullScreen} />
+      </View>
       </Animated.View>
     </PanGestureHandler>
   )
 })
+
+export const FloatingVideo = memo(FloatingVideoComponent)

@@ -3,9 +3,9 @@ import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomPicker, CustomText, CustomTouchableOpacity, LoadProgress, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
+import { CustomPicker, CustomText, CustomTouchableOpacity, Icon, LoadProgress, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
 import { DATE_FORMAT, Device, formatDate } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 

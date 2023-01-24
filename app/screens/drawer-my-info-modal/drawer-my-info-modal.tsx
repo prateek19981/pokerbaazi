@@ -3,8 +3,8 @@ import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomPressable, CustomText, CustomTouchableOpacity, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CardView, CustomPressable, CustomText, CustomTouchableOpacity, Icon, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './drawer-my-info-modal.styles'
