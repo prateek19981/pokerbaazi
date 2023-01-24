@@ -18,7 +18,10 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
   const store = useStores()
 
   const handlePress = () => {
+    const { setShowPauseButton } = store.PokerTables?.activeTable || {}
     table.c.onPressNextButton()
+    // add logic
+    setShowPauseButton(false)
     store.UserStore.setSkipTutorial(false)
   }
 
