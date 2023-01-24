@@ -14,7 +14,7 @@ index a847614..1cfd935 100644
    NewestShadowNodesRegistry *newestShadowNodesRegistry =
        newestShadowNodesRegistry_.get();
 diff --git a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
-index e6ee90d..5649204 100644
+index e6ee90d..32dc661 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
 +++ b/node_modules/react-native-reanimated/Common/cpp/NativeModules/NativeReanimatedModule.cpp
 @@ -99,7 +99,7 @@ NativeReanimatedModule::NativeReanimatedModule(
@@ -26,16 +26,18 @@ index e6ee90d..5649204 100644
    };
  
    auto updateDataSynchronously =
-@@ -146,6 +146,8 @@ NativeReanimatedModule::NativeReanimatedModule(
+@@ -146,6 +146,10 @@ NativeReanimatedModule::NativeReanimatedModule(
        dispatchCommand,
  #else
        platformDepMethodsHolder.updatePropsFunction,
++#if __ANDROID__
 +      platformDepMethodsHolder.updateUiPropsFunction,
 +      platformDepMethodsHolder.updateNativePropsFunction,
++#endif
        platformDepMethodsHolder.measureFunction,
        platformDepMethodsHolder.scrollToFunction,
  #endif
-@@ -246,7 +248,8 @@ jsi::Value NativeReanimatedModule::getDataSynchronously(
+@@ -246,7 +250,8 @@ jsi::Value NativeReanimatedModule::getDataSynchronously(
  
  jsi::Value NativeReanimatedModule::makeShareableClone(
      jsi::Runtime &rt,
@@ -45,7 +47,7 @@ index e6ee90d..5649204 100644
    std::shared_ptr<Shareable> shareable;
    if (value.isObject()) {
      auto object = value.asObject(rt);
-@@ -258,15 +261,24 @@ jsi::Value NativeReanimatedModule::makeShareableClone(
+@@ -258,15 +263,24 @@ jsi::Value NativeReanimatedModule::makeShareableClone(
        shareable = std::make_shared<ShareableRemoteFunction>(
            runtimeHelper, rt, object.asFunction(rt));
      } else if (object.isArray(rt)) {
@@ -406,7 +408,7 @@ index 7484141..911d149 100644
    ~ShareableHandle() {
      if (runtimeHelper_->uiRuntimeDestroyed) {
 diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h b/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h
-index cc91187..419cbee 100644
+index cc91187..e441378 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h
 +++ b/node_modules/react-native-reanimated/Common/cpp/Tools/PlatformDepMethodsHolder.h
 @@ -43,6 +43,13 @@ using UpdatePropsFunction = std::function<void(
@@ -423,29 +425,33 @@ index cc91187..419cbee 100644
  using ScrollToFunction = std::function<void(int, double, double, bool)>;
  using MeasureFunction =
      std::function<std::vector<std::pair<std::string, double>>(int)>;
-@@ -75,6 +82,8 @@ struct PlatformDepMethodsHolder {
+@@ -75,6 +82,10 @@ struct PlatformDepMethodsHolder {
    SynchronouslyUpdateUIPropsFunction synchronouslyUpdateUIPropsFunction;
  #else
    UpdatePropsFunction updatePropsFunction;
++#if __ANDROID__
 +  UpdateUiPropsFunction updateUiPropsFunction;
 +  UpdateNativePropsFunction updateNativePropsFunction;
++#endif
    ScrollToFunction scrollToFunction;
    MeasureFunction measureFunction;
    ConfigurePropsFunction configurePropsFunction;
 diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
-index daa3adc..189bd66 100644
+index daa3adc..e8f17a7 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
 +++ b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.cpp
-@@ -103,6 +103,8 @@ void RuntimeDecorator::decorateRuntime(
+@@ -103,6 +103,10 @@ void RuntimeDecorator::decorateRuntime(
  void RuntimeDecorator::decorateUIRuntime(
      jsi::Runtime &rt,
      const UpdatePropsFunction updateProps,
++#if __ANDROID__
 +    const UpdateUiPropsFunction updateUiProps,
 +    const UpdateNativePropsFunction updateNativeProps,
++#endif
      const MeasureFunction measure,
  #ifdef RCT_NEW_ARCH_ENABLED
      const RemoveShadowNodeFromRegistryFunction removeShadowNodeFromRegistry,
-@@ -176,7 +178,7 @@ void RuntimeDecorator::decorateUIRuntime(
+@@ -176,7 +180,7 @@ void RuntimeDecorator::decorateUIRuntime(
      return measure(rt, args[0]);
    };
  #else
@@ -454,7 +460,7 @@ index daa3adc..189bd66 100644
                   jsi::Runtime &rt,
                   const jsi::Value &thisValue,
                   const jsi::Value *args,
-@@ -188,9 +190,42 @@ void RuntimeDecorator::decorateUIRuntime(
+@@ -188,9 +192,46 @@ void RuntimeDecorator::decorateUIRuntime(
      return jsi::Value::undefined();
    };
    jsi::Value updatePropsHostFunction = jsi::Function::createFromHostFunction(
@@ -462,6 +468,8 @@ index daa3adc..189bd66 100644
 +      rt, jsi::PropNameID::forAscii(rt, "_updatePropsPaper"), 3, clbUpdateProps);
    rt.global().setProperty(rt, "_updatePropsPaper", updatePropsHostFunction);
  
++#if __ANDROID__
++
 +  auto clbUpdateUiProps = [updateUiProps](
 +                  jsi::Runtime &rt,
 +                  const jsi::Value &thisValue,
@@ -495,19 +503,23 @@ index daa3adc..189bd66 100644
 +  rt.global().setProperty(
 +      rt, "_updateNativePropsPaper", updateNativePropsHostFunction);
 +
++#endif
++    
    auto _scrollTo = [scrollTo](
                         jsi::Runtime &rt,
                         const jsi::Value &thisValue,
 diff --git a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h
-index f1d8cdd..922046a 100644
+index f1d8cdd..14c68e1 100644
 --- a/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h
 +++ b/node_modules/react-native-reanimated/Common/cpp/Tools/RuntimeDecorator.h
-@@ -38,6 +38,8 @@ class RuntimeDecorator {
+@@ -38,6 +38,10 @@ class RuntimeDecorator {
    static void decorateUIRuntime(
        jsi::Runtime &rt,
        const UpdatePropsFunction updateProps,
++#if __ANDROID__
 +      const UpdateUiPropsFunction updateUiProps,
 +      const UpdateNativePropsFunction updateNativeProps,
++#endif
        const MeasureFunction measure,
  #ifdef RCT_NEW_ARCH_ENABLED
        const RemoveShadowNodeFromRegistryFunction removeShadowNodeFromRegistry,
@@ -688,6 +700,21 @@ index 2922d41..47225ce 100644
    @DoNotStrip
    private void synchronouslyUpdateUIProps(int viewTag, ReadableMap uiProps) {
      mNodesManager.synchronouslyUpdateUIProps(viewTag, uiProps);
+diff --git a/node_modules/react-native-reanimated/ios/native/NativeProxy.mm b/node_modules/react-native-reanimated/ios/native/NativeProxy.mm
+index 99dbb48..6cf7dc0 100644
+--- a/node_modules/react-native-reanimated/ios/native/NativeProxy.mm
++++ b/node_modules/react-native-reanimated/ios/native/NativeProxy.mm
+@@ -309,6 +309,10 @@ static id convertJSIValueToObjCObject(jsi::Runtime &runtime, const jsi::Value &v
+       synchronouslyUpdateUIPropsFunction,
+ #else
+       updatePropsFunction,
++#if __ANDROID__
++      updateUiPropsFunction,
++      updateNativePropsFunction,
++#endif
+       scrollToFunction,
+       measureFunction,
+       configurePropsFunction,
 diff --git a/node_modules/react-native-reanimated/plugin.js b/node_modules/react-native-reanimated/plugin.js
 index af332b7..4b5a19f 100644
 --- a/node_modules/react-native-reanimated/plugin.js
@@ -904,23 +931,17 @@ index 7897e08..cabeae6 100644
  
    makeSynchronizedDataHolder<T>(
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts b/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
-index 174405a..c668cfa 100644
+index 174405a..7d858a1 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
 +++ b/node_modules/react-native-reanimated/src/reanimated2/UpdateProps.ts
-@@ -1,4 +1,4 @@
+@@ -1,5 +1,6 @@
 -/* global _updatePropsPaper _updatePropsFabric */
 +/* global _updatePropsPaper _updatePropsBatchedPaper _updatePropsFabric */
  import { MutableRefObject } from 'react';
++import { Platform } from 'react-native';
  import { processColor } from './Colors';
  import { AnimatedStyle, SharedValue, StyleProps } from './commonTypes';
-@@ -7,6 +7,7 @@ import { Descriptor } from './hook/commonTypes';
- import { _updatePropsJS } from './js-reanimated';
- import { shouldBeUseWeb } from './PlatformChecker';
- import { ViewRefSet } from './ViewDescriptorsSet';
-+import { _beginSection, _endSection } from './core';
- 
- // copied from react-native/Libraries/Components/View/ReactNativeStyleAttributes
- export const colorProps = [
+ import { makeShareable, isConfigured } from './core';
 @@ -28,6 +29,125 @@ export const colorProps = [
  
  export const ColorProperties = !isConfigured() ? [] : makeShareable(colorProps);
@@ -1047,45 +1068,40 @@ index 174405a..c668cfa 100644
  let updatePropsByPlatform;
  if (shouldBeUseWeb()) {
    updatePropsByPlatform = (
-@@ -69,18 +189,49 @@ if (shouldBeUseWeb()) {
-     ): void => {
-       'worklet';
- 
-+      _beginSection('processColor');
-       for (const key in updates) {
-         if (ColorProperties.indexOf(key) !== -1) {
+@@ -74,13 +194,44 @@ if (shouldBeUseWeb()) {
            updates[key] = processColor(updates[key]);
          }
        }
-+      _endSection();
 +
-+      _beginSection('hasJsNativeProps');
-+      let hasNativeProps = false;
-+      let hasJsProps = false;
-+      for (const key of Object.keys(updates)) {
-+        if (uiPropsSet.includes(key)) {
-+          // do nothing
-+        } else if (nativePropsSet.includes(key)) {
-+          hasNativeProps = true;
-+        } else {
-+          hasJsProps = true;
++      let nativeUpdatePropsFunction: typeof _updatePropsPaper = _updatePropsPaper;
++
++      if (Platform.OS === 'android') {
++
++        let hasNativeProps = false;
++        let hasJsProps = false;
++        for (const key of Object.keys(updates)) {
++          if (uiPropsSet.includes(key)) {
++            // do nothing
++          } else if (nativePropsSet.includes(key)) {
++            hasNativeProps = true;
++          } else {
++            hasJsProps = true;
++          }
 +        }
-+      }
-+      _endSection();
 +
-+      let nativeUpdatePropsFunction: typeof _updatePropsPaper;
-+      if (!hasNativeProps && !hasJsProps) {
-+        // only UI props
-+        nativeUpdatePropsFunction = updateUiPropsPaperBatched;
-+      } else if (!hasJsProps) {
-+        // only UI or native props
-+        nativeUpdatePropsFunction = _updateNativePropsPaper;
-+      } else {
-+        // has JS props, use general implementation
-+        nativeUpdatePropsFunction = _updatePropsPaper;
++        if (!hasNativeProps && !hasJsProps) {
++          // only UI props
++          nativeUpdatePropsFunction = updateUiPropsPaperBatched;
++        } else if (!hasJsProps) {
++          // only UI or native props
++          nativeUpdatePropsFunction = _updateNativePropsPaper;
++        } else {
++          // has JS props, use general implementation
++          nativeUpdatePropsFunction = _updatePropsPaper;
++        }
++
 +      }
 +
-+      _beginSection('updateProps');
        viewDescriptors.value.forEach((viewDescriptor) => {
 -        _updatePropsPaper(
 +        nativeUpdatePropsFunction(
@@ -1094,7 +1110,7 @@ index 174405a..c668cfa 100644
            updates
          );
        });
-+      _endSection();
++
      };
    }
  }
@@ -1216,47 +1232,21 @@ index 5b35eda..5df7bad 100644
    }
  }
 diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
-index 50533d1..6677c4d 100644
+index 50533d1..89f204a 100644
 --- a/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
 +++ b/node_modules/react-native-reanimated/src/reanimated2/hook/useAnimatedStyle.ts
-@@ -2,6 +2,7 @@
- import { MutableRefObject, useEffect, useRef } from 'react';
- 
- import { startMapper, stopMapper, makeRemote, getTimestamp } from '../core';
-+import { _beginSection, _endSection } from '../core';
- import updateProps, { updatePropsJestWrapper } from '../UpdateProps';
- import { initialUpdaterRun } from '../animation';
- import NativeReanimatedModule from '../NativeReanimated';
-@@ -180,10 +181,14 @@ function styleUpdater(
+@@ -180,6 +180,7 @@ function styleUpdater(
    animationsActive: SharedValue<boolean>
  ): void {
    'worklet';
 +
    const animations = state.animations ?? {};
-+  _beginSection('updater');
    const newValues = updater() ?? {};
-+  _endSection();
    const oldValues = state.last;
- 
-+  _beginSection('prepareAnimation');
-   let hasAnimations = false;
-   for (const key in newValues) {
-     const value = newValues[key];
-@@ -195,6 +200,7 @@ function styleUpdater(
-       delete animations[key];
-     }
-   }
-+  _endSection();
- 
-   if (hasAnimations) {
-     const frame = (_timestamp?: Timestamp) => {
-@@ -253,7 +259,10 @@ function styleUpdater(
-     state.isAnimationCancelled = true;
+@@ -254,6 +255,7 @@ function styleUpdater(
      state.animations = [];
  
-+    _beginSection('styleDiff');
      const diff = styleDiff(oldValues, newValues);
-+    _endSection();
 +
      state.last = Object.assign({}, oldValues, newValues);
      if (diff) {
