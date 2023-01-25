@@ -190,15 +190,14 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/^(?:0|[1-9]\d+|)?(?:.?\d{0,2})?$/g, '')
-      let updatedValue = value ? parseInt(value) : ''
+      value = value.replace(/\D/g, '')
+      value = value ? parseInt(value) : ''
       if (value !== '' && !isNaN(value)) {
-        updatedValue = validateValue(value)
-        setSliderContent(updatedValue)
-        sliderRef.current?.setValue(updatedValue)
+        setSliderContent(value)
+        sliderRef.current?.setValue(value)
       }
 
-      setBuyInInput(updatedValue)
+      setBuyInInput(value)
     }
 
     const validateBuyInAmount = () => {
