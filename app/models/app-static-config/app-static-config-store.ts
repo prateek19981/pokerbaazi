@@ -434,10 +434,6 @@ export const AppStaticConfigModel = types
       self.drawerStatus = status
     },
 
-    // toggleTableLogsEnabled: () => {
-    //   self.tableLogsEnabled = !self.tableLogsEnabled
-    // },
-
     toggleBlockTimeExtraEnabled: () => {
       self.blockTimeExtraEnabled = !self.blockTimeExtraEnabled
     },

@@ -38,7 +38,7 @@ export const AppDebug = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations, appSessionCount } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -140,13 +140,6 @@ export const AppDebug = observer(() => {
       title: 'App Logs',
       onPress: store.DebuggerStore.toggleLogsEnabled,
       value: logsEnabled
-    },
-    {
-      key: 'table-logs',
-      type: 'toggle',
-      title: 'Table Logs',
-      onPress: store.DebuggerStore.toggleTableLogsEnabled,
-      value: tableLogsEnabled
     },
     {
       key: 'network-logs',

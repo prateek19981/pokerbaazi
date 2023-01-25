@@ -66,7 +66,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     zoomBuyIn: useRef(null),
     findingOpponents: useRef<Blocks>(null),
     handId: useRef(null),
-    activeTableLogs: useRef(null),
     playerTutorialAction: useRef(null),
     narratorText: useRef(null),
     reviewHandRanking: useRef(null),
@@ -136,7 +135,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.tableTutorialAnimations && table?.isTutorial && <PokerTableTutorialAnimations ref={modals.tableTutorialAnimations} />}
       {config.ENABLED_MODALS.tutorialSecondHand && table?.isTutorial && <PokerTutorialSecondHandModal ref={modals.tutorialSecondHand} table={table} modals={modals}/>}
 
-      {/* {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.DebuggerStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>} */}
     </>
   ), [])
 
