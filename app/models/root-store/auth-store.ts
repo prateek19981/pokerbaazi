@@ -752,8 +752,9 @@ const authSignupInCreds = (self) => ({
               }
               const mfaChannels: MfaChannels = { phno: data.phno, for_app: Device.appGroupType }
               // send new observable back to the front en
-              yield self.sendOTP({ 'mfa_channels': mfaChannels })
-              return <SignUpFlowTypes>({ 'mfa_flow': 'CUSTOM_MFA', userInfo: data })
+              const response = yield self.sendOTP({ 'mfa_channels': mfaChannels })
+              const emailSent = response?.data['is_email_sent'] || false
+              return <SignUpFlowTypes>({ 'mfa_flow': 'CUSTOM_MFA', userInfo: data, emailSent })
             } else
               // server doesn't support custom MFA , or the default is not set to custom
               // we are returning with MFA Flow
@@ -834,15 +835,16 @@ const authSignUpInOTP = (self) => ({
         const mfaChannels: MfaChannels = { phno: { 'number': phno, 'country_code': countryCode }, for_app: Device.appGroupType }
         Sentry.addBreadcrumb(`Sending OTP for sign-in mfaChannels : ${JSON.stringify(mfaChannels)}`)
         const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
+        const emailSent = apiStatus?.data['is_email_sent'] || false
         if (!apiStatus?.error) {
           Sentry.addBreadcrumb(`Sending OTP for sign-in success`)
           trackEventCleverTap(TRACK_EVENTS.OTP_SENT, self)
-          return ({ 'mfa_flow': 'CUSTOM_MFA' })
+          return ({ 'mfa_flow': 'CUSTOM_MFA', emailSent })
         } else {
           const error = apiStatus.error
           switch (error?.errCode) {
             case ERROR_CODES.USER_NOT_FOUND: {
-              return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP }
+              return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP, 'email_sent': sentOnEmail }
             }
             case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
             case ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED: {
