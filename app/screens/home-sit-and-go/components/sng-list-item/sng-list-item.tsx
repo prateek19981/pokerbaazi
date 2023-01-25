@@ -27,7 +27,8 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
     prizeTicketsCount,
     tourneyName,
     tournamentMinPlayers,
-    timerTournamentEndLevel = 4
+    timerTournamentEndLevel = 4,
+    tourneyShortName,
   } = tourney
 
   const { colors, isDark } = useTheme()
@@ -93,7 +94,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
       )}
       <View style={styles.UserInfoContainer}>
         <View style={styles.CenterSpacedRow}>
-          <CustomText numberOfLines={1} style={styles.EntryTitle}>{tourneyName}</CustomText>
+          <CustomText numberOfLines={1} style={styles.EntryTitle}>{tourneyShortName || tourneyName}</CustomText>
           <CustomText style={styles.EntryTitle}>Entry</CustomText>
         </View>
         <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
