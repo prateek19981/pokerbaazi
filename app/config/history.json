@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-01-25T08:19:14.530Z",
+    "version": "2.2.616+staging-prod.soft",
+    "changes": [
+      "Removed GuestWelcome screen for checking crash issue"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.616.apk"
+  },
+  {
     "time": "2023-01-25T06:23:01.437Z",
     "version": "2.2.615+staging-test.hard",
     "changes": [
