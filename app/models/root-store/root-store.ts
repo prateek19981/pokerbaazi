@@ -1,13 +1,7 @@
+import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import {
-  Device,
-  getActiveRouteName,
-  TRACK_EVENTS,
-  trackScreenView,
-  Logger,
-  trackClevertapScreenViewedEvent,
-} from '@utils'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
@@ -63,10 +57,12 @@ import { AppUpdateModel } from '../app-update'
 import { PersonalisedTargetModel } from '../personalised-targets'
 import { PokerShuffledModel } from '../poker-shuffle'
 import { CustomAudioPlayerModel } from '../custom-audio-player'
-import { Alert } from 'react-native'
+import { VersionModel } from './version-store'
 import { translate } from '@translate'
 
 const rootStoreProps = {
+
+  VersionStore: types.optional(VersionModel, {}),
 
   AppStateStore: types.optional(AppStateModel, {}),
   AppUpdateStore: types.optional(AppUpdateModel, {}),
