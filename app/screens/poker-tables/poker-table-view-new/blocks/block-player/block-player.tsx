@@ -111,17 +111,12 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     )
     const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
 
-    return Device.isIOS ? {
+    return {
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY + 15 * Device.tableScale },
         { scale: scaleValue },
       ],
-    } : {
-      translateX: coords.translateX,
-      translateY: coords.translateY + 15 * Device.tableScale,
-      scaleX: scaleValue,
-      scaleY: scaleValue,
     }
   })
 
