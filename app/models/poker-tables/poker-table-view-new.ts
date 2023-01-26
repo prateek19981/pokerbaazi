@@ -254,15 +254,17 @@ const pokerTableModelHooks = (self) => ({
       } else {
         self.setInitialized(true)
         const playerHide = { timestamp: null, seatId: 0 }
+        const hideState = { timestamp: null }
         const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
         if (seatId) {
           playerHide.seatId = seatId
         }
         const tableGameState = self.room.gameState
         tableGameState.setState({ userInGame: false, userSeated: false, gameNumberOfSeats: 6, gameNumberOfCards: 2 })
-        self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
+        self.room.fireAnimationEvent('table-common-message-modal-hide', hideState)
         self.room.fireAnimationEvent('table-player-hide', playerHide)
-        self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
+        self.room.fireAnimationEvent('table-rejoin-hide', hideState)
+        self.room.fireAnimationEvent('table-post-blinds-hide', hideState)
         self.room.fireAnimationEvent('table-closed', {})
       }
     }
