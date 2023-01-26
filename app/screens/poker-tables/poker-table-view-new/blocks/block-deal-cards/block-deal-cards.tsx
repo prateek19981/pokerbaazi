@@ -422,12 +422,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       dealing.value = 0
       seatValues.forEach((seat) => {
-        seat.openBool.value = 0
-        seat.openProgress.value = 0
-        seat.visible.value = 0
-        seat.blackout.value = 0
-        seat.isUserCurrent.value = 0
-        seat.isUserCurrentRef.current = false
+        if (!seat.openRef.current) {
+          seat.openBool.value = 0
+          seat.openProgress.value = 0
+          seat.visible.value = 0
+          seat.blackout.value = 0
+          seat.isUserCurrent.value = 0
+          seat.isUserCurrentRef.current = false
+        }
       })
 
       const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length + points.numberOfCards)
@@ -436,6 +438,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         const seat = seatValues[seatId]
 
         if (!seat) return
+
+        if (seat.openRef.current) return
 
         seat.visible.value = 1
 
