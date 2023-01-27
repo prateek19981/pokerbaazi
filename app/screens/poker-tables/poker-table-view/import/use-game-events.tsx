@@ -265,7 +265,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.moveChips.current?.reset()
         blocks.player.current?.clean(false, false, true)
         blocks.dealCards.current?.resetPercentage()
-        blocks.handStrength.current?.hide()
         blocks.rit.current?.hide()
         blocks.winner.current?.reset()
         blocks.timing.current?.hide()
@@ -524,8 +523,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
       } else if (event === 'table-player-hand-strength-show') {
         blocks.handStrength.current?.show(params.handStrength)
-      } else if (event === 'table-player-hand-strength-hide') {
-        blocks.handStrength.current?.hide()
       } else if (event === 'table-rit-show') {
         blocks.rit.current?.show()
       } else if (event === 'table-rit-hide') {
@@ -589,9 +586,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-hand-strength-meter-show') {
         if (store.PokerTables.isShowHandStrengthSelected) {
           modals.handStrengthMeter.current?.show(params.handStrength)
+          blocks.handStrength.current?.show(params.handStrength)
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter.current?.hide()
+        blocks.handStrength.current?.hide()
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //
@@ -818,7 +817,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
       else if (event === 'table-show-hand-rank') {
-        modals.handStrengthMeter?.current?.handleShowHandRankModal(params)
+        modals.handStrengthMeter.current?.handleShowHandRankModal(params)
       }
       else if (event === 'table-show-review-hand-ranking') {
         modals.reviewHandRanking?.current?.show()
@@ -830,7 +829,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         store.PokerTables?.activeTable?.setRaisedAmount?.(params)
       }
       else if (event === 'table-show-hand-strength-meter') {
-        modals.handStrengthMeter?.current?.show()
+        modals.handStrengthMeter.current?.show()
       }
       else if (event === 'table-show-your-seat-image') {
         blocks.details.current?.toggleYourSeatImage(params)

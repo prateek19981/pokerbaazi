@@ -23,7 +23,7 @@ import { TableCoinsPopupButton } from '../poker-table-view-new/components/table-
 import { tableBackgrounds, tableDesks } from './assets'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
-import { GameVariants, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { GameVariants, GAME_LIST_TYPE } from '@constants'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
@@ -314,11 +314,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     if (!store.PokerTables.isShowHandStrengthSelected) {
-      blocks.handStrength?.current?.hide()
-      modals.handStrengthMeter?.current?.hide()
+      blocks.handStrength.current?.hide()
+      modals.handStrengthMeter.current?.hide()
     } else {
       if (gameState?.userSeated) {
-        modals.handStrengthMeter?.current?.show()
+        modals.handStrengthMeter.current?.show()
       }
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
