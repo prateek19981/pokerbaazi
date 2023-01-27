@@ -967,7 +967,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   // Show hand strength
   if (showHandStrength) {
-    this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
+    this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrength)
   }
 
   if (userSeated) {
