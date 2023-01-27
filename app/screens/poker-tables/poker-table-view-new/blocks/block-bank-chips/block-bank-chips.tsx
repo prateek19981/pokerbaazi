@@ -1,5 +1,5 @@
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
-import { Platform, ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
+import { ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { Device, images, isNumber } from '@utils'
 import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
@@ -27,8 +27,8 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
   const { bank, collectProgress } = props
 
   const chipImageSource = images['image_chip_default']
-  const timeline = useSharedValue<number>(0)
-  const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false })
+  const timeline = useSharedValue<number>(0, true)
+  const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false }, true)
 
   const ContainerStyle = useAnimatedStyle(() => {
     if (!position.value.active) return { opacity: 0 }
@@ -125,16 +125,16 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     onPressHandler,
   } = props
 
-  const positionX = useSharedValue(position.x)
-  const positionY = useSharedValue(position.y)
+  const positionX = useSharedValue(position.x, true)
+  const positionY = useSharedValue(position.y, true)
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0)
-  const visibilityType = useSharedValue<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default)
-  const scaleProgress = useSharedValue(scale)
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
+  const visibilityType = useSharedValue<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default, true)
+  const visibilityTypeRef = useRef<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default)
+  const scaleProgress = useSharedValue(scale, true)
   const amountRef = useRef(null)
   const amountValueRef = useRef<number>(null)
 
-  // const chipImageSource = useSharedValue(images[type].uri)
   const chipImageRef = useRef(null)
   const chipValueRef = useRef<ChipType>(type)
 
@@ -215,6 +215,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       scaleProgress.value = 1
       visibilityProgress.value = 0
       visibilityType.value = BlockBankChipVisibilityAnimationType.Default
+      visibilityTypeRef.current = BlockBankChipVisibilityAnimationType.Default
       amountRef?.current?.setNativeProps({ text: `${0}` })
       amountValueRef.current = 0
       scaleValueRef.current = 1
@@ -248,7 +249,6 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       }
       if (type !== chipValueRef.current) {
         chipValueRef.current = type
-        // chipImageSource.value = images[chipValueRef.current]?.uri
         chipImageRef.current?.setNativeProps({ source: images[chipValueRef.current] })
       }
     },
@@ -262,7 +262,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       }
 
       positionValueRef.current = { x: point.x, y: point.y }
-      // animationConfig = { duration: MOVE_DURATION }
+
       await Promise.all([
         animateTiming(positionX, point.x, animationConfig),
         animateTiming(positionY, point.y, animationConfig)
@@ -279,14 +279,15 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
 
       value = (value === TOGGLE) ? !visibilityValueRef.current : value
 
-      if (value === visibilityValueRef.current && visibilityType.value === animationType) {
+      if (value === visibilityValueRef.current && visibilityTypeRef.current === animationType) {
         return
       }
 
       const toValue = isNumber(value) ? value : (value ? 1 : 0)
       visibilityType.value = animationType
+      visibilityTypeRef.current = animationType
       visibilityValueRef.current = value
-      // animationConfig = { duration: SHOW_DURATION }
+
       await animateTiming(visibilityProgress, toValue, animationConfig)
     },
 
@@ -298,7 +299,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       }
 
       scaleValueRef.current = value
-      //  animationConfig = { duration: SCALE_DURATION }
+
       await animateTiming(scaleProgress, value, animationConfig)
     },
 
@@ -332,7 +333,6 @@ export interface BlockBankChipsRef {
   ) => Promise<void>
   updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => Promise<void>
   reset: (animate: boolean) => Promise<void>
-  isWait: () => Promise<void>
 }
 
 export interface BlockBankChipsProps {
@@ -369,14 +369,16 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   const store = useStores()
   const totalPotAmount = useRef<number>(0)
   const totalPotRef = useRef(null)
-  const totalPotOpacity = useSharedValue<number>(0)
-  const collectProgress = useSharedValue<number>(0)
+  const totalPotOpacity = useSharedValue<number>(0, true)
+  const collectProgress = useSharedValue<number>(0, true)
 
   const { current: winChips } = useRef<BlockBankWinRef[]>([])
   const { current: potChips } = useRef<BlockBankChipsInternalChips[]>([])
 
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
+
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
   const setTotalPotAmount = async (amount, hidePot = false, animate = true) => {
     const noAmount = amount === '0' || amount === '0BB'
@@ -455,16 +457,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }
 
   useImperativeHandle(ref, () => ({
-    isWait: async () => {
-      if (isLock.current) {
-        return new Promise((resolve) => {
-          queueRef.current.push(resolve)
-        })
-      }
-    },
-
     winChips: async (animate = true, chips = [], play) => {
-
+      await isWait()
       const mergeDuration = DURATION.BANK_CHIPS_WIN_MERGE
       const distributeDuration = DURATION.BANK_CHIPS_WIN_DISTRIBUTE
 
@@ -505,6 +499,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     },
 
     updatePotsAmounts: async (animate = true, potsInfo, normalize) => {
+      await isWait()
+
       const { pots = [], potsRit = [] } = potsInfo || {}
 
       const amounts = []
@@ -640,8 +636,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     },
 
     reset: async (animate = true) => {
+      isLock.current = true
       await animateTiming(totalPotOpacity, 0, animate && { duration: DURATION.RESET })
       isLock.current = false
+      queueRef.current.forEach(resolve => resolve(true))
       queueRef.current = []
       potChips.forEach(chip => chip.reset())
       winChips.forEach(chip => {

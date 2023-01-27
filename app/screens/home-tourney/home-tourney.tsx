@@ -3,21 +3,10 @@ import { Animated, InteractionManager, Keyboard, NativeScrollEvent, NativeSynthe
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  FilterButtonsNew,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  ScreenHeader,
-  Tooltip,
-  TourneyList,
-} from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, TourneyList, Icon } from '@components'
 import { images, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { GAME_LIST_TYPE, LOBBY_TYPE, TOURNEY_FILTERS } from '@constants'
@@ -285,6 +274,13 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     </View>
   ), [])
 
+  const showFilters = useRef(() => {
+    if (!isFiltersVisible.current) {
+      isFiltersVisible.current = true
+      translateY.setValue(0)
+    }
+  }).current
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -297,6 +293,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
         {AnimatedFilters}
         <HomeTourneyTopNavigator
           tabs={tabs}
+          tabPress={showFilters}
           {...props}
           renderScreen={(props, tab) => (
             <>

@@ -1,36 +1,24 @@
 import React, { useMemo, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
-
-import {
-  CardView,
-  CareerProgressBar,
-  CircleProgress,
-  CircleProgressLabelValue,
-  CustomImage, CustomText,
-  CustomTouchableOpacity,
-  Filter,
-  IconCard,
-  LoadProgress,
-  UserHandStats,
-} from '@components'
-import { colors, Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
+import { CardView, CareerProgressBar, CircleProgress, CircleProgressLabelValue, CustomImage, CustomText, CustomTouchableOpacity, Filter, IconCard, LoadProgress, UserHandStats, Icon } from '@components'
+import { colors, useTheme } from '@theme'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, GameVariantColorPresets, GameVariants } from '@constants'
 
 import { makeStyles } from './game-stats.styles'
 import { GameStatsProps } from './game-stats.props'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 
 const filters = [
-  { name: 'All', id: 0 },
+  // { name: 'All', id: 0 },
   { name: 'Texas', id: 1 },
   { name: '4 PLO', id: 2 },
   { name: '5 PLO', id: 17 },
   { name: '6 PLO', id: 20 }
 ]
-const miniGameType = ['0', '1', '2', '17', '20']
+const miniGameType = ['1', '2', '17', '20']
 const BAR_WIDTH = 87
 
 const HoleCards = (props) => {
@@ -40,17 +28,15 @@ const HoleCards = (props) => {
   const cards = []
   if (cardType === 'HOLE' || !holeCards.isRIT) {
     const renderCards = holeCards.data[0]
+    const marginRight = overlap ? 0 : 3
     for (let i = 0; i < renderCards.length; i++) {
+      const left = overlap ? (-i * 3) : 0
       cards.push(
         <IconCard
           deck={'tab'}
           key={`key${i}`}
           card={renderCards[i]}
-          style={[
-            styles.cardIcon,
-            { marginRight: overlap ? 0 : 3 },
-            { left: overlap ? (-i * 3) : 0 }
-          ]}
+          style={[styles.cardIcon, { marginRight, left }]}
         />
       )
     }
@@ -63,28 +49,22 @@ const HoleCards = (props) => {
     if (holeCards.isRIT) {
       const renderCardsFirstRow = holeCards.data[0]
       const renderCardsSecondRow = holeCards.data[1]
+      const marginRight = overlap ? 0 : 3
       for (let i = 0; i < renderCardsFirstRow.length; i++) {
+        const left = overlap ? (-i * 3) : 0
         cards.push(
-          <View key={`key-rit-${i}`} style={{ flexDirection: 'column' }}>
+          <View key={`key-rit-${i}`} style={styles.cardIconRitContainer}>
             <IconCard
               deck={'tab'}
               key={`key-rit-first-${i}`}
               card={renderCardsFirstRow[i]}
-              style={[
-                styles.cardIcon,
-                { marginRight: overlap ? 0 : 3 },
-                { left: overlap ? (-i * 3) : 0 }
-              ]}
+              style={[styles.cardIcon, { marginRight, left }]}
             />
             <IconCard
               deck={'tab'}
               key={`key-rit-second-${i}`}
               card={renderCardsSecondRow[i]}
-              style={[
-                styles.cardIconRIT,
-                { marginRight: overlap ? 0 : 3 },
-                { left: overlap ? (-i * 3) : 0 }
-              ]}
+              style={[styles.cardIconRIT, { marginRight, left }]}
             />
           </View>
         )
@@ -126,7 +106,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
 
   useMemo(() => {
     (async () => {
-      store.MyCareerStore.setFilter(gameType, 0)
+      store.MyCareerStore.setFilter(gameType, 1)
       store.MyCareerStore.getMyCareerStats(gameType, [userId], miniGameType)
       store.WinnersStore.setBasicUserDetailLoading(true)
       showCashTopScores && await store.WinnersStore.fetchWinnerDetails([userId], ['top_scores_cash'], false)

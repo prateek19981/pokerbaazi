@@ -1,9 +1,11 @@
 import React from 'react'
 import { View } from 'react-native'
-import { styles } from './offer-list-item.styles'
-import { Button, CardView, CustomText, Tooltip } from '@components'
-import { colors, Icon } from '@theme'
+
+import { Button, CardView, CustomText, Icon, Tooltip } from '@components'
+import { colors } from '@theme'
 import { DATE_FORMAT, formatDate } from '@utils'
+
+import { styles } from './offer-list-item.styles'
 
 interface OfferListItemProps {
   isApplied: boolean

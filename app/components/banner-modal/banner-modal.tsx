@@ -1,17 +1,18 @@
 import React, { FunctionComponent, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { Device } from '@baazi-games/rn-utils-device'
 
 import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
+import { Icon } from '../icon'
 
-import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
+import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
 
 export const BannerModal: FunctionComponent = observer(() => {
 

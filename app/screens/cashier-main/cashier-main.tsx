@@ -1,7 +1,5 @@
 import React from 'react'
-import { observer } from 'mobx-react-lite'
 import { Device } from '@baazi-games/rn-utils-device'
-import { useStores } from '@models'
 
 export interface CashierMainProps {}
 
@@ -13,13 +11,7 @@ const getCashierScreen = () => {
   }
 }
 
-export const CashierMain: React.FunctionComponent<CashierMainProps> = observer(() => {
-  const store = useStores()
-
-  if (store.isTableFocused) {
-    return null
-  }
-
+export const CashierMain: React.FunctionComponent<CashierMainProps> = () => {
   const CashierScreen = getCashierScreen()
   return <CashierScreen />
-})
+}

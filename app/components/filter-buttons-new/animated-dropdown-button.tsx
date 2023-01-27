@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { CheckBox, CustomReanimatedText, CustomText, Tooltip } from '@components'
+import { CheckBox, CustomReanimatedText, CustomText, Icon, Tooltip } from '@components'
 import { StyleSheet, View } from 'react-native'
 import { makeStyles } from './filter-buttons-new.styles'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import cloneDeep from 'lodash/cloneDeep'
 import { buyInFilterValues } from '../../screens/home-tourney-filter-modal/home-tourney-filter-modal.presets'
@@ -116,17 +116,13 @@ export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonPro
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <View key={'button-' + index} style={styles.ButtonContainer}>
-            <Animated.View style={styles.ButtonBackground}>
-                <Animated.View style={[styles.ButtonBorder, borderColorStyle, widthStyle]}>
-                    <CustomReanimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{displayTitle}</CustomReanimatedText>
-                    {getNumSelectedFilters(buyInFilterValues, form) > 0 && <Animated.View style={styles.DropdownNumberOfFilters}>
-                        <CustomText style={styles.NumberOfFiltersText}>{getNumSelectedFilters(buyInFilterValues)}</CustomText>
-                    </Animated.View>}
-                    <ReAnimatedIcon name={'loss'} size={14} style={[styles.DownArrowIcon, titleColorStyle]} />
-                </Animated.View>
-            </Animated.View>
-        </View>
+        <Animated.View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle, widthStyle]}>
+            <CustomReanimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{displayTitle}</CustomReanimatedText>
+            {getNumSelectedFilters(buyInFilterValues, form) > 0 && <Animated.View style={styles.DropdownNumberOfFilters}>
+                <CustomText style={styles.NumberOfFiltersText}>{getNumSelectedFilters(buyInFilterValues)}</CustomText>
+            </Animated.View>}
+            <ReAnimatedIcon name={'loss'} size={14} style={[styles.DownArrowIcon, titleColorStyle]} />
+        </Animated.View>
       </Tooltip>
   )
 })

@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
 
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
-  const blocksVisibility = useSharedValue(0)
+  const blocksVisibility = useSharedValue(0, true)
   const store = useStores()
 
   const blocks = {
@@ -75,19 +75,18 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    // Logger.error('onPlayerImagePress seatId: ', seatId, gameState.userSeats)
-    const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
-    // Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.userSeats)
-    Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
-    if (!seatInfo) {
-      if (!table.userSeated && !gameState.isTourney) {
-        Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
-        // modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
-        modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
+    if (!table.isTableClosed) {
+      const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
+      Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
+      if (!seatInfo) {
+        if (!table.userSeated && !gameState.isTourney) {
+          Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
+          modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
+        }
+      } else {
+        Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
+        sharedComponents?.playerDetails?.current.show(seatId, gameState)
       }
-    } else {
-      Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
-      sharedComponents?.playerDetails?.current.show(seatId, gameState)
     }
   }, [table])
 
@@ -136,7 +135,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.openCards && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.openCards && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} />}
         <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
-          {config.ENABLED_BLOCKS.dealer && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
+          {config.ENABLED_BLOCKS.dealer && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} table={table} />}
           {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} table={table} onCardPress={onCardPress}/>}
           {config.ENABLED_BLOCKS.moveChips && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS}/>}
           {config.ENABLED_BLOCKS.player && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress}/>}

@@ -2,8 +2,8 @@ import React from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 

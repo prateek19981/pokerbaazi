@@ -109,11 +109,31 @@ export abstract class DummyBaseConnector extends EventEmitter.EventEmitter {
       resolve()
     }
     this.on('userClicked', listener)
-    return () => this.detachClickEventHandler()
+    return () => this.detachClickEventHandler(listener)
   }
 
-  public detachClickEventHandler() {
-    this.removeAllListeners('userClicked')
+  public attachNextEventHandler(resolve) {
+    const listener = () => {
+      resolve()
+    }
+    this.on('nextButtonClicked', listener)
+    return () => this.detachClickEventHandler(listener)
+  }
+
+  public detachClickEventHandler(listener?: (...args: any[]) => void) {
+    if (listener) {
+      this.removeListener('userClicked', listener)
+    } else {
+      this.removeAllListeners('userClicked')
+    }
+  }
+
+  public detachNextEventHandler(listener?: (...args: any[]) => void) {
+    if (listener) {
+      this.removeListener('nextButtonClicked', listener)
+    } else {
+      this.removeAllListeners('nextButtonClicked')
+    }
   }
 
   protected getVariable(type, variableName:string) {
@@ -231,6 +251,18 @@ export class DummyRoomHandler extends DummyBaseConnector {
   }
 
   gameFoldAction() {
+    this.emit('userClicked')
+  }
+
+  onPressNextButton() {
+    this.emit('nextButtonClicked')
+  }
+
+  onPressFirstHandModalButtonClick() {
+    this.emit('userClicked')
+  }
+
+  onPressPlay() {
     this.emit('userClicked')
   }
 

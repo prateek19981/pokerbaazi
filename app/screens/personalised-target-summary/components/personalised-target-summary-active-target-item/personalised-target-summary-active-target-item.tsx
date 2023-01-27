@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomText, PersonalisedTargetsPrizeItem, PersonalisedTargetsProgressBar } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, Icon, PersonalisedTargetsPrizeItem, PersonalisedTargetsProgressBar } from '@components'
 import { addCommasToNumber, fixedToDecimal, getCountDownTime, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { ActiveTargetDataType } from '../../model'

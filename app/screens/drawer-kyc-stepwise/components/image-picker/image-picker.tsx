@@ -1,8 +1,10 @@
 import React from 'react'
 import { Image, View } from 'react-native'
-import { CustomImagePicker, CustomText } from '@components'
+
+import { CustomImagePicker, CustomText, Icon } from '@components'
+import { useTheme } from '@theme'
+
 import { makeStyles } from './image-picker.styles'
-import { Icon, useTheme } from '@theme'
 
 interface ImagePickerProps {
   onCancel: () => void

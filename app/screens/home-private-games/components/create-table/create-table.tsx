@@ -3,10 +3,10 @@ import { ActivityIndicator, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Header, RangeSlider } from '@components'
+import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Icon, Header, RangeSlider } from '@components'
 import { images, ScrollView, TextInput } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 
 import { makeStyles } from './create-table.style'

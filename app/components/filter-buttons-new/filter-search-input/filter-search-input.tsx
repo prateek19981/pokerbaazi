@@ -1,10 +1,13 @@
 import React, { useEffect, useRef } from "react"
 import { Keyboard, View } from "react-native"
-import { Icon, useTheme } from "@theme"
-import { makeStyles } from "./filter-search-input.styles"
+
+import { AnimationType, CustomPressable, CustomTextInput, Icon } from "@components"
+import { useTheme } from "@theme"
 import { translate } from "@translate"
-import { AnimationType, CustomPressable, CustomTextInput } from "@components"
+
 import FilterSearchIcon from "../assets/lobby-filter-search-icon.svg"
+
+import { makeStyles } from "./filter-search-input.styles"
 
 interface FilterSearchInputProps {
   onSearchFilter: any

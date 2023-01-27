@@ -1,18 +1,27 @@
-import { Alert, ScrollView, View } from "react-native"
+import { Alert, ScrollView, View } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
-import { ClevertapNativeDisplay, CustomImage, CustomText, CustomTouchableOpacity, Switch } from '@components'
+import {
+  ClevertapNativeDisplay,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  Icon,
+  Switch,
+} from '@components'
 import { useStores } from '@models'
-import { codePush, deeplinkNavigate, images, Storage } from '@utils'
+import { CodePush, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
-import { Icon, useTheme } from '@theme'
-import { LOBBY_ID, SnackbarStatus } from '@constants'
+import { useTheme } from '@theme'
+import { SnackbarStatus } from '@constants'
 import { config } from '@config'
-import { translate } from '@translate'
 
 import { makeStyles } from './app-debug.styles'
+import { translate } from '@translate'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -25,9 +34,13 @@ export const AppDebug = observer(() => {
   const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
   const [activeTab, setActiveTab] = useState('toggle')
 
+  const appSessionCountRef = useRef(null)
+
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
-  const { isM0M3User, isBottom, tableAnimations } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+  const { isM0M3User, isBottom, tableAnimations, appSessionCount } = store.AppStateStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+
+  const appSessionCountValueRef = useRef(appSessionCount || 0)
 
   const navigateTo = useRef((item) => {
     deeplinkNavigate(navigation, item, store)
@@ -60,7 +73,7 @@ export const AppDebug = observer(() => {
 
   const onPressToggleTabs = () => {
     store.AppStateStore.toggleTabType()
-    codePush.default.restartApp(false)
+    CodePush.restartApp(false)
   }
 
   const onPressToggleMMKVStorage = () => {
@@ -77,28 +90,9 @@ export const AppDebug = observer(() => {
   }).current
 
   const openTutorial = useRef(() => {
-    if (store.PokerTables.openTables.length === 0) {
+    if (store.PokerTables.openTables.length < 1) {
       store.DebuggerStore.setShowDebugModal(false)
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [
-          {
-            id: 'Tutorial',
-            roomId: 'Tutorial',
-            serverAddress: '',
-            lobbyId: LOBBY_ID.TUTORIAL,
-            gameId: 1,
-            uniquePlayerId: 100,
-            zoomConfigId: 1,
-            numberOfSeats: 3,
-            isSitOutDummyTable: false,
-            isDummy: true,
-            showTutorial: true,
-          },
-        ],
-        disableAnimation: true,
-      })
-      navigation.dispatch(StackActions.popToTop())
-
+      navigation.navigate('WelcomeUser')
     } else {
       Alert.alert(
         translate(`tutorial.alreadyJoined`),
@@ -146,13 +140,6 @@ export const AppDebug = observer(() => {
       title: 'App Logs',
       onPress: store.DebuggerStore.toggleLogsEnabled,
       value: logsEnabled
-    },
-    {
-      key: 'table-logs',
-      type: 'toggle',
-      title: 'Table Logs',
-      onPress: store.DebuggerStore.toggleTableLogsEnabled,
-      value: tableLogsEnabled
     },
     {
       key: 'network-logs',
@@ -204,9 +191,9 @@ export const AppDebug = observer(() => {
       value: isBottom
     },
     {
-      key: 'm0-m3-journey',
+      key: 'app-session-count',
       type: 'toggle',
-      title: 'View M0-M3 Journey',
+      title: 'App Session Count',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -286,7 +273,8 @@ export const AppDebug = observer(() => {
       key: 'interactive-tutorial',
       type: 'navigation',
       title: 'Interactive Tutorial',
-      onPress: openTutorial,
+      redirectionType: 'SCREEN',
+      onPress: openTutorial
     },
     {
       key: 'dial-pad',
@@ -325,6 +313,26 @@ export const AppDebug = observer(() => {
     custom: customItems
   }
 
+  const handleValueChange = (text) => {
+    appSessionCountValueRef.current = Number(text)
+  }
+
+  const onPressAppSessionCountSave = () => {
+    store?.AppStateStore?.setAppSessionCount(Number(appSessionCountValueRef.current))
+    store?.AppStaticConfigStore?.fetchAppStaticConfig('')
+  }
+
+  const AppSessionContent = () => {
+    return (
+      <View style={styles.AppSessionContainer}>
+        <CustomTextInput placeholder={String(appSessionCountValueRef.current)} onChangeText={handleValueChange} ref={appSessionCountRef} style={styles.MenuItemInput} keyboardType={'number-pad'} maxLength={4}/>
+        <CustomPressable onPress={onPressAppSessionCountSave} style={styles.AppSessionSave}>
+          <CustomText style={styles.AppSessionSaveText}>Save</CustomText>
+        </CustomPressable>
+      </View>
+    )
+  }
+
   return (
 
     <ScrollView style={styles.Container} contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
@@ -359,9 +367,11 @@ export const AppDebug = observer(() => {
               <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
               <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
               {
-                isToggle
-                  ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                  : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+                menuItem.key === 'app-session-count'
+                  ? <AppSessionContent />
+                  : isToggle
+                    ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+                    : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
               }
             </CustomTouchableOpacity>
           )

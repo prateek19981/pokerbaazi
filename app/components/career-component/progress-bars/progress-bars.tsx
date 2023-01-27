@@ -2,11 +2,12 @@ import { StyleSheet, View } from 'react-native'
 import React from 'react'
 
 import { Device } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { CustomSvgCharts } from '../../custom-svg-charts'
 import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
 import { RNProgress } from '../../rn-progress'
+import { Icon } from '../../icon'
 
 import { CareerProgressBarProps, CircleProgressLabelValueProps, CircleProgressProps, HorizontalProgressProps, InfoIconTextWrapperProps, StackedProgressProps } from './progress-bars.props'
 import { makeStyles } from './progress-bars.styles'
@@ -142,7 +143,7 @@ export const CareerProgressBar: React.FunctionComponent<CareerProgressBarProps> 
   return (
     <View style={containerStyle || {}}>
       <View style={[styles.EmptyProgress, { width: barWidth }]} />
-      <View style={[styles.ProgressContainer, { width: progress ? (progress * 100) / barWidth : 0 }]} />
+      <View style={[styles.ProgressContainer, progress && { width: (progress * 100) / barWidth }]} />
     </View>
   )
 }

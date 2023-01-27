@@ -91,8 +91,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
     paddingTop: 10,
     paddingBottom: 6,
-    paddingLeft: 10,
-    paddingRight: 20
   },
 
   MV10: {

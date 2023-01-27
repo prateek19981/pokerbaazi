@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
 import { colors } from '@theme'
@@ -9,11 +9,11 @@ import { useStores } from '@models'
 import { AnimationType, CustomImage, CustomPressable, CustomText, CustomTextInput } from '../custom-native-components'
 import { AppLogo } from '../app-logo'
 
-import { ScreenBlockerProps } from './screen-blocker.props'
+import { ScreenBlockerProps, ScreenBlockerRef } from './screen-blocker.props'
 import { styles } from './screen-blocker.styles'
 
 const MESSAGE_DEBOUNCE = 5000
-export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
+export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref:Ref<ScreenBlockerRef>) => {
 
   const store = useStores()
 
@@ -38,7 +38,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   const showButton = useRef(() => {
     clearTimeout(timeoutRef.current)
     timeoutRef.current = null
-    buttonRef.current && buttonRef.current.setNativeProps({ display: 'flex' })
+    buttonRef.current?.setNativeProps({ display: 'flex' })
   }).current
 
   const hideButton = useRef(() => {
@@ -48,7 +48,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   }).current
 
   const show = useRef((message = 'Initializing...') => {
-
     !!onOpen && onOpen()
     blockerMessageRef.current?.setNativeProps({ text: message })
     blockerContainerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })

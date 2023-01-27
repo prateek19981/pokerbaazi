@@ -17,7 +17,6 @@ import {
   AppBlockModal,
   BannerModal,
   BonusModal,
-  CongratulationsModal,
   CustomImage,
   CustomLottieView,
   CustomText,
@@ -39,6 +38,7 @@ import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
+import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -283,7 +283,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
 
 const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
-  const blockerRef = useRef(null)
+  const blockerRef = useRef<ScreenBlockerType>(null)
 
   const show = useCallback(() => {
     blockerRef.current && blockerRef.current.show('Reconnecting...')
@@ -314,14 +314,16 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyTabsNavigator} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='WelcomeUser' component={Screens.WelcomeUser} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='LoadingExperience' component={Screens.LoadingExperience} options={styles.fadeScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesJoinTableModal' component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesCreateTableModal' component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='CashierTdsCertificatePreviewModal' component={Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesShareTableModal' component={Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeSitAndGo' component={Screens.HomeSitAndGo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
@@ -411,7 +413,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <UsernameUpdateConfirmationModal/>
       <HeadToPracticeTableModal />
       <StartTutorialModal />
-      <CongratulationsModal />
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
@@ -455,9 +456,9 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-        <LobbyFreeStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='TourneySatelliteListing' component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig}/>
@@ -471,8 +472,8 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
         <LobbyFreeStack.Screen name='UserNotifications' component={Screens.HomeNotifications}/>
         <LobbyFreeStack.Screen name='DrawerAddEmail' component={Screens.DrawerAddEmail} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneySatelliteExplanation' component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
+        <LobbyFreeStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
       </LobbyFreeStack.Navigator>
@@ -482,7 +483,6 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <UsernameUpdateModal />
       <HeadToPracticeTableModal />
       <StartTutorialModal />
-      <CongratulationsModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
@@ -585,7 +585,7 @@ const GuestStackNavigator = observer((props) => {
       {store.AuthStore.autoLogout && (
         <GuestStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
       )}
-      <GuestStack.Screen name='GuestWelcome' component={Screens.GuestWelcome} options={styles.mainScreenConfig}/>
+      {/* <GuestStack.Screen name='GuestWelcome' component={Screens.GuestWelcome} options={styles.mainScreenConfig}/> */}
       <GuestStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>

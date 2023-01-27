@@ -1,7 +1,7 @@
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { codePush, Device } from '@utils'
+import { CodePush, Device } from '@utils'
 
 import { Sentry } from '../sentry'
 import { Api } from '../account-api/network/api'
@@ -129,7 +129,7 @@ export class Updater {
   public async downloadAndInstallSilently(params) {
     try {
       if (this.driver && this.type === 'code-push') {
-        await this.driver.download(params, codePush.default.InstallMode.ON_NEXT_RESTART)
+        await this.driver.download(params, CodePush.InstallMode.ON_NEXT_RESTART)
       }
     } catch (error) {
       Sentry.log(`downloadAndInstallSilently ERROR: ${JSON.stringify(error)}`)

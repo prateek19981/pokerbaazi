@@ -3,10 +3,10 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity } from '@components'
-import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { addCommasToNumber, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { useStores } from '@models'
+import { colors } from '@theme'
 
 import { styles } from './personalised-target-summary-overall-stats.styles'
 

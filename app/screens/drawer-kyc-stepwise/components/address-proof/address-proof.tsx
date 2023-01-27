@@ -1,13 +1,13 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { Animated, Easing, Keyboard, Platform, ScrollView, View } from 'react-native'
+import { Animated, Easing, Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton, CustomText } from '@components'
+import { BetterInput, CardView, CustomPicker, Icon, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton, CustomText } from '@components'
 import { useStores } from '@models'
 import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import {
   AddressButtonAndErrorText,

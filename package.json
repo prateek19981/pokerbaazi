@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.584+staging-prod.hard",
+  "version": "2.2.616+staging-prod.soft",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.17",
   "scripts": {
@@ -65,6 +65,7 @@
     "deprecated-react-native-prop-types": "4.0.0",
     "expo": "47.0.8",
     "expo-asset": "8.6.2",
+    "expo-av": "13.0.2",
     "expo-constants": "14.0.2",
     "expo-file-system": "15.1.1",
     "expo-font": "11.0.1",
@@ -91,6 +92,7 @@
     "react-native-calendars": "1.1293.0",
     "react-native-code-push": "7.0.5",
     "react-native-codegen": "0.71.3",
+    "react-native-collapsible": "1.6.0",
     "react-native-customui": "^2.2.2",
     "react-native-device-info": "10.3.0",
     "react-native-dropdown-picker": "5.4.4",
@@ -114,7 +116,7 @@
     "react-native-permissions": "3.6.1",
     "react-native-progress": "5.0.0",
     "react-native-progress-webview": "1.2.0",
-    "react-native-reanimated": "3.0.0-rc.9",
+    "react-native-reanimated": "3.0.0-rc.10",
     "react-native-reanimated-carousel": "3.1.5",
     "react-native-redash": "18.1.0",
     "react-native-safe-area-context": "4.4.1",

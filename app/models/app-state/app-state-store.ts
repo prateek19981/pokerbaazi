@@ -4,7 +4,7 @@ import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
-const APP_SESSION_DURATION = 1
+const APP_SESSION_DURATION = 1800000
 
 export enum AppLanguage {
   ENGLISH = 'en',
@@ -14,7 +14,6 @@ export enum AppLanguage {
 export const AppStateModel = types
   .model('AppStateModel', {
     appSessionCount: types.optional(types.number, 0),
-    isTutorialClosed: types.optional(types.boolean, false),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
@@ -22,26 +21,33 @@ export const AppStateModel = types
     showHowToUnlockFtd: types.optional(types.boolean, true),
     isBottom: types.optional(types.boolean, false),
     tableAnimations: types.optional(types.boolean, true),
+    tutorialInHindi: types.optional(types.boolean, false),
+    muteTutorialAudio: types.optional(types.boolean, false),
+    isProPlayer: types.optional(types.boolean, false),
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+    floatingVideoPlayerDetails: {
+      isVisible: false,
+      videoUrl: "",
+      videoWidth: 200,
+      videoHeight: 300
+    },
     achievedMilestone: null,
     isDrawerOpen: false,
     isStartTutorialVisible: false,
-    tutorialInHindi: false
+    isTutorialClosed: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
     get isM0M3User() {
-      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)
+      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)
     },
     get userSessionType() {
       if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.count || 10)) {
         return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
-      } else if (self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.count || 17)) {
-        return self.rootStore?.AppStaticConfigStore?.sessionConfig?.beginnerUserSession?.key
       }
       return DEFAULT_SEGMENT_KEY
     }
@@ -54,20 +60,20 @@ export const AppStateModel = types
       }
     },
     updateAppSessionCount: flow(function* () {
+      const date = Date.now()
       try {
-        const date = Date.now()
         const firebaseUserData = yield Firestore.getUserData()
         if (firebaseUserData?.appSessionCount > 0) {
           self.appSessionCount = firebaseUserData.appSessionCount
         }
-        const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
-        if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
-          self.lastSessionTimeStamp = date
-          self.appSessionCount += 1
-          yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
-        }
       } catch (e) {
         Sentry.log(`updateAppSessionCount ERROR ${e}`)
+      }
+      const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
+      if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
+        self.lastSessionTimeStamp = date
+        self.appSessionCount += 1
+        yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
       }
       Logger.info('updateAppSessionCount', JSON.stringify({
         appSessionCount: self.appSessionCount
@@ -108,6 +114,12 @@ export const AppStateModel = types
         self.videoPlayedCount = 1
       } else {
         self.videoPlayedCount++
+      }
+    },
+
+    showFloatingVideoPlayer: (isVisible, videoUrl = '', videoWidth = 200, videoHeight = 300) => {
+      self.floatingVideoPlayerDetails = {
+        isVisible, videoUrl, videoWidth, videoHeight
       }
     },
 
@@ -164,9 +176,16 @@ export const AppStateModel = types
       self.tutorialInHindi = status
     },
 
+    setMuteTutorialAudio: (status: boolean) => {
+      self.muteTutorialAudio = status
+    },
+
+    setProPlayerStatus: (status: boolean) => {
+      self.isProPlayer = status
+    },
+
     setTutorialClosed: (status: boolean) => {
       self.isTutorialClosed = status
-      self.isStartTutorialVisible = false
     },
 
     clearAchievedMilestone: () => {

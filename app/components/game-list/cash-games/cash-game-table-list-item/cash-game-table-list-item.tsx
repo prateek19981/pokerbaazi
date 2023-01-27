@@ -2,12 +2,16 @@ import React, { memo } from 'react'
 import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
+
 import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
 import { IconHighlightActiveTable } from '../../../icon-highlight-active-table'
+import { Icon } from '../../../icon'
+
+import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
+
 import { GameTableListItemProps } from './cash-game-table-list-item.props'
 import { makeStyles } from './cash-game-table-list-item.styles'
-import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
 
 const GameTag = (props:any) => {
   const { styles, isDark, isTurbo = false, maxPlayersCount = 2 } = props

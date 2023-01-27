@@ -2,10 +2,11 @@ import React, { useCallback, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import debounce from 'lodash/debounce'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { Button } from '../rn-elements'
 import { CustomText, CustomTextInput, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { makeStyles } from './search-list.style'
 

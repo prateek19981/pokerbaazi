@@ -1,12 +1,21 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, FlatList, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, Alert, FlatList, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CashGameTableListItem, CustomAnimatedText, CustomImage, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { AudioPlayer, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { CashGameTableListItem, CustomImage, CustomText, ScreenHeader } from '@components'
+import {
+  AppHaptics,
+  AudioPlayer,
+  convertNumberToCommasKLC,
+  Device,
+  images,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { GameVariants, LOBBY_ID } from '@constants'
 
@@ -14,10 +23,11 @@ import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { makeStyles } from './home-cash-games-item-modal.styles'
 import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
 import EntryIcon from '../../components/common-assets/tournament-entry-icon.svg'
+import { FilterButton } from '../../components/filter-buttons-new/filter-button'
 
 const arrFiltersOldGame = [
   // { title: 'Heads Up', key: 'headsUp' },
-  { title: '🔥 Turbo Tables', key: 'turbo' },
+  { title: '🔥 Turbo', key: 'turbo' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
   { title: 'Hide Full', key: 'hideFullTables' }
 ]
@@ -26,8 +36,6 @@ const arrFiltersNewGame = [
 ]
 
 const ITEM_HEIGHT = 65
-
-const ANIMATION_DURATION = 250
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
@@ -47,7 +55,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
+  const buttonsRef = arrFilters.map(() => useRef(null))
 
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
 
@@ -78,14 +86,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     } else {
 
       // navigation.goBack()
-
       const params = {
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
         tourneyId: item.tourneyId,
         gameType: item.gameType,
-        lobbyId: LOBBY_ID.RING_GAME,
+        lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
         serverUrl: item.serverUrl,
         numberOfSeats: item.maxPlayersCount,
         newGameEngine,
@@ -101,6 +108,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
       if (item.newGameEngine) {
         await store.AuthStore.joinMainLobby()
+      }
+      if (Device.isIOS) {
+        navigation.goBack()
       }
       navigation.navigate('PokerTableMain', {
         openTableIds: [item && params],
@@ -160,25 +170,30 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }, [ITEM_HEIGHT])
 
+  const onItemPress = useRef(async (item) => {
+    const isOpenTable = openTablesRoomIds.includes(item.roomId)
+    if (store.PokerTables.canJoinTables || isOpenTable) {
+      if (Device.isFree) {
+        trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
+      }
+      navigateToTableNavigator(item)
+    } else {
+      Alert.alert(
+        translate(`commonMessages.maximumTableOpened`),
+        translate(`commonMessages.3TablesAllowed`),
+        [
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
+          { text: translate(`commonMessages.continue`), onPress: () => { } }
+        ]
+      )
+    }
+  }).current
+
   const renderItem = ({ item }) => {
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
 
-    const onPress = async () => {
-      if (store.PokerTables.canJoinTables || isOpenTable) {
-        if (Device.isFree) {
-          trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
-        }
-        navigateToTableNavigator(item)
-      } else {
-        Alert.alert(
-          translate(`commonMessages.maximumTableOpened`),
-          translate(`commonMessages.3TablesAllowed`),
-          [
-            { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
-            { text: translate(`commonMessages.continue`), onPress: () => { } }
-          ]
-        )
-      }
+    const onPress = () => {
+      onItemPress(item)
     }
 
     return (
@@ -204,15 +219,15 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     </View>
   )
 
-  const ListHeaderComponent = () => (
+  const ListHeaderComponent = useMemo(() => (
     <View style={styles.FlatListContainer} />
-  )
+  ), [])
 
-  const ListFooterComponent = () => (
+  const ListFooterComponent = useMemo(() => (
     <View style={styles.FooterContainer} />
-  )
+  ), [])
 
-  const TableListing = () => {
+  const TableListing = useMemo(() => {
     if (!loading && !isFetchingData) {
       return (
         <FlatList
@@ -229,78 +244,41 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           extraData={item}
           getItemLayout={getItemLayout}
           ListEmptyComponent={ListEmptyComponent}
+          initialNumToRender={10}
         />
       )
     }
     return <ActivityIndicator size="large" animating={true} color={colors.inverseLoaderColor} />
-  }
+  }, [itemTables, loading, isFetchingData])
 
-  const FiltersContainer = () => {
+  const handleFilterButtonPress = useRef(async (key, index) => {
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
+    const currentValue = filters[key]
+    await buttonsRef[index].current.toggleFilter(currentValue ? 0 : 1)
+    filters.set(key, !currentValue)
+  }).current
+
+  const FiltersContainer = useMemo(() => {
     return arrFilters.length ? (
       <View style={styles.FilterButtonContainer}>
         {arrFilters.map(({ title, key }, index) => {
-          const animatedValue = buttons[index]
-
-          const titleColor = animatedValue.interpolate({
-            inputRange: [0, 1],
-            outputRange: [String(styles.TableButtonTitle.color), String(styles.ButtonTitleChecked.color)],
-          })
-
-          const borderColor = animatedValue.interpolate({
-            inputRange: [0, 1],
-            outputRange: [String(styles.ButtonBorder.borderColor), String(styles.ButtonBorderChecked.borderColor)],
-          })
-
-          const iconWidth = animatedValue.interpolate({
-            inputRange: [0, 1],
-            outputRange: [0, 16],
-          })
-
-          const iconContainerStyle = {
-            width: iconWidth,
-            opacity: animatedValue,
-            transform: [{ scale: animatedValue }],
-          }
-
-          const handleFilterButtonPress = () => {
-            const currentValue = filters[key]
-
-            Animated.timing(buttons[index], {
-              duration: ANIMATION_DURATION,
-              useNativeDriver: false,
-              toValue: currentValue ? 0 : 1,
-            }).start(() => {
-              filters.set(key, !currentValue)
-            })
-          }
-
           return (
-            <CustomTouchableOpacity
+            <FilterButton
+              ref={buttonsRef[index]}
               key={'button-' + index}
-              style={styles.ButtonContainer}
-              onPress={() => setTimeout(handleFilterButtonPress, 0)}
-            >
-              <Animated.View style={styles.ButtonBackground}>
-                <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                  <CustomAnimatedText style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</CustomAnimatedText>
-                  <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                    <Icon
-                      name={'header-cross-filled'}
-                      style={styles.TableRoundButton}
-                      color={colors.filterCrossColor}
-                      size={14}
-                    />
-                  </Animated.View>
-                </Animated.View>
-              </Animated.View>
-            </CustomTouchableOpacity>
+              title={title}
+              index={index}
+              onPress={() => { handleFilterButtonPress(key, index) }}
+              totalFilterCount={0}
+              iconPosition={'right'}
+            />
           )
         })}
       </View>
     ) : null
-  }
+  }, [])
 
-  const ModalHeader = () => {
+  const ModalHeader = useMemo(() => {
     return (
       <View style={styles.ModalHeader}>
         <View style={[styles.ModalHeaderContainer, newGameEngine && styles.ModalHeaderContainerNewGame]}>
@@ -330,10 +308,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             <CustomText style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</CustomText>
           </View>
         </View>
-        <FiltersContainer />
+        {FiltersContainer}
       </View>
     )
-  }
+  }, [])
 
   return (
     <View style={styles.Container}>
@@ -343,8 +321,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         containerStyle={styles.HeaderContainer}
         isModal={true}
       />
-      <ModalHeader />
-      <TableListing />
+      {ModalHeader}
+      {TableListing}
     </View>
   )
 })

@@ -21,7 +21,7 @@ export interface BountyChipsProps {
 export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef((props, ref) => {
   const { visible = false, duration: DURATION } = props
 
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
   const amountValue = useRef<number>(null)
   const amountRef = useRef(null)

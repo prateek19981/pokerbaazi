@@ -70,20 +70,13 @@ export const HeadToPracticeTableModal = observer(() => {
           <View style={styles.ModalBackground}>
             <CustomImageBackground source={images['image_background_tutorial_0']} style={styles.ImageBackground}>
               <CustomFastImage source={images['image_desk_tutorial_0']} style={styles.TableBackground} resizeMode="contain" />
-              <View style={styles.ImagesContainer}>
-                <CustomFastImage source={images['image_congratulations']} style={styles.CongratulationsImage} resizeMode={'contain'} />
-                <CustomFastImage source={images['image_chips_bag']} style={styles.ChipsBagImage} resizeMode={'contain'} />
-                <CustomFastImage source={images['image_5_lac_chips']} style={styles.FiveLacChipsImage} resizeMode={'contain'} />
-                <View style={styles.AutoCreditedTextContainer}>
-                  <Text style={styles.PracticeChipsText}>{translate('tutorial.chipsAutoCredited')}</Text>
-                  <CustomFastImage source={images['image_tick']} style={styles.TickImage} resizeMode={'contain'} />
-                </View>
+              <CustomFastImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
+              <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie
                   ref={buttonAnimationRef}
                   onPress={navigateToPracticeTable}
                   title={translate('tutorial.headToPracticeTable').toUpperCase()}
                 />
-                <Text style={styles.ChipsCreditedText}>{translate('tutorial.5LacChipsCredited')}</Text>
               </View>
             </CustomImageBackground>
           </View>

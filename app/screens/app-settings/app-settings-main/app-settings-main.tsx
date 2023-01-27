@@ -3,8 +3,8 @@ import { Alert, Linking, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, PulsatingDot, ScreenHeader, Switch } from '@components'
-import { Icon, palette, useTheme } from '@theme'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch } from '@components'
+import { palette, useTheme } from '@theme'
 import { config } from '@config'
 import { Device, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, deeplinkNavigate, images, parseBool } from '@utils'
 import { useStores } from '@models'
@@ -201,10 +201,6 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         ))}
     </View>
     )
-  }
-
-  if (store.isTableFocused) {
-    return null
   }
 
   return (

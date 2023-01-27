@@ -17,12 +17,13 @@ export const useLoginMobile = () => {
       if (apiStatus && typeof apiStatus === 'object' && 'mfa_flow' in apiStatus) {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           if (apiStatus.flowType && apiStatus.flowType === FlowType.SignUpOTP) {
-            store.AuthStore.signInSendOtp(phone, countryCode, false)
+            const sendOtpStatus = store.AuthStore.signInSendOtp(phone, countryCode, false)
             navigation.navigate('GuestOneTimePassword', {
               flowType: FlowType.SignUpOTP,
               mfaType: MfaType.CustomMfa,
               phoneNo: phone,
-              inviteCode: referralCode
+              inviteCode: referralCode,
+              emailSent: !!sendOtpStatus?.emailSent
             })
           }
           else {
@@ -30,6 +31,7 @@ export const useLoginMobile = () => {
               flowType: FlowType.SignInOtp,
               mfaType: MfaType.CustomMfa,
               phoneNo: phone,
+              emailSent: !!apiStatus?.emailSent
             })
           }
         } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {

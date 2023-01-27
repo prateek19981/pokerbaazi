@@ -1,9 +1,10 @@
 import { CustomText, CustomYoutubeIframe, GenericErrorLottie, ScreenHeader } from "@components"
+import { useStores } from "@models"
 import { useTheme } from "@theme"
 import { translate } from "@translate"
-import { images } from "@utils"
-import React, { observer } from "mobx-react-lite"
-import { FunctionComponent, useCallback, useState } from "react"
+import { images, trackEventCleverTap, TRACK_EVENTS } from "@utils"
+import { observer } from "mobx-react-lite"
+import React, { FunctionComponent, useState } from "react"
 import { View } from "react-native"
 import { makeStyles } from "./video-player.styles"
 
@@ -22,9 +23,18 @@ export const VideoPlayer: FunctionComponent<VideoPlayerProps> = observer((props)
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const [onVideoError, setOnVideoError] = useState(false)
+  const store = useStores()
 
   const onVideoReload = () => {
     setOnVideoError(false)
+  }
+  const onStateChange = (state) => {
+    if (state === 'playing') {
+      trackEventCleverTap(TRACK_EVENTS.POKERSCHOOL_MSITE_VIDEO_PLAYED, store.AuthStore, {
+        videoTitle: title,
+        videoId: id
+      })
+    }
   }
   const onVideoErrorComponent = () => (
     <GenericErrorLottie
@@ -39,12 +49,13 @@ export const VideoPlayer: FunctionComponent<VideoPlayerProps> = observer((props)
   const onErrorCustom = () => {
     setOnVideoError(true)
   }
-  return <View style={styles.Container}>
+  return (
+    <View style={styles.Container}>
     <ScreenHeader title={'Video'} />
     {!id || onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View>
       : <CustomYoutubeIframe
       videoId={id}
-      // onChangeStateCustom={onStateChange}
+      onChangeStateCustom={onStateChange}
       onErrorCustom={onErrorCustom}
     />}
     <View style={styles.ContentContainer}>
@@ -59,4 +70,5 @@ export const VideoPlayer: FunctionComponent<VideoPlayerProps> = observer((props)
             </CustomText>
             </View>
   </View>
+  )
 })

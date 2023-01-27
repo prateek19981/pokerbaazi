@@ -17,7 +17,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: '100%',
     width: '100%',
     margin: 0,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
     zIndex: 3,
   } as ViewStyle,
 
@@ -103,7 +103,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ModalHeader: {
-    backgroundColor: isDark ? colors.palette.black42 : colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black42 : colors.palette.blue2SK,
   } as ViewStyle,
 
   ModalHeaderContainer: {

@@ -34,12 +34,15 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
   const store = useStores()
 
-  const gameInfoProgress = useSharedValue(0)
-  const timerInfoProgress = useSharedValue(0)
+  const gameInfoProgress = useSharedValue(0, true)
+  const timerInfoProgress = useSharedValue(0, true)
+  const gameInfoBoolRef = useRef(false)
+  const timerInfoBoolRef = useRef(false)
+
   const gameNameRef = useRef(null)
   const gameInfoRef = useRef(null)
   const timerInfoRef = useRef(null)
-  const rotateBackground = useSharedValue(0)
+  const rotateBackground = useSharedValue(0, true)
 
   const yourSeatImageRef = useRef(null)
   const rankAndPaidPlacesRef = useRef(null)
@@ -100,31 +103,39 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
         gameNameRef?.current?.setNativeProps({ text: `${gameName}` })
         gameInfoRef?.current?.setNativeProps({ text: `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}` })
-        if (gameInfoProgress.value === 0) {
+        if (!gameInfoBoolRef.current) {
           promises.push(
-            animateTiming(gameInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }),
+            animateTiming(gameInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }, () => {
+              gameInfoBoolRef.current = true
+            }),
           )
         }
         if (timerTournament) {
           timerInfoRef?.current?.setNativeProps({ text: `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}` })
-          if (gameInfoProgress.value === 0) {
+          if (!gameInfoBoolRef.current) {
             promises.push(
-              animateTiming(timerInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }),
+              animateTiming(timerInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }, () => {
+                timerInfoBoolRef.current = true
+              }),
             )
           }
         }
       } else {
         const text = `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}`
         gameNameRef?.current?.setNativeProps({ text: `${text}` })
-        if (timerInfoProgress.value === 1) {
+        if (timerInfoBoolRef.current) {
           promises.push(
-            animateTiming(timerInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }),
+            animateTiming(timerInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }, () => {
+              timerInfoBoolRef.current = false
+            }),
           )
         }
 
-        if (gameInfoProgress.value === 1) {
+        if (gameInfoBoolRef.current) {
           promises.push(
-            animateTiming(gameInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }),
+            animateTiming(gameInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }, () => {
+              gameInfoBoolRef.current = false
+            }),
           )
         }
       }

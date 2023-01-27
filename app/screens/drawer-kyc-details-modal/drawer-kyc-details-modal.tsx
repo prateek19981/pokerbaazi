@@ -3,9 +3,9 @@ import { InteractionManager, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, Header, CustomTouchableOpacity, CustomText } from '@components'
+import { LoadProgress, Header, CustomTouchableOpacity, CustomText, Icon } from '@components'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { styles } from './drawer-kyc-details-modal.styles'
 

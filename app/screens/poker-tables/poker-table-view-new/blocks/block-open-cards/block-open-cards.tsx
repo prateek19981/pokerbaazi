@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
-import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard, BlockCardVisibilityAnimationType } from './block-card'
+import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard } from './block-card'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import { delay, Device } from '@utils'
@@ -58,7 +58,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   const cardLength = useRef<number>(0)
   const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
-  const wrap = useSharedValue(0)
+  const wrap = useSharedValue(0, true)
 
   const style = useAnimatedStyle(() => {
     const opacity = wrap.value
@@ -209,7 +209,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
       cardLength.current = 0
 
-      await animateTiming(wrap, 0, { duration: DURATION.RESET })
+      await animateTiming(wrap, 0, animate && { duration: DURATION.RESET })
 
       await Promise.all([
         cardRefs.current.map(async card => {

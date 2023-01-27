@@ -2,9 +2,9 @@ import React, { memo, forwardRef, useImperativeHandle, useRef, useEffect } from 
 import { Animated, Easing, View } from 'react-native'
 import uniq from 'lodash/uniq'
 
-import { IconCard, CustomLottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput } from '@components'
+import { IconCard, CustomLottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput, Icon } from '@components'
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
 import { Logger } from '@services'
 

@@ -3,18 +3,10 @@ import { View, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import {
-  Button,
-  CardView,
-  CustomImage,
-  ScreenHeader,
-  LoadProgress,
-  CustomTouchableOpacity,
-  CustomText,
-} from '@components'
-import { colors, Icon } from '@theme'
+import { Button, CardView, CustomImage, ScreenHeader, LoadProgress, CustomTouchableOpacity, CustomText, Icon } from '@components'
 import { images, ScrollView, isEmpty } from '@utils'
 import { useStores } from '@models'
+import { colors } from '@theme'
 
 import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
 import { styles } from './store-reward-address-screen.styles'

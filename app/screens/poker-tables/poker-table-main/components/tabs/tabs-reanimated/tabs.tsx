@@ -3,9 +3,9 @@ import { View } from 'react-native'
 import Animated, { interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
-import { CustomImage, CustomLottieView, CustomText, CustomTextInput, CustomTouchableOpacity, IconCard, ReanimatedFastImage } from '@components'
+import { CustomImage, CustomLottieView, CustomText, CustomTextInput, CustomTouchableOpacity, IconCard, Icon, ReanimatedFastImage } from '@components'
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
 import { Logger } from '@services'
 

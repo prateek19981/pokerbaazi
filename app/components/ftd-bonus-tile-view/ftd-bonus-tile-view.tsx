@@ -3,13 +3,14 @@ import { View, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 import { images } from '@utils'
 
 import { CardView } from '../card-view'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { styles } from './ftd-bonus-tile-view-styles'
 

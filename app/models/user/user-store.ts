@@ -222,6 +222,14 @@ const userActions = self => ({
     self.tutorialScreenNo = screenNo
   },
 
+  setSkipTutorial(status: boolean) {
+    self.skipTutorial = status
+  },
+
+  setPauseGameplay(status: boolean) {
+    self.pauseGameplay = status
+  },
+
   getCashierRelatedData: flow(function* () {
     try {
       const result = yield Api.getCashierData(['personal_info'])

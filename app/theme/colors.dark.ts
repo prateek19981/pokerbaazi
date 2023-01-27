@@ -1,6 +1,8 @@
 import { palette } from './palette'
 import { Device } from '@utils'
 
+const darkColorsSchool = Device.isSchool ? require('./colors.dark.school').darkColors : {}
+const darkColorsFree = Device.isFree ? require('./colors.dark.free').darkColors : {}
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
  * to change things.
@@ -61,7 +63,7 @@ export const darkColors = {
 
   /**
    * Storybook background for Text stories, or any stories where
-   * the text color is color.text, which is white by default, and does not show
+   * the text color is color. Text, which is white by default, and does not show
    * in Stories against the default white background
    */
   storybookDarkBg: palette.black,
@@ -115,6 +117,8 @@ export const darkColors = {
   numberOfFiltersBackgroundColor: palette.white,
   numberOfFiltersTextColor: palette.black00,
   filtersButtonBackgroundColor: palette.transparent,
+  filtersButtonActiveBackgroundColor: palette.black00,
+  filtersButtonInactiveBackgroundColor: palette.transparent,
   filterInactiveTextColor: palette.grey9E,
   filterActiveTextColor: palette.white,
   filterCrossColor: palette.white,
@@ -138,6 +142,8 @@ export const darkColors = {
   paginationDotsColor: palette.white,
 
   scrollIndicatorColor: palette.blueDB,
-  scrollIndicatorBackgroundColor: palette.grey454
+  scrollIndicatorBackgroundColor: palette.grey454,
 
+  ...darkColorsFree,
+  ...darkColorsSchool,
 }

@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { RoomHandler, Sentry } from '@services'
@@ -11,9 +11,7 @@ import { translate } from '@translate'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
-// import { DURATION_BLOCKS } from '../poker-table-view-new.config'
-// import { useGameState } from '../../poker-table-main/poker-table-main-state'
-// import { useGameState } from './use-game-state'
+
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
 import { autorun } from 'mobx'
@@ -142,7 +140,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         await playerSeat.setVisibility(animate, true)
       }
 
-      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status) || isSitOut) {
+      if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(status) || isSitOut) {
         player.getVisibility() && await playerStatus.showBlackout(animate, true)
       } else {
         await playerStatus.showBlackout(animate, false)
@@ -359,6 +357,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
+
+        // hiding the placeholders in case of tutorial
+        if (params.isTutorial) {
+          modals.tableTutorialAnimations?.current.hidePlaceholders()
+        }
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
         if (params.isZoomGame && params.isDummyTable) {
           const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
@@ -636,7 +639,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
           blocks.dealCards?.current?.reset(shouldAnimateOnReset),
           blocks.userChips?.current?.reset(shouldAnimateOnReset),
-          // blocks.bankChips?.current?.reset(shouldAnimateOnReset),
+          blocks.bankChips?.current?.reset(shouldAnimateOnReset),
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex()?.reset(shouldAnimateOnReset),
           blocks.handStrength?.current?.reset(shouldAnimateOnReset),
@@ -923,7 +926,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           })
         )?.catch(onCatch)
       } else if (event === 'table-zoom-players-show') {
-        console.log(params, 'table-zoom-players-show')
+        // console.log(params, 'table-zoom-players-show')
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
           return { ...user, stake }
@@ -1064,7 +1067,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-move-chips-win-chips') {
         (async () => {
           try {
-            await blocks.bankChips?.current?.isWait()
+            // await blocks.bankChips?.current?.isWait()
             // await Promise.all([
             //   blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
             //   blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
@@ -1201,10 +1204,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           if (!table?.newGameEngine) {
             if (params.handStrength) {
               await blocks.handStrength?.current?.show(shouldAnimate, params.handStrength)?.catch(onCatch)
-              modals.handStrengthMeter?.current?.update(params.handStrength)
+              modals.handStrengthMeter?.current?.show(params.handStrength)
             } else {
               await blocks.handStrength?.current?.hide(shouldAnimate)?.catch(onCatch)
-              modals.handStrengthMeter?.current?.reset()
+              modals.handStrengthMeter?.current?.hide()
             }
           }
         }
@@ -1320,10 +1323,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter?.current?.hide()
-      } else if (event === 'table-player-hand-strength-meter-update') {
-        if (store.PokerTables.isShowHandStrengthSelected) {
-          modals.handStrengthMeter?.current?.update(params.handStrength)
-        }
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //
@@ -1552,8 +1551,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
         blocks.details.current?.showHandleLeaderboardData(params)
-      } else if (event === 'table-show-active-table-logs') {
-        modals.activeTableLogs?.current?.showLogs(params)
       } else if (event === 'table-show-narrator-modal') {
         modals.narratorText?.current?.show()
       }
@@ -1580,6 +1577,36 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         blocks.dealCards?.current?.highlightCards(params.highlights)
       } else if (event === 'table-tutorial-reset-audio') {
         modals.narratorText?.current?.resetHandler()
+      } else if (event === 'table-mute-unmute-audio') {
+        modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
+      } else if (event === 'table-tutorial-toggle-next-button') {
+        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
+      } else if (event === 'table-show-tooltip') {
+        modals.tooltip?.current?.show(params)
+      } else if (event === 'table-hide-tooltip') {
+        modals.tooltip?.current?.hide()
+      } else if (event === 'table-show-arrows') {
+        modals.tableTutorialAnimations?.current?.showArrowLottie()
+      } else if (event === 'table-hide-arrows') {
+        modals.tableTutorialAnimations?.current?.hideArrowLottie()
+      } else if (event === 'table-show-flop-placeholder') {
+        modals.tableTutorialAnimations?.current?.showFlopPlaceholder()
+      } else if (event === 'table-show-turn-placeholder') {
+        modals.tableTutorialAnimations?.current?.showTurnPlaceholder()
+      } else if (event === 'table-show-river-placeholder') {
+        modals.tableTutorialAnimations?.current?.showRiverPlaceholder()
+      } else if (event === 'table-hide-placeholders') {
+        modals.tableTutorialAnimations?.current?.hidePlaceholders()
+      } else if (event === 'table-show-first-hand-ending-modal') {
+        modals.tutorialSecondHand?.current?.show()
+      } else if (event === 'table-hide-first-hand-ending-modal') {
+        modals.tutorialSecondHand?.current?.hide()
+      } else if (event === 'table-animate-dealer') {
+        blocks.dealer?.current?.getByIndex()?.scaleUp()?.catch(onCatch)
+      } else if (event === 'table-toggle-pause-gameplay') {
+        store.PokerTables?.activeTable?.setShowPauseButton?.(!store.PokerTables?.activeTable?.showPauseButton)
+      } else if (event === 'table-tutorial-toggle-audio') {
+        modals.narratorText?.current?.toggleAudio(params)
       }
     } catch (e) {
       console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)

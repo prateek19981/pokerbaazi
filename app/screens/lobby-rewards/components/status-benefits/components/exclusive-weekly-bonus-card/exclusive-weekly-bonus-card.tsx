@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
 
-import { CardView, CustomImage, CustomPressable, CustomText, ProgressBar } from '@components'
+import { CardView, CustomImage, CustomPressable, CustomText, Icon, ProgressBar } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { colors } from '@theme'
 
 import TournamentLockIcon from '../../assets/tournament-fee-waiver-lock-icon.svg'
 import Alert from '../../assets/alert.svg'
-import { styles } from './exclusive-weekly-bonus-card.styles'
-import { styles as LevelUpgradeStyle } from '../level-upgrade-maintenance-card/level-upgrade-maintenance-card.styles'
-import { useNavigation } from '@react-navigation/core'
 import MonthlyCoins from '../../assets/monthlycoins.svg'
-import { colors, Icon } from '@theme'
 import Dollar from '../../assets/dollar.svg'
+
+import { styles as LevelUpgradeStyle } from '../level-upgrade-maintenance-card/level-upgrade-maintenance-card.styles'
+import { styles } from './exclusive-weekly-bonus-card.styles'
 
 interface WeeklyBonusProps {
   weeklyBonus: any

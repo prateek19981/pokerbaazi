@@ -2,10 +2,10 @@ import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHand
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, IconAvatar, SwipeModal } from '@components'
+import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, IconAvatar, Icon, SwipeModal } from '@components'
 import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
 
@@ -35,6 +35,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const store = useStores()
   const authDetails = store.AuthStore
   const [itemsList, setActiveItems] = useState([])
+
+  const { learnVideoUrl, learnVideoAspectRatio } = store.AppStaticConfigStore.homeVideoConfig
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
@@ -431,6 +433,15 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     removeChipsRef?.current && removeChipsRef?.current.show(gameState)
   }
 
+  const onHtpPress = useRef(() => {
+    hide()
+    if (learnVideoUrl) {
+      const width = 200
+      const height = Math.round(200 / (learnVideoAspectRatio || 0.56))
+      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoUrl, width, height)
+    }
+  }).current
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -602,6 +613,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
                 containerStyle={styles.HowToPlayTile}
                 source={'POKER_TABLE'}
                 lastButtonTitle={'HEAD BACK TO THE TABLE'}
+                onPress={onHtpPress}
               />
             : null
         }

@@ -8,8 +8,8 @@ export const TRANSACTION_ANIMATION_DURATION = 250
 export const TRANSACTION_ITEM_HEIGHT = 125
 
 export const TRANSACTION_FILTERS = [
-  { label: 'Last 30 Days', key: 'new' },
-  { label: 'Older Transactions', key: 'old' },
+  { title: 'Last 30 Days', name: 'new' },
+  { title: 'Older Transactions', name: 'old' },
 ]
 
 export const TRANSACTION_LIMIT = 10
@@ -30,9 +30,9 @@ export const FRIENDS_INVITED_ITEM_HEIGHT = 75
 export const FRIENDS_INVITED_LIMIT = 8
 
 export const FRIENDS_INVITED_FILTERS = [
-  { label: 'Invited 90 days ago', key: 'expired' },
-  { label: 'Earnings: High To Low', key: 'descending' },
-  { label: 'Earnings: Low To High', key: 'ascending' },
+  { title: 'Invited 90 days ago', name: 'expired' },
+  { title: 'Earnings: High To Low', name: 'descending' },
+  { title: 'Earnings: Low To High', name: 'ascending' },
 ]
 
 export const FRIENDS_INVITED_NUDGE_MESSAGE = {

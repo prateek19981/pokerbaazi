@@ -1,7 +1,6 @@
-import { ImageStyle } from "@components"
 import { colors, fonts } from "@theme"
 import { Device } from "@utils"
-import { StyleSheet, TextStyle, ViewStyle } from "react-native"
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from "react-native"
 
 export const styles = StyleSheet.create({
   CardContainer: {

@@ -47,7 +47,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-evenly',
     alignItems: 'center',
     backgroundColor: colors.palette.green04,
-    width: 130,
+    width: 116,
   } as ViewStyle,
 
   DetailsContainer: {
@@ -91,7 +91,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 12,
     textAlign: 'center',
     color: colors.palette.white,
-    fontSize: 10,
+    fontSize: 9.5,
     fontFamily: fonts.medium
   } as TextStyle,
 
@@ -162,6 +162,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -10,
     right: 8,
     height: 20,
+    width: 60,
     flexDirection: 'row',
     elevation: 1000,
     paddingHorizontal: 10,
@@ -173,8 +174,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlashLogo: {
-    width: 44,
-    height: 22,
+    width: 42,
+    height: 17,
   } as ImageStyle,
 
   RITBadge: {
@@ -256,7 +257,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.palette.blue1CF2 : colors.palette.white,
     flexDirection: 'row',
     paddingVertical: 6,
-    paddingHorizontal: 16,
+    paddingLeft: 10,
+    paddingRight: 8,
     justifyContent: 'space-between',
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,
@@ -281,7 +283,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PracticeGameBadgeHelperText: {
     color: isDark ? colors.palette.white : colors.palette.grey1D,
     paddingVertical: 4,
-    fontSize: 11,
+    fontSize: 10.5,
   } as TextStyle,
 
   CardBackground: {

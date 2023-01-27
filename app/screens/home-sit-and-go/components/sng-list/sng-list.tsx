@@ -1,14 +1,17 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
-import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
-import { CustomShimmerPlaceholder, CustomText } from '@components'
+import { useNavigation } from '@react-navigation/native'
+
+import { CustomShimmerPlaceholder, CustomText, Icon } from '@components'
 import { translate } from '@translate'
 import { AudioPlayer } from '@utils'
-import { Icon, useTheme } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { useTheme } from '@theme'
+import { config } from '@config'
+
 import { SngListItem } from '../sng-list-item/sng-list-item'
 import { CustomFlashList } from '../../../../components/custom-flash-list'
-import { config } from '@config'
+
+import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
 
 interface SngListProps {
   list?: any

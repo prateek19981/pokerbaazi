@@ -2,12 +2,13 @@ import React, { memo } from 'react'
 import { View } from 'react-native'
 
 import { Device, FlatList } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { SwipeModal } from '../swipe-modal'
 import { useStores } from '@models'
 import { SchoolItemType } from '@constants'
 
 import { CustomText } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { PokerSchoolQuizCard } from '../poker-school-quiz-card/poker-school-quiz-card'
 import { PokerSchoolLessonCard } from '../poker-school-lesson-card'

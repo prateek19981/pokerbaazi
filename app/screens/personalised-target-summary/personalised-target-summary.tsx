@@ -3,9 +3,9 @@ import { RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFlashList, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomFlashList, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { useTheme, Icon } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 

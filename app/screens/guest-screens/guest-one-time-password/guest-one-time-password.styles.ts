@@ -121,6 +121,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   OtpNumberViewText: {
     color: colors.palette.greyD3D,
+    fontSize: 16,
   } as TextStyle,
 
   OutputText: {
@@ -218,7 +219,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NumberViewContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 12
+    marginTop: 8,
+    marginBottom: 10,
   },
   EditText: {
     fontSize: 14,

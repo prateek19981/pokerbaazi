@@ -32,7 +32,6 @@ export const TRACK_EVENTS = {
   RAF_CODE_COPY: 'raf_code_copy',
   FANTASY_CLICK: 'fantasy_click',
   CLAIM_PRACTICE_CHIPS: 'claim_practice_chips',
-  DEPOSIT_ATTEMPT: 'deposit_attempt',
   FREE_GAMES_CLICK: 'free_games_click',
   GAME_TABLE_OPEN: 'game_table_open',
   ADD_CASH_FAILED: 'add_cash_failed',
@@ -102,6 +101,7 @@ export const TRACK_EVENTS = {
   LOGIN_MOBILE_ENTERED: 'login_mobile_entered',
   LOGIN_EMAIL_DETAILS_ENTERED: 'login_email_details_entered',
   LOGIN: 'login',
+  AUTO_LOGIN: 'auto_login',
   SIGNUP_SUCCESS: 'SIGNUP_SUCCESS',
 
   ADD_CASH_BUTTON_CLICK: 'add_cash_button_click',
@@ -168,6 +168,9 @@ export const TRACK_EVENTS = {
   HOME_VIDEO_MAXIMIZE_CLICKED: 'home_video_maximize_clicked',
   HOME_VIDEO_MINIMIZE_CLICKED: 'home_video_minimize_clicked',
   HOME_VIDEO_CLOSE_CLICKED: 'home_video_close_clicked',
+  FLOATING_VIDEO_MAXIMIZE_CLICKED: 'floating_video_maximize_clicked',
+  FLOATING_VIDEO_MINIMIZE_CLICKED: 'floating_video_minimize_clicked',
+  FLOATING_VIDEO_CLOSE_CLICKED: 'floating_video_close_clicked',
   VIDEO_VIEWED: 'video_viewed',
 
   POKER_TABLE_SCREEN_NAME: 'PokerTable',
@@ -177,6 +180,7 @@ export const TRACK_EVENTS = {
   SNG_COMPACT_LIST_TOURNEY_CLICKED: 'sng_compact_list_tourney_clicked',
   SNG_COMPACT_LIST_VIEW_ALL_CLICKED: 'sng_compact_list_view_all_clicked',
   FLASH_COMPACT_LIST_ITEM_CLICKED: 'flash_compact_list_item_clicked',
+  BEGINNER_COMPACT_LIST_ITEM_CLICKED: 'beginner_compact_list_item_clicked',
   APP_LANGUAGE_CHANGED: 'app_language_changed',
 
   // Personalised target events
@@ -199,6 +203,12 @@ export const TRACK_EVENTS = {
 
   // Poker shuffled events
   POKER_SHUFFLED_SHARE_CLICKED: 'poker_shuffled_share_clicked',
+  SCREEN_VIEWED: 'SCREEN_VIEWED',
+
+  // Poker school events
+  POKERSCHOOL_MSITE_CLICKED: 'pokerschool_msite_clicked',
+  POKERSCHOOL_MSITE_VIDEO_CLICKED: 'pokerschool_msite_video_clicked',
+  POKERSCHOOL_MSITE_VIDEO_PLAYED: 'pokerschool_msite_video_played',
 
   // Interactive Tutorial events
   HOW_TO_PLAY_STARTED_IT: 'how_to_play_started_it',

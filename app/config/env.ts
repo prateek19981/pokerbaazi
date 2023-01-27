@@ -100,11 +100,13 @@ export default {
     findingOpponents: enableViewModals && true,
     handId: enableViewModals && true,
     removeChips: enableViewModals && true,
-    activeTableLogs: enableViewModals && true,
     narratorText: enableViewModals && true,
     reviewHandRanking: enableViewModals && true,
     closeTutorial: enableViewModals && true,
     personalisedTarget: enableViewModals && true,
+    tooltip: enableViewModals && true,
+    tableTutorialAnimations: enableViewModals && true,
+    tutorialSecondHand: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,

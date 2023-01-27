@@ -59,13 +59,6 @@ export const coreEnv = {
     stagingConfigFileName: 'app-static-config-staging.json',
     timeout: 15000,
   },
-  APP_REMOTE_ASSETS_CONFIG: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    configFileName: 'app-assets-config.json',
-    stagingConfigFileName: 'app-assets-config-staging.json',
-    timeout: 15000,
-    assetsTimestampStorageKey: 'ASSETS_UPDATED_TIMESTAMP',
-  },
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     maxTimesBannerShouldShow: 3,

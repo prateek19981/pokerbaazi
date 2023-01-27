@@ -10,6 +10,7 @@ import {
   CustomTouchableOpacity,
   CustomText,
   CustomImage,
+  Icon,
   // PokerSchoolLessonCard,
   // PokerSchoolPromotionalCard,
   // PokerSchoolBadgeEarnedModal,
@@ -18,16 +19,16 @@ import {
   // CardView,
   // PokerSchoolPromotionalCard,
 } from '@components'
-import { colors, Icon } from '@theme'
-
 import { useStores } from '@models'
-import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
+import { FREEROLL_PRACTICE_TABS, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
+import { Device, images, trackPokerSchoolEvent, TRACK_EVENTS } from '@utils'
+import { colors } from '@theme'
+
 import StarFilled from './assets/star-filled.svg'
 import StarUnfilled from './assets/star-unfilled.svg'
 
-import { FREEROLL_PRACTICE_TABS, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
-import { Device, images, trackPokerSchoolEvent, TRACK_EVENTS } from '@utils'
+import { styles } from './poker-school-video-player.style'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {

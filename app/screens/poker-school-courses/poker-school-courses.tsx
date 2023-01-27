@@ -3,9 +3,9 @@ import { FlatList, RefreshControl, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CheckBox, CustomText, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, LoadProgress, PokerSchoolCourseCard, ScreenHeader, StatusBar, SwipeModal } from '@components'
+import { CheckBox, CustomText, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, LoadProgress, PokerSchoolCourseCard, ScreenHeader, StatusBar, SwipeModal, Icon } from '@components'
 import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 

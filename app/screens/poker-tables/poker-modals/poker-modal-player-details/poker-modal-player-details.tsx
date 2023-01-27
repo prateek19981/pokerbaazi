@@ -85,7 +85,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   // Emojis Sorting
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
-  const emojis = [...EmojiPreset.lotties].sort(
+  const emojis = [...EmojiPreset.emojis].sort(
     (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`],
   )
   const [emojiData, setEmojiData] = useState(emojis)
@@ -228,7 +228,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
     if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequent emojis to show in front in modal
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
-      setEmojiData([...EmojiPreset.lotties].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
+      setEmojiData([...EmojiPreset.emojis].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
     }
 
     if (throwableClickCounter.current !== store.PokerTables.throwableUsed.counter) { // Sorting out most frequent throwables to show in front in modal

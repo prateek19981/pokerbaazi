@@ -8,6 +8,8 @@ import { animateTiming } from '../common/common'
 import { StyleProp, ViewStyle } from 'react-native'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 
 const VISIBILITY_SCALE = 0.75
 
@@ -16,6 +18,7 @@ export interface BlockDealerProps {
   visible?: boolean
   duration: DURATION_TYPE
   style?: StyleProp<ViewStyle>
+  table: PokerTableView | PokerTableViewNew
 }
 
 export interface BlockDealerRef {
@@ -24,12 +27,11 @@ export interface BlockDealerRef {
 }
 
 export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRef<BlockDealerRef>) => {
+  const { point, visible = false, duration: DURATION, table } = props
 
-  const { point, visible = false, duration: DURATION } = props
-
-  const containerRef = useRef(null)
   const imageSource = images['image_dealer_button']
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
+  const scaling = useSharedValue(1)
 
   const containerStyle = useAnimatedStyle(() => {
 
@@ -57,6 +59,35 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
     }
   })
 
+  const scaleUpStyle = useAnimatedStyle(() => {
+    const coords = getPointCoordinates(
+      point.params.value,
+      point.points.seatShiftActual,
+      point.points.seatShiftTarget,
+      point.points.seatShiftTimeline,
+      point.points.spreadingTimeline,
+    )
+
+    return Device.isIOS
+      ? {
+          opacity: visibility.value,
+          transform: [
+            { translateX: coords.translateX },
+            { translateY: coords.translateY },
+            { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
+            { scale: scaling.value },
+          ],
+        }
+      : {
+          opacity: visibility.value,
+          translateX: coords.translateX,
+          translateY: coords.translateY,
+          scaleX: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
+          scaleY: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
+          transform: [{ scale: scaling.value }],
+        }
+  })
+
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -69,11 +100,13 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
       await animateTiming(visibility, 0, animate && { duration: DURATION.DEALER_HIDE })
     },
 
+    scaleUp: async () => {
+      await animateTiming(scaling, 2, { duration: 1000 })
+      await animateTiming(scaling, 1, { duration: 1000 })
+    },
   }))
 
-  return (
-    <ReanimatedFastImage style={[styles.Container, containerStyle]} source={imageSource} />
-  )
+  return <ReanimatedFastImage style={[styles.Container, table?.isTutorial ? scaleUpStyle : containerStyle]} source={imageSource} />
 })
 
 export interface BlockDealersRef {
@@ -81,27 +114,26 @@ export interface BlockDealersRef {
 }
 
 export interface BlockDealersProps {
-  ref?: Ref<BlockDealersRef>,
+  ref?: Ref<BlockDealersRef>
   points: PlayerPoints
   duration: DURATION_TYPE
+  table: PokerTableView | PokerTableViewNew
 }
 
 export const BlockDealers = forwardRef((props: BlockDealersProps, ref: Ref<BlockDealersRef>) => {
-
-  const { points, duration } = props
+  const { points, duration, table } = props
 
   const dealerRef = useRef<BlockDealerRef>()
 
   useImperativeHandle(ref, () => ({
-    getByIndex: () => dealerRef.current
+    getByIndex: () => dealerRef.current,
   }))
 
   return (
     <>
       {points.dealers.map((point, index) => (
-        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} />
+        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} table={table} />
       ))}
     </>
   )
-
 })

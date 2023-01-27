@@ -135,10 +135,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
     )
   }
 
-  if (store.isTableFocused) {
-    return null
-  }
-
   return (
     <View style={styles.Container}>
       {/* Add Bonus Modal if needed */}

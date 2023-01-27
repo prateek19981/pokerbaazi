@@ -3,8 +3,8 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader, CustomText, CustomAnimatedText } from '@components'
-import { Icon, useTheme } from '@theme'
+import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader, CustomText, CustomAnimatedText, Icon } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.styles'

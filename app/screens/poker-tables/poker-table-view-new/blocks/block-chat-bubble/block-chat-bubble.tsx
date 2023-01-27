@@ -25,11 +25,11 @@ const MAX_MESSAGE_LENGTH = 46
 export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props, ref) => {
   const { point, visible = false, duration: DURATION } = props
 
-  const visibility = useSharedValue(visible ? 1 : 0)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
   const messageRef = useRef(null)
-  const positionX = useSharedValue(0)
-  const positionY = useSharedValue(0)
+  const positionX = useSharedValue(0, true)
+  const positionY = useSharedValue(0, true)
   const tableWidth = (Device.tableWidth / 2) * Device.tableScale
 
   const containerStyle = useAnimatedStyle(() => {
@@ -90,17 +90,19 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
   }))
 
   return (
-    <AnimatedTextInput
-      style={[containerStyle, styles.Message]}
-      ref={messageRef}
-      pointerEvents={'none'}
-      editable={false}
-      multiline={true}
-      numberOfLines={3}
-      scrollEnabled={false}
-      underlineColorAndroid={null}
-      textAlignVertical={'center'}
-    />
+    <Animated.View style={[containerStyle, styles.MessageView]}>
+     <AnimatedTextInput
+       style={styles.Message}
+       ref={messageRef}
+       pointerEvents={'none'}
+       editable={false}
+       multiline={true}
+       scrollEnabled={false}
+       underlineColorAndroid={null}
+       textAlignVertical={'center'}
+       allowFontScaling={false}
+     />
+   </Animated.View>
   )
 })
 

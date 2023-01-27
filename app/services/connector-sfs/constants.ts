@@ -6,4 +6,15 @@ export const ACTION_ID = {
   AllIn: 6,
 }
 
-export const JOIN_SIMILAR_SUCCESS = 'Your Game Room will open soon.'
+export enum HAND_RANK {
+  HighCard = 'High card',
+  Pair = 'One pair',
+  TwoPair = 'Two pair',
+  ThreeOfAKind = 'Three of a kind',
+  Straight = 'Straight',
+  Flush = 'Flush',
+  FullHouse = 'Full house',
+  FourOfAKind = 'Four of a kind',
+  StraightFlush = 'Straight flush',
+  RoyalFlush = 'Royal flush',
+}

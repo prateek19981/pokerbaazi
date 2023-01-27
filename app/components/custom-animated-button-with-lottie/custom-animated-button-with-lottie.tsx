@@ -46,7 +46,7 @@ export const CustomAnimatedButtonWithLottie = memo(
 
     return (
       <View style={containerStyle}>
-        <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+        <CustomLottieView style={styles.DownArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
         <CustomTouchableOpacity style={styles.ButtonContainer} onPress={handleOnPress} activeOpacity={0.7}>
           <>
             <Animated.View style={[styles.Progress, progressStyle]}></Animated.View>

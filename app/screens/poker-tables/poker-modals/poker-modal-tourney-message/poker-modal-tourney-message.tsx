@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomTextInput, CustomTouchableOpacity, SwipeModalNonAnimated, Timer } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomImage, CustomTextInput, CustomTouchableOpacity, Icon, SwipeModalNonAnimated, Timer } from '@components'
+import { colors } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 

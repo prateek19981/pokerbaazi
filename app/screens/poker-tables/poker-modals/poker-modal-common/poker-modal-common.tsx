@@ -7,6 +7,8 @@ import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } f
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { Device } from '@utils'
+import { useStores } from '@models'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -33,6 +35,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const secondDescriptionInputRef = useRef(null)
   const footerTextRef = useRef(null)
   const messageId = useRef<number>(null)
+  const store = useStores()
 
   const hide = useRef(() => {
     commonModalRef.current?.hide()
@@ -41,16 +44,20 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const buyChips = useRef(() => {
     hide()
-    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-    navigation.navigate('CashierAddCash', params)
+    if (Device.isFull) {
+      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+      navigation.navigate('CashierAddCash', params)
+    } else {
+      store.CashierStore.claimPracticeChips()
+    }
   }).current
 
   const setData = useRef((data) => {
     if (data.id === MESSAGE_ID.NO_BALANCE) {
       data = {
         buttons: [
-          { label: 'Top-up', handler: data.topUpAction },
-          { label: 'Buy chips', handler: buyChips },
+          !data.isAllInFold && { label: 'Top-up', handler: data.topUpAction },
+          { label: Device.isFull ? 'Buy chips' : 'Claim Chips', handler: buyChips },
           { label: 'Leave seat', handler: data.leaveSeatAction }
         ],
         description: data.message,
