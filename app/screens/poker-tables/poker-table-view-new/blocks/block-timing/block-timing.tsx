@@ -1,6 +1,6 @@
-import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, ViewStyle } from 'react-native'
+import { AppState, AppStateStatus, StyleProp, ViewStyle } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
@@ -39,6 +39,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   const finishing = useSharedValue(0, true)
   const visibility = useSharedValue(visible ? 1 : 0, true)
   const visibilityRef = useRef(!!visible)
+  const timestampRef = useRef(null)
 
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
@@ -79,6 +80,18 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     }
   })
 
+  const handleAppStateChange = useCallback(async (nextAppState: AppStateStatus) => {
+    if (nextAppState === 'active' && timestampRef.current !== null) {
+      const progress = Math.min(1, Math.max(0, Date.now() - timestampRef.current.start) / Math.max(0, timestampRef.current.end - timestampRef.current.start))
+      lottieRef.current?.setNativeProps({ progress })
+    }
+  }, [])
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', handleAppStateChange)
+    return () => subscription.remove()
+  }, [])
+
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -96,6 +109,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       finishing.value = 0
       visibility.value = 0
+      timestampRef.current = { start: Date.now(), end: endingTimestamp }
       visibilityRef.current = false
       tickCallback.current = callback
 
@@ -133,6 +147,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
               await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
               visibilityRef.current = false
               finishing.value = 0
+              timestampRef.current = null
             }
           }
 
@@ -155,6 +170,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       isLock.current = true
       finishing.value = 0
+      timestampRef.current = null
       lottieRef.current?.pause()
 
       const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
@@ -182,6 +198,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       isLock.current = true
       finishing.value = 0
+      timestampRef.current = null
       lottieRef.current?.pause()
 
       const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
