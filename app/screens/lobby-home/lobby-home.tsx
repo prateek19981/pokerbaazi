@@ -141,6 +141,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
+      store.UserStore.getKycRemainingSteps()
       store.UserNotificationsStore.getNotificationsStatus()
       params.push('personal_info')
     }
