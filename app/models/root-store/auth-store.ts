@@ -844,7 +844,7 @@ const authSignUpInOTP = (self) => ({
           const error = apiStatus.error
           switch (error?.errCode) {
             case ERROR_CODES.USER_NOT_FOUND: {
-              return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP, 'email_sent': sentOnEmail }
+              return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP, emailSent }
             }
             case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
             case ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED: {

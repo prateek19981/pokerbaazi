@@ -178,7 +178,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const showCards = useRef((index: number, cards: string[], duration = animationDuration) => {
-    tabsInfo[index].tabCardsRef.forEach((cardRef, index) => {
+    tabsInfo[index]?.tabCardsRef?.forEach((cardRef, index) => {
       if (cards[index]) {
         cardRef.setIcon(cards[index])
         cardRef.setNativeProps({ display: 'flex' })
@@ -206,7 +206,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         tabInfo.gameId = gameId
         tabInfo.tabTitleRef.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
       }
-      tabInfo.tabCardsRef.forEach(card => {
+      tabInfo?.tabCardsRef?.forEach(card => {
         card.setNativeProps({
           style: gameId === GAME_ID.HOLD_EM
             ? styles.TabCard

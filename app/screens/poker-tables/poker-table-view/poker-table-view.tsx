@@ -16,7 +16,6 @@ import { TableHandHistoryButton } from './components/table-hand-history-button/t
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
-import { TableLogsButton } from './components/table-logs-button/table-logs-button'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
 import { TableCloseButton } from './components/table-close-button/table-close-button'
 import { TableCoinsPopupButton } from '../poker-table-view-new/components/table-coins-popup-button/table-coins-popup-button'
@@ -36,8 +35,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const { roomId, sharedComponents } = props
 
   const store = useStores()
-  const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-  const tableIndex = store.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
+  const table = store.PokerTables?.openTables?.find((table) => table.roomId === roomId)
+  const tableIndex = store.PokerTables?.openTables?.findIndex((table) => table.roomId === roomId)
   const gameState = table?.c?.gameState
   const prevRoomId = useRef<number>(null)
   // numberOfCards, numberOfSeats - params added in table store
@@ -335,7 +334,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
-      <TableLogsButton modals={modals} table={table} gameState={gameState}/>
       <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} roomId={roomId} />
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
       <TableNextButton modals={modals} table={table} gameState={gameState}/>

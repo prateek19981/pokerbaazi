@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -143,10 +143,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
-      modals.activeTableLogs?.current?.showLogs({
-        logs: `Frontend - Event - ${event} params - ${JSON.stringify(params)}`,
-        title: table.roomId,
-      })
       Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
@@ -596,10 +592,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter.current?.hide()
-      } else if (event === 'table-player-hand-strength-meter-update') {
-        if (store.PokerTables.isShowHandStrengthSelected) {
-          modals.handStrengthMeter.current?.update(params.handStrength)
-        }
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //
@@ -816,9 +808,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
       else if (event === 'table-details-show-leaderboard-data') {
         blocks.details.current?.showLeaderboardData(params)
-      }
-      else if (event === 'table-show-active-table-logs') {
-        modals.activeTableLogs?.current?.showLogs(params)
       }
       else if (event === 'table-show-narrator-modal') {
         modals.narratorText?.current?.show()

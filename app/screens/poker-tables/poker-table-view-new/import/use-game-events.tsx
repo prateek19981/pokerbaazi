@@ -1204,10 +1204,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           if (!table?.newGameEngine) {
             if (params.handStrength) {
               await blocks.handStrength?.current?.show(shouldAnimate, params.handStrength)?.catch(onCatch)
-              modals.handStrengthMeter?.current?.update(params.handStrength)
+              modals.handStrengthMeter?.current?.show(params.handStrength)
             } else {
               await blocks.handStrength?.current?.hide(shouldAnimate)?.catch(onCatch)
-              modals.handStrengthMeter?.current?.reset()
+              modals.handStrengthMeter?.current?.hide()
             }
           }
         }
@@ -1323,10 +1323,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter?.current?.hide()
-      } else if (event === 'table-player-hand-strength-meter-update') {
-        if (store.PokerTables.isShowHandStrengthSelected) {
-          modals.handStrengthMeter?.current?.update(params.handStrength)
-        }
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //
@@ -1444,7 +1440,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const roomId = table.roomId
         const leaveSeatAction = () => {
           try {
-            const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+            const table = store.PokerTables?.openTables?.find((table) => table.roomId === roomId)
             table.quitLobby(gameState?.userSeatId)
             modals.commonMessage.current?.hide()
           } catch (error) {
@@ -1555,8 +1551,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
         blocks.details.current?.showHandleLeaderboardData(params)
-      } else if (event === 'table-show-active-table-logs') {
-        modals.activeTableLogs?.current?.showLogs(params)
       } else if (event === 'table-show-narrator-modal') {
         modals.narratorText?.current?.show()
       }

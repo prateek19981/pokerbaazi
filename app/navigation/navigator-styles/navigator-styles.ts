@@ -2,7 +2,7 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 import { MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs'
 
-export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 62
+export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 55
 export const TAB_BAR_DEFAULT_HEIGHT = 46
 
 export const makeTopTabBarScreenOptions = (colors: any, isDark: boolean, lazy = true, tabsVisibleInFirstView = 2, tabBarHeight = TAB_BAR_DEFAULT_HEIGHT): MaterialTopTabNavigationOptions => ({

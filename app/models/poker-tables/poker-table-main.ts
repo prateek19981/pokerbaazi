@@ -47,7 +47,7 @@ export enum CHAT_OPTIONS {
 }
 
 export const initialListSwitchItems = [
-  { title: 'Show Hand Strength', isSelected: false },
+  { title: 'Show Hand Strength', isSelected: true },
   { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack.', values: [] },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
@@ -91,6 +91,21 @@ const EmojiUsedModel = types.model({
   'emojiId-20': 0,
   'emojiId-21': 0,
   'emojiId-22': 0,
+  'emojiId-23': 0,
+  'emojiId-24': 0,
+  'emojiId-25': 0,
+  'emojiId-26': 0,
+  'emojiId-27': 0,
+  'emojiId-28': 0,
+  'emojiId-29': 0,
+  'emojiId-30': 0,
+  'emojiId-31': 0,
+  'emojiId-32': 0,
+  'emojiId-33': 0,
+  'emojiId-34': 0,
+  'emojiId-35': 0,
+  'emojiId-36': 0,
+  'emojiId-37': 0,
   counter: 0
 })
 
@@ -105,6 +120,8 @@ const ThrowableUsedModel = types.model({
   'emojiId-107': 0,
   'emojiId-108': 0,
   'emojiId-109': 0,
+  'emojiId-110': 0,
+  'emojiId-111': 0,
   counter: 0
 })
 
@@ -492,6 +509,10 @@ const pokerTableSettingsActions = self => ({
     self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => ele.label)
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions)
+    if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
+      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide'))
+      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-hide'))
+    }
   }),
 
   saveTableSwitchSettings: flow(function*(settingOptions: any) {

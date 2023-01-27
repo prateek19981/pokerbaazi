@@ -34,6 +34,11 @@ export const EmojiPreset = {
     { image: images.emoji_image_30, id: 30 },
     { image: images.emoji_image_31, id: 31 },
     { image: images.emoji_image_32, id: 32 },
+    { image: images.emoji_image_33, id: 33 },
+    { image: images.emoji_image_34, id: 34 },
+    { image: images.emoji_image_35, id: 35 },
+    { image: images.emoji_image_36, id: 36 },
+    { image: images.emoji_image_37, id: 37 },
   ],
 
   throwingObjects: [
@@ -47,6 +52,8 @@ export const EmojiPreset = {
     { image: images.emoji_image_107, id: 107 },
     { image: images.emoji_image_108, id: 108 },
     { image: images.emoji_image_109, id: 109 },
+    { image: images.emoji_image_110, id: 110 },
+    { image: images.emoji_image_111, id: 111 },
   ],
 
 }

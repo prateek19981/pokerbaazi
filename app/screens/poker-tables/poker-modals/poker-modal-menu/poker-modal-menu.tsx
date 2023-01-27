@@ -194,9 +194,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       gameOptionStraddleChecked: false,
     })
     if (gameState?.isZoomGame) {
-      activeTable.exit()
+      activeTable?.exit()
     } else {
-      activeTable.c.leaveSeat(gameState?.userSeatId)
+      activeTable?.c?.leaveSeat(gameState?.userSeatId)
     }
   }
 
@@ -270,7 +270,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
       tableToExit?.setTableExiting(true)
 
-      if (store.PokerTables?.openTables.length <= 1) {
+      if (store.PokerTables?.openTables?.length <= 1) {
         goBack()
       }
 
@@ -670,7 +670,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }).current
 
   const exitZoomTable = useRef(() => {
-    if (store.PokerTables.openTables.length === 1) {
+    if (store.PokerTables?.openTables?.length === 1) {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
     }
   }).current

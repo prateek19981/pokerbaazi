@@ -445,7 +445,7 @@ const pokerTableSetActions = (self) => ({
 
 const pokerTableViews = (self) => ({
   get tableIndex() {
-    return self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAlive() {

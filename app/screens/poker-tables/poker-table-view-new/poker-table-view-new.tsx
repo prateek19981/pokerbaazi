@@ -23,7 +23,6 @@ import { TableLeaderboardButton } from './components/table-leaderboard-button/ta
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from '../poker-table-view/components/table-remove-chips/table-remove-chips'
-import { TableLogsButton } from '../poker-table-view/components/table-logs-button/table-logs-button'
 import { TableCloseButton } from '../poker-table-view-new/components/table-close-button/table-close-button'
 import { CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
@@ -391,7 +390,6 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
-      <TableLogsButton modals={modals} table={table} gameState={gameState}/>
       <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} roomId={roomId} table={table} />
       <TableCloseButton modals={modals} table={table} gameState={gameState}/>
       <TableNextButton modals={modals} table={table} gameState={gameState}/>
