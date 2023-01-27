@@ -47,7 +47,7 @@ export enum CHAT_OPTIONS {
 }
 
 export const initialListSwitchItems = [
-  { title: 'Show Hand Strength', isSelected: false },
+  { title: 'Show Hand Strength', isSelected: true },
   { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack.', values: [] },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
@@ -492,6 +492,10 @@ const pokerTableSettingsActions = self => ({
     self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => ele.label)
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions)
+    if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
+      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide'))
+      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-hide'))
+    }
   }),
 
   saveTableSwitchSettings: flow(function*(settingOptions: any) {

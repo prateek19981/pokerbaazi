@@ -31,7 +31,6 @@ async function processHandStrengthInfo(this: DummyRoomHandler, response) {
   const handStrengthInfo = getHandStrengthInfo.call(this, response)
   if (handStrengthInfo.handStrength) {
     this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
-    this.fireAnimationEvent('table-player-hand-strength-meter-update', handStrengthInfo)
   }
 }
 
