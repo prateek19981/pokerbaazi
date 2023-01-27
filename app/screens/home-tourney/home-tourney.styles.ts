@@ -24,7 +24,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FiltersContainer: {
     overflow: 'hidden',
     position: 'absolute',
-    zIndex: 99,
+    zIndex: 1,
     height: FILTERS_CONTAINER_HEIGHT,
     top: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
   } as ViewStyle,
