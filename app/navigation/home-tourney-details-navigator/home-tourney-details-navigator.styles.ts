@@ -1,17 +1,16 @@
 import { ImageStyle, StyleSheet } from 'react-native'
 import { Device } from '@utils'
-import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from '../navigator-styles'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   InitialLayout: {
     width: Device.screenWidth,
-    height: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
+    height: 62,
   },
 
   TabBarStyle: {
     backgroundColor: colors.tabBarBackgroundColor,
-    height: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
+    height: 62,
   },
 
   IndicatorStyle: {
