@@ -1,5 +1,16 @@
 [
   {
+    "time": "2023-01-27T06:25:46.139Z",
+    "version": "2.2.618+staging-prod.soft",
+    "changes": [
+      "Fixed - Hole card issue for tourneys and cash game(oge)",
+      "Fixed - Table closed message not showing for NGE",
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.618.apk"
+  },
+  {
     "time": "2023-01-25T08:19:14.530Z",
     "version": "2.2.616+staging-prod.soft",
     "changes": [
