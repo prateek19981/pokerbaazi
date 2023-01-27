@@ -15,21 +15,26 @@ export const PokerSetTables = observer(() => {
 
   const openPokerTable = useRef(table => {
     Logger.log('openPokerTable', table)
-    if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
+    if (store.PokerTables?.openTables?.length < MAX_OPEN_TABLES) {
       // open game table right away
       RootNavigation.navigate('PokerTableMain', {
         openTableIds: [table],
         disableAnimation: true,
       })
-
+      if (store.NavigationState.currentRouteName !== 'Home') {
+        RootNavigation.dispatch(StackActions.popToTop())
+      }
     } else {
       if (table.isZoom) {
-        const alreadyOpenTable = store.PokerTables.openTables.find(openTable => openTable.uniquePlayerId === table.uniquePlayerId)
+        const alreadyOpenTable = store.PokerTables?.openTables?.find(openTable => openTable.uniquePlayerId === table.uniquePlayerId)
         if (alreadyOpenTable) {
           RootNavigation.navigate('PokerTableMain', {
             openTableIds: [table],
             disableAnimation: true,
           })
+          if (store.NavigationState.currentRouteName !== 'Home') {
+            RootNavigation.dispatch(StackActions.popToTop())
+          }
         } else {
           Alert.alert(
             translate(`zoomGame.startingZoom`),
@@ -61,17 +66,20 @@ export const PokerSetTables = observer(() => {
         openTableIds: data,
         disableAnimation: true,
       })
+      if (store.NavigationState.currentRouteName !== 'Home') {
+        RootNavigation.dispatch(StackActions.popToTop())
+      }
     } else if (event === 'zoom-go-to-table') {
       try {
         const { zoomTable } = data
-        const alreadyOpenTable = zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
-          : store.PokerTables.openTables.find(table => table.roomId === zoomTable.roomId)
+        const alreadyOpenTable = zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables?.openTables?.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
+          : store.PokerTables?.openTables?.find(table => table.roomId === zoomTable.roomId)
         Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
         if (alreadyOpenTable) {
           alreadyOpenTable.changeToNewTable(zoomTable)
         } else {
-          if (store.PokerTables.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
+          if (store.PokerTables?.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
             AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
           openPokerTable(zoomTable)
@@ -85,8 +93,8 @@ export const PokerSetTables = observer(() => {
       if (data?.zoomTable) {
         // If table with uniquePlayerId already exist don't open new dummy table
         // wait for join table event to replace existing table
-        const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId && (table.uniquePlayerId === data.zoomTable.uniquePlayerId))
-        const dummyBuyInTable = store.PokerTables.openTables.find(table => table.uniquePlayerId && (table.uniquePlayerId === data.prevUniquePlayerId))
+        const alreadyOpenTable = store.PokerTables?.openTables?.find(table => table.uniquePlayerId && (table.uniquePlayerId === data.zoomTable.uniquePlayerId))
+        const dummyBuyInTable = store.PokerTables?.openTables?.find(table => table.uniquePlayerId && (table.uniquePlayerId === data.prevUniquePlayerId))
         if (alreadyOpenTable) {
           if (data.zoomTable.isSitOutDummyTable) {
             alreadyOpenTable.sitOutState(data.zoomTable)
@@ -94,7 +102,7 @@ export const PokerSetTables = observer(() => {
         } else if (dummyBuyInTable) {
           dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
         } else {
-          if (store.PokerTables.isSoundSelected) {
+          if (store.PokerTables?.isSoundSelected) {
             AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
           openPokerTable(data.zoomTable)
@@ -103,19 +111,19 @@ export const PokerSetTables = observer(() => {
         Alert.alert('Information', data?.message || 'Sorry! could not process your Buy-In request')
       }
     } else if (event === 'zoom-lobby-quit-game') {
-      const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+      const openedTable = store.PokerTables?.openTables?.find(table => table.uniquePlayerId === data.uniquePlayerId)
       if (openedTable) {
         openedTable.handleZoomLobbyQuit(data)
       }
     }
     /** Exiting the tutorial if user has already joined rooms for old game server  */
     else if (event === 'table-close-tutorial') {
-      const tableToExit = store.PokerTables.activeTable
+      const tableToExit = store.PokerTables?.activeTable
       if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL) {
         store.AppStateStore.setTutorialClosed(false)
         store.AppStateStore.setStartTutorialVisible(false)
         tableToExit?.setTableExiting(true)
-        store.PokerTables.exitTable(tableToExit, true)
+        store.PokerTables?.exitTable(tableToExit, true)
         Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
           { text: translate(`commonMessages.continue`), onPress: () => { } },
         ])
@@ -166,7 +174,7 @@ export const PokerSetTables = observer(() => {
         // user whether he wants to join tournament, which is starting.
         store.lobbyConnector.on('connector', handleTourneyStarting)
         // Automatically open game tables, where user is currently playing.
-        store.lobbyConnector.isConnected && (await store.PokerTables.fetchAutoOpenTables())
+        store.lobbyConnector.isConnected && (await store.PokerTables?.fetchAutoOpenTables())
       } else {
         store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleTourneyStarting)
       }
@@ -175,13 +183,13 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async () => {
-      if (store.PokerTables.loadUserTables && store.isLobbyConnected) {
+      if (store.PokerTables?.loadUserTables && store.isLobbyConnected) {
         // Automatically open game tables, where user is currently playing.
         await store.AuthStore.checkNewLobbyConnection()
-        store.PokerTables.setLoadUserTables(false)
+        store.PokerTables?.setLoadUserTables(false)
       }
     })()
-  }, [store.PokerTables.loadUserTables, store.isLobbyConnected])
+  }, [store.PokerTables?.loadUserTables, store.isLobbyConnected])
 
   return null
 })
