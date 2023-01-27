@@ -1,7 +1,12 @@
-import { StyleSheet, TextStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+
+  TabBarItem: {
+    paddingHorizontal: 1,
+    paddingVertical: 0,
+  } as ViewStyle,
 
   LabelStyle: {
     justifyContent: 'center',

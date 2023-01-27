@@ -75,12 +75,10 @@ const FirstPrizeTicket = (props:any) => {
       {
         prize > 1
           ? <View style={styles.MultipleTicketsContainer}>
-              <CustomText style={styles.FirstPrizeTicketText}>
-                1
-                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
-                <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
-                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
-              </CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>1</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
             </View>
           : <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
       }
