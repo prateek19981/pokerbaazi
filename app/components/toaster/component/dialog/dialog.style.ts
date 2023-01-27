@@ -1,13 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts, palette } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ModalContainer: {
-  } as ViewStyle,
-
-  Container: {
-    // marginBottom: 500
   } as ViewStyle,
 
   AlertIconContainer: {
@@ -22,14 +18,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 38,
     backgroundColor: isDark ? colors.palette.black1C : colors.palette.white,
     marginHorizontal: 16,
-    borderRadius: 16
+    borderRadius: 16,
   } as ViewStyle,
 
   InfoContainer: {
     alignItems: 'center',
     marginTop: 50,
     marginBottom: 30,
-    marginHorizontal: 20,
     minHeight: Device.verticalScale(100),
     justifyContent: 'space-between',
   } as ViewStyle,
@@ -62,7 +57,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ButtonWrapper: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    paddingHorizontal: 20,
   } as ViewStyle,
 
   ButtonsBetweenMargin: {
@@ -86,7 +82,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MessageListContainer: {
     width: '100%',
-    maxHeight: Device.verticalScale(300)
+    maxHeight: Device.verticalScale(300),
+    paddingHorizontal: 20,
   } as ViewStyle,
 
   ListItemWrapper: {

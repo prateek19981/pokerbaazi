@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { View, FlatList } from 'react-native'
+import { View } from 'react-native'
+import { FlatList } from 'react-native-gesture-handler'
 
 import { fonts, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -116,7 +117,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
       showHeader={false}
       containerStyle={styles.ModalContainer}
     >
-      <View style={styles.Container} >
+      <>
         <View style={styles.AlertIconContainer}>
           {getInfoIcon(status)}
         </View>
@@ -147,7 +148,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
             </View>
           </View>
         </View>
-      </View>
+      </>
     </SwipeModal>
   )
 }
