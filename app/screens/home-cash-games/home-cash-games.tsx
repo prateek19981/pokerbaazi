@@ -233,7 +233,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     (async () => {
       if (store.isLobbyConnected) {
-        await fetchData()
+        try {
+          await fetchData()
+        } catch (err) {
+          console.log('fetchData', err)
+        }
         setFetchingData(false)
       }
     }) ()
