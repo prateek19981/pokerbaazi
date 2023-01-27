@@ -10,7 +10,6 @@ export * from './block-bank-chips/block-bank-chips'
 export * from './block-open-cards/block-open-cards'
 export * from './block-open-cards-tutorial/block-open-cards-tutorial'
 export * from './block-deal-cards/block-deal-cards'
-export * from './block-player-hand-strength/block-player-hand-strength'
 
 export * from './block-rit/block-rit'
 export * from './block-chat-bubble/block-chat-bubble'
