@@ -1239,7 +1239,7 @@ PODS:
     - React-Core
   - react-native-cameraroll (5.2.0):
     - React-Core
-  - react-native-customui (2.2.2):
+  - react-native-customui (2.2.3):
     - razorpay-customui-pod
     - React
   - react-native-fbsdk-next (11.1.0):
@@ -2020,7 +2020,7 @@ SPEC CHECKSUMS:
   react-native-blur: 50c9feabacbc5f49b61337ebc32192c6be7ec3c3
   react-native-branch: 4e42fda662d96893afbbd02839806931398e3d2e
   react-native-cameraroll: 0ff04cc4e0ff5f19a94ff4313e5c8bc4503cd86d
-  react-native-customui: fb02ec8fcba516b146d9001311dbf54c2b5a08ce
+  react-native-customui: 9dba346bc2889b1983ae56f5d5e6faf2164de99c
   react-native-fbsdk-next: c78dede90e3c50ab6936a7d56c43e1a9eb37e25a
   react-native-flipper: c33a4995958ef12a2b2f8290d63bed7adeed7634
   react-native-image-picker: 60f4246eb5bb7187fc15638a8c1f13abd3820695
