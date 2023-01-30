@@ -1,11 +1,21 @@
-import { config } from '@config'
-import { Device } from '@baazi-games/rn-utils-device'
-import CleverTapService, { resumeInAppNotifications } from 'clevertap-react-native'
 import { StyleSheet } from 'react-native'
+import CleverTapService, { resumeInAppNotifications } from 'clevertap-react-native'
+import { Device } from '@baazi-games/rn-utils-device'
+
+import { config } from '@config'
 
 export const CleverTap: any = {
 
   ...CleverTapService,
+
+  init: () => {
+    CleverTap.createNotificationChannel()
+    CleverTapService.registerForPush()
+    CleverTapService.enableDeviceNetworkInfoReporting(true)
+
+    // getInitialUrl is called to fix the CleverTap InApp listener issue
+    CleverTapService.getInitialUrl((data) => console.log(data))
+  },
 
   createNotificationChannel: () => {
     CleverTapService.createNotificationChannelWithSound(
@@ -27,24 +37,25 @@ export const CleverTap: any = {
   },
 
   addNotificationClickedListener: (listener) => {
-    CleverTap.addListener(CleverTap.CleverTapPushNotificationClicked, listener)
+    CleverTapService.addListener(CleverTap.CleverTapPushNotificationClicked, listener)
   },
 
   removeNotificationClickedListener: () => {
-    CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
+    CleverTapService.removeListener(CleverTap.CleverTapPushNotificationClicked)
   },
 
   resumeInAppNotification: () => {
     resumeInAppNotifications()
   },
 
-  onInAppNotificationClick: (listener) => {
-    CleverTap.addListener(CleverTap.CleverTapInAppNotificationButtonTapped, listener)
+  addInAppNotificationClickedListener: (listener) => {
+    if (listener) {
+      CleverTapService.addListener(CleverTap.CleverTapInAppNotificationButtonTapped, (data) => listener({ data: data.customExtras || data })) }
   },
 
   getCTUserSegment: () => {
     return new Promise((resolve) => {
-      CleverTap.getAllDisplayUnits((error, response) => {
+      CleverTapService.getAllDisplayUnits((error, response:any) => {
         if (response) {
           if (Device.isIOS) {
             resolve(StyleSheet.flatten(response)?.custom_kv?.USER_SEGMENT_ID)

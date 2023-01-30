@@ -131,10 +131,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
     AppState.addEventListener('change', appStateListener)
-    CleverTap.createNotificationChannel()
-    CleverTap.registerForPush()
+    CleverTap.init()
     CleverTap.addNotificationClickedListener(onNotificationClickedListener)
-    CleverTap.onInAppNotificationClick(onNotificationClickedListener)
+    CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
 
