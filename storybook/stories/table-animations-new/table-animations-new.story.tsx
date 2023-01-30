@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomButton } from '@components'
@@ -22,7 +22,6 @@ import {
   BlockBankChips, BlockBankChipsRef,
   BlockUserChips, BlockUserChipsRef,
   BlockChatsBubble, BlockChatsBubbleRef,
-  BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra, BlockTimeExtraRef,
   BlockStatuses, BlocStatusesRef,
@@ -31,49 +30,11 @@ import {
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
-const NUMBER_OF_SEATS = 8
-const NUMBER_OF_CARDS = 6
-const PERIMETER_POINTS_COUNT = 100
-
-const TABLE_DESK_TYPE = 'classic'
-const IS_PLO6 = false
-
-const SEAT_IDS = Array(NUMBER_OF_SEATS)
-  .fill(0)
-  .reduce((prev) => {
-    const randomUnique = (prev, min, max) => {
-      const number = random(min, max)
-      if (prev.includes(number)) {
-        return randomUnique(prev, min, max)
-      }
-      return number
-    }
-    const number = randomUnique(prev, 0, NUMBER_OF_SEATS - 1)
-    prev.push(number)
-    return prev
-  }, [])
-
-const USER_INFO = {
-  avatarId: 1,
-  cards: ['CB', 'CB'],
-  level: 'SOLDIER',
-  seatId: 1,
-  stake: 28.46,
-  state: 'waitingForBlinds',
-  userId: 1631253,
-  username: 'user871',
-}
-
-const DISABLED_SEAT = []
-
-const USERS = SEAT_IDS.map((seatId) => Object.assign({}, USER_INFO, { stake: seatId, seatId })).filter(user => !DISABLED_SEAT.includes(user.seatId))
-
 interface GameBlocks {
   dealCards: React.MutableRefObject<BlockDealCardsRef>,
   bankChips: React.MutableRefObject<BlockBankChipsRef>,
   userChips: React.MutableRefObject<BlockUserChipsRef>,
   openCards: React.MutableRefObject<BlockOpenCardsRef>,
-  playerHandStrength: React.MutableRefObject<BlockPlayerHandStrengthRef>,
   dealer: React.MutableRefObject<BlockDealersRef>,
   winner: React.MutableRefObject<BlockWinnersRef>,
   timing: React.MutableRefObject<BlockTimingsRef>,
@@ -86,7 +47,50 @@ interface GameBlocks {
   status: React.MutableRefObject<BlocStatusesRef>,
 }
 
-export const NewTableAnimationStory = () => {
+export const NewTableAnimationStory = (props) => {
+
+  const { numberOfCards, numberOfSeats } = props.route.params || { numberOfCards: 6, numberOfSeats: 8 }
+
+  const { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS } = useMemo(() => {
+
+    const NUMBER_OF_SEATS = numberOfSeats
+    const NUMBER_OF_CARDS = numberOfCards
+    const PERIMETER_POINTS_COUNT = 100
+
+    const TABLE_DESK_TYPE = 'classic'
+
+    const SEAT_IDS = Array(NUMBER_OF_SEATS)
+      .fill(0)
+      .reduce((prev) => {
+        const randomUnique = (prev, min, max) => {
+          const number = random(min, max)
+          if (prev.includes(number)) {
+            return randomUnique(prev, min, max)
+          }
+          return number
+        }
+        const number = randomUnique(prev, 0, NUMBER_OF_SEATS - 1)
+        prev.push(number)
+        return prev
+      }, [])
+
+    const USER_INFO = {
+      avatarId: 1,
+      cards: ['CB', 'CB'],
+      level: 'SOLDIER',
+      seatId: 1,
+      stake: 28.46,
+      state: 'waitingForBlinds',
+      userId: 1631253,
+      username: 'user871',
+    }
+
+    const DISABLED_SEAT = []
+
+    const USERS = SEAT_IDS.map((seatId) => Object.assign({}, USER_INFO, { stake: seatId, seatId })).filter(user => !DISABLED_SEAT.includes(user.seatId))
+
+    return { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS }
+  }, [numberOfCards, numberOfSeats])
 
   const points = useGamePoints('demo-table', NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT)
 
@@ -100,7 +104,6 @@ export const NewTableAnimationStory = () => {
     bankChips: useRef(null),
     userChips: useRef(null),
     openCards: useRef(null),
-    playerHandStrength: useRef(null),
     dealer: useRef(null),
     winner: useRef(null),
     timing: useRef(null),
@@ -1340,40 +1343,6 @@ export const NewTableAnimationStory = () => {
     )
   }
 
-  const PlayerHandStrengthUseCase = () => {
-
-    const show = () => {
-      blocks.playerHandStrength.current.show(true, '10')
-    }
-
-    const hide = () => {
-      blocks.playerHandStrength.current.hide(true)
-    }
-
-    return (
-      <UseCase text="Player Hand Strength animation">
-        <View style={styles.Column}>
-          <CustomButton
-            type={'solid'}
-            title="Show"
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            onPress={() => show()}
-            containerStyle={styles.ButtonContainer}
-          />
-          <CustomButton
-            type={'solid'}
-            title="Hide"
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            onPress={() => hide()}
-            containerStyle={styles.ButtonContainer}
-          />
-        </View>
-      </UseCase>
-    )
-  }
-
   const ChatsBubbleUseCase = () => {
     const show = (animation) => {
       points.seats.forEach((_, seatIndex) => {
@@ -1581,7 +1550,6 @@ export const NewTableAnimationStory = () => {
         <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />
         <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} />
         <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} />
-        <BlockPlayerHandStrength ref={blocks.playerHandStrength} duration={DURATION_BLOCKS} />
         <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} />
         <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
         <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
@@ -1611,7 +1579,6 @@ export const NewTableAnimationStory = () => {
             <PlayerUseCase/>
             <ResetUseCase/>
             <CardsHandStrengthUseCase/>
-            <PlayerHandStrengthUseCase/>
             <RitUseCase/>
             <SeatsSpinUseCase/>
             <EmojiUseCase/>

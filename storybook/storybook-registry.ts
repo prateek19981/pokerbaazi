@@ -19,6 +19,7 @@ import {
   TruecallerAuthStory,
   NewTableAnimationStory,
   CircularTabsStory,
+  TableAnimationsNewConfigStory,
 } from './stories'
 
 export const Stories = [
@@ -28,6 +29,7 @@ export const Stories = [
   { name: 'Circular Tabs Story', component: CircularTabsStory },
   { name: 'Table Tabs', component: TableTabsStory },
   { name: 'New Table Animations', component: NewTableAnimationStory },
+  { name: 'New Table Animations Config', component: TableAnimationsNewConfigStory },
   { name: 'Table Animations', component: TableAnimationsStory },
   { name: 'Card Icon Decks', component: CardIconDecksStory },
   { name: 'Audio Recorder Player', component: AudioRecorderPlayerStory },

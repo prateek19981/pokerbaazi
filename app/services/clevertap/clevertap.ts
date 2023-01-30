@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import CleverTapService, { resumeInAppNotifications } from 'clevertap-react-native'
+import CleverTapService from 'clevertap-react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { config } from '@config'
@@ -45,7 +45,8 @@ export const CleverTap: any = {
   },
 
   resumeInAppNotification: () => {
-    resumeInAppNotifications()
+    console.log('resumeInAppNotifications')
+    CleverTapService.resumeInAppNotifications()
   },
 
   addInAppNotificationClickedListener: (listener) => {
