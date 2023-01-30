@@ -156,13 +156,9 @@ const pokerShuffleActions = (self) => ({
     self.favouriteOpponent = null
     self.bestFriend = null
     self.favouriteEmojiId = null
-    self.mostUsedByAllEmojiId = null
-    self.mostUsedByAllThrowableId = null
     self.careerStatsCash = null
     self.careerStatsTourney = null
     self.stateHeroes = null
-    self.overallTourneyStats = null
-    self.withdrawInterval = null
   },
 })
 export const PokerShuffledModel = types

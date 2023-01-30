@@ -151,7 +151,7 @@ export const PokerShuffledModal = observer(() => {
     return null
   }
 
-  if (!shuffleLastUpdated) {
+  if (!shuffleLastUpdated && !showGeneric) {
     return (
       <View style={styles.EmptyView}>
         <ActivityIndicator style={StyleSheet.absoluteFill} size={'large'}/>
