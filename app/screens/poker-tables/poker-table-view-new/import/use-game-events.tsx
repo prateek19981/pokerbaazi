@@ -1572,7 +1572,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-mute-unmute-audio') {
         modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
       } else if (event === 'table-tutorial-toggle-next-button') {
-        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowNextButton?.(true)
+        } else {
+          store.PokerTables?.activeTable?.setShowNextButton?.(false)
+        }
       } else if (event === 'table-show-tooltip') {
         modals.tooltip?.current?.show(params)
       } else if (event === 'table-hide-tooltip') {
@@ -1596,7 +1600,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
       } else if (event === 'table-animate-dealer') {
         blocks.dealer?.current?.getByIndex()?.scaleUp()?.catch(onCatch)
       } else if (event === 'table-toggle-pause-gameplay') {
-        store.PokerTables?.activeTable?.setShowPauseButton?.(!store.PokerTables?.activeTable?.showPauseButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+        }
+        else {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(false)
+        }
       } else if (event === 'table-tutorial-toggle-audio') {
         modals.narratorText?.current?.toggleAudio(params)
       }

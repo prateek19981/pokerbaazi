@@ -26,7 +26,7 @@ export const TableSoundButton = observer((props: TableSoundButtonProps) => {
   const handleLongPress = () => {
     table.c.fireAnimationEvent('table-show-tooltip', {
       title: 'sound',
-      modalContainerStyle: { top: Device.tableShift - 2 * Device.tableScale },
+      modalContainerStyle: { top: Device.tableShift },
       customImageName: 'image_right_arrow_tooltip',
       slideInDirection: 'right'
     })
@@ -47,7 +47,7 @@ export const TableSoundButton = observer((props: TableSoundButtonProps) => {
       onPressOut={handlePressOut}
       delayLongPress={500}
     >
-      <CustomImage source={images[muteTutorialAudio ? 'image_unmute_button' : 'image_mute_button']} style={styles.SoundButton} />
+      <CustomImage source={images[muteTutorialAudio ? 'image_mute_button' : 'image_unmute_button']} style={styles.SoundButton} />
     </CustomTouchableOpacity>
   )
 })

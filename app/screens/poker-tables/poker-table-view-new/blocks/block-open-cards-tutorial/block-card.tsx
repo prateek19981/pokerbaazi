@@ -136,7 +136,8 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
 
   const shadowCardDimensions = {
     width: styles[size].width,
-    height: styles[size].height,
+    height: styles[size].height - 2,
+    borderRadius: styles[size].borderRadius,
   }
 
   const bezelSize = {
@@ -542,7 +543,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   return (
     <>
       {showShadowCard && (
-        <Animated.View style={[styles.ShadowCardContainer, shadowCardStyle]}>
+        <Animated.View style={[styles.ShadowCardContainer, shadowCardStyle, shadowStyle]}>
           {Array(5)
             .fill('')
             .map((_, index) => (

@@ -842,7 +842,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
       }
       else if (event === 'table-tutorial-toggle-next-button') {
-        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowNextButton?.(true)
+        } else {
+          store.PokerTables?.activeTable?.setShowNextButton?.(false)
+        }
       }
       else if (event === 'table-show-tooltip') {
         modals.tooltip?.current?.show(params)
@@ -878,7 +882,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.dealer?.current?.getByIndex()?.scaleUp()
       }
       else if (event === 'table-toggle-pause-gameplay') {
-        store.PokerTables?.activeTable?.setShowPauseButton?.(!store.PokerTables?.activeTable?.showPauseButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+        }
+        else {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(false)
+        }
       }
       else if (event === 'table-tutorial-toggle-audio') {
         modals.narratorText?.current?.toggleAudio(params)

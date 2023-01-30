@@ -78,7 +78,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
   const showRaiseActions = useRef(() => {
     modals.raiseAction?.current?.show()
     modals.playerAction?.current?.hide()
-    modals.playerTutorialAction?.current?.hide()
+    modals.playerTutorialAction?.current?.hide(true)
   }).current
 
   const showMainActions = useRef(() => {

@@ -22,7 +22,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
 
     const setData = useRef((userActions) => setActionData(userActions)).current
 
-    const hide = useRef(() => {
+    const hide = useRef((hideButtons?) => {
       Animated.timing(opacity, {
         toValue: 0,
         duration: 0,
@@ -30,6 +30,10 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       }).start()
       actionsContainerRef.current &&
         actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
+      if (!hideButtons) {
+        store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+        store.PokerTables?.activeTable?.setShowNextButton?.(true)
+      }
     }).current
 
     const show = useRef((data) => {

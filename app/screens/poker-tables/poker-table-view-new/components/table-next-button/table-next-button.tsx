@@ -18,21 +18,28 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
   const store = useStores()
 
   const handlePress = () => {
-    const { setShowPauseButton } = store.PokerTables?.activeTable || {}
+    const { setPauseGameplay } = store.PokerTables?.activeTable || {}
     table.c.onPressNextButton()
-    // add logic
-    setShowPauseButton(false)
+    setPauseGameplay(false)
     store.UserStore.setSkipTutorial(false)
+
+    const { currentUserTurnTimer } = store.PokerTables?.activeTable || {}
+
+    if (!currentUserTurnTimer) return
+    for (const key of Object.keys(currentUserTurnTimer)) {
+      currentUserTurnTimer?.[key]?.clear()
+      currentUserTurnTimer?.[key]?.resume()
+    }
   }
 
   const handleLongPress = () => {
     table.c.fireAnimationEvent('table-show-tooltip', {
-      title: 'Next',
+      title: 'Next  ',
       modalContainerStyle: {
         top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale),
       },
       customImageName: 'image_right_arrow_tooltip',
-      slideInDirection: 'right'
+      slideInDirection: 'right',
     })
   }
 

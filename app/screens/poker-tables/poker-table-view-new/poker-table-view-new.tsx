@@ -30,6 +30,7 @@ import { LOBBY_ID } from '@constants'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
+import { TableRestartButton } from './components/table-restart-button/table-restart-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -395,6 +396,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableNextButton modals={modals} table={table} gameState={gameState}/>
       <TableSoundButton modals={modals} table={table} gameState={gameState}/>
       <TablePauseButton modals={modals} table={table} gameState={gameState}/>
+      <TableRestartButton modals={modals} table={table} gameState={gameState}/>
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 

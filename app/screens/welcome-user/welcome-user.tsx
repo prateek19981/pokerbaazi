@@ -2,9 +2,9 @@ import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, Custo
 import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { translate } from '@translate'
-import { Device, images } from '@utils'
+import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import React, { observer } from 'mobx-react-lite'
-import { FunctionComponent, useEffect } from 'react'
+import { FunctionComponent, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { styles } from './welcome-user.styles'
 import mainArrowLottie from './assets/main-arrow.json'
@@ -19,7 +19,6 @@ interface WelcomeUserProps {}
 export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
-  const { setProPlayerStatus } = store.AppStateStore
   const proButtonTranslateX = useSharedValue(0)
   const begButtonTranslateX = useSharedValue(0)
   const proAvatarTranslateY = useSharedValue(0)
@@ -33,6 +32,8 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
   const circle1Translate = useSharedValue(-1)
   const circle2Translate = useSharedValue(-1)
   const arcTranslate = useSharedValue(-1)
+  const lottieRef = useRef(null)
+  const { setProPlayerStatus } = store.AppStateStore
 
   useFocusEffect(() => {
     return async () => {
@@ -62,6 +63,9 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
   }, [])
 
   const handleProUserStatus = async () => {
+    trackEventCleverTap(TRACK_EVENTS.SELECT_POKER_LEVEL, store.AuthStore, {
+      level: 'pro',
+    })
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
     animateTiming(begAvatarOpacity, 0, { duration: 100 })
     animateTiming(begButtonContainerOpacity, 0, { duration: 100 })
@@ -71,6 +75,10 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
   }
 
   const handleBegUserStatus = async () => {
+    trackEventCleverTap(TRACK_EVENTS.SELECT_POKER_LEVEL, store.AuthStore, {
+      level: 'new',
+    })
+
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
     await animateTiming(begButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(false)
@@ -160,11 +168,15 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
 
   const ArcStyle = useAnimatedStyle(() => {
     return {
-      transform: [
-        { rotate: `${interpolate(arcTranslate.value, [-1, 0, 1], [-180, -90, 0])}deg` },
-      ],
+      transform: [{ rotate: `${interpolate(arcTranslate.value, [-1, 0, 1], [-180, -90, 0])}deg` }],
     }
   })
+
+  useEffect(() => {
+    if (!store.isAppMinimized) {
+      lottieRef?.current?.play()
+    }
+  }, [store.isAppMinimized])
 
   return (
     <View style={styles.Container}>
@@ -183,7 +195,14 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
         <View style={styles.Divider} />
         <CustomText style={styles.BiggestPlatformText}>{translate('tutorial.biggestPlatform')}</CustomText>
         <CustomText style={styles.UnderstandPokerText}>{translate('tutorial.understandPoker')}</CustomText>
-        <CustomLottieView style={styles.MainArrowLottie} source={mainArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+        <CustomLottieView
+          ref={lottieRef}
+          style={styles.MainArrowLottie}
+          source={mainArrowLottie}
+          resizeMode={'contain'}
+          loop={true}
+          autoPlay={false}
+        />
 
         <View style={styles.Flex}>
           <View>

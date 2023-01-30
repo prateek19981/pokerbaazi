@@ -24,7 +24,7 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
 
   const handleLongPress = () => {
     table.c.fireAnimationEvent('table-show-tooltip', {
-      title: 'Next',
+      title: 'Next  ',
       modalContainerStyle: {
         top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale),
       },

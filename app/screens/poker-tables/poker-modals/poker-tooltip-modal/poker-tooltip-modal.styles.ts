@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    justifyContent: "flex-start"
+    justifyContent: 'flex-start',
   } as ViewStyle,
 
   TextContainer: {
@@ -20,13 +20,11 @@ export const styles = StyleSheet.create({
     height: 45,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingRight: 10,
   } as TextStyle,
 
-  HandRankingText: {
+  ToolTipText: {
     color: colors.palette.white,
     fontSize: 15,
     fontFamily: fonts.regular,
   } as TextStyle,
-
 })

@@ -911,7 +911,9 @@
    "congratulations": "Congratulations",
    "nowStartPlaying": "On winning your first hand, now you can start playing",
    "playAnotherRound": "Play another tutorial round",
-   "playPracticeGames": "Play practice games"
+   "playPracticeGames": "Play practice games",
+   "restart": "RESTART",
+   "restartTableInfoMessage": "Are you sure you want to restart tutorial?"
   },
 
   "responsibleGaming": {

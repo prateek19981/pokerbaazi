@@ -130,7 +130,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginRight: 8,
     // marginLeft to removed when extra padding in lottie is removed
-    marginLeft: -18
+    marginLeft: -18,
+  },
+
+  Switch: {
+    marginRight: 25
   },
 
   ArrowLottie: {

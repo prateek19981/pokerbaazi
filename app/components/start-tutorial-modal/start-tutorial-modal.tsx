@@ -27,7 +27,7 @@ export const StartTutorialModal = observer(() => {
   const store = useStores()
   const buttonAnimationRef = useRef(null)
 
-  const { isStartTutorialVisible, setStartTutorialVisible, tutorialInHindi, setTutorialInHindi } = store.AppStateStore
+  const { isStartTutorialVisible, setStartTutorialVisible, tutorialInHindi } = store.AppStateStore
 
   useFocusEffect(
     useCallback(() => {
@@ -43,15 +43,16 @@ export const StartTutorialModal = observer(() => {
   }).current
 
   const startTutorial = useRef((userClicked?: boolean) => {
-    const { tutorialScreenNo, isStartTutorialVisible, setTutorialClosed } = store.AppStateStore
+    const { tutorialScreenNo, isStartTutorialVisible, setTutorialClosed, isTutorialClosed } = store.AppStateStore
+
+    if (isTutorialClosed) {
+      return
+    }
+
     if (store.PokerTables.openTables.length) {
-      Alert.alert(
-        translate(`tutorial.alreadyJoined`),
-        translate(`tutorial.alreadyActiveTable`),
-        [
-          { text: translate(`commonMessages.continue`), onPress: () => { } }
-        ]
-      )
+      Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+        { text: translate(`commonMessages.continue`), onPress: () => {} },
+      ])
       return
     }
 
@@ -84,13 +85,17 @@ export const StartTutorialModal = observer(() => {
       disableAnimation: true,
     })
     navigation.dispatch(StackActions.popToTop())
-    setTutorialClosed(true)
     buttonAnimationRef.current?.resetAnimation()
+    setTutorialClosed(true)
   }).current
 
-  const onToggleSwitchHandler = useCallback(() => {
+  const onToggleSwitchHandler = useRef(() => {
+    const { tutorialInHindi, setTutorialInHindi } = store.AppStateStore
+    trackEventCleverTap(TRACK_EVENTS.TUTORIAL_LANGUAGE_CHANGE, store.AuthStore, {
+      toggle: !tutorialInHindi ? 'on' : 'off',
+    })
     setTutorialInHindi(!tutorialInHindi)
-  }, [])
+  }).current
 
   if (!isStartTutorialVisible) {
     return null
@@ -133,7 +138,7 @@ export const StartTutorialModal = observer(() => {
               <View style={styles.LearnInHindi}>
                 <CustomLottieView style={styles.ArrowLottie} source={arrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
                 <Text style={styles.HindiText}>{translate('tutorial.learnInHindi')}</Text>
-                <Switch value={tutorialInHindi} onValueChange={onToggleSwitchHandler} />
+                <Switch value={tutorialInHindi} onValueChange={onToggleSwitchHandler} style={styles.Switch} />
               </View>
               <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie

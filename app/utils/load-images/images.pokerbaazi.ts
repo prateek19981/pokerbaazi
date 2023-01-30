@@ -185,6 +185,7 @@ export const images = {
   'image_next_button': getSource(require('../../screens/poker-tables/poker-table-view-new/components/table-next-button/assets/next-arrow.png')),
   'image_play_gameplay_button': getSource(require('../../screens/poker-tables/poker-table-view-new/components/table-pause-button/assets/pause-button.png')),
   'image_pause_button': getSource(require('../../screens/poker-tables/poker-table-view-new/components/table-pause-button/assets/play-button.png')),
+  'image_restart_button': getSource(require('../../screens/poker-tables/poker-table-view-new/components/table-restart-button/assets/restart-button.png')),
   'image_mute_button': getSource(require('../../screens/poker-tables/poker-table-view-new/components/table-sound-button/assets/mute.png')),
   'image_unmute_button': getSource(require('../../screens/poker-tables/poker-table-view-new/components/table-sound-button/assets/unmute.png')),
   'image_your_seat': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-details/assets/your-seat.png')),
