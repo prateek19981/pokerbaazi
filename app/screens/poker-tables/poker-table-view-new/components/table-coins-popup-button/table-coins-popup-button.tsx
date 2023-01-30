@@ -94,7 +94,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
       .doc(userId.toString())
       .onSnapshot(documentSnapshot => {
         const allTargets = documentSnapshot?.data()?.personalisedTarget
-        if (allTargets.length) {
+        if (allTargets?.length) {
           const activeTarget = allTargets.find(target => target.targetId === targetId)
           if (activeTarget) {
             const eligibleCoins = activeTarget?.totalCoinsEarned - totalCoinsConsumed
