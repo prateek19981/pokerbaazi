@@ -75,12 +75,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
   }, [])
 
   useImperativeHandle(ref, () => ({
-    open: async (
-      animate: boolean,
-      newCards: CardType[],
-      frontDeckType: DeckType,
-      backDeckType: DeckType,
-      onOpenCardsAnimationFinished) => {
+    open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
 
       if (!newCards.length) return null
 
