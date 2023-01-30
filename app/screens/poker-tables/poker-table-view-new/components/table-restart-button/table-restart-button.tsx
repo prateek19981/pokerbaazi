@@ -75,11 +75,21 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
   const restartGameplay = async () => {
     const { setTutorialModalOpened, setPausedManually, setPauseGameplay, setTableExiting } = store.PokerTables?.activeTable || {}
     const { userSeats } = store.AppStaticConfigStore.tutorialConfig
+    const { userName } = store.AppStaticConfigStore.tutorialUsersData
     // hiding all the data
     commonModalRef.current.hide()
     modals.tooltip?.current?.hide()
     modals.tableTutorialAnimations?.current?.hideArrowLottie()
     modals.tableTutorialAnimations?.current?.hidePlaceholders()
+
+    /** hiding all the players except current user */
+    table.c.fireAnimationEvent('table-zoom-players-hide', {
+      seatIds: table.c.userList
+        .filter((users) => users.username !== userName.currentUser)
+        .map((users) => users.seatId),
+      userWasSeated: false,
+      timestamp: Date.now(),
+    })
     table.c.setUserList(userSeats)
 
     /** Breaking loop for prev tutorial events */

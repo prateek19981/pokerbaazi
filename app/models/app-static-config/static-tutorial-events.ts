@@ -72,6 +72,8 @@ export const tutorialConfig = {
   events: [
     { cmd: 'game.show_hand_strength_meter', params: { }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.show_your_seat_image', params: { show: true }, delay: { english: 0, hindi: 0 } },
+    { cmd: 'game.toggle_pause_gameplay_button', params: { show: true }, delay: { english: 0, hindi: 0 } },
+    { cmd: 'game.toggle_next_button', params: { show: true }, delay: { english: 100, hindi: 100 } },
     { cmd: 'game.show_message', params: { text: { english: "You will be automatically seated at the <color><yellow>bottom of the screen<color>. You have <icon>chip-icon<icon> 200 chips to play.", hindi: "आप स्वयं ही स्क्रीन में <color><yellow>नीचे की ओर<color> बैठे होंगे। आपके पास खेलने के लिए <icon>chip-icon<icon> 200 चिप्स हैं।" }, sound: { english: 'H1D2English', hindi: 'H1D2Hindi' } }, delay: { english: 2000, hindi: 2000 }, screenNo: 1 },
     { cmd: 'game.wait', params: {}, delay: { english: 10, hindi: 10 }, },
     { cmd: 'game.show_tooltip', params: { title: "sound", slideInDirection: 'right', modalContainerStyle: { top: Device.tableShift }, customImageName: 'image_right_arrow_tooltip' }, delay: { english: 2500, hindi: 2500 } },
