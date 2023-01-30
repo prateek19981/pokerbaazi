@@ -51,7 +51,7 @@ export const NewTableAnimationStory = (props) => {
 
   const { numberOfCards, numberOfSeats } = props.route.params || { numberOfCards: 6, numberOfSeats: 8 }
 
-  const { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS } = useMemo(() => {
+  const { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS, SEAT_IDS } = useMemo(() => {
 
     const NUMBER_OF_SEATS = numberOfSeats
     const NUMBER_OF_CARDS = numberOfCards
@@ -89,7 +89,7 @@ export const NewTableAnimationStory = (props) => {
 
     const USERS = SEAT_IDS.map((seatId) => Object.assign({}, USER_INFO, { stake: seatId, seatId })).filter(user => !DISABLED_SEAT.includes(user.seatId))
 
-    return { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS }
+    return { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS, SEAT_IDS }
   }, [numberOfCards, numberOfSeats])
 
   const points = useGamePoints('demo-table', NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT)
