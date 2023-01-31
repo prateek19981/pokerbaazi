@@ -70,8 +70,12 @@ public class MainActivity extends ReactActivity {
     }
 
     CleverTapAPI.setNotificationHandler(new PushTemplateNotificationHandler());
-    CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.DEBUG);
-    CleverTapAPI.enableXiaomiPushOn(PushConstants.ALL_DEVICES);
+    if (BuildConfig.BUILD_TYPE != "release") {
+      CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.DEBUG);
+    } else {
+      CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.OFF);
+    }
+    CleverTapAPI.enableXiaomiPushOn(PushConstants.XIAOMI_MIUI_DEVICES );
 
     hideNavigationBar();
     enableNotch();

@@ -20,7 +20,6 @@ import com.baazigames.pokerbaazi.newarchitecture.MainApplicationReactNativeHost;
 import com.clevertap.android.sdk.ActivityLifecycleCallback;
 import com.clevertap.android.sdk.CleverTapAPI;
 import com.clevertap.android.sdk.pushnotification.CTPushNotificationListener;
-import com.clevertap.android.sdk.pushnotification.PushConstants;
 import com.facebook.react.PackageList;
 import com.facebook.react.ReactApplication;
 import com.facebook.react.ReactInstanceManager;
@@ -139,7 +138,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     ReactFeatureFlags.useTurboModules = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
-    CleverTapAPI.enableXiaomiPushOn(PushConstants.ALL_DEVICES);
     CleverTapAPI.getDefaultInstance(this).suspendInAppNotifications();
     CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
     RNBranchModule.setRequestMetadata("$clevertap_attribution_id", CleverTapAPI.getDefaultInstance(this).getCleverTapID());
