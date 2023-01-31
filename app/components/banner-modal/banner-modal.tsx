@@ -22,22 +22,18 @@ export const BannerModal: FunctionComponent = observer(() => {
   const { homeScreenBanner, isVisible, isMinimised } = store.AppBannersStore
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
   const [imageLoaded, setImageLoaded] = useState(false)
-  const bannerState = useRef({ visible: false }).current
 
   const onLoad = useRef(() => {
     setImageLoaded(true)
   }).current
 
-  const onLoadReverse = useRef(() => {
-  }).current
-
-  const onModalShow = useRef(() => {
-    bannerState.visible = true
-  }).current
-
   const closeBannerModal = useRef(() => {
-    bannerState.visible = false
-    store.AppBannersStore.setVisible(false)
+    if (store.AppBannersStore.isMinimised) {
+      store.AppBannersStore.setVisible(false)
+    } else {
+      store.AppBannersStore.toggleMinimise()
+
+    }
   }).current
 
   const onBannerPress = () => {
@@ -49,7 +45,7 @@ export const BannerModal: FunctionComponent = observer(() => {
     }
   }
 
-  if (!homeScreenBanner && !isVisible) return null
+  if (!homeScreenBanner || !isVisible) return null
 
   return (
     <SwipeModal
@@ -59,23 +55,23 @@ export const BannerModal: FunctionComponent = observer(() => {
       animationOffset={-350}
       containerStyle={styles.ParentContainer}
       isVisible={imageLoaded}
-      onModalShow={onModalShow}
       inOutAnimation={ModalAnimation.SLIDE}
       slideDirection={'right'}
       tag={"BannerModal"}
       modalStyle={!isMinimised ? styles.Modal : styles.ModalMini}
     >
       <CustomTouchableOpacity activeOpacity={0.9} style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>
-        { homeScreenBanner?.imageUri &&
+        {
+          homeScreenBanner?.imageUri && (
             <CustomImage
               source={{ uri: homeScreenBanner.imageUri }}
               style={styles.BannerImage}
               resizeMode={'contain'}
               onLoadEnd={onLoad}
-              onLoadStart={Device.isAndroid ? onLoad : onLoadReverse}
+              onLoadStart={Device.isAndroid ? onLoad : null}
               placeholder={null}
             />
-        }
+          )}
       </CustomTouchableOpacity>
       <CustomTouchableOpacity hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} onPress={closeBannerModal} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}>
         <Icon name={'header-cross-filled-sharp'} size={!isMinimised ? CROSS_ICON_SIZE : CROSS_ICON_MINI_SIZE} color={colors.palette.white} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}/>
