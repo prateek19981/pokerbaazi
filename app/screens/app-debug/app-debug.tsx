@@ -107,7 +107,7 @@ export const AppDebug = observer(() => {
   const openVideoPlayer = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
     if (learnVideoConfig?.videoUrlEn) {
-      const width = 150
+      const width = 200
       const height = Math.round(width / (learnVideoConfig?.videoAspectRatio || 0.46))
       store.AppStateStore.showFloatingVideoPlayer(true, learnVideoConfig?.videoUrlEn, width, height)
     }
