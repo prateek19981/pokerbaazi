@@ -16,6 +16,7 @@ export interface BlockWinnerProps {
   point: FloatingPoint
   duration: DURATION_TYPE
   visible?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   style?: StyleProp<ViewStyle>
 }
 
@@ -28,7 +29,7 @@ export interface BlockWinnerRef {
 
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
-  const { point, visible = false, duration: DURATION } = props
+  const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
 
   const lottieRef = useRef(null)
   const glowRef = useRef(null)
@@ -49,7 +50,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
@@ -143,6 +144,7 @@ export interface BlockWinnersProps {
   ref?: Ref<BlockWinnersRef>,
   duration: DURATION_TYPE
   points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export interface BlockWinnersRef {
@@ -152,7 +154,7 @@ export interface BlockWinnersRef {
 
 export const BlockWinners = forwardRef((props: BlockWinnersProps, ref: Ref<BlockWinnersRef>) => {
 
-  const { points, duration } = props
+  const { points, blocksNotInitialized, duration } = props
 
   const winnerRefs = useRef<BlockWinnerRef[]>([])
 
@@ -164,7 +166,7 @@ export const BlockWinners = forwardRef((props: BlockWinnersProps, ref: Ref<Block
   return (
     <>
       {points.winners.map((point, index) => (
-        <BlockWinner key={`winner-${index}`} duration={duration} ref={(ref) => { winnerRefs.current[index] = ref }} point={point} />
+        <BlockWinner key={`winner-${index}`} duration={duration} ref={(ref) => { winnerRefs.current[index] = ref }} point={point} blocksNotInitialized={blocksNotInitialized} />
       ))}
     </>
   )

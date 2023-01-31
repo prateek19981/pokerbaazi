@@ -21,6 +21,7 @@ export interface BlockUserChipProps {
   point: AnimatedPoint,
   collectProgress: SharedValue<number>,
   style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   onPressHandler?: () => void
 }
 
@@ -28,7 +29,7 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwardRef((props, ref) => {
-  const { style, collectProgress, point, onPressHandler } = props
+  const { style, collectProgress, point, blocksNotInitialized, onPressHandler } = props
 
   const chipImageSource = images['image_chip_default']
 
@@ -52,7 +53,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     const translateX = coords.translateX
     const translateY = coords.translateY
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX },
@@ -75,7 +76,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_WIDTH, 0], Extrapolate.CLAMP)
     const offset = collectProgress.value * (-1 * BET_CHIP_WIDTH)
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX: translateX + offset },
@@ -93,7 +94,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
     const rotate = interpolate(betProgress.value - collectProgress.value, [0, 1], [180, 0], Extrapolate.CLAMP)
     const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_AMOUNT_WIDTH, 0], Extrapolate.CLAMP)
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: betProgress.value,
       transform: [
         { translateX },
@@ -143,12 +144,14 @@ export interface BlockUserChipsProps {
   ref?: Ref<BlockUserChipsRef>
   duration: DURATION_TYPE
   points: PlayerPoints,
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forwardRef((props, ref) => {
   const {
     points,
     duration,
+    blocksNotInitialized,
   } = props
 
   const chipsRefs = useRef<BlockUserChipRef[]>([])
@@ -210,6 +213,7 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
         point={point}
         collectProgress={collectProgress}
         ref={(ref) => { chipsRefs.current[index] = ref }}
+        blocksNotInitialized={blocksNotInitialized}
         onPressHandler={store.PokerTables.formatBalance}
       />
     )

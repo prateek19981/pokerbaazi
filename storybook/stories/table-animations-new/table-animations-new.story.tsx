@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
-
+import Animated, { useSharedValue } from 'react-native-reanimated'
 import { CustomImage, CustomImageBackground, CustomButton } from '@components'
 import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-points'
 import { assets } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.assets'
@@ -87,6 +87,7 @@ interface GameBlocks {
 }
 
 export const NewTableAnimationStory = () => {
+  const blocksNotInitialized = useSharedValue(false, true)
 
   const points = useGamePoints('demo-table', NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT)
 
@@ -1571,21 +1572,21 @@ export const NewTableAnimationStory = () => {
     return (
       <CustomImageBackground source={backgroundSource} style={styles.Table} >
         <CustomImage style={styles.TableBackground} source={imageSource} fadeDuration={0} />
-        <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} />
-        <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} />
-        <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
-        <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} />
-        <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} />
-        <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />
-        <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} />
-        <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />
-        <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} />
-        <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} />
-        <BlockPlayerHandStrength ref={blocks.playerHandStrength} duration={DURATION_BLOCKS} />
-        <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} />
-        <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
-        <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
-        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>
+        <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockPlayerHandStrength ref={blocks.playerHandStrength} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>
+        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
          {tests.renderButtons()}
       </CustomImageBackground>
     )

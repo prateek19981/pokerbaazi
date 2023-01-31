@@ -18,12 +18,13 @@ export interface BlockChatBubbleProps {
   point: AnimatedPoint
   duration: DURATION_TYPE
   visible?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 const MAX_MESSAGE_LENGTH = 46
 
 export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props, ref) => {
-  const { point, visible = false, duration: DURATION } = props
+  const { point, blocksNotInitialized, visible = false, duration: DURATION } = props
 
   const visibility = useSharedValue(visible ? 1 : 0, true)
 
@@ -36,7 +37,7 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
     const opacity = visibility.value
     const translateY = positionY.value
     const translateX = positionX.value
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       transform: [
         { translateX },
         { translateY }
@@ -112,10 +113,11 @@ export interface BlockChatsBubbleProps {
   ref?: Ref<BlockChatsBubbleRef>
   duration: DURATION_TYPE
   points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockChatsBubble: React.FunctionComponent<BlockChatsBubbleProps> = forwardRef((props, ref) => {
-  const { points, duration } = props
+  const { points, blocksNotInitialized, duration } = props
 
   const chatsRefs = useRef<BlockChatBubbleRef[]>([])
 
@@ -124,6 +126,6 @@ export const BlockChatsBubble: React.FunctionComponent<BlockChatsBubbleProps> = 
     getAll: () => chatsRefs.current,
   }))
 
-  return (<>{points.seats?.map((point, seatIndex) => <BlockChatBubble key={seatIndex} point={point} duration={duration} ref={(ref) => { chatsRefs.current[seatIndex] = ref }}/>)}</>)
+  return (<>{points.seats?.map((point, seatIndex) => <BlockChatBubble key={seatIndex} point={point} duration={duration} ref={(ref) => { chatsRefs.current[seatIndex] = ref }} blocksNotInitialized={blocksNotInitialized} />)}</>)
 
 })

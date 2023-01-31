@@ -19,6 +19,7 @@ export interface BlockOpenCardsProps {
   duration: DURATION_TYPE
   pointInitial?: StaticPoint
   pointOpened?: StaticPoint
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const openCardsCenter = {
@@ -46,6 +47,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   const {
     points,
+    blocksNotInitialized,
     pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
     pointOpened = { y: openCardsCenter.y - 14, x: openCardsCenter.x },
     duration: DURATION,
@@ -63,7 +65,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
   const style = useAnimatedStyle(() => {
     const opacity = wrap.value
     const scale = interpolate(wrap.value, [0, 1], [0.5, 1])
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [{ scale }],
     } : {
@@ -237,6 +239,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
         supportBezel={false}
         supportShade={false}
         style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
+        blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}
       />
     )

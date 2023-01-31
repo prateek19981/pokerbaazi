@@ -16,6 +16,7 @@ export interface BountyChipsProps {
   ref?: Ref<BountyChipsRef>
   duration: DURATION_TYPE
   visible?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef((props, ref) => {

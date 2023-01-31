@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
+import Animated from 'react-native-reanimated'
 import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard, BlockCardVisibilityAnimationType } from './block-card'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
@@ -19,6 +20,7 @@ export interface BlockOpenCardsTutorialProps {
   pointInitial?: StaticPoint
   pointOpened?: StaticPoint
   table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const openCardsCenter = {
@@ -49,6 +51,7 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
     pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
     pointOpened = { y: openCardsCenter.y - 14, x: openCardsCenter.x },
     duration: DURATION,
+    blocksNotInitialized,
     table
   } = props
 
@@ -251,6 +254,7 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
         highlight={true}
         showShadowCard={key === 0}
         style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
+        blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}
       />
     )

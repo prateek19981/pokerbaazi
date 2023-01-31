@@ -54,6 +54,7 @@ export interface StatusLabelsProps {
   duration: DURATION_TYPE
   ref: Ref<StatusLabelsRef>
   children?: React.ReactNode
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const badges = [
@@ -75,7 +76,7 @@ const badges = [
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
-  const { style, duration: DURATION } = props
+  const { style, blocksNotInitialized, duration: DURATION } = props
 
   const actionProgress = useSharedValue(0, true)
   const blackoutProgress = useSharedValue(0, true)
@@ -88,7 +89,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   const actionContainerStyle = useAnimatedStyle(() => {
     const scale = interpolate(actionProgress.value, [0, 1], [0.75, 1])
-    return Device.isIOS ? {
+
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: actionProgress.value,
       transform: [{ scale }]
     } : {
@@ -106,7 +108,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   const blackoutStyle = useAnimatedStyle(() => {
     const scale = interpolate(blackoutProgress.value, [0, 1], [0.75, 1])
-    return Device.isIOS ? {
+
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: blackoutProgress.value * 0.5,
       transform: [{ scale }]
     } : {
@@ -118,7 +121,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   const noteIndicatorStyle = useAnimatedStyle(() => {
     const scale = interpolate(noteIndicatorValue.value, [0, 1], [0.75, 1])
-    return Device.isIOS ? {
+
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: noteIndicatorValue.value,
       transform: [
         { translateX: (PLAYER_WIDTH * -0.49) },

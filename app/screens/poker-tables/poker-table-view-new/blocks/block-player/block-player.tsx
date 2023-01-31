@@ -29,6 +29,7 @@ export interface BlockPlayerProps {
   style?: StyleProp<ViewStyle>
   seatIndex?: number
   duration: DURATION_TYPE
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   onPress?: (seatIndex: number) => void
 }
 
@@ -53,6 +54,7 @@ export interface BlockPlayerRef {
 export interface BlockPlayersProps {
   points: PlayerPoints
   duration: DURATION_TYPE
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   onPress?: (seatIndex: number) => void
 }
 
@@ -68,7 +70,7 @@ export { BlockPlayerTurnsBadge }
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
   const { style } = props
-  const { username = 'User', balance = '100.00', avatar = 1, point, visibility = false, onPress, seatIndex = -1, duration: DURATION } = props
+  const { username = 'User', balance = '100.00', avatar = 1, point, visibility = false, onPress, seatIndex = -1, duration: DURATION, blocksNotInitialized } = props
   const store = useStores()
 
   const imageSource = images[getAvatarIcon()]
@@ -111,12 +113,17 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     )
     const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
 
-    return {
+    return Device.isIOS || blocksNotInitialized.value ? {
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY + 15 * Device.tableScale },
         { scale: scaleValue },
       ],
+    } : {
+      translateX: coords.translateX,
+      translateY: coords.translateY + 15 * Device.tableScale,
+      scaleX: scaleValue,
+      scaleY: scaleValue,
     }
   })
 
@@ -124,7 +131,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     const scale = interpolate(visibilityProgress.value, [0, 1], [0.75, 1])
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibilityProgress.value,
       transform: [{ scale }],
     } : {
@@ -154,7 +161,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     const opacity = interpolate(typesProgress.value, [0, 1], [0, 1])
     const scale = interpolate(typesProgress.value, [0, 1], [0, 1])
     const translateY = interpolate(typesProgress.value, [0, 1], [0, PLAYER_HEIGHT * 0.25])
-    return Device.isIOS ? {
+
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [{ scale }, { translateY }],
     } : {
@@ -263,7 +271,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   return (
     <>
       <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
-        <SeatButton duration={DURATION} ref={seatRef} />
+        <SeatButton duration={DURATION} ref={seatRef} blocksNotInitialized={blocksNotInitialized} />
         <Animated.View style={[styles.TypesContainer, typesStyle]}>
           <CustomFastImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
           <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
@@ -281,8 +289,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
           </Animated.View>
         </Animated.View>
       </AnimatedPress>
-      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION}>
-        <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef}/>
+      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION} blocksNotInitialized={blocksNotInitialized}>
+        <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef} blocksNotInitialized={blocksNotInitialized}/>
       </StatusLabels>
     </>
   )
@@ -290,7 +298,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 })
 
 export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<BlockPlayersRef>) => {
-  const { points, duration, onPress } = props
+  const { points, duration, blocksNotInitialized, onPress } = props
   const playerRefs = useRef<BlockPlayerRef[]>([])
 
   useImperativeHandle(ref, () => ({
@@ -299,6 +307,6 @@ export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<Block
   }))
 
   return (<>
-    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} duration={duration} onPress={onPress} ref={(ref) => { playerRefs.current[seatIndex] = ref }} />)}
+    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} duration={duration} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(ref) => { playerRefs.current[seatIndex] = ref }} />)}
   </>)
 })

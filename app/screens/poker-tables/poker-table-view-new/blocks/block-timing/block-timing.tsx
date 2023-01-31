@@ -15,6 +15,7 @@ export interface BlockTimingProps {
   duration: DURATION_TYPE
   visible?: boolean
   style?: StyleProp<ViewStyle>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export interface BlockTimingRef {
@@ -29,7 +30,7 @@ const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
 export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRef<BlockTimingRef>) => {
 
-  const { point, visible = false, duration: DURATION } = props
+  const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
 
   const tickCallback = useRef(null)
   const timingTextRef = useRef(null)
@@ -64,7 +65,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
@@ -241,6 +242,7 @@ export interface BlockTimingsProps {
   ref?: Ref<BlockTimingsRef>,
   duration: DURATION_TYPE,
   points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export interface BlockTimingsRef {
@@ -249,7 +251,7 @@ export interface BlockTimingsRef {
 
 export const BlockTimings = forwardRef((props: BlockTimingsProps, ref: Ref<BlockTimingsRef>) => {
 
-  const { points, duration } = props
+  const { points, blocksNotInitialized, duration } = props
 
   const timingRef = useRef<BlockTimingRef>()
 
@@ -260,7 +262,7 @@ export const BlockTimings = forwardRef((props: BlockTimingsProps, ref: Ref<Block
   return (
     <>
       {points.timings.map((point, index) => (
-        <BlockTiming key={`timing-${index}`} ref={timingRef} point={point} duration={duration}/>
+        <BlockTiming key={`timing-${index}`} ref={timingRef} point={point} duration={duration} blocksNotInitialized={blocksNotInitialized}/>
       ))}
     </>
   )

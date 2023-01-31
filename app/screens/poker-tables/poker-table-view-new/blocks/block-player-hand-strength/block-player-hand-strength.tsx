@@ -16,6 +16,7 @@ export interface BlocPlayerHandStrengthProps {
   duration: DURATION_TYPE
   visible?: boolean
   style?: StyleProp<Animated.AnimateStyle<StyleProp<TextStyle>>>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)

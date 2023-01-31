@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
-import { useAnimatedStyle, useSharedValue, SharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, SharedValue } from 'react-native-reanimated'
 import { TOGGLE, RANDOM, AnimationConfig, animateTiming } from '../../common/common'
 import { styles, SEAT_SIZE } from './seat-buttons.styles'
 import { SEAT_TYPES, ALL_SEAT_TYPES, SeatType } from './seat-buttons.assets'
@@ -30,11 +30,12 @@ export interface SeatButtonProps {
   visibility?: boolean
   seatIndex?: number
   duration: DURATION_TYPE
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   ref: Ref<SeatButtonRef>
 }
 
 export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButtonRef>) => {
-  const { visibility = false, type = SeatType.None, duration: DURATION } = props
+  const { visibility = false, type = SeatType.None, blocksNotInitialized, duration: DURATION } = props
 
   const typeImageSource = SEAT_TYPES[type]
 
@@ -45,7 +46,7 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
   const visibilityValueRef = useRef<boolean>(visibility)
 
   const containerStyle = useAnimatedStyle(() => {
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibilityProgress.value,
       transform: [
         { scale: visibilityProgress.value },

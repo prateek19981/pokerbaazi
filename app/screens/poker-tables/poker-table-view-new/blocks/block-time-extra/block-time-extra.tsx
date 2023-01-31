@@ -11,6 +11,7 @@ import { CustomTextInput } from "@components"
 export interface BlockTimeExtraProps {
   duration: DURATION_TYPE
   ref?: Ref<BlockTimeExtraRef>,
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export interface BlockTimeExtraRef {
@@ -20,7 +21,7 @@ export interface BlockTimeExtraRef {
 }
 
 export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<BlockTimeExtraRef>) => {
-  const { duration: DURATION } = props
+  const { blocksNotInitialized, duration: DURATION } = props
 
   const visibility = useSharedValue(0, true)
   const spinningRef = useRef(null)
@@ -29,7 +30,8 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   const style = useAnimatedStyle(() => {
     const scale = interpolate(bump.value, [0, 0.5, 1], [1, 1.1, 1], Extrapolation.CLAMP)
     const rotate = interpolate(bump.value, [0, 0.25, 0.5, 0.75, 1], [0, -15, 0, 15, 0], Extrapolation.CLAMP)
-    return Device.isIOS ? {
+
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
       transform: [
         { scale },

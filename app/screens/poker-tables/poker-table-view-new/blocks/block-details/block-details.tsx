@@ -25,12 +25,13 @@ export interface BlockDetailsProps {
   duration: DURATION_TYPE
   ref?: Ref<BlockDetailsRef>
   table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
-  const { duration: DURATION, table } = props
+  const { duration: DURATION, table, blocksNotInitialized } = props
 
   const store = useStores()
 

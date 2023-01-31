@@ -114,6 +114,7 @@ export interface BlockCardProps {
   supportDoubleFace?: boolean
   supportShadowAnimation?: boolean
   supportShadow?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   ref: Ref<BlockCardRef>
 }
 
@@ -122,7 +123,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   const { id, size = BlockCardSize.Large, card = 'CB', deck = 'classic', style } = props
   const { supportFlip = true, supportShade = true, supportBezel = true, supportDoubleFace = false } = props
   const { emergence, position = { x: 0, y: 0 }, visibility = true, angle = 0, scale = 1.00, flip = false, shade = false, bezel = false } = props
-  const { supportShadow = true, supportShadowAnimation = true } = props
+  const { supportShadow = true, supportShadowAnimation = true, blocksNotInitialized } = props
 
   const sizeStyle = {
     width: styles[size].width,

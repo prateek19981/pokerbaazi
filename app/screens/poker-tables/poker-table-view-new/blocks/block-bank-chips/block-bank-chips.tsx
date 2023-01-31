@@ -19,12 +19,13 @@ export interface BlockBankWinProps {
   ref?: Ref<BlockBankWinRef>,
   bank: StaticPoint,
   collectProgress: SharedValue<number>,
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardRef((props, ref) => {
-  const { bank, collectProgress } = props
+  const { bank, blocksNotInitialized, collectProgress } = props
 
   const chipImageSource = images['image_chip_default']
   const timeline = useSharedValue<number>(0, true)
@@ -39,7 +40,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
     const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
     const translateY = interpolate(active, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX },
@@ -107,6 +108,7 @@ export interface BlockBankChipProps {
   position?: StaticPoint
   supportAmount?: boolean,
   style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   onPressHandler?: () => void
 }
 
@@ -122,6 +124,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     scale = 1.00,
     position = { x: 0, y: 0 },
     type = ChipType.Default,
+    blocksNotInitialized,
     onPressHandler,
   } = props
 
@@ -149,7 +152,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     const opacity = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? visibilityProgress.value : 1
     const offset = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? 0 : (1 - visibilityProgress.value) * (BET_CHIP_AMOUNT_WIDTH / 2)
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX: translateX + offset },
@@ -176,7 +179,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       translateX = (1 - visibilityProgress.value) * (-1 * BET_CHIP_WIDTH)
     }
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX },
@@ -199,7 +202,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       rotate = (1 - visibilityProgress.value) * 180
     }
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       transform: [{ scale }, { rotate: `${rotate}deg` }],
     } : {
       scaleX: scale,
@@ -339,6 +342,7 @@ export interface BlockBankChipsProps {
   ref?: Ref<BlockBankChipsRef>
   duration: DURATION_TYPE
   points: PlayerPoints,
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 interface BlockBankChipsInternalChips extends BlockBankChipRef {
@@ -363,6 +367,7 @@ const COLUMN_GRID = [
 export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forwardRef((props, ref) => {
   const {
     points,
+    blocksNotInitialized,
     duration: DURATION,
   } = props
 
@@ -656,6 +661,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         key={key}
         bank={points.bank}
         collectProgress={collectProgress}
+        blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { winChips[index] = ref }}
       />
     )
@@ -671,6 +677,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           type={type}
           style={{ zIndex }}
           visibility={false}
+          blocksNotInitialized={blocksNotInitialized}
           ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex, section, sectionIndex, row, column }) }}
           onPressHandler={store.PokerTables.formatBalance}
         />

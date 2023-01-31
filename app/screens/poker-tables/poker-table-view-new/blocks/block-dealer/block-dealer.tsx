@@ -1,5 +1,5 @@
 import React, { Ref, forwardRef, useRef, useImperativeHandle, ForwardedRef } from 'react'
-import { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { Device, images } from '@utils'
 import { styles } from './block-dealer.styles'
@@ -19,6 +19,7 @@ export interface BlockDealerProps {
   duration: DURATION_TYPE
   style?: StyleProp<ViewStyle>
   table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export interface BlockDealerRef {
@@ -27,7 +28,7 @@ export interface BlockDealerRef {
 }
 
 export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRef<BlockDealerRef>) => {
-  const { point, visible = false, duration: DURATION, table } = props
+  const { point, visible = false, duration: DURATION, table, blocksNotInitialized } = props
 
   const imageSource = images['image_dealer_button']
   const visibility = useSharedValue(visible ? 1 : 0, true)
@@ -43,7 +44,7 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
@@ -68,24 +69,22 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Device.isIOS
-      ? {
-          opacity: visibility.value,
-          transform: [
-            { translateX: coords.translateX },
-            { translateY: coords.translateY },
-            { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
-            { scale: scaling.value },
-          ],
-        }
-      : {
-          opacity: visibility.value,
-          translateX: coords.translateX,
-          translateY: coords.translateY,
-          scaleX: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
-          scaleY: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
-          transform: [{ scale: scaling.value }],
-        }
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity: visibility.value,
+      transform: [
+        { translateX: coords.translateX },
+        { translateY: coords.translateY },
+        { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
+        { scale: scaling.value },
+      ],
+    } : {
+      opacity: visibility.value,
+      translateX: coords.translateX,
+      translateY: coords.translateY,
+      scaleX: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
+      scaleY: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
+      transform: [{ scale: scaling.value }],
+    }
   })
 
   // Externally exposed methods
@@ -118,10 +117,11 @@ export interface BlockDealersProps {
   points: PlayerPoints
   duration: DURATION_TYPE
   table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockDealers = forwardRef((props: BlockDealersProps, ref: Ref<BlockDealersRef>) => {
-  const { points, duration, table } = props
+  const { points, duration, table, blocksNotInitialized } = props
 
   const dealerRef = useRef<BlockDealerRef>()
 
@@ -132,7 +132,7 @@ export const BlockDealers = forwardRef((props: BlockDealersProps, ref: Ref<Block
   return (
     <>
       {points.dealers.map((point, index) => (
-        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} table={table} />
+        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} table={table} blocksNotInitialized={blocksNotInitialized} />
       ))}
     </>
   )
