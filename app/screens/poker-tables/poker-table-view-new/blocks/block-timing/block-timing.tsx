@@ -114,6 +114,8 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       visibilityRef.current = false
       tickCallback.current = callback
 
+      isLock.current = true
+
       lottieRef.current?.pause()
       lottieRef.current?.reset()
       lottieRef.current?.setNativeProps({ speed: TIMER_LOTTIE_SPEED / milliseconds })
@@ -158,6 +160,10 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
       visibilityRef.current = true
+
+      queueRef.current.forEach(resolve => resolve(true))
+      queueRef.current = []
+      isLock.current = false
 
     },
 
