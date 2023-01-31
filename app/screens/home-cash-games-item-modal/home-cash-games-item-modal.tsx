@@ -59,10 +59,18 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
 
-  const navigateToTableNavigator = async(item?) => {
+  const navigateToTableNavigator = async (item?) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise, it's it will display over the game table!
     AudioPlayer.playClickSound()
+
+    if (item?.isPrivate) {
+      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
+      return
+    }
+
+    const openTableIds = []
+
     if (item) {
       trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {
@@ -80,13 +88,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           screenName: store.NavigationState.currentRouteName || ""
         },
       )
-    }
-    if (item?.isPrivate) {
-      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
-    } else {
 
-      // navigation.goBack()
-      const params = {
+      openTableIds.push({
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
@@ -104,22 +107,22 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         uniquePlayerId: item.uniquePlayerId,
         zoomConfigId: item.zoomConfigId,
         serverAddress: item.serverAddress,
-      }
+      })
 
       if (item.newGameEngine) {
         await store.AuthStore.joinMainLobby()
       }
-      if (Device.isIOS) {
-        navigation.goBack()
-      }
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [item && params],
-        disableAnimation: true,
-      })
-
-      navigation.dispatch(StackActions.popToTop())
 
     }
+
+    if (Device.isIOS) {
+      navigation.goBack()
+    }
+
+    navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: true })
+
+    navigation.dispatch(StackActions.popToTop())
+
   }
 
   useEffect(() => {

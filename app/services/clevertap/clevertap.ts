@@ -45,7 +45,6 @@ export const CleverTap: any = {
   },
 
   resumeInAppNotification: () => {
-    console.log('resumeInAppNotifications')
     CleverTapService.resumeInAppNotifications()
   },
 
