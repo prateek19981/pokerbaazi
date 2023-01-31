@@ -104,6 +104,15 @@ export const AppDebug = observer(() => {
     }
   }).current
 
+  const openVideoPlayer = () => {
+    const { learnVideoUrl, learnVideoAspectRatio } = store.AppStaticConfigStore.homeVideoConfig
+    if (learnVideoUrl) {
+      const width = 200
+      const height = Math.round(200 / (learnVideoAspectRatio || 0.56))
+      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoUrl, width, height)
+    }
+  }
+
   const onChangeIconPress = async () => {
     const res: {[key: string]: any} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
     if (res?.error && !res?.data) {
@@ -277,6 +286,12 @@ export const AppDebug = observer(() => {
       onPress: openTutorial
     },
     {
+      key: 'open-floating-player',
+      type: 'navigation',
+      title: 'Open Floating Player',
+      onPress: openVideoPlayer,
+    },
+    {
       key: 'dial-pad',
       type: 'navigation',
       title: 'Dial Pad',
@@ -297,8 +312,7 @@ export const AppDebug = observer(() => {
       type: 'custom',
       title: 'Clear async storage',
       onPress: handleResetAsyncStorage
-    },
-
+    }
   ]
 
   const tabs = [

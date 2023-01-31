@@ -13,6 +13,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { animateTiming } from '../../blocks'
 import { translate } from '@translate'
+// TODO: Do not use @react-native-firebase/firestore directly
 import firestore from '@react-native-firebase/firestore'
 
 interface TableCoinsPopupProps {
@@ -89,6 +90,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
   }, [showPersonalisedTargetTableCoinsPopup, personalisedTargetTablePopupData, table.userSeated])
 
   useEffect(() => {
+    // TODO: move this subscription code to firestore service file or personalised target store
     const subscriber = firestore()
       .collection('user')
       .doc(userId.toString())
