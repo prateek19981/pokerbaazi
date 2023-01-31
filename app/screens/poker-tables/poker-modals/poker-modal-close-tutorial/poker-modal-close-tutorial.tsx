@@ -13,6 +13,7 @@ import { useStores } from '@models'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
+import { Audio } from 'expo-av'
 
 interface PokerModalCloseTutorialProps {
   table: PokerTableView | PokerTableViewNew
@@ -63,6 +64,12 @@ export const PokerModalCloseTutorial = observer(
       closeTutorialRef.current?.show()
     }).current
 
+    const stopVideo = useRef(() => {
+      Audio.setAudioModeAsync({ playsInSilentModeIOS: false })
+      videoRef.current?.setIsMutedAsync(true)
+      videoRef.current?.stopAsync()
+    }).current
+
     const hide = useRef((closingTutorialManually?, tableToExit?) => {
       const { setTutorialModalOpened, setShowPauseButton, setPauseGameplay, pausedManually } =
         tableToExit || store.PokerTables?.activeTable || {}
@@ -74,8 +81,7 @@ export const PokerModalCloseTutorial = observer(
       if (!pausedManually) {
         setPauseGameplay?.(false)
       }
-      videoRef.current?.setIsMutedAsync(true)
-      videoRef.current?.stopAsync()
+      stopVideo()
       closeTutorialRef.current?.hide()
     }).current
 
@@ -88,8 +94,7 @@ export const PokerModalCloseTutorial = observer(
         store?.PokerTables?.exitTable(tableToExit, true)
         tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
       }
-      videoRef.current?.setIsMutedAsync(true)
-      videoRef.current?.stopAsync()
+      stopVideo()
       store.AppStateStore.setTutorialClosed(false)
       store.AppStateStore.setStartTutorialVisible(false)
     }).current

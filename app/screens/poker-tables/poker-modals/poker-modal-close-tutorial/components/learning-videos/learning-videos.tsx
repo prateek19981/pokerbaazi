@@ -5,6 +5,7 @@ import { images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { View } from 'react-native'
+import { Audio } from 'expo-av'
 
 interface LearningVideosProps {
   videoRef: any
@@ -17,6 +18,7 @@ export const LearningVideos = observer((props: LearningVideosProps) => {
   const { videoRef } = props
 
   const onPress = useRef(() => {
+    Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
     setShowVideo(!showVideo)
   }).current
 
