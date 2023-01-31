@@ -53,22 +53,6 @@ export const tutorialConfig = {
     minBuyIn: 200,
     handId: 10000
   },
-  learningVideo: {
-    audience: 'Beginner',
-    description:
-      'Seekhiye poker ke basic elements, jaise ki community cards kya hote hain, ye flop, turn, aur river kya hota hai aur jaane is course mein kya kya sikhaya jaega. ',
-    duration: '2 Min',
-    gameType: 'NLH',
-    id: '617fcd9fb15396218b892732',
-    language: 'Hindi',
-    lessonId: '617fcd9fb15396218b892732',
-    order: 1,
-    thumbnail: getSource(require('../../screens/poker-tables/poker-modals/poker-modal-close-tutorial/assets/tutorial-image-2.jpg')),
-    title: 'How to play poker',
-    type: 'video',
-    videoId: 'e1-aWCnNFfU',
-    videoURL: 'https://www.youtube.com/watch?v=e1-aWCnNFfU',
-  },
   events: [
     { cmd: 'game.show_hand_strength_meter', params: { }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.show_your_seat_image', params: { show: true }, delay: { english: 0, hindi: 0 } },

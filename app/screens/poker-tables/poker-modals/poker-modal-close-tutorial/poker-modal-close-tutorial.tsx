@@ -22,9 +22,9 @@ export const PokerModalCloseTutorial = observer(
   forwardRef((props: PokerModalCloseTutorialProps, ref) => {
     const store = useStores()
     const navigation = useNavigation()
-    const { learningVideo } = store.AppStaticConfigStore.tutorialConfig
 
     const closeTutorialRef = useRef(null)
+    const videoRef = useRef(null)
 
     const goBack = useRef((params) => {
       navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
@@ -74,6 +74,8 @@ export const PokerModalCloseTutorial = observer(
       if (!pausedManually) {
         setPauseGameplay?.(false)
       }
+      videoRef.current?.setIsMutedAsync(true)
+      videoRef.current?.stopAsync()
       closeTutorialRef.current?.hide()
     }).current
 
@@ -86,6 +88,8 @@ export const PokerModalCloseTutorial = observer(
         store?.PokerTables?.exitTable(tableToExit, true)
         tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
       }
+      videoRef.current?.setIsMutedAsync(true)
+      videoRef.current?.stopAsync()
       store.AppStateStore.setTutorialClosed(false)
       store.AppStateStore.setStartTutorialVisible(false)
     }).current
@@ -123,7 +127,7 @@ export const PokerModalCloseTutorial = observer(
           </CustomTouchableOpacity>
           <Text style={styles.QuitText}>{translate('tutorial.wantToQuit')}</Text>
           <Text style={styles.WatchTips}>{translate('tutorial.quickVideo')}</Text>
-          <LearningVideos video={learningVideo} />
+          <LearningVideos videoRef={videoRef} />
         </View>
         <View style={styles.LowerContainer}>
           <CustomTouchableOpacity style={styles.ButtonContainer} onPress={hide}>

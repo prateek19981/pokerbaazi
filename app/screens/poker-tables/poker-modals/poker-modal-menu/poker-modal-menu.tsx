@@ -36,7 +36,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const authDetails = store.AuthStore
   const [itemsList, setActiveItems] = useState([])
 
-  const { learnVideoUrl, learnVideoAspectRatio } = store.AppStaticConfigStore.homeVideoConfig
+  const { learnVideoConfig } = store.AppStaticConfigStore
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
@@ -435,10 +435,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onHtpPress = useRef(() => {
     hide()
-    if (learnVideoUrl) {
-      const width = 200
-      const height = Math.round(200 / (learnVideoAspectRatio || 0.56))
-      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoUrl, width, height)
+    if (learnVideoConfig?.videoUrlEn) {
+      const width = 150
+      const height = Math.round(width / (learnVideoConfig?.videoAspectRatio || 0.46))
+      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoConfig?.videoUrlEn, width, height)
     }
   }).current
 
