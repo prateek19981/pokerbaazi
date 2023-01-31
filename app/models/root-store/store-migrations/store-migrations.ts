@@ -20,14 +20,14 @@ export const migrateStore: MigrationStoreFunctionType = (data) => {
     const toVersion = STORE_VERSION
 
     while (fromVersion !== toVersion) {
-      Sentry.log(`Migrating store from from version ${fromVersion} to version ${STORE_VERSION}`)
+      Sentry.addBreadcrumb(`Migrating store from from version ${fromVersion} to version ${STORE_VERSION}`)
       const migrationMethod = migrations[`v${fromVersion}_v${fromVersion + 1}`]
       if (migrationMethod) {
         const migrationResult = migrationMethod(migratedData)
         migratedData = { ...migratedData, ...migrationResult }
         result.storesMigrated.push(...Object.keys(migrationResult))
       } else {
-        Sentry.log(`Migration missing from version ${fromVersion} to version ${fromVersion + 1}`)
+        Sentry.addBreadcrumb(`Migration missing from version ${fromVersion} to version ${fromVersion + 1}`)
       }
       fromVersion++
     }

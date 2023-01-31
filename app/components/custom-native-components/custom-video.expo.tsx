@@ -6,18 +6,29 @@ import { Device } from '@utils'
 
 const CustomVideoAndroid = forwardRef((props:any, ref) => {
 
-  const { style, ...rest } = props
+  const { shouldPlay, isLooping, useNativeControls, style, ...rest } = props
   const videoRef = useRef(null)
 
+  const onVideoPlaybackStateChanged = ({ nativeEvent }) => {
+    nativeEvent.isPlaying && videoRef.current?.setNativeProps({ muted: false })
+    props.onVideoPlaybackStateChanged?.()
+  }
+
   useImperativeHandle(ref, () => ({
-    playAsync: () => {},
+    playAsync: () => {
+      videoRef.current?.setNativeProps({ paused: false })
+    },
 
-    stopAsync: () => {},
+    stopAsync: () => {
+      videoRef.current?.setNativeProps({ paused: true })
+    },
 
-    setIsMutedAsync: () => {},
+    setIsMutedAsync: (muted = true) => {
+      videoRef.current?.setNativeProps({ muted })
+    },
 
     presentFullscreenPlayer: () => {
-      videoRef.current.presentFullscreenPlayer()
+      videoRef.current?.presentFullscreenPlayer()
     },
 
   }))
@@ -26,7 +37,11 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
     <RNVideo
       ref={videoRef}
       style={style}
-      controls={true}
+      controls={useNativeControls}
+      paused={!shouldPlay}
+      mute={!shouldPlay}
+      repeat={isLooping}
+      onVideoPlaybackStateChanged={onVideoPlaybackStateChanged}
       {...rest}/>
   )
 
