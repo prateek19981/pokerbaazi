@@ -62,6 +62,10 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
   const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
   const wrap = useSharedValue(0, true)
 
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
+
   const style = useAnimatedStyle(() => {
     const opacity = wrap.value
     const scale = interpolate(wrap.value, [0, 1], [0.5, 1])
@@ -78,6 +82,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   useImperativeHandle(ref, () => ({
     open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
+      await isWait()
 
       if (!newCards.length) return null
 
@@ -203,7 +208,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     },
 
     reset: async (animate = true) => {
-
+      isLock.current = true
       cardLength.current = 0
 
       await animateTiming(wrap, 0, animate && { duration: DURATION.RESET })
@@ -215,6 +220,10 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
           card.setCard('CB')
         })
       ])
+
+      isLock.current = false
+      queueRef.current.forEach(resolve => resolve(true))
+      queueRef.current = []
     }
   }))
 
