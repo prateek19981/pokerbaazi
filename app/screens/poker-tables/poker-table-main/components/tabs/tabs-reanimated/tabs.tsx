@@ -222,7 +222,7 @@ const Tab = forwardRef((props : any, ref) => {
             underlineColorAndroid={null}
           />
         </Animated.View>
-        <ReanimatedFastImage source={images.zoom_logo} style={[styles.ZoomLogoImage, zoomLogoAnimatedStyle]} resizeMode={'contain'} />
+        <ReanimatedFastImage source={images['image_flash_logo']} style={[styles.ZoomLogoImage, zoomLogoAnimatedStyle]} resizeMode={'contain'} />
         <CustomTouchableOpacity onPress={() => onTabPress?.(index)} style={styles.Touchable}/>
       </View>
 

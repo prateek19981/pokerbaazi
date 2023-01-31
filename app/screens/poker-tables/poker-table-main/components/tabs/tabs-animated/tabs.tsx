@@ -350,7 +350,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 underlineColorAndroid={null}
               />
               <AnimatedFastImage
-                source={images['zoom_logo']}
+                source={images['image_flash_logo']}
                 style={[styles.ZoomLogoImage, { opacity: Animated.subtract(tabInfo.isZoom, tabInfo.cardsOpacity) }]}
                 resizeMode={'contain'}
               />
