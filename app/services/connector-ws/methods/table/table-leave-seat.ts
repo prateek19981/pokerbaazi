@@ -29,7 +29,6 @@ function processLeaveSeat(this: TableConnector, response: any) {
   this.gameState.updateGameState('table-free-seat', gameState)
 
   // Animation events
-  this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-hide', freeSeat)
   this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
@@ -103,7 +102,6 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   }
 
   if (freeSeat.userWasSeated) {
-    this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
     this.fireAnimationEvent('table-post-blinds-hide', hideState)
     this.fireAnimationEvent('table-player-advance-action-hide', hideState)
     this.fireAnimationEvent('table-player-action-hide', hideState)

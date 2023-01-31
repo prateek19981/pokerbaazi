@@ -596,6 +596,7 @@ export class TableConnector extends BaseConnector {
   private readonly _serverId: string
   private readonly _serverUrl: string
   public gameState = new GameState()
+  public previousUserSeatId = null
 
   constructor(config, lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl?) {
     super(config)

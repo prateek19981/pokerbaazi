@@ -185,8 +185,8 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   const handleTestShiftSeats = useCallback((type?: SeatShiftAnimationType) => () => shiftSeats(type), [])
 
   // const showHandStrength = (string) => {
-  //   modals.handStrengthMeter?.current?.update(string)
-  //   modals.handStrengthMeter?.current?.show(string)
+  //   modals.handStrengthMeter.current?.update(string)
+  //   modals.handStrengthMeter.current?.show(string)
   // }
 
   const cachedButtons = useMemo(() => {

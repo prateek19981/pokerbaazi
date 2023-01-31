@@ -12,6 +12,8 @@ import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
 
+const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
+
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
   toolTip?: boolean
@@ -141,6 +143,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
+      store.UserStore.getKycRemainingSteps()
       store.UserNotificationsStore.getNotificationsStatus()
       params.push('personal_info')
     }
@@ -161,7 +164,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const handleDeviceLanguage = () => {
     const { setTutorialInHindi } = store.AppStateStore
     const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
-    if (deviceLanguage === 'hi_US' || deviceLanguage === 'hi-US') {
+    if (HINDI_LANGUAGE.includes(deviceLanguage)) {
       setTutorialInHindi(true)
     } else {
       setTutorialInHindi(false)

@@ -8,7 +8,6 @@ export const DebuggerModel = types
     showDebugButton: true,
     networkLoggingEnabled: true,
     logsEnabled: false,
-    tableLogsEnabled: false,
     storyBookEnabled: false,
   })
   .volatile(() => ({
@@ -39,10 +38,6 @@ export const DebuggerModel = types
 
     toggleShowResourceUsageModal: () => {
       self.showResourceUsageModal = !self.showResourceUsageModal
-    },
-
-    toggleTableLogsEnabled: () => {
-      self.tableLogsEnabled = !self.tableLogsEnabled
     },
 
     toggleLogsEnabled: () => {

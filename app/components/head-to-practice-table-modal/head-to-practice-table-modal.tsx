@@ -38,10 +38,11 @@ export const HeadToPracticeTableModal = observer(() => {
       return
     }
 
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_PRACTICE_CLICKED, store.AuthStore, {
       screenNumber: tutorialScreenNo,
       source: userClicked ? 'manual' : 'auto'
     })
+
     hide()
     navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
     buttonAnimationRef.current.resetAnimation()

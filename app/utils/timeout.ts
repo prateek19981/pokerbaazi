@@ -25,4 +25,9 @@ export class Timer {
     this.timerId = setTimeout(this.callback, this.remaining)
   }
 
+  clear() {
+    clearTimeout(this.timerId)
+    this.timerId = null
+    this.remaining = 0
+  }
 }

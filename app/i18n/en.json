@@ -360,7 +360,6 @@
     "noInviteTransaction": "Invite more friends and start earning",
     "inviteFriendsActionText": "INVITE & EARN",
     "noDataFound": "No Data Available",
-    "leaderboardNotAvailable": "Leaderboard not available",
     "noLeaderboardAvailableHeading": "No leaderboards running right now",
     "noLeaderboardAvailable": "You can view upcoming promotions to stay updated",
     "noLeaderboardAvailableActionText": "VIEW ALL PROMOTIONS",
@@ -912,7 +911,9 @@
    "congratulations": "Congratulations",
    "nowStartPlaying": "On winning your first hand, now you can start playing",
    "playAnotherRound": "Play another tutorial round",
-   "playPracticeGames": "Play practice games"
+   "playPracticeGames": "Play practice games",
+   "restart": "RESTART",
+   "restartTableInfoMessage": "Are you sure you want to restart tutorial?"
   },
 
   "responsibleGaming": {

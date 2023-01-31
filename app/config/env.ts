@@ -100,7 +100,6 @@ export default {
     findingOpponents: enableViewModals && true,
     handId: enableViewModals && true,
     removeChips: enableViewModals && true,
-    activeTableLogs: enableViewModals && true,
     narratorText: enableViewModals && true,
     reviewHandRanking: enableViewModals && true,
     closeTutorial: enableViewModals && true,

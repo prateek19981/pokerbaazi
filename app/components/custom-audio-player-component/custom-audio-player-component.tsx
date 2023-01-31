@@ -31,7 +31,7 @@ export const CustomAudioPlayerComponent = observer(
 
     const { playerType = 'mini', audio, isMainPlayer = false, children, childStyling, childProgressSize, onPress } = props
 
-    const { shouldPlayAudio, stop, totalDuration, currentTime, playOnLaunch } = store.CustomAudioPlayerStore
+    const { shouldPlayTutorialAudio, stop, totalDuration, currentTime, playOnLaunch } = store.CustomAudioPlayerStore
 
     const isMiniPlayer = playerType === 'mini'
 
@@ -84,7 +84,7 @@ export const CustomAudioPlayerComponent = observer(
       }
     }
 
-    const resetAudio = async() => {
+    const resetAudio = async () => {
       removeProgressListener()
       store.CustomAudioPlayerStore.setPlaying(false)
       store.CustomAudioPlayerStore.setCurrentTime(0)
@@ -100,7 +100,7 @@ export const CustomAudioPlayerComponent = observer(
     }, [currentTime, totalDuration])
 
     useEffect(() => {
-      if (shouldPlayAudio) {
+      if (shouldPlayTutorialAudio) {
         playAudio()
         if (isMiniPlayer) {
           addProgressListener()
@@ -111,7 +111,7 @@ export const CustomAudioPlayerComponent = observer(
         removeProgressListener()
         pauseAudio()
       }
-    }, [isMiniPlayer, shouldPlayAudio, totalDuration])
+    }, [isMiniPlayer, shouldPlayTutorialAudio, totalDuration])
 
     useEffect(() => {
       if (audio) {
@@ -142,7 +142,14 @@ export const CustomAudioPlayerComponent = observer(
       }
     }, [])
 
-    useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio, resetAudio, setAudioVolume }))
+    useImperativeHandle(ref, () => ({
+      loadAudio,
+      play: playAudio,
+      pause: pauseAudio,
+      stop: stopAudio,
+      resetAudio,
+      setAudioVolume,
+    }))
     return children ? (
       <>
         {children}

@@ -1,26 +1,48 @@
-import React from 'react'
-import { Text, View } from 'react-native'
-
-import { CustomImage, CustomImageBackground } from '@components'
-
+import React, { useRef, useState } from 'react'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomVideo } from '@components'
 import { styles } from './learning-videos.styles'
 import { images } from '@utils'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
+import { View } from 'react-native'
+import { Audio } from 'expo-av'
 
 interface LearningVideosProps {
-  video: any
+  videoRef: any
 }
 
-export const LearningVideos = (props: LearningVideosProps) => {
-  const { video } = props
+export const LearningVideos = observer((props: LearningVideosProps) => {
+  const [showVideo, setShowVideo] = useState(false)
+  const store = useStores()
+  const { learnVideoConfig } = store.AppStaticConfigStore
+  const { videoRef } = props
+
+  const onPress = useRef(() => {
+    Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
+    setShowVideo(!showVideo)
+  }).current
+
   return (
     <View style={styles.Container}>
-      <View style={styles.VideoContainer} key={video?.videoId}>
-        <CustomImageBackground style={styles.VideoImage} resizeMode={'contain'} source={video?.thumbnail}>
-          <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_play_button']} />
-        </CustomImageBackground>
-        <Text style={styles.Title}>{video?.title}</Text>
-        <Text style={styles.Duration}>{video?.duration}</Text>
+      { !showVideo
+        ? <CustomImageBackground style={styles.VideoImage} resizeMode={'contain'} source={images['image_learn_video']}>
+            <CustomPressable useRn={true} onPress={onPress}>
+              <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_play_button']} />
+            </CustomPressable>
+          </CustomImageBackground>
+        : <CustomVideo
+            ref={videoRef}
+            style={[styles.VideoImage, styles.Video]}
+            source={{ uri: "https://pb-app-download.sgp1.digitaloceanspaces.com/htp_yashika_comp_eng.mp4" }}
+            isLooping={false}
+            useNativeControls={true}
+            shouldPlay={true}
+          />
+      }
+      <View>
+        <CustomText style={styles.Title}>{learnVideoConfig?.videoTitle}</CustomText>
+        <CustomText style={styles.Duration}>{learnVideoConfig?.videoDurationText}</CustomText>
       </View>
     </View>
   )
-}
+})

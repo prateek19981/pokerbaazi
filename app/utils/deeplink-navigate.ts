@@ -114,7 +114,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       const showGeneric = parseBool(item.redirectionParams.extraParams?.showGeneric)
       store.PokerShuffledStore.setShuffleModalVisible(true, showGeneric)
     } else if (item.redirectionParams.redirectionUrl === 'InteractiveTutorial') {
-      if (store.PokerTables.openTables.length < 1) {
+      if (store.PokerTables?.openTables?.length < 1) {
         store.AppStateStore.setStartTutorialVisible(true)
       } else {
         Alert.alert(

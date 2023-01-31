@@ -91,17 +91,19 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
   }))
 
   return (
-    <AnimatedTextInput
-      style={[containerStyle, styles.Message]}
-      ref={messageRef}
-      pointerEvents={'none'}
-      editable={false}
-      multiline={true}
-      numberOfLines={3}
-      scrollEnabled={false}
-      underlineColorAndroid={null}
-      textAlignVertical={'center'}
-    />
+    <Animated.View style={[containerStyle, styles.MessageView]}>
+     <AnimatedTextInput
+       style={styles.Message}
+       ref={messageRef}
+       pointerEvents={'none'}
+       editable={false}
+       multiline={true}
+       scrollEnabled={false}
+       underlineColorAndroid={null}
+       textAlignVertical={'center'}
+       allowFontScaling={false}
+     />
+   </Animated.View>
   )
 })
 

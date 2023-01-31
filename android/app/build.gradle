@@ -90,15 +90,15 @@ project.ext.react = [
     bundleInReleaseSchool: true,
 
     devDisabledInStagingProd: false,
-    devDisabledInStagingTest: false,
+    devDisabledInStagingTest: true,
     devDisabledInRelease: true,
 
     devDisabledInStagingProdFree: false,
-    devDisabledInStagingTestFree: false,
+    devDisabledInStagingTestFree: true,
     devDisabledInReleaseFree: true,
 
     devDisabledInStagingProdSchool: false,
-    devDisabledInStagingTestSchool: false,
+    devDisabledInStagingTestSchool: true,
     devDisabledInReleaseSchool: true,
 
     hermesFlagsForVariant: {
@@ -414,7 +414,7 @@ android {
       ndk {
         abiFilters 'armeabi-v7a', 'arm64-v8a'
       }
-      debuggable false
+      debuggable true
       signingConfig signingConfigs.release
       minifyEnabled false
       proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"

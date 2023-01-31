@@ -99,6 +99,21 @@ export const getLottieSource = (lottieId, required = false) => {
       case 32:
         Lotties[lottieId] = require('./emoji-lottie-32.json')
         break
+      case 33:
+        Lotties[lottieId] = require('./emoji-lottie-33.json')
+        break
+      case 34:
+        Lotties[lottieId] = require('./emoji-lottie-34.json')
+        break
+      case 35:
+        Lotties[lottieId] = require('./emoji-lottie-35.json')
+        break
+      case 36:
+        Lotties[lottieId] = require('./emoji-lottie-36.json')
+        break
+      case 37:
+        Lotties[lottieId] = require('./emoji-lottie-37.json')
+        break
       case 100:
         Lotties[lottieId] = require('./emoji-lottie-100.json')
         break
@@ -128,6 +143,12 @@ export const getLottieSource = (lottieId, required = false) => {
         break
       case 109:
         Lotties[lottieId] = require('./emoji-lottie-109.json')
+        break
+      case 110:
+        Lotties[lottieId] = require('./emoji-lottie-110.json')
+        break
+      case 111:
+        Lotties[lottieId] = require('./emoji-lottie-111.json')
         break
       default:
         if (required) {

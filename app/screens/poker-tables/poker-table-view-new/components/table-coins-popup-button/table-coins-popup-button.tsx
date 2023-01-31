@@ -1,5 +1,5 @@
 import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, PersonalisedTargetsProgressBar } from '@components'
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -13,6 +13,8 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { animateTiming } from '../../blocks'
 import { translate } from '@translate'
+// TODO: Do not use @react-native-firebase/firestore directly
+import firestore from '@react-native-firebase/firestore'
 
 interface TableCoinsPopupProps {
   sharedComponents: SharedComponentsRef
@@ -27,7 +29,10 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { isLoadingPersonalisedTargetTablePopupData, showPersonalisedTargetTableCoinsPopup, personalisedTargetTablePopupData } = store.UserStore
-  const { coinsToEarn, progressPercentage } = personalisedTargetTablePopupData || {}
+  const { totalCoinsConsumed, totalCoinsEarned, targetId, activeMilestone } = personalisedTargetTablePopupData || {}
+  const { userId } = store.AuthStore
+  const [coinsToEarnMore, setCoinsToEarnMore] = useState(0)
+  const [milestoneProgress, setMilestoneProgress] = useState(0)
 
   // Shared animated value
   const sharedAnimatedValue = useSharedValue(0, true)
@@ -71,7 +76,8 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
     await store.UserStore.getPersonalisedTargetsTablePopupData(roomId)
   }
   // Render modal
-  const renderModal = () => {
+  const renderModal = async() => {
+    await store.UserStore.getProfileDetails('Home', ['personalized_target'])
     animateArrowButtonForward()
     sharedComponents?.personalisedTarget?.current?.show()
     sharedComponents.personalisedTarget.current.arrowButtonRef.current = animateArrowButtonBackward
@@ -81,11 +87,50 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
       getPopupData()
       startAnimations()
     }
-  }, [showPersonalisedTargetTableCoinsPopup, personalisedTargetTablePopupData, table.isReady])
+  }, [showPersonalisedTargetTableCoinsPopup, personalisedTargetTablePopupData, table.userSeated])
+
+  useEffect(() => {
+    // TODO: move this subscription code to firestore service file or personalised target store
+    const subscriber = firestore()
+      .collection('user')
+      .doc(userId.toString())
+      .onSnapshot(documentSnapshot => {
+        const allTargets = documentSnapshot?.data()?.personalisedTarget
+        if (allTargets?.length) {
+          const activeTarget = allTargets.find(target => target.targetId === targetId)
+          if (activeTarget) {
+            const eligibleCoins = activeTarget?.totalCoinsEarned - totalCoinsConsumed
+            const progressPercentage = eligibleCoins < activeMilestone?.coins
+              ? Math.max(Math.min(100 * (eligibleCoins / activeMilestone?.coins), 99.99), 0)
+              : 100
+            const coinsToEarn = activeMilestone?.coins - eligibleCoins
+            setCoinsToEarnMore(coinsToEarn)
+            setMilestoneProgress(progressPercentage)
+          }
+          else {
+            const eligibleCoins = totalCoinsEarned - totalCoinsConsumed
+            const progressPercentage = eligibleCoins < activeMilestone?.coins
+              ? Math.max(Math.min(100 * (eligibleCoins / activeMilestone?.coins), 99.99), 0)
+              : 100
+            const coinsToEarn = activeMilestone?.coins - eligibleCoins
+            setCoinsToEarnMore(coinsToEarn)
+            setMilestoneProgress(progressPercentage)
+          }
+        }
+      })
+    return () => {
+      subscriber()
+    }
+
+  }, [userId, personalisedTargetTablePopupData])
   return (
     <>
       {
-        showPersonalisedTargetTableCoinsPopup && !isLoadingPersonalisedTargetTablePopupData ? (
+        showPersonalisedTargetTableCoinsPopup &&
+        !isLoadingPersonalisedTargetTablePopupData &&
+        table.userSeated &&
+        !table.isTourney
+          ? (
           <CustomView style={styles.Container}>
             <CustomView style={styles.MoneyBagIconContainer}>
               <CustomImage source={images['image_money_bag']} resizeMode={'cover'} style={styles.MoneyBagIcon} />
@@ -93,10 +138,10 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
             <Animated.View style={[styles.ProgressContainer, progressContainerStyle]}>
               <Animated.View style={[styles.InnerContainer, innerContainerStyle]}>
                 <CustomText style={styles.CoinsToEarn}>{translate(`personalisedTarget.coinsToGo`)}</CustomText>
-                <CustomText numberOfLines={1} style={styles.EarnedCoins}>{`${fixedToDecimal(coinsToEarn, 2, false, true)} coins`}</CustomText>
+                <CustomText numberOfLines={1} style={styles.EarnedCoins}>{`${fixedToDecimal(coinsToEarnMore, 2, false, true)} coins`}</CustomText>
               </Animated.View>
               <CustomView style={styles.Progress}>
-                <PersonalisedTargetsProgressBar isAnimated={true} showProgressIndicator={false} progressBackgroundColor={colors.palette.brown6C} progressPercentage={progressPercentage} />
+                <PersonalisedTargetsProgressBar isAnimated={true} showProgressIndicator={false} progressBackgroundColor={colors.palette.brown6C} progressPercentage={milestoneProgress} />
               </CustomView>
             </Animated.View>
             <Animated.View style={[styles.ArrowButton, arrowContainerStyle, arrowTranslateStyle]}>
@@ -105,7 +150,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
               </CustomTouchableOpacity>
             </Animated.View>
           </CustomView>
-        ) : null
+            ) : null
       }
     </>
   )

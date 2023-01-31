@@ -26,8 +26,8 @@ export const sounds = {
   winnerAof: { file: require('./sounds/winner-aof.mp3'), title: 'Winner Aof', icon: '', count: 1 },
   buttonPressAof: { file: require('./sounds/aof-button-press.mp3'), title: 'AOF Button Press', icon: '', count: 1 },
   generic: { file: require('./sounds/generic.mp3'), title: 'Generic Default', icon: '', count: 1 },
-  goat: { file: require('./sounds/goat.wav'), title: 'GOAT', icon: '', count: 1 },
-  specialThemeAnthem: { file: require('./sounds/poker-shuffle.mp3'), title: 'GOAT', icon: 'image_nps_music_icon', count: 1 },
+  goat: { file: require('./sounds/slider-scroll.mp3'), title: 'GOAT', icon: '', count: 1 },
+  specialThemeAnthem: { file: require('./sounds/slider-scroll.mp3'), title: 'GOAT', icon: 'image_nps_music_icon', count: 1 },
 
   /** Interactive tutorial sounds */
   H1D1English: { file: require('./sounds/hand1-english/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },

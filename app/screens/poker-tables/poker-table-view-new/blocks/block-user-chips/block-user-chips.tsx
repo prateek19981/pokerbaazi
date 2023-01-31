@@ -1,5 +1,5 @@
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
-import { ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
+import { ViewStyle, StyleProp, TextInput } from 'react-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { animateTiming } from '../common/common'
@@ -8,7 +8,6 @@ import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, use
 import { Device, images } from '@utils'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { useStores } from '@models'
 
 export interface BlockUserChipRef {
   betProgress: SharedValue<number>,
@@ -22,14 +21,12 @@ export interface BlockUserChipProps {
   collectProgress: SharedValue<number>,
   style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
   blocksNotInitialized: Animated.SharedValue<boolean>,
-  onPressHandler?: () => void
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwardRef((props, ref) => {
-  const { style, collectProgress, point, blocksNotInitialized, onPressHandler } = props
+  const { style, collectProgress, point, blocksNotInitialized } = props
 
   const chipImageSource = images['image_chip_default']
 
@@ -122,10 +119,10 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   }))
 
   return (
-    <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
+    <Animated.View style={[styles.Container, containerStyle, style]}>
       <ReanimatedFastImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
       <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
-    </AnimatedPress>
+    </Animated.View>
   )
 })
 
@@ -156,7 +153,6 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
 
   const chipsRefs = useRef<BlockUserChipRef[]>([])
   const collectProgress = useSharedValue<number>(0, true)
-  const store = useStores()
 
   useImperativeHandle(ref, () => ({
     betChips: async (animate = true, chips = []) => {
@@ -214,7 +210,6 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
         collectProgress={collectProgress}
         ref={(ref) => { chipsRefs.current[index] = ref }}
         blocksNotInitialized={blocksNotInitialized}
-        onPressHandler={store.PokerTables.formatBalance}
       />
     )
   })

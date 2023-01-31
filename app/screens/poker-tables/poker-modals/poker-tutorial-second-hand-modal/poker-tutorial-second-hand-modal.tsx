@@ -1,13 +1,13 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { Text, View } from 'react-native'
 
-import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomFastImage, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './poker-tutorial-second-hand-modal.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { FREEROLL_PRACTICE_TABS } from '@constants'
 import { useStores } from '@models'
@@ -32,9 +32,13 @@ export const PokerTutorialSecondHandModal = observer(
 
     const hide = useRef(() => {
       const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
+      const { tutorialScreenNo } = store.UserStore
       setTutorialModalOpened(false)
       table.c.onPressFirstHandModalButtonClick()
       secondRoundModalRef.current?.hide()
+      trackEventCleverTap(TRACK_EVENTS.CONTINUE_SECOND_HAND, store.AuthStore, {
+        screenNumber: tutorialScreenNo
+      })
     }).current
 
     const navigateToPracticeGames = () => {
@@ -49,8 +53,6 @@ export const PokerTutorialSecondHandModal = observer(
       <SwipeModal
         tag={'PokerTutorialSecondHandModal'}
         ref={secondRoundModalRef}
-        onBackdropPress={hide}
-        onModalHide={hide}
         animationOffset={-500}
         modalStyle={styles.Modal}
         showHeader={false}

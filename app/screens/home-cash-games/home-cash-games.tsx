@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -180,13 +180,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }).current
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async (isRefreshing = false) => {
+    !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
-  }
+  }, [gameListType])
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await fetchData()
+    await fetchData(true)
     setRefreshing(false)
   }
 
@@ -241,7 +242,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected, route?.params])
+  }, [store.isLobbyConnected, gameListType, isFlashList])
 
   useEffect(() => {
     if (applyFilters) {
@@ -254,10 +255,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
     store.HomeCashGamesGroupsStore.getActiveLeaderboards()
+  }, [route?.params])
+
+  useEffect(() => {
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
-  }, [route?.params])
+  }, [])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>

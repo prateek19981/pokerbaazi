@@ -22,7 +22,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
 
     const setData = useRef((userActions) => setActionData(userActions)).current
 
-    const hide = useRef(() => {
+    const hide = useRef((hideButtons?) => {
       Animated.timing(opacity, {
         toValue: 0,
         duration: 0,
@@ -44,10 +44,16 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       }).start()
     }).current
 
+    const showTutorialActionButtons = () => {
+      store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+      store.PokerTables?.activeTable?.setShowNextButton?.(true)
+    }
+
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const fold = async () => {
       hide()
+      showTutorialActionButtons()
       await table.c.gameFoldAction(7)
     }
 
@@ -57,11 +63,13 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
 
     const onCallPress = async () => {
       hide()
+      showTutorialActionButtons()
       await table.c.gameCallAction()
     }
 
     const onCheckPress = async () => {
       hide()
+      showTutorialActionButtons()
       await table.c.gameCheckAction()
     }
 

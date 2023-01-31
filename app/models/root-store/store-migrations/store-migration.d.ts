@@ -1,0 +1,36 @@
+enum StoresType {
+  VersionStore = 'VersionStore',
+  PokerTables = 'PokerTables',
+  AuthStore = 'AuthStore',
+  AppBannersStore = 'AppBannersStore',
+  AppConfigStore = 'AppConfigStore',
+  HomeTourneysListStore = 'HomeTourneysListStore',
+  HomeCashGamesGroupsStore = 'HomeCashGamesGroupsStore',
+  HomeSitAndGoListStore = 'HomeSitAndGoListStore',
+  CashierStore = 'CashierStore',
+  ReferralStore = 'ReferralStore',
+  AppStaticConfigStore = 'AppStaticConfigStore',
+  AppAssetsConfigStore = 'AppAssetsConfigStore',
+  AudioPlayerStore = 'AudioPlayerStore',
+  UserStore = 'UserStore',
+  BiometricsStore = 'BiometricsStore',
+  AppStateStore = 'AppStateStore',
+  PokerShuffledStore = 'PokerShuffledStore'
+}
+
+type MigrationDataType = {
+  [key in StoresType]?: ObjectType
+}
+type MigrationFunctionType = (data: MigrationDataType) => MigrationData
+
+type MigrationResultType = {
+  data: MigrationDataType
+  fromVersion?: number
+  toVersion?: number
+  storesMigrated?: StoresType[]
+}
+type MigrationStoreFunctionType = (data: MigrationDataType) => MigrationResultType
+
+type MigrationsType = {
+  [key: `v${number}_v${number}`]: MigrationFunctionType
+}

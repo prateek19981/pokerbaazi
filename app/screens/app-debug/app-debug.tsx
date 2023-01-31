@@ -38,7 +38,7 @@ export const AppDebug = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
   const { isM0M3User, isBottom, tableAnimations, appSessionCount } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, tableLogsEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -104,6 +104,15 @@ export const AppDebug = observer(() => {
     }
   }).current
 
+  const openVideoPlayer = () => {
+    const { learnVideoConfig } = store.AppStaticConfigStore
+    if (learnVideoConfig?.videoUrlEn) {
+      const width = 200
+      const height = Math.round(width / (learnVideoConfig?.videoAspectRatio || 0.46))
+      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoConfig?.videoUrlEn, width, height)
+    }
+  }
+
   const onChangeIconPress = async () => {
     const res: {[key: string]: any} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
     if (res?.error && !res?.data) {
@@ -140,13 +149,6 @@ export const AppDebug = observer(() => {
       title: 'App Logs',
       onPress: store.DebuggerStore.toggleLogsEnabled,
       value: logsEnabled
-    },
-    {
-      key: 'table-logs',
-      type: 'toggle',
-      title: 'Table Logs',
-      onPress: store.DebuggerStore.toggleTableLogsEnabled,
-      value: tableLogsEnabled
     },
     {
       key: 'network-logs',
@@ -284,6 +286,12 @@ export const AppDebug = observer(() => {
       onPress: openTutorial
     },
     {
+      key: 'open-floating-player',
+      type: 'navigation',
+      title: 'Open Floating Player',
+      onPress: openVideoPlayer,
+    },
+    {
       key: 'dial-pad',
       type: 'navigation',
       title: 'Dial Pad',
@@ -304,8 +312,7 @@ export const AppDebug = observer(() => {
       type: 'custom',
       title: 'Clear async storage',
       onPress: handleResetAsyncStorage
-    },
-
+    }
   ]
 
   const tabs = [

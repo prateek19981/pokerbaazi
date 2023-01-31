@@ -85,7 +85,7 @@ function getSpinnerInfo(this: DummyRoomHandler, response: any) {
   const seatId = getCurrentUserSeatId.call(this, response)
 
   result.spinnerInfo.timerName = getTimerName.call(this, response)
-  result.spinnerInfo.timerTime = this.parseInt(response.turnTime)
+  result.spinnerInfo.timerTime = this.parseInt(response.turnTime[response.tutorialLanguage || 'english'])
   result.spinnerInfo.turnSeatId = this.parseInt(seatId)
   result.spinnerInfo.availableExtraTime = this.parseInt(response.availableExtraTime)
 

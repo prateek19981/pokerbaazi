@@ -66,7 +66,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     zoomBuyIn: useRef(null),
     findingOpponents: useRef<Blocks>(null),
     handId: useRef(null),
-    activeTableLogs: useRef(null),
     playerTutorialAction: useRef(null),
     narratorText: useRef(null),
     reviewHandRanking: useRef(null),
@@ -122,7 +121,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.winnerModal && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
       {config.ENABLED_MODALS.reBuyModal && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {config.ENABLED_MODALS.tourneyAddOnAction && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
-      {config.ENABLED_MODALS.tourneyMessageModal && (table.isTourney || table.isZoom) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {config.ENABLED_MODALS.tourneyMessageModal && (table.isTourney || table.newGameEngine) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
 
       {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
@@ -136,7 +135,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.tableTutorialAnimations && table?.isTutorial && <PokerTableTutorialAnimations ref={modals.tableTutorialAnimations} />}
       {config.ENABLED_MODALS.tutorialSecondHand && table?.isTutorial && <PokerTutorialSecondHandModal ref={modals.tutorialSecondHand} table={table} modals={modals}/>}
 
-      {/* {config.ENABLED_MODALS.activeTableLogs && !Device.isRelease && store.DebuggerStore.tableLogsEnabled && <ActiveTableLogs ref={modals.activeTableLogs}/>} */}
     </>
   ), [])
 

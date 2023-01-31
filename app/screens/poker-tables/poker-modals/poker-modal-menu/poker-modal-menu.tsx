@@ -36,7 +36,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const authDetails = store.AuthStore
   const [itemsList, setActiveItems] = useState([])
 
-  const { learnVideoUrl, learnVideoAspectRatio } = store.AppStaticConfigStore.homeVideoConfig
+  const { learnVideoConfig } = store.AppStaticConfigStore
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
@@ -194,9 +194,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       gameOptionStraddleChecked: false,
     })
     if (gameState?.isZoomGame) {
-      activeTable.exit()
+      activeTable?.exit()
     } else {
-      activeTable.c.leaveSeat(gameState?.userSeatId)
+      activeTable?.c?.leaveSeat(gameState?.userSeatId)
     }
   }
 
@@ -270,7 +270,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
       tableToExit?.setTableExiting(true)
 
-      if (store.PokerTables?.openTables.length <= 1) {
+      if (store.PokerTables?.openTables?.length <= 1) {
         goBack()
       }
 
@@ -435,10 +435,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onHtpPress = useRef(() => {
     hide()
-    if (learnVideoUrl) {
+    if (learnVideoConfig?.videoUrlEn) {
       const width = 200
-      const height = Math.round(200 / (learnVideoAspectRatio || 0.56))
-      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoUrl, width, height)
+      const height = Math.round(width / (learnVideoConfig?.videoAspectRatio || 0.46))
+      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoConfig?.videoUrlEn, width, height)
     }
   }).current
 
@@ -670,7 +670,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }).current
 
   const exitZoomTable = useRef(() => {
-    if (store.PokerTables.openTables.length === 1) {
+    if (store.PokerTables?.openTables?.length === 1) {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
     }
   }).current

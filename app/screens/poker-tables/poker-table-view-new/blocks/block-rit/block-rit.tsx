@@ -41,8 +41,8 @@ export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((prop
 
   useImperativeHandle(ref, () => ({
     show: async (animate = true) => {
-
       await animateTiming(visibility, 1, animate && { duration: DURATION.RIT_SHOW })
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RIT_HIDE, delay: DURATION.RIT_SHOW_DURATION })
     },
 
     hide: async (animate = true) => {

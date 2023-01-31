@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -143,10 +143,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
-      modals.activeTableLogs?.current?.showLogs({
-        logs: `Frontend - Event - ${event} params - ${JSON.stringify(params)}`,
-        title: table.roomId,
-      })
       Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
@@ -269,7 +265,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.moveChips.current?.reset()
         blocks.player.current?.clean(false, false, true)
         blocks.dealCards.current?.resetPercentage()
-        blocks.handStrength.current?.hide()
         blocks.rit.current?.hide()
         blocks.winner.current?.reset()
         blocks.timing.current?.hide()
@@ -528,8 +523,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
       } else if (event === 'table-player-hand-strength-show') {
         blocks.handStrength.current?.show(params.handStrength)
-      } else if (event === 'table-player-hand-strength-hide') {
-        blocks.handStrength.current?.hide()
       } else if (event === 'table-rit-show') {
         blocks.rit.current?.show()
       } else if (event === 'table-rit-hide') {
@@ -593,13 +586,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-hand-strength-meter-show') {
         if (store.PokerTables.isShowHandStrengthSelected) {
           modals.handStrengthMeter.current?.show(params.handStrength)
+          blocks.handStrength.current?.show(params.handStrength)
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter.current?.hide()
-      } else if (event === 'table-player-hand-strength-meter-update') {
-        if (store.PokerTables.isShowHandStrengthSelected) {
-          modals.handStrengthMeter.current?.update(params.handStrength)
-        }
+        blocks.handStrength.current?.hide()
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //
@@ -817,9 +808,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       else if (event === 'table-details-show-leaderboard-data') {
         blocks.details.current?.showLeaderboardData(params)
       }
-      else if (event === 'table-show-active-table-logs') {
-        modals.activeTableLogs?.current?.showLogs(params)
-      }
       else if (event === 'table-show-narrator-modal') {
         modals.narratorText?.current?.show()
       }
@@ -829,7 +817,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
       else if (event === 'table-show-hand-rank') {
-        modals.handStrengthMeter?.current?.handleShowHandRankModal(params)
+        modals.handStrengthMeter.current?.handleShowHandRankModal(params)
       }
       else if (event === 'table-show-review-hand-ranking') {
         modals.reviewHandRanking?.current?.show()
@@ -841,7 +829,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         store.PokerTables?.activeTable?.setRaisedAmount?.(params)
       }
       else if (event === 'table-show-hand-strength-meter') {
-        modals.handStrengthMeter?.current?.show()
+        modals.handStrengthMeter.current?.show()
       }
       else if (event === 'table-show-your-seat-image') {
         blocks.details.current?.toggleYourSeatImage(params)
@@ -854,7 +842,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
       }
       else if (event === 'table-tutorial-toggle-next-button') {
-        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowNextButton?.(true)
+        } else {
+          store.PokerTables?.activeTable?.setShowNextButton?.(false)
+        }
       }
       else if (event === 'table-show-tooltip') {
         modals.tooltip?.current?.show(params)
@@ -890,7 +882,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.dealer?.current?.getByIndex()?.scaleUp()
       }
       else if (event === 'table-toggle-pause-gameplay') {
-        store.PokerTables?.activeTable?.setShowPauseButton?.(!store.PokerTables?.activeTable?.showPauseButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+        }
+        else {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(false)
+        }
       }
       else if (event === 'table-tutorial-toggle-audio') {
         modals.narratorText?.current?.toggleAudio(params)

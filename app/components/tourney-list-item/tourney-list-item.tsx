@@ -75,12 +75,10 @@ const FirstPrizeTicket = (props:any) => {
       {
         prize > 1
           ? <View style={styles.MultipleTicketsContainer}>
-              <CustomText style={styles.FirstPrizeTicketText}>
-                1
-                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
-                <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
-                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
-              </CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>1</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
             </View>
           : <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
       }
@@ -156,19 +154,25 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       date = 'Starts in'
       time = appendTextForSingular(timeDiffInMinutes || 1, 'min', 's')
     }
-  } else if (Number(status) === TOURNEY_LIST_STATUS.LATE_REG && lateRegEndTime) {
-    let lateRegEndTimeText = appendTextForSingular(lateRegEndTime, 'min', 's')
-    if (lateRegEndTime >= 60) {
-      const hrs = Math.floor(lateRegEndTime / 60)
-      lateRegEndTimeText = appendTextForSingular(hrs, 'hr', 's')
-      const mins = Math.floor(lateRegEndTime % 60)
-      if (mins) {
-        lateRegEndTimeText += ` ${appendTextForSingular(mins, 'min', 's')}`
+  } else if (Number(status) === TOURNEY_LIST_STATUS.LATE_REG) {
+    if (lateRegEndTime) {
+      let lateRegEndTimeText = appendTextForSingular(lateRegEndTime, 'min', 's')
+      if (lateRegEndTime >= 60) {
+        const hrs = Math.floor(lateRegEndTime / 60)
+        lateRegEndTimeText = appendTextForSingular(hrs, 'hr', 's')
+        const mins = Math.floor(lateRegEndTime % 60)
+        if (mins) {
+          lateRegEndTimeText += ` ${appendTextForSingular(mins, 'min', 's')}`
+        }
       }
-    }
 
-    date = 'Reg Ends In'
-    time = lateRegEndTimeText
+      date = 'Reg Ends In'
+      time = lateRegEndTimeText
+    } else {
+      date = 'Running Since'
+    }
+  } else if (Number(status) === TOURNEY_LIST_STATUS.STARTED) {
+    date = 'Running Since'
   }
 
   const prize = (isMultiDay || !isPrizeTicket)

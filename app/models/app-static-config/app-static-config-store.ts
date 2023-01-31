@@ -33,6 +33,7 @@ import { biometricsConfig } from './static-biometrics-config'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameConfig } from './cash-game-config'
 import { homeVideoConfig } from './home-video-config'
+import { learnVideoConfig } from './learn-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
@@ -81,6 +82,7 @@ export const AppStaticConfigData = {
   sitAndGoConfig,
   cashGameConfig,
   homeVideoConfig,
+  learnVideoConfig,
   updateUsernameConfig,
   howToPlayPokerTileConfig,
   chatBotConfig,
@@ -170,6 +172,8 @@ const staticConfigActions = (self) => ({
         if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
 
         if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
+
+        if (data.learnVideoConfig) self.learnVideoConfig = data.learnVideoConfig
 
         if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
 
@@ -309,6 +313,7 @@ export const AppStaticConfigModel = types
     sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
+    learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
@@ -433,10 +438,6 @@ export const AppStaticConfigModel = types
     setDrawerStatus: (status: string) => {
       self.drawerStatus = status
     },
-
-    // toggleTableLogsEnabled: () => {
-    //   self.tableLogsEnabled = !self.tableLogsEnabled
-    // },
 
     toggleBlockTimeExtraEnabled: () => {
       self.blockTimeExtraEnabled = !self.blockTimeExtraEnabled

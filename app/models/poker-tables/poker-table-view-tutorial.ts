@@ -49,7 +49,10 @@ const pokerTableInitState = () => ({
   pauseGameplay: false,
   playingTutorial: false,
   tutorialTimer: {},
-  tutorialModalOpened: false
+  currentUserTurnTimer: {},
+  tutorialModalOpened: false,
+  pausedManually: false,
+  resetTable: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -153,13 +156,21 @@ const pokerTableModelHooks = (self) => ({
     } else if (cmd === 'game.show_dealer_animation') {
       self.room.fireAnimationEvent('table-animate-dealer')
     } else if (cmd === 'game.toggle_pause_gameplay_button') {
-      self.room.fireAnimationEvent('table-toggle-pause-gameplay')
+      self.room.fireAnimationEvent('table-toggle-pause-gameplay', params)
     }
   },
 
   resolvingTimeout: (cmd, resolve) => {
-    clearTimeout(self.tutorialTimer[cmd])
-    delete self.tutorialTimer[cmd]
+    if (self?.tutorialTimer) {
+      clearTimeout(self.tutorialTimer[cmd])
+      delete self.tutorialTimer[cmd]
+    }
+    resolve()
+  },
+
+  resolvingCurrentUserTimeout: (cmd, resolve) => {
+    clearTimeout(self.currentUserTurnTimer[cmd])
+    delete self.currentUserTurnTimer[cmd]
     resolve()
   },
 
@@ -183,7 +194,7 @@ const pokerTableModelHooks = (self) => ({
       }
 
       self.handleTutorialEvents(event)
-      self.room.handleExtensionResponse(event)
+      self.room.handleExtensionResponse({ ...event, params: { ...event.params, tutorialLanguage: languagePreferred } })
 
       /** Handling all the delay of events */
       if (delay === Number.MAX_VALUE || self.pauseGameplay) {
@@ -194,8 +205,10 @@ const pokerTableModelHooks = (self) => ({
 
       } else if (event.userActionRequired) {
         await new Promise((resolve) => {
-          setTimeout(resolve, delay)
-          self.room.attachClickEventHandler(resolve)
+          self.currentUserTurnTimer[event.cmd] = new Timer(() => self.resolvingCurrentUserTimeout(event.cmd, resolve), delay)
+          if (!event.waitForTimeToEnd) {
+            self.room.attachClickEventHandler(resolve)
+          }
         })
         self.room.detachClickEventHandler()
       } else if (delay > 0 && !self.rootStore.UserStore.skipTutorial) {
@@ -223,11 +236,12 @@ const pokerTableModelHooks = (self) => ({
         { cmd: 'game.seat', params: { "seatId": 0, "caption": self.raisedValue === 130.00 ? "AllIn" : "Raise", "userChips": 130.00 - self.raisedValue, "betAmout": self.raisedValue, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Call", "isPlaying": true }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.potInfo', params: { "totalPotAmount": 150.00 + self.raisedValue, "potAmountList": [150.00], "potAmountListRit": null, "isRoundEnd": false }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.currentUser} All in \u003d\u003e TotalPot: ${150 + self.raisedValue}` }, delay: { english: 1000, hindi: 1000 }, },
-        { cmd: 'game.toggle_pause_gameplay_button', params: { }, delay: { english: 0, hindi: 0 } },
-        { cmd: 'game.toggle_next_button', params: {}, delay: { english: 100, hindi: 100 }, },
+        { cmd: 'game.toggle_pause_gameplay_button', params: { show: true }, delay: { english: 0, hindi: 0 } },
+        { cmd: 'game.toggle_next_button', params: { show: true }, delay: { english: 100, hindi: 100 } },
+        { cmd: 'game.toggle_next_button', params: { show: true }, delay: { english: 100, hindi: 100 }, },
 
         // first user turn
-        { cmd: 'game.user_turn', params: { "whoseTurn": tutorialUsersData.userName.firstUser, "turnTime": 20, "timerName": "playerHandTimer" }, delay: { english: 0, hindi: 0 }, },
+        { cmd: 'game.user_turn', params: { "whoseTurn": tutorialUsersData.userName.firstUser, "turnTime": { english: 20, hindi: 20 }, "timerName": "playerHandTimer" }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Turn (20 secs)` }, delay: { english: 1000, hindi: 1000 }, },
         { cmd: 'game.show_message', params: { text: { english: 'Rahul <color><yellow>Calls.<color>', hindi: "राहुल <color><yellow>'Call'<color> करता है ।" }, sound: { english: 'H1D19English', hindi: 'H1D19Hindi' } }, delay: { english: 0, hindi: 0 }, screenNo: 18 },
         { cmd: 'game.seat', params: { "seatId": 1, "caption": "Call", "userChips": 130.00 - self.raisedValue, "betAmout": self.raisedValue, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, delay: { english: 0, hindi: 0 }, },
@@ -237,6 +251,7 @@ const pokerTableModelHooks = (self) => ({
         { cmd: 'game.potInfo', params: { "totalPotAmount": 150.00 + (2 * self.raisedValue), "potAmountList": [150.00 + (2 * self.raisedValue)], "potAmountListRit": null, "isRoundEnd": true }, delay: { english: 2500, hindi: 2500 }, },
         { cmd: 'game.show_message', params: { text: { english: "Now the final stage, <color><yellow>'the Showdown'<color> takes place. Both the players have to show their cards.", hindi: "अब खेल का अंतिम चरण, <color><yellow>'शो डाउन' (Showdown)<color> शुरू होता है जिसमें दोनों खिलाड़ियों को अपने पत्ते दिखाने होते हैं।" }, sound: { english: 'H1D20English', hindi: 'H1D20Hindi' } }, delay: { english: 0, hindi: 0 }, screenNo: 19 },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Mucks ` }, delay: { english: 0, hindi: 0 }, },
+
         { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 1, "caption": "Inuse", "userChips": 130.00 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Raise", "isPlaying": true }, { "seatId": 2, "caption": "Calls", "userChips": 130.00 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, { "seatId": 3, "caption": "Fold", "userChips": 190.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Fold", "isPlaying": false }], "isGameStarted": true }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.show_hole_cards', params: { "userCardListMap": { "2": [{ "suit": "HEARTS", "value": "QUEEN" }, { "suit": "DIAMONDS", "value": "TEN" }] } }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.currentUser} Show Cards  [QH, 10D]` }, delay: { english: 8000, hindi: 8000 }, },
@@ -258,6 +273,7 @@ const pokerTableModelHooks = (self) => ({
   playTutorial: async () => {
     try {
       self.setPlayingTutorial(true)
+      self.setTableExiting(false)
       const { events } = self.rootStore.AppStaticConfigStore.tutorialConfig
       await self.handleGamePlayEvents(events)
     } catch (error) {
@@ -271,6 +287,23 @@ const pokerTableModelHooks = (self) => ({
       self.rootStore.UserStore.setTutorialScreenNum(0)
       self.room.fireAnimationEvent('table-close-tutorial', {})
       self.setPlayingTutorial(false)
+    }
+  },
+
+  resetGameplay: async () => {
+    const { resetGamePlay } = self.rootStore.AppStaticConfigStore.tutorialConfig
+    const { tutorialInHindi } = self.rootStore.AppStateStore
+    const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
+    for (const event of resetGamePlay) {
+      const delay = event.delay?.[languagePreferred] || 0
+
+      self.handleTutorialEvents(event)
+      self.room.handleExtensionResponse({ ...event, params: { ...event.params, tutorialLanguage: languagePreferred } })
+      if (delay > 0) {
+        await new Promise((resolve) => {
+          setTimeout(resolve, delay)
+        })
+      }
     }
   },
 
@@ -421,6 +454,10 @@ const pokerTableSetActions = (self) => ({
     if (value) self.raisedAmount = value
   },
 
+  setResetTable(value: boolean) {
+    self.resetTable = value
+  },
+
   setShowNextButton(value: boolean) {
     self.showNextButton = value
   },
@@ -439,13 +476,16 @@ const pokerTableSetActions = (self) => ({
 
   setTutorialModalOpened(value: boolean) {
     self.tutorialModalOpened = value
-  }
+  },
 
+  setPausedManually(value: boolean) {
+    self.pausedManually = value
+  }
 })
 
 const pokerTableViews = (self) => ({
   get tableIndex() {
-    return self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAlive() {
@@ -470,6 +510,10 @@ const pokerTableViews = (self) => ({
 
   get raisedValue() {
     return self.raisedAmount
+  },
+
+  get resettingTable() {
+    return self.resetTable
   },
 
   get isActive() {

@@ -8,7 +8,7 @@ export const loaderConfig = {
     'You can make notes of your opponent’s tendencies by clicking on their avatar',
     'Baazi Fair Play policies are designed to ensure a safe and fair gaming experience',
     'At Least 1 out of every 4 players on PokerBaazi have referred their friends in!',
-    'You can instantly withdraw up to Rs 30,000 of your winnings to your bank accounts daily!',
+    'You can instantly withdraw up to ₹ 30,000 of your winnings to your bank accounts daily!',
     'Improve your gameplay by participating in PokerBaazi Free tournaments worth 25 LAC+ every month',
     'PokerBaazi software is Made in India!',
     'Our Random Number Generator is certified by Itech Labs',

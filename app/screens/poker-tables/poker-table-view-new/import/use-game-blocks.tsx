@@ -18,7 +18,6 @@ import {
   BlockDetails,
   BlockRit,
   BlockStatuses,
-  BlockPlayerHandStrength,
   BlockOpenCardsTutorial,
 } from '../blocks'
 import { useStores } from '@models'
@@ -77,19 +76,18 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    // Logger.error('onPlayerImagePress seatId: ', seatId, gameState.userSeats)
-    const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
-    // Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameState.userSeats)
-    Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
-    if (!seatInfo) {
-      if (!table.userSeated && !gameState.isTourney) {
-        Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
-        // modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
-        modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
+    if (!table.isTableClosed) {
+      const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
+      Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
+      if (!seatInfo) {
+        if (!table.userSeated && !gameState.isTourney) {
+          Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
+          modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
+        }
+      } else {
+        Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
+        sharedComponents?.playerDetails?.current.show(seatId, gameState)
       }
-    } else {
-      Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
-      sharedComponents?.playerDetails?.current.show(seatId, gameState)
     }
   }, [table])
 
@@ -134,7 +132,6 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     return (
       <Animated.View ref={blocksRef} style={[styles.Container, containerStyle]} onLayout={onBlocksLayout}>
         {config.ENABLED_BLOCKS.timeExtra && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
-        {config.ENABLED_BLOCKS.handStrength && <BlockPlayerHandStrength ref={blocks.handStrength} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.openCards && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
