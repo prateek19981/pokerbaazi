@@ -164,7 +164,7 @@ export const AppConfigModel = types
     cashSmashBanners: types.maybe(types.frozen()),
     licBanners: types.maybe(types.frozen()),
     tinyCarouselNew: types.maybe(types.frozen()),
-    homeBanners: types.maybe(types.frozen()),
+    homeBanners: types.optional(types.frozen(), {}),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
     appAllGames: types.maybe(types.frozen()),

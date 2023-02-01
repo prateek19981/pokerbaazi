@@ -21,7 +21,7 @@ const normalizeCard = (card = '') => card && card.includes('10') ? card.replace(
 let gcLastRunTime = Date.now()
 let gcISRun = false
 
-const garberCollection = () => {
+const garbageCollection = () => {
   const timePassed = Date.now() - gcLastRunTime
   if (timePassed <= 1000 || gcISRun) return
   gcISRun = true
@@ -335,26 +335,26 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
       const shouldAnimate = table.isActive && store.AppStateStore.tableAnimations
 
-      // const syncTable = false
-      // const prvHandId = gameState?.gameHandId
+      let syncTable = false
+      const prvHandId = gameState?.gameHandId
 
       // const time = params.timestamp ? Date.now() - params.timestamp : null
       // QUEUED EVENTS FROM THE MODEL:
 
       // Below check is to always sync the game state on basis of handIds from BE, probably remove this once all related bugs gets fixed.
-      // if (params?.gameHandId) {
-      //   if (gameState?.gameHandId) {
-      //     if (gameState.gameHandId !== params.gameHandId) {
-      //       if (gameState?.lastGameResetHandId !== gameState.gameHandId) { // Checking if last table-reset is called or not
-      //         console.log(`===== REINITIALIZING, syncTable = true: ${event}`)
-      //         syncTable = true
-      //       }
-      //       gameState.setState(table.roomId, { gameHandId: params.gameHandId })
-      //     }
-      //   } else {
-      //     gameState.setState(table.roomId, { gameHandId: params.gameHandId })
-      //   }
-      // }
+      if (params?.gameHandId) {
+        if (gameState?.gameHandId) {
+          if (gameState.gameHandId !== params.gameHandId) {
+            if (gameState?.lastGameResetHandId !== gameState.gameHandId) { // Checking if last table-reset is called or not
+              Logger.log(`===== REINITIALIZING, syncTable = true: ${event} previous hand - ${gameState.gameHandId}, new hand - ${params.gameHandId}`)
+              syncTable = true
+            }
+            gameState.setState(table.roomId, { gameHandId: params.gameHandId })
+          }
+        } else {
+          gameState.setState(table.roomId, { gameHandId: params.gameHandId })
+        }
+      }
 
       Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
@@ -620,12 +620,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
         table.getPlayerStats(gameState?.isTourney, params.userSeats.map(user => user.userId))
 
-      } else if (['table-reset', 'table-connect', 'table-closed'].includes(event)) {
+      } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
 
         let shouldAnimateOnReset = shouldAnimate
         flipCardResp = []
 
-        if (event === 'table-connect') {
+        if (event === 'table-connect' || syncTable) {
           shouldAnimateOnReset = false
           modals.dealAction?.current?.hide()
           modals.deal?.current?.hide()
@@ -660,7 +660,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           }) || [])
         ])?.catch(onCatch)
 
-        garberCollection()
+        garbageCollection()
 
         // blocks.player?.current?.clean(false, false, true)
         // !gameState?.isZoomGame && blocks.timing?.current?.getByIndex().hideExtraTimer()
@@ -669,8 +669,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
 
-        // if (prvHandId) gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
-        // if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
+        if (prvHandId) gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
+        if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {
           // blocks.player?.current?.init(null, [], [], true)

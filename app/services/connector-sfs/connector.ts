@@ -1015,7 +1015,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onUserExitRoom(evtParams: any) {
-    Logger.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
+    Logger.log('User ' + evtParams.user?.name + ' just left Room ' + evtParams.room.name)
     this.removeSfsEventListener(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
   }
 
