@@ -2,13 +2,14 @@ import React from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { Device, images } from '@utils'
+import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { CustomImage, CustomImageBackground } from '../custom-native-components'
 import { CardView } from '../card-view'
 import { CustomLottieView } from '../custom-lottie-view'
 
 import { styles } from './how-to-play-tile-view.styles'
+import { useStores } from '@models'
 
 interface HowToPlayTileProps {
   containerStyle?: any
@@ -27,8 +28,12 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
     source = 'HOME_TILE',
     lastButtonTitle = 'HEAD OVER TO THE PRACTICE TABLES',
   } = props
+  const store = useStores()
   const height = width * (80 / 322)
   const onContainerPress = () => {
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_BANNER_CLICKED_IT, store.AuthStore, {
+      banner_name: 'how to play'
+    })
     if (onPress) {
       onPress()
     } else {

@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -126,7 +126,7 @@ export const AppStateModel = types
     toggleAppLanguage: () => {
       const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
       self.appLanguage = (newAppLanguage)
-      trackCustomEventFirebase(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
+      trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
         {
           appLanguage: newAppLanguage,
           screenName: self.rootStore?.NavigationState.currentRouteName

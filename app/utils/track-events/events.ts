@@ -210,6 +210,15 @@ export const TRACK_EVENTS = {
   POKERSCHOOL_MSITE_VIDEO_CLICKED: 'pokerschool_msite_video_clicked',
   POKERSCHOOL_MSITE_VIDEO_PLAYED: 'pokerschool_msite_video_played',
 
+  // New Home screen events
+  CHAT_WITH_US_SUPPORT_BUTTON_CLICKED: 'chat_with_us_support_button_clicked',
+  POKERSCHOOL_VIDEO_LANGUAGE_CHANGED: 'pokerschool_video_language_changed',
+  FAQ_CLICKED: 'faq_clicked',
+  GAME_QUESTIONMARK_CLICKED: 'game_questionmark_clicked',
+  HOW_TO_PLAY_BANNER_CLICKED_IT: 'how_to_play_banner_clicked_it',
+  DEPOSIT_CODE_BANNER_CLICKED: 'deposit_code_banner_clicked',
+  UPDATE_YOUR_KYC_BANNER_CLICKED: 'update_your_kyc_banner_clicked',
+
   // Interactive Tutorial events
   HOW_TO_PLAY_STARTED_IT: 'how_to_play_started_it',
   HOW_TO_PLAY__SKIPPED_STARTED: 'how_to_play_skipped_started_it',

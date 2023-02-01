@@ -2,7 +2,7 @@ import React, { FunctionComponent, memo, useRef } from 'react'
 import { View } from 'react-native'
 
 import { useTheme } from '@theme'
-import { Device } from '@utils'
+import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 
@@ -55,6 +55,9 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
 
   const onTitlePress = useRef(() => {
     if (showHelper) {
+      trackEventCleverTap(TRACK_EVENTS.GAME_QUESTIONMARK_CLICKED, store.Authstore, {
+        gameType: section.sectionRedirection?.helperHeader
+      })
       store.ToasterStore.showDialog({
         status: DIALOG_STATE.NONE,
         header: section.sectionRedirection?.helperHeader || "",

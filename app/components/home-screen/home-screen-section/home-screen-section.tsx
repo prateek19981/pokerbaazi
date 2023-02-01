@@ -7,7 +7,7 @@ import { HomeScreenSectionHeader } from '../home-screen-section-header/home-scre
 import { HowToPlayTile } from '../../how-to-play-tile-view'
 import { LeaderboardDailyWinnings } from '../../leaderboard-daily-winnings'
 import { UpdateUsernameTileView } from '../../update-username-tile-view'
-import { Device } from '@utils'
+import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { PersonalisedTargetsHomeScreenTile } from '../../../components/personalised-targets-home-screen-tile'
 import { HomeFAQ } from '../home-faq/home-faq'
 import { useNavigation } from '@react-navigation/native'
@@ -203,7 +203,12 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 section={section}
                 screenMargin={screenMargin}
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
-                navigateTo={onFtdPress}
+                navigateTo={() => {
+                  trackEventCleverTap(TRACK_EVENTS.DEPOSIT_CODE_BANNER_CLICKED, store.AuthStore, {
+                    banner_name: section.key
+                  })
+                  onFtdPress()
+                }}
                 appLanguage={appLanguage}
                 homeBanners={homeBanners}
               />
@@ -229,7 +234,12 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 section={section}
                 screenMargin={screenMargin}
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
-                navigateTo={onFtdPress}
+                navigateTo={() => {
+                  trackEventCleverTap(TRACK_EVENTS.UPDATE_YOUR_KYC_BANNER_CLICKED, store.AuthStore, {
+                    banner_name: section.key
+                  })
+                  onFtdPress()
+                }}
                 appLanguage={appLanguage}
                 homeBanners={homeBanners}
               />

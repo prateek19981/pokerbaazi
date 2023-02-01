@@ -6,7 +6,7 @@ import { palette, useTheme } from '@theme'
 import { makeStyles } from './home-faq.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 
 interface HomeFAQProps {
@@ -26,6 +26,7 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
   const [activeSections, setActiveSections] = useState([])
 
   const openChatBot = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_SUPPORT_BUTTON_CLICKED, store.AuthStore)
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
   }).current
 
@@ -50,6 +51,9 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
   }).current
 
   const _updateSections = (activeSections) => {
+    trackEventCleverTap(TRACK_EVENTS.FAQ_CLICKED, store.AuthStore, {
+      question_number: activeSections?.title
+    })
     setActiveSections(activeSections)
   }
 
