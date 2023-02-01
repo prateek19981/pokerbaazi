@@ -28,7 +28,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, Sign3, startNetworkLogging } from '@services'
+import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
@@ -252,7 +252,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           } else {
             // Initial checks complete
             Shield.initShieldModule()
-            Sign3.init()
             await startApp()
           }
         }

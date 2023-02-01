@@ -13,7 +13,6 @@ import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPack
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification;
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage;
 import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
-import com.baazigames.pokerbaazi.nativemodules.sign3.Sign3Package;
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
 import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage;
 import com.baazigames.pokerbaazi.newarchitecture.MainApplicationReactNativeHost;
@@ -67,7 +66,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
         packages.add(new UtilsPackage());
         packages.add(new CTNotificationPackage());
         packages.add(new ShieldPackage());
-        packages.add(new Sign3Package());
         packages.add(new TruecallerAuthPackage());
         packages.add(new HaptikChatBotPackage());
         packages.add(new AppUtilPackage());
