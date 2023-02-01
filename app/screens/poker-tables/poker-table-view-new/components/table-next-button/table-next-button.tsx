@@ -9,11 +9,10 @@ import { useStores } from '@models'
 
 interface TableNextButtonProps {
   table: any
-  modals: any
 }
 
 export const TableNextButton = observer((props: TableNextButtonProps) => {
-  const { table, modals } = props
+  const { table } = props
   const store = useStores()
 
   const handlePress = () => {
@@ -44,10 +43,6 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
 
   const handlePressOut = () => {
     table.c.fireAnimationEvent('table-hide-tooltip')
-  }
-
-  if (!table.isTutorial) {
-    return null
   }
 
   return store.PokerTables?.activeTable?.showNextButton ? (

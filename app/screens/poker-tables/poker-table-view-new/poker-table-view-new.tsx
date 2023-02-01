@@ -394,11 +394,15 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} roomId={roomId} table={table} />
-      <TableCloseButton modals={modals} table={table} />
-      <TableNextButton modals={modals} table={table} />
-      <TableSoundButton modals={modals} table={table} />
-      <TablePauseButton modals={modals} table={table} />
-      <TableRestartButton modals={modals} table={table} blocks={blocks} />
+      {table.isTutorial ? (
+          <>
+            <TableCloseButton modals={modals} />
+            <TableNextButton table={table} />
+            <TableSoundButton table={table} />
+            <TablePauseButton table={table} />
+            <TableRestartButton modals={modals} table={table} blocks={blocks} />
+          </>
+      ) : null}
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 

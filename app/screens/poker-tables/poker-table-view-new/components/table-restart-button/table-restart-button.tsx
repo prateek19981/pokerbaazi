@@ -121,9 +121,6 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
     })
   }
 
-  if (!table.isTutorial) {
-    return null
-  }
   return (
     <>
       <PokerModalCommon ref={commonModalRef} />

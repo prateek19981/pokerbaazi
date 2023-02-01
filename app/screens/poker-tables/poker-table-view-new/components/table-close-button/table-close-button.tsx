@@ -5,16 +5,14 @@ import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { styles } from './table-close-button.styles'
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { useStores } from '@models'
 
 interface TableCloseButtonProps {
-  table: PokerTableView
   modals: any
 }
 
 export const TableCloseButton = observer((props: TableCloseButtonProps) => {
-  const { table, modals } = props
+  const { modals } = props
   const store = useStores()
 
   const handlePress = useCallback(() => {
@@ -25,10 +23,6 @@ export const TableCloseButton = observer((props: TableCloseButtonProps) => {
     })
     modals.closeTutorial?.current.show()
   }, [])
-
-  if (!table.isTutorial) {
-    return null
-  }
 
   return (
     <CustomTouchableOpacity style={styles.TableCloseButton} onPress={handlePress}>

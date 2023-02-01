@@ -9,8 +9,6 @@ import { useStores } from '@models'
 
 interface TableSoundButtonProps {
   table: any
-  modals: any
-  gameState: any
 }
 
 export const TableSoundButton = observer((props: TableSoundButtonProps) => {
@@ -36,9 +34,6 @@ export const TableSoundButton = observer((props: TableSoundButtonProps) => {
     table.c.fireAnimationEvent('table-hide-tooltip')
   }
 
-  if (!table.isTutorial) {
-    return null
-  }
   return (
     <CustomTouchableOpacity
       style={styles.TableSoundButton}
