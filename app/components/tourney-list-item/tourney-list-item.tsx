@@ -231,7 +231,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
             ]}
           >
-            <CustomText style={styles.TournamentDateText}>
+            <CustomText style={styles.TournamentDateText} numberOfLines={1}>
               {date}<CustomText style={styles.TournamentTimeText}> {time}</CustomText>
             </CustomText>
             <View style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
