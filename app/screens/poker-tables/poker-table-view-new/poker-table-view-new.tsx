@@ -39,19 +39,18 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const { roomId, sharedComponents } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-  const gameState = table.c.gameState
 
   const prevRoomId = useRef<number>(null)
 
   const points = useGamePoints(table.id, table.numberOfSeats || 6, table.numberOfCards || 2, PERIMETER_POINTS_COUNT)
   const modals = useGameModals(table, sharedComponents)
-  const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
-  const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
+  const blocks = useGameBlocks(table, points, modals, sharedComponents)
+  const events = useGameEvents(table, points, blocks, modals, sharedComponents)
   // const tests = useGameTests(points, blocks, modals, table)
   const appStateRef = useRef(AppState.currentState)
 
   const trackTableOpened = useCallback(() => {
-
+    const { gameState } = table.c
     let eventName
     if (Device.isFree) {
       eventName = gameState.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
@@ -69,7 +68,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     if (type === 'data') {
 
       // table.updateModel(event, params)
-      gameState.updateGameState(event, params)
+      table.c.gameState.updateGameState(event, params)
 
     } else if (type === 'animation') {
 
@@ -118,7 +117,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         // !table.isActive &&
         // !store.PokerTables.isJoinSimilarInProgress
         table.isReady &&
-        !gameState.isTableActive &&
+        !table.c.gameState.isTableActive &&
         !store.PokerTables.isJoinSimilarInProgress
       ) {
         table.eventQueueManager.executeEventQueue(true)
@@ -147,7 +146,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   useFocusEffect(useCallback(() => {
     requestAnimationFrame(() => {
-      gameState.isTableActive = true
+      table.c.gameState.isTableActive = true
       store.PokerTables.setActiveTable(table)
 
       if (table.isReady) {
@@ -306,7 +305,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       ((_) => {
         if (
           table.isReady &&
-          gameState.isTableActive &&
+          table.c.gameState.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
           // console.log('===== YZ: Execute Event Queue')
@@ -351,7 +350,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       if (table.willDestroy) {
 
         // Resetting gameState from custom gameState management
-        // gameState.resetGameState(table.roomId)
+        // table.c.gameState.resetGameState(table.roomId)
 
         // Destroy table data on JS/UI threads
         points.destroy(table.roomId)
@@ -370,6 +369,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   }, [])
 
   const onTableLongPress = useRef(() => {
+    const { gameState } = table.c
     const themeConfig = {
       themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState.isAllInFold && !gameState.isZoomGame,
       cardEnabled: true,
@@ -388,15 +388,15 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         style={StyleSheet.absoluteFill}
       />
 
-      <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableFTDBonusButton gameState={gameState} table={table} />
-      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} roomId={roomId} table={table} />
-      <TableCloseButton modals={modals} table={table} gameState={gameState}/>
-      <TableNextButton modals={modals} table={table} gameState={gameState}/>
-      <TableSoundButton modals={modals} table={table} gameState={gameState}/>
-      <TablePauseButton modals={modals} table={table} gameState={gameState}/>
-      <TableRestartButton modals={modals} table={table} gameState={gameState}/>
+      <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
+      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
+      <TableFTDBonusButton table={table} />
+      <TableCoinsPopupButton sharedComponents={sharedComponents} roomId={roomId} table={table} />
+      <TableCloseButton modals={modals} table={table} />
+      <TableNextButton modals={modals} table={table} />
+      <TableSoundButton modals={modals} table={table} />
+      <TablePauseButton modals={modals} table={table} />
+      <TableRestartButton modals={modals} table={table} />
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
@@ -409,8 +409,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         {blocks.renderBlocks()}
 
-        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
-        <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
+        <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
+        <TableChatButton sharedComponents={sharedComponents} table={table}/>
 
         {/* {Device.isDebug ? tests.renderButtons() : null} */}
 

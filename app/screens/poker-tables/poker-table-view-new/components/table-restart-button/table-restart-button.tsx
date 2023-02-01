@@ -13,7 +13,6 @@ import { PokerModalCommon } from '../../../../../screens/poker-tables/poker-moda
 interface TableRestartButtonProps {
   table: any
   modals: any
-  gameState: any
 }
 
 export const TableRestartButton = observer((props: TableRestartButtonProps) => {

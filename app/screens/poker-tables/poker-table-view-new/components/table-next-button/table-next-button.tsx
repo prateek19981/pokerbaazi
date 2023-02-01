@@ -10,7 +10,6 @@ import { useStores } from '@models'
 interface TableNextButtonProps {
   table: any
   modals: any
-  gameState: any
 }
 
 export const TableNextButton = observer((props: TableNextButtonProps) => {

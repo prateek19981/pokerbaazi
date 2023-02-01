@@ -11,7 +11,6 @@ import { useStores } from '@models'
 interface TableCloseButtonProps {
   table: PokerTableView
   modals: any
-  gameState: any
 }
 
 export const TableCloseButton = observer((props: TableCloseButtonProps) => {
