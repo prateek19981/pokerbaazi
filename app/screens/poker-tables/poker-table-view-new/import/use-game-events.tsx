@@ -62,6 +62,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
     // console.log(`===== SHIFT-SEATS: seatId=${seatId}`)
 
+    if (seatId === null || seatId === undefined || seatId < 0) {
+      return
+    }
+
     try {
 
       if (animate) table.setShiftSeats(1)
@@ -366,11 +370,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
         if (params.isZoomGame && params.isDummyTable) {
-          const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
-
           // console.log('===== table-init+zoom / SHIFT-SEATS ')
           // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-          shiftSeats(false, shiftSeatId)
+          shiftSeats(false, params.userSeatId)
 
           // Formatting users balances
           const seats = params.userSeats.map(user => {
@@ -417,10 +419,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         }
 
         // Set player seat rotation.
-        const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
         // console.log('===== table-init+cash / SHIFT-SEATS: ')
         // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-        shiftSeats(false, shiftSeatId)
+        shiftSeats(false, params.userSeatId)
 
         // Formatting users balances
         const seats = params.userSeats.map(user => {
@@ -854,10 +855,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
           })
         )?.catch(onCatch)
       } else if (event === 'table-player-init-clear') {
-        const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
         // console.log('===== table-player-init-clear / SHIFT-SEATS: ')
         // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-        shiftSeats(true, shiftSeatId)
+        shiftSeats(true, params.userSeatId)
 
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
@@ -935,10 +935,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
         if (params.previousUserSeatId !== null) {
-          const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
           // console.log('===== table-zoom-players-show / SHIFT-SEATS: ')
           // if (shiftSeatId > 0 && shiftSeatId !== gameState.userSeatId)
-          shiftSeats(false, shiftSeatId)
+          shiftSeats(false, params.userSeatId)
 
           // blocks.player?.current?.hide(null, params.previousUserSeatId)
           // blocks.player?.current?.show(null, currentUserData, gameState.userNotes)
@@ -1213,10 +1212,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
         blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights).catch(onCatch)
 
       } else if (event === 'table-shift-seats') {
-        const shiftSeatId = params.userSeatId >= 0 ? params.userSeatId : 0
         // console.log('===== table-shift-seats / SHIFT-SEATS: ', shiftSeatId, gameState.userSeatId)
         // if (shiftSeatId >= 0 && shiftSeatId !== gameState.userSeatId)
-        shiftSeats(shouldAnimate, shiftSeatId)
+        shiftSeats(shouldAnimate, params.userSeatId)
       } else if (event === 'table-rit-show') {
         blocks.rit?.current?.show(shouldAnimate)?.catch(onCatch)
       } else if (event === 'table-rit-hide') {
