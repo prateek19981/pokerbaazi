@@ -76,7 +76,6 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
     animateTiming(begButtonContainerOpacity, 0, { duration: 100 })
     await animateTiming(proButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(true)
-    store.AuthStore.setProUser(true)
     navigateTo()
   }
 
@@ -89,7 +88,6 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
     await animateTiming(begButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(false)
-    store.AuthStore.setProUser(true)
     navigateTo()
   }
 

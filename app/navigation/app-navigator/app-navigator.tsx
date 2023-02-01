@@ -313,7 +313,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-        {!store.AuthStore.proUser ? (
+        {store.AuthStore.tutorialShown ? (
           <>
             <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={styles.fadeScreenConfig} />
@@ -321,14 +321,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         ) : null}
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyTabsNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
-
-        {/* Added this here only for testing purposes, will be removed after whole testing is done */}
-        {store.AuthStore.proUser ? (
-          <>
-            <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={styles.fadeScreenConfig} />
-          </>
-        ) : null}
 
         <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>

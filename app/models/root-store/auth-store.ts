@@ -30,6 +30,9 @@ import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),
   userNickname: types.optional(types.string, ''),
+
+  /** tutorialShown is added - To show Welcome screen to new user specific to tutorial */
+  tutorialShown: false
 }
 
 const authInstance = () => ({
@@ -47,8 +50,7 @@ const authInstance = () => ({
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
-  autoOpenTrueCallerModal: true,
-  proUser: true
+  autoOpenTrueCallerModal: true
 })
 
 const authViews = (self) => ({
@@ -628,8 +630,8 @@ const authUserDataActions = (self) => ({
     self.userPromoBalance = promoBalance
   },
 
-  setProUser: (proUser: boolean) => {
-    self.proUser = proUser
+  setTutorialShown: (tutorialShown: boolean) => {
+    self.tutorialShown = tutorialShown
   },
 
   saveUsername: (username: string) => {
@@ -907,7 +909,7 @@ const authSignUpInOTP = (self) => ({
         Sentry.addBreadcrumb(`Signup using OTP success`)
         self.rootStore.AppStateStore.setShowHowToPlayPokerModal(true)
         self.rootStore.AppStateStore.setAppSessionCount(0)
-        self.rootStore.AuthStore.setProUser(false)
+        self.rootStore.AuthStore.setTutorialShown(true)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error

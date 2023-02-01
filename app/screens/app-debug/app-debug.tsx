@@ -58,6 +58,10 @@ export const AppDebug = observer(() => {
     store?.AppStaticConfigStore?.fetchAppStaticConfig('')
   }).current
 
+  const onPressWelcomeScreenShow = () => {
+    store.AuthStore.setTutorialShown(!store.AuthStore.tutorialShown)
+  }
+
   const toggleUAT = () => {
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
@@ -240,7 +244,14 @@ export const AppDebug = observer(() => {
       title: 'Force Biometrics On Login',
       onPress: store.AppStaticConfigStore.toggleForceBiometrics,
       value: biometricsConfig.force
-    }
+    },
+    {
+      key: 'show-interactive-tutorial',
+      type: 'toggle',
+      title: 'Tutorial Welcome Screen',
+      onPress: onPressWelcomeScreenShow,
+      value: store.AuthStore.tutorialShown
+    },
   ]
 
   const navigationItems = [

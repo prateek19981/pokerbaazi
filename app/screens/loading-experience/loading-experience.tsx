@@ -50,6 +50,7 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   useEffect(() => {
     (async () => {
       animateTiming(progress, 1, { duration: 5000 }).then(() => {
+        store.AuthStore.setTutorialShown(false)
         navigation.navigate('LobbyNavigator')
         if (!isProPlayer) {
           store.AppStateStore.setStartTutorialVisible(true)

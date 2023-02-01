@@ -36,7 +36,7 @@ export const useRegisterHook = () => {
       const isLoginSuccess = await store.AuthStore.login()
       if (isLoginSuccess) {
         setSuccessful(true)
-        store.AuthStore.setProUser(false)
+        store.AuthStore.setTutorialShown(true)
         addRegisterEvent(SignInMethods.SignUpNormal, creds.extras['sign_up_code'], screenId)
       }
     } else if (apiStatus && typeof apiStatus === 'object' && !('errCode' in apiStatus)) {
