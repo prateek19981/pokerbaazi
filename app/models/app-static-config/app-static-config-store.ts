@@ -124,11 +124,11 @@ const staticConfigActions = (self) => ({
 
       if (data) {
         const { chatConfig, cashierConfig, socialLinkConfig } = data
-        self.chatPhrases = chatConfig?.chatPhrases
-        self.voiceMaxDuration = chatConfig?.voiceMaxDuration
-        self.bannedState = cashierConfig?.bannedStates
-        self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
-        self.socialMedia = socialLinkConfig
+        if (chatConfig?.chatPhrases) self.chatPhrases = chatConfig?.chatPhrases
+        if (chatConfig?.voiceMaxDuration) self.voiceMaxDuration = chatConfig?.voiceMaxDuration
+        if (cashierConfig?.bannedStates) self.bannedState = cashierConfig?.bannedStates
+        if (cashierConfig?.suggestedAddCashAmounts) self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
+        if (socialLinkConfig) self.socialMedia = socialLinkConfig
 
         self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
         self.sessionConfig = data.sessionConfig || AppStaticConfigData.sessionConfig

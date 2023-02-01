@@ -63,62 +63,75 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
     }
   }).current
 
+  const SubTitle = () => (
+    !(section.subTitle === '')
+      ? <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>
+      : null
+  )
+
+  const MainTitle = () => (
+    !(section.mainTitle === '')
+      ? <CustomPressable useRn={true} onPress={onTitlePress} animationType={AnimationType.OPACITY} style={styles.SectionMainTitleContainer}>
+          <CustomText style={headerMainTitleStyle}>{section.mainTitle}</CustomText>
+          { showHelper
+            ? <Icon
+              name={"header-question"}
+              color={isDark ? colors.inverseBlackWhiteColor : colors.palette.grey88}
+              size={26}
+              style={styles.IconQuestion}
+            />
+            : null
+          }
+        </CustomPressable>
+      : null
+  )
+
+  const Redirection = () => (
+    section.sectionRedirection?.redirectionAvailable ? (
+        <CustomPressable
+          useRn={true}
+          animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+          onPress={onItemPress}
+        >
+          <View
+            style={[
+              styles.SectionHeaderRedirectionContainer,
+              section.sectionRedirection.redirectionContainerStyle
+                ? section.sectionRedirection.redirectionContainerStyle
+                : customRedirectionContainerStyle,
+            ]}
+          >
+            {!(section.sectionRedirection?.redirectionText === '') && (
+              <CustomText
+                style={[
+                  styles.SectionRedirectionText,
+                  section.sectionRedirection.redirectionTextStyle
+                    ? section.sectionRedirection.redirectionTextStyle
+                    : customRedirectionTextStyle,
+                ]}
+              >
+                {section.sectionRedirection?.redirectionText}
+              </CustomText>
+            )}
+            <SectionRedirection
+              fill={customRedirectionIconStyle?.fill || '#000'}
+              width={customRedirectionIconStyle?.width || 20}
+            />
+          </View>
+        </CustomPressable>
+    ) : section.key === 'LEARN_VIDEOS'
+      ? <LangToggle />
+      : null
+  )
+
   return (
     <>
       <View style={styles.SectionHeader}>
         <View style={styles.SectionHeaderTextContainer}>
-          {!(section.mainTitle === '')
-            ? <CustomPressable useRn={true} onPress={onTitlePress} animationType={AnimationType.OPACITY} style={styles.SectionMainTitleContainer}>
-                <CustomText style={headerMainTitleStyle}>{section.mainTitle}</CustomText>
-                { showHelper
-                  ? <Icon
-                      name={"header-question"}
-                      color={isDark ? colors.inverseBlackWhiteColor : colors.palette.grey88}
-                      size={26}
-                      style={styles.IconQuestion}
-                    />
-                  : null
-                }
-              </CustomPressable>
-            : null
-          }
-          {!(section.subTitle === '') && <CustomText style={headerSubTitleStyle}>{section.subTitle}</CustomText>}
+          <MainTitle />
+          <Redirection />
         </View>
-        {section.sectionRedirection?.redirectionAvailable ? (
-          <CustomPressable
-            useRn={true}
-            animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-            onPress={onItemPress}
-          >
-            <View
-              style={[
-                styles.SectionHeaderRedirectionContainer,
-                section.sectionRedirection.redirectionContainerStyle
-                  ? section.sectionRedirection.redirectionContainerStyle
-                  : customRedirectionContainerStyle,
-              ]}
-            >
-              {!(section.sectionRedirection?.redirectionText === '') && (
-                <CustomText
-                  style={[
-                    styles.SectionRedirectionText,
-                    section.sectionRedirection.redirectionTextStyle
-                      ? section.sectionRedirection.redirectionTextStyle
-                      : customRedirectionTextStyle,
-                  ]}
-                >
-                  {section.sectionRedirection?.redirectionText}
-                </CustomText>
-              )}
-              <SectionRedirection
-                fill={customRedirectionIconStyle?.fill || '#000'}
-                width={customRedirectionIconStyle?.width || 20}
-              />
-            </View>
-          </CustomPressable>
-        ) : section.key === 'LEARN_VIDEOS' ? (
-          <LangToggle />
-        ) : null}
+        <SubTitle />
       </View>
     </>
   )
