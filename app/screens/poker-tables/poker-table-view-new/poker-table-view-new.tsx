@@ -50,25 +50,26 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const appStateRef = useRef(AppState.currentState)
 
   const trackTableOpened = useCallback(() => {
-    const { gameState } = table.c
+    const gameState = table?.c?.gameState
     let eventName
     if (Device.isFree) {
-      eventName = gameState.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
+      eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
     } else {
-      eventName = gameState.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
+      eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
     }
     trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-    !Device.isFree && !gameState.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
+    !Device.isFree && !gameState?.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
 
   }, [])
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {
 
+    const gameState = table?.c?.gameState
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
 
       // table.updateModel(event, params)
-      table.c.gameState.updateGameState(event, params)
+      gameState?.updateGameState(event, params)
 
     } else if (type === 'animation') {
 
@@ -117,7 +118,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         // !table.isActive &&
         // !store.PokerTables.isJoinSimilarInProgress
         table.isReady &&
-        !table.c.gameState.isTableActive &&
+        !table.c?.gameState?.isTableActive &&
         !store.PokerTables.isJoinSimilarInProgress
       ) {
         table.eventQueueManager.executeEventQueue(true)
@@ -146,7 +147,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   useFocusEffect(useCallback(() => {
     requestAnimationFrame(() => {
-      table.c.gameState.isTableActive = true
+      table.c?.gameState?.setState({ isTableActive: true })
       store.PokerTables.setActiveTable(table)
 
       if (table.isReady) {
@@ -305,7 +306,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       ((_) => {
         if (
           table.isReady &&
-          table.c.gameState.isTableActive &&
+          table.c?.gameState?.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
           // console.log('===== YZ: Execute Event Queue')
@@ -350,7 +351,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       if (table.willDestroy) {
 
         // Resetting gameState from custom gameState management
-        // table.c.gameState.resetGameState(table.roomId)
+        // table.c?.gameState?.resetGameState(table.roomId)
 
         // Destroy table data on JS/UI threads
         points.destroy(table.roomId)
@@ -369,9 +370,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   }, [])
 
   const onTableLongPress = useRef(() => {
-    const { gameState } = table.c
+    const gameState = table?.c?.gameState
+
     const themeConfig = {
-      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState.isAllInFold && !gameState.isZoomGame,
+      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame,
       cardEnabled: true,
       cardBackEnabled: true,
     }

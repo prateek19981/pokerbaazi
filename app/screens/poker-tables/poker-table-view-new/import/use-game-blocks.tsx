@@ -77,22 +77,25 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
 
   const onPlayerImagePress = useCallback(seatId => {
     if (!table.isTableClosed) {
-      const seatInfo = table.c.gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
-      Logger.info({ seatId, userSeats: table.c.gameState?.userSeats, seatInfo })
+      const gameState = table?.c?.gameState
+
+      const seatInfo = gameState?.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
+      Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
       if (!seatInfo) {
-        if (!table.userSeated && !table.c.gameState.isTourney) {
+        if (!table.userSeated && !gameState?.isTourney) {
           Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
-          modals?.buyIn?.current && modals.buyIn.current.show(table.c.gameState, seatId, false, table.tableIndex)
+          modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
         }
       } else {
         Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
-        sharedComponents?.playerDetails?.current.show(seatId, table.c.gameState)
+        sharedComponents?.playerDetails?.current.show(seatId, gameState)
       }
     }
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
-    if (table.userSeated && table.c.gameState.userSeatId === seatId) {
+    const gameState = table?.c?.gameState
+    if (table.userSeated && gameState?.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
       return true
     } else {
@@ -129,11 +132,13 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   }))
 
   const cachedBlocks = useMemo(() => {
+    const gameState = table?.c?.gameState
+
     return (
       <Animated.View ref={blocksRef} style={[styles.Container, containerStyle]} onLayout={onBlocksLayout}>
         {config.ENABLED_BLOCKS.timeExtra && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
-        {config.ENABLED_BLOCKS.rit && !table.c.gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.openCards && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.openCards && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
