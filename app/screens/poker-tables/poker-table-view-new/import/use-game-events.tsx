@@ -247,46 +247,48 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameSta
 
     const disposer2 = autorun(() => {
       (async (_) => {
-        try {
-          const usersBalance = gameState?.userSeats.map(user => {
-            const balance = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
-            return { seatId: user.seatId, balance }
-          })
-
-          if (blocks.bankChips?.current && blocks.userChips?.current) {
-
-            const userChips = chipsRef?.current?.map(user => {
-              const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, gameState?.isTourney)
-              return { ...user, amount }
+        if (!table.isTableExiting) {
+          try {
+            const usersBalance = gameState?.userSeats.map(user => {
+              const balance = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
+              return { seatId: user.seatId, balance }
             })
 
-            const potsInfo = {
-              pots: [...potsRef.current],
-              potsRit: [...potsRitRef.current]
+            if (blocks.bankChips?.current && blocks.userChips?.current) {
+
+              const userChips = chipsRef?.current?.map(user => {
+                const amount = store.PokerTables.getFormattedBalance(user.amount, gameState?.gameBigBlind, gameState?.isTourney)
+                return { ...user, amount }
+              })
+
+              const potsInfo = {
+                pots: [...potsRef.current],
+                potsRit: [...potsRitRef.current],
+              }
+
+              const totalPotAmount = store.PokerTables.getFormattedBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
+              const hideTotalPot = gameState?.gameTotalPotAmount === 0
+              sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
+
+              await Promise.all([
+                blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
+                !gameState.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
+                blocks.userChips?.current?.betChips(true, userChips),
+              ])
             }
 
-            const totalPotAmount = store.PokerTables.getFormattedBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
-            const hideTotalPot = gameState?.gameTotalPotAmount === 0
-            sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
+            if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+              modals.playerAction?.current?.updateCallAmountText()
+              modals.raiseAction?.current?.updateStack()
+            }
 
-            await Promise.all([
-              blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
-              !gameState.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => store.PokerTables.getFormattedBalance(value, gameState?.gameBigBlind, gameState?.isTourney)),
-              blocks.userChips?.current?.betChips(true, userChips),
-            ])
+            //  blocks.player?.current?.balance(usersBalance)
+            usersBalance.forEach(
+              ({ seatId, balance }) => blocks.player?.current?.getByIndex(seatId)?.setBalance(balance),
+            )
+          } catch (err) {
+            console.log('betChips ', err)
           }
-
-          if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
-            modals.playerAction?.current?.updateCallAmountText()
-            modals.raiseAction?.current?.updateStack()
-          }
-
-          //  blocks.player?.current?.balance(usersBalance)
-          usersBalance.forEach(
-            ({ seatId, balance }) => blocks.player?.current && blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
-          )
-        } catch (err) {
-          console.log('betChips ', err)
         }
       })(`${store.PokerTables.isBBTourneySelected} ${store.PokerTables.isBBCashGameSelected} ${gameState?.gameBigBlind}`)
     })
