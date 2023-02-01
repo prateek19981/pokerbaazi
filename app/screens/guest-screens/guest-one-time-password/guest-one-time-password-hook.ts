@@ -83,9 +83,11 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
       case FlowType.SignInCredential:
         addLoginEvent(SignInMethods.SignInCredentials)
         break
-      case FlowType.SignUpOTP:
+      case FlowType.SignUpOTP: {
+        rootStore.AuthStore.setProUser(false)
         addRegisterEvent(SignInMethods.SignUpNormal, creds?.extras?.sign_up_code)
         break
+      }
       case FlowType.ActivateLegacyUser:
         addLoginEvent(SignInMethods.SignInCredentials)
         break

@@ -398,7 +398,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       <TableNextButton modals={modals} table={table} />
       <TableSoundButton modals={modals} table={table} />
       <TablePauseButton modals={modals} table={table} />
-      <TableRestartButton modals={modals} table={table} />
+      <TableRestartButton modals={modals} table={table} blocks={blocks} />
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 

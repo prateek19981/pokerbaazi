@@ -167,6 +167,7 @@ export class DummyRoomHandler extends DummyBaseConnector {
   protected gameState = new GameState()
 
   handleRaiseAmount = processGameRaiseAction
+
   get roomProperties(): any {
     return this._roomProperties
   }

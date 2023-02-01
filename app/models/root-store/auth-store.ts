@@ -47,7 +47,8 @@ const authInstance = () => ({
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
-  autoOpenTrueCallerModal: true
+  autoOpenTrueCallerModal: true,
+  proUser: true
 })
 
 const authViews = (self) => ({
@@ -627,6 +628,10 @@ const authUserDataActions = (self) => ({
     self.userPromoBalance = promoBalance
   },
 
+  setProUser: (proUser: boolean) => {
+    self.proUser = proUser
+  },
+
   saveUsername: (username: string) => {
     self.userNickname = username
   },
@@ -902,6 +907,7 @@ const authSignUpInOTP = (self) => ({
         Sentry.addBreadcrumb(`Signup using OTP success`)
         self.rootStore.AppStateStore.setShowHowToPlayPokerModal(true)
         self.rootStore.AppStateStore.setAppSessionCount(0)
+        self.rootStore.AuthStore.setProUser(false)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error

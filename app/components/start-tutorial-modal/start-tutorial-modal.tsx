@@ -43,7 +43,8 @@ export const StartTutorialModal = observer(() => {
   }).current
 
   const startTutorial = useRef((userClicked?: boolean) => {
-    const { tutorialScreenNo, isStartTutorialVisible, setTutorialClosed, isTutorialClosed } = store.AppStateStore
+    const { isStartTutorialVisible, setTutorialClosed, isTutorialClosed } = store.AppStateStore
+    const { tutorialScreenNo } = store.UserStore
 
     if (isTutorialClosed) {
       return
@@ -122,8 +123,8 @@ export const StartTutorialModal = observer(() => {
         slideDirection={'bottom'}
       >
         <View style={styles.ModalBackground}>
-          <CustomImageBackground source={images['image_background_tutorial_0']} style={styles.ImageBackground}>
-            <CustomFastImage source={images['image_desk_tutorial_0']} style={styles.TableBackground} resizeMode="contain" />
+          <CustomImageBackground source={images['image_background_tutorial_local']} style={styles.ImageBackground}>
+            <CustomFastImage source={images['image_desk_tutorial_local']} style={styles.TableBackground} resizeMode="contain" />
             <CustomTouchableOpacity onPress={hide} style={styles.CloseImageContainer}>
               <CustomFastImage source={images['image_close']} style={styles.CloseImage} />
             </CustomTouchableOpacity>

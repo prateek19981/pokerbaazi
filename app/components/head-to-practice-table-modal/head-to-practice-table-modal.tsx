@@ -69,8 +69,8 @@ export const HeadToPracticeTableModal = observer(() => {
           slideDirection={'bottom'}
         >
           <View style={styles.ModalBackground}>
-            <CustomImageBackground source={images['image_background_tutorial_0']} style={styles.ImageBackground}>
-              <CustomFastImage source={images['image_desk_tutorial_0']} style={styles.TableBackground} resizeMode="contain" />
+            <CustomImageBackground source={images['image_background_tutorial_1']} style={styles.ImageBackground}>
+              <CustomFastImage source={images['image_desk_tutorial_1']} style={styles.TableBackground} resizeMode="contain" />
               <CustomFastImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
               <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie

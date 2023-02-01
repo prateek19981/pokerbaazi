@@ -69,21 +69,13 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Device.isIOS || blocksNotInitialized.value ? {
+    return {
       opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
-        { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
         { scale: scaling.value },
       ],
-    } : {
-      opacity: visibility.value,
-      translateX: coords.translateX,
-      translateY: coords.translateY,
-      scaleX: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
-      scaleY: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
-      transform: [{ scale: scaling.value }],
     }
   })
 

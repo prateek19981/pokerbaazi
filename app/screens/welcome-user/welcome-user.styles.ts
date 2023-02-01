@@ -124,6 +124,14 @@ export const styles = StyleSheet.create({
     marginTop: 20
   },
 
+  ButtonSubtitleText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    letterSpacing: 0.2,
+    marginVertical: 5
+  },
+
   ArrowNext: {
     width: 70 * Device.tableScale,
     height: 26,

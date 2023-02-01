@@ -22,7 +22,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
 
     const setData = useRef((userActions) => setActionData(userActions)).current
 
-    const hide = useRef((hideButtons?) => {
+    const hide = useRef(() => {
       Animated.timing(opacity, {
         toValue: 0,
         duration: 0,
@@ -53,7 +53,6 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
 
     const fold = async () => {
       hide()
-      showTutorialActionButtons()
       await table.c.gameFoldAction(7)
     }
 
@@ -62,14 +61,16 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }
 
     const onCallPress = async () => {
-      hide()
+      /** added only in case of call action because of a single case where
+       * we need to wait for narrator to complete even if user has clicked on action button  */
       showTutorialActionButtons()
+
+      hide()
       await table.c.gameCallAction()
     }
 
     const onCheckPress = async () => {
       hide()
-      showTutorialActionButtons()
       await table.c.gameCheckAction()
     }
 

@@ -62,7 +62,12 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
     })
   }, [])
 
+  const updateUserExperience = (isExperiencedUser: boolean) => {
+    store.UserStore.postUpdateExperiencedUser({ isExperiencedUser })
+  }
+
   const handleProUserStatus = async () => {
+    updateUserExperience(true)
     trackEventCleverTap(TRACK_EVENTS.SELECT_POKER_LEVEL, store.AuthStore, {
       level: 'pro',
     })
@@ -71,10 +76,12 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
     animateTiming(begButtonContainerOpacity, 0, { duration: 100 })
     await animateTiming(proButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(true)
+    store.AuthStore.setProUser(true)
     navigateTo()
   }
 
   const handleBegUserStatus = async () => {
+    updateUserExperience(false)
     trackEventCleverTap(TRACK_EVENTS.SELECT_POKER_LEVEL, store.AuthStore, {
       level: 'new',
     })
@@ -82,6 +89,7 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
     await animateTiming(begButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(false)
+    store.AuthStore.setProUser(true)
     navigateTo()
   }
 
@@ -214,6 +222,7 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
                 <CustomImageBackground source={images['pro_player_button']} style={styles.ProPlayerButton} resizeMode={'contain'}>
                   <Animated.View style={[styles.Center, ButtonTextOpacity]}>
                     <CustomText style={styles.ButtonText}>{translate('tutorial.pro')}</CustomText>
+                    <CustomText style={styles.ButtonSubtitleText}>{translate('tutorial.takeMeToGames').toUpperCase()}</CustomText>
                     <CustomImage source={images['arrow_select']} style={styles.ArrowNext} resizeMode={'contain'} />
                   </Animated.View>
                 </CustomImageBackground>
@@ -229,6 +238,7 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
                 <CustomImageBackground source={images['beg_player_button']} style={styles.BegPlayerButton} resizeMode={'contain'}>
                   <Animated.View style={[styles.Center, ButtonTextOpacity]}>
                     <CustomText style={styles.ButtonText}>{translate('tutorial.beg')}</CustomText>
+                    <CustomText style={styles.ButtonSubtitleText}>{translate('tutorial.startMyTutorial').toUpperCase()}</CustomText>
                     <CustomImage source={images['arrow_select']} style={styles.ArrowNext} resizeMode={'contain'} />
                   </Animated.View>
                 </CustomImageBackground>

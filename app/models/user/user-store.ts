@@ -653,6 +653,17 @@ const coinEnquiryActions = self => ({
     }
   }),
 
+  /**
+   *  Update user info - experienced user
+   */
+  postUpdateExperiencedUser: flow(function* (payload: ObjectType) {
+    try {
+      yield Api.postProfileUpdateExperiencedUser(payload)
+    } catch (error) {
+      self.rootStore.showApiError({ error, defaultError: 'updateExperiencedUserFailed', sentryLogText: 'updateExperiencedUserFlag' })
+    }
+  }),
+
   updateFilters: (filters) => {
     self.coinEnquiryFiltersEdited = { ...self.coinEnquiryFiltersEdited, ...filters }
   },

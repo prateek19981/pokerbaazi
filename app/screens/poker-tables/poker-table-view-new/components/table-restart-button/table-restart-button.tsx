@@ -13,10 +13,11 @@ import { PokerModalCommon } from '../../../../../screens/poker-tables/poker-moda
 interface TableRestartButtonProps {
   table: any
   modals: any
+  blocks: any
 }
 
 export const TableRestartButton = observer((props: TableRestartButtonProps) => {
-  const { table, modals } = props
+  const { table, modals, blocks } = props
   const store = useStores()
   const commonModalRef = useRef(null)
 
@@ -80,12 +81,12 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
     modals.tooltip?.current?.hide()
     modals.tableTutorialAnimations?.current?.hideArrowLottie()
     modals.tableTutorialAnimations?.current?.hidePlaceholders()
-
+    blocks.dealer?.current?.getByIndex()?.hide(false)
+    /** resetting current user stake  */
+    table.c.fireAnimationEvent('table-player-balance', { betChipsInfo: [{ seatId: 0, amount: 0, balance: 200 }] })
     /** hiding all the players except current user */
     table.c.fireAnimationEvent('table-zoom-players-hide', {
-      seatIds: table.c.userList
-        .filter((users) => users.username !== userName.currentUser)
-        .map((users) => users.seatId),
+      seatIds: table.c.userList.filter((users) => users.username !== userName.currentUser).map((users) => users.seatId),
       userWasSeated: false,
       timestamp: Date.now(),
     })

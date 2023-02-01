@@ -913,7 +913,9 @@
    "playAnotherRound": "Play another tutorial round",
    "playPracticeGames": "Play practice games",
    "restart": "RESTART",
-   "restartTableInfoMessage": "Are you sure you want to restart tutorial?"
+   "restartTableInfoMessage": "Are you sure you want to restart tutorial?",
+   "takeMeToGames": "Take me to the games",
+   "startMyTutorial": "Start my tutorial"
   },
 
   "responsibleGaming": {
