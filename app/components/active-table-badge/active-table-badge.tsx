@@ -74,7 +74,9 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const openGameTables = useRef(() => {
     navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
-    navigation.dispatch(StackActions.popToTop())
+    if (store.NavigationState.currentRouteName !== 'Home') {
+      navigation.dispatch(StackActions.popToTop())
+    }
   }).current
 
   const containerStyle = { transform: [{ translateY }] }

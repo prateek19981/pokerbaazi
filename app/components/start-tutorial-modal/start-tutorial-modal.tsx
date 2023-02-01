@@ -84,7 +84,9 @@ export const StartTutorialModal = observer(() => {
       ],
       disableAnimation: true,
     })
-    navigation.dispatch(StackActions.popToTop())
+    if (store.NavigationState.currentRouteName !== 'Home') {
+      navigation.dispatch(StackActions.popToTop())
+    }
     buttonAnimationRef.current?.resetAnimation()
     setTutorialClosed(true)
   }).current

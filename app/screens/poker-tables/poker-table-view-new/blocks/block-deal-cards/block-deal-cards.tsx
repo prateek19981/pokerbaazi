@@ -80,7 +80,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
         : (PERCENTAGE_WIDTH * -1) + (2.5 * Device.tableScale)) + (2.5 * Device.tableScale * (isUserCurrent ? 1 : 0))
 
       percentageRef?.current?.setNativeProps({ text: `${text}` })
-      percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121
+      percentageColor.value = maxWinPercent ? colors.palette.green0F : colors.palette.red121
 
       if (visibilityRef.current) return
       visibilityRef.current = true

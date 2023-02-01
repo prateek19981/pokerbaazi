@@ -120,8 +120,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     }
 
     navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: true })
-
-    navigation.dispatch(StackActions.popToTop())
+    if (store.NavigationState.currentRouteName !== 'Home') {
+      navigation.dispatch(StackActions.popToTop())
+    }
 
   }
 

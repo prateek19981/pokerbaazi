@@ -135,7 +135,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             openTableIds: null,
             disableAnimation: true,
           })
-          navigation.dispatch(StackActions.popToTop())
+          if (store.NavigationState.currentRouteName !== 'Home') {
+            navigation.dispatch(StackActions.popToTop())
+          }
         },
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },
