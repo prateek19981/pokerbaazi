@@ -32,6 +32,7 @@ import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sent
 import { translate } from '@translate'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import { Audio } from 'expo-av'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -117,6 +118,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initSounds()
     getCommonParams(true)
     initTheme()
+    Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
 
     // Initialize firebase app
     await store.AuthStore.init()

@@ -18,7 +18,6 @@ export const LearningVideos = observer((props: LearningVideosProps) => {
   const { videoRef } = props
 
   const onPress = useRef(() => {
-    Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
     setShowVideo(!showVideo)
   }).current
 

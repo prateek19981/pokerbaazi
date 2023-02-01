@@ -68,7 +68,6 @@ const FloatingVideoComponent = observer(() => {
   }).current
 
   const hidePlayer = useRef(async () => {
-    await videoRef.current?.setIsMutedAsync(true)
     await videoRef.current?.stopAsync()
     store.AppStateStore.showFloatingVideoPlayer(false)
   }).current
@@ -98,10 +97,7 @@ const FloatingVideoComponent = observer(() => {
   }, [])
 
   if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl) {
-    Audio.setAudioModeAsync({ playsInSilentModeIOS: false, })
     return null
-  } else {
-    Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
   }
 
   const dimensions = {

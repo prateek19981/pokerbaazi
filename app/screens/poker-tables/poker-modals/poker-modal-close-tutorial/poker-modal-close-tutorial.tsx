@@ -65,8 +65,6 @@ export const PokerModalCloseTutorial = observer(
     }).current
 
     const stopVideo = useRef(() => {
-      Audio.setAudioModeAsync({ playsInSilentModeIOS: false })
-      videoRef.current?.setIsMutedAsync(true)
       videoRef.current?.stopAsync()
     }).current
 
