@@ -879,7 +879,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.tutorialSecondHand?.current?.hide()
       }
       else if (event === 'table-animate-dealer') {
-        blocks.dealer?.current?.getByIndex()?.scaleUp()
+        // blocks.dealer?.current?.getByIndex()?.scaleUp()
       }
       else if (event === 'table-toggle-pause-gameplay') {
         if (params.show) {

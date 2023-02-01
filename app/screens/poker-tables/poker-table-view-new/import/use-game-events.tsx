@@ -1606,7 +1606,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-hide-first-hand-ending-modal') {
         modals.tutorialSecondHand?.current?.hide()
       } else if (event === 'table-animate-dealer') {
-        blocks.dealer?.current?.getByIndex()?.scaleUp()?.catch(onCatch)
+        // blocks.dealer?.current?.getByIndex()?.scaleUp()?.catch(onCatch)
       } else if (event === 'table-toggle-pause-gameplay') {
         if (params.show) {
           store.PokerTables?.activeTable?.setShowPauseButton?.(true)

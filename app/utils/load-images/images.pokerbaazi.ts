@@ -373,8 +373,6 @@ export const images = {
   'image_narrator_bit_emoji': getSource(require('../../components/start-tutorial-modal/assets/narrator-bitmoji.png')),
   'image_arrow_forward': getSource(require('../../components/start-tutorial-modal/assets/arrow-forward.png')),
   'image_flop_placeholder': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/flop-placeholder.png')),
-  'image_background_tutorial_local': getSource(require('../../components/start-tutorial-modal/assets/background-tutorial-1.webp')),
-  'image_desk_tutorial_local': getSource(require('../../components/start-tutorial-modal/assets/desk-tutorial-1.webp')),
 
   'image_all_active_icon': getSource(require('../../screens/home-tourney/assets/all-active-icon.png')),
   'image_nps_icon': getSource(require('../../screens/home-tourney/assets/nps-icon.png')),

@@ -32,7 +32,6 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
 
   const imageSource = images['image_dealer_button']
   const visibility = useSharedValue(visible ? 1 : 0, true)
-  const scaling = useSharedValue(1)
 
   const containerStyle = useAnimatedStyle(() => {
 
@@ -60,25 +59,6 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
     }
   })
 
-  const scaleUpStyle = useAnimatedStyle(() => {
-    const coords = getPointCoordinates(
-      point.params.value,
-      point.points.seatShiftActual,
-      point.points.seatShiftTarget,
-      point.points.seatShiftTimeline,
-      point.points.spreadingTimeline,
-    )
-
-    return {
-      opacity: visibility.value,
-      transform: [
-        { translateX: coords.translateX },
-        { translateY: coords.translateY },
-        { scale: scaling.value },
-      ],
-    }
-  })
-
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -91,13 +71,9 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
       await animateTiming(visibility, 0, animate && { duration: DURATION.DEALER_HIDE })
     },
 
-    scaleUp: async () => {
-      await animateTiming(scaling, 2, { duration: 1000 })
-      await animateTiming(scaling, 1, { duration: 1000 })
-    },
   }))
 
-  return <ReanimatedFastImage style={[styles.Container, table?.isTutorial ? scaleUpStyle : containerStyle]} source={imageSource} />
+  return <ReanimatedFastImage style={[styles.Container, containerStyle]} source={imageSource} />
 })
 
 export interface BlockDealersRef {
