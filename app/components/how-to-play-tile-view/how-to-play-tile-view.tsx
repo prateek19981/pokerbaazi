@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
@@ -10,6 +10,7 @@ import { CustomLottieView } from '../custom-lottie-view'
 
 import { styles } from './how-to-play-tile-view.styles'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 interface HowToPlayTileProps {
   containerStyle?: any
@@ -37,7 +38,17 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
     if (onPress) {
       onPress()
     } else {
-      navigation.navigate('HowToPlayPokerModal', { source, lastButtonTitle })
+      if (store.PokerTables?.openTables?.length < 1) {
+        store.AppStateStore.setStartTutorialVisible(true)
+      } else {
+        Alert.alert(
+          translate(`tutorial.alreadyJoined`),
+          translate(`tutorial.alreadyActiveTable`),
+          [
+            { text: translate(`commonMessages.continue`), onPress: () => { } }
+          ]
+        )
+      }
     }
   }
 
