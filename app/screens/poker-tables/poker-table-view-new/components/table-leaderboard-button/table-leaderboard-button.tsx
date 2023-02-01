@@ -14,16 +14,16 @@ import { styles } from './table-leaderboard-button.styles'
 interface TableTopUpProps {
   table: PokerTableView
   sharedComponents : SharedComponentsRef
-  gameState: any
 }
 
 export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { gameState, table } = props
+  const { table } = props
 
   const handleOpenLeaderboard = useCallback(async() => {
+    const { gameState } = table.c
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,

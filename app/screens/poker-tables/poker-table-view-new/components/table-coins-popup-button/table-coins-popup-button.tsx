@@ -19,7 +19,6 @@ import firestore from '@react-native-firebase/firestore'
 interface TableCoinsPopupProps {
   sharedComponents: SharedComponentsRef
   roomId: any
-  gameState: any
   table: any
 }
 

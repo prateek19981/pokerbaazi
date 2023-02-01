@@ -10,7 +10,6 @@ import { useStores } from '@models'
 interface TablePauseButtonProps {
   table: any
   modals: any
-  gameState: any
 }
 
 export const TablePauseButton = observer((props: TablePauseButtonProps) => {

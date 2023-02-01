@@ -178,12 +178,9 @@ const pokerTableModelHooks = (self) => ({
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
         yield self.rootStore.PokerTables.exitTable(exitTable, false)
       }
-      self.c.gameState.setState({ chatMessages: [] })
-      const exitTableState = self.c.gameState
       self.destroyConnector()
       self.roomId = roomId
       self.initializeConnector()
-      self.c.gameState = exitTableState
       yield self.connect()
     }
   }),

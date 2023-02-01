@@ -13,16 +13,16 @@ import { styles } from './table-chat-button.styles'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
-  gameState: any
   table: PokerTableView
 }
 
 export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
 
-  const { sharedComponents, gameState, table } = props
+  const { sharedComponents, table } = props
 
   const handleChatSidebar = useRef(() => {
+    const { gameState } = table.c
     trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,

@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
 
 })
 
-export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
+export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
   const blocksVisibility = useSharedValue(0, true)
   const blocksNotInitialized = useSharedValue(true, true)
@@ -77,22 +77,22 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
 
   const onPlayerImagePress = useCallback(seatId => {
     if (!table.isTableClosed) {
-      const seatInfo = gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
-      Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
+      const seatInfo = table.c.gameState.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
+      Logger.info({ seatId, userSeats: table.c.gameState?.userSeats, seatInfo })
       if (!seatInfo) {
-        if (!table.userSeated && !gameState.isTourney) {
+        if (!table.userSeated && !table.c.gameState.isTourney) {
           Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
-          modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
+          modals?.buyIn?.current && modals.buyIn.current.show(table.c.gameState, seatId, false, table.tableIndex)
         }
       } else {
         Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
-        sharedComponents?.playerDetails?.current.show(seatId, gameState)
+        sharedComponents?.playerDetails?.current.show(seatId, table.c.gameState)
       }
     }
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
-    if (table.userSeated && gameState.userSeatId === seatId) {
+    if (table.userSeated && table.c.gameState.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
       return true
     } else {
@@ -133,7 +133,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       <Animated.View ref={blocksRef} style={[styles.Container, containerStyle]} onLayout={onBlocksLayout}>
         {config.ENABLED_BLOCKS.timeExtra && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
-        {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {config.ENABLED_BLOCKS.rit && !table.c.gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.openCards && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.openCards && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
@@ -146,7 +146,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
           {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
           {/* Moving TopUp Button from PokerTableViewNew(parent's sibling) to blocks
           to fix winning percentage and hole cards ui coming below topUp button */}
-          <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+          <TableTopUpButton sharedComponents={sharedComponents} table={table} />
         </Animated.View>
         {store.AppStaticConfigStore.blockChatsBubbleEnabled && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {store.AppStaticConfigStore.blockEmojisEnabled && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}

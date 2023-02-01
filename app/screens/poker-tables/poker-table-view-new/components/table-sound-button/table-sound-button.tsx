@@ -10,7 +10,6 @@ import { useStores } from '@models'
 interface TableSoundButtonProps {
   table: any
   modals: any
-  gameState: any
 }
 
 export const TableSoundButton = observer((props: TableSoundButtonProps) => {
