@@ -72,10 +72,10 @@ export const styles = StyleSheet.create({
   },
 
   BadgeAllIn: { backgroundColor: colors.palette.redA8, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
-  BadgeRaise: { backgroundColor: colors.palette.orangeD3, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeRaise: { backgroundColor: colors.palette.orange15, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
   BadgeFold: { backgroundColor: colors.palette.green36, color: colors.palette.black21, borderColor: colors.palette.black21, width: 'auto' },
-  BadgeCall: { backgroundColor: colors.palette.green4C, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
-  BadgeCheck: { backgroundColor: colors.palette.green4C, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeCall: { backgroundColor: colors.palette.green4E, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
+  BadgeCheck: { backgroundColor: colors.palette.green4E, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
   BadgeStraddle: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
   BadgeSB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
   BadgeBB: { backgroundColor: colors.palette.blueC9, color: colors.palette.white, borderColor: colors.palette.white, width: 'auto' },
