@@ -334,7 +334,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isReconnecting() {
-    return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT
+    return [CONNECT_STATUS.RECONNECTING, CONNECT_STATUS.DISCONNECT, CONNECT_STATUS.ERROR].includes(self.connectStatus)
   },
 
   get isCannotConnect() {
