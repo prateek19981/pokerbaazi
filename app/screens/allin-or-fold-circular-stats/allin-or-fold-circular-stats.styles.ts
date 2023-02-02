@@ -13,12 +13,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  TitleText: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.palette.white,
-    marginBottom: 9,
-  } as TextStyle,
+  StatsValueContainer: {
+    marginTop: 10
+  } as ViewStyle,
 
   ValueContainer: {
     width: 54,
@@ -28,8 +25,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ValueText: {
-    fontFamily: fonts.bold,
-    fontSize: 10,
+    fontFamily: fonts.medium,
+    fontSize: 14,
     color: colors.palette.grey9FA,
   } as TextStyle,
 })

@@ -588,7 +588,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           }
         </View>
         <View ref={allInFoldStatRef}>
-          <AllinOrFoldCircularStats ref={circularCareerStats} />
+          <AllinOrFoldCircularStats ref={circularCareerStats} infoField={infoField}/>
         </View>
         <View ref={gameStatTabRef} style={styles.StatisticContainer}>
           <StatsRow/>
