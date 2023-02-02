@@ -25,6 +25,7 @@ interface PokerModalStatsComponentProps {
   loaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
+  isAllInFold: boolean
 }
 
 const ITEM_HEIGHT = 40
@@ -96,6 +97,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     onShow,
     gameBigBlind,
     commonModalRef,
+    isAllInFold
   } = props
 
   const {
@@ -321,7 +323,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
           </View>
           {isSeated ? (
             <>
-              {!isZoom &&
+              {!isZoom && !isAllInFold &&
                 <ChartSection
                   headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}% (${flopSeen})`)}
                   chartData={flopSeenData}
@@ -359,7 +361,7 @@ interface PokerModalStatsProps {
   componentsRef: SharedComponentsRef
 }
 
-const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0, gameStats: {}, gameAntiBankingTime: 0, userSeated: false, roomId: null, gameBigBlind: null, isZoom: false }
+const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0, gameStats: {}, gameAntiBankingTime: 0, userSeated: false, roomId: null, gameBigBlind: null, isZoom: false, isAllInFold: false }
 
 export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => {
   const store = useStores()
@@ -413,7 +415,8 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       userSeated: table.userSeated,
       roomId: table.roomId,
       gameBigBlind,
-      isZoom: table?.lobbyId && table?.lobbyId === 11
+      isZoom: table?.lobbyId && table?.lobbyId === 11,
+      isAllInFold: table?.lobbyId && table?.lobbyId === 12
     }
     putData()
   }).current
@@ -462,6 +465,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       commonModalRef={commonModal}
       onHide={onHide}
       onShow={onShow}
+      isAllInFold={data.isAllInFold}
     />
   )
 })

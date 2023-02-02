@@ -188,7 +188,7 @@
     "allInStatsHeader": "ALL-IN",
     "allInStatsMessage": "Number of times a player went **‘ALL-IN’** when they had an option to do so",
     "atsStatsHeader": "ATS",
-    "atsStatsMessage": "Short for **‘Attempt To Steal’**, Refers to frequency of a player going ALL-IN on any position other than SB & BB, provided no other player has already gone ALL-IN. This indicates the frequency of a player attempting to steal the blinds posted by SB & BB",
+    "atsStatsMessage": "Short for **‘Attempt To Steal’**, Refers to frequency of a player going ALL-IN on any position other than BB, provided no other player has already gone ALL-IN. This indicates the frequency of a player attempting to steal the blinds posted by SB &/or BB",
     "foldStatsHeader": "FOLD",
     "foldStatsMessage": "Number of times a player **‘FOLDED’** when they had an option to do so",
     "ftaStatsHeader": "FTA",
