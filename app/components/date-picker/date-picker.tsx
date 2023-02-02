@@ -1,5 +1,5 @@
 import React, { FunctionComponent } from 'react'
-import { Modal, Platform, View } from 'react-native'
+import { Modal, View } from 'react-native'
 import DateTimePicker from '@react-native-community/datetimepicker'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
