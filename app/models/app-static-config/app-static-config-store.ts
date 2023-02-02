@@ -41,6 +41,7 @@ import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
 import { privateTableConfig } from './private-table-config'
 import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
+import { tutorialEnableConfig } from './tutorial-enable-config'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
@@ -90,6 +91,7 @@ export const AppStaticConfigData = {
   responsibleGamingConfig,
   privateTableConfig,
   tutorialConfig,
+  tutorialEnableConfig,
   tutorialUsersData,
   myCareerConfig,
   emojiConfig,
@@ -182,6 +184,8 @@ const staticConfigActions = (self) => ({
         // refreshing tutorialConfig after ever app start
         self.tutorialConfig = AppStaticConfigData.tutorialConfig
         if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
+
+        if (data.tutorialEnableConfig) self.tutorialEnableConfig = data.tutorialEnableConfig
 
         if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
 
@@ -333,6 +337,7 @@ export const AppStaticConfigModel = types
     snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
     homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
     achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
+    tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
 
     blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
     blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),
@@ -502,4 +507,9 @@ export const AppStaticConfigModel = types
     toggleShowAllInTriangle: () => {
       self.showAllInTriangle = !self.showAllInTriangle
     },
+
+    toggleEnableTutorial: () => {
+      self.tutorialEnableConfig = { ...self.tutorialEnableConfig, enableTutorial: !self.tutorialEnableConfig.enableTutorial }
+    },
+
   }))

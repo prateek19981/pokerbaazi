@@ -31,8 +31,8 @@ const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),
   userNickname: types.optional(types.string, ''),
 
-  /** tutorialShown is added - To show Welcome screen to new user specific to tutorial */
-  tutorialShown: false
+  /** tutorialShow is added - To show Welcome screen to new user specific to tutorial */
+  tutorialShow: false
 }
 
 const authInstance = () => ({
@@ -630,8 +630,8 @@ const authUserDataActions = (self) => ({
     self.userPromoBalance = promoBalance
   },
 
-  setTutorialShown: (tutorialShown: boolean) => {
-    self.tutorialShown = tutorialShown
+  setTutorialShow: (tutorialShow: boolean) => {
+    self.tutorialShow = tutorialShow
   },
 
   saveUsername: (username: string) => {
@@ -909,7 +909,7 @@ const authSignUpInOTP = (self) => ({
         Sentry.addBreadcrumb(`Signup using OTP success`)
         self.rootStore.AppStateStore.setShowHowToPlayPokerModal(true)
         self.rootStore.AppStateStore.setAppSessionCount(0)
-        self.rootStore.AuthStore.setTutorialShown(true)
+        self.rootStore.AuthStore.setTutorialShow(true)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error

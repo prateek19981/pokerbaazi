@@ -59,7 +59,7 @@ export const AppDebug = observer(() => {
   }).current
 
   const onPressWelcomeScreenShow = () => {
-    store.AuthStore.setTutorialShown(!store.AuthStore.tutorialShown)
+    store.AuthStore.setTutorialShow(!store.AuthStore.tutorialShow)
   }
 
   const toggleUAT = () => {
@@ -94,7 +94,7 @@ export const AppDebug = observer(() => {
   }).current
 
   const openTutorial = useRef(() => {
-    if (store.AuthStore.tutorialShown) {
+    if (store.AuthStore.tutorialShow) {
       if (store.PokerTables.openTables.length < 1) {
         store.DebuggerStore.setShowDebugModal(false)
         navigation.navigate('WelcomeUser')
@@ -246,9 +246,16 @@ export const AppDebug = observer(() => {
     {
       key: 'show-interactive-tutorial',
       type: 'toggle',
-      title: 'Tutorial Welcome Screen',
+      title: 'Show Tutorial Welcome Screen',
       onPress: onPressWelcomeScreenShow,
-      value: store.AuthStore.tutorialShown
+      value: store.AuthStore.tutorialShow
+    },
+    {
+      key: 'enable-interactive-tutorial',
+      type: 'toggle',
+      title: 'Enable Tutorial',
+      onPress: store.AppStaticConfigStore.toggleEnableTutorial,
+      value: store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial
     },
   ]
 

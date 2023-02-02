@@ -5,7 +5,7 @@ import { colors } from '@theme'
 import Animated, { useSharedValue, useAnimatedStyle, interpolate } from 'react-native-reanimated'
 import { NarratorTextProps } from './poker-modal-narrator-text.props'
 import { styles } from './poker-modal-narrator-text.styles'
-import { Device, images } from '@utils'
+import { Device, images, tutorialSounds } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import LinearGradient from 'react-native-linear-gradient'
@@ -46,7 +46,6 @@ export const PokerModalNarratorText = observer(
       const { muteTutorialAudio } = store.AppStateStore
       const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
       const audio = sound?.[languagePreferred]
-
       if (audio) {
         await audioPlayerRef.current.resetAudio()
         setSound(audio)
@@ -76,6 +75,7 @@ export const PokerModalNarratorText = observer(
 
       /** playing audio at the end when animation and state of new sound has been set. */
       if (audio) {
+        await audioPlayerRef.current.load(tutorialSounds[languagePreferred][audio])
         audioPlayerRef.current.play()
         audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
       }
@@ -153,9 +153,7 @@ export const PokerModalNarratorText = observer(
         >
           <CustomAudioPlayerComponent
             ref={audioPlayerRef}
-            audio={sound}
-            isMainPlayer={true}
-            childStyling={styles.ProgressStyle}
+            childStyle={styles.ProgressStyle}
             childProgressSize={Device.screenWidth / 15}
           >
             <CustomImage style={styles.NarratorImage} source={images['image_narrator']} />

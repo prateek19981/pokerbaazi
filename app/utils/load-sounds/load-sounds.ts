@@ -104,82 +104,82 @@ export const sounds = {
 
 /** TODO: To be implemented for tutorial sounds */
 /** Interactive tutorial sounds */
-// export const tutorialSounds = {
-//   english: {
-//     H1D1: { file: require('./sounds/hand1-english/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D2: { file: require('./sounds/hand1-english/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D3: { file: require('./sounds/hand1-english/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D4: { file: require('./sounds/hand1-english/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D5: { file: require('./sounds/hand1-english/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D6: { file: require('./sounds/hand1-english/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D7: { file: require('./sounds/hand1-english/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D8: { file: require('./sounds/hand1-english/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D9: { file: require('./sounds/hand1-english/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D10: { file: require('./sounds/hand1-english/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D11: { file: require('./sounds/hand1-english/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D12: { file: require('./sounds/hand1-english/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D13: { file: require('./sounds/hand1-english/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D14: { file: require('./sounds/hand1-english/d14.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D15: { file: require('./sounds/hand1-english/d15.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D16: { file: require('./sounds/hand1-english/d16.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D17: { file: require('./sounds/hand1-english/d17.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D18: { file: require('./sounds/hand1-english/d18.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D19: { file: require('./sounds/hand1-english/d19.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D20: { file: require('./sounds/hand1-english/d20.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D21: { file: require('./sounds/hand1-english/d21.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D22: { file: require('./sounds/hand1-english/d22.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D1: { file: require('./sounds/hand2-english/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D2: { file: require('./sounds/hand2-english/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D3: { file: require('./sounds/hand2-english/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D4: { file: require('./sounds/hand2-english/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D5: { file: require('./sounds/hand2-english/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D6: { file: require('./sounds/hand2-english/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D7: { file: require('./sounds/hand2-english/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D8: { file: require('./sounds/hand2-english/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D9: { file: require('./sounds/hand2-english/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D10: { file: require('./sounds/hand2-english/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D11: { file: require('./sounds/hand2-english/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D12: { file: require('./sounds/hand2-english/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D13: { file: require('./sounds/hand2-english/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//   },
-//   hindi: {
-//     H1D1: { file: require('./sounds/hand1-hindi/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D2: { file: require('./sounds/hand1-hindi/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D3: { file: require('./sounds/hand1-hindi/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D4: { file: require('./sounds/hand1-hindi/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D5: { file: require('./sounds/hand1-hindi/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D6: { file: require('./sounds/hand1-hindi/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D7: { file: require('./sounds/hand1-hindi/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D8: { file: require('./sounds/hand1-hindi/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D9: { file: require('./sounds/hand1-hindi/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D10: { file: require('./sounds/hand1-hindi/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D11: { file: require('./sounds/hand1-hindi/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D12: { file: require('./sounds/hand1-hindi/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D13: { file: require('./sounds/hand1-hindi/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D14: { file: require('./sounds/hand1-hindi/d14.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D15: { file: require('./sounds/hand1-hindi/d15.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D16: { file: require('./sounds/hand1-hindi/d16.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D17: { file: require('./sounds/hand1-hindi/d17.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D18: { file: require('./sounds/hand1-hindi/d18.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D19: { file: require('./sounds/hand1-hindi/d19.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D20: { file: require('./sounds/hand1-hindi/d20.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D21: { file: require('./sounds/hand1-hindi/d21.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H1D22: { file: require('./sounds/hand1-hindi/d22.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D1: { file: require('./sounds/hand2-hindi/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D2: { file: require('./sounds/hand2-hindi/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D3: { file: require('./sounds/hand2-hindi/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D4: { file: require('./sounds/hand2-hindi/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D5: { file: require('./sounds/hand2-hindi/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D6: { file: require('./sounds/hand2-hindi/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D7: { file: require('./sounds/hand2-hindi/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D8: { file: require('./sounds/hand2-hindi/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D9: { file: require('./sounds/hand2-hindi/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D10: { file: require('./sounds/hand2-hindi/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D11: { file: require('./sounds/hand2-hindi/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D12: { file: require('./sounds/hand2-hindi/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//     H2D13: { file: require('./sounds/hand2-hindi/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
-//   },
-// }
+export const tutorialSounds = {
+  english: {
+    H1D1: { file: require('./sounds/hand1-english/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D2: { file: require('./sounds/hand1-english/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D3: { file: require('./sounds/hand1-english/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D4: { file: require('./sounds/hand1-english/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D5: { file: require('./sounds/hand1-english/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D6: { file: require('./sounds/hand1-english/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D7: { file: require('./sounds/hand1-english/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D8: { file: require('./sounds/hand1-english/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D9: { file: require('./sounds/hand1-english/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D10: { file: require('./sounds/hand1-english/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D11: { file: require('./sounds/hand1-english/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D12: { file: require('./sounds/hand1-english/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D13: { file: require('./sounds/hand1-english/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D14: { file: require('./sounds/hand1-english/d14.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D15: { file: require('./sounds/hand1-english/d15.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D16: { file: require('./sounds/hand1-english/d16.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D17: { file: require('./sounds/hand1-english/d17.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D18: { file: require('./sounds/hand1-english/d18.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D19: { file: require('./sounds/hand1-english/d19.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D20: { file: require('./sounds/hand1-english/d20.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D21: { file: require('./sounds/hand1-english/d21.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D22: { file: require('./sounds/hand1-english/d22.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D1: { file: require('./sounds/hand2-english/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D2: { file: require('./sounds/hand2-english/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D3: { file: require('./sounds/hand2-english/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D4: { file: require('./sounds/hand2-english/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D5: { file: require('./sounds/hand2-english/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D6: { file: require('./sounds/hand2-english/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D7: { file: require('./sounds/hand2-english/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D8: { file: require('./sounds/hand2-english/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D9: { file: require('./sounds/hand2-english/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D10: { file: require('./sounds/hand2-english/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D11: { file: require('./sounds/hand2-english/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D12: { file: require('./sounds/hand2-english/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D13: { file: require('./sounds/hand2-english/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+  },
+  hindi: {
+    H1D1: { file: require('./sounds/hand1-hindi/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D2: { file: require('./sounds/hand1-hindi/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D3: { file: require('./sounds/hand1-hindi/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D4: { file: require('./sounds/hand1-hindi/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D5: { file: require('./sounds/hand1-hindi/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D6: { file: require('./sounds/hand1-hindi/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D7: { file: require('./sounds/hand1-hindi/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D8: { file: require('./sounds/hand1-hindi/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D9: { file: require('./sounds/hand1-hindi/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D10: { file: require('./sounds/hand1-hindi/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D11: { file: require('./sounds/hand1-hindi/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D12: { file: require('./sounds/hand1-hindi/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D13: { file: require('./sounds/hand1-hindi/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D14: { file: require('./sounds/hand1-hindi/d14.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D15: { file: require('./sounds/hand1-hindi/d15.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D16: { file: require('./sounds/hand1-hindi/d16.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D17: { file: require('./sounds/hand1-hindi/d17.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D18: { file: require('./sounds/hand1-hindi/d18.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D19: { file: require('./sounds/hand1-hindi/d19.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D20: { file: require('./sounds/hand1-hindi/d20.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D21: { file: require('./sounds/hand1-hindi/d21.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H1D22: { file: require('./sounds/hand1-hindi/d22.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D1: { file: require('./sounds/hand2-hindi/d1.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D2: { file: require('./sounds/hand2-hindi/d2.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D3: { file: require('./sounds/hand2-hindi/d3.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D4: { file: require('./sounds/hand2-hindi/d4.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D5: { file: require('./sounds/hand2-hindi/d5.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D6: { file: require('./sounds/hand2-hindi/d6.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D7: { file: require('./sounds/hand2-hindi/d7.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D8: { file: require('./sounds/hand2-hindi/d8.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D9: { file: require('./sounds/hand2-hindi/d9.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D10: { file: require('./sounds/hand2-hindi/d10.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D11: { file: require('./sounds/hand2-hindi/d11.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D12: { file: require('./sounds/hand2-hindi/d12.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+    H2D13: { file: require('./sounds/hand2-hindi/d13.mp3'), title: 'Interactive Tutorial', icon: '', count: 1 },
+  },
+}
 
 export type SoundType = keyof typeof sounds
 
@@ -312,26 +312,6 @@ class Sound {
     this.adapters[0]?.setVolume(volume)
   }
 
-  /** TODO: To be implemented for tutorial sounds */
-
-  // async playRemoteSound(sound: any) {
-  //   const asset = resolveAssetSource(sound.file)
-  //   this.filepath = asset ? asset.uri.replace('file://', '') : sound.file
-  //   console.log("this.filepath", this.filepath)
-  //   await new Promise((resolve, reject) => {
-  //     this.adapters.push(
-  //       new RNSound(this.filepath, null, (error) => {
-  //         if (error) {
-  //           reject(error)
-  //         }
-  //         else {
-  //           resolve(this.adapters)
-  //         }
-  //       }),
-  //     )
-  //   })
-  //   return this.adapters[0]
-  // }
 }
 
 const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
@@ -397,28 +377,6 @@ export const stopAudio = (id: SoundType) => {
   const sound = assets[id] as Sound
   sound.stop()
 }
-
-/** TODO: To be implemented for tutorial sounds */
-
-// export const playRemoteSound = async(soundName: string, language: string, onEnd?) => {
-//   console.log("soundName", soundName)
-//   assets[soundName] = new Sound()
-//   const sound = tutorialSounds[language][soundName]
-//   const adapter = await (assets[soundName] as Sound).playRemoteSound(sound)
-//   adapter.play(onEnd)
-//   return adapter
-// }
-
-// export const pauseAudio = (id: SoundType) => {
-//   const sound = assets[id] as Sound
-//   sound.pause()
-// }
-
-// export const getProgress = (id) => {
-//   const sound = assets[id] as Sound
-//   console.log(sound.getProgress())
-//   return sound.getProgress()
-// }
 
 export const AudioPlayer = {
   initSounds,

@@ -78,6 +78,7 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
        *  pausedManually - this check is added to confirm if pause button is clicked by user or not
        */
       handlePauseTutorialEvents(false)
+      table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
       setPaused?.(false)
       table?.c?.onPressPlay()
       setPauseGameplay?.(false)

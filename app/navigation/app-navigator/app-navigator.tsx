@@ -313,7 +313,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-        {store.AuthStore.tutorialShown ? (
+        {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
           <>
             <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={styles.fadeScreenConfig} />

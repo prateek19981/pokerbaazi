@@ -5,7 +5,6 @@ import { images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { View } from 'react-native'
-import { Audio } from 'expo-av'
 
 interface LearningVideosProps {
   videoRef: any
@@ -15,6 +14,8 @@ export const LearningVideos = observer((props: LearningVideosProps) => {
   const [showVideo, setShowVideo] = useState(false)
   const store = useStores()
   const { learnVideoConfig } = store.AppStaticConfigStore
+  const { tutorialInHindi } = store.AppStateStore
+
   const { videoRef } = props
 
   const onPress = useRef(() => {
@@ -23,21 +24,23 @@ export const LearningVideos = observer((props: LearningVideosProps) => {
 
   return (
     <View style={styles.Container}>
-      { !showVideo
-        ? <CustomImageBackground style={styles.VideoImage} resizeMode={'contain'} source={images['image_learn_video']}>
-            <CustomPressable useRn={true} onPress={onPress}>
-              <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_play_button']} />
-            </CustomPressable>
-          </CustomImageBackground>
-        : <CustomVideo
-            ref={videoRef}
-            style={[styles.VideoImage, styles.Video]}
-            source={{ uri: "https://pb-app-download.sgp1.digitaloceanspaces.com/htp_yashika_comp_eng.mp4" }}
-            isLooping={false}
-            useNativeControls={true}
-            shouldPlay={true}
-          />
-      }
+      {!showVideo ? (
+        <CustomImageBackground style={styles.VideoImage} resizeMode={'contain'} source={images['image_learn_video']}>
+          <CustomPressable style={styles.ButtonContainer} useRn={true} onPress={onPress}>
+            <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_play_button']} />
+          </CustomPressable>
+          <View style={styles.overlay}></View>
+        </CustomImageBackground>
+      ) : (
+        <CustomVideo
+          ref={videoRef}
+          style={[styles.VideoImage, styles.Video]}
+          source={{ uri: tutorialInHindi ? learnVideoConfig.videoUrlHi : learnVideoConfig.videoUrlEn }}
+          isLooping={false}
+          useNativeControls={true}
+          shouldPlay={true}
+        />
+      )}
       <View>
         <CustomText style={styles.Title}>{learnVideoConfig?.videoTitle}</CustomText>
         <CustomText style={styles.Duration}>{learnVideoConfig?.videoDurationText}</CustomText>

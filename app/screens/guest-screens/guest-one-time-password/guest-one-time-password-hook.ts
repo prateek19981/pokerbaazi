@@ -84,7 +84,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
         addLoginEvent(SignInMethods.SignInCredentials)
         break
       case FlowType.SignUpOTP: {
-        rootStore.AuthStore.setTutorialShown(true)
+        rootStore.AuthStore.setTutorialShow(true)
         addRegisterEvent(SignInMethods.SignUpNormal, creds?.extras?.sign_up_code)
         break
       }

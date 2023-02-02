@@ -376,6 +376,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         // hiding the placeholders in case of tutorial
         if (params.isTutorial) {
           modals.tableTutorialAnimations?.current.hidePlaceholders()
+          modals.narratorText?.current?.show()
         }
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
         if (params.isZoomGame && params.isDummyTable) {
