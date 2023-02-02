@@ -337,21 +337,6 @@ const rootNavStateActions = (self) => {
     logout: flow(function* () {
       yield self.AuthStore.logout()
     }),
-
-    validateNavState: flow(function* () {
-      if (self.NavigationState.state) {
-        let stack
-        if (Device.isDebug) {
-          stack = self.NavigationState.state.routes.find((route) => route.name === 'MainStack')
-        } else {
-          stack = self.NavigationState.state
-        }
-        const guestStack = stack?.state?.routeNames?.find((routeName) => routeName === 'GuestStack')
-        if ((self.AuthStore.isLoggedIn && guestStack) || (!self.AuthStore.isLoggedIn && !guestStack)) {
-          self.NavigationState = { state: null }
-        }
-      }
-    }),
   }
 }
 

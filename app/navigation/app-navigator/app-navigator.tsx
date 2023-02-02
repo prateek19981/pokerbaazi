@@ -56,7 +56,10 @@ const InitialLayout = {
   width: Device.screenWidth,
   height: Device.screenHeight
 }
-const MainTabs = createMaterialTopTabNavigator()
+
+// Using bottom tabs to fix the One Plus crash issue
+const MainTabs = Device.isIOS ? createMaterialTopTabNavigator() : createBottomTabNavigator()
+// const MainTabs = createMaterialTopTabNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
@@ -677,4 +680,4 @@ const MainStackNavigator = (props) => {
   )
 }
 
-export const RootNavigator = MainStackNavigator
+export const RootNavigator = Device.isIOS ? MainStackNavigator : SwitchTabsNavigator

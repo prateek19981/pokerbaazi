@@ -225,8 +225,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       const checkSessionComplete = await appCheckSession()
       if (checkSessionComplete) {
         // Required to clear the navigation state
-        await store.validateNavState()
-
         starterRef.current?.updateInitStatus('')
         await starterRef.current?.hide()
       } else {
