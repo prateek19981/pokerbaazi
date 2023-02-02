@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useNavigation } from '@react-navigation/native'
+import { Sentry } from '@services'
 
 interface HomeFAQProps {
 
@@ -50,11 +51,19 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
     )
   }).current
 
-  const _updateSections = (activeSections) => {
-    trackEventCleverTap(TRACK_EVENTS.FAQ_CLICKED, store.AuthStore, {
-      question_number: activeSections?.title
-    })
-    setActiveSections(activeSections)
+  const _updateSections = (indexes: number[]) => {
+    try {
+      if (indexes.length) {
+        const question = homeFaqConfig?.faq?.[indexes[0]]?.title
+        if (question) {
+          const params = { question, question_number: indexes[0] + 1 }
+          trackEventCleverTap(TRACK_EVENTS.FAQ_CLICKED, store.AuthStore, params)
+        }
+      }
+    } catch (error) {
+      Sentry.log(`Error in FAQ title tracking - ${error}`)
+    }
+    setActiveSections(indexes)
   }
 
   if (!homeFaqConfig?.faq?.length) {
