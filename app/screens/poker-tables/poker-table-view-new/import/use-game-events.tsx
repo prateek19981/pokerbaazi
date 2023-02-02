@@ -1087,7 +1087,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             //   Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
             // ])
             // await play('chipDistribution', false)
-            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo, play)
+            const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
+            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo, play, (isSelfWinner && gameState?.isAllInFold) ? 'winnerAof' : 'chipDistribution')
           } catch (err) {
             onCatch(err)
           }

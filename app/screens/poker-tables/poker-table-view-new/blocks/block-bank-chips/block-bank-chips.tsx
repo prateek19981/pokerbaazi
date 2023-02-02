@@ -327,7 +327,7 @@ interface Seat {
 }
 
 export interface BlockBankChipsRef {
-  winChips: (animate: boolean, seats: Seat[], play: FunctionType, isRITWinner?: boolean) => Promise<void>
+  winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: string) => Promise<void>
   collectChips: (animate: boolean, seats: { seatId: number}[]) => Promise<void>
   updatePotsAmounts: (
     animate: boolean,
@@ -462,7 +462,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }
 
   useImperativeHandle(ref, () => ({
-    winChips: async (animate = true, chips = [], play) => {
+    winChips: async (animate = true, chips = [], play, soundName = 'chipDistribution') => {
       await isWait()
       const mergeDuration = DURATION.BANK_CHIPS_WIN_MERGE
       const distributeDuration = DURATION.BANK_CHIPS_WIN_DISTRIBUTE
@@ -496,7 +496,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           point.points.spreadingTimeline,
         )
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: false, active: true }
-        play('chipDistribution')
+        play(soundName)
         await animateTiming(chip.timeline, 1, animate && { duration: distributeDuration })
         chip.timeline.value = 0
       }))
