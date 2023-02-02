@@ -799,6 +799,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
+        if (params.status === 'allin' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
+          play('allinVoice')
+        } else if (params.status === 'fold' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
+          play('foldVoice')
+        }
         statusUpdate(shouldAnimate, params.seatId, params.status, params.isSitOut)
 
       } else if (event === 'table-player-hide') {
