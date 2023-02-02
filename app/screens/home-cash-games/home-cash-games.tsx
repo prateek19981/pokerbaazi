@@ -10,7 +10,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 
 import { LobbyBuyinModal, AOFModalBuyIn } from './components'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
@@ -102,13 +102,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const isFlashList = applyFilters && parseBool(route?.params?.flash)
   const filterDetails = isAof ? aofFilterDetails : (isFlashList ? zoomFilterDetails : cashFilterDetails)
   const filteredList = isAof ? aofGameList : (isFlashList ? zoomGameList : cashGameList)
-  const filteredListUpdated = filteredList.filter((item) => item.coinType === 1)
 
   const gameSelected = useRef(null)
   const buyInModalRef = useRef(null)
   const aofModalRef = useRef(null)
-
-  const practiceGamesItem = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -334,7 +331,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
-                list={practiceGamesItem ? [practiceGamesItem, ...filteredListUpdated] : filteredList}
+                list={filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
                 onLongPress={onLongPress}
