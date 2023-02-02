@@ -55,7 +55,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
 
   const onTitlePress = useRef(() => {
     if (showHelper) {
-      trackEventCleverTap(TRACK_EVENTS.GAME_QUESTIONMARK_CLICKED, store.Authstore, {
+      trackEventCleverTap(TRACK_EVENTS.GAME_QUESTIONMARK_CLICKED, store.AuthStore, {
         gameType: section.sectionRedirection?.helperHeader
       })
       store.ToasterStore.showDialog({

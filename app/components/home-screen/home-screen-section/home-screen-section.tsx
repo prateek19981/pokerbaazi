@@ -11,6 +11,7 @@ import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { PersonalisedTargetsHomeScreenTile } from '../../../components/personalised-targets-home-screen-tile'
 import { HomeFAQ } from '../home-faq/home-faq'
 import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -48,6 +49,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
   } = props
 
   const { colors, isDark } = useTheme()
+  const store = useStores()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
 

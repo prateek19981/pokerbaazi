@@ -32,9 +32,6 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
   const store = useStores()
   const height = width * (80 / 322)
   const onContainerPress = () => {
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_BANNER_CLICKED_IT, store.AuthStore, {
-      banner_name: 'how to play'
-    })
     if (onPress) {
       onPress()
     } else {

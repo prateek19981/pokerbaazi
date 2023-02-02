@@ -215,7 +215,6 @@ export const TRACK_EVENTS = {
   POKERSCHOOL_VIDEO_LANGUAGE_CHANGED: 'pokerschool_video_language_changed',
   FAQ_CLICKED: 'faq_clicked',
   GAME_QUESTIONMARK_CLICKED: 'game_questionmark_clicked',
-  HOW_TO_PLAY_BANNER_CLICKED_IT: 'how_to_play_banner_clicked_it',
   DEPOSIT_CODE_BANNER_CLICKED: 'deposit_code_banner_clicked',
   UPDATE_YOUR_KYC_BANNER_CLICKED: 'update_your_kyc_banner_clicked',
 
