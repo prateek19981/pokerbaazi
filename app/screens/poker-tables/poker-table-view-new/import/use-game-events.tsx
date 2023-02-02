@@ -1333,6 +1333,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.raiseAction?.current?.hide()
         }
         if (modals.raiseAction.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+          // TODO: - Remove this, when server sends 'game.auto_post_bb' event for hiding Post Blind button
+          modals.postBlinds.current?.hide()
           modals.playerAction?.current?.show(params)
           modals.raiseAction?.current?.setData(params)
         }
@@ -1359,6 +1361,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-player-advance-action-show') {
         const stake = gameState?.userSeats.find(user => user.seatId === gameState?.userSeatId)?.stake || 0
         if (!gameState?.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
+          // TODO: - Remove this, when server sends 'game.auto_post_bb' event for hiding Post Blind button
+          modals.postBlinds.current?.hide()
           modals.advanceAction?.current?.show(params)
         }
       } else if (event === 'table-player-advance-action-hide') {
