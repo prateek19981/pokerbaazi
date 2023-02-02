@@ -43,7 +43,7 @@ export const CustomAudioPlayerComponent = observer(
     }
 
     const getTotalDuration = useRef(() => {
-      return audioAdapter?.getDuration()
+      return audioAdapter?.getDuration() || 0
     }).current
 
     const getProgress = async () => {
