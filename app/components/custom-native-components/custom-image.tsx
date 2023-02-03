@@ -42,7 +42,7 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
   } = props
 
   const imageRef = useRef<any>(null)
-  const [loaded, setLoaded] = useState(false)
+  // const [loaded, setLoaded] = useState(false)
 
   const imageWidth = width ? { width } : {}
   const imageHeight = height ? { height } : {}
@@ -51,10 +51,10 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
     imageRef.current.setNativeProps(nativeProps)
   }
 
-  const onImageLoad = (e) => {
-    onLoad?.(e)
-    setLoaded(true)
-  }
+  // const onImageLoad = (e) => {
+  //   onLoad?.(e)
+  //   setLoaded(true)
+  // }
 
   useImperativeHandle(ref, () => ({ setNativeProps }))
   if (source?.isLocal) {
@@ -64,7 +64,7 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
   } else {
     return (
       <View style={[style, styles.Container, containerStyle]}>
-        <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest} onLoad={onImageLoad}/>
+        <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest}/>
         {/* { */}
         {/*  !loaded && <CustomFastImage source={placeholder} style={[style, styles.Placeholder, imageWidth, imageHeight]} {...rest}/> */}
         {/* } */}

@@ -121,6 +121,12 @@ const staticConfigActions = (self) => ({
 
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
+
+      self.tutorialConfig = AppStaticConfigData.tutorialConfig
+      self.tutorialUsersData = AppStaticConfigData.tutorialUsersData
+      self.tutorialEnableConfig = AppStaticConfigData.tutorialEnableConfig
+      self.achievementsConfig = AppStaticConfigData.achievementsConfig
+
       const response = yield Api.getAppStaticConfig(segmentKey)
       const data = response?.msg
 
@@ -181,8 +187,6 @@ const staticConfigActions = (self) => ({
 
         if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
-        // refreshing tutorialConfig after ever app start
-        self.tutorialConfig = AppStaticConfigData.tutorialConfig
         if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
 
         if (data.tutorialEnableConfig) self.tutorialEnableConfig = data.tutorialEnableConfig
@@ -197,8 +201,6 @@ const staticConfigActions = (self) => ({
 
         if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
 
-        // refreshing achievementsConfig after ever app start
-        self.achievementsConfig = AppStaticConfigData.achievementsConfig
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
 
         const homeConfig = data.homeConfig

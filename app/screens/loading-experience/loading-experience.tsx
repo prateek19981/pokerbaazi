@@ -49,9 +49,9 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
 
   useEffect(() => {
     (async () => {
-      if (!isProPlayer) {
-        CustomFastImage.preload([images['image_background_tutorial_1'], images['image_desk_tutorial_1']])
-      }
+      // if (!isProPlayer) {
+      //   CustomFastImage.preload([images['image_background_tutorial_1'], images['image_desk_tutorial_1']])
+      // }
       animateTiming(progress, 1, { duration: 5000 }).then(() => {
         store.AuthStore.setTutorialShow(false)
         navigation.navigate('LobbyNavigator')

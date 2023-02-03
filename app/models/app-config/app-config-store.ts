@@ -63,23 +63,23 @@ const appStaticActions = self => ({
         homeBanners.homeFtd = data.homeFtd || self.homeBanners.homeFtd || []
         homeBanners.homeKyc = data.homeKyc || self.homeBanners.homeKyc || []
 
-        Object.keys(homeBanners).forEach(bannerCategory => {
-          homeBanners[bannerCategory]?.forEach(banner => {
-            if (banner.imageUri) {
-              const uri = banner.imageUri
-              bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
-            }
-          })
-        })
-
-        self.appAllGames?.forEach(banner => {
-          if (banner.imageUri) {
-            const uri = banner.imageUri
-            bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
-          }
-        })
-
-        CustomFastImage.preload(bannersToPreload)
+        // Object.keys(homeBanners).forEach(bannerCategory => {
+        //   homeBanners[bannerCategory]?.forEach(banner => {
+        //     if (banner.imageUri) {
+        //       const uri = banner.imageUri
+        //       bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
+        //     }
+        //   })
+        // })
+        //
+        // self.appAllGames?.forEach(banner => {
+        //   if (banner.imageUri) {
+        //     const uri = banner.imageUri
+        //     bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
+        //   }
+        // })
+        //
+        // CustomFastImage.preload(bannersToPreload)
 
         self.homeBanners = homeBanners
 
