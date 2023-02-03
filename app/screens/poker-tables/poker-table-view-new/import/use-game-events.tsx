@@ -1524,7 +1524,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         const { userId } = store.AuthStore
         if ((userId === params.chatMessage.userId) ||
           (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
-          gameState?.setState({ chatMessages: [params.chatMessage, ...[gameState.chatMessages || []]].slice(0, 20) })
+          gameState?.setState({ chatMessages: [params.chatMessage, ...(gameState.chatMessages || [])].slice(0, 20) })
           sharedComponents.chat?.current?.addMessage()
         }
       } else if (event === 'table-user-seated') {
