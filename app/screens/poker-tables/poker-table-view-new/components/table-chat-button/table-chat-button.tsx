@@ -37,7 +37,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
       },
     )
 
-    sharedComponents?.chat.current && sharedComponents?.chat.current.show(gameState)
+    sharedComponents?.chat?.current?.show(gameState)
   }).current
 
   if (table.isZoom || table.isTutorial) {
