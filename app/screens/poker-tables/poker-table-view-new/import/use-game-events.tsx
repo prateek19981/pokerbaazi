@@ -1422,6 +1422,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-add-on-modal-hide') {
         modals.addOn?.current?.hide()
       } else if (event === 'table-rejoin-show') {
+        // TODO: - Remove this, when server sends 'game.auto_post_bb' event for hiding Post Blind button
+        modals.postBlinds.current?.hide()
         modals.reJoin?.current?.show(params.isAutoSitout)
       } else if (event === 'table-rejoin-hide') {
         modals.reJoin?.current?.hide()
