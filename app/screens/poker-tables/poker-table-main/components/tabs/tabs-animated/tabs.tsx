@@ -122,6 +122,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const removeTab = useRef((index: number, duration = animationDuration) => {
+    if (!tabsInfo[index]) return
     hideCards(index, 0)
     toggleTurnTimer(index, 0, 0)
     if (index < maximumTabs && tabsInfo[index].active) {
@@ -178,6 +179,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const showCards = useRef((index: number, cards: string[], duration = animationDuration) => {
+    if (!tabsInfo[index]) return
     tabsInfo[index]?.tabCardsRef?.forEach((cardRef, index) => {
       if (cards[index]) {
         cardRef.setIcon(cards[index])
@@ -195,7 +197,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const setGameId = useRef((index: number, gameId: number, isZoom = false) => {
-
+    if (!tabsInfo[index]) return
     const tabInfo = tabsInfo[index]
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
       if (isZoom) {
@@ -219,6 +221,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const setTabTimer = useRef((tableIndex: number, time: number|string) => {
+    if (!tabsInfo[tableIndex]) return
     tabsInfo[tableIndex].tabTimerRef.setNativeProps({ text: `${time}` })
   }).current
 

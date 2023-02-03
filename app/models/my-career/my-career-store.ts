@@ -25,13 +25,14 @@ export const MyCareerModel = types
     setStatsLoading: (gameType: string, value: boolean) => {
       self.isStatsLoading = { ...self.isStatsLoading, [gameType]: value }
     },
-    pushLoadingUsers: (userId: any, gameType: string) => {
-      if (!self.statsLoadingUsers[userId]) {
-        self.statsLoadingUsers = { ...self.statsLoadingUsers, [userId]: { [gameType]: true } }
-      }
-      else {
-        self.statsLoadingUsers = { ...self.statsLoadingUsers, [userId]: { ...self.statsLoadingUsers[userId], [gameType]: true } }
-      }
+    pushLoadingUsers: (userIds: any, gameType: string) => {
+      userIds.forEach(userId => {
+        if (!self.statsLoadingUsers[userId]) {
+          self.statsLoadingUsers = { ...self.statsLoadingUsers, [userId]: { [gameType]: true } }
+        } else {
+          self.statsLoadingUsers = { ...self.statsLoadingUsers, [userId]: { ...self.statsLoadingUsers[userId], [gameType]: true } }
+        }
+      })
     }
   }))
   .actions((self) => ({
@@ -40,16 +41,17 @@ export const MyCareerModel = types
     },
 
     getMyCareerStats: flow(function* (gameType: string, userIds: any, miniGameType = [], noToaster = false) {
-      const tempUserId = userIds
-      const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join() }
       try {
+        userIds = userIds.filter(userId => userId)
+        const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join() }
+
         self.setStatsLoading(gameType, true)
         const { msg } = yield Api.getMyCareerStats(payload)
         const { userData } = msg
         self.data[gameType] = userData || {}
         self.noStatisticFound = false
         self.setStatsLoading(gameType, false)
-        self.pushLoadingUsers(tempUserId, gameType)
+        self.pushLoadingUsers(userIds, gameType)
         return self.data
       } catch (error) {
         self.data[gameType] = {}

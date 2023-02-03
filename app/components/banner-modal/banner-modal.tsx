@@ -68,7 +68,7 @@ export const BannerModal: FunctionComponent = observer(() => {
               style={styles.BannerImage}
               resizeMode={'contain'}
               onLoadEnd={onLoad}
-              onLoadStart={Device.isAndroid ? onLoad : null}
+              onLoadStart={Device.isAndroid ? onLoad : undefined}
               placeholder={null}
             />
           )}
