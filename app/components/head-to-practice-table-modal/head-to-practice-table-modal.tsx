@@ -22,7 +22,7 @@ export const HeadToPracticeTableModal = observer(() => {
   useFocusEffect(
     useCallback(() => {
       if (headToPracticeGamesModalVisible) {
-        buttonAnimationRef.current.animateButton()
+        buttonAnimationRef.current?.animateButton()
       }
     }, [headToPracticeGamesModalVisible]),
   )
@@ -45,7 +45,7 @@ export const HeadToPracticeTableModal = observer(() => {
 
     hide()
     navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
-    buttonAnimationRef.current.resetAnimation()
+    buttonAnimationRef.current?.resetAnimation()
   }).current
 
   if (!headToPracticeGamesModalVisible) {
