@@ -245,10 +245,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           Storage.remove('IOS_NOTIFICATION', false)
         }
 
-        if (store.AppStateStore.showHowToPlayPokerModal) {
-          navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
-        }
-
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
         handleDeviceLanguage()

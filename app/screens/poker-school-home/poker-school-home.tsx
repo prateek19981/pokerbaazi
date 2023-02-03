@@ -156,10 +156,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         Storage.remove('IOS_NOTIFICATION', false)
       }
 
-      if (store.AppStateStore.showHowToPlayPokerModal) {
-        navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
-      }
-
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()

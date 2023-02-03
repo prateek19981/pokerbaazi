@@ -179,7 +179,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
       if (result?.authType === 'login') {
         addLoginEvent(SignInMethods.SignInTrueCaller)
       } else {
-        store.AppStateStore.setShowHowToPlayPokerModal(true)
         store.AppStateStore.setAppSessionCount(0)
         store.AuthStore.setTutorialShow(false)
         addRegisterEvent(SignInMethods.SignInTrueCaller)
