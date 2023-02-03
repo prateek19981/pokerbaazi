@@ -258,7 +258,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (!table.isTableExiting) {
           try {
             const gameState = table?.c?.gameState
-            const usersBalance = gameState?.userSeats.map(user => {
+            const usersBalance = gameState?.userSeats?.map(user => {
               const balance = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
               return { seatId: user.seatId, balance }
             })
@@ -292,7 +292,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             }
 
             //  blocks.player?.current?.balance(usersBalance)
-            usersBalance.forEach(
+            usersBalance?.forEach(
               ({ seatId, balance }) => blocks.player?.current?.getByIndex(seatId)?.setBalance(balance),
             )
           } catch (err) {
@@ -656,7 +656,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex()?.reset(shouldAnimateOnReset),
           sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, 0, true),
-          Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset)) || []),
+          // Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset)) || []),
+          Promise.all(blocks.winner?.current?.getAll()?.map(async (winner) => {
+            await winner.reset(shouldAnimateOnReset)
+          }) || []),
           Promise.all(blocks.player?.current?.getAll()?.map(async (player) => {
             const status = player.getStatus()
             await Promise.all([

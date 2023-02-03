@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImageBackground, SwipeModal, StatusBar } from '@components'
 import { colors } from '@theme'

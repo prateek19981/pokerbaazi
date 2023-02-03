@@ -374,12 +374,12 @@ const pokerTableMainViews = (self) => ({
 
   get isBBTourneySelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('Tourney')
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('Tourney')
   },
 
   get isBBCashGameSelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('CashGame')
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('CashGame')
   },
 
   get isSoundSelected() {

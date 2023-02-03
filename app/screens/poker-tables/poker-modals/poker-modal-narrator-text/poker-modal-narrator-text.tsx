@@ -47,7 +47,7 @@ export const PokerModalNarratorText = observer(
       const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
       const audio = sound?.[languagePreferred]
       if (audio) {
-        await audioPlayerRef.current.resetAudio()
+        audioPlayerRef.current?.resetAudio()
         setSound(audio)
       }
 
@@ -74,7 +74,7 @@ export const PokerModalNarratorText = observer(
       ])
 
       /** playing audio at the end when animation and state of new sound has been set. */
-      if (audio) {
+      if (audio && audioPlayerRef.current) {
         await audioPlayerRef.current.load(tutorialSounds[languagePreferred][audio])
         audioPlayerRef.current.play()
         audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
@@ -83,15 +83,15 @@ export const PokerModalNarratorText = observer(
     }
 
     const resetHandler = () => {
-      audioPlayerRef.current.resetAudio()
+      audioPlayerRef.current?.resetAudio()
       setSound('')
     }
 
     const toggleAudio = (state) => {
       if (state?.pause) {
-        audioPlayerRef.current.pause()
+        audioPlayerRef.current?.pause()
       } else {
-        audioPlayerRef.current.play()
+        audioPlayerRef.current?.play()
       }
     }
 

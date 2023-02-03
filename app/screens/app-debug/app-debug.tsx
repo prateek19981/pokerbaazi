@@ -22,6 +22,7 @@ import { config } from '@config'
 
 import { makeStyles } from './app-debug.styles'
 import { translate } from '@translate'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -185,7 +186,8 @@ export const AppDebug = observer(() => {
       type: 'toggle',
       title: 'Enable UAT',
       onPress: toggleUAT,
-      value: uatConfig.uatEnabled
+      value: uatConfig.uatEnabled,
+      disabled: Device.isProd && !uatConfig.uatEnabled,
     },
     {
       key: 'mmkv-storage',
@@ -380,6 +382,7 @@ export const AppDebug = observer(() => {
       </View>
       {
         menuItems[activeTab]?.map(menuItem => {
+          if (menuItem.disabled) return null
           const isToggle = menuItem.type === 'toggle'
           const isNavigation = menuItem.type === 'navigation'
           return (
