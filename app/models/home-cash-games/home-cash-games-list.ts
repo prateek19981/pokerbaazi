@@ -139,8 +139,7 @@ export const HomeCashGamesGroupsListModel = types
         const coinTypeIds = []
         if (listType === GAME_LIST_TYPE.CASH_GAME) {
           coinTypeIds.push(COIN_TYPE.CASH)
-        }
-        if (listType === GAME_LIST_TYPE.PRACTICE_GAME || self.rootStore.CashierStore.totalBalance < 10) {
+        } else if (listType === GAME_LIST_TYPE.PRACTICE_GAME) {
           coinTypeIds.push(COIN_TYPE.PRACTICE)
         }
         const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : []
