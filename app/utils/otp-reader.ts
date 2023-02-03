@@ -9,8 +9,10 @@ export const OTPReader = {
     if (Device.isAndroid) {
       RNOtpVerify.getOtp().then(() => RNOtpVerify.addListener((message: string) => {
         try {
-          const otp = /(\d{6})/g.exec(message)[1]
-          otpHandler && otpHandler(otp, message)
+          if (message) {
+            const otp = /(\d{6})/g.exec(message)?.[1]
+            otpHandler && otpHandler(otp, message)
+          }
         } catch (e) {
           Sentry.log(`OTP listening error: ${e}`)
         }
