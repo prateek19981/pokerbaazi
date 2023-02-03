@@ -60,6 +60,10 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     navigation.navigate('CashierAddCash', { couponApplied: ftdFeaturedCode, couponMinDeposit: 0 })
   }).current
 
+  const onKycPress = useRef(() => {
+    navigation.navigate('DrawerKycWrapper')
+  }).current
+
   if (section.key) {
     switch (section.key) {
       case 'FAQ':
@@ -240,7 +244,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                   trackEventCleverTap(TRACK_EVENTS.UPDATE_YOUR_KYC_BANNER_CLICKED, store.AuthStore, {
                     banner_name: section.key
                   })
-                  onFtdPress()
+                  onKycPress()
                 }}
                 appLanguage={appLanguage}
                 homeBanners={homeBanners}
