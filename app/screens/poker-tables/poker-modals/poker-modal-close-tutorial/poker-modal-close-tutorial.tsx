@@ -89,7 +89,8 @@ export const PokerModalCloseTutorial = observer(
 
       hide(closingTutorialManually, tableToExit)
       if (tableToExit) {
-        tableToExit?.setTableExiting(true)
+        tableToExit.closeTutorial()
+        tableToExit.setTableExiting(true)
         goBack(params)
         store?.PokerTables?.exitTable(tableToExit, true)
         tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})

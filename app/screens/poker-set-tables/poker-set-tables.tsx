@@ -120,9 +120,8 @@ export const PokerSetTables = observer(() => {
     else if (event === 'table-close-tutorial') {
       const tableToExit = store.PokerTables?.activeTable
       if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL) {
-        store.AppStateStore.setTutorialClosed(false)
-        store.AppStateStore.setStartTutorialVisible(false)
-        tableToExit?.setTableExiting(true)
+        tableToExit.closeTutorial()
+        tableToExit.setTableExiting(true)
         store.PokerTables?.exitTable(tableToExit, true)
         Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
           { text: translate(`commonMessages.continue`), onPress: () => { } },

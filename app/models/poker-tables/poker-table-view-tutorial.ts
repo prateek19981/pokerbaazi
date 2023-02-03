@@ -280,16 +280,15 @@ const pokerTableModelHooks = (self) => ({
       await self.handleGamePlayEvents(events)
     } catch (error) {
       Logger.error('Error in handling gameplay events', error)
-    } finally {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, self.rootStore.AuthStore, {
-        screenNumber: self.rootStore.UserStore.tutorialScreenNo
-      })
-      self.rootStore.AppStateStore.setTutorialClosed(false)
-      self.rootStore.AppStateStore.setStartTutorialVisible(false)
-      self.rootStore.UserStore.setTutorialScreenNum(0)
-      self.room.fireAnimationEvent('table-close-tutorial', {})
-      self.setPlayingTutorial(false)
     }
+  },
+
+  closeTutorial: () => {
+    self.rootStore.AppStateStore.setTutorialClosed(false)
+    self.rootStore.AppStateStore.setStartTutorialVisible(false)
+    self.rootStore.UserStore.setTutorialScreenNum(0)
+    self.room.fireAnimationEvent('table-close-tutorial', {})
+    self.setPlayingTutorial(false)
   },
 
   resetGameplay: async () => {

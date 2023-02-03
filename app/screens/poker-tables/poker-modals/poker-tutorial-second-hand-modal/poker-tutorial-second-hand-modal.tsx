@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { Text, View } from 'react-native'
 
 import { CustomFastImage, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
@@ -40,6 +40,10 @@ export const PokerTutorialSecondHandModal = observer(
         screenNumber: tutorialScreenNo
       })
     }).current
+
+    useEffect(() => {
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { })
+    }, [])
 
     const navigateToPracticeGames = () => {
       hide()

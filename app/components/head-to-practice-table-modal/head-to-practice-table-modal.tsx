@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImageBackground, SwipeModal, StatusBar } from '@components'
@@ -26,6 +26,10 @@ export const HeadToPracticeTableModal = observer(() => {
       }
     }, [headToPracticeGamesModalVisible]),
   )
+
+  useEffect(() => {
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { })
+  }, [])
 
   const hide = useRef(() => {
     store.UserStore.setHeadToPracticeGamesModalVisible(false)
