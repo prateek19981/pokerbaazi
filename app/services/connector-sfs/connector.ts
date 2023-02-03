@@ -871,7 +871,8 @@ export class SfsConnector extends SfSBaseConnector {
                 tableName: roomName,
                 lobbyId: roomProperties?.lobbyId,
                 gameId: roomProperties?.miniGameTypeId,
-                numberOfSeats: roomProperties?.tableSize
+                numberOfSeats: roomProperties?.tableSize,
+                coinTypeId: roomProperties.coinTypeId
               })
             }
           })
@@ -910,7 +911,7 @@ export class SfsConnector extends SfSBaseConnector {
   /**
  * Handles auto opening and reconnection of user joined tables other than flash for new game server
  */
-  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number}>) {
+  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number, coinTypeId:number}>) {
     joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
       const result = {
         zoomTable: null,
@@ -928,7 +929,8 @@ export class SfsConnector extends SfSBaseConnector {
         serverAddress: table.serverAddress || '',
         newGameEngine: true,
         gameId: table.gameId || 1,
-        numberOfSeats: table.numberOfSeats
+        numberOfSeats: table.numberOfSeats,
+        coinTypeId: table.coinTypeId
       }
       this.fireLobbyDataEvent('zoom-go-to-table', result)
     })

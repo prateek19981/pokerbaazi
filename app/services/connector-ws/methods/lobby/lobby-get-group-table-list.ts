@@ -35,6 +35,7 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
         newGameEngine: false,
         uniquePlayerId: 0,
         zoomConfigId: 0,
+        coinTypeId: this.parseInt(table.coinType),
       })
     })
   }

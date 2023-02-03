@@ -107,6 +107,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         uniquePlayerId: item.uniquePlayerId,
         zoomConfigId: item.zoomConfigId,
         serverAddress: item.serverAddress,
+        coinTypeId: item.coinTypeId,
       })
 
       if (item.newGameEngine) {

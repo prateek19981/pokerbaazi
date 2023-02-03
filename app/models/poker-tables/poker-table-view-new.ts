@@ -14,6 +14,7 @@ import {
   NUMBER_OF_CARDS,
   ROOM_JOIN_ERROR,
   TABLE_QUIT_REASON,
+  COIN_TYPE,
 } from '@constants'
 import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
 
@@ -27,7 +28,8 @@ const pokerTableProps = {
   zoomConfigId: types.optional(types.integer, 0),
   startingPlayerChips: types.optional(types.integer, 0),
   isSitOutDummyTable: types.optional(types.boolean, false),
-  isDummy: types.optional(types.boolean, false)
+  isDummy: types.optional(types.boolean, false),
+  coinTypeId: types.maybeNull(types.integer)
 }
 
 const pokerTableInstances = () => ({
@@ -776,6 +778,10 @@ const pokerTableSetActions = (self) => ({
     self.room = room
   },
 
+  setCoinTypeId: function (id) {
+    self.coinTypeId = id
+  },
+
   setIsJoiningSimilarTable(value: boolean) {
     if (value !== self.isJoiningSimilarTable) self.isJoiningSimilarTable = value
   },
@@ -1023,6 +1029,10 @@ const pokerTableViews = (self) => ({
 
   get numberOfCards() {
     return GameVariantsCards[self.gameId]
+  },
+
+  get isPracticeTable() {
+    return self.coinTypeId === COIN_TYPE.PRACTICE
   },
 
   get isTableAllInFold() {

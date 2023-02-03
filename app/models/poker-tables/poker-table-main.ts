@@ -179,6 +179,7 @@ const pokerTableMainActions = (self) => ({
         table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
       }
       table.setNumberOfSeats(tableInfo.numberOfSeats)
+      table.setCoinTypeId(tableInfo.coinTypeId)
       self.openTables.push(table)
       return table
 
