@@ -20,7 +20,7 @@ function processUserOpenTableList(this: LobbyConnector, response: any) {
     })
   }
   if (openTableList.length > 0) {
-    this.fireDataEvent('table-close-tutorial', {})
+    this.fireDataEvent('table-close-tutorial', { tutorialClosedManually: true })
     this.fireDataEvent('current-playing-table', openTableList)
   }
 }

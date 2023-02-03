@@ -1,5 +1,4 @@
 import { Device } from "@utils"
-import { getSource } from "../../utils/load-images/images.utils"
 
 export const tutorialUsersData = {
   userName: {
@@ -379,10 +378,11 @@ export const tutorialConfig = {
     { cmd: 'game.toggle_pause_gameplay_button', params: { show: false }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.toggle_next_button', params: { show: false }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.cumulativeWinnerInfo', params: { "cumulativePotAmount": 160.00, "cumulativePotAmountWithoutRake": 160.00, "winnersData": [{ "userName": tutorialUsersData.userName.secondUser, "seatId": 2, "cumulativeProfitLoss": 90 }] }, delay: { english: 1000, hindi: 1000 } },
-    { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 3, "caption": "Inuse", "userChips": 290, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Check", "isPlaying": true }, { "seatId": 1, "caption": "Fold", "userChips": 230.00, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Fold", "isPlaying": false }, { "seatId": 2, "caption": "Inuse", "userChips": 130.00, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Check", "isPlaying": true }], "isGameStarted": true }, delay: { english: 1500, hindi: 1500 } },
+    { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 3, "caption": "Inuse", "userChips": 290, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Check", "isPlaying": true }, { "seatId": 1, "caption": "Fold", "userChips": 180.00, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Fold", "isPlaying": false }, { "seatId": 2, "caption": "Inuse", "userChips": 130.00, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Check", "isPlaying": true }], "isGameStarted": true }, delay: { english: 1500, hindi: 1500 } },
     { cmd: 'game.quit_table', params: { "isSuccess": true, "code": 4, "respId": null }, delay: { english: 0, hindi: 0 } },
     { cmd: 'zoomlobby.quit_game', params: { "uniquePlayerId": 100, "reasonCode": 3 }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.reset_data', params: { timestamp: new Date() }, delay: { english: 1500, hindi: 1500 } },
+    { cmd: 'game.show_practice_game_modal', params: { tutorialClosedManually: false }, delay: { english: 0, hindi: 0 } }
   ],
   resetGamePlay: [
     { cmd: 'game.quit_table', params: { "isSuccess": true, "code": 4, "respId": null }, delay: { english: 0, hindi: 0 } },

@@ -1,7 +1,7 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent } from '@utils'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
@@ -233,11 +233,14 @@ const rootAppStateActions = (self) => {
             /** Exiting the tutorial if user has already joined rooms for new game server  */
             const tableToExit = self.PokerTables.activeTable
             if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
-              tableToExit.closeTutorial()
-              tableToExit.setTableExiting(true)
-              self.PokerTables?.exitTable?.(tableToExit, true)
+              tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true })
               Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-                { text: translate(`commonMessages.continue`), onPress: () => { } },
+                {
+                  text: translate(`commonMessages.continue`),
+                  onPress: () => {
+                    RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+                  },
+                },
               ])
             }
 

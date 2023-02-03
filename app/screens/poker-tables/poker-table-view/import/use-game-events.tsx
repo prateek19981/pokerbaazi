@@ -842,7 +842,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.details.current?.rotate()
       }
       else if (event === 'table-close-tutorial') {
-        modals.closeTutorial?.current?.closeTutorial({ openModal: true })
+        modals.closeTutorial?.current?.closeTutorial(params?.tutorialClosedManually)
       }
       else if (event === 'table-mute-unmute-audio') {
         modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)

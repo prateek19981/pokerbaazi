@@ -27,13 +27,13 @@ export const PokerModalCloseTutorial = observer(
     const closeTutorialRef = useRef(null)
     const videoRef = useRef(null)
 
-    const goBack = useRef((params) => {
+    const goBack = useRef((tutorialClosedManually) => {
+      if (!tutorialClosedManually) {
+        store.UserStore.setHeadToPracticeGamesModalVisible(true)
+      }
       navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
       navigation.navigate('HomeNavigator')
 
-      if (params?.openModal) {
-        return store.UserStore.setHeadToPracticeGamesModalVisible(true)
-      }
     }).current
 
     /** Looping through all the events that are ongoing to pause or resume all those events
@@ -54,9 +54,18 @@ export const PokerModalCloseTutorial = observer(
       table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause })
     }
 
+    const handleClearTutorialEvents = () => {
+      const { tutorialTimer } = store.PokerTables?.activeTable || {}
+
+      if (!tutorialTimer) return
+      for (const key of Object.keys(tutorialTimer)) {
+        tutorialTimer?.[key]?.clear()
+        tutorialTimer?.[key]?.resume()
+      }
+    }
+
     const show = useRef(() => {
       const { setTutorialModalOpened, setShowPauseButton, setPauseGameplay } = store.PokerTables?.activeTable || {}
-
       handlePauseTutorialEvents(true)
       setShowPauseButton?.(false)
       setPauseGameplay?.(true)
@@ -68,12 +77,10 @@ export const PokerModalCloseTutorial = observer(
       videoRef.current?.stopAsync()
     }).current
 
-    const hide = useRef((closingTutorialManually?, tableToExit?) => {
-      const { setTutorialModalOpened, setShowPauseButton, setPauseGameplay, pausedManually } =
-        tableToExit || store.PokerTables?.activeTable || {}
-      if (!closingTutorialManually) {
-        handlePauseTutorialEvents(false)
-      }
+    const hide = useRef(() => {
+      const { setTutorialModalOpened, setShowPauseButton, setPauseGameplay, pausedManually, clearTutorialTimer } = store.PokerTables?.activeTable || {}
+      handleClearTutorialEvents()
+      clearTutorialTimer?.()
       setTutorialModalOpened?.(false)
       setShowPauseButton?.(true)
       if (!pausedManually) {
@@ -83,21 +90,20 @@ export const PokerModalCloseTutorial = observer(
       closeTutorialRef.current?.hide()
     }).current
 
-    const closeTutorial = useRef((params) => {
+    const closeTutorial = useRef((tutorialClosedManually?) => {
       const tableToExit = store.PokerTables.activeTable
-      const { closingTutorialManually } = params || {}
-
-      hide(closingTutorialManually, tableToExit)
-      if (tableToExit) {
-        tableToExit.closeTutorial()
-        tableToExit.setTableExiting(true)
-        goBack(params)
-        store?.PokerTables?.exitTable(tableToExit, true)
-        tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
-      }
-      stopVideo()
       store.AppStateStore.setTutorialClosed(false)
-      store.AppStateStore.setStartTutorialVisible(false)
+      hide()
+      if (tableToExit) {
+        tableToExit.setPlayingTutorial(false)
+        tableToExit.setTableExiting(true)
+        goBack(tutorialClosedManually)
+        tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
+        store?.PokerTables?.exitTable(tableToExit, true)
+      }
+      store.PokerTables.setActiveTable(null)
+      stopVideo()
+
     }).current
 
     const handleCloseTutorial = useRef(() => {
@@ -106,7 +112,7 @@ export const PokerModalCloseTutorial = observer(
       trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
         screenNumber: tutorialScreenNo,
       })
-      closeTutorial({ closingTutorialManually: true })
+      closeTutorial(true)
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, closeTutorial }))

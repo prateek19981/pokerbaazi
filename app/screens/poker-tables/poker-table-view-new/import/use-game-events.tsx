@@ -373,11 +373,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       if (event === 'table-init') {
 
-        // hiding the placeholders in case of tutorial
-        if (params.isTutorial) {
-          modals.tableTutorialAnimations?.current.hidePlaceholders()
-          modals.narratorText?.current?.show()
-        }
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
         if (params.isZoomGame && params.isDummyTable) {
           // console.log('===== table-init+zoom / SHIFT-SEATS ')
@@ -1588,7 +1583,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-show-hand-strength-meter') {
         modals.handStrengthMeter.current?.show()
       } else if (event === 'table-close-tutorial') {
-        modals.closeTutorial?.current?.closeTutorial({ openModal: true })
+        modals.closeTutorial?.current?.closeTutorial(params.tutorialClosedManually)
       } else if (event === 'table-highlight-user-cards-update') {
         blocks.dealCards?.current?.highlightCards(params.highlights)
       } else if (event === 'table-tutorial-reset-audio') {

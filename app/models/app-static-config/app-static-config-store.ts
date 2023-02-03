@@ -121,10 +121,8 @@ const staticConfigActions = (self) => ({
 
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
-
       self.tutorialConfig = AppStaticConfigData.tutorialConfig
       self.tutorialUsersData = AppStaticConfigData.tutorialUsersData
-      self.tutorialEnableConfig = AppStaticConfigData.tutorialEnableConfig
       self.achievementsConfig = AppStaticConfigData.achievementsConfig
 
       const response = yield Api.getAppStaticConfig(segmentKey)
@@ -511,7 +509,7 @@ export const AppStaticConfigModel = types
     },
 
     toggleEnableTutorial: () => {
-      self.tutorialEnableConfig = { ...self.tutorialEnableConfig, enableTutorial: !self.tutorialEnableConfig.enableTutorial }
+      self.tutorialEnableConfig = { enableTutorial: !self.tutorialEnableConfig.enableTutorial }
     },
 
   }))

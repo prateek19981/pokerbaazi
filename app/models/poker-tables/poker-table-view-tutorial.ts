@@ -53,7 +53,8 @@ const pokerTableInitState = () => ({
   tutorialModalOpened: false,
   pausedManually: false,
   resetTable: false,
-  isDetached: false
+  isDetached: false,
+  showHeadToPracticeModal: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -161,6 +162,8 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-toggle-pause-gameplay', params)
     } else if (cmd === 'game.tutorial_button_hide') {
       self.room.fireAnimationEvent('table-player-action-hide', params)
+    } else if (cmd === 'game.show_practice_game_modal') {
+      self.room.fireAnimationEvent('table-close-tutorial', params)
     }
   },
 
@@ -278,19 +281,12 @@ const pokerTableModelHooks = (self) => ({
     try {
       self.setPlayingTutorial(true)
       self.setTableExiting(false)
+      self.rootStore.AppStateStore.setStartTutorialVisible(false)
       const { events } = self.rootStore.AppStaticConfigStore.tutorialConfig
       await self.handleGamePlayEvents(events)
     } catch (error) {
       Logger.error('Error in handling gameplay events', error)
     }
-  },
-
-  closeTutorial: () => {
-    self.rootStore.AppStateStore.setTutorialClosed(false)
-    self.rootStore.AppStateStore.setStartTutorialVisible(false)
-    self.rootStore.UserStore.setTutorialScreenNum(0)
-    self.room.fireAnimationEvent('table-close-tutorial', {})
-    self.setPlayingTutorial(false)
   },
 
   resetGameplay: async () => {
@@ -318,6 +314,7 @@ const pokerTableModelHooks = (self) => ({
     const { userName } = self.rootStore.AppStaticConfigStore.tutorialUsersData
     const { userSeats, roomProperties } = self.rootStore.AppStaticConfigStore.tutorialConfig
     const { numberOfSeats, bigBlind, smallBlind, handId } = roomProperties
+
     self.room.setRoomData(self.room, roomProperties)
     self.room.setUserList(userSeats)
     self.room.setGameHandId(handId)
@@ -339,7 +336,8 @@ const pokerTableModelHooks = (self) => ({
     gameState.isZoomGame = true
     gameState.isDummyTable = true
     gameState.isTutorial = true
-    self.room.fireDataEvent('table-init', gameState)
+
+    self.room.gameState.setState(gameState)
     self.room.fireAnimationEvent('table-init', gameState)
     // self.room.fireAnimationEvent('table-show-narrator-modal')
   },
@@ -477,12 +475,20 @@ const pokerTableSetActions = (self) => ({
     self.playingTutorial = value
   },
 
+  clearTutorialTimer() {
+    self.tutorialTimer = {}
+  },
+
   setTutorialModalOpened(value: boolean) {
     self.tutorialModalOpened = value
   },
 
   setPausedManually(value: boolean) {
     self.pausedManually = value
+  },
+
+  setTutorialClosedManually(value: boolean) {
+    self.tutorialClosedManually = value
   }
 })
 

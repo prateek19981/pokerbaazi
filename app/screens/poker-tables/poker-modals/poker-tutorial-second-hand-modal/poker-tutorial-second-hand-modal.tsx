@@ -47,7 +47,6 @@ export const PokerTutorialSecondHandModal = observer(
 
     const navigateToPracticeGames = () => {
       hide()
-      modals.closeTutorial?.current?.closeTutorial({ closingTutorialManually: true })
       navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
     }
 

@@ -120,11 +120,14 @@ export const PokerSetTables = observer(() => {
     else if (event === 'table-close-tutorial') {
       const tableToExit = store.PokerTables?.activeTable
       if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL) {
-        tableToExit.closeTutorial()
-        tableToExit.setTableExiting(true)
-        store.PokerTables?.exitTable(tableToExit, true)
+        tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true })
         Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-          { text: translate(`commonMessages.continue`), onPress: () => { } },
+          {
+            text: translate(`commonMessages.continue`),
+            onPress: () => {
+              RootNavigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
+            },
+          },
         ])
       }
     }

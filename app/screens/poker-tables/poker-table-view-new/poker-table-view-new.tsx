@@ -82,6 +82,11 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       // and will only execute in the end of table
       // initialization.
       if (event === 'table-init' && !table.initialized) {
+      // hiding the placeholders in case of tutorial
+        if (table.isTutorial) {
+          modals.tableTutorialAnimations?.current.hidePlaceholders()
+          modals.narratorText?.current?.show()
+        }
         table.setInitialized(true)
         if (table.newGameEngine) {
           table.setShiftingTable(false)

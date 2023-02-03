@@ -46,7 +46,7 @@ export const StartTutorialModal = observer(() => {
     const { isStartTutorialVisible, setTutorialClosed, isTutorialClosed } = store.AppStateStore
     const { tutorialScreenNo } = store.UserStore
 
-    if (isTutorialClosed || !store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial) {
+    if (isTutorialClosed || !store.AppStaticConfigStore?.tutorialEnableConfig?.enableTutorial) {
       return
     }
 
