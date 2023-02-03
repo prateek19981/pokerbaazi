@@ -61,6 +61,7 @@ const pokerTableInitState = () => ({
   shiftSeatsProgress: 0,
 
   isTableExiting: false,
+  isDetached: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -105,6 +106,7 @@ const pokerTableModelHooks = (self) => ({
       self.connector?.removeListener('room_join_error', self.roomJoinFailureListener)
       self.room?.removeListener('auto_quit_table', self.quitTableListener)
       self.room?.removeListener('zoom-lobby-player-status', self.sitOutListener)
+      self.isDetached = true
     } catch (e) {
       Logger.log(`Error while detaching ${self.roomId} : ${e}`)
     }
@@ -972,7 +974,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAlive() {
-    return isAlive(self)
+    return isAlive(self) && !self.isDetached
   },
 
   get isReady() {

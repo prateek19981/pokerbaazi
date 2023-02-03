@@ -313,7 +313,7 @@ class ApiService {
         throw error
       }
 
-    } else if (error.name === 'TypeError') {
+    } else if (error?.name === 'TypeError') {
       delete this.retryCounter[apiPath]
       throw new APIError('Network Error', ERROR_CODES.CUSTOM_API_TYPE_ERROR)
     } else {

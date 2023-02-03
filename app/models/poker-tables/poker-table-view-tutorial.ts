@@ -52,7 +52,8 @@ const pokerTableInitState = () => ({
   currentUserTurnTimer: {},
   tutorialModalOpened: false,
   pausedManually: false,
-  resetTable: false
+  resetTable: false,
+  isDetached: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -83,6 +84,7 @@ const pokerTableModelHooks = (self) => ({
     try {
       Logger.log(`PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
       roomManager.deleteRoom(self.uniquePlayerId)
+      self.isDetached = true
     } catch (e) {
       Logger.log(`Error while detaching ${self.roomId} : ${e}`)
     }
@@ -490,7 +492,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAlive() {
-    return isAlive(self)
+    return isAlive(self) && !self.isDetached
   },
 
   get c(): DummyRoomHandler {

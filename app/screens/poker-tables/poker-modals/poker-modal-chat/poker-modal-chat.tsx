@@ -378,7 +378,7 @@ const PokerModalChatComponent = memo(
         msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
         inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
       }
-      const msg = Device.isIOS ? message : message.length > 40 ? `${message.slice(0, 40)}...` : message
+      const msg = Device.isIOS ? message : message?.length > 40 ? `${message?.slice(0, 40)}...` : message
       replyNameRef.current.setNativeProps({ text: username })
       messageRef.current.setNativeProps({ text: msg })
       replyBoxRef.current.setNativeProps({ display: 'flex' })

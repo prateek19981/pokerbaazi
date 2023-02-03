@@ -630,8 +630,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       await animateTiming(collectProgress, 1, animate && { delay: duration * 0.5, duration })
       collectProgress.value = 0
       winChips.forEach(chip => {
-        chip.timeline.value = 0
-        chip.position.value = { x: 0, y: 0, reverse: false, active: false }
+        if (chip) {
+          chip.timeline.value = 0
+          chip.position.value = { x: 0, y: 0, reverse: false, active: false }
+        }
       })
 
       isLock.current = false
@@ -649,8 +651,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       queueRef.current = []
       potChips.forEach(chip => chip.reset())
       winChips.forEach(chip => {
-        chip.timeline.value = 0
-        chip.position.value = { x: 0, y: 0, reverse: false, active: false }
+        if (chip) {
+          chip.timeline.value = 0
+          chip.position.value = { x: 0, y: 0, reverse: false, active: false }
+        }
       })
     },
   }))

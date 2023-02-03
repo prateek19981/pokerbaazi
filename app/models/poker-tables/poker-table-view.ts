@@ -44,8 +44,8 @@ const pokerTableInitState = () => ({
   userKickedOut: false,
   isTableClosed: false,
   shiftSeatsProgress: 0,
-  isTableExiting: false
-
+  isTableExiting: false,
+  isDetached: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -83,6 +83,8 @@ const pokerTableModelHooks = (self) => ({
     self.c.removeAllListeners('reconnecting')
     self.c.removeAllListeners('connected')
     self.c.disconnect()
+
+    self.isDetached = true
   }),
 
   initializeConnector: flow(function*() {
@@ -342,7 +344,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAlive() {
-    return isAlive(self)
+    return isAlive(self) && !self.isDetached
   },
 
   // get connected() {
