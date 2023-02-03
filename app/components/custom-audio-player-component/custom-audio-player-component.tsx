@@ -31,9 +31,7 @@ export const CustomAudioPlayerComponent = observer(
     const progressInterval = useRef(null)
 
     const stopAudio = useRef(async () => {
-      if (audioAdapter) {
-        audioAdapter?.stop()
-      }
+      audioAdapter?.stop()
     }).current
 
     const onEnd = async () => {
@@ -47,7 +45,7 @@ export const CustomAudioPlayerComponent = observer(
     }).current
 
     const getProgress = async () => {
-      return new Promise((resolve: FunctionType) => audioAdapter.getCurrentTime(resolve))
+      return new Promise((resolve: FunctionType) => audioAdapter?.getCurrentTime(resolve))
     }
 
     const addProgressListener = () => {
@@ -81,15 +79,13 @@ export const CustomAudioPlayerComponent = observer(
     }).current
 
     const playAudio = useRef(async () => {
-      audioAdapter.play(onEnd)
+      audioAdapter?.play(onEnd)
       store.CustomAudioPlayerStore.setPlaying(true)
       store.CustomAudioPlayerStore.setTotalDuration(Math.floor(getTotalDuration()))
     }).current
 
     const pauseAudio = useRef(async () => {
-      if (audioAdapter) {
-        audioAdapter?.pause()
-      }
+      audioAdapter?.pause()
     }).current
 
     const resetAudio = useRef(async () => {
