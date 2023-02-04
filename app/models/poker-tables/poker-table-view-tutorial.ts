@@ -480,7 +480,12 @@ const pokerTableSetActions = (self) => ({
 
   setTutorialClosedManually(value: boolean) {
     self.tutorialClosedManually = value
-  }
+  },
+
+  setCoinTypeId: function (id) {
+    self.coinTypeId = id
+  },
+
 })
 
 const pokerTableViews = (self) => ({
