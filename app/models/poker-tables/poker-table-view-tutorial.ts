@@ -49,7 +49,6 @@ const pokerTableInitState = () => ({
   pauseGameplay: false,
   playingTutorial: false,
   tutorialTimer: {},
-  currentUserTurnTimer: {},
   tutorialModalOpened: false,
   pausedManually: false,
   resetTable: false,
@@ -175,12 +174,6 @@ const pokerTableModelHooks = (self) => ({
     resolve()
   },
 
-  resolvingCurrentUserTimeout: (cmd, resolve) => {
-    clearTimeout(self.currentUserTurnTimer[cmd])
-    delete self.currentUserTurnTimer[cmd]
-    resolve()
-  },
-
   /**
    * Looping through all of the game table events passed.
    * @param gameplay : { array of game table events }
@@ -212,10 +205,8 @@ const pokerTableModelHooks = (self) => ({
 
       } else if (event.userActionRequired) {
         await new Promise((resolve) => {
-          self.currentUserTurnTimer[event.cmd] = new Timer(() => self.resolvingCurrentUserTimeout(event.cmd, resolve), delay)
-          if (!event.waitForTimeToEnd) {
-            self.room.attachClickEventHandler(resolve)
-          }
+          setTimeout(resolve, delay)
+          self.room.attachClickEventHandler(resolve)
         })
         self.room.detachClickEventHandler()
       } else if (delay > 0 && !self.rootStore.UserStore.skipTutorial) {

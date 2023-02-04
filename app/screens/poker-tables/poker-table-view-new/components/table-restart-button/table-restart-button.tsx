@@ -22,7 +22,7 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
   const commonModalRef = useRef(null)
 
   const handlePauseTutorialEvents = async (pause: boolean) => {
-    const { tutorialTimer, currentUserTurnTimer } = store.PokerTables?.activeTable || {}
+    const { tutorialTimer } = store.PokerTables?.activeTable || {}
     if (!tutorialTimer) return
     await new Promise((resolve) => {
       for (const key of Object.keys(tutorialTimer)) {
@@ -32,27 +32,16 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
           tutorialTimer?.[key]?.resume()
         }
       }
-      for (const key of Object.keys(currentUserTurnTimer)) {
-        if (pause) {
-          currentUserTurnTimer?.[key]?.pause()
-        } else {
-          currentUserTurnTimer?.[key]?.resume()
-        }
-      }
       resolve(true)
     })
   }
 
   const clearTimers = async () => {
-    const { tutorialTimer, currentUserTurnTimer } = store.PokerTables?.activeTable || {}
+    const { tutorialTimer } = store.PokerTables?.activeTable || {}
     if (!tutorialTimer) return
     for (const key of Object.keys(tutorialTimer)) {
       clearTimeout(tutorialTimer?.[key])
       delete tutorialTimer?.[key]
-    }
-    for (const key of Object.keys(currentUserTurnTimer)) {
-      clearTimeout(currentUserTurnTimer?.[key])
-      delete currentUserTurnTimer?.[key]
     }
   }
 

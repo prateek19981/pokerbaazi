@@ -20,14 +20,6 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
     table.c.onPressNextButton()
     setPauseGameplay(false)
     store.UserStore.setSkipTutorial(false)
-
-    const { currentUserTurnTimer } = store.PokerTables?.activeTable || {}
-
-    if (!currentUserTurnTimer) return
-    for (const key of Object.keys(currentUserTurnTimer)) {
-      currentUserTurnTimer?.[key]?.clear()
-      currentUserTurnTimer?.[key]?.resume()
-    }
   }
 
   const handleLongPress = () => {
