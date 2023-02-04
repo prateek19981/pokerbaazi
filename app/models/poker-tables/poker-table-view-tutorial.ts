@@ -211,7 +211,12 @@ const pokerTableModelHooks = (self) => ({
         self.room.detachClickEventHandler()
       } else if (delay > 0 && !self.rootStore.UserStore.skipTutorial) {
         await new Promise(resolve => {
-          self.tutorialTimer[event.cmd] = new Timer(() => self.resolvingTimeout(event.cmd, resolve), delay)
+          self.tutorialTimer[event.cmd] = new Timer(() => {
+            // check added so that it will not run after tutorial is closed
+            if (self.rootStore?.AppStateStore?.isTutorialClosed) {
+              self.resolvingTimeout(event.cmd, resolve)
+            }
+          }, delay)
           self.room.attachNextEventHandler(resolve)
         })
         self.room.detachNextEventHandler()

@@ -54,11 +54,12 @@ export const PokerModalCloseTutorial = observer(
     }
 
     const handleClearTutorialEvents = () => {
-      const { tutorialTimer } = store.PokerTables?.activeTable || {}
+      const { tutorialTimer, clearTutorialTimer } = store.PokerTables?.activeTable || {}
       if (!tutorialTimer) return
       for (const key of Object.keys(tutorialTimer)) {
         tutorialTimer?.[key]?.clear()
       }
+      clearTutorialTimer?.()
     }
 
     const show = useRef(() => {
@@ -78,7 +79,6 @@ export const PokerModalCloseTutorial = observer(
       const { setTutorialModalOpened, setShowPauseButton, setPauseGameplay, pausedManually, clearTutorialTimer } =
         store.PokerTables?.activeTable || {}
       handleClearTutorialEvents()
-      clearTutorialTimer?.()
       setTutorialModalOpened?.(false)
       setShowPauseButton?.(true)
       if (!pausedManually) {
