@@ -11,6 +11,7 @@ import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
+import { AppLanguage } from '../../models/app-state'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -162,12 +163,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   const handleDeviceLanguage = () => {
-    const { setTutorialInHindi } = store.AppStateStore
+    const { appLanguage, toggleAppLanguage } = store.AppStateStore
     const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
-    if (HINDI_LANGUAGE.includes(deviceLanguage)) {
-      setTutorialInHindi(true)
-    } else {
-      setTutorialInHindi(false)
+    if (HINDI_LANGUAGE.includes(deviceLanguage) && appLanguage !== AppLanguage.HINDI) {
+      toggleAppLanguage()
     }
   }
 

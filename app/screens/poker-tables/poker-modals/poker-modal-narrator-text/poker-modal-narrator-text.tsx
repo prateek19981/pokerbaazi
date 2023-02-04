@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import LinearGradient from 'react-native-linear-gradient'
 import { animateTiming } from '../../poker-table-view-new/blocks'
+import { AppLanguage } from '../../../../models/app-state'
 
 export const PokerModalNarratorText = observer(
   forwardRef((props: NarratorTextProps, ref) => {
@@ -20,7 +21,7 @@ export const PokerModalNarratorText = observer(
     const store = useStores()
     const animatedTextOpacity = useSharedValue(1)
     const animatedTextTranslate = useSharedValue(0)
-    const { tutorialInHindi } = store.AppStateStore
+    const { appLanguage } = store.AppStateStore
 
     const TextContainerStyle = useAnimatedStyle(() => {
       return {
@@ -44,7 +45,7 @@ export const PokerModalNarratorText = observer(
     const updateText = async (params) => {
       const { text, sound } = params
       const { muteTutorialAudio } = store.AppStateStore
-      const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
+      const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
       const audio = sound?.[languagePreferred]
       if (audio) {
         audioPlayerRef.current?.resetAudio()

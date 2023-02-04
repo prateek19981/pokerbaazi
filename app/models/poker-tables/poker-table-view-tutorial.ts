@@ -7,6 +7,7 @@ import { roomManager } from '../../services/connector-dummy/room-manager'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
+import { AppLanguage } from '../app-state'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -179,8 +180,8 @@ const pokerTableModelHooks = (self) => ({
    * @param gameplay : { array of game table events }
    */
   handleGamePlayEvents: async(gameplay) => {
-    const { tutorialInHindi } = self.rootStore.AppStateStore
-    const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
+    const { appLanguage } = self.rootStore.AppStateStore
+    const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
     for (const event of gameplay) {
       const delay = event.delay?.[languagePreferred] || 0
 
@@ -287,8 +288,8 @@ const pokerTableModelHooks = (self) => ({
 
   resetGameplay: async () => {
     const { resetGamePlay } = self.rootStore.AppStaticConfigStore.tutorialConfig
-    const { tutorialInHindi } = self.rootStore.AppStateStore
-    const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
+    const { appLanguage } = self.rootStore.AppStateStore
+    const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
     for (const event of resetGamePlay) {
       const delay = event.delay?.[languagePreferred] || 0
 

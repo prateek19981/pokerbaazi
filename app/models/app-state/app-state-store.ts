@@ -21,7 +21,6 @@ export const AppStateModel = types
     showHowToUnlockFtd: types.optional(types.boolean, true),
     isBottom: types.optional(types.boolean, false),
     tableAnimations: types.optional(types.boolean, true),
-    tutorialInHindi: types.optional(types.boolean, false),
     muteTutorialAudio: types.optional(types.boolean, false),
     isProPlayer: types.optional(types.boolean, false),
   })
@@ -170,10 +169,6 @@ export const AppStateModel = types
 
     setStartTutorialVisible: (status: boolean) => {
       self.isStartTutorialVisible = status
-    },
-
-    setTutorialInHindi: (status: boolean) => {
-      self.tutorialInHindi = status
     },
 
     setMuteTutorialAudio: (status: boolean) => {

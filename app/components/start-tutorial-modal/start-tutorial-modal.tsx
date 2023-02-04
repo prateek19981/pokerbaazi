@@ -21,13 +21,14 @@ import { LOBBY_ID } from '@constants'
 
 import { styles } from './start-tutorial-modal.styles'
 import arrowLottie from './assets/arrowRight.json'
+import { AppLanguage } from '../../models/app-state'
 
 export const StartTutorialModal = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const buttonAnimationRef = useRef(null)
 
-  const { isStartTutorialVisible, setStartTutorialVisible, tutorialInHindi } = store.AppStateStore
+  const { isStartTutorialVisible, setStartTutorialVisible, appLanguage } = store.AppStateStore
 
   useFocusEffect(
     useCallback(() => {
@@ -92,17 +93,18 @@ export const StartTutorialModal = observer(() => {
     setTutorialClosed(true)
   }).current
 
-  const onToggleSwitchHandler = useRef(() => {
-    const { tutorialInHindi, setTutorialInHindi } = store.AppStateStore
+  const onToggleSwitchHandler = useCallback(() => {
     trackEventCleverTap(TRACK_EVENTS.TUTORIAL_LANGUAGE_CHANGE, store.AuthStore, {
-      toggle: !tutorialInHindi ? 'on' : 'off',
+      toggle: appLanguage === AppLanguage.HINDI ? 'on' : 'off',
     })
-    setTutorialInHindi(!tutorialInHindi)
-  }).current
+    store?.AppStateStore?.toggleAppLanguage()
+  }, [appLanguage])
 
   if (!isStartTutorialVisible) {
     return null
   }
+
+  console.log('re-render')
 
   return (
     <>
@@ -141,7 +143,7 @@ export const StartTutorialModal = observer(() => {
               <View style={styles.LearnInHindi}>
                 <CustomLottieView style={styles.ArrowLottie} source={arrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
                 <Text style={styles.HindiText}>{translate('tutorial.learnInHindi')}</Text>
-                <Switch value={tutorialInHindi} onValueChange={onToggleSwitchHandler} style={styles.Switch} />
+                <Switch value={appLanguage === AppLanguage.HINDI} onValueChange={onToggleSwitchHandler} style={styles.Switch} />
               </View>
               <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie
