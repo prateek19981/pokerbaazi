@@ -227,11 +227,11 @@ const postDeployProcess = async () => {
   if(userInput.updateDev){
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
     process.stdout.write(chalk.bold('\n\nUpdating dev branch, please wait'))
-    await execCommand(`git checkout dev`)
+    await execCommand(`HUSKY=0 git checkout dev`)
     process.stdout.write(chalk.bold(`\n\nMerging ${currentBranch} into dev branch`))
-    await execCommand(`git merge ${currentBranch}`)
+    await execCommand(`HUSKY=0 git merge ${currentBranch}`)
     process.stdout.write(chalk.bold(`\n\nPushing latest code to remote dev branch`))
-    await execCommand(`git push --no-verify`)
+    await execCommand(`HUSKY=0 git push --no-verify`)
     process.stdout.write(chalk.bold.green('\n\nDone!'))
     process.stdout.write('\n\n')
     clearInterval(progressFeedback)
@@ -277,9 +277,10 @@ async function saveChanges() {
 
     if (isHard && isRelease) await updateAndroidBuildVersionCode(config.version)
 
-    historyFileJson.unshift(update)
+    const updatedHistoryJson = historyFileJson.filter(historyItem => historyItem.version.includes('release'))
+    updatedHistoryJson.unshift(update)
 
-    await refreshFile(historyFile, historyFileJson)
+    await refreshFile(historyFile, updatedHistoryJson)
     await refreshFile(packageLock, packageLockJson)
     await refreshFile(packageFile, packageFileJson)
     await refreshFile(deployFile, deployJson)
