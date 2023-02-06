@@ -663,9 +663,13 @@ const SwitchTabsNavigator = observer((props) => {
       >
         {
           store.AuthStore.isLoggedIn
-            ? <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
+            ? <>
+              <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
+              <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
+            </>
             : <MainTabs.Screen name='GuestNavigator' component={GuestStackNavigator} />
         }
+
       </MainTabs.Navigator>
       {
         Device.isRelease ? null : (
