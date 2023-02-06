@@ -758,7 +758,7 @@ dependencies {
   // Required for animated webp support
   implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
   implementation fileTree(include: ["*.jar", "*.aar"], dir: "libs")
-  implementation 'com.clevertap.android:clevertap-rendermax-sdk:1.0.1'
+  implementation 'com.clevertap.android:clevertap-rendermax-sdk:1.0.2'
   // Required for PayU payment gateway
   implementation 'in.payu:payu-checkout-pro:1.8.2'
   implementation 'com.facebook.android:facebook-android-sdk:latest.release'
