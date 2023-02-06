@@ -65,7 +65,7 @@ export const StartTutorialModal = observer(() => {
 
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED_IT, store.AuthStore, {
       source: userClicked ? 'manual' : 'auto',
-      screenNumber: tutorialScreenNo,
+      screen_number: tutorialScreenNo,
     })
 
     navigation.navigate('PokerTableMain', {

@@ -19,7 +19,7 @@ export const TableCloseButton = observer((props: TableCloseButtonProps) => {
     const { tutorialScreenNo } = store.UserStore
 
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY__SKIPPED_STARTED, store.AuthStore, {
-      screenNumber: tutorialScreenNo,
+      screen_number: tutorialScreenNo,
     })
     modals.closeTutorial?.current.show()
   }, [])

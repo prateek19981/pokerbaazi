@@ -106,7 +106,7 @@ export const PokerModalCloseTutorial = observer(
       const { tutorialScreenNo } = store.UserStore
 
       trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
-        screenNumber: tutorialScreenNo,
+        screen_number: tutorialScreenNo,
       })
       closeTutorial(true)
     }).current

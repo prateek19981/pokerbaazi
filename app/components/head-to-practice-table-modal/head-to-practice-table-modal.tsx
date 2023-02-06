@@ -29,7 +29,7 @@ export const HeadToPracticeTableModal = observer(() => {
 
   useEffect(() => {
     if (headToPracticeGamesModalVisible) {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { handsCompleted: 2 })
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { hands_completed: 2 })
     }
   }, [headToPracticeGamesModalVisible])
 
@@ -45,8 +45,8 @@ export const HeadToPracticeTableModal = observer(() => {
     }
 
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_PRACTICE_CLICKED, store.AuthStore, {
-      screenNumber: tutorialScreenNo,
-      handsCompleted: 2,
+      screen_number: tutorialScreenNo,
+      hands_completed: 2,
       source: userClicked ? 'manual' : 'auto',
     })
 
