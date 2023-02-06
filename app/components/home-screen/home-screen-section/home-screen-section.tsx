@@ -156,7 +156,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         if (!Device.isFull || isM0M3User) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
-              <HowToPlayTile />
+              <HowToPlayTile source={'HOME_HOW_TO_PLAY_POKER_TILE'} />
             </View>
           )
         }

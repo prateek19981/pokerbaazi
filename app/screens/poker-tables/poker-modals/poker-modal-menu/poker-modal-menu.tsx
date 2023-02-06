@@ -609,10 +609,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         {
           store?.AppStateStore?.isM0M3User
             ? <HowToPlayTile
-                width={MODAL_WIDTH - 32}
+                width={MODAL_WIDTH - 12}
                 containerStyle={styles.HowToPlayTile}
                 source={'POKER_TABLE'}
-                lastButtonTitle={'HEAD BACK TO THE TABLE'}
                 onPress={onHtpPress}
               />
             : null

@@ -103,7 +103,7 @@ export const PokerSchoolIntro = observer(() => {
             <CustomText style={styles.DownloadSubText}>Available on Android Play Store</CustomText>
           </View>
           <View style={styles.LearnPokerBanner}>
-            <HowToPlayTile />
+            <HowToPlayTile source={'SCHOOL_APP_INTRO'}/>
           </View>
         </ScrollView>
         )

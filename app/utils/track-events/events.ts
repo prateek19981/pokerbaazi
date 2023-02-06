@@ -225,6 +225,7 @@ export const TRACK_EVENTS = {
   HOW_TO_PLAY_SKIPPED_COMPLETED: 'how_to_play_skipped_completed_it',
   HOW_TO_PLAY_COMPLETED_IT: 'how_to_play_completed_it',
   HOW_TO_PLAY_PRACTICE_CLICKED: 'how_to_play_practice_clicked_it',
+  HOW_TO_PLAY_BANNER_CLICKED: 'how_to_play_banner_clicked',
   SELECT_POKER_LEVEL: 'select_poker_level',
   TUTORIAL_LANGUAGE_CHANGE: 'tutorial_lang_change',
   CONTINUE_SECOND_HAND: 'continue_second_hand',

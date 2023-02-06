@@ -561,7 +561,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               <View key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}
                 onTouchEnd={() => { AudioPlayer.playClickSound() }}>
-                <HowToPlayTile />
+                <HowToPlayTile source={'SCHOOL_APP_HOME_TILE'}/>
               </View>
             )
           }
