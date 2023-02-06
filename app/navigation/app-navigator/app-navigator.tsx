@@ -590,7 +590,7 @@ const GuestStackNavigator = observer((props) => {
 
   useEffect(() => {
     if (store.AuthStore.autoLogout) {
-      navigation.navigate('HomeNavigator')
+      navigation.navigate('GuestAutoLogout')
     }
   }, [store.AuthStore.autoLogout])
 

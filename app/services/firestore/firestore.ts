@@ -25,7 +25,7 @@ export class Firestore {
       }
       const userData = await userDoc.get()
       if (userData?.exists && userData?.data()) {
-        console.log('fireStore User Data', JSON.stringify({ userData: userData.data() }, null, 2))
+        // console.log('fireStore User Data', JSON.stringify({ userData: userData.data() }, null, 2))
         return userData.data()
       } else {
         Logger.error('user data for firestore not found')
