@@ -17,6 +17,7 @@ const pokerTableProps = {
   serverId: types.integer,
   serverUrl: types.string,
   coinTypeId: types.number,
+  numberOfSeats: types.number
 }
 
 const pokerTableInstances = () => ({
@@ -62,10 +63,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
-
-  /** @param numberOfSeats: {types.number} */
-  numberOfSeats: 0,
-
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -281,14 +278,6 @@ const pokerTableSetActions = (self) => ({
 
   setTableClosed(value:boolean) {
     if (value !== self.isTableClosed) self.isTableClosed = value
-  },
-
-  setNumberOfSeats(value:number) {
-    if (value !== self.numberOfSeats) self.numberOfSeats = value
-  },
-
-  setCoinTypeId(value:number) {
-    self.coinTypeId = value
   },
 
   setTableExiting(value:boolean) {

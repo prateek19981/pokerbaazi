@@ -18,6 +18,7 @@ const pokerTableProps = {
   zoomConfigId: types.integer,
   startingPlayerChips: types.frozen(0),
   isSitOutDummyTable: types.optional(types.boolean, false),
+  numberOfSeats: types.number,
 }
 
 const pokerTableInitState = () => ({
@@ -42,7 +43,6 @@ const pokerTableInitState = () => ({
   sitOutRefId: null,
 
   userKickedOut: false,
-  numberOfSeats: 0,
   isTableExiting: false,
   raisedAmount: 20,
   showNextButton: true,
@@ -440,10 +440,6 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setNumberOfSeats(value: number) {
-    if (value !== self.numberOfSeats) self.numberOfSeats = value
-  },
-
   setTableExiting(value: boolean) {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
@@ -486,10 +482,6 @@ const pokerTableSetActions = (self) => ({
 
   setTutorialClosedManually(value: boolean) {
     self.tutorialClosedManually = value
-  },
-
-  setCoinTypeId: function (id) {
-    self.coinTypeId = id
   },
 
 })

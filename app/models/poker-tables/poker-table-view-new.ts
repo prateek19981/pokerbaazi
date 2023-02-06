@@ -29,7 +29,8 @@ const pokerTableProps = {
   startingPlayerChips: types.optional(types.integer, 0),
   isSitOutDummyTable: types.optional(types.boolean, false),
   isDummy: types.optional(types.boolean, false),
-  coinTypeId: types.maybeNull(types.integer)
+  coinTypeId: types.maybeNull(types.integer),
+  numberOfSeats: types.number
 }
 
 const pokerTableInstances = () => ({
@@ -59,7 +60,6 @@ const pokerTableInitState = () => ({
   sitOutRefId: null,
 
   userKickedOut: false,
-  numberOfSeats: 0,
   shiftSeatsProgress: 0,
 
   isTableExiting: false,
@@ -81,9 +81,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param isJoiningSimilarTable: {types.boolean} */
   isJoiningSimilarTable: false,
-
-  /** @param numberOfSeats: {types.number} */
-  numberOfSeats: 0,
 
   replacingTableData: null
 })
@@ -778,10 +775,6 @@ const pokerTableSetActions = (self) => ({
     self.room = room
   },
 
-  setCoinTypeId: function (id) {
-    self.coinTypeId = id
-  },
-
   setIsJoiningSimilarTable(value: boolean) {
     if (value !== self.isJoiningSimilarTable) self.isJoiningSimilarTable = value
   },
@@ -796,10 +789,6 @@ const pokerTableSetActions = (self) => ({
 
   setTableClosed(value:boolean) {
     if (value !== self.isTableClosed) self.isTableClosed = value
-  },
-
-  setNumberOfSeats(value:number) {
-    if (value !== self.numberOfSeats) self.numberOfSeats = value
   },
 
   setTableExiting(value:boolean) {
