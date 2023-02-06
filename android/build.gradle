@@ -6,7 +6,8 @@ buildscript {
     minSdkVersion = 24
     compileSdkVersion = 33
     targetSdkVersion = 33
-    hyperSDKVersion = "2.1.7"
+    hyperSDKVersion = "2.1.11"
+    useDynamicAssets = true
     kotlinVersion = '1.8.0'
     androidXBrowser = '1.3.0'
     ndkVersion = "21.4.7075529"
