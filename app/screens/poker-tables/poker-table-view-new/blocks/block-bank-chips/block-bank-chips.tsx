@@ -645,6 +645,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
     reset: async (animate = true) => {
       isLock.current = true
+      totalPotAmount.current = null
       await animateTiming(totalPotOpacity, 0, animate && { duration: DURATION.RESET })
       isLock.current = false
       queueRef.current.forEach(resolve => resolve(true))
