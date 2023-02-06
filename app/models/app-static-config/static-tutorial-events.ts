@@ -50,14 +50,14 @@ export const tutorialConfig = {
     isWinBalanceAllowed: true,
     maxBuyIn: 1000,
     minBuyIn: 200,
-    handId: 10000
+    handId: Date.now()
   },
   events: [
-    { cmd: 'game.show_message', params: { text: { english: "You will be automatically seated at the <color><yellow>bottom of the screen<color>. You have <icon>chip-icon<icon> 200 chips to play.", hindi: "आप स्वयं ही स्क्रीन में <color><yellow>नीचे की ओर<color> बैठे होंगे। आपके पास खेलने के लिए <icon>chip-icon<icon> 200 चिप्स हैं।" }, sound: { english: 'H1D2', hindi: 'H1D2' } }, delay: { english: 2000, hindi: 2000 }, screenNo: 1 },
     { cmd: 'game.show_hand_strength_meter', params: { }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.show_your_seat_image', params: { show: true }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.toggle_pause_gameplay_button', params: { show: true }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.toggle_next_button', params: { show: true }, delay: { english: 0, hindi: 0 } },
+    { cmd: 'game.show_message', params: { text: { english: "You will be automatically seated at the <color><yellow>bottom of the screen<color>. You have <icon>chip-icon<icon> 200 chips to play.", hindi: "आप स्वयं ही स्क्रीन में <color><yellow>नीचे की ओर<color> बैठे होंगे। आपके पास खेलने के लिए <icon>chip-icon<icon> 200 चिप्स हैं।" }, sound: { english: 'H1D2', hindi: 'H1D2' } }, delay: { english: 2000, hindi: 2000 }, screenNo: 1 },
     { cmd: 'game.wait', params: {}, delay: { english: 10, hindi: 10 }, },
     { cmd: 'game.show_tooltip', params: { title: "sound", slideInDirection: 'right', modalContainerStyle: { top: Device.tableShift }, customImageName: 'image_right_arrow_tooltip' }, delay: { english: 2500, hindi: 2500 } },
     { cmd: 'game.hide_tooltip', params: { }, delay: { english: 400, hindi: 400 } },
@@ -237,6 +237,7 @@ export const tutorialConfig = {
     { cmd: 'game.show_first_hand_ending_modal', params: { }, delay: { english: Number.MAX_VALUE, hindi: Number.MAX_VALUE }, userActionRequired: true },
 
     // SECOND HAND STARTS -
+    { cmd: 'game.update_hand_id', params: { handId: Date.now() }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.show_message', params: { text: { english: "Let's play one more time.", hindi: "चलिए एक बार और खेलते हैं।" }, sound: { english: 'H2D1', hindi: 'H2D1' } }, delay: { english: 3500, hindi: 3500 }, screenNo: 22 },
     { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 3, "caption": "Inuse", "userChips": 200.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": null, "isPlaying": false }, { "seatId": 1, "caption": "Inuse", "userChips": 200.00, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": null, "isPlaying": false }, { "seatId": 2, "caption": "Inuse", "userChips": 200.00, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": null, "isPlaying": false }], "isGameStarted": false }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.seat', params: { "seatId": 2, "caption": "SB", "userChips": 195.00, "betAmout": 5.00, "userName": tutorialUsersData.userName.secondUser, "lastAction": "SB", "isPlaying": true }, delay: { english: 0, hindi: 0 } },

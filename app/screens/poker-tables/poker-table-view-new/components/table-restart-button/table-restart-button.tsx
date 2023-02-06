@@ -80,6 +80,7 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
       timestamp: Date.now(),
     })
     table.c.setUserList(userSeats)
+    table.c.setGameHandId(Date.now())
 
     /** Breaking loop for prev tutorial events */
     setTableExiting(true)
@@ -95,7 +96,7 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
     setPausedManually(false)
     setPauseGameplay(false)
 
-    /** Playing fameplay from start */
+    /** Playing gameplay from start */
     table.playTutorial()
   }
 

@@ -28,26 +28,34 @@ export const PokerTutorialSecondHandModal = observer(
       const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
       setTutorialModalOpened(true)
       secondRoundModalRef.current?.show()
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { handsCompleted: 1 })
     }).current
 
     const hide = useRef(() => {
       const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
-      const { tutorialScreenNo } = store.UserStore
       setTutorialModalOpened(false)
       table.c.onPressFirstHandModalButtonClick()
       secondRoundModalRef.current?.hide()
+    }).current
+
+    const navigateToPracticeGames = () => {
+      const { tutorialScreenNo } = store.UserStore
+      hide()
+      modals.closeTutorial?.current?.closeTutorial({ tutorialClosedManually: true })
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_PRACTICE_CLICKED, store.AuthStore, {
+        screenNumber: tutorialScreenNo,
+        handsCompleted: 1,
+        source: 'manual',
+      })
+      navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
+    }
+
+    const continueTutorial = () => {
+      const { tutorialScreenNo } = store.UserStore
+      hide()
       trackEventCleverTap(TRACK_EVENTS.CONTINUE_SECOND_HAND, store.AuthStore, {
         screenNumber: tutorialScreenNo
       })
-    }).current
-
-    useEffect(() => {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { })
-    }, [])
-
-    const navigateToPracticeGames = () => {
-      hide()
-      navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
     }
 
     useImperativeHandle(ref, () => ({ show, hide }))
@@ -78,7 +86,7 @@ export const PokerTutorialSecondHandModal = observer(
           <CustomTouchableOpacity style={[styles.ButtonContainer, styles.GreenButton]} onPress={navigateToPracticeGames}>
             <Text style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</Text>
           </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={hide}>
+          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={continueTutorial}>
             <Text style={styles.AnotherRound}>{translate('tutorial.playAnotherRound').toUpperCase()}</Text>
           </CustomTouchableOpacity>
         </View>

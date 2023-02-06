@@ -164,6 +164,8 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-player-action-hide', params)
     } else if (cmd === 'game.show_practice_game_modal') {
       self.room.fireAnimationEvent('table-close-tutorial', params)
+    } else if (cmd === 'game.update_hand_id') {
+      self.room.setGameHandId(params.handId)
     }
   },
 
@@ -183,6 +185,7 @@ const pokerTableModelHooks = (self) => ({
     const { appLanguage } = self.rootStore.AppStateStore
     const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
     for (const event of gameplay) {
+      Logger.log('Firing Gameplay Event', event)
       const delay = event.delay?.[languagePreferred] || 0
 
       /** Break the loop if user exits from tutorial */
@@ -336,7 +339,6 @@ const pokerTableModelHooks = (self) => ({
 
     self.room.gameState.setState(gameState)
     self.room.fireAnimationEvent('table-init', gameState)
-    // self.room.fireAnimationEvent('table-show-narrator-modal')
   },
 
   initialize: flow(function* () {
