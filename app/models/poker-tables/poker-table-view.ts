@@ -16,7 +16,7 @@ const pokerTableProps = {
   lobbyId: types.integer,
   serverId: types.integer,
   serverUrl: types.string,
-  coinTypeId: types.maybe(types.integer),
+  coinTypeId: types.optional(types.number, COIN_TYPE.CASH),
   numberOfSeats: types.number
 }
 
