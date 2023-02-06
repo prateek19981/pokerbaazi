@@ -54,6 +54,7 @@ const pokerTableInitState = () => ({
   pausedManually: false,
   resetTable: false,
   isDetached: false,
+  tableExited: false,
   showHeadToPracticeModal: false
 })
 
@@ -189,7 +190,7 @@ const pokerTableModelHooks = (self) => ({
       const delay = event.delay?.[languagePreferred] || 0
 
       /** Break the loop if user exits from tutorial */
-      if (self.tableExiting) {
+      if (self.tableExited) {
         break
       }
 
@@ -280,7 +281,7 @@ const pokerTableModelHooks = (self) => ({
   playTutorial: async () => {
     try {
       self.setPlayingTutorial(true)
-      self.setTableExiting(false)
+      self.setTableExited(false)
       self.rootStore.AppStateStore.setStartTutorialVisible(false)
       const { events } = self.rootStore.AppStaticConfigStore.tutorialConfig
       await self.handleGamePlayEvents(events)
@@ -482,9 +483,9 @@ const pokerTableSetActions = (self) => ({
     self.pausedManually = value
   },
 
-  setTutorialClosedManually(value: boolean) {
-    self.tutorialClosedManually = value
-  },
+  setTableExited(value: boolean) {
+    self.tableExited = value
+  }
 
 })
 
@@ -507,10 +508,6 @@ const pokerTableViews = (self) => ({
 
   get isTutorial() {
     return LOBBY_ID.TUTORIAL === self.lobbyId
-  },
-
-  get tableExiting() {
-    return self.isTableExiting
   },
 
   get raisedValue() {
