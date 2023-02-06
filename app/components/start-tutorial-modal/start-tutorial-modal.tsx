@@ -104,8 +104,6 @@ export const StartTutorialModal = observer(() => {
     return null
   }
 
-  console.log('re-render')
-
   return (
     <>
       <StatusBar hidden />
