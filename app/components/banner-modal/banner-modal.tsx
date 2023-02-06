@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
@@ -37,6 +37,11 @@ export const BannerModal: FunctionComponent = observer(() => {
   }).current
 
   const onBannerPress = () => {
+    trackEventCleverTap(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
+      bannerType: 'POP_UP',
+      bannerName: homeScreenBanner.name,
+      isMinimised
+    })
     if (isMinimised) {
       store.AppBannersStore.toggleMinimise()
     } else {

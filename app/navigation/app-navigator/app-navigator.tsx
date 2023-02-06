@@ -311,10 +311,11 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
   }, [store.lobbyConnector])
 
+  const initialRouteName = store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? 'WelcomeUser' : 'LobbyNavigator'
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
-      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props} initialRouteName={initialRouteName}>
         {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
           <>
             <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
@@ -656,6 +657,7 @@ const SwitchTabsNavigator = observer((props) => {
         backBehavior={'history'}
         tabBar={() => null}
         sceneContainerStyle={SceneContainerStyle}
+        initialRouteName={store.AuthStore.isLoggedIn ? 'HomeNavigator' : 'GuestNavigator'}
         initialLayout={InitialLayout}
         {...props}
       >
@@ -664,7 +666,6 @@ const SwitchTabsNavigator = observer((props) => {
             ? <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
             : <MainTabs.Screen name='GuestNavigator' component={GuestStackNavigator} />
         }
-        <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
       </MainTabs.Navigator>
       {
         Device.isRelease ? null : (
