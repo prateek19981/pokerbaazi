@@ -29,7 +29,7 @@ const pokerTableProps = {
   startingPlayerChips: types.optional(types.integer, 0),
   isSitOutDummyTable: types.optional(types.boolean, false),
   isDummy: types.optional(types.boolean, false),
-  coinTypeId: types.maybeNull(types.integer),
+  coinTypeId: types.maybe(types.integer),
   numberOfSeats: types.number
 }
 

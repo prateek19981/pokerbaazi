@@ -51,7 +51,6 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         gameId: item.gameId,
         gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
         numberOfSeats: item.maxPlayers,
-        coinTypeId: item.coinTypeId,
       }],
       disableAnimation: true
     })
