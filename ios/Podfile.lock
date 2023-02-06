@@ -918,7 +918,7 @@ PODS:
     - Libuv-gRPC (= 0.0.10)
   - gRPC-Core/Interface (1.44.0)
   - GTMSessionFetcher/Core (3.1.0)
-  - hermes-engine (0.70.6)
+  - hermes-engine (0.70.7)
   - HPWebKit (1.2.0):
     - SSZipArchive (~> 2.2)
   - hyper-sdk-react (2.1.14):
@@ -1966,7 +1966,7 @@ SPEC CHECKSUMS:
   "gRPC-C++": 9675f953ace2b3de7c506039d77be1f2e77a8db2
   gRPC-Core: 943e491cb0d45598b0b0eb9e910c88080369290b
   GTMSessionFetcher: c9e714f7eec91a55641e2bab9f45fd83a219b882
-  hermes-engine: 2af7b7a59128f250adfd86f15aa1d5a2ecd39995
+  hermes-engine: 566e656aa95456a3f3f739fd76ea9a9656f2633f
   HPWebKit: bfa9170ad2884012e17e9769a369a2e6e90bcd1a
   hyper-sdk-react: 854e4a649438d0dad0889e95c418ef0552b4932f
   HyperSDK: 20f94984b5c1118952f665a35edc9341aa665b66
