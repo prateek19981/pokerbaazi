@@ -56,7 +56,7 @@ export const AppDebug = observer(() => {
     store?.AppStateStore?.isM0M3User
       ? store?.AppStateStore?.setAppSessionCount(1000)
       : store?.AppStateStore?.setAppSessionCount(0)
-    store?.AppStaticConfigStore?.fetchAppStaticConfig('')
+    store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }).current
 
   const onPressWelcomeScreenShow = () => {
@@ -351,7 +351,7 @@ export const AppDebug = observer(() => {
 
   const onPressAppSessionCountSave = () => {
     store?.AppStateStore?.setAppSessionCount(Number(appSessionCountValueRef.current))
-    store?.AppStaticConfigStore?.fetchAppStaticConfig('')
+    store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
   const AppSessionContent = () => {

@@ -153,7 +153,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppStaticConfigStore.fetchAppStaticConfig("")
+    await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
@@ -209,7 +209,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       try {
         store.AppStateStore.updateAppSessionCount()
         store.AppBannersStore.fetchAppBanners()
-        store.AppStaticConfigStore.fetchAppStaticConfig("")
+        store.AppStaticConfigStore.fetchAppStaticConfig()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')

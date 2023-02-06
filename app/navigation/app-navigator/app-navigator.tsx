@@ -39,6 +39,7 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
+import { Sentry } from '@services'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -641,6 +642,15 @@ const SwitchTabsNavigator = observer((props) => {
     trackCustomEventFirebase(TRACK_EVENTS.APP_OPEN, store.AuthStore)
     appOpenScript()
   }, [])
+
+  useEffect(() => {
+    if (store.AuthStore.isLoggedIn) {
+      Sentry.setUser({
+        id: store.AuthStore.userId,
+        username: store.AuthStore.userNickname,
+      })
+    }
+  }, [store.AuthStore.isLoggedIn])
 
   let stackNavigatorComponent = LobbyStackNavigator
   if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator

@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
@@ -210,15 +210,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   }
 
-  const setSentryUserData = useCallback((isLoggedIn) => {
-    if (isLoggedIn && !Device.isDebug) {
-      Sentry.setUser({
-        id: store?.AuthStore.userId,
-        username: store?.AuthStore?.userNickname,
-      })
-    }
-  }, [])
-
   const startApp = async () => {
     try {
       starterRef.current?.updateInitStatus('Logging you in')
@@ -261,7 +252,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   useEffect(() => {
     (async () => {
-      setSentryUserData(isLoggedIn)
 
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
