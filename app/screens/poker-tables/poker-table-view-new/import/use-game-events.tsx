@@ -1202,7 +1202,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         })()
 
       } else if (event === 'table-deal-cards-remove-cards') {
-        blocks.dealCards?.current?.removeCards(shouldAnimate, params.seatId)?.catch(onCatch)
+        // blocks.dealCards?.current?.removeCards(shouldAnimate, params.seatId)?.catch(onCatch)
+        blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
         blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
       } else if (event === 'table-open-cards-open') {

@@ -174,8 +174,9 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
             chipRef.betProgress.value = 1
             return
           }
-          const durationBet = duration.USER_CHIPS_BET
-          await animateTiming(chipRef.betProgress, 1, animate && { duration: durationBet })
+          // const durationBet = duration.USER_CHIPS_BET
+          // await animateTiming(chipRef.betProgress, 1, animate && { duration: durationBet })
+          chipRef.betProgress.value = 1
         })
       )
     },

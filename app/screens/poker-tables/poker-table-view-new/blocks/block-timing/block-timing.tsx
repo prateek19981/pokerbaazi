@@ -180,14 +180,15 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       timestampRef.current = null
       lottieRef.current?.pause()
 
-      const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
+      // const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
+      visibility.value = 0
 
-      if (finished) {
-        visibilityRef.current = false
-        lottieRef.current?.reset()
-        lottieRef.current?.setNativeProps({ sourceJson: null })
-        tickCallback.current = null
-      }
+      // if (finished) {
+      visibilityRef.current = false
+      lottieRef.current?.reset()
+      lottieRef.current?.setNativeProps({ sourceJson: null })
+      tickCallback.current = null
+      // }
 
       queueRef.current.forEach(resolve => resolve(true))
       queueRef.current = []
