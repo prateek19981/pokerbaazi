@@ -995,8 +995,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             ]))
           })
         )?.catch(onCatch)
-        table.getPlayerStats(gameState?.isTourney, otherUserSeats.map(user => user.userId))
 
+        if (!table.isTutorial) {
+          table.getPlayerStats(gameState?.isTourney, otherUserSeats.map(user => user.userId))
+        }
       } else if (event === 'table-zoom-players-hide') {
         if (params.userWasSeated) {
           // blocks.commonValues?.current?.setCurrentUserSeated(false)
