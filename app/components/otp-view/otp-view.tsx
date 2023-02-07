@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
-import { CustomText, CustomTextInput } from '../custom-native-components'
+import { CustomPressable, CustomText, CustomTextInput } from '../custom-native-components'
 
 import { makeStyles } from './otp-view.styles'
 
@@ -26,6 +26,8 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   const styles = isForcedDark ? makeStyles(colors, isForcedDark) : makeStyles(colors, isDark)
 
   const store = useStores()
+
+  const { isAppMinimized } = store
 
   const otp = isEmailOtp ? store.OtpStore.emailOtp : store.OtpStore.otp
 
@@ -93,7 +95,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
     if (autoFocussed && isFocused && otpInputRef.current) {
       handleFocusInput()
     }
-  }, [isFocused])
+  }, [isFocused, isAppMinimized])
 
   useEffect(() => {
     return () => {
@@ -107,7 +109,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
 
   return (
     <View style={styles.NumberView}>
-      <View style={styles.HiddenTextInputContainer}>
+      <View style={styles.HiddenTextInputContainer} pointerEvents={'none'}>
         <CustomTextInput
           onLayout={onLayout}
           style={styles.TextInput}
@@ -131,7 +133,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
         />
       </View>
       <View style={styles.ContainerView}>
-        <View style={styles.TextOutput}>
+        <CustomPressable animated={false} onPress={handleFocusInput} style={styles.TextOutput}>
           {OtpPlaceholder.map((elem, index) => {
             return (
               <View key={index} style={[viewType === 'underline' ? styles.OutputView : styles.BoxView, isFocus(index)]}>
@@ -139,7 +141,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
               </View>
             )
           })}
-        </View>
+        </CustomPressable>
       </View>
       {errorMsg !== '' && <CustomText style={styles.ErrorText}>{errorMsg}</CustomText>}
     </View>
