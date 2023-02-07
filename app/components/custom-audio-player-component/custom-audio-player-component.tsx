@@ -91,6 +91,8 @@ export const CustomAudioPlayerComponent = observer(
     const resetAudio = useRef(async () => {
       removeProgressListener()
       stopAudio()
+      audioAdapter = null
+      filepath = null
       store.CustomAudioPlayerStore.setPlaying(false)
       store.CustomAudioPlayerStore.setCurrentTime(0)
     }).current
