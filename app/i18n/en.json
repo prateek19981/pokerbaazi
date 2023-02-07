@@ -537,7 +537,6 @@
     "postBlinds": "Play Next Game",
     "postBlindsChecked": "You'll wager a big blind irrespective of your position in the next game",
     "postBlindsUnchecked": "Waiting for blinds",
-    "reviewHandRanking": "Click here to review hand rankings.",
     "antiBankingHeader": "What is Antibanking?",
     "antiBankingInfo": "If you leave the seat and Buyin again within the antibanking time of this table, you will have to rebuy with your same stack as was at the time of leaving seat.",
     "unfairPolicyHeader": "Unfair gameplay policies",
@@ -923,7 +922,9 @@
    "restart": "RESTART",
    "restartTableInfoMessage": "Are you sure you want to restart tutorial?",
    "takeMeToGames": "Take me to the games",
-   "startMyTutorial": "Start my tutorial"
+   "startMyTutorial": "Start my tutorial",
+   "reviewHandRankingInEnglish": "Click here to review hand rankings.",
+   "reviewHandRankingInHindi": "हैंड रैंकिंग देखने के लिए यहां क्लिक करें।"
   },
 
   "responsibleGaming": {

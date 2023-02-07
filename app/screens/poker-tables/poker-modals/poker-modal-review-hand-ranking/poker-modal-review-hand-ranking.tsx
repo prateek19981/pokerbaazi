@@ -8,12 +8,17 @@ import { styles } from './poker-modal-review-hand-ranking.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { images } from '@utils'
+import { useStores } from '@models'
+import { AppLanguage } from '../../../../models/app-state'
 
 interface ReviewHandRankingProps {
 }
 
 export const PokerModalReviewHandRanking = observer(
   forwardRef((props: ReviewHandRankingProps, ref) => {
+    const store = useStores()
+
+    const { appLanguage } = store.AppStateStore
     const reviewHandRankingRef = useRef(null)
 
     const show = useRef(() => {
@@ -40,9 +45,11 @@ export const PokerModalReviewHandRanking = observer(
         containerStyle={styles.Container}
         slideDirection={'bottom'}
       >
-      <CustomImageBackground source={images['image_review_hand_ranking']} resizeMode={"contain"} style={styles.TextContainer}>
-        <Text style={styles.HandRankingText}>{translate('pokerTable.reviewHandRanking')}</Text>
-      </CustomImageBackground>
+        <CustomImageBackground source={images['image_review_hand_ranking']} resizeMode={'contain'} style={styles.TextContainer}>
+          <Text style={styles.HandRankingText}>
+            {translate(appLanguage === AppLanguage.HINDI ? 'tutorial.reviewHandRankingInHindi' : 'tutorial.reviewHandRankingInEnglish')}
+          </Text>
+        </CustomImageBackground>
       </SwipeModal>
     )
   }),
