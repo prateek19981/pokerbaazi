@@ -24,6 +24,47 @@ const TRACK_EVENTS_SCHOOL = {
   FREE_QUIZ_CLICKED: 'free_quizzes_clicked'
 }
 
+const TRUECALLER_EVENTS = {
+  TRUECALLER_INITIATED_BY_USER: 'truecaller_initiated_by_user',
+  TRUECALLER_DETECTED: 'truecaller_detected',
+  TRUECALLER_ACCEPTED: 'truecaller_accepted',
+  TRUECALLER_DENIED: 'truecaller_denied',
+  TRUECALLER_LOGIN_SUCCESSFUL: 'login_successful_truecaller',
+  TRUECALLER_SIGNUP_SUCCESSFUL: 'signup_successful_truecaller'
+}
+
+const INTERACTIVE_TUTORIAL_EVENTS = {
+  INTERACTIVE_TUTORIAL_STARTED: 'interactive_tutorial_started',
+  INTERACTIVE_TUTORIAL_SKIP_CLICKED: 'interactive_tutorial_skip_clicked',
+  INTERACTIVE_TUTORIAL_SKIP_CANCELLED: 'interactive_tutorial_skip_cancelled',
+  INTERACTIVE_TUTORIAL_SKIP_COMPLETED: 'interactive_tutorial_skip_completed',
+  INTERACTIVE_TUTORIAL_COMPLETED: 'interactive_tutorial_completed',
+  INTERACTIVE_TUTORIAL_PRACTICE_CLICKED: 'interactive_tutorial_practice_clicked',
+  INTERACTIVE_TUTORIAL_BANNER_CLICKED: 'interactive_tutorial_banner_clicked',
+  INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED: 'interactive_tutorial_poker_level_selected',
+  INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED: 'interactive_tutorial_lang_changed',
+  INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'interactive_tutorial_continue_second_hand'
+}
+
+const PERSONALISED_TARGET_EVENTS = {
+  TARGET_HOME_TILE_CLICKED: 'target_home_tile_clicked',
+  COIN_LEDGER_CLICKED: 'coin_ledger_clicked',
+  CLAIM_MILESTONE_CLICKED: 'claim_milestone_clicked',
+  ELIGIBILITY_CRITERIA_CLICKED: 'eligibility_criteria_clicked',
+  TARGET_MILESTONE_CLAIM_CANCEL_CLICKED: 'milestone_claim_cancel_clicked',
+  TARGET_MILESTONE_CLAIM_CONFIRM_CLICKED: 'milestone_claim_confirm_clicked',
+  CHECK_COINS_EARNED_CLICKED: 'check_coins_earned_clicked',
+  SHOW_TOTAL_WINNINGS_CLICKED: 'show_total_winnings_clicked',
+  TICKET_WINNINGS_CLICKED: 'ticket_winnings_clicked',
+  TARGET_TILE_CLICKED: 'target_tile_clicked',
+  VIEW_ALL_CLAIMS_CLICKED: 'view_all_claims_clicked',
+  TICKET_CLAIMS_CLICKED: 'ticket_claims_clicked',
+  VIEW_EXPIRED_TARGETS_CLICKED: 'view_expired_targets_clicked',
+  EXPIRED_TARGET_TILE_CLICKED: 'expired_target_tile_clicked',
+  MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
+  MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked'
+}
+
 export const TRACK_EVENTS = {
 
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
@@ -81,6 +122,7 @@ export const TRACK_EVENTS = {
   GAME_MENU_LEADERBOARD_CLICKED: 'GAME_MENU_LEADERBOARD_CLICKED',
   GAME_MENU_THEME_SETTINGS_CLICKED: 'GAME_MENU_THEME_SETTINGS_CLICKED',
   GAME_MENU_SETTINGS_CLICKED: 'GAME_MENU_SETTINGS_CLICKED',
+  GAME_MENU_HOW_TO_PLAY_CLICKED: 'game_menu_how_to_play_clicked',
   GAME_THEME_APPLIED: 'GAME_THEME_APPLIED',
   GAME_EMOJI_CLICKED: 'GAME_EMOJI_CLICKED',
   GAME_THROWABLE_CLICKED: 'GAME_THROWABLE_CLICKED',
@@ -132,17 +174,6 @@ export const TRACK_EVENTS = {
   KYC_SUCCESSFUL: 'kyc_successful',
   SHARE: 'share',
   DEPOSIT_ATTEMPT: 'deposit_attempt',
-
-  // TRUECALLER EVENTS
-  TRUECALLER_INITIATED_BY_USER: 'truecaller_initiated_by_user',
-  TRUECALLER_DETECTED: 'truecaller_detected',
-  TRUECALLER_ACCEPTED: 'truecaller_accepted',
-  TRUECALLER_DENIED: 'truecaller_denied',
-  TRUECALLER_LOGIN_SUCCESSFUL: 'login_successful_truecaller',
-  TRUECALLER_SIGNUP_SUCCESSFUL: 'signup_successful_truecaller',
-  HOW_TO_PLAY_STARTED: 'how_to_play_started',
-  HOW_TO_PLAY_SKIPPED: 'how_to_play_skipped',
-  HOW_TO_PLAY_COMPLETED: 'how_to_play_completed',
 
   INVITE_CODE_APPLIED_DEEPLINK: 'invite_code_applied_deeplink',
   INVITE_CODE_CLICKED_CASHIER: 'invite_code_clicked_cashier',
@@ -219,16 +250,8 @@ export const TRACK_EVENTS = {
   DEPOSIT_CODE_BANNER_CLICKED: 'deposit_code_banner_clicked',
   UPDATE_YOUR_KYC_BANNER_CLICKED: 'update_your_kyc_banner_clicked',
 
-  // Interactive Tutorial events
-  HOW_TO_PLAY_STARTED_IT: 'how_to_play_started_it',
-  HOW_TO_PLAY__SKIPPED_STARTED: 'how_to_play_skipped_started_it',
-  HOW_TO_PLAY_SKIPPED_COMPLETED: 'how_to_play_skipped_completed_it',
-  HOW_TO_PLAY_COMPLETED_IT: 'how_to_play_completed_it',
-  HOW_TO_PLAY_PRACTICE_CLICKED: 'how_to_play_practice_clicked_it',
-  HOW_TO_PLAY_BANNER_CLICKED: 'how_to_play_banner_clicked',
-  SELECT_POKER_LEVEL: 'select_poker_level',
-  TUTORIAL_LANGUAGE_CHANGE: 'tutorial_lang_change',
-  CONTINUE_SECOND_HAND: 'continue_second_hand',
-
+  ...PERSONALISED_TARGET_EVENTS,
+  ...TRUECALLER_EVENTS,
+  ...INTERACTIVE_TUTORIAL_EVENTS,
   ...TRACK_EVENTS_SCHOOL
 }

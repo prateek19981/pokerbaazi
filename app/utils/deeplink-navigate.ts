@@ -10,6 +10,7 @@ import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { translate } from '@translate'
+import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber']
 
@@ -121,6 +122,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
         store.AppStateStore.showFloatingVideoPlayer(true, videoUrl, videoWidth, videoHeight)
       }
     } else if (item.redirectionParams.redirectionUrl === 'InteractiveTutorial') {
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { })
       if (store.PokerTables?.openTables?.length < 1) {
         store.AppStateStore.setStartTutorialVisible(true)
       } else {

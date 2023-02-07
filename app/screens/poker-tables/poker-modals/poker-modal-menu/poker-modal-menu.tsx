@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, IconAvatar, Icon, SwipeModal } from '@components'
-import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -435,6 +435,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onHtpPress = useRef(() => {
     hide()
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_HOW_TO_PLAY_CLICKED, store.AuthStore, { })
+    trackEventCleverTap(TRACK_EVENTS.GAME_MENU_HOW_TO_PLAY_CLICKED, store.AuthStore, { })
     if (learnVideoConfig?.videoUrlEn) {
       const width = 200
       const height = Math.round(width / (learnVideoConfig?.videoAspectRatio || 0.46))

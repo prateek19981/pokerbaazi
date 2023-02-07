@@ -44,7 +44,7 @@ export const StartTutorialModal = observer(() => {
   }).current
 
   const startTutorial = useRef((userClicked?: boolean) => {
-    const { isStartTutorialVisible, setTutorialClosed, isTutorialClosed } = store.AppStateStore
+    const { isStartTutorialVisible, setTutorialClosed, isTutorialClosed, appLanguage } = store.AppStateStore
     const { tutorialScreenNo } = store.UserStore
 
     if (isTutorialClosed || !store.AppStaticConfigStore?.tutorialEnableConfig?.enableTutorial) {
@@ -63,9 +63,10 @@ export const StartTutorialModal = observer(() => {
       return
     }
 
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED_IT, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_STARTED, store.AuthStore, {
       source: userClicked ? 'manual' : 'auto',
       screen_number: tutorialScreenNo,
+      language: appLanguage
     })
 
     navigation.navigate('PokerTableMain', {
@@ -94,10 +95,13 @@ export const StartTutorialModal = observer(() => {
   }).current
 
   const onToggleSwitchHandler = useCallback(() => {
-    trackEventCleverTap(TRACK_EVENTS.TUTORIAL_LANGUAGE_CHANGE, store.AuthStore, {
-      toggle: appLanguage === AppLanguage.HINDI ? 'on' : 'off',
-    })
+    const eventParams = {
+      currentLanguage: store.AppStateStore?.appLanguage,
+      newLanguage: ''
+    }
     store?.AppStateStore?.toggleAppLanguage()
+    eventParams.newLanguage = store.AppStateStore?.appLanguage
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED, store.AuthStore, eventParams)
   }, [appLanguage])
 
   if (!isStartTutorialVisible) {

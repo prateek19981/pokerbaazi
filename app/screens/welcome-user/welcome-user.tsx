@@ -68,7 +68,7 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
 
   const handleProUserStatus = async () => {
     updateUserExperience(true)
-    trackEventCleverTap(TRACK_EVENTS.SELECT_POKER_LEVEL, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED, store.AuthStore, {
       level: 'pro',
     })
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
@@ -81,7 +81,7 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
 
   const handleBegUserStatus = async () => {
     updateUserExperience(false)
-    trackEventCleverTap(TRACK_EVENTS.SELECT_POKER_LEVEL, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED, store.AuthStore, {
       level: 'new',
     })
 

@@ -26,9 +26,13 @@ export const PokerTutorialSecondHandModal = observer(
 
     const show = useRef(() => {
       const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
+      const { appLanguage } = store.AppStateStore
       setTutorialModalOpened(true)
       secondRoundModalRef.current?.show()
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { hands_completed: 1 })
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_COMPLETED, store.AuthStore, {
+        hands_completed: 1,
+        language: appLanguage
+      })
     }).current
 
     const hide = useRef(() => {
@@ -40,12 +44,14 @@ export const PokerTutorialSecondHandModal = observer(
 
     const navigateToPracticeGames = () => {
       const { tutorialScreenNo } = store.UserStore
+      const { appLanguage } = store.AppStateStore
       hide()
       modals.closeTutorial?.current?.closeTutorial({ tutorialClosedManually: true })
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_PRACTICE_CLICKED, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_PRACTICE_CLICKED, store.AuthStore, {
         screen_number: tutorialScreenNo,
         hands_completed: 1,
         source: 'manual',
+        language: appLanguage,
       })
       navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
     }
@@ -53,7 +59,7 @@ export const PokerTutorialSecondHandModal = observer(
     const continueTutorial = () => {
       const { tutorialScreenNo } = store.UserStore
       hide()
-      trackEventCleverTap(TRACK_EVENTS.CONTINUE_SECOND_HAND, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND, store.AuthStore, {
         screen_number: tutorialScreenNo
       })
     }

@@ -26,11 +26,11 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
   const store = useStores()
   const height = width * (210 / 990)
   const onContainerPress = () => {
-    trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_BANNER_CLICKED, store.AuthStore, { source })
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_BANNER_CLICKED, store.AuthStore, { source })
     if (onPress) {
       onPress()
     } else {
+      trackCustomEventFirebase(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
       if (store.PokerTables?.openTables?.length < 1) {
         store.AppStateStore.setStartTutorialVisible(true)
       } else {

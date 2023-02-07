@@ -18,6 +18,7 @@ export const HeadToPracticeTableModal = observer(() => {
   const buttonAnimationRef = useRef(null)
 
   const { headToPracticeGamesModalVisible } = store.UserStore
+  const { appLanguage } = store.AppStateStore
 
   useFocusEffect(
     useCallback(() => {
@@ -29,7 +30,10 @@ export const HeadToPracticeTableModal = observer(() => {
 
   useEffect(() => {
     if (headToPracticeGamesModalVisible) {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, store.AuthStore, { hands_completed: 2 })
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_COMPLETED, store.AuthStore, {
+        hands_completed: 2,
+        language: appLanguage
+      })
     }
   }, [headToPracticeGamesModalVisible])
 
@@ -39,15 +43,17 @@ export const HeadToPracticeTableModal = observer(() => {
 
   const navigateToPracticeTable = useRef((userClicked?: boolean) => {
     const { tutorialScreenNo, headToPracticeGamesModalVisible } = store.UserStore
+    const { appLanguage } = store.AppStateStore
 
     if (!headToPracticeGamesModalVisible) {
       return
     }
 
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_PRACTICE_CLICKED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_PRACTICE_CLICKED, store.AuthStore, {
       screen_number: tutorialScreenNo,
       hands_completed: 2,
       source: userClicked ? 'manual' : 'auto',
+      language: appLanguage
     })
 
     hide()

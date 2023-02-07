@@ -1,19 +1,18 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { AnimationType, CustomImage, CustomPressable, CustomText, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './poker-modal-close-tutorial.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
-import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { LearningVideos } from './components/learning-videos'
 import { useStores } from '@models'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
-import { Audio } from 'expo-av'
 
 interface PokerModalCloseTutorialProps {
   table: PokerTableView | PokerTableViewNew
@@ -78,6 +77,7 @@ export const PokerModalCloseTutorial = observer(
     const hide = useRef(() => {
       const { setTutorialModalOpened, setShowPauseButton, setPauseGameplay, pausedManually } =
         store.PokerTables?.activeTable || {}
+
       handleClearTutorialEvents()
       setTutorialModalOpened?.(false)
       setShowPauseButton?.(true)
@@ -90,6 +90,7 @@ export const PokerModalCloseTutorial = observer(
 
     const closeTutorial = useRef((tutorialClosedManually?) => {
       const tableToExit = store.PokerTables.activeTable
+
       store.AppStateStore.setTutorialClosed(false)
       hide()
       if (tableToExit) {
@@ -104,11 +105,23 @@ export const PokerModalCloseTutorial = observer(
 
     const handleCloseTutorial = useRef(() => {
       const { tutorialScreenNo } = store.UserStore
+      const { appLanguage } = store.AppStateStore
 
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_SKIP_COMPLETED, store.AuthStore, {
         screen_number: tutorialScreenNo,
+        language: appLanguage
       })
       closeTutorial(true)
+    }).current
+
+    const handleResumeTutorial = useRef(() => {
+      const { tutorialScreenNo } = store.UserStore
+      const { appLanguage } = store.AppStateStore
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_SKIP_CANCELLED, store.AuthStore, {
+        screen_number: tutorialScreenNo,
+        language: appLanguage
+      })
+      hide()
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, closeTutorial }))
@@ -117,8 +130,7 @@ export const PokerModalCloseTutorial = observer(
       <SwipeModal
         tag={'PokerModalCloseTutorial'}
         ref={closeTutorialRef}
-        onBackdropPress={hide}
-        onModalHide={hide}
+        onBackdropPress={handleResumeTutorial}
         animationOffset={-500}
         modalStyle={styles.Modal}
         showHeader={false}
@@ -130,20 +142,20 @@ export const PokerModalCloseTutorial = observer(
         slideDirection={'bottom'}
       >
         <View style={styles.UpperContainer}>
-          <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={hide}>
+          <CustomPressable useRn={true} animationType={AnimationType.OPACITY} style={styles.CloseButtonContainer} onPress={handleResumeTutorial}>
             <CustomImage source={images['image_close']} style={styles.CloseButton} />
-          </CustomTouchableOpacity>
-          <Text style={styles.QuitText}>{translate('tutorial.wantToQuit')}</Text>
-          <Text style={styles.WatchTips}>{translate('tutorial.quickVideo')}</Text>
+          </CustomPressable>
+          <CustomText style={styles.QuitText}>{translate('tutorial.wantToQuit')}</CustomText>
+          <CustomText style={styles.WatchTips}>{translate('tutorial.quickVideo')}</CustomText>
           <LearningVideos videoRef={videoRef} />
         </View>
         <View style={styles.LowerContainer}>
-          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={hide}>
-            <Text style={styles.TakeMeBackText}>{translate('tutorial.takeMeBack')}</Text>
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity onPress={handleCloseTutorial}>
-            <Text style={styles.ContinueLaterText}>{translate('tutorial.continueLater')}</Text>
-          </CustomTouchableOpacity>
+          <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonContainerSkip]} onPress={handleCloseTutorial}>
+            <CustomText style={styles.ButtonText}>{translate('tutorial.continueLater')}</CustomText>
+          </CustomPressable>
+          <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonContainerResume]} onPress={handleResumeTutorial}>
+            <CustomText style={styles.ButtonText}>{translate('tutorial.takeMeBack')}</CustomText>
+          </CustomPressable>
         </View>
       </SwipeModal>
     )
