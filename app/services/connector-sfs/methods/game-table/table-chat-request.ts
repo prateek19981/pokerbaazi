@@ -28,7 +28,11 @@ function getCurrentUserSeatId(this: RoomHandler, params: any) {
   const userName = getUserName.call(this, params)
   const user = list.find((_user) => _user.username === userName)
 
-  return { seatId: user.seatId, userId: user.userId }
+  if (user) {
+    return { seatId: user.seatId, userId: user.userId }
+  }
+
+  return { seatId: -1, userId: 0 }
 }
 
 function chatMessageInfo(this: RoomHandler, params: any) {

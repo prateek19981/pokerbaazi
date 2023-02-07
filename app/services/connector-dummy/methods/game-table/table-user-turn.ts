@@ -25,7 +25,7 @@ function getStatusName(this: DummyRoomHandler, response: any) {
 
 function getCurrentUserSeatId(this: DummyRoomHandler, response: any) {
   const user = this.userList.find((_user) => _user.username === response.whoseTurn)
-  return user?.seatId
+  return user?.seatId || -1
 }
 
 function getTurnInfo(this: DummyRoomHandler, response: any) {

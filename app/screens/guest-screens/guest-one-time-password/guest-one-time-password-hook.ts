@@ -55,7 +55,7 @@ export const useOauthHook = (flowType: FlowType): { sendOTP?, signInWithOTP?, si
     case FlowType.SignInCredential:
       return ({ handleSubmit: signInCreds })
     case FlowType.SignUpOTP:
-      return ({ handleSubmit: signUpOtp })
+      return ({ sendOTP, handleSubmit: signUpOtp })
     case FlowType.ActivateLegacyUser:
       return ({ sendOTP: sendOtpLegacyUser, handleSubmit: initLegacyUser, update: updateActivateLegacyUser })
     default:

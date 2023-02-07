@@ -49,7 +49,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
   const appStateRef = useRef(AppState.currentState)
 
-  const appStateHandler = async (nextAppState: AppStateStatus) => {
+  const appStateHandler = (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
       // Firing dummy table-connect to clear open cards

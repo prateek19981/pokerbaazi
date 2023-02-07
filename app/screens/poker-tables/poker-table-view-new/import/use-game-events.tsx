@@ -499,7 +499,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               ])?.catch(onCatch)
             }
 
-            const player = blocks.player?.current?.getByIndex(currentUserData.seatId)
+            const player = blocks.player?.current?.getByIndex(currentUserData?.seatId)
             if (player) {
               player.setUsername(currentUserData.username)
               player.setBalance(currentUserData.stake)

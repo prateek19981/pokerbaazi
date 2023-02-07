@@ -65,7 +65,7 @@ function getGameNumberOfCards(this:DummyRoomHandler) {
 
 function getCurrentUserSeatId(this:DummyRoomHandler) {
   const user = this.userList.find(_user => _user.username === this.currentUser)
-  return user.seatId
+  return user?.seatId || -1
 
 }
 

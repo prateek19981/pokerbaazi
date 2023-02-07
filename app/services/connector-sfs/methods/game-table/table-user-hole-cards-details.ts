@@ -67,7 +67,7 @@ function getGameNumberOfCards(this:RoomHandler) {
 
 function getCurrentUserSeatId(this:RoomHandler) {
   const user = this.userList.find(_user => _user.username === sfsLoginDetails.username)
-  return user.seatId
+  return user?.seatId || -1
 
 }
 
