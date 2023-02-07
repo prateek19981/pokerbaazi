@@ -35,6 +35,7 @@ const TRUECALLER_EVENTS = {
 
 const INTERACTIVE_TUTORIAL_EVENTS = {
   INTERACTIVE_TUTORIAL_STARTED: 'interactive_tutorial_started',
+  INTERACTIVE_TUTORIAL_CLOSED: 'interactive_tutorial_closed',
   INTERACTIVE_TUTORIAL_SKIP_CLICKED: 'interactive_tutorial_skip_clicked',
   INTERACTIVE_TUTORIAL_SKIP_CANCELLED: 'interactive_tutorial_skip_cancelled',
   INTERACTIVE_TUTORIAL_SKIP_COMPLETED: 'interactive_tutorial_skip_completed',

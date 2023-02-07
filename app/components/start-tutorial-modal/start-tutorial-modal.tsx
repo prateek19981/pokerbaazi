@@ -1,19 +1,19 @@
 import React, { useCallback, useRef } from 'react'
-import { Text, View, Alert } from 'react-native'
+import { Alert, View } from 'react-native'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   CustomAnimatedButtonWithLottie,
-  CustomFastImage,
+  CustomImage,
   CustomImageBackground,
+  CustomLottieView,
+  CustomText,
   CustomTouchableOpacity,
   SwipeModal,
-  StatusBar,
   Switch,
-  CustomLottieView,
 } from '@components'
-import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -104,14 +104,20 @@ export const StartTutorialModal = observer(() => {
     trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED, store.AuthStore, eventParams)
   }, [appLanguage])
 
+  const onClosePress = useRef(() => {
+    const { appLanguage } = store.AppStateStore
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_CLOSED, store.AuthStore, {
+      language: appLanguage
+    })
+    hide()
+  }).current
+
   if (!isStartTutorialVisible) {
     return null
   }
 
   return (
     <>
-      <StatusBar hidden />
-
       <SwipeModal
         tag={'StartTutorialModal'}
         isVisible={true}
@@ -128,23 +134,23 @@ export const StartTutorialModal = observer(() => {
       >
         <View style={styles.ModalBackground}>
           <CustomImageBackground source={images['image_background_tutorial_1']} style={styles.ImageBackground}>
-            <CustomFastImage source={images['image_desk_tutorial_1']} style={styles.TableBackground} resizeMode="contain" />
-            <CustomTouchableOpacity onPress={hide} style={styles.CloseImageContainer}>
-              <CustomFastImage source={images['image_close']} style={styles.CloseImage} />
+            <CustomImage source={images['image_desk_tutorial_1']} style={styles.TableBackground} resizeMode="contain" />
+            <CustomTouchableOpacity onPress={onClosePress} style={styles.CloseImageContainer}>
+              <CustomImage source={images['image_close']} style={styles.CloseImage} />
             </CustomTouchableOpacity>
             <View style={styles.ImagesContainer}>
-              <CustomFastImage source={images['image_narrator_bit_emoji']} style={styles.NarratorImage} resizeMode={'contain'} />
-              <CustomFastImage source={images['image_learn_poker']} style={styles.LearnPokerImage} resizeMode={'contain'} />
+              <CustomImage source={images['image_narrator_bit_emoji']} style={styles.NarratorImage} resizeMode={'contain'} />
+              <CustomImage source={images['image_learn_poker']} style={styles.LearnPokerImage} resizeMode={'contain'} />
               <View style={styles.NumberOfPlayersContainer}>
-                <CustomFastImage source={images['image_light_bulb']} style={styles.LightBulbImage} resizeMode={'contain'} />
+                <CustomImage source={images['image_light_bulb']} style={styles.LightBulbImage} resizeMode={'contain'} />
                 <View>
-                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.newPlayers')}</Text>
-                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.helpful')}</Text>
+                  <CustomText style={styles.NumberOfPlayersText}>{translate('tutorial.newPlayers')}</CustomText>
+                  <CustomText style={styles.NumberOfPlayersText}>{translate('tutorial.helpful')}</CustomText>
                 </View>
               </View>
               <View style={styles.LearnInHindi}>
                 <CustomLottieView style={styles.ArrowLottie} source={arrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-                <Text style={styles.HindiText}>{translate('tutorial.learnInHindi')}</Text>
+                <CustomText style={styles.HindiText}>{translate('tutorial.learnInHindi')}</CustomText>
                 <Switch value={appLanguage === AppLanguage.HINDI} onValueChange={onToggleSwitchHandler} style={styles.Switch} />
               </View>
               <View style={styles.ButtonContainer}>
