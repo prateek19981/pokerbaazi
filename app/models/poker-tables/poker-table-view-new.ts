@@ -647,7 +647,8 @@ const pokerTableModelHooks = (self) => ({
 
   getPlayerStats: flow(function* (isTourney, userIds) {
     if (userIds.length) {
-      self.rootStore.MyCareerStore.getMyCareerStats('zoom', userIds, [self.room.roomProperties.miniGameTypeId], true)
+      const gameType = self.isTourney ? 'tournament' : self.isZoom ? 'zoom' : self.isAllInFold ? 'allin-fold' : 'cash'
+      self.rootStore.MyCareerStore.getMyCareerStats(gameType, userIds, [self.room.roomProperties.miniGameTypeId], true)
     }
   }),
 

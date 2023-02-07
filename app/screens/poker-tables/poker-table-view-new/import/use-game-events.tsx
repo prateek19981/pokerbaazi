@@ -757,7 +757,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-spinner-timing-hide') {
         blocks.timing?.current?.getByIndex()?.hide()?.catch(onCatch)
       } else if (event === 'table-spinner-timing-stop') {
-        const timing = points.timings.find(point => point.seatId === params.seatI)
+        const timing = points.timings.find(point => point.seatId === params.seatId)
         if (timing) {
           blocks.timing?.current?.getByIndex()?.hide()?.catch(onCatch)
         }
@@ -997,6 +997,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             ]))
           })
         )?.catch(onCatch)
+        table.getPlayerStats(gameState?.isTourney, otherUserSeats.map(user => user.userId))
 
       } else if (event === 'table-zoom-players-hide') {
         if (params.userWasSeated) {
