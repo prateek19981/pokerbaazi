@@ -191,6 +191,7 @@ const pokerTableModelHooks = (self) => ({
 
       /** Break the loop if user exits from tutorial */
       if (self.tableExited) {
+        self.setTableExited(false)
         break
       }
 
@@ -268,7 +269,7 @@ const pokerTableModelHooks = (self) => ({
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `Winner-Info: ${tutorialUsersData.userName.currentUser} Actual: ${80 + (self.raisedValue)} From Pot: ${150.00 + (2 * self.raisedValue)} with Two Pair: Pair of 12 and 7` }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.hide_placeholders', params: {}, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.cumulativeWinnerInfo', params: { "cumulativePotAmount": 150.00 + (2 * self.raisedValue), "cumulativePotAmountWithoutRake": 150.00 + (2 * self.raisedValue), "winnersData": [{ "userName": tutorialUsersData.userName.currentUser, "seatId": 0, "cumulativeProfitLoss": 80 + (self.raisedValue) }] }, delay: { english: 0, hindi: 0 }, },
-        { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 1, "caption": "Inuse", "userChips": self.raisedValue === 130.00 ? 150.00 + (2 * self.raisedValue) : 80 + 150.00 + (2 * self.raisedValue), "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Raise", "isPlaying": true }, { "seatId": 2, "caption": "Inuse", "userChips": 130 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, { "seatId": 3, "caption": "Fold", "userChips": 190.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Fold", "isPlaying": false }], "isGameStarted": true }, delay: { english: 2500, hindi: 4500 }, },
+        { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 1, "caption": "Inuse", "userChips": self.raisedValue === 130.00 ? 150.00 + (2 * self.raisedValue) : 130 + 80 + self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Raise", "isPlaying": true }, { "seatId": 2, "caption": "Inuse", "userChips": 130 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, { "seatId": 3, "caption": "Fold", "userChips": 190.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Fold", "isPlaying": false }], "isGameStarted": true }, delay: { english: 2500, hindi: 4500 }, },
       ]
       await self.handleGamePlayEvents(gameplay)
       resolve()

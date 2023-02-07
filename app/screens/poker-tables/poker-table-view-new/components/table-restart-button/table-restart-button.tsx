@@ -65,11 +65,15 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
     const { setTutorialModalOpened, setPausedManually, setPauseGameplay, setTableExited } = store.PokerTables?.activeTable || {}
     const { userSeats } = store.AppStaticConfigStore.tutorialConfig
     const { userName } = store.AppStaticConfigStore.tutorialUsersData
+    /** Breaking loop for prev tutorial events */
+    setTableExited(true)
+
     // hiding all the data
     commonModalRef.current.hide()
     modals.tooltip?.current?.hide()
     modals.tableTutorialAnimations?.current?.hideArrowLottie()
     modals.tableTutorialAnimations?.current?.hidePlaceholders()
+    modals.reviewHandRanking?.current?.hide()
     blocks.dealer?.current?.getByIndex()?.hide(false)
     /** resetting current user stake  */
     table.c.fireAnimationEvent('table-player-balance', { betChipsInfo: [{ seatId: 0, amount: 0, balance: 200 }] })
@@ -81,9 +85,6 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
     })
     table.c.setUserList(userSeats)
     table.c.setGameHandId(Date.now())
-
-    /** Breaking loop for prev tutorial events */
-    setTableExited(true)
 
     /** Resetting table data and other flags */
     clearTimers()
