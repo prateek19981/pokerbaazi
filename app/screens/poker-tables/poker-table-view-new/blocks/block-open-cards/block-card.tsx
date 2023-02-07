@@ -300,12 +300,12 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
         card = allCards[Math.round(Math.random() * (allCards.length - 1))] as CardType
       }
       if (cardImageRef.current && (card !== cardValueRef.current)) {
-        if (!cards[deckBackValueRef.current] || !cards[deckBackValueRef.current][card]) {
+        if (!cards[deckFrontValueRef.current] || !cards[deckFrontValueRef.current][card]) {
           return
         }
         cardValueRef.current = card
         if (supportDoubleFace || !flipValueRef.current) {
-          cardImageRef.current.setNativeProps({ source: cards[deckBackValueRef.current][card] })
+          cardImageRef.current.setNativeProps({ source: cards[deckFrontValueRef.current][card] })
         }
       }
     },
