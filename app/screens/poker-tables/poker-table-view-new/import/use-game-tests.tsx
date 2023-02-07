@@ -189,6 +189,15 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   //   modals.handStrengthMeter.current?.show(string)
   // }
 
+  const openCards = async() => {
+    // blocks.openCards.current.reset(true)
+    blocks.openCards.current.open(true, ["5D", "9H", "QS"], 'classic', 'classic')
+    blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C"], 'classic', 'classic')
+    blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C", "8H"], 'classic', 'classic')
+    blocks.openCards.current.reset(false)
+    blocks.openCards.current.open(false, ["2D", "KH", "KS", "9C"], 'classic', 'classic')
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -198,6 +207,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
         <View style={styles.TestContainer}>
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
