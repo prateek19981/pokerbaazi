@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
-import { codePush } from '@utils'
+import { CodePush } from '@utils'
 import { Sentry } from '@services'
 
 import { Box } from '../components/box'
@@ -15,11 +15,11 @@ export const CodePushScreen: React.FunctionComponent = () => {
   const onCheck = async () => {
     setLoading(true)
     try {
-      const isUpdate = await codePush.default.checkForUpdate()
+      const isUpdate = await CodePush.checkForUpdate()
       if (isUpdate) {
-        await codePush.default.sync()
+        await CodePush.sync()
       } else {
-        const update = await codePush.default.getUpdateMetadata(codePush.default.UpdateState.RUNNING)
+        const update = await CodePush.getUpdateMetadata(CodePush.UpdateState.RUNNING)
         if (update) {
           setMetadata({
             version: `${update.appVersion}-${update.label}`,

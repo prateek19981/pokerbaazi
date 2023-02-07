@@ -51,7 +51,6 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
     ]}>
       <CustomTouchableOpacity
         activeOpacity={1}
-        isAnimated={true}
         disabled={disabled}
         onPressIn={shadowInActive}
         onPressOut={shadowActive}
