@@ -124,6 +124,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BbInfoText: {
     fontFamily: fonts.regular,
     fontSize: 10,
+    lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
