@@ -5,8 +5,8 @@ import { getAvatarIcon, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { CustomText } from '../../../custom-native-components'
-import { AnimatedFastImage, CustomFastImage } from '../../../custom-fast-image'
+import { CustomImage, CustomText } from '../../../custom-native-components'
+import { AnimatedFastImage } from '../../../custom-fast-image'
 import { PokerShuffledUnderline } from '../poker-shuffled-underline'
 
 import { styles } from './poker-shuffled-rival.styles'
@@ -20,13 +20,13 @@ export const PokerShuffledRival = ({ animatedValue }: any) => {
   return (
     <View style={styles.Container} pointerEvents={'none'}>
 
-      <CustomFastImage
+      <CustomImage
         style={styles.BackgroundImage as any}
         resizeMode={'cover'}
         source={images.poker_shuffled_background_texture}
       />
 
-      <CustomFastImage
+      <CustomImage
         style={styles.BackgroundImage}
         resizeMode={'cover'}
         source={images.poker_shuffled_border_suites}
@@ -42,7 +42,7 @@ export const PokerShuffledRival = ({ animatedValue }: any) => {
         <Animated.View style={styles.AvatarBackgroundContainer}>
           <View style={styles.AvatarBackground}/>
         </Animated.View>
-        <CustomFastImage
+        <CustomImage
           style={styles.Avatar}
           resizeMode={'contain'}
           source={images[getAvatarIcon(bestRival.avatarId)]}

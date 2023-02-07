@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     height: 300,
     width: 300,
-  } as ImageStyle,
+  },
 
   AvatarBackgroundContainer: {
     position: 'absolute',

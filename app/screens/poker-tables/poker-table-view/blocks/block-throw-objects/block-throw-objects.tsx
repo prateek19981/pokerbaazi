@@ -125,7 +125,6 @@ const ThrowObject = memo(
             loop={false}
             ref={lottieRef}
             source={throwObjectSource.lottieSource}
-            stubImage={throwObjectSource.stubImage}
             style={[styles.CustomLottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
           />
         </CustomTouchableOpacity>

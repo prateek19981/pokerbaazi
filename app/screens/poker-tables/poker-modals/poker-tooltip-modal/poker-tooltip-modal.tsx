@@ -59,7 +59,7 @@ export const PokerToolTipModal = observer(
         enableSwipe={false}
         backdropColor={colors.transparent}
         containerStyle={styles.Container}
-        slideDirection={slideInDirection}
+        slideDirection={slideInDirection as any}
       >
         <CustomImageBackground source={images[customImageName]} resizeMode={'contain'} style={styles.TextContainer}>
           <Text style={styles.ToolTipText}>{title}</Text>

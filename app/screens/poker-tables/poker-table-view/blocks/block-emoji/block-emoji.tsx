@@ -98,7 +98,6 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
             loop={true}
             ref={lottieRef}
             source={emojiSource.lottieSource}
-            stubImage={emojiSource.stubImage}
             style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
           />
         </CustomTouchableOpacity>
