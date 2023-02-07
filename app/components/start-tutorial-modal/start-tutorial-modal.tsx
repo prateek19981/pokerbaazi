@@ -94,7 +94,7 @@ export const StartTutorialModal = observer(() => {
     setTutorialClosed(true)
   }).current
 
-  const onToggleSwitchHandler = useCallback(() => {
+  const onToggleSwitchHandler = useRef(() => {
     const eventParams = {
       currentLanguage: store.AppStateStore?.appLanguage,
       newLanguage: ''
@@ -102,7 +102,7 @@ export const StartTutorialModal = observer(() => {
     store?.AppStateStore?.toggleAppLanguage()
     eventParams.newLanguage = store.AppStateStore?.appLanguage
     trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED, store.AuthStore, eventParams)
-  }, [appLanguage])
+  }).current
 
   const onClosePress = useRef(() => {
     const { appLanguage } = store.AppStateStore

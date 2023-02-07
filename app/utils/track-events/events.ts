@@ -34,17 +34,17 @@ const TRUECALLER_EVENTS = {
 }
 
 const INTERACTIVE_TUTORIAL_EVENTS = {
-  INTERACTIVE_TUTORIAL_STARTED: 'interactive_tutorial_started',
-  INTERACTIVE_TUTORIAL_CLOSED: 'interactive_tutorial_closed',
-  INTERACTIVE_TUTORIAL_SKIP_CLICKED: 'interactive_tutorial_skip_clicked',
-  INTERACTIVE_TUTORIAL_SKIP_CANCELLED: 'interactive_tutorial_skip_cancelled',
-  INTERACTIVE_TUTORIAL_SKIP_COMPLETED: 'interactive_tutorial_skip_completed',
-  INTERACTIVE_TUTORIAL_COMPLETED: 'interactive_tutorial_completed',
-  INTERACTIVE_TUTORIAL_PRACTICE_CLICKED: 'interactive_tutorial_practice_clicked',
-  INTERACTIVE_TUTORIAL_BANNER_CLICKED: 'interactive_tutorial_banner_clicked',
-  INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED: 'interactive_tutorial_poker_level_selected',
-  INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED: 'interactive_tutorial_lang_changed',
-  INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'interactive_tutorial_continue_second_hand'
+  INTERACTIVE_TUTORIAL_STARTED: 'tutorial_started',
+  INTERACTIVE_TUTORIAL_CLOSED: 'tutorial_closed',
+  INTERACTIVE_TUTORIAL_SKIP_CLICKED: 'tutorial_skip_clicked',
+  INTERACTIVE_TUTORIAL_SKIP_CANCELLED: 'tutorial_skip_cancelled',
+  INTERACTIVE_TUTORIAL_SKIP_COMPLETED: 'tutorial_skip_completed',
+  INTERACTIVE_TUTORIAL_COMPLETED: 'tutorial_completed',
+  INTERACTIVE_TUTORIAL_PRACTICE_CLICKED: 'tutorial_practice_clicked',
+  INTERACTIVE_TUTORIAL_BANNER_CLICKED: 'tutorial_banner_clicked',
+  INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED: 'tutorial_poker_level_selected',
+  INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED: 'tutorial_lang_changed',
+  INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'tutorial_continue_second_hand'
 }
 
 const PERSONALISED_TARGET_EVENTS = {
