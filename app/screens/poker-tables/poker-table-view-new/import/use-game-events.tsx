@@ -346,7 +346,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       const theme = store.PokerTables.pokerTableSettings.currentTheme
 
-      const shouldAnimate = table.isActive && store.AppStateStore.tableAnimations
+      const shouldAnimate = table.isActive
 
       let syncTable = false
       const prvHandId = gameState?.gameHandId
@@ -559,8 +559,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
           Promise.all(
             points.seats.map(async (_, seatId) => {
-              // TODO - remove once testing is done for All In triangle
-              store.AppStaticConfigStore.showAllInTriangle && blocks.status?.current?.getByIndex(seatId).show(true)
               if (!seats.find(user => user.seatId === seatId)) {
                 const player = blocks.player?.current?.getByIndex(seatId)
                 if (!player) return

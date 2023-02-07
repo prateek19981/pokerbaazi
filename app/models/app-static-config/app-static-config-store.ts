@@ -261,8 +261,10 @@ const staticConfigActions = (self) => ({
         ])
       }
     }
-    self.fullHomeConfig.homeConfig = self.homeConfig
-    self.fullHomeConfig.homeBanners = self.rootStore.AppConfigStore.homeBanners
+    self.fullHomeConfig = {
+      homeConfig: self.homeConfig,
+      homeBanners: self.rootStore.AppConfigStore.homeBanners
+    }
   }),
 
   getErrorText: function (error, defaultErrorMessage = '') {
@@ -321,8 +323,6 @@ export const AppStaticConfigModel = types
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    newBlocksEnabled: types.optional(types.boolean, true),
-    showAllInTriangle: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
     drawerStatus: types.optional(types.string, 'closed'),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
@@ -433,9 +433,6 @@ export const AppStaticConfigModel = types
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
     },
-    toggleNewBlocksEnabled: () => {
-      self.newBlocksEnabled = !self.newBlocksEnabled
-    },
     toggleOptionsOpen: () => {
       self.optionsOpen = !self.optionsOpen
     },
@@ -502,10 +499,6 @@ export const AppStaticConfigModel = types
 
     toggleBlockStatusesEnabled: () => {
       self.blockStatusesEnabled = !self.blockStatusesEnabled
-    },
-
-    toggleShowAllInTriangle: () => {
-      self.showAllInTriangle = !self.showAllInTriangle
     },
 
     toggleEnableTutorial: () => {

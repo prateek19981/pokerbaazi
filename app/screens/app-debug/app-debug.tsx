@@ -14,7 +14,7 @@ import {
   Switch,
 } from '@components'
 import { useStores } from '@models'
-import { CodePush, deeplinkNavigate, images, Storage } from '@utils'
+import { deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
@@ -37,8 +37,8 @@ export const AppDebug = observer(() => {
 
   const appSessionCountRef = useRef(null)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
-  const { isM0M3User, isBottom, tableAnimations, appSessionCount } = store.AppStateStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
+  const { isM0M3User, appSessionCount } = store.AppStateStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
@@ -74,11 +74,6 @@ export const AppDebug = observer(() => {
       config.SFS_SERVER.useSSL = true
     }
     store.AppStaticConfigStore.toggleUAT()
-  }
-
-  const onPressToggleTabs = () => {
-    store.AppStateStore.toggleTabType()
-    CodePush.restartApp(false)
   }
 
   const onPressToggleMMKVStorage = () => {
@@ -161,27 +156,6 @@ export const AppDebug = observer(() => {
       value: networkLoggingEnabled
     },
     {
-      key: 'new-poker-animations',
-      type: 'toggle',
-      title: 'New Poker Animations',
-      onPress: store.AppStaticConfigStore.toggleNewBlocksEnabled,
-      value: newBlocksEnabled
-    },
-    {
-      key: 'table-animations',
-      type: 'toggle',
-      title: 'Table Animations',
-      onPress: store.AppStateStore.toggleTableAnimations,
-      value: tableAnimations
-    },
-    {
-      key: 'show-all-in-triangle',
-      type: 'toggle',
-      title: 'Show All In Triangle on all seats',
-      onPress: store.AppStaticConfigStore.toggleShowAllInTriangle,
-      value: showAllInTriangle
-    },
-    {
       key: 'enable-uat',
       type: 'toggle',
       title: 'Enable UAT',
@@ -195,13 +169,6 @@ export const AppDebug = observer(() => {
       title: 'MMKV Storage',
       onPress: onPressToggleMMKVStorage,
       value: mmkvEnabled
-    },
-    {
-      key: 'use-bottom-tabs',
-      type: 'toggle',
-      title: 'Use Bottom Tabs',
-      onPress: onPressToggleTabs,
-      value: isBottom
     },
     {
       key: 'app-session-count',

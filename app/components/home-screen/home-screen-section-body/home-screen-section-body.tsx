@@ -7,9 +7,6 @@ import { HomeScreenSectionItem } from '../home-screen-section-item/home-screen-s
 import { useTheme } from '@theme'
 import { makeStyles } from './home-screen-section-body.styles'
 import { Device } from '@utils'
-import { parseBool } from '@baazi-games/js-common-utils'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 
 export interface HomeScreenSectionBodyProps {
   section: any
@@ -20,7 +17,7 @@ export interface HomeScreenSectionBodyProps {
   homeBanners: any
 }
 
-const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyProps> = observer((props) => {
+const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyProps> = (props) => {
   const {
     section,
     screenMargin,
@@ -29,8 +26,6 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
     appLanguage,
     homeBanners,
   } = props
-
-  const store = useStores()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -46,9 +41,7 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
           navigateTo={navigateTo}
         />
     )
-  },
-  [isDark, appLanguage],
-  )
+  }, [isDark, appLanguage])
 
   const RenderSectionBody = (props: any) => {
     const { section } = props
@@ -90,14 +83,6 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
         return <RecentlyPlayedGames />
       case 'SIT_AND_GO':
         return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar} />
-      case 'HOME_POKER_SHUFFLED':
-        section.items = homeBanners[section.itemsKey].filter(banner => parseBool(banner.redirectionParams.extraParams?.showGeneric) || !store.PokerShuffledStore.isNewUser)
-        if (section?.items?.length === 1) {
-          overrideConfig.showCustomScrollbar = false
-          overrideConfig.isHorizontal = false
-          overrideConfig.itemsPerRow = 1
-        }
-        break
       default:
         if (section.itemsKey) {
           section.items = homeBanners[section.itemsKey]
@@ -106,6 +91,6 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
     return <RenderSectionBody section={{ ...section, ...overrideConfig }} />
   }
   return null
-})
+}
 
 export const HomeScreenSectionBody = memo(HomeScreenSectionBodyComponent)

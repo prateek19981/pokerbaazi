@@ -95,7 +95,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         activeTargets={personalisedTargets?.activeTargets || []}
       />
     )
-  }, [fullHomeConfig?.homeConfig?.sections, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode])
+  }, [fullHomeConfig, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode])
 
   const onScrollPress = useRef(() => {
     homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })

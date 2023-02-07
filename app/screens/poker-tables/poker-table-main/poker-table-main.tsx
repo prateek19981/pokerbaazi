@@ -10,7 +10,6 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 
-import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableViewNew } from '../poker-table-view-new/poker-table-view-new'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
@@ -316,9 +315,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [store.PokerTables?.activeTable?.resettingTable])
 
   const renderTable = useRef(({ item }) => {
-    return (store.AppStaticConfigStore.newBlocksEnabled)
-      ? <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
-      : <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
+    return <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
   }).current
 
   const tables = useMemo(() => {
