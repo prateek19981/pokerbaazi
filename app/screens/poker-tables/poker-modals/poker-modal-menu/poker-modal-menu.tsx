@@ -295,7 +295,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         commonModalRef.current.show({
           message: translate('pokerTable.exitTableInfoMessage'),
           buttons: [
-            { label: 'Okay', handler: exitTableHandler },
+            { label: 'Okay', handler: exitTableHandler, debounceDelay: 2000 },
             { label: 'Cancel', handler: hideCommonModal },
           ],
         })
