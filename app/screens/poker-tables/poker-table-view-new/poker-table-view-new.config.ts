@@ -87,7 +87,7 @@ export const DURATION_BLOCKS = {
   PLAYER_STATUS_SHOW: 500,
   PLAYER_STATUS_HIDE: 400,
 
-  RESET: 500,
+  RESET: 350,
 }
 
 export const Z_INDEX_BLOCKS = {
