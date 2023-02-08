@@ -26,6 +26,7 @@ interface PokerModalMenuComponentProps {
 }
 
 const isOFC = false
+const DEBOUNCE_DELAY = 2000
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
   const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props
@@ -295,7 +296,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         commonModalRef.current.show({
           message: translate('pokerTable.exitTableInfoMessage'),
           buttons: [
-            { label: 'Okay', handler: exitTableHandler, debounceDelay: 2000 },
+            { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY },
             { label: 'Cancel', handler: hideCommonModal },
           ],
         })
@@ -336,7 +337,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     const itemsForCheckboxList = []
     if (gameState?.userSeated) {
       if (isOFC) {
-        itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
+        itemsForCheckboxList.push({ name: 'Exit Next Hand', isActive: false }, { name: 'Auto Ready', isActive: false })
       }
       setActiveItems(itemsForCheckboxList)
     }
@@ -463,13 +464,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-        <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button}>
+        <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <CustomText style={styles.MenuItemText}>Back to Lobby</CustomText>
         </CustomTouchableOpacity>
 
         {gameState?.userSeated && !gameState?.isTourney ? (
-          <CustomTouchableOpacity onPress={onLeaveSeatPress} style={styles.Button}>
+          <CustomTouchableOpacity onPress={onLeaveSeatPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Leave Seat</CustomText>
           </CustomTouchableOpacity>
@@ -477,21 +478,21 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         {gameState?.userSeated &&
         !gameState?.isTourney &&
         !activeTable?.isTableAllInFold ? (
-          <CustomTouchableOpacity onPress={onTopUpPress} style={styles.Button}>
+          <CustomTouchableOpacity onPress={onTopUpPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Top up</CustomText>
           </CustomTouchableOpacity>
             ) : null}
 
         {Device.isFull && !gameState?.isTourney ? (
-          <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button}>
+          <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
           </CustomTouchableOpacity>
         ) : null}
 
         {gameState?.userSeated && gameState?.isTourney && gameState?.gameReBuyAllowed ? (
-          <CustomTouchableOpacity onPress={reBuy} style={styles.Button}>
+          <CustomTouchableOpacity onPress={reBuy} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Rebuy</CustomText>
           </CustomTouchableOpacity>
@@ -510,12 +511,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         ) : null}
         {store.PokerTables.openTables.length ? (
           <>
-            <CustomTouchableOpacity onPress={onTableSettingsPress} style={styles.Button}>
+            <CustomTouchableOpacity onPress={onTableSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
               <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
               <CustomText style={styles.MenuItemText}>Table Settings</CustomText>
             </CustomTouchableOpacity>
 
-            <CustomTouchableOpacity onPress={onThemeSettingsPress} style={styles.Button}>
+            <CustomTouchableOpacity onPress={onThemeSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
               <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
               <CustomText style={styles.MenuItemText}>Table Themes</CustomText>
             </CustomTouchableOpacity>
@@ -591,7 +592,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         )}
 
         {gameState?.userSeated && activeTable?.isTableAllInFold && (
-          <CustomTouchableOpacity onPress={handleOpenRemoveChipsModal} style={styles.DrawerRowContainer}>
+          <CustomTouchableOpacity onPress={handleOpenRemoveChipsModal} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-remove-chip'} color={colors.palette.white} size={20} />
               <CustomText style={styles.MenuItemText}>Remove Chips</CustomText>
@@ -602,7 +603,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         <Divider style={styles.Divider} />
 
         {store.PokerTables.openTables.length ? (
-          <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button}>
+          <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Exit Table</CustomText>
           </CustomTouchableOpacity>
@@ -621,7 +622,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </ScrollView>
       <Divider style={styles.Divider} />
       {Device.isFull && (
-        <CustomTouchableOpacity onPress={cashierHandler} style={styles.CashierButton}>
+        <CustomTouchableOpacity onPress={cashierHandler} style={styles.CashierButton} debounceDelay={DEBOUNCE_DELAY}>
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
           <CustomText style={styles.CashierText}>Cashier</CustomText>
           <View style={styles.ProfileArrow}>

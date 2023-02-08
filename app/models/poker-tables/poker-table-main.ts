@@ -206,9 +206,11 @@ const pokerTableMainActions = (self) => ({
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
-    if (quitTable) yield openTable?.exit()
-    openTable?.setWillDestroy(true)
-    detach(openTable)
+    if (openTable) {
+      if (quitTable) yield openTable.exit()
+      openTable.setWillDestroy(true)
+      detach(openTable)
+    }
     return null
   }),
 
