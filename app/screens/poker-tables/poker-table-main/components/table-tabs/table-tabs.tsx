@@ -17,24 +17,24 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
   const openTables = store.PokerTables.openTables
 
   const tabsRef = useRef<any>(null)
-  const screensCount = useRef({ current: 0, prev: 0 }).current
   const onTabPress = useRef((index) => { handleOpenTable && index < store.PokerTables.openTables.length && handleOpenTable(store.PokerTables.openTables[index]) }).current
 
   useEffect(() => {
-    screensCount.current = openTables.length
+    const newScreensCount = openTables.length
+    const currentScreensCount = tabsRef.current?.getCurrentTabsCount()
+
     openTables.forEach((table, index) => {
       tabsRef.current.setGameId(index, table.gameId, table?.lobbyId && table?.lobbyId === 11)
     })
 
-    if (screensCount.current > screensCount.prev) {
-      for (let index = screensCount.prev; index < screensCount.current; index++) {
+    if (newScreensCount > currentScreensCount) {
+      for (let index = currentScreensCount; index < newScreensCount; index++) {
         tabsRef.current.insertTab()
       }
-    } else if (screensCount.current < screensCount.prev) {
-      tabsRef.current.removeTab(screensCount.current)
+    } else if (newScreensCount < currentScreensCount) {
+      tabsRef.current.removeTab(newScreensCount)
     }
 
-    screensCount.prev = screensCount.current
   }, [openTables.length])
 
   useEffect(() => {

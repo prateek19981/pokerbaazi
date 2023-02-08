@@ -76,12 +76,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     }
   }).current
 
-  const onActiveTabChange = (index) => {
-    tabPositionData.activeIndex = index
-    activeIndex.value = index
-    onActiveIndexChange?.(tabPositionData.activeIndex)
-  }
-
   const onScrollEvent = useAnimatedScrollHandler((event) => {
     scrollX.value = event.contentOffset.x - initialScrollOffset.value
 
@@ -89,19 +83,25 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     if (circularRequired.value) {
 
       if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
-        requestAnimationFrame(() => {
-          scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
-          lastTab.value = 0
-          firstTab.value = 0
-        })
+        lastTab.value = 0
+        firstTab.value = 0
+
+        // scrollTo is called twice to fix the flicker while swiping
+        // https://github.com/software-mansion/react-native-reanimated/issues/2675#issuecomment-985272222
+        scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
+        scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
 
       } else {
         if (scrollX.value > (width * (currentTabsLength.value - 1))) {
-          firstTab.value = 1
-          lastTab.value = 0
+          if (firstTab.value !== 1) {
+            firstTab.value = 1
+            lastTab.value = 0
+          }
         } else if (scrollX.value < 0) {
-          firstTab.value = 0
-          lastTab.value = 1
+          if (lastTab.value !== 1) {
+            firstTab.value = 0
+            lastTab.value = 1
+          }
         } else {
           firstTab.value = 0
           lastTab.value = 0
@@ -110,7 +110,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     }
 
     if (newIndex !== activeIndex.value) {
-      runOnJS(onActiveTabChange)(newIndex)
+      tabPositionData.activeIndex = newIndex
+      activeIndex.value = newIndex
+      runOnJS(onActiveIndexChange)(newIndex)
     }
 
   }, [tabsData.length, isCircular])

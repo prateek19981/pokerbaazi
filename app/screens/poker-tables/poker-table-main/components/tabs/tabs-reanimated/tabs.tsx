@@ -409,7 +409,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     setGameId,
     setTabTimer,
     updateTotalPotAmount,
-    toggleJoinSimilarLoader
+    toggleJoinSimilarLoader,
+    getCurrentTabsCount: () => activeTabsCount.value
   }))
 
   return (
