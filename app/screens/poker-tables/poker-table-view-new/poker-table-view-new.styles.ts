@@ -6,9 +6,8 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
 
   Container: {
-    width: '100%',
-    height: '100%',
-    flex: 1,
+    width: Device.screenWidth,
+    height: Device.screenHeight,
     overflow: 'hidden',
   } as ViewStyle,
 

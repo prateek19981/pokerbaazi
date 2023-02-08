@@ -5,7 +5,7 @@ export const CustomTabView = forwardRef((props:any, ref) => {
   let RealCustomTabView
 
   if (props.reanimated) {
-    RealCustomTabView = require('./custom-tab-view.reanimated').CustomTabView
+    RealCustomTabView = require('./custom-tab-view.reanimated.gesture').CustomTabView
   } else {
     RealCustomTabView = require('./custom-tab-view.animated.ref').CustomTabView
   }

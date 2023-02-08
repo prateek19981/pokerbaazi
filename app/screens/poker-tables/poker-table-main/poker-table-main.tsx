@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar } from '@components'
-import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -329,7 +329,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
-        reanimated={Device.isIOS}
+        reanimated={true}
         onActiveIndexChange={onActiveIndexChange}
         renderTabs={
         isTutorial
