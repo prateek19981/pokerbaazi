@@ -13,5 +13,5 @@ export const remoteImages = {
 export const images = {
   ...remoteImages,
   'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen-free.jpg')),
-  'signup_brand_logo': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/sign-up-brand-logo.webp')),
+  'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo-school.webp')),
 }

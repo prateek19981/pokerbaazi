@@ -20,6 +20,7 @@ import { useActivateLegacyUserHook } from './guest-activate-legacy-user-hook'
 import { ActivateLegacy } from '../../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 import { styles } from './guest-activate-legacy-user.styles'
+import { translate } from '@translate'
 
 const MAX_LENGTH = 10
 
@@ -88,7 +89,11 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
   }
 
   const goToContactUs = () => {
-    navigation.navigate('GuestBrowserView', { uri: config.SUPPORT, title: 'Contact Us' })
+    navigation.navigate('GuestBrowserView', {
+      uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
+      title: translate("auth.contactUs"),
+      showHeader: !Device.isFull,
+    })
   }
 
   return (

@@ -157,8 +157,9 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
   const goToContactUs = useRef(() => {
     navigation.navigate('GuestBrowserView', {
-      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
+      uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
+      showHeader: !Device.isFull,
     })
   }).current
 

@@ -26,8 +26,9 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
 
   const goToContactUs = useRef(() => {
     navigation.navigate('GuestBrowserView', {
-      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
+      uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
+      showHeader: !Device.isFull,
     })
   }).current
 
