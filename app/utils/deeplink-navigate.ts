@@ -12,7 +12,7 @@ import { dialPhoneNumber } from './phone-number'
 import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 
-const GUEST_SCREENS = ['GuestLoginMobileNumber']
+const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
 
 const isAlert = (item) => {
   if (

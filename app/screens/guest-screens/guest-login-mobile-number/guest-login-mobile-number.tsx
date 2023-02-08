@@ -21,7 +21,6 @@ import {
   countryCode,
   Device,
   images,
-  initBranch,
   SignInMethods,
   TRACK_EVENTS,
   trackCustomEventFirebase,
@@ -73,7 +72,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   const imageLogoOpacity = useRef(new Animated.Value(0)).current
 
   const listeners = useRef({
-    branchUnsubscribe: null,
     keyboardShowListener: null,
     keyboardHideListener: null,
   }).current
@@ -90,8 +88,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
   useEffect(() => {
     (async () => {
-
-      listeners.branchUnsubscribe = await initBranch(navigation, store)
 
       StatusBar.setBarStyle('light-content', true)
 
@@ -120,7 +116,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     })()
 
     return () => {
-      listeners.branchUnsubscribe?.()
       listeners.keyboardShowListener?.remove()
       listeners.keyboardHideListener?.remove()
     }
