@@ -151,7 +151,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         }
       }
 
-      const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
+      const newIndex = (Math.round(-(scrollX.value / width)) + currentTabsLength.value) % currentTabsLength.value
       if (newIndex !== activeIndex.value) {
         tabPositionData.activeIndex = newIndex
         activeIndex.value = newIndex

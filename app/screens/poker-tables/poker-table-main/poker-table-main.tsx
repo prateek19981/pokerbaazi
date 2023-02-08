@@ -329,7 +329,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
-        reanimated={false}
+        reanimated={true}
         onActiveIndexChange={onActiveIndexChange}
         renderTabs={
         isTutorial
