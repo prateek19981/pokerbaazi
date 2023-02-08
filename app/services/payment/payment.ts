@@ -1,40 +1,22 @@
 import { Juspay } from '../juspay-payment'
 import { PaymentModes } from '@constants'
-import { RazorpayPayment } from '../razorpay-payment/razorpay-payment'
-
-const BankMap = {
-  'NB_AXIS': {
-    [PaymentModes.JUSPAY]: 'NB_AXIS',
-    [PaymentModes.RAZORPAY]: 'UTIB',
-  },
-  'NB_ICICI': {
-    [PaymentModes.JUSPAY]: 'NB_ICICI',
-    [PaymentModes.RAZORPAY]: 'ICIC',
-  },
-  'NB_KOTAK': {
-    [PaymentModes.JUSPAY]: 'NB_KOTAK',
-    [PaymentModes.RAZORPAY]: 'KKBK',
-  },
-  'NB_YESB': {
-    [PaymentModes.JUSPAY]: 'NB_YESB',
-    [PaymentModes.RAZORPAY]: 'YESB',
-  },
-  'NB_SBI': {
-    [PaymentModes.JUSPAY]: 'NB_SBI',
-    [PaymentModes.RAZORPAY]: 'SBIN',
-  }
-}
+import { RazorpayPayment } from '../razorpay-payment/razorpay-payments'
 
 export const PaymentService = {
   paymentGateway: PaymentModes.JUSPAY,
 
   init: async (paymentGateway, errorListener, successListener) => {
-    PaymentService.paymentGateway = PaymentModes.RAZORPAY // paymentGateway
-    console.log(paymentGateway, "paymentGateway")
+    PaymentService.paymentGateway = paymentGateway
     if (PaymentService.paymentGateway === PaymentModes.RAZORPAY) {
       return RazorpayPayment.init(errorListener, successListener)
     }
     return Juspay.init(errorListener, successListener)
+  },
+
+  setAdditionalInfo: (customerDetails, orderDetails) => {
+    if (PaymentService.paymentGateway === PaymentModes.RAZORPAY) {
+      RazorpayPayment.setAdditionalInfo(customerDetails, orderDetails)
+    }
   },
 
   initSDK: async (customerId) => {
@@ -42,47 +24,76 @@ export const PaymentService = {
       const { status = '' } = await Juspay.initiateHyperSdk(customerId)
       return status === 'success'
     } else {
+      // return await RazorpayPayment.initSDK()
       return true
     }
   },
 
-  getPaymentMethods: async () => {
+  getAvailableUpiApps: async () => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
       const { availableApps = [] } = await Juspay.getAvailableApps()
-      return { availableApps }
+      return availableApps
     }
     else {
-      return { availableApps: [] }
+      return await RazorpayPayment.getAvailableApps()
     }
   },
 
   terminate: () => {
-    return Juspay.terminate
+    if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
+      return Juspay.terminate
+    }
+    return () => {}
   },
 
-  payWithNetBanking: async (orderId, clientAuthToken, bank, amount?) => {
-    if (PaymentService.paymentGateway === PaymentModes.RAZORPAY) {
-      console.log("Here 3", bank)
-      return await RazorpayPayment.netBanking(orderId, BankMap[bank][PaymentModes.RAZORPAY], amount)
+  payWithNetBanking: async (orderId, clientAuthToken, bank) => {
+    if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
+      return await Juspay.netBanking(orderId, clientAuthToken, bank)
+    } else {
+      // RazorPay
+      return await RazorpayPayment.netBanking(orderId, bank)
     }
-    return await Juspay.netBanking(orderId, clientAuthToken, BankMap[bank][PaymentModes.JUSPAY])
   },
 
   payWithCard: async (orderId, clientAuthToken, card) => {
-    return await Juspay.getSavedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
+    if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
+      return await Juspay.getSavedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
+    } else {
+      // RazorPay
+      return await RazorpayPayment.card(orderId, card.cvv, card.paymentOptionId)
+    }
   },
 
-  payWithUPI: async (orderId, clientAuthToken, app) => {
-    return Juspay.upiIntent(orderId, clientAuthToken, app)
+  payWithUpiIntent: async (orderId, clientAuthToken, app) => {
+    if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
+      return Juspay.upiIntent(orderId, clientAuthToken, app)
+    } else {
+      // RazorPay
+      return RazorpayPayment.upiIntent(orderId, app)
+    }
   },
 
   payWithWallet: async (orderId, clientAuthToken, wallet) => {
-    const { status } = await Juspay.isAppReady()
-    if (status) {
-      await Juspay.paytmAllInOne(orderId, clientAuthToken, true)
+    if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
+      const { status } = await Juspay.isAppReady()
+      if (status) {
+        await Juspay.paytmAllInOne(orderId, clientAuthToken, true)
+      } else {
+        return await Juspay.wallet(orderId, clientAuthToken, wallet)
+      }
+      return true
     } else {
-      return await Juspay.wallet(orderId, clientAuthToken, wallet)
+      // RazorPay
+      return await RazorpayPayment.wallet(orderId, wallet)
     }
-    return true
+  },
+
+  addNewCard: (orderId, clientAuthToken, cvv, cardNo, expiryDate, saveCard) => {
+    if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
+      return Juspay.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiryDate, saveCard)
+    } else {
+      // RazorPay
+      return RazorpayPayment.addNewCard(orderId, cvv, cardNo, expiryDate, saveCard)
+    }
   }
 }

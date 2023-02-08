@@ -5,14 +5,15 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { DIALOG_STATE } from '@constants'
-import { Juspay } from '@services'
+import { PaymentService } from '@services'
 
 import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
 
 import { makeStyles } from './cashier-add-card.styles'
+import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
 const MAX_CARD_NUMBER_LENGTH = 23
 
@@ -42,37 +43,21 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
-  const [depositInProcess, setDepositProcessStatus] = useState(false)
+  const { depositInProcess, onDeposit } = useDeposit()
 
-  const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
+  const { amount, selectedPaymentMode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
-  const isJuspay = selectedPaymentMode === 'juspay'
-
-  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
-    Keyboard.dismiss()
-    setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
-      clicked_item_text: 'Card',
-      selected_amount: amount,
-      deposit_code: appliedDepositCode || ''
-    })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash()
-    if (clientTokenExpiry > +new Date() && orderId && isJuspay) {
-      await cb?.(clientAuthToken, orderId)
-    }
-    setDepositProcessStatus(false)
-  }
 
   const onSubmit = async () => {
     Keyboard.dismiss()
     const cardNo = cardNumber.replace(/\W/gi, '')
     let hasError = false
-    const expiryRegex = selectedPaymentMode !== 'juspay' ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
+    const expiryRegex = isPayU ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
     if (!expiryRegex.test(expiry)) {
       hasError = true
       setErrorMsgForExpiry('Invalid expiry date')
-      if (selectedPaymentMode !== 'juspay') {
+      if (isPayU) {
         const expiryYear = expiry.split('/')[1]
         if (expiryYear && (expiryYear || '').length < 4) {
           setErrorMsgForExpiry('Invalid year')
@@ -101,7 +86,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       }
       store.PaymentStore.updateSelectedPaymentMethod('card')
       await onDeposit(async (clientAuthToken, orderId) => {
-        return await Juspay.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
+        return await PaymentService.addNewCard(orderId, clientAuthToken, cvv, cardNo, expiry, saveCard)
       })
     }
   }
@@ -201,11 +186,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                 keyboardType={'numbers-and-punctuation'}
                 value={expiry}
                 returnKeyType={'next'}
-                descriptiveText={`MM/${selectedPaymentMode === 'juspay' ? 'YY' : 'YYYY'}`}
+                descriptiveText={`MM/${isPayU ? 'YYYY' : 'YY'}`}
                 isError={errorMsgForExpiry}
                 errorText={errorMsgForExpiry}
                 autoFocus={false}
-                maxLength={selectedPaymentMode !== 'juspay' ? 7 : 5}
+                maxLength={isPayU ? 7 : 5}
                 onChangeText={handleExpiryTextChanges}
                 contextMenuHidden={true}
               />
@@ -238,7 +223,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
               Your CVV will not be saved
             </CustomText>
           </View>
-          {selectedPaymentMode === 'juspay' && (
+          {!isPayU && (
             <CheckBox
               title={'Save this card for faster payments'}
               textStyle={styles.CheckBoxText}

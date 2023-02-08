@@ -100,7 +100,7 @@ const updateDataActions = self => ({
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
-    self.juspayOrderInfo = { ...self.juspayOrderInfo, clientTokenExpiry: 0 }
+    self.orderInfo = { ...self.orderInfo, clientTokenExpiry: 0 }
     if (isDetailsSubmitted) {
       self.updateAppliedDepositCode('')
     }
@@ -152,7 +152,7 @@ const paymentActions = (self) => ({
   depositCash: flow(function* () {
     try {
       let payload:any
-      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
+      if (self.selectedPaymentMode === PaymentModes.PAYU) {
         payload = self.getAddCashPayloads()
       } else {
         payload = { 'amount': self.amount, 'code': self.appliedDepositCode, 'gateway_code': self.selectedPaymentMode }
@@ -161,7 +161,7 @@ const paymentActions = (self) => ({
         }
       }
       const { msg } = yield Api.postAddCash(payload)
-      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
+      if (self.selectedPaymentMode === PaymentModes.PAYU) {
         if (self.selectedPaymentMethod === PaymentMethods.CARD) {
           self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv }
         } else {
@@ -169,12 +169,12 @@ const paymentActions = (self) => ({
         }
         self.paymentUrl = msg.paymentUrl
       } else {
-        self.juspayOrderInfo = msg
+        self.orderInfo = msg
       }
-      return self.juspayOrderInfo
+      return self.orderInfo
     } catch (error) {
       self.rootStore.showApiError({ error, defaultError: 'depositCashFailed', sentryLogText: 'postAddCash' })
-      return self.juspayOrderInfo
+      return self.orderInfo
     }
   }),
 
@@ -189,6 +189,8 @@ const paymentActions = (self) => ({
         self.updateSelectedPaymentMode(PaymentModes.JUSPAY)
       } else if (paymentModes.includes(PaymentModes.PAYU)) {
         self.updateSelectedPaymentMode(PaymentModes.PAYU)
+      } else if (paymentModes.includes(PaymentModes.RAZORPAY)) {
+        self.updateSelectedPaymentMode(PaymentModes.RAZORPAY)
       }
 
       const { bankList = [], lastUsed = '' } = bankStore
@@ -219,7 +221,7 @@ const paymentActions = (self) => ({
     self.isValidateDepositAmountLoading = true
     try {
       const { msg } = yield Api.validateDepositAmount(payload)
-      self.juspayCustomerId = msg.juspayCustomerId
+      self.customerId = msg.customerId
       self.isValidateDepositAmountLoading = false
       return true
     } catch (error) {
@@ -426,7 +428,7 @@ export const PaymentModel = types
     minDepositForAppliedCode: 0,
     paymentUrl: '',
     newUPI: '',
-    juspayCustomerId: null,
+    customerId: null,
     isPaymentGatewayLoading: false,
     isValidateDepositAmountLoading: false,
     paymentModes: Object.values(PaymentModes),
@@ -441,7 +443,7 @@ export const PaymentModel = types
     amountSuggestions: null,
     paymentStatusInfo: defaultPaymentStatusInfo,
     cardIcons: [],
-    juspayOrderInfo: {
+    orderInfo: {
       id: '',
       orderId: '',
       clientAuthToken: '',

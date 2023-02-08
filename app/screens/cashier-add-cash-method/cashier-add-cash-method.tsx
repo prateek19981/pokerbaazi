@@ -8,12 +8,13 @@ import { AppHaptics, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, tra
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { PaymentService } from "@services"
+import { PaymentService, Logger } from "@services"
 import { useTheme } from '@theme'
 
 import { AddedCardList, AddNewButton, Loader, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
+import { useDeposit } from './deposit-hook'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
@@ -40,9 +41,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const [isLoading, setLoading] = useState(false)
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
-  const [depositInProcess, setDepositProcessStatus] = useState(false)
-
-  const { amount, paymentUrl, paymentParameters, selectedPaymentMode, juspayCustomerId: customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp } = store.PaymentStore
+  const [isDeletingCard, setIsDeletingCard] = useState(false)
+  const { amount, paymentUrl, paymentParameters, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp } = store.PaymentStore
+  const { depositInProcess, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
   const paytmWallet = ((walletsList || []).filter(({ name }) => (name || '').toLowerCase().includes('paytm')) || [])[0]
@@ -57,7 +58,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const errorListener = useCallback(({ customError, isAborted }) => {
-    console.log("Error listener", customError)
+    Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
     store.PaymentStore.clearPaymentState(false, isAborted)
     store.ToasterStore.showSnackbar({
       id: ScreenId,
@@ -67,10 +68,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }, [])
 
-  const successListener = useCallback((payload) => {
-    console.log("successListener", payload)
+  const successListener = useCallback((response) => {
+    Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
     store.PaymentStore.clearPaymentState(true)
-    store.PaymentStore.updateTransactionId(payload.orderId)
+    store.PaymentStore.updateTransactionId(response.orderId)
     navigation.navigate('CashierPaymentStatus')
   }, [])
 
@@ -80,7 +81,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const paymentMode = await store.PaymentStore.getPaymentStoreData()
       PaymentService.init(paymentMode, errorListener, successListener)
       await initiatePaymentSDK()
-      const { availableApps = [] } = await PaymentService.getPaymentMethods()
+      const availableApps = await PaymentService.getAvailableUpiApps()
       store.PaymentStore.updateAvailableApps(availableApps)
       setLoading(false)
     })()
@@ -100,21 +101,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       return true
     })
   }, [lastBankUpdatedTimeStamp])
-
-  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
-    Keyboard.dismiss()
-    setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
-      clicked_item_text: 'Add Cash',
-      selected_amount: amount,
-      deposit_code: appliedDepositCode || ''
-    })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash()
-    if (clientTokenExpiry > +new Date() && orderId && !isPayU) {
-      await cb?.(clientAuthToken, orderId)
-    }
-    setDepositProcessStatus(false)
-  }
 
   const onNetBankingPress = async (bank) => {
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)
@@ -181,12 +167,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         {
           actionText: 'YES',
           action: async () => {
-            setDepositProcessStatus(true)
+            setIsDeletingCard(true)
             const deleted = await store.PaymentStore.deleteCard(paymentOptionId)
             if (deleted) {
               await store.PaymentStore.getPaymentStoreData()
             }
-            setDepositProcessStatus(false)
+            setIsDeletingCard(false)
           }
         },
       ]
@@ -204,7 +190,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      return PaymentService.payWithUPI(orderId, clientAuthToken, app.packageName)
+      return PaymentService.payWithUpiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 
@@ -264,7 +250,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   useEffect(() => {
-    if (paymentUrl.length > 0) {
+    if (paymentUrl?.length > 0) {
       const paymentMethodOptions = getPaymentMethodOptions()
       navigation.navigate('BrowserView', {
         uri: paymentUrl,
@@ -340,7 +326,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         <Loader />
       ) : (
         <>
-          { depositInProcess ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/> : null }
+          { (depositInProcess || isDeletingCard) ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/> : null }
 
           <View style={styles.AddAmountContainer}>
             <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
@@ -348,7 +334,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
           </View>
           <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
 
-            {(Device.isAndroid && (isPaytmAppExist || paytmWallet)) ? <RecommendedSection/> : null}
+            {(Device.isAndroid && isPaytmAppExist && !!paytmWallet) ? <RecommendedSection/> : null}
 
             {cardList?.length ? <CardPaymentMethod title={'VIEW SAVED CREDIT / DEBIT CARDS' }/> : null}
 
