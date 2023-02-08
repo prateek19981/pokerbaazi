@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import Accordion from 'react-native-collapsible/Accordion'
 import { View } from 'react-native'
 import { CustomPressable, CustomText, Icon } from '@components'
@@ -31,7 +31,7 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
   }).current
 
-  const _renderHeader = useRef((section, index: number, isActive: boolean) => {
+  const _renderHeader = useCallback((section, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive || index === homeFaqConfig?.faq?.length - 1 ? 0 : 1
     const transformStyle = { transform: [{ rotate: `${isActive ? -90 : 90}deg` }] }
     return (
@@ -40,16 +40,16 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
         <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={isDark ? palette.white : palette.blue04}/>
       </View>
     )
-  }).current
+  }, [isDark])
 
-  const _renderContent = useRef((section, index: number, isActive: boolean) => {
+  const _renderContent = useCallback((section, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive && index !== homeFaqConfig?.faq?.length - 1 ? 1 : 0
     return (
       <View style={[styles.AnswerContainer, { borderBottomWidth }]}>
         <CustomText style={styles.AnswerText}>{section.content}</CustomText>
       </View>
     )
-  }).current
+  }, [isDark])
 
   const _updateSections = (indexes: number[]) => {
     try {
