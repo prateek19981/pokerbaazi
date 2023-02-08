@@ -586,6 +586,7 @@ export class TableConnector extends BaseConnector {
   // Added to remove linting errors
   reserveSeatRequest = (..._) => {}
   takeSeatRequest = (..._) => {}
+  setSeatAnimShown = (..._) => {}
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number

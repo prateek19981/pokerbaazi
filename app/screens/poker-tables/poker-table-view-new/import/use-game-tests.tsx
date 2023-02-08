@@ -14,6 +14,8 @@ import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, Float
 import { getPointCoordinates } from './use-game-points-native'
 import { LayoutType } from './use-game-points-layout'
 
+let userSeatId = 0
+
 const styles = StyleSheet.create({
 
   TestContainer: {
@@ -198,6 +200,103 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     blocks.openCards.current.open(false, ["2D", "KH", "KS", "9C"], 'classic', 'classic')
   }
 
+  const testPlayerShifting = () => {
+    const params = {
+      "seats": [
+        {
+          "seatId": 0,
+          "userId": 10781,
+          "avatarId": 5,
+          "username": "user781",
+          "stake": 396,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 1,
+          "userId": 10461,
+          "avatarId": 24,
+          "username": "user461",
+          "stake": 303.62,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 2,
+          "userId": 10442,
+          "avatarId": 24,
+          "username": "user442",
+          "stake": 125.38,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 3,
+          "userId": 10423,
+          "avatarId": 4,
+          "username": "user423",
+          "stake": 310.14,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 4,
+          "userId": 10471,
+          "avatarId": 1,
+          "username": "user471",
+          "stake": 406.45,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 5,
+          "userId": 10472,
+          "avatarId": 1,
+          "username": "user472",
+          "stake": 4060.45,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        }
+      ],
+      "timestamp": 1650454256091,
+      "userSeatId": (userSeatId + 1) % points.numberOfSeats,
+      "previousUserSeatId": userSeatId
+    }
+    userSeatId = params.userSeatId
+    params.seats.splice(userSeatId, 1, {
+      "seatId": params.userSeatId,
+      "userId": 10795,
+      "avatarId": 2,
+      "username": "bhupendra07",
+      "stake": 98765,
+      "level": "1",
+      "device": "",
+      "location": "",
+      "state": "none",
+      "cards": []
+    })
+    // table.c.fireAnimationEvent('test-shift-seats', params)
+    table.c.fireAnimationEvent('table-zoom-players-show', params)
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -206,11 +305,12 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       <>
         <View style={styles.TestContainer}>
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

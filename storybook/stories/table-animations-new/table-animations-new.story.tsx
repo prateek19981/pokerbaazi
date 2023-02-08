@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
-import Animated, { useSharedValue } from 'react-native-reanimated'
+import { useSharedValue } from 'react-native-reanimated'
 import { CustomImage, CustomImageBackground, CustomButton } from '@components'
 import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-points'
 import { assets } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.assets'
@@ -243,7 +243,7 @@ export const NewTableAnimationStory = (props) => {
       const length = 3
       const ritLength = 3
       blocks.bankChips.current.updatePotsAmounts(animation, {
-        pots: new Array(length).fill(0).map((_, i) => (i + multiplier) * 1),
+        pots: new Array(length).fill(0).map((_, i) => (i + multiplier)),
         potsRit: new Array(ritLength).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
       }, (value) => `${value}`)
     }
@@ -937,7 +937,7 @@ export const NewTableAnimationStory = (props) => {
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (point, seatIndex) => {
-        await blocks.dealCards.current.showPercentage(true, seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random() * 1))
+        await blocks.dealCards.current.showPercentage(true, seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random()))
       })
     }
     const hide = () => {
@@ -1036,7 +1036,7 @@ export const NewTableAnimationStory = (props) => {
       blocks.players.current.getByIndex(0).getSeat().setType(true, RANDOM)
     }
 
-    const hide = (animation) => {
+    const hide = () => {
       blocks.players.current.getAll().forEach(async (player) => {
         await player.getSeat().setVisibility(false, false)
         await Promise.all([
@@ -1048,7 +1048,7 @@ export const NewTableAnimationStory = (props) => {
       })
     }
 
-    const show = (animation) => {
+    const show = () => {
       blocks.players.current.getAll().forEach(async (player) => {
         await player.getSeat().setVisibility(true, false)
         await player.setVisibility(true, true)
@@ -1056,10 +1056,10 @@ export const NewTableAnimationStory = (props) => {
     }
 
     const playerRandom = () => {
-      blocks.players.current.getAll().forEach((player) => {
-        player.setAvatar(1)
+      blocks.players.current.getAll().forEach((player, index) => {
+        player.setAvatar(index + 1)
         player.getBountyChip().show(true, random(10, 1000))
-        player.setUsername(`User-${Math.round(Math.random() * 25)}`)
+        player.setUsername(`User-${index}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
     }
@@ -1071,13 +1071,13 @@ export const NewTableAnimationStory = (props) => {
       })
     }
 
-    const bump = (animation) => {
+    const bump = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.bump(true)
       })
     }
 
-    const flip = (animation) => {
+    const flip = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.flip(true)
       })
@@ -1185,7 +1185,7 @@ export const NewTableAnimationStory = (props) => {
         console.log('winners show', err)
       }
     }
-    const hide = async (animation) => {
+    const hide = async () => {
       try {
         await Promise.all(
           winners.map(index => {
