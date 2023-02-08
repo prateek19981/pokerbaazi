@@ -667,18 +667,17 @@ const SwitchTabsNavigator = observer((props) => {
         backBehavior={'history'}
         tabBar={() => null}
         sceneContainerStyle={SceneContainerStyle}
-        initialRouteName={store.AuthStore.isLoggedIn ? 'HomeNavigator' : 'GuestNavigator'}
+        initialRouteName={'HomeNavigator'}
         initialLayout={InitialLayout}
         {...props}
       >
         {
           store.AuthStore.isLoggedIn
-            ? <>
-              <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
-              <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
-            </>
-            : <MainTabs.Screen name='GuestNavigator' component={GuestStackNavigator} />
+            ? <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
+            : <MainTabs.Screen name='HomeNavigator' component={GuestStackNavigator} />
         }
+
+        <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
 
       </MainTabs.Navigator>
       {
