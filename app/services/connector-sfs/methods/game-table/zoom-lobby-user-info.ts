@@ -8,7 +8,7 @@ import { ZOOM_LOBBY_USER_INFO } from '../sfs-connector-methods'
 async function processZoomLobbyUserInfo(this: SfsConnector, params) {
   Logger.log('processZoomLobbyUserInfo', params)
   if (params.userTablesInfo && params.userTablesInfo.length > 0) {
-    const { miniGameTypeId, zoomConfigId } = params
+    const { miniGameTypeId, zoomConfigId, numberOfSeats } = params
     const result = {
       zoomTable: null,
       error: null,
@@ -31,6 +31,7 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
         gameId: miniGameTypeId,
         zoomConfigId,
         isDummy: !info.tableInfo,
+        numberOfSeats
       }
 
       if (info.tableInfo) {
