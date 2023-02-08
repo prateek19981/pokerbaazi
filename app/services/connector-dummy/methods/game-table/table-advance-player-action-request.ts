@@ -4,7 +4,7 @@ import { ACTION_ID } from '../../constants'
 
 function getCurrentUserSeatId(this:DummyRoomHandler) {
   const user = this.userList.find(_user => _user.username === this.currentUser)
-  return user?.seatId || -1
+  return user?.seatId ?? -1
 }
 
 function getAdvanceTurnInfo(this: DummyRoomHandler, response: any) {

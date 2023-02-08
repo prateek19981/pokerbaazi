@@ -10,7 +10,7 @@ async function advancePlayerActionRequest(this: RoomHandler, actionType) {
 
 function getCurrentUserSeatId(this:RoomHandler) {
   const user = this.userList.find(_user => _user.username === sfsLoginDetails.username)
-  return user?.seatId || -1
+  return user?.seatId ?? -1
 }
 
 function getAdvanceTurnInfo(this: RoomHandler, response: any) {
