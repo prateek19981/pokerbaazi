@@ -276,7 +276,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
   const onPressNudge = async (stages, referredName) => {
     try {
       const activeStage = typeof stages === 'string' ? stages : stages?.filter((item) => item.status === 'active')[0]
-      const title = typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
+      const title = typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage?.title
       const referrerName = store.AuthStore.userNickname
       trackCustomEventFirebase(TRACK_EVENTS.SHARE, store.AuthStore, {
         clicked_item_text: 'Nudge',

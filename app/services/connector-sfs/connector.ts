@@ -796,7 +796,7 @@ export class SfsConnector extends SfSBaseConnector {
         sfsLoginDetails.setSessionId(null)
       }
       if (!this.willReconnect) {
-        this.removeAllListeners()
+        this?.removeAllListeners()
       }
       this.removeAllSfsListeners()
     }

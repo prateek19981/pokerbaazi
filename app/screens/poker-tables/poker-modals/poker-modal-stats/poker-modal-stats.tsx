@@ -452,20 +452,20 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     <PokerModalStatsComponent
       ref={gameStatsModalRef}
       username={store.AuthStore.userNickname}
-      userStats={data.gameStats}
-      profitLossData={data.userProfitLossList}
-      userTotalCount={data.userTotalCount}
-      isSeated={data.userSeated}
-      isZoom={data.isZoom}
-      time={data.gameAntiBankingTime}
-      gameBigBlind={data.gameBigBlind}
-      renderContent={data.loaded}
+      userStats={data?.gameStats}
+      profitLossData={data?.userProfitLossList}
+      userTotalCount={data?.userTotalCount}
+      isSeated={data?.userSeated}
+      isZoom={data?.isZoom}
+      time={data?.gameAntiBankingTime}
+      gameBigBlind={data?.gameBigBlind}
+      renderContent={data?.loaded}
       loaderContainerRef={loaderContainerRef}
       loaderRef={loaderRef}
       commonModalRef={commonModal}
       onHide={onHide}
       onShow={onShow}
-      isAllInFold={data.isAllInFold}
+      isAllInFold={data?.isAllInFold}
     />
   )
 })

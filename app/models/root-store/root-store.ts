@@ -196,8 +196,8 @@ const rootAppStateActions = (self) => {
               self.sfsMainLobbyConnector.removeAllListeners()
               self.sfsMainLobbyConnector.removeAllSfsListeners()
               Object.values(self.zoomLobbyConnector).forEach((address:string) => {
-                self.zoomLobbyConnector[address].removeAllListeners()
-                self.zoomLobbyConnector[address].removeAllSfsListeners()
+                self.zoomLobbyConnector[address]?.removeAllListeners()
+                self.zoomLobbyConnector[address]?.removeAllSfsListeners()
                 self.setZoomLobbyConnector(null, address)
                 delete self.zoomLobbyConnector[address]
                 delete self.isZoomLobbyConnected[address]

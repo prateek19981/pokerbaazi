@@ -538,7 +538,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         eventName = table?.isTourney ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
       }
       trackCustomEventFB(eventName, store.AuthStore, {
-        roomId: table.roomId,
+        roomId: table?.roomId,
         buyIn,
       })
     }

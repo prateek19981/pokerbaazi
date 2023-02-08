@@ -62,7 +62,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
       navigation.goBack()
     }
     navigation.navigate('PokerTableMain', {
-      openTableIds: [{
+      openTableIds: [item && {
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
