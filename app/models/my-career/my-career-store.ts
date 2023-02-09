@@ -43,15 +43,17 @@ export const MyCareerModel = types
     getMyCareerStats: flow(function* (gameType: string, userIds: any, miniGameType = [], noToaster = false) {
       try {
         userIds = userIds.filter(userId => userId)
-        const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join() }
+        if (userIds?.length) {
+          const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join() }
 
-        self.setStatsLoading(gameType, true)
-        const { msg } = yield Api.getMyCareerStats(payload)
-        const { userData } = msg
-        self.data[gameType] = userData || {}
-        self.noStatisticFound = false
-        self.setStatsLoading(gameType, false)
-        self.pushLoadingUsers(userIds, gameType)
+          self.setStatsLoading(gameType, true)
+          const { msg } = yield Api.getMyCareerStats(payload)
+          const { userData } = msg
+          self.data[gameType] = userData || {}
+          self.noStatisticFound = false
+          self.setStatsLoading(gameType, false)
+          self.pushLoadingUsers(userIds, gameType)
+        }
         return self.data
       } catch (error) {
         self.data[gameType] = {}
