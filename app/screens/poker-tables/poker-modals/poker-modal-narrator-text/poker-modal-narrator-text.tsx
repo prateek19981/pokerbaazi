@@ -73,11 +73,13 @@ export const PokerModalNarratorText = observer(
 
       /** playing audio at the end when animation and state of new sound has been set. */
       if (audio && audioPlayerRef.current) {
-        await audioPlayerRef.current.load(tutorialSounds[languagePreferred][audio])
-        if (!store.PokerTables?.activeTable?.pauseGameplay) {
-          audioPlayerRef.current.play()
+        const isLoaded = await audioPlayerRef.current.load(tutorialSounds[languagePreferred][audio])
+        if (isLoaded) {
+          if (!store.PokerTables?.activeTable?.pauseGameplay) {
+            audioPlayerRef.current.play()
+          }
+          audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
         }
-        audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
       }
     }
 

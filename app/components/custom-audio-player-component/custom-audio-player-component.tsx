@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { CircularProgress } from '../circular-progress'
+import { Logger, Sentry } from '@services'
 
 interface MusicPlaceholderProps {
   children?: any
@@ -69,17 +70,31 @@ export const CustomAudioPlayerComponent = observer(
     }
 
     const loadLocalAudio = useRef(async (sound) => {
-      const asset = resolveAssetSource(sound.file)
-      filepath = asset ? asset.uri.replace('file://', '') : sound.file
-      return await new Promise((resolve, reject) => {
-        audioAdapter = new RNSound(filepath, null, (error) => {
-          if (error) {
-            reject(error)
-          } else {
-            resolve(true)
-          }
+      let isLoaded = false
+      try {
+        const asset = resolveAssetSource(sound.file)
+        filepath = asset ? asset.uri.replace('file://', '') : sound.file
+        isLoaded = await new Promise((resolve, reject) => {
+          audioAdapter = new RNSound(filepath, null, (error) => {
+            if (error) {
+              console.log(error)
+              Sentry.log(`'[loadLocalAudio RNSound]': ${error}`)
+              Logger.error('loadLocalAudio RNSound', error)
+              resolve(false)
+            } else {
+              resolve(true)
+            }
+          })
         })
-      })
+        if (isLoaded && audioAdapter) {
+          audioAdapter.setCategory('Playback')
+        }
+      } catch (error) {
+        console.log(error)
+        Sentry.log(`'[loadLocalAudio catch]': ${error}`)
+        Logger.error('loadLocalAudio catch', error)
+      }
+      return isLoaded
     }).current
 
     const playAudio = useRef(async () => {
