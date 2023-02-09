@@ -117,7 +117,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         serverUrl: table.serverUrl,
         gameId: table.gameId,
         gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : '',
-        numberOfSeats: table.maxPlayers
+        numberOfSeats: table.numberOfSeats
       }],
       disableAnimation: true
     })
