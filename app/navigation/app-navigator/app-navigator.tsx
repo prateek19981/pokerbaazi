@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -66,7 +66,6 @@ const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
-const GuestTabs = createBottomTabNavigator()
 const MainStack = createNativeStackNavigator()
 
 // const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
@@ -575,24 +574,22 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
   )
 })
 
-const GuestTabsNavigator = () => {
-  return (
-    <GuestTabs.Navigator tabBar={() => null} screenOptions={{ headerShown: false }}>
-      <GuestTabs.Screen name='GuestWelcome' component={Screens.GuestWelcome} />
-    </GuestTabs.Navigator>
-  )
-}
-
 const GuestStackNavigator = observer((props) => {
 
   const store = useStores()
   const navigation = useNavigation()
+
+  const [isLoaded, setLoaded] = useState(false)
 
   useEffect(() => {
     if (store.AuthStore.autoLogout) {
       navigation.navigate('GuestAutoLogout')
     }
   }, [store.AuthStore.autoLogout])
+
+  useEffect(() => setLoaded(true), [])
+
+  if (!isLoaded) return null
 
   return (
     <>
@@ -601,7 +598,7 @@ const GuestStackNavigator = observer((props) => {
         {store.AuthStore.autoLogout && (
           <GuestStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
         )}
-        <GuestStack.Screen name='GuestTabsNavigator' component={GuestTabsNavigator} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestWelcome' component={Screens.GuestWelcome} options={styles.mainScreenConfig}/>
         <GuestStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
         <GuestStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
         <GuestStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
@@ -622,6 +619,7 @@ const GuestStackNavigator = observer((props) => {
 const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
   const { colors } = useTheme()
+
   const appOpenScript = async () => {
     const installParams = await getBranchInstallParams()
     if (installParams['~channel']) {
