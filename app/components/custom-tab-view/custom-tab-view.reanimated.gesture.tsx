@@ -119,7 +119,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         } else {
           finalValue = Math.round((scrollX.value - width / 2) / width) * width
         }
-        duration = (finalValue - scrollX.value) / (event.velocityX / 1000)
+        duration = (finalValue - scrollX.value) / (event.velocityX / 500)
       }
       scrollX.value = withTiming(finalValue, duration ? { duration } : undefined)
     },
