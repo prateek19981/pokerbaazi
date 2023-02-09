@@ -156,7 +156,7 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
 
   useImperativeHandle(ref, () => ({
     betChips: async (animate = true, chips = []) => {
-      if (!chips.length) return
+      if (!chips?.length) return
 
       await Promise.all(
         chips.map(async ({ seatId, amount }) => {
