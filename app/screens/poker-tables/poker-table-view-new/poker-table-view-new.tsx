@@ -227,12 +227,12 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
           if (store.PokerTables.isJoinSimilarInProgress) {
 
-            await blocks.hideBlocks()
+            blocks.hideBlocks()
             table.setBlocksVisible(false)
-            await blocks.showBlocks()
+            blocks.showBlocks()
           } else {
 
-            await blocks.showBlocks()
+            blocks.showBlocks()
             table.setBlocksVisible(true)
             table.eventQueueManager.executeEventQueue(false)
 
@@ -339,7 +339,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       disposer4()
 
       // Hide animation blocks (user feedback first).
-      blocks.hideBlocks().then(() => {})
+      blocks.hideBlocks()
 
       Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
       // When our game table screen unmounts, we should stop event handling ASAP,

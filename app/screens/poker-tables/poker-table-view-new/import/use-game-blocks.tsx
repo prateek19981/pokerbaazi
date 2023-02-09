@@ -1,24 +1,24 @@
-import React, { useCallback, useRef, useMemo } from 'react'
-import { StyleSheet, ViewStyle } from 'react-native'
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import React, { useCallback, useMemo, useRef } from 'react'
+import { StyleSheet, View, ViewStyle } from 'react-native'
+import { useSharedValue } from 'react-native-reanimated'
 import { config } from '@config'
 
 import {
+  BlockBankChips,
+  BlockChatsBubble,
   BlockDealCards,
   BlockDealers,
-  BlockBankChips,
-  BlockUserChips,
-  BlockOpenCards,
-  BlockWinners,
-  BlockTimings,
-  BlockTimeExtra,
-  BlockPlayers,
-  BlockEmojis,
-  BlockChatsBubble,
   BlockDetails,
+  BlockEmojis,
+  BlockOpenCards,
+  BlockOpenCardsTutorial,
+  BlockPlayers,
   BlockRit,
   BlockStatuses,
-  BlockOpenCardsTutorial,
+  BlockTimeExtra,
+  BlockTimings,
+  BlockUserChips,
+  BlockWinners,
 } from '../blocks'
 import { useStores } from '@models'
 
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
 
 export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
-  const blocksVisibility = useSharedValue(0, true)
+  // const blocksVisibility = useSharedValue(0, true)
   const blocksNotInitialized = useSharedValue(true, true)
 
   const store = useStores()
@@ -110,38 +110,40 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   }, [table])
 
   const showBlocks = (duration = FADE_DURATION) => {
-    return new Promise((resolve) => {
-      blocksVisibility.value = withTiming(1, { duration }, function() { runOnJS(resolve)(null) })
-      blocksNotInitialized.value = false
-    })
+    // return new Promise((resolve) => {
+    //   blocksVisibility.value = withTiming(1, { duration }, function() { runOnJS(resolve)(null) })
+    //   blocksNotInitialized.value = false
+    // })
+    blocksNotInitialized.value = false
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
-    return new Promise((resolve) => {
-      blocksVisibility.value = withTiming(0, { duration }, function() { runOnJS(resolve)(null) })
-      blocksNotInitialized.value = true
-    })
+    // return new Promise((resolve) => {
+    //   blocksVisibility.value = withTiming(0, { duration }, function() { runOnJS(resolve)(null) })
+    //   blocksNotInitialized.value = true
+    // })
+    blocksNotInitialized.value = true
   }
 
-  const containerStyle = useAnimatedStyle(() => ({
-    opacity: blocksVisibility.value
-  }))
-
-  const shiftSeatsContainerStyle = useAnimatedStyle(() => ({
-    opacity: points.emergenceTimeline.value
-  }))
+  // const containerStyle = useAnimatedStyle(() => ({
+  //   opacity: blocksVisibility.value
+  // }))
+  //
+  // const shiftSeatsContainerStyle = useAnimatedStyle(() => ({
+  //   opacity: points.emergenceTimeline.value
+  // }))
 
   const cachedBlocks = useMemo(() => {
     const gameState = table?.c?.gameState
 
     return (
-      <Animated.View ref={blocksRef} style={[styles.Container, containerStyle]} onLayout={onBlocksLayout}>
+      <View ref={blocksRef} style={styles.Container} onLayout={onBlocksLayout}>
         {config.ENABLED_BLOCKS.timeExtra && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.openCards && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {config.ENABLED_BLOCKS.openCards && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
-        <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
+        <View style={[styles.Container, styles.Seat]}>
           {config.ENABLED_BLOCKS.dealer && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
           {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} table={table} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized}/>}
           {config.ENABLED_BLOCKS.moveChips && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
@@ -152,11 +154,11 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
           {/* Moving TopUp Button from PokerTableViewNew(parent's sibling) to blocks
           to fix winning percentage and hole cards ui coming below topUp button */}
           <TableTopUpButton sharedComponents={sharedComponents} table={table} />
-        </Animated.View>
+        </View>
         {store.AppStaticConfigStore.blockChatsBubbleEnabled && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {store.AppStaticConfigStore.blockEmojisEnabled && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {store.AppStaticConfigStore.blockStatusesEnabled && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-      </Animated.View>
+      </View>
     )
   }, [])
 
