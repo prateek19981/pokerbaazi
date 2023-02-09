@@ -59,10 +59,7 @@ export const PokerModalNarratorText = observer(
       ])
 
       /** resetting animation so that new animation can be animated again */
-      await Promise.all([
-        animateTiming(animatedTextOpacity, 0, { duration: 0 }),
-        animateTiming(animatedTextTranslate, -1, { duration: 0 })
-      ])
+      await Promise.all([animateTiming(animatedTextOpacity, 0, { duration: 0 }), animateTiming(animatedTextTranslate, -1, { duration: 0 })])
 
       if (text?.[languagePreferred]) {
         setNarratorText(text[languagePreferred])
@@ -77,10 +74,11 @@ export const PokerModalNarratorText = observer(
       /** playing audio at the end when animation and state of new sound has been set. */
       if (audio && audioPlayerRef.current) {
         await audioPlayerRef.current.load(tutorialSounds[languagePreferred][audio])
-        audioPlayerRef.current.play()
+        if (!store.PokerTables?.activeTable?.pauseGameplay) {
+          audioPlayerRef.current.play()
+        }
         audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
       }
-
     }
 
     const resetHandler = () => {
@@ -152,11 +150,7 @@ export const PokerModalNarratorText = observer(
           end={{ x: 1, y: 0.1 }}
           style={styles.TextContainer}
         >
-          <CustomAudioPlayerComponent
-            ref={audioPlayerRef}
-            childStyle={styles.ProgressStyle}
-            childProgressSize={Device.screenWidth / 15}
-          >
+          <CustomAudioPlayerComponent ref={audioPlayerRef} childStyle={styles.ProgressStyle} childProgressSize={Device.screenWidth / 15}>
             <CustomImage style={styles.NarratorImage} source={images['image_narrator']} />
           </CustomAudioPlayerComponent>
           <Animated.View style={[styles.Flex, TextContainerStyle]}>

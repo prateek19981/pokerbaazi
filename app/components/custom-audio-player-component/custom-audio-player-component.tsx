@@ -34,11 +34,22 @@ export const CustomAudioPlayerComponent = observer(
       audioAdapter?.stop()
     }).current
 
-    const onEnd = async () => {
+    const removeProgressListener = () => {
+      if (progressInterval.current) {
+        clearInterval(progressInterval.current)
+        progressInterval.current = null
+      }
+    }
+
+    const resetAudio = useRef(async () => {
+      if (!audioAdapter) return
+      removeProgressListener()
       stopAudio()
+      audioAdapter = null
+      filepath = null
       store.CustomAudioPlayerStore.setPlaying(false)
       store.CustomAudioPlayerStore.setCurrentTime(0)
-    }
+    }).current
 
     const getTotalDuration = useRef(() => {
       return audioAdapter?.getDuration() || 0
@@ -57,13 +68,6 @@ export const CustomAudioPlayerComponent = observer(
       }
     }
 
-    const removeProgressListener = () => {
-      if (progressInterval.current) {
-        clearInterval(progressInterval.current)
-        progressInterval.current = null
-      }
-    }
-
     const loadLocalAudio = useRef(async (sound) => {
       const asset = resolveAssetSource(sound.file)
       filepath = asset ? asset.uri.replace('file://', '') : sound.file
@@ -79,22 +83,14 @@ export const CustomAudioPlayerComponent = observer(
     }).current
 
     const playAudio = useRef(async () => {
-      audioAdapter?.play(onEnd)
+      if (!audioAdapter) return
+      audioAdapter.play(resetAudio)
       store.CustomAudioPlayerStore.setPlaying(true)
       store.CustomAudioPlayerStore.setTotalDuration(Math.floor(getTotalDuration()))
     }).current
 
     const pauseAudio = useRef(async () => {
       audioAdapter?.pause()
-    }).current
-
-    const resetAudio = useRef(async () => {
-      removeProgressListener()
-      stopAudio()
-      audioAdapter = null
-      filepath = null
-      store.CustomAudioPlayerStore.setPlaying(false)
-      store.CustomAudioPlayerStore.setCurrentTime(0)
     }).current
 
     const setVolume = useRef((volume?: number) => {
