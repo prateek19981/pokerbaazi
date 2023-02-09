@@ -115,6 +115,10 @@ export const PokerSetTables = observer(() => {
       if (openedTable) {
         openedTable.handleZoomLobbyQuit(data)
       }
+    } else if (event === 'table-close-home-navigation') {
+      if (store.NavigationState.currentRouteName === 'HomeNavigationModal') {
+        RootNavigation.goBack()
+      }
     }
     /** Exiting the tutorial if user has already joined rooms for old game server  */
     else if (event === 'table-close-tutorial') {
