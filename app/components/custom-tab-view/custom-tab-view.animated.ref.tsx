@@ -111,7 +111,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
     if (tabPositionData.isCircularRequired) {
 
-      if (Math.ceil(Math.abs(scrollXValue)) % Math.ceil(width) === 0) {
+      const distanceToEdge = Math.abs(scrollXValue % width)
+
+      if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
 
         requestAnimationFrame(() => {
           sceneViewContainerRef.current?.scrollTo({ x: tabPositionData.initialScrollOffset + (tabPositionData.activeIndex * width), animated: false })

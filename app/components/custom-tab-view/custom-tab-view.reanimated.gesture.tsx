@@ -131,7 +131,8 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
       if (circularRequired.value) {
 
-        if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
+        const distanceToEdge = Math.abs(scrollX.value % width)
+        if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
           requestAnimationFrame(() => {
             scrollX.value = -(activeIndex.value * width)
             lastTab.value = 0
@@ -179,7 +180,12 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
       <>
         {renderTabs({ position, reanimated: true })}
 
-        <PanGestureHandler onGestureEvent={onGestureEvent} enabled={isCircularRequired}>
+        <PanGestureHandler
+          onGestureEvent={onGestureEvent}
+          enabled={isCircularRequired}
+          activeOffsetX={[-1, 1]}
+          activeOffsetY={[-1000000, 1000000]}
+        >
           <Animated.View style={animatedStyle}>
             {isCircularRequired ? <View style={styles.EmptyView} /> : null}
             {tabsData.map((item, index) => {
