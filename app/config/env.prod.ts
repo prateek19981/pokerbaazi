@@ -46,7 +46,7 @@ export const coreEnv = {
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',
     configFileName: 'miniBanner.json?V=10',
-    timeout: 5000,
+    timeout: 15000,
   },
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
     baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',

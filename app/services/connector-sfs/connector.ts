@@ -69,7 +69,6 @@ import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
-import { Sentry } from '../sentry'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { v4 as uuid } from 'uuid'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
@@ -947,12 +946,10 @@ export class SfsConnector extends SfSBaseConnector {
 
   async onSocketError() {
     Logger.error(`Socket error from ${this.address}`)
-    Sentry.log(`SOCKET_ERROR_NEW_ENGINE_TRIGGERED from ${this.address}`)
   }
 
   onLogout() {
     Logger.log(`Logout from ${this.address}`)
-    Sentry.log(`LOGOUT_NEW_ENGINE_TRIGGERED from ${this.address}`)
     this.connected = false
   }
 
