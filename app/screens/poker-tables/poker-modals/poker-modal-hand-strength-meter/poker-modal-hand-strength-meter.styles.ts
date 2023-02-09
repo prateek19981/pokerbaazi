@@ -16,13 +16,13 @@ const containerHeight = barHeight + textHeight
 export const styles = StyleSheet.create({
 
   Container: {
-    display: 'none',
     top: Device.tableHeight + Device.tableShift - containerHeight - (4 * Device.tableScale),
     left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2),
     marginLeft: 4 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
     justifyContent: 'flex-end',
-    height: containerHeight
+    height: containerHeight,
+    position: 'absolute',
   } as ViewStyle,
 
   MeterContainer: {
