@@ -1,12 +1,13 @@
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CircularProgress, CustomText } from '@components'
+import { AnimationType, CircularProgress, CustomPressable, CustomText } from '@components'
 import { colors } from '@theme'
 import { styles } from './allin-or-fold-circular-stats.styles'
 
 interface AllinOrFoldStatsProps {
   infoField: any
+  onInfoIconPress: FunctionType
 }
 
 interface AllinOrFoldStatsRef {
@@ -23,7 +24,7 @@ const STATS = [
 export const AllinOrFoldCircularStats = memo(forwardRef((props: AllinOrFoldStatsProps, ref: ForwardedRef<AllinOrFoldStatsRef>) => {
   const [stats, setStats] = useState(STATS)
 
-  const { infoField } = props
+  const { infoField, onInfoIconPress } = props
 
   const updateCareerStatisticsData = useRef((data) => {
     const newStats = STATS
@@ -36,7 +37,13 @@ export const AllinOrFoldCircularStats = memo(forwardRef((props: AllinOrFoldStats
   return (
     <View style={styles.Container}>
       {stats.map((stat, index) => (
-        <View key={index} style={styles.StatContainer}>
+        <CustomPressable
+          useRn={true}
+          animationType={AnimationType.OPACITY}
+          key={index}
+          style={styles.StatContainer}
+          onPress={() => { onInfoIconPress(stat.title) }}
+        >
           {infoField(stat.title)}
           <View style={styles.StatsValueContainer}>
             <CircularProgress
@@ -52,7 +59,7 @@ export const AllinOrFoldCircularStats = memo(forwardRef((props: AllinOrFoldStats
               backgroundColor={colors.palette.black13}
             />
           </View>
-        </View>
+        </CustomPressable>
       ))}
     </View>
   )
