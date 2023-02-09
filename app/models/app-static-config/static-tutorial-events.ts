@@ -130,7 +130,7 @@ export const tutorialConfig = {
     // next round starts - flop
     // first user turn
     { cmd: 'game.show_message', params: { text: { english: "Look at the hand rankings, you have a pair of Jacks & also a <color><yellow>chance to make a Flush.<color>", hindi: "<color><yellow>'हैंड रैंकिंग'<color> को देखिये, आपके पास <color><yellow>गुलाम का एक (Pair)<color> है और साथ में <color><yellow>'फ्लश'<color> बनाने का भी मौका है।" }, sound: { english: 'H1D11', hindi: 'H1D11' } }, delay: { english: 0, hindi: 0 }, screenNo: 10 },
-    { cmd: 'game.wait', params: {}, delay: { english: 2500, hindi: 2500 }, },
+    { cmd: 'game.wait', params: {}, delay: { english: 1200, hindi: 1200 }, },
     { cmd: 'game.show_review_user_ranking', params: { }, delay: { english: 3500, hindi: 3500 } },
     { cmd: 'game.hide_review_user_ranking', params: { }, delay: { english: 500, hindi: 500 } },
 
@@ -202,18 +202,17 @@ export const tutorialConfig = {
     { cmd: 'game.toggle_next_button', params: { show: true }, delay: { english: 0, hindi: 0 } },
 
     // next round starts - river
-    { cmd: 'game.show_message', params: { text: { english: "Now the fourth stage, known as <color><yellow>'the River'<color> begins. The last card is opened on the table.", hindi: "<color><yellow>अब चौथा<color> चरण जिसे <color><yellow>'रिवर' (River)<color> कहते हैं, शुरू होता है। टेबल पर आखिरी कार्ड खुलता है।" }, sound: { english: 'H1D16', hindi: 'H1D16' } }, delay: { english: 2000, hindi: 3000 }, screenNo: 15 },
+    { cmd: 'game.show_message', params: { text: { english: "Now the fourth stage, known as <color><yellow>'the River'<color> begins. The last card is opened on the table.", hindi: "<color><yellow>अब चौथा<color> चरण जिसे <color><yellow>'रिवर' (River)<color> कहते हैं, शुरू होता है। टेबल पर आखिरी कार्ड खुलता है।" }, sound: { english: 'H1D16', hindi: 'H1D16' } }, delay: { english: 5500, hindi: 6500 }, screenNo: 15 },
     { cmd: 'game.dealer_chat', params: { "dealerMessage": "RIVER [5C]" }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.highlight_hole_cards', params: { highlights: ["JC", "KC"] }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.dealer_cards', params: { "dealerCards": { "FLOP": [{ "suit": "DIAMONDS", "value": "JACK" }, { "suit": "CLUBS", "value": "NINE" }, { "suit": "CLUBS", "value": "TWO" }], "TURN": [{ "suit": "HEARTS", "value": "EIGHT" }], "RIVER": [{ "suit": "CLUBS", "value": "FIVE" }] }, "dealerCardsRit": {}, highlights: ['9C', '2C', '5C'] }, delay: { english: 500, hindi: 500 } },
     { cmd: 'game.show_river_placeholder', params: {}, delay: { english: 0, hindi: 0 }, },
-    { cmd: 'game.hand_strength', params: { "userBestHand": { "userCards": [{ "suit": "CLUBS", "value": "JACK" }], "tableCards": [{ "suit": "HEARTS", "value": "QUEEN" }, { "suit": "DIAMONDS", "value": "KING" }, { "suit": "CLUBS", "value": "SEVEN" }, { "suit": "DIAMONDS", "value": "TEN" }], "bestHandCards": [{ "suit": "HEARTS", "value": "QUEEN" }, { "suit": "CLUBS", "value": "FIVE" }, { "suit": "CLUBS", "value": "JACK" }, { "suit": "CLUBS", "value": "SEVEN" }, { "suit": "DIAMONDS", "value": "TEN" }], "handRank": "Flush", "handInfo": "Flush: Flush of 9 2 5 J and K" } }, delay: { english: 2500, hindi: 3500 } },
+    { cmd: 'game.hand_strength', params: { "userBestHand": { "userCards": [{ "suit": "CLUBS", "value": "JACK" }], "tableCards": [{ "suit": "HEARTS", "value": "QUEEN" }, { "suit": "DIAMONDS", "value": "KING" }, { "suit": "CLUBS", "value": "SEVEN" }, { "suit": "DIAMONDS", "value": "TEN" }], "bestHandCards": [{ "suit": "HEARTS", "value": "QUEEN" }, { "suit": "CLUBS", "value": "FIVE" }, { "suit": "CLUBS", "value": "JACK" }, { "suit": "CLUBS", "value": "SEVEN" }, { "suit": "DIAMONDS", "value": "TEN" }], "handRank": "Flush", "handInfo": "Flush: Flush of 9 2 5 J and K" } }, delay: { english: 1500, hindi: 1500 } },
 
     // first user turn
-    { cmd: 'game.wait', params: {}, delay: { english: 1000, hindi: 1000 }, },
     { cmd: 'game.user_turn', params: { "whoseTurn": tutorialUsersData.userName.firstUser, "turnTime": { english: 20, hindi: 20 }, "timerName": "playerHandTimer" }, delay: { english: 0, hindi: 0 } },
-    { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Turn (20 secs)` }, delay: { english: 1500, hindi: 1500 } },
-    { cmd: 'game.show_message', params: { text: { english: "Rahul <color><yellow>“Checks”.<color>", hindi: "राहुल <color><yellow>'Check'<color> करता है।" }, sound: { english: 'H1D17', hindi: 'H1D17' } }, delay: { english: 0, hindi: 0 }, screenNo: 16 },
+    { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Turn (20 secs)` }, delay: { english: 500, hindi: 500 } },
+    { cmd: 'game.show_message', params: { text: { english: "Rahul <color><yellow>“Checks”.<color>", hindi: "राहुल <color><yellow>'Check'<color> करता है।" }, sound: { english: 'H1D17', hindi: 'H1D17' } }, delay: { english: 1500, hindi: 1500 }, screenNo: 16 },
     { cmd: 'game.seat', params: { "seatId": 1, "caption": "Check", "userChips": 130.00, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Check", "isPlaying": true }, delay: { english: 0, hindi: 0 } },
     { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Checks ` }, delay: { english: 3500, hindi: 3500 } },
 
