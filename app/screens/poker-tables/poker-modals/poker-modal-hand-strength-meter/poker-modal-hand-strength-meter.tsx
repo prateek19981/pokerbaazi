@@ -65,6 +65,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const modalContainerRef = useRef<View>(null)
     const selectionRef = useRef<View>(null)
     const handStrengthTextRef = useRef(null)
+    const barContainerRef = useRef<any>(null)
     const overlayRef = useRef<any>(null)
     const isRankModalOpen = useRef(false)
     const prvRankIndex = useRef(null)
@@ -127,6 +128,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     }).current
 
     const hide = useRef(() => {
+      barContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
       modalContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
       handStrengthTextRef?.current?.setNativeProps({ display: 'none', text: '' })
       reset()
@@ -134,6 +136,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     }).current
 
     const show = useRef((rank: string) => {
+      barContainerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       handStrengthTextRef?.current?.setNativeProps({ display: rank ? 'flex' : 'none' })
       update(rank, false)
     }).current
@@ -173,7 +176,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     return (
       <>
-        <CustomTouchableOpacity style={styles.Container} onPress={toggleRankModal}>
+        <CustomTouchableOpacity ref={barContainerRef} style={styles.Container} onPress={toggleRankModal}>
           <CustomTextInput
             ref={handStrengthTextRef}
             style={styles.HandStrengthInput}
