@@ -51,7 +51,7 @@ export const NewTableAnimationStory = (props) => {
 
   const blocksNotInitialized = useSharedValue(false, true)
 
-  const { numberOfCards, numberOfSeats } = props.route.params || { numberOfCards: 6, numberOfSeats: 8 }
+  const { numberOfCards, numberOfSeats } = props.route.params || { numberOfCards: 2, numberOfSeats: 8 }
 
   const { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS, SEAT_IDS } = useMemo(() => {
 

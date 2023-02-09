@@ -479,24 +479,33 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         dealing.value = 1
         end()
       }
-
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
+      await isWait()
+
       const duration = DURATION.DEAL_CARDS_OPEN
 
       await Promise.all(userSeats.map(async info => {
         const seat = seatValues[info.seatId]
         const cards = info.cards.filter((card) => (card !== 'CB'))
-
         if (cards.length <= 0) return
+
+        let currentUserCards = ''
+        info.cards.forEach((card, index) => {
+          const cardId = info.seatId + index * points.numberOfSeats
+          const cardRef = cardRefs.current[cardId]
+          currentUserCards = currentUserCards + cardRef.getCard()
+        })
+
+        const isUserCardDifferent = currentUserCards !== info.cards.join('')
 
         if (!seat.isUserCurrentRef.current && userCurrentSeatId === info.seatId) {
           seat.isUserCurrent.value = 1
           seat.isUserCurrentRef.current = true
         }
 
-        if (seat.openRef.current) return
+        if (seat.openRef.current && !isUserCardDifferent) return
         // if (seat.openProgress.value) {
         //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
         //     seat.openProgress.value = 0.2
@@ -545,7 +554,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       }))
 
       onFinished && onFinished()
-
     },
 
     bump: async (animate = true, userSeats = []): Promise<void> => {
@@ -568,7 +576,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     removeCards: async (animate = true, seatId: number) => {
-
       const duration = DURATION.DEAL_CARDS_REMOVE
       const seat = seatValues[seatId]
 
@@ -593,7 +600,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     reset: async (animate = true) => {
-      // console.log('  reset/animate: ', animate)
       isLock.current = true
       showCardDetailsValue.current = false
 

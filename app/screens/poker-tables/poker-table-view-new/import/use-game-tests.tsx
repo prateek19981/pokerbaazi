@@ -191,13 +191,182 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   //   modals.handStrengthMeter.current?.show(string)
   // }
 
-  const openCards = async() => {
+  const openCards = () => {
     // blocks.openCards.current.reset(true)
     blocks.openCards.current.open(true, ["5D", "9H", "QS"], 'classic', 'classic')
     blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C"], 'classic', 'classic')
     blocks.openCards.current.open(true, ["5D", "9H", "QS", "4C", "8H"], 'classic', 'classic')
     blocks.openCards.current.reset(false)
     blocks.openCards.current.open(false, ["2D", "KH", "KS", "9C"], 'classic', 'classic')
+  }
+
+  const dealCards = async () => {
+    await blocks.dealCards?.current?.reset(false)
+    const userSeats1 = {
+      userSeats: [
+        {
+          seatId: 5,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        }, {
+          seatId: 4,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        }, {
+          seatId: 3,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 2,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 1,
+          userId: 10720,
+          avatarId: 24,
+          username: 'user720',
+          stake: 9,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'sb',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 0,
+          userId: 10785,
+          avatarId: 24,
+          username: 'user785',
+          stake: 8,
+          level: '',
+          device: 'Mobile',
+          location: 'Goa',
+          state: 'bb',
+          cards: ['5S', '2C'],
+        },
+      ],
+      userCards: ['5S', '2C'],
+      userSeatId: 0,
+      timestamp: 1675846701010,
+    }
+
+    const userSeats = {
+      userSeats: [
+        {
+          seatId: 5,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        }, {
+          seatId: 4,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        }, {
+          seatId: 3,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 2,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 1,
+          userId: 10720,
+          avatarId: 24,
+          username: 'user720',
+          stake: 9,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'sb',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 0,
+          userId: 10785,
+          avatarId: 24,
+          username: 'user785',
+          stake: 8,
+          level: '',
+          device: 'Mobile',
+          location: 'Goa',
+          state: 'bb',
+          cards: ['9D', 'JH'],
+        },
+      ],
+      userCards: ['9D', 'JH'],
+      userSeatId: 0,
+      timestamp: 1675846701010,
+    }
+    await blocks.dealCards?.current?.dealCards(true, userSeats.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.openCards(true, userSeats.userSeats, 0, 'classic')
+    Promise.all([blocks.dealCards?.current?.reset(false)])
+
+    await blocks.dealCards?.current?.dealCards(false, userSeats.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.openCards(false, userSeats.userSeats, 0, 'classic')
+
+    await blocks.dealCards?.current?.dealCards(true, userSeats1.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.openCards(true, userSeats1.userSeats, 0, 'classic')
+
   }
 
   const testPlayerShifting = () => {
@@ -310,6 +479,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
