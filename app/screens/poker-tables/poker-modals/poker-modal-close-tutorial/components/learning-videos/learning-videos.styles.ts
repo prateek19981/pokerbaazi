@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  overlay: {
+  Overlay: {
     position: 'absolute',
     width: THUMBNAIL_WIDTH,
     height: THUMBNAIL_HEIGHT,

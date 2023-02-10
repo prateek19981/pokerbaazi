@@ -666,7 +666,8 @@ export const images = {
   'image_popup_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-personalised-target/assets/popup-bg.webp')),
   'image_money_bag': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-personalised-target/assets/money-bag.webp')),
   'image_forward_arrow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-personalised-target/assets/arrow-forward.webp')),
-  'image_learn_video': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-close-tutorial/assets/learn-video-image.webp')),
+  'image_learn_poker_hindi': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-close-tutorial/assets/learn-poker-hindi.webp')),
+  'image_learn_poker_english': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-close-tutorial/assets/learn-poker-english.webp')),
 
   'poker_shuffled_share_button': getSource(require('../../components/poker-shuffled-modal/assets/share-button.webp')),
   'poker_shuffled_text_logo': getSource(require('../../components/poker-shuffled-modal/assets/pokerbaazi-text-logo.webp')),
