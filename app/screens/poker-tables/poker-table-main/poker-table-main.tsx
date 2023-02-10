@@ -18,7 +18,6 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
 import { CustomTabView } from '../../../components/custom-tab-view'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -330,7 +329,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
-        reanimated={Device.isIOS}
+        tabsType={store.DebuggerStore.selectedTabsType}
         onActiveIndexChange={onActiveIndexChange}
         renderTabs={
         isTutorial

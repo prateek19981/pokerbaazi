@@ -12,6 +12,7 @@ import {
   CustomTouchableOpacity,
   Icon,
   Switch,
+  TABS_TYPE,
 } from '@components'
 import { useStores } from '@models'
 import { deeplinkNavigate, images, Storage } from '@utils'
@@ -39,7 +40,7 @@ export const AppDebug = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -225,6 +226,34 @@ export const AppDebug = observer(() => {
       title: 'Enable Tutorial',
       onPress: store.AppStaticConfigStore.toggleEnableTutorial,
       value: store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial
+    },
+    {
+      key: 'enable-animated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
+      value: selectedTabsType === TABS_TYPE.ANIMATED
+    },
+    {
+      key: 'enable-animated-ref-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated Ref',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED_REF),
+      value: selectedTabsType === TABS_TYPE.ANIMATED_REF
+    },
+    {
+      key: 'enable-reanimated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED),
+      value: selectedTabsType === TABS_TYPE.REANIMATED
+    },
+    {
+      key: 'enable-reanimated-gesture-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated Gesture',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
+      value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
   ]
 
