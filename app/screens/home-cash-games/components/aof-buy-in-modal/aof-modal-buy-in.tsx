@@ -292,6 +292,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
       const { balance, practiceBalance } = await store.PokerTables.getUserBalance()
       updatedData = { ...data, balance: data.coinTypeId === COIN_TYPE.CASH ? balance : practiceBalance }
     } catch (e) {
+      Sentry.log(`'AOF_GET_USER_BALANCE_ERROR': ${e}`)
       updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: Device.isRelease ? translate('pokerTable.somethingWentWrong') : e }
     }
     const { smallBlind, bigBlind, tableId } = data
