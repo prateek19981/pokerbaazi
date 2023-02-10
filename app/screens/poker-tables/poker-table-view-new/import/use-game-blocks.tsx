@@ -76,7 +76,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    if (!table.isTableClosed) {
+    if (!table.isTableClosed && !table.isTutorial) {
       const gameState = table?.c?.gameState
 
       const seatInfo = gameState?.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
@@ -94,6 +94,9 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
+    if (table.isTutorial) {
+      return false
+    }
     const gameState = table?.c?.gameState
     if (table.userSeated && gameState?.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
