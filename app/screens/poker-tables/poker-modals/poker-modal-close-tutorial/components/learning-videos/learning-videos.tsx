@@ -28,11 +28,15 @@ export const LearningVideos = observer((props: LearningVideosProps) => {
   return (
     <View style={styles.Container}>
       {!showVideo || !uri ? (
-        <CustomImageBackground style={styles.VideoImage} resizeMode={'contain'} source={images['image_learn_video']}>
+        <CustomImageBackground
+          style={styles.VideoImage}
+          resizeMode={'contain'}
+          source={images[appLanguage === AppLanguage.HINDI ? 'image_learn_poker_hindi' : 'image_learn_poker_english']}
+        >
           <CustomPressable style={styles.ButtonContainer} useRn={true} onPress={onPress}>
             <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_play_button']} />
           </CustomPressable>
-          <View style={styles.overlay}></View>
+          <View style={styles.Overlay}></View>
         </CustomImageBackground>
       ) : (
         <CustomVideo
