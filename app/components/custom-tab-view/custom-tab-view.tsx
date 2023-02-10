@@ -8,29 +8,21 @@ export const enum TABS_TYPE {
 }
 export const CustomTabView = forwardRef((props:any, ref) => {
 
+  const { tabsType } = props
+
   let RealCustomTabView
 
-  const isReanimatedTabs = [TABS_TYPE.REANIMATED, TABS_TYPE.REANIMATED_GESTURE].includes(props.tabsType)
+  if (tabsType === TABS_TYPE.ANIMATED) {
+    RealCustomTabView = require('./custom-tab-view.animated').CustomTabView
 
-  if (isReanimatedTabs) {
+  } else if (tabsType === TABS_TYPE.ANIMATED_REF) {
+    RealCustomTabView = require('./custom-tab-view.animated.ref').CustomTabView
 
-    const isReanimatedGestureTabs = props.tabsType === TABS_TYPE.REANIMATED_GESTURE
-
-    if (isReanimatedGestureTabs) {
-      RealCustomTabView = require('./custom-tab-view.reanimated.gesture').CustomTabView
-    } else {
-      RealCustomTabView = require('./custom-tab-view.reanimated').CustomTabView
-    }
+  } else if (tabsType === TABS_TYPE.REANIMATED) {
+    RealCustomTabView = require('./custom-tab-view.reanimated').CustomTabView
 
   } else {
-
-    const isAnimatedRefTabs = props.tabsType === TABS_TYPE.ANIMATED_REF
-
-    if (isAnimatedRefTabs) {
-      RealCustomTabView = require('./custom-tab-view.animated.ref').CustomTabView
-    } else {
-      RealCustomTabView = require('./custom-tab-view.animated').CustomTabView
-    }
+    RealCustomTabView = require('./custom-tab-view.reanimated.gesture').CustomTabView
   }
 
   return <RealCustomTabView {...props} ref={ref}/>

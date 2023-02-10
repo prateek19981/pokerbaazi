@@ -3,8 +3,8 @@ import { Alert, BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar } from '@components'
-import { AppHaptics, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar, TABS_TYPE } from '@components'
+import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -329,7 +329,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
-        tabsType={store.DebuggerStore.selectedTabsType}
+        tabsType={Device.isProd ? (Device.isIOS ? TABS_TYPE.REANIMATED_GESTURE : TABS_TYPE.REANIMATED) : store.DebuggerStore.selectedTabsType}
         onActiveIndexChange={onActiveIndexChange}
         renderTabs={
         isTutorial
