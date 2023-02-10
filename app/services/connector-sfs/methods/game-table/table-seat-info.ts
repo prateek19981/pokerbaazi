@@ -2,7 +2,7 @@ import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-vi
 import { RoomHandler } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
-import { GAME_TYPE } from '@constants'
+import { GAME_TYPE, LOBBY_ID } from '@constants'
 
 function getUserCaption(this: RoomHandler, user) {
   if (user.caption === 'Sitout') {
@@ -308,7 +308,8 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       gameState.gameTableMessagesDetails = {
         id: 299,
         message: 'You need to add more chips to the table in order to continue.',
-        timestamp: null
+        timestamp: null,
+        isAllInFold: this.roomProperties?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
       }
       gameState.gameHandId = this.gameHandId
       this.fireAnimationEvent('table-common-message-show', gameState)

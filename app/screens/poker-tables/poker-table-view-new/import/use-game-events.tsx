@@ -144,7 +144,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         await playerSeat.setVisibility(animate, true)
       }
 
-      if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(status) || isSitOut) {
+      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status) || isSitOut) {
         player.getVisibility() && await playerStatus.showBlackout(animate, true)
       } else {
         await playerStatus.showBlackout(animate, false)

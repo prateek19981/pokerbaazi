@@ -54,12 +54,17 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const setData = useRef((data) => {
     if (data.id === MESSAGE_ID.NO_BALANCE) {
+      const buttons = [
+        { label: Device.isFull ? 'Buy chips' : 'Claim Chips', handler: buyChips },
+        { label: 'Leave seat', handler: data.leaveSeatAction },
+      ]
+
+      if (!data.isAllInFold) {
+        buttons.unshift({ label: 'Top-up', handler: data.topUpAction })
+      }
+
       data = {
-        buttons: [
-          !data.isAllInFold && { label: 'Top-up', handler: data.topUpAction },
-          { label: Device.isFull ? 'Buy chips' : 'Claim Chips', handler: buyChips },
-          { label: 'Leave seat', handler: data.leaveSeatAction }
-        ],
+        buttons,
         description: data.message,
         header: 'Rebuy',
         id: MESSAGE_ID.NO_BALANCE
