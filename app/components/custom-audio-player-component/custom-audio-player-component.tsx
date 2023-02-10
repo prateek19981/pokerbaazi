@@ -45,6 +45,7 @@ export const CustomAudioPlayerComponent = observer(
     const resetAudio = useRef(async () => {
       if (!audioAdapter) return
       removeProgressListener()
+      audioAdapter.release()
       stopAudio()
       audioAdapter = null
       filepath = null
@@ -72,10 +73,8 @@ export const CustomAudioPlayerComponent = observer(
     const loadLocalAudio = useRef(async (sound) => {
       let isLoaded = false
       try {
-        const asset = resolveAssetSource(sound.file)
-        filepath = asset ? asset.uri.replace('file://', '') : sound.file
         isLoaded = await new Promise((resolve, reject) => {
-          audioAdapter = new RNSound(filepath, null, (error) => {
+          audioAdapter = new RNSound(sound, RNSound.MAIN_BUNDLE, (error) => {
             if (error) {
               console.log(error)
               Sentry.log(`'[loadLocalAudio RNSound]': ${error}`)

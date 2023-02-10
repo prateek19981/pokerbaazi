@@ -5,7 +5,7 @@ import { colors } from '@theme'
 import Animated, { useSharedValue, useAnimatedStyle, interpolate } from 'react-native-reanimated'
 import { NarratorTextProps } from './poker-modal-narrator-text.props'
 import { styles } from './poker-modal-narrator-text.styles'
-import { Device, images, tutorialSounds } from '@utils'
+import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import LinearGradient from 'react-native-linear-gradient'
@@ -73,7 +73,7 @@ export const PokerModalNarratorText = observer(
 
       /** playing audio at the end when animation and state of new sound has been set. */
       if (audio && audioPlayerRef.current) {
-        const isLoaded = await audioPlayerRef.current.load(tutorialSounds[languagePreferred][audio])
+        const isLoaded = await audioPlayerRef.current.load(audio + '.mp3')
         if (isLoaded) {
           if (!store.PokerTables?.activeTable?.pauseGameplay) {
             audioPlayerRef.current.play()
