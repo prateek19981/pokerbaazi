@@ -1,12 +1,28 @@
 [
   {
-    "time": "2023-02-10T08:35:09.610Z",
-    "version": "2.2.655+staging-prod.hard",
+    "time": "2023-02-10T11:36:58.755Z",
+    "version": "2.2.656+staging-prod.soft",
     "changes": [
-      "Performance improvements & bug fixes"
+      "This isn’t an Upgrade, it’s an UpGreat.",
+      "🚀 Performance UpGreats",
+      "200% Faster - Table opening speed",
+      "80% Reduction - Memory consumption",
+      "50% Lesser - CPU consumption",
+      "🎭 Design UpGreats",
+      "New Emojis and Throwables",
+      "New Custom Table Themes",
+      "🤩 Gameplay UpGreats",
+      "New timer animation",
+      "Winning hand rank display",
+      "One push All-in triangle",
+      "Improved Hand Strength meter",
+      "Cyclic table swipe",
+      "🤑😲 Introducing All-In or Fold",
+      "For the first time in India, a quick game format that will test your skill and decision making",
+      "Gear up for a new PokerBaazi experience"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.655.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.656.apk"
   },
   {
     "time": "2023-01-17T14:17:05.942Z",
