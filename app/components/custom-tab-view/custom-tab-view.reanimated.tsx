@@ -82,13 +82,12 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
     if (circularRequired.value) {
 
-      if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
+      const distanceToEdge = Math.abs(scrollX.value % width)
+      if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
+
         lastTab.value = 0
         firstTab.value = 0
 
-        // scrollTo is called twice to fix the flicker while swiping
-        // https://github.com/software-mansion/react-native-reanimated/issues/2675#issuecomment-985272222
-        scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
         scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
 
       } else {
@@ -137,6 +136,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
   return useMemo(() => {
+    console.log('TAB VIEW RENDERED - REANIMATED')
 
     return (
       <>

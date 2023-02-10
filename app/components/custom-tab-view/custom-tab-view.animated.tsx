@@ -155,44 +155,47 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
-  console.log('TAB VIEW RENDERED')
+  console.log('TAB VIEW RENDERED - ANIMATED')
+  return useMemo(() => {
 
-  return (
-    <>
-      {renderTabs({ position: tabPositionData.position, reanimated: false })}
+    return (
+      <>
+        {renderTabs({ position: tabPositionData.position, reanimated: false })}
 
-      <Animated.ScrollView
-        ref={sceneViewContainerRef}
-        style={styles.ScenesContainer}
-        scrollEnabled={tabsData.length > 1}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-        snapToInterval={width}
-        disableIntervalMomentum={true}
-        keyboardDismissMode="on-drag"
-        onScroll={onScrollEvent}
-        scrollEventThrottle={16}
-        decelerationRate={'fast'}
-        bounces={false}
-      >
-        {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-        {tabsData.map((item, index) => (
-          <TabScreen
-            key={`tab-view-${index}`}
-            item={item}
-            index={index}
-            currentTabsLength={tabsData.length}
-            isCircular={isCircular}
-            animatedTranslation={animatedTranslation}
-            renderScreen={renderScreen}
-            firstTab={animatedTranslation.firstTab}
-            lastTab={animatedTranslation.lastTab}
-          />
-        ))}
-        {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-      </Animated.ScrollView>
-    </>
-  )
+        <Animated.ScrollView
+          ref={sceneViewContainerRef}
+          style={styles.ScenesContainer}
+          scrollEnabled={tabsData.length > 1}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          snapToInterval={width}
+          disableIntervalMomentum={true}
+          keyboardDismissMode="on-drag"
+          onScroll={onScrollEvent}
+          scrollEventThrottle={16}
+          decelerationRate={'fast'}
+          bounces={false}
+        >
+          {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+          {tabsData.map((item, index) => (
+            <TabScreen
+              key={`tab-view-${index}`}
+              item={item}
+              index={index}
+              currentTabsLength={tabsData.length}
+              isCircular={isCircular}
+              animatedTranslation={animatedTranslation}
+              renderScreen={renderScreen}
+              firstTab={animatedTranslation.firstTab}
+              lastTab={animatedTranslation.lastTab}
+            />
+          ))}
+          {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+        </Animated.ScrollView>
+      </>
+    )
+  }, [tabsData.length])
+
 })
 
 export const CustomTabView = React.memo(CustomTabViewComponent)

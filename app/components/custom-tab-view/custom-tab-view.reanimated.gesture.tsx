@@ -175,6 +175,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
   return useMemo(() => {
+    console.log('TAB VIEW RENDERED - REANIMATED GESTURE')
 
     return (
       <>
