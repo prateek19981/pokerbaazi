@@ -1,7 +1,7 @@
 [
   {
-    "time": "2023-02-10T11:36:58.755Z",
-    "version": "2.2.656+staging-prod.soft",
+    "time": "2023-02-10T11:46:57.247Z",
+    "version": "3.0.1+staging-prod.hard",
     "changes": [
       "This isn’t an Upgrade, it’s an UpGreat.",
       "🚀 Performance UpGreats",
@@ -22,7 +22,7 @@
       "Gear up for a new PokerBaazi experience"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.656.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-3.0.1.apk"
   },
   {
     "time": "2023-01-17T14:17:05.942Z",
