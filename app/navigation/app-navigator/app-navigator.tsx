@@ -582,10 +582,10 @@ const GuestStackNavigator = observer((props) => {
   const [isLoaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    if (store.AuthStore.autoLogout) {
+    if (isLoaded && store.AuthStore.autoLogout) {
       navigation.navigate('GuestAutoLogout')
     }
-  }, [store.AuthStore.autoLogout])
+  }, [isLoaded, store.AuthStore.autoLogout])
 
   useEffect(() => setLoaded(true), [])
 
