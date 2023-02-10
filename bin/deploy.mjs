@@ -187,7 +187,7 @@ async function enquireUser() {
       return 'Performance improvements & bug fixes'
     },
     filter: (text) => {
-      const list = text.split('\n').map(line => line.trim()).filter(line => line.length)
+      const list = text.trim().split('\n').map(line => line.trim())
       changesList.push(...list)
       return list
     },
