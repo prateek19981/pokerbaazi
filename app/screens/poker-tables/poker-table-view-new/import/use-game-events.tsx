@@ -235,6 +235,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       return
     }
 
+    if (params.isZoomGame) {
+      // Case - disconnection when user is in sitOut
+      // hiding Table Closed message for Flash if getting table-init for that table
+      modals.tourneyMessage?.current?.hide()
+    }
+
     const currentUserData = seats.find(user => user.seatId === params.userSeatId)
     currentUserSeatedRef.current = params.userSeated
 
