@@ -80,6 +80,7 @@ export const CustomAudioPlayerComponent = observer(
               console.log(error)
               Sentry.log(`'[loadLocalAudio RNSound]': ${error}`)
               Logger.error('loadLocalAudio RNSound', error)
+              audioAdapter = null
               resolve(false)
             } else {
               resolve(true)
@@ -88,6 +89,8 @@ export const CustomAudioPlayerComponent = observer(
         })
         if (isLoaded && audioAdapter) {
           audioAdapter.setCategory('Playback')
+        } else {
+          audioAdapter = null
         }
       } catch (error) {
         console.log(error)
