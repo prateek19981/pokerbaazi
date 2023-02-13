@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
-import { TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
