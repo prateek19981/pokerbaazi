@@ -40,22 +40,20 @@ buildscript {
 
 allprojects {
   repositories {
-  exclusiveContent {
-         filter {
-             includeGroup 'com.facebook.react'
-         }
-         forRepository {
-             maven {
-                 // NOTE: if you are in a monorepo, you may have “$rootDir/../../../node_modules/react-native/android”
-                 url ("$rootDir/../node_modules/react-native/android")
-             }
-         }
-  }
+    exclusiveContent {
+      filter { includeGroup 'com.facebook.react' }
+      forRepository {
+        maven {
+          // NOTE: if you are in a monorepo, you may have “$rootDir/../../../node_modules/react-native/android”
+          url ("$rootDir/../node_modules/react-native/android")
+        }
+      }
+    }
     mavenLocal()
     mavenCentral()
     google()
     gradlePluginPortal()
-    // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
+      // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
     maven { url("$rootDir/../node_modules/react-native/android") }
     // Android JSC is installed from npm
     maven { url("$rootDir/../node_modules/jsc-android/dist") }
@@ -64,6 +62,7 @@ allprojects {
     maven { url 'https://artifacts.netcore.co.in/artifactory/android' }
     maven { url "https://cashshield-sdk.s3.amazonaws.com/release/" }
     maven { url "https://jcenter.bintray.com" }
+    maven { url "https://clojars.org/repo/" }
     mavenCentral {
       // We don't want to fetch react-native from Maven Central as there are
       // older versions over there.
