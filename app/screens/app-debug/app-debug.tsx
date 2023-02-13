@@ -179,6 +179,13 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
+      key: 'aof-info-popup-count',
+      type: 'toggle',
+      title: 'Reset AoF Pop Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
       key: 'all-in-or-fold',
       type: 'toggle',
       title: 'All-In or Fold',
@@ -350,10 +357,28 @@ export const AppDebug = observer(() => {
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
-  const AppSessionContent = () => {
-    return (
+  const resetAofPopUpCount = () => {
+    store?.AppStateStore?.setAoFStackInfoPopUpCount(0)
+    store?.AppStateStore?.setAoFBuyInCount(0)
+  }
+
+  const ResetContent = ({ type }) => {
+    return type === 'aof-info-popup-count' ? (
       <View style={styles.AppSessionContainer}>
-        <CustomTextInput placeholder={String(appSessionCountValueRef.current)} onChangeText={handleValueChange} ref={appSessionCountRef} style={styles.MenuItemInput} keyboardType={'number-pad'} maxLength={4}/>
+        <CustomPressable onPress={resetAofPopUpCount} style={styles.AppSessionSave}>
+          <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
+        </CustomPressable>
+      </View>
+    ) : (
+      <View style={styles.AppSessionContainer}>
+        <CustomTextInput
+          placeholder={String(appSessionCountValueRef.current)}
+          onChangeText={handleValueChange}
+          ref={appSessionCountRef}
+          style={styles.MenuItemInput}
+          keyboardType={'number-pad'}
+          maxLength={4}
+        />
         <CustomPressable onPress={onPressAppSessionCountSave} style={styles.AppSessionSave}>
           <CustomText style={styles.AppSessionSaveText}>Save</CustomText>
         </CustomPressable>
@@ -396,8 +421,8 @@ export const AppDebug = observer(() => {
               <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
               <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
               {
-                menuItem.key === 'app-session-count'
-                  ? <AppSessionContent />
+                ['app-session-count', 'aof-info-popup-count'].includes(menuItem.key)
+                  ? <ResetContent type={menuItem.key} />
                   : isToggle
                     ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
                     : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />

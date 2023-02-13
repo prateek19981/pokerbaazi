@@ -670,7 +670,10 @@ const newServerTableMainActions = (self) => ({
 
   joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount: number, gameType: GAME_TYPE) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+    const result = yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+    if (result.isSuccess) {
+      self.rootStore.AppStateStore.updateAoFBuyInCount()
+    }
   }),
 
   getUserBalance: flow(function*() {
