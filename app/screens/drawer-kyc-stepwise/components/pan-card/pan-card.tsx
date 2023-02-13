@@ -1,11 +1,11 @@
 import React, { useReducer, useState } from 'react'
-import { Platform, ScrollView, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, CustomButton, CustomImage, CustomText } from '@components'
 import { useStores } from '@models'
-import { images, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
+import { images, trackCustomEventFirebase, TRACK_EVENTS, validate, Device } from '@utils'
 import {
   formErrors,
   formReducer,

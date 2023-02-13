@@ -55,7 +55,7 @@ export const useOauthHook = (flowType: FlowType): { sendOTP?, signInWithOTP?, si
     case FlowType.SignInCredential:
       return ({ handleSubmit: signInCreds })
     case FlowType.SignUpOTP:
-      return ({ handleSubmit: signUpOtp })
+      return ({ sendOTP, handleSubmit: signUpOtp })
     case FlowType.ActivateLegacyUser:
       return ({ sendOTP: sendOtpLegacyUser, handleSubmit: initLegacyUser, update: updateActivateLegacyUser })
     default:
@@ -83,9 +83,11 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
       case FlowType.SignInCredential:
         addLoginEvent(SignInMethods.SignInCredentials)
         break
-      case FlowType.SignUpOTP:
+      case FlowType.SignUpOTP: {
+        rootStore.AuthStore.setTutorialShow(true)
         addRegisterEvent(SignInMethods.SignUpNormal, creds?.extras?.sign_up_code)
         break
+      }
       case FlowType.ActivateLegacyUser:
         addLoginEvent(SignInMethods.SignInCredentials)
         break

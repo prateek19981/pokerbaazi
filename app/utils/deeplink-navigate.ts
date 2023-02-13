@@ -10,8 +10,9 @@ import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { translate } from '@translate'
+import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 
-const GUEST_SCREENS = ['GuestLoginMobileNumber']
+const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
 
 const isAlert = (item) => {
   if (
@@ -113,8 +114,16 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     if (item.redirectionParams.redirectionUrl === 'PokerShuffledModal') {
       const showGeneric = parseBool(item.redirectionParams.extraParams?.showGeneric)
       store.PokerShuffledStore.setShuffleModalVisible(true, showGeneric)
+    } else if (item.redirectionParams.redirectionUrl === 'FloatingVideo') {
+      const videoUrl = item.redirectionParams.extraParams?.videoUrl
+      if (videoUrl) {
+        const videoWidth = Number(item.redirectionParams.extraParams?.videoWidth || 200)
+        const videoHeight = Number(item.redirectionParams.extraParams?.videoHeight || 300)
+        store.AppStateStore.showFloatingVideoPlayer(true, videoUrl, videoWidth, videoHeight)
+      }
     } else if (item.redirectionParams.redirectionUrl === 'InteractiveTutorial') {
-      if (store.PokerTables.openTables.length < 1) {
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { })
+      if (store.PokerTables?.openTables?.length < 1) {
         store.AppStateStore.setStartTutorialVisible(true)
       } else {
         Alert.alert(

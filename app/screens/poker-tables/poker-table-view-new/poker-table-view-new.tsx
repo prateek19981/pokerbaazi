@@ -30,6 +30,7 @@ import { LOBBY_ID } from '@constants'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
+import { TableRestartButton } from './components/table-restart-button/table-restart-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -38,37 +39,37 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const { roomId, sharedComponents } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-  const gameState = table.c.gameState
 
   const prevRoomId = useRef<number>(null)
 
   const points = useGamePoints(table.id, table.numberOfSeats || 6, table.numberOfCards || 2, PERIMETER_POINTS_COUNT)
   const modals = useGameModals(table, sharedComponents)
-  const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents)
-  const events = useGameEvents(table, gameState, points, blocks, modals, sharedComponents)
+  const blocks = useGameBlocks(table, points, modals, sharedComponents)
+  const events = useGameEvents(table, points, blocks, modals, sharedComponents)
   // const tests = useGameTests(points, blocks, modals, table)
   const appStateRef = useRef(AppState.currentState)
 
   const trackTableOpened = useCallback(() => {
-
+    const gameState = table?.c?.gameState
     let eventName
     if (Device.isFree) {
-      eventName = gameState.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
+      eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
     } else {
-      eventName = gameState.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
+      eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
     }
-    trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
-    !Device.isFree && !gameState.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
+    trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
+    !Device.isFree && !gameState?.isTourney && !gameState.isTutorial && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
 
   }, [])
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {
 
+    const gameState = table?.c?.gameState
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
 
       // table.updateModel(event, params)
-      gameState.updateGameState(event, params)
+      gameState?.updateGameState(event, params)
 
     } else if (type === 'animation') {
 
@@ -81,6 +82,11 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       // and will only execute in the end of table
       // initialization.
       if (event === 'table-init' && !table.initialized) {
+      // hiding the placeholders in case of tutorial
+        if (table.isTutorial) {
+          modals.tableTutorialAnimations?.current.hidePlaceholders()
+          modals.narratorText?.current?.show()
+        }
         table.setInitialized(true)
         if (table.newGameEngine) {
           table.setShiftingTable(false)
@@ -99,7 +105,11 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
       // Reset event queue upon receiving table-reset
       if (event === 'table-reset') {
-
+        // Resetting userList when table-init getting cleared in eventQueue
+        // causing player invisible issue for nge
+        if (table.newGameEngine && !table.isZoom && table.eventQueueManager.checkInitEvent()) {
+          table.c.setUserList([])
+        }
         table.eventQueueManager.clearEventQueue(false)
         table.eventQueueManager.emit('model', event, params)
         return
@@ -117,7 +127,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         // !table.isActive &&
         // !store.PokerTables.isJoinSimilarInProgress
         table.isReady &&
-        !gameState.isTableActive &&
+        !table.c?.gameState?.isTableActive &&
         !store.PokerTables.isJoinSimilarInProgress
       ) {
         table.eventQueueManager.executeEventQueue(true)
@@ -146,16 +156,19 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   useFocusEffect(useCallback(() => {
     requestAnimationFrame(() => {
-      gameState.isTableActive = true
-      store.PokerTables.setActiveTable(table)
+      const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+      if (table) {
+        table.c?.gameState?.setState({ isTableActive: true })
+        store.PokerTables.setActiveTable(table)
 
-      if (table.isReady) {
-        table.eventQueueManager.executeEventQueue(false)
+        if (table.isReady) {
+          table.eventQueueManager.executeEventQueue(false)
+        }
       }
     })
   }, []))
 
-  const appStateHandler = async (nextAppState: AppStateStatus) => {
+  const appStateHandler = (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
       // Firing dummy table-connect to clear open cards
@@ -218,12 +231,12 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
           if (store.PokerTables.isJoinSimilarInProgress) {
 
-            await blocks.hideBlocks()
+            blocks.hideBlocks()
             table.setBlocksVisible(false)
-            await blocks.showBlocks()
+            blocks.showBlocks()
           } else {
 
-            await blocks.showBlocks()
+            blocks.showBlocks()
             table.setBlocksVisible(true)
             table.eventQueueManager.executeEventQueue(false)
 
@@ -273,7 +286,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
           table.eventQueueManager.attachQueueHandler(events.handleMain)
         }
 
-      })(`${table.roomId}`)
+      })(`${table?.roomId}`)
 
     })
 
@@ -305,7 +318,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       ((_) => {
         if (
           table.isReady &&
-          gameState.isTableActive &&
+          table.c?.gameState?.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
           // console.log('===== YZ: Execute Event Queue')
@@ -330,7 +343,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       disposer4()
 
       // Hide animation blocks (user feedback first).
-      blocks.hideBlocks().then(() => {})
+      blocks.hideBlocks()
 
       Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
       // When our game table screen unmounts, we should stop event handling ASAP,
@@ -350,7 +363,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       if (table.willDestroy) {
 
         // Resetting gameState from custom gameState management
-        // gameState.resetGameState(table.roomId)
+        // table.c?.gameState?.resetGameState(table.roomId)
 
         // Destroy table data on JS/UI threads
         points.destroy(table.roomId)
@@ -369,8 +382,10 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   }, [])
 
   const onTableLongPress = useRef(() => {
+    const gameState = table?.c?.gameState
+
     const themeConfig = {
-      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState.isAllInFold && !gameState.isZoomGame,
+      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame,
       cardEnabled: true,
       cardBackEnabled: true,
     }
@@ -387,14 +402,19 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
         style={StyleSheet.absoluteFill}
       />
 
-      <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableFTDBonusButton gameState={gameState} table={table} />
-      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} roomId={roomId} table={table} />
-      <TableCloseButton modals={modals} table={table} gameState={gameState}/>
-      <TableNextButton modals={modals} table={table} gameState={gameState}/>
-      <TableSoundButton modals={modals} table={table} gameState={gameState}/>
-      <TablePauseButton modals={modals} table={table} gameState={gameState}/>
+      <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
+      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
+      <TableFTDBonusButton table={table} />
+      <TableCoinsPopupButton sharedComponents={sharedComponents} roomId={roomId} table={table} />
+      {table.isTutorial ? (
+          <>
+            <TableCloseButton modals={modals} />
+            <TableNextButton table={table} />
+            <TableSoundButton table={table} />
+            <TablePauseButton table={table} />
+            <TableRestartButton modals={modals} table={table} blocks={blocks} />
+          </>
+      ) : null}
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
@@ -407,8 +427,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
         {blocks.renderBlocks()}
 
-        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
-        <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
+        <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
+        <TableChatButton sharedComponents={sharedComponents} table={table}/>
 
         {/* {Device.isDebug ? tests.renderButtons() : null} */}
 

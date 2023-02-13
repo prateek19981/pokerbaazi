@@ -2,11 +2,12 @@ import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
 import { DummyRoomHandler } from '@services'
 import { CONNECT_STATUS, GAME_ID, LOBBY_ID, NUMBER_OF_CARDS } from '@constants'
-import { delay, Logger, Timer, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { Logger, Timer, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { roomManager } from '../../services/connector-dummy/room-manager'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
+import { AppLanguage } from '../app-state'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -17,6 +18,7 @@ const pokerTableProps = {
   zoomConfigId: types.integer,
   startingPlayerChips: types.frozen(0),
   isSitOutDummyTable: types.optional(types.boolean, false),
+  numberOfSeats: types.number,
 }
 
 const pokerTableInitState = () => ({
@@ -41,7 +43,6 @@ const pokerTableInitState = () => ({
   sitOutRefId: null,
 
   userKickedOut: false,
-  numberOfSeats: 0,
   isTableExiting: false,
   raisedAmount: 20,
   showNextButton: true,
@@ -49,7 +50,12 @@ const pokerTableInitState = () => ({
   pauseGameplay: false,
   playingTutorial: false,
   tutorialTimer: {},
-  tutorialModalOpened: false
+  tutorialModalOpened: false,
+  pausedManually: false,
+  resetTable: false,
+  isDetached: false,
+  tableExited: false,
+  showHeadToPracticeModal: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -80,6 +86,7 @@ const pokerTableModelHooks = (self) => ({
     try {
       Logger.log(`PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
       roomManager.deleteRoom(self.uniquePlayerId)
+      self.isDetached = true
     } catch (e) {
       Logger.log(`Error while detaching ${self.roomId} : ${e}`)
     }
@@ -153,13 +160,21 @@ const pokerTableModelHooks = (self) => ({
     } else if (cmd === 'game.show_dealer_animation') {
       self.room.fireAnimationEvent('table-animate-dealer')
     } else if (cmd === 'game.toggle_pause_gameplay_button') {
-      self.room.fireAnimationEvent('table-toggle-pause-gameplay')
+      self.room.fireAnimationEvent('table-toggle-pause-gameplay', params)
+    } else if (cmd === 'game.tutorial_button_hide') {
+      self.room.fireAnimationEvent('table-player-action-hide', params)
+    } else if (cmd === 'game.show_practice_game_modal') {
+      self.room.fireAnimationEvent('table-close-tutorial', params)
+    } else if (cmd === 'game.update_hand_id') {
+      self.room.setGameHandId(params.handId)
     }
   },
 
   resolvingTimeout: (cmd, resolve) => {
-    clearTimeout(self.tutorialTimer[cmd])
-    delete self.tutorialTimer[cmd]
+    if (self?.tutorialTimer) {
+      clearTimeout(self.tutorialTimer[cmd])
+      delete self.tutorialTimer[cmd]
+    }
     resolve()
   },
 
@@ -168,13 +183,15 @@ const pokerTableModelHooks = (self) => ({
    * @param gameplay : { array of game table events }
    */
   handleGamePlayEvents: async(gameplay) => {
-    const { tutorialInHindi } = self.rootStore.AppStateStore
-    const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
+    const { appLanguage } = self.rootStore.AppStateStore
+    const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
     for (const event of gameplay) {
+      Logger.log('Firing Gameplay Event', event)
       const delay = event.delay?.[languagePreferred] || 0
 
       /** Break the loop if user exits from tutorial */
-      if (self.tableExiting) {
+      if (self.tableExited) {
+        self.setTableExited(false)
         break
       }
 
@@ -183,7 +200,7 @@ const pokerTableModelHooks = (self) => ({
       }
 
       self.handleTutorialEvents(event)
-      self.room.handleExtensionResponse(event)
+      self.room.handleExtensionResponse({ ...event, params: { ...event.params, tutorialLanguage: languagePreferred } })
 
       /** Handling all the delay of events */
       if (delay === Number.MAX_VALUE || self.pauseGameplay) {
@@ -200,7 +217,12 @@ const pokerTableModelHooks = (self) => ({
         self.room.detachClickEventHandler()
       } else if (delay > 0 && !self.rootStore.UserStore.skipTutorial) {
         await new Promise(resolve => {
-          self.tutorialTimer[event.cmd] = new Timer(() => self.resolvingTimeout(event.cmd, resolve), delay)
+          self.tutorialTimer[event.cmd] = new Timer(() => {
+            // check added so that it will not run after tutorial is closed
+            if (self.rootStore?.AppStateStore?.isTutorialClosed) {
+              self.resolvingTimeout(event.cmd, resolve)
+            }
+          }, delay)
           self.room.attachNextEventHandler(resolve)
         })
         self.room.detachNextEventHandler()
@@ -223,29 +245,31 @@ const pokerTableModelHooks = (self) => ({
         { cmd: 'game.seat', params: { "seatId": 0, "caption": self.raisedValue === 130.00 ? "AllIn" : "Raise", "userChips": 130.00 - self.raisedValue, "betAmout": self.raisedValue, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Call", "isPlaying": true }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.potInfo', params: { "totalPotAmount": 150.00 + self.raisedValue, "potAmountList": [150.00], "potAmountListRit": null, "isRoundEnd": false }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.currentUser} All in \u003d\u003e TotalPot: ${150 + self.raisedValue}` }, delay: { english: 1000, hindi: 1000 }, },
-        { cmd: 'game.toggle_pause_gameplay_button', params: { }, delay: { english: 0, hindi: 0 } },
-        { cmd: 'game.toggle_next_button', params: {}, delay: { english: 100, hindi: 100 }, },
+        { cmd: 'game.toggle_pause_gameplay_button', params: { show: true }, delay: { english: 0, hindi: 0 } },
+        { cmd: 'game.toggle_next_button', params: { show: true }, delay: { english: 0, hindi: 0 } },
+        { cmd: 'game.toggle_next_button', params: { show: true }, delay: { english: 100, hindi: 100 }, },
 
         // first user turn
-        { cmd: 'game.user_turn', params: { "whoseTurn": tutorialUsersData.userName.firstUser, "turnTime": 20, "timerName": "playerHandTimer" }, delay: { english: 0, hindi: 0 }, },
+        { cmd: 'game.user_turn', params: { "whoseTurn": tutorialUsersData.userName.firstUser, "turnTime": { english: 20, hindi: 20 }, "timerName": "playerHandTimer" }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Turn (20 secs)` }, delay: { english: 1000, hindi: 1000 }, },
-        { cmd: 'game.show_message', params: { text: { english: 'Rahul <color><yellow>Calls.<color>', hindi: "राहुल <color><yellow>'Call'<color> करता है ।" }, sound: { english: 'H1D19English', hindi: 'H1D19Hindi' } }, delay: { english: 0, hindi: 0 }, screenNo: 18 },
+        { cmd: 'game.show_message', params: { text: { english: 'Rahul <color><yellow>Calls.<color>', hindi: "राहुल <color><yellow>'Call'<color> करता है ।" }, sound: { english: 'h1d19_en', hindi: 'h1d19_hi' } }, delay: { english: 0, hindi: 0 }, screenNo: 18 },
         { cmd: 'game.seat', params: { "seatId": 1, "caption": "Call", "userChips": 130.00 - self.raisedValue, "betAmout": self.raisedValue, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.potInfo', params: { "totalPotAmount": 150.00 + (2 * self.raisedValue), "potAmountList": [150.00], "potAmountListRit": null, "isRoundEnd": false }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Calls ${self.raisedValue} (by ${self.raisedValue}) \u003d\u003e TotalPot: ${150.00 + (2 * self.raisedValue)}` }, delay: { english: 1500, hindi: 1500 } },
 
         { cmd: 'game.potInfo', params: { "totalPotAmount": 150.00 + (2 * self.raisedValue), "potAmountList": [150.00 + (2 * self.raisedValue)], "potAmountListRit": null, "isRoundEnd": true }, delay: { english: 2500, hindi: 2500 }, },
-        { cmd: 'game.show_message', params: { text: { english: "Now the final stage, <color><yellow>'the Showdown'<color> takes place. Both the players have to show their cards.", hindi: "अब खेल का अंतिम चरण, <color><yellow>'शो डाउन' (Showdown)<color> शुरू होता है जिसमें दोनों खिलाड़ियों को अपने पत्ते दिखाने होते हैं।" }, sound: { english: 'H1D20English', hindi: 'H1D20Hindi' } }, delay: { english: 0, hindi: 0 }, screenNo: 19 },
+        { cmd: 'game.show_message', params: { text: { english: "Now the final stage, <color><yellow>'the Showdown'<color> takes place. Both the players have to show their cards.", hindi: "अब खेल का अंतिम चरण, <color><yellow>'शो डाउन' (Showdown)<color> शुरू होता है जिसमें दोनों खिलाड़ियों को अपने पत्ते दिखाने होते हैं।" }, sound: { english: 'h1d20_en', hindi: 'h1d20_hi' } }, delay: { english: 0, hindi: 0 }, screenNo: 19 },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.firstUser} Mucks ` }, delay: { english: 0, hindi: 0 }, },
+
         { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 1, "caption": "Inuse", "userChips": 130.00 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Raise", "isPlaying": true }, { "seatId": 2, "caption": "Calls", "userChips": 130.00 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, { "seatId": 3, "caption": "Fold", "userChips": 190.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Fold", "isPlaying": false }], "isGameStarted": true }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.show_hole_cards', params: { "userCardListMap": { "2": [{ "suit": "HEARTS", "value": "QUEEN" }, { "suit": "DIAMONDS", "value": "TEN" }] } }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.dealer_chat', params: { "dealerMessage": `${tutorialUsersData.userName.currentUser} Show Cards  [QH, 10D]` }, delay: { english: 8000, hindi: 8000 }, },
 
-        { cmd: 'game.show_message', params: { text: { english: "Rahul has <color><yellow>Q & 10<color>, which makes a <color><yellow>Straight<color>, but <color><yellow>your Flush is a much stronger combination<color> so you win this hand. ", hindi: "राहुल के पास <color><yellow>'Q' और '10'<color> हैं जो  एक <color><yellow>'स्ट्रेट' (Straight)<color> होता है। लेकिन आपके पास <color><yellow>'फ्लश'<color> है जो एक अधिक मजबूत <color><yellow>Combination<color> है। इसलिए आप ये <color><yellow>'हैंड'<color> जीत जाते हैं।" }, sound: { english: 'H1D21English', hindi: 'H1D21Hindi' } }, delay: { english: 5000, hindi: 6000 }, screenNo: 20 },
-        { cmd: 'game.dealer_chat', params: { "dealerMessage": `Winner-Info: ${tutorialUsersData.userName.currentUser} Actual: ${80 + (self.raisedValue) - 3.36} From Pot: ${150.00 + (2 * self.raisedValue) - 3.36} with Two Pair: Pair of 12 and 7` }, delay: { english: 0, hindi: 0 }, },
+        { cmd: 'game.show_message', params: { text: { english: "Rahul has <color><yellow>Q & 10<color>, which makes a <color><yellow>Straight<color>, but <color><yellow>your Flush is a much stronger combination<color> so you win this hand. ", hindi: "राहुल के पास <color><yellow>'Q' और '10'<color> हैं जो  एक <color><yellow>'स्ट्रेट' (Straight)<color> होता है। लेकिन आपके पास <color><yellow>'फ्लश'<color> है जो एक अधिक मजबूत <color><yellow>Combination<color> है। इसलिए आप ये <color><yellow>'हैंड'<color> जीत जाते हैं।" }, sound: { english: 'h1d21_en', hindi: 'h1d21_hi' } }, delay: { english: 5000, hindi: 6000 }, screenNo: 20 },
+        { cmd: 'game.dealer_chat', params: { "dealerMessage": `Winner-Info: ${tutorialUsersData.userName.currentUser} Actual: ${80 + (self.raisedValue)} From Pot: ${150.00 + (2 * self.raisedValue)} with Two Pair: Pair of 12 and 7` }, delay: { english: 0, hindi: 0 }, },
         { cmd: 'game.hide_placeholders', params: {}, delay: { english: 0, hindi: 0 }, },
-        { cmd: 'game.cumulativeWinnerInfo', params: { "cumulativePotAmount": 150.00 + (2 * self.raisedValue), "cumulativePotAmountWithoutRake": 150.00 + (2 * self.raisedValue) - 3.36, "winnersData": [{ "userName": tutorialUsersData.userName.currentUser, "seatId": 0, "cumulativeProfitLoss": 80 + (self.raisedValue) - 3.36 }] }, delay: { english: 0, hindi: 0 }, },
-        { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 1, "caption": "Inuse", "userChips": 100 + 150.00 + (2 * self.raisedValue) - 3.36, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Raise", "isPlaying": true }, { "seatId": 2, "caption": "Inuse", "userChips": 130 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, { "seatId": 3, "caption": "Fold", "userChips": 190.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Fold", "isPlaying": false }], "isGameStarted": true }, delay: { english: 2500, hindi: 4500 }, },
+        { cmd: 'game.cumulativeWinnerInfo', params: { "cumulativePotAmount": 150.00 + (2 * self.raisedValue), "cumulativePotAmountWithoutRake": 150.00 + (2 * self.raisedValue), "winnersData": [{ "userName": tutorialUsersData.userName.currentUser, "seatId": 0, "cumulativeProfitLoss": 80 + (self.raisedValue) }] }, delay: { english: 0, hindi: 0 }, },
+        { cmd: 'game.seatInfo', params: { "seatResponseDataList": [{ "seatId": 1, "caption": "Inuse", "userChips": 200 + 80 + self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.currentUser, "lastAction": "Raise", "isPlaying": true }, { "seatId": 2, "caption": "Inuse", "userChips": 130 - self.raisedValue, "betAmout": 0, "userName": tutorialUsersData.userName.firstUser, "lastAction": "Call", "isPlaying": true }, { "seatId": 3, "caption": "Fold", "userChips": 190.00, "betAmout": 0, "userName": tutorialUsersData.userName.secondUser, "lastAction": "Fold", "isPlaying": false }], "isGameStarted": true }, delay: { english: 2500, hindi: 4500 }, },
       ]
       await self.handleGamePlayEvents(gameplay)
       resolve()
@@ -258,19 +282,29 @@ const pokerTableModelHooks = (self) => ({
   playTutorial: async () => {
     try {
       self.setPlayingTutorial(true)
+      self.setTableExited(false)
+      self.rootStore.AppStateStore.setStartTutorialVisible(false)
       const { events } = self.rootStore.AppStaticConfigStore.tutorialConfig
       await self.handleGamePlayEvents(events)
     } catch (error) {
       Logger.error('Error in handling gameplay events', error)
-    } finally {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED_IT, self.rootStore.AuthStore, {
-        screenNumber: self.rootStore.UserStore.tutorialScreenNo
-      })
-      self.rootStore.AppStateStore.setTutorialClosed(false)
-      self.rootStore.AppStateStore.setStartTutorialVisible(false)
-      self.rootStore.UserStore.setTutorialScreenNum(0)
-      self.room.fireAnimationEvent('table-close-tutorial', {})
-      self.setPlayingTutorial(false)
+    }
+  },
+
+  resetGameplay: async () => {
+    const { resetGamePlay } = self.rootStore.AppStaticConfigStore.tutorialConfig
+    const { appLanguage } = self.rootStore.AppStateStore
+    const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
+    for (const event of resetGamePlay) {
+      const delay = event.delay?.[languagePreferred] || 0
+
+      self.handleTutorialEvents(event)
+      self.room.handleExtensionResponse({ ...event, params: { ...event.params, tutorialLanguage: languagePreferred } })
+      if (delay > 0) {
+        await new Promise((resolve) => {
+          setTimeout(resolve, delay)
+        })
+      }
     }
   },
 
@@ -282,6 +316,7 @@ const pokerTableModelHooks = (self) => ({
     const { userName } = self.rootStore.AppStaticConfigStore.tutorialUsersData
     const { userSeats, roomProperties } = self.rootStore.AppStaticConfigStore.tutorialConfig
     const { numberOfSeats, bigBlind, smallBlind, handId } = roomProperties
+
     self.room.setRoomData(self.room, roomProperties)
     self.room.setUserList(userSeats)
     self.room.setGameHandId(handId)
@@ -303,9 +338,9 @@ const pokerTableModelHooks = (self) => ({
     gameState.isZoomGame = true
     gameState.isDummyTable = true
     gameState.isTutorial = true
-    self.room.fireDataEvent('table-init', gameState)
+
+    self.room.gameState.setState(gameState)
     self.room.fireAnimationEvent('table-init', gameState)
-    self.room.fireAnimationEvent('table-show-narrator-modal')
   },
 
   initialize: flow(function* () {
@@ -409,16 +444,16 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setNumberOfSeats(value: number) {
-    if (value !== self.numberOfSeats) self.numberOfSeats = value
-  },
-
   setTableExiting(value: boolean) {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
   setRaisedAmount(value: number) {
     if (value) self.raisedAmount = value
+  },
+
+  setResetTable(value: boolean) {
+    self.resetTable = value
   },
 
   setShowNextButton(value: boolean) {
@@ -437,19 +472,31 @@ const pokerTableSetActions = (self) => ({
     self.playingTutorial = value
   },
 
+  clearTutorialTimer() {
+    self.tutorialTimer = {}
+  },
+
   setTutorialModalOpened(value: boolean) {
     self.tutorialModalOpened = value
+  },
+
+  setPausedManually(value: boolean) {
+    self.pausedManually = value
+  },
+
+  setTableExited(value: boolean) {
+    self.tableExited = value
   }
 
 })
 
 const pokerTableViews = (self) => ({
   get tableIndex() {
-    return self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAlive() {
-    return isAlive(self)
+    return isAlive(self) && !self.isDetached
   },
 
   get c(): DummyRoomHandler {
@@ -464,12 +511,12 @@ const pokerTableViews = (self) => ({
     return LOBBY_ID.TUTORIAL === self.lobbyId
   },
 
-  get tableExiting() {
-    return self.isTableExiting
-  },
-
   get raisedValue() {
     return self.raisedAmount
+  },
+
+  get resettingTable() {
+    return self.resetTable
   },
 
   get isActive() {

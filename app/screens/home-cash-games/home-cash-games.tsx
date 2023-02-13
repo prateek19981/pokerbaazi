@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -10,7 +10,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 
 import { LobbyBuyinModal, AOFModalBuyIn } from './components'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
@@ -102,13 +102,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const isFlashList = applyFilters && parseBool(route?.params?.flash)
   const filterDetails = isAof ? aofFilterDetails : (isFlashList ? zoomFilterDetails : cashFilterDetails)
   const filteredList = isAof ? aofGameList : (isFlashList ? zoomGameList : cashGameList)
-  const filteredListUpdated = filteredList.filter((item) => item.coinType === 1)
 
   const gameSelected = useRef(null)
   const buyInModalRef = useRef(null)
   const aofModalRef = useRef(null)
-
-  const practiceGamesItem = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -135,7 +132,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             openTableIds: null,
             disableAnimation: true,
           })
-          navigation.dispatch(StackActions.popToTop())
+          if (store.NavigationState.currentRouteName !== 'Home') {
+            navigation.dispatch(StackActions.popToTop())
+          }
         },
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },
@@ -180,13 +179,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }).current
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async (isRefreshing = false) => {
+    !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
-  }
+  }, [gameListType])
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await fetchData()
+    await fetchData(true)
     setRefreshing(false)
   }
 
@@ -233,11 +233,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     (async () => {
       if (store.isLobbyConnected) {
-        await fetchData()
+        try {
+          await fetchData()
+        } catch (err) {
+          console.log('fetchData', err)
+        }
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected, route?.params])
+  }, [store.isLobbyConnected, gameListType, isFlashList])
 
   useEffect(() => {
     if (applyFilters) {
@@ -250,10 +254,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
     store.HomeCashGamesGroupsStore.getActiveLeaderboards()
+  }, [route?.params])
+
+  useEffect(() => {
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
-  }, [route?.params])
+  }, [])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -324,7 +331,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
-                list={practiceGamesItem ? [practiceGamesItem, ...filteredListUpdated] : filteredList}
+                list={filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
                 onLongPress={onLongPress}

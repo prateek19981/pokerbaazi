@@ -1,81 +1,39 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import RNSound from 'react-native-sound'
+import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
+
 import { Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
-
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { AudioPlayer, SoundType } from '@utils'
 
 import { CircularProgress } from '../circular-progress'
+import { Logger, Sentry } from '@services'
 
 interface MusicPlaceholderProps {
-  playerType?: 'mini' | 'large' | 'hidden'
-  audio?: SoundType | string
-  loops?: number
-  tag?: string
-  isMainPlayer?: boolean
-  onPress?: () => void
   children?: any
-  childStyling?: any
+  childStyle?: any
   childProgressSize?: number
 }
 
-let audioManager = null
-let audioAdapter = null
-let currentAudio = null
+let audioAdapter: RNSound = null
+let filepath = null
 
 export const CustomAudioPlayerComponent = observer(
   forwardRef((props: MusicPlaceholderProps, ref) => {
     const store = useStores()
     const { colors } = useTheme()
 
-    const { playerType = 'mini', audio, isMainPlayer = false, children, childStyling, childProgressSize, onPress } = props
+    const { children, childStyle, childProgressSize } = props
 
-    const { shouldPlayAudio, stop, totalDuration, currentTime, playOnLaunch } = store.CustomAudioPlayerStore
-
-    const isMiniPlayer = playerType === 'mini'
+    const { shouldPlayTutorialAudio, totalDuration, currentTime } = store.CustomAudioPlayerStore
 
     const animatedCircularRef = useRef(null)
     const progressInterval = useRef(null)
 
-    const onEnd = async () => {
-      await audioManager?.stop(audioAdapter)
-      store.CustomAudioPlayerStore.setPlaying(false)
-      store.CustomAudioPlayerStore.setCurrentTime(0)
-    }
-
-    const playAudio = async () => {
-      audioAdapter = audioManager?.play(onEnd)
-      store.CustomAudioPlayerStore.setPlaying(true)
-      store.CustomAudioPlayerStore.setTitle(audioManager?.getTitle())
-      store.CustomAudioPlayerStore.setTotalDuration(Math.floor(audioManager?.getTotalDuration()))
-    }
-
-    const pauseAudio = async () => {
-      await audioManager?.pause()
-    }
-
-    const stopAudio = async () => {
-      await audioManager?.stop(audioAdapter)
-    }
-
-    const loadAudio = async () => {
-      await stopAudio()
-      audioManager = AudioPlayer.getAudioManager(audio as SoundType)
-      if (audioManager) {
-        store.CustomAudioPlayerStore.setTitle(audioManager.getTitle())
-        store.CustomAudioPlayerStore.setTotalDuration(Math.round(audioManager.getTotalDuration()))
-      }
-    }
-
-    const addProgressListener = () => {
-      if (!progressInterval.current) {
-        progressInterval.current = setInterval(async () => {
-          const progress = Math.round((await audioManager?.getProgress()) as number)
-          store.CustomAudioPlayerStore.setCurrentTime(progress)
-        }, 1000)
-      }
-    }
+    const stopAudio = useRef(async () => {
+      audioAdapter?.stop()
+    }).current
 
     const removeProgressListener = () => {
       if (progressInterval.current) {
@@ -84,71 +42,106 @@ export const CustomAudioPlayerComponent = observer(
       }
     }
 
-    const resetAudio = async() => {
+    const resetAudio = useRef(async () => {
+      if (!audioAdapter) return
       removeProgressListener()
+      audioAdapter.release()
+      stopAudio()
+      audioAdapter = null
+      filepath = null
       store.CustomAudioPlayerStore.setPlaying(false)
       store.CustomAudioPlayerStore.setCurrentTime(0)
-      await stopAudio()
+    }).current
+
+    const getTotalDuration = useRef(() => {
+      return audioAdapter?.getDuration() || 0
+    }).current
+
+    const getProgress = async () => {
+      return new Promise((resolve: FunctionType) => audioAdapter?.getCurrentTime(resolve))
     }
 
-    const setAudioVolume = (volume?: number) => {
-      audioManager?.setVolume(volume)
+    const addProgressListener = () => {
+      if (!progressInterval.current) {
+        progressInterval.current = setInterval(async () => {
+          const progress = Math.floor((await getProgress()) as number)
+          store.CustomAudioPlayerStore.setCurrentTime(progress)
+        }, 500)
+      }
     }
+
+    const loadLocalAudio = useRef(async (sound) => {
+      let isLoaded = false
+      try {
+        isLoaded = await new Promise((resolve, reject) => {
+          audioAdapter = new RNSound(sound, RNSound.MAIN_BUNDLE, (error) => {
+            if (error) {
+              console.log(error)
+              Sentry.log(`'[loadLocalAudio RNSound]': ${error}`)
+              Logger.error('loadLocalAudio RNSound', error)
+              audioAdapter = null
+              resolve(false)
+            } else {
+              resolve(true)
+            }
+          })
+        })
+        if (isLoaded && audioAdapter) {
+          audioAdapter.setCategory('Playback')
+        } else {
+          audioAdapter = null
+        }
+      } catch (error) {
+        console.log(error)
+        Sentry.log(`'[loadLocalAudio catch]': ${error}`)
+        Logger.error('loadLocalAudio catch', error)
+      }
+      return isLoaded
+    }).current
+
+    const playAudio = useRef(async () => {
+      if (!audioAdapter) return
+      audioAdapter.play(resetAudio)
+      store.CustomAudioPlayerStore.setPlaying(true)
+      store.CustomAudioPlayerStore.setTotalDuration(Math.floor(getTotalDuration()))
+    }).current
+
+    const pauseAudio = useRef(async () => {
+      audioAdapter?.pause()
+    }).current
+
+    const setVolume = useRef((volume?: number) => {
+      audioAdapter?.setVolume(volume)
+    }).current
 
     useEffect(() => {
       animatedCircularRef.current?.animate((currentTime / totalDuration) * 100, 1, Easing.linear)
     }, [currentTime, totalDuration])
 
     useEffect(() => {
-      if (shouldPlayAudio) {
-        playAudio()
-        if (isMiniPlayer) {
-          addProgressListener()
-        } else {
-          removeProgressListener()
-        }
+      if (shouldPlayTutorialAudio) {
+        addProgressListener()
       } else {
         removeProgressListener()
         pauseAudio()
       }
-    }, [isMiniPlayer, shouldPlayAudio, totalDuration])
+    }, [shouldPlayTutorialAudio, totalDuration])
 
-    useEffect(() => {
-      if (audio) {
-        currentAudio = audio
-        loadAudio()
-      }
-    }, [audio])
+    useImperativeHandle(ref, () => ({
+      load: loadLocalAudio,
+      play: playAudio,
+      pause: pauseAudio,
+      stop: stopAudio,
+      resetAudio,
+      setAudioVolume: setVolume,
+    }))
 
-    useEffect(() => {
-      (async () => {
-        if (stop) {
-          await stopAudio()
-          store.CustomAudioPlayerStore.setStop(false)
-        }
-      })()
-    }, [stop])
-
-    useEffect(() => {
-      if (isMainPlayer && playOnLaunch) {
-        store.CustomAudioPlayerStore.setPlaying(true)
-      }
-
-      return () => {
-        removeProgressListener()
-        if (isMainPlayer) {
-          resetAudio()
-        }
-      }
-    }, [])
-
-    useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio, resetAudio, setAudioVolume }))
     return children ? (
       <>
         {children}
         <CircularProgress
           ref={animatedCircularRef}
-          style={childStyling}
+          style={childStyle}
           size={childProgressSize}
           width={3}
           value={0}

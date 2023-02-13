@@ -28,7 +28,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BannerImage: {
-    backgroundColor: colors.palette.greyBB,
     borderRadius: 8,
     resizeMode: "center",
     overflow: 'hidden',

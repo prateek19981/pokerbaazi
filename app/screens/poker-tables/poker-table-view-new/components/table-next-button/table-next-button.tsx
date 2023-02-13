@@ -9,36 +9,39 @@ import { useStores } from '@models'
 
 interface TableNextButtonProps {
   table: any
-  modals: any
-  gameState: any
 }
 
 export const TableNextButton = observer((props: TableNextButtonProps) => {
-  const { table, modals } = props
+  const { table } = props
   const store = useStores()
 
   const handlePress = () => {
+    const { setPauseGameplay, pauseGameplay, setPausedManually } = store.PokerTables?.activeTable || {}
+
     table.c.onPressNextButton()
+    setPauseGameplay(false)
     store.UserStore.setSkipTutorial(false)
+
+    /** if user has paused gameplay we are resuming it when user presses next button */
+    if (pauseGameplay) {
+      table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
+      setPausedManually(false)
+    }
   }
 
   const handleLongPress = () => {
     table.c.fireAnimationEvent('table-show-tooltip', {
-      title: 'Next',
+      title: 'Next  ',
       modalContainerStyle: {
         top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale),
       },
       customImageName: 'image_right_arrow_tooltip',
-      slideInDirection: 'right'
+      slideInDirection: 'right',
     })
   }
 
   const handlePressOut = () => {
     table.c.fireAnimationEvent('table-hide-tooltip')
-  }
-
-  if (!table.isTutorial) {
-    return null
   }
 
   return store.PokerTables?.activeTable?.showNextButton ? (

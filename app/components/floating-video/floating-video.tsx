@@ -1,17 +1,17 @@
-import React, { useRef, useEffect, memo, useCallback } from 'react'
-import { GestureEvent, PanGestureHandler, PanGestureHandlerEventPayload } from 'react-native-gesture-handler'
-import { Device } from '@baazi-games/rn-utils-device'
-
-import { AnimationType, CustomImage, CustomPressable, CustomVideo } from '@components'
-import { styles } from './floating-video.styles'
+import React, { useRef, memo, useCallback } from 'react'
 import { Animated, View } from 'react-native'
-import { images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
-import { useStores } from '@models'
+import { GestureEvent, PanGestureHandler, PanGestureHandlerEventPayload, State } from 'react-native-gesture-handler'
 import { observer } from 'mobx-react-lite'
-import { State } from 'react-native-gesture-handler/src/State'
 import { Audio } from 'expo-av'
 
+import { AnimationType, CustomImage, CustomPressable, CustomVideo } from '@components'
+import { Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
+
+import { styles } from './floating-video.styles'
+
 const MIN_TRANSLATE_X = 20
+
 const MIN_TRANSLATE_Y = 0
 
 const TopButtons = (props: {onClose: FunctionType, onFullScreen: FunctionType}) => {
@@ -68,7 +68,6 @@ const FloatingVideoComponent = observer(() => {
   }).current
 
   const hidePlayer = useRef(async () => {
-    await videoRef.current?.setIsMutedAsync(true)
     await videoRef.current?.stopAsync()
     store.AppStateStore.showFloatingVideoPlayer(false)
   }).current
@@ -98,32 +97,21 @@ const FloatingVideoComponent = observer(() => {
   }, [])
 
   if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl) {
-    Audio.setAudioModeAsync({
-      playsInSilentModeIOS: false,
-    })
     return null
-  } else {
-    Audio.setAudioModeAsync({
-      playsInSilentModeIOS: true,
-    })
+  }
+
+  const dimensions = {
+    width: floatingVideoPlayerDetails.videoWidth,
+    height: floatingVideoPlayerDetails.videoHeight
   }
 
   return (
     <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={handleGestureStateChange}>
-      <Animated.View style={[styles.GestureHandlerStyle, animatedStyle, {
-        width: floatingVideoPlayerDetails.videoWidth,
-        height: floatingVideoPlayerDetails.videoHeight
-      }]}>
-        <View style={[styles.VideoContainer, {
-          width: floatingVideoPlayerDetails.videoWidth,
-          height: floatingVideoPlayerDetails.videoHeight
-        }]}>
+      <Animated.View style={[styles.GestureHandlerStyle, animatedStyle, dimensions]}>
+        <View style={[styles.VideoContainer, dimensions]}>
         <CustomVideo
           ref={videoRef}
-          style={[styles.VideoStyle, {
-            width: floatingVideoPlayerDetails.videoWidth,
-            height: floatingVideoPlayerDetails.videoHeight
-          }]}
+          style={[styles.VideoStyle, dimensions]}
           source={{ uri: floatingVideoPlayerDetails.videoUrl }}
           isLooping={false}
           useNativeControls={true}

@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
   NumberOfPlayersContainer: {
     flexDirection: 'row',
     flexWrap: "wrap",
-    backgroundColor: colors.palette.white25,
+    backgroundColor: colors.palette.black25,
     borderRadius: 25,
     alignItems: 'center',
     justifyContent: 'center',
@@ -66,7 +66,7 @@ export const styles = StyleSheet.create({
     paddingRight: 30,
     paddingVertical: 5,
     alignSelf: 'center',
-    marginTop: 40
+    marginTop: 75 * Device.tableScale
   },
 
   NumberOfPlayersText: {
@@ -130,7 +130,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginRight: 8,
     // marginLeft to removed when extra padding in lottie is removed
-    marginLeft: -18
+    marginLeft: -18,
+  },
+
+  Switch: {
+    marginRight: 25
   },
 
   ArrowLottie: {

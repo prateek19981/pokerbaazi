@@ -10,7 +10,6 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-leaderboard-button.styles'
-import { SnackbarStatus } from '@constants'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -41,10 +40,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
 
     //  If leaderboard api fails, do not navigate when user clicks leaderboard button
-    if (!leaderboardData.success) {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.leaderboardNotAvailable' })
-      return
-    }
+    // if (!leaderboardData.success) {
+    //   return
+    // }
 
     if (leaderboardData?.leaderboardId) {
       const { promotionType, selectedPromotionIndex, leaderboardId, groupId } = leaderboardData
@@ -70,7 +68,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   }, [table])
 
-  if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial) {
+  if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isTableAllInFold || table.isPracticeTable) {
     return null
   } else {
     return (

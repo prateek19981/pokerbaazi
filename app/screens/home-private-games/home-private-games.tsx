@@ -115,7 +115,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const navigateToTableNavigator = (item?) => {
     navigation.navigate('PokerTableMain', {
-      openTableIds: [{
+      openTableIds: [item && {
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
@@ -124,7 +124,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         lobbyId: item.lobbyId,
         serverUrl: item.serverUrl,
         gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
+        numberOfSeats: item.numberOfSeats
       }],
       disableAnimation: true
     })

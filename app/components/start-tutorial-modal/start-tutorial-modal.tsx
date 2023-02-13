@@ -1,19 +1,19 @@
 import React, { useCallback, useRef } from 'react'
-import { Text, View, Alert } from 'react-native'
+import { Alert, View } from 'react-native'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   CustomAnimatedButtonWithLottie,
-  CustomFastImage,
+  CustomImage,
   CustomImageBackground,
+  CustomLottieView,
+  CustomText,
   CustomTouchableOpacity,
   SwipeModal,
-  StatusBar,
   Switch,
-  CustomLottieView,
 } from '@components'
-import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -21,13 +21,14 @@ import { LOBBY_ID } from '@constants'
 
 import { styles } from './start-tutorial-modal.styles'
 import arrowLottie from './assets/arrowRight.json'
+import { AppLanguage } from '../../models/app-state'
 
 export const StartTutorialModal = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const buttonAnimationRef = useRef(null)
 
-  const { isStartTutorialVisible, setStartTutorialVisible, tutorialInHindi, setTutorialInHindi } = store.AppStateStore
+  const { isStartTutorialVisible, setStartTutorialVisible, appLanguage } = store.AppStateStore
 
   useFocusEffect(
     useCallback(() => {
@@ -43,15 +44,17 @@ export const StartTutorialModal = observer(() => {
   }).current
 
   const startTutorial = useRef((userClicked?: boolean) => {
-    const { tutorialScreenNo, isStartTutorialVisible, setTutorialClosed } = store.AppStateStore
+    const { isStartTutorialVisible, setTutorialClosed, isTutorialClosed, appLanguage } = store.AppStateStore
+    const { tutorialScreenNo } = store.UserStore
+
+    if (isTutorialClosed || !store.AppStaticConfigStore?.tutorialEnableConfig?.enableTutorial) {
+      return
+    }
+
     if (store.PokerTables.openTables.length) {
-      Alert.alert(
-        translate(`tutorial.alreadyJoined`),
-        translate(`tutorial.alreadyActiveTable`),
-        [
-          { text: translate(`commonMessages.continue`), onPress: () => { } }
-        ]
-      )
+      Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+        { text: translate(`commonMessages.continue`), onPress: () => {} },
+      ])
       return
     }
 
@@ -60,9 +63,10 @@ export const StartTutorialModal = observer(() => {
       return
     }
 
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED_IT, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_STARTED, store.AuthStore, {
       source: userClicked ? 'manual' : 'auto',
-      screenNumber: tutorialScreenNo,
+      screen_number: tutorialScreenNo,
+      language: appLanguage
     })
 
     navigation.navigate('PokerTableMain', {
@@ -83,14 +87,30 @@ export const StartTutorialModal = observer(() => {
       ],
       disableAnimation: true,
     })
-    navigation.dispatch(StackActions.popToTop())
-    setTutorialClosed(true)
+    if (store.NavigationState.currentRouteName !== 'Home') {
+      navigation.dispatch(StackActions.popToTop())
+    }
     buttonAnimationRef.current?.resetAnimation()
+    setTutorialClosed(true)
   }).current
 
-  const onToggleSwitchHandler = useCallback(() => {
-    setTutorialInHindi(!tutorialInHindi)
-  }, [])
+  const onToggleSwitchHandler = useRef(() => {
+    const eventParams = {
+      currentLanguage: store.AppStateStore?.appLanguage,
+      newLanguage: ''
+    }
+    store?.AppStateStore?.toggleAppLanguage()
+    eventParams.newLanguage = store.AppStateStore?.appLanguage
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED, store.AuthStore, eventParams)
+  }).current
+
+  const onClosePress = useRef(() => {
+    const { appLanguage } = store.AppStateStore
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_CLOSED, store.AuthStore, {
+      language: appLanguage
+    })
+    hide()
+  }).current
 
   if (!isStartTutorialVisible) {
     return null
@@ -98,8 +118,6 @@ export const StartTutorialModal = observer(() => {
 
   return (
     <>
-      <StatusBar hidden />
-
       <SwipeModal
         tag={'StartTutorialModal'}
         isVisible={true}
@@ -115,25 +133,25 @@ export const StartTutorialModal = observer(() => {
         slideDirection={'bottom'}
       >
         <View style={styles.ModalBackground}>
-          <CustomImageBackground source={images['image_background_tutorial_0']} style={styles.ImageBackground}>
-            <CustomFastImage source={images['image_desk_tutorial_0']} style={styles.TableBackground} resizeMode="contain" />
-            <CustomTouchableOpacity onPress={hide} style={styles.CloseImageContainer}>
-              <CustomFastImage source={images['image_close']} style={styles.CloseImage} />
+          <CustomImageBackground source={images['image_background_tutorial_1']} style={styles.ImageBackground}>
+            <CustomImage source={images['image_desk_tutorial_1']} style={styles.TableBackground} resizeMode="contain" />
+            <CustomTouchableOpacity onPress={onClosePress} style={styles.CloseImageContainer}>
+              <CustomImage source={images['image_close']} style={styles.CloseImage} />
             </CustomTouchableOpacity>
             <View style={styles.ImagesContainer}>
-              <CustomFastImage source={images['image_narrator_bit_emoji']} style={styles.NarratorImage} resizeMode={'contain'} />
-              <CustomFastImage source={images['image_learn_poker']} style={styles.LearnPokerImage} resizeMode={'contain'} />
+              <CustomImage source={images['image_narrator_bit_emoji']} style={styles.NarratorImage} resizeMode={'contain'} />
+              <CustomImage source={images['image_learn_poker']} style={styles.LearnPokerImage} resizeMode={'contain'} />
               <View style={styles.NumberOfPlayersContainer}>
-                <CustomFastImage source={images['image_light_bulb']} style={styles.LightBulbImage} resizeMode={'contain'} />
+                <CustomImage source={images['image_light_bulb']} style={styles.LightBulbImage} resizeMode={'contain'} />
                 <View>
-                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.newPlayers')}</Text>
-                  <Text style={styles.NumberOfPlayersText}>{translate('tutorial.helpful')}</Text>
+                  <CustomText style={styles.NumberOfPlayersText}>{translate('tutorial.newPlayers')}</CustomText>
+                  <CustomText style={styles.NumberOfPlayersText}>{translate('tutorial.helpful')}</CustomText>
                 </View>
               </View>
               <View style={styles.LearnInHindi}>
                 <CustomLottieView style={styles.ArrowLottie} source={arrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-                <Text style={styles.HindiText}>{translate('tutorial.learnInHindi')}</Text>
-                <Switch value={tutorialInHindi} onValueChange={onToggleSwitchHandler} />
+                <CustomText style={styles.HindiText}>{translate('tutorial.learnInHindi')}</CustomText>
+                <Switch value={appLanguage === AppLanguage.HINDI} onValueChange={onToggleSwitchHandler} style={styles.Switch} />
               </View>
               <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie

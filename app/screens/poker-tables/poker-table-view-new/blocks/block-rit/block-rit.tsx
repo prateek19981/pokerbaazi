@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle } from 'react'
-import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, ViewStyle } from 'react-native'
 import { images, Device } from '@utils'
 import { styles } from './block-rit.styles'
@@ -18,15 +18,16 @@ export interface BlockRitProps {
   visible?: boolean
   duration: DURATION_TYPE
   style?: StyleProp<ViewStyle>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((props, ref) => {
-  const { visible = false, duration: DURATION } = props
+  const { visible = false, blocksNotInitialized, duration: DURATION } = props
 
   const visibility = useSharedValue(visible ? 1 : 0, true)
 
   const containerStyle = useAnimatedStyle(() => {
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
       transform: [
         { scale: visibility.value },
@@ -40,8 +41,8 @@ export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((prop
 
   useImperativeHandle(ref, () => ({
     show: async (animate = true) => {
-
       await animateTiming(visibility, 1, animate && { duration: DURATION.RIT_SHOW })
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RIT_HIDE, delay: DURATION.RIT_SHOW_DURATION })
     },
 
     hide: async (animate = true) => {

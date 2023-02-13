@@ -11,6 +11,9 @@ import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
+import { AppLanguage } from '../../models/app-state'
+
+const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -141,6 +144,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
+      store.UserStore.getKycRemainingSteps()
       store.UserNotificationsStore.getNotificationsStatus()
       params.push('personal_info')
     }
@@ -149,7 +153,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppStaticConfigStore.fetchAppStaticConfig("")
+    await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
@@ -159,12 +163,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   const handleDeviceLanguage = () => {
-    const { setTutorialInHindi } = store.AppStateStore
+    const { appLanguage, toggleAppLanguage } = store.AppStateStore
     const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
-    if (deviceLanguage === 'hi_US' || deviceLanguage === 'hi-US') {
-      setTutorialInHindi(true)
-    } else {
-      setTutorialInHindi(false)
+    if (HINDI_LANGUAGE.includes(deviceLanguage) && appLanguage !== AppLanguage.HINDI) {
+      toggleAppLanguage()
     }
   }
 
@@ -207,7 +209,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       try {
         store.AppStateStore.updateAppSessionCount()
         store.AppBannersStore.fetchAppBanners()
-        store.AppStaticConfigStore.fetchAppStaticConfig("")
+        store.AppStaticConfigStore.fetchAppStaticConfig()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
@@ -240,10 +242,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         if (iosNotification) {
           deeplinkNavigate(navigation, iosNotification, store)
           Storage.remove('IOS_NOTIFICATION', false)
-        }
-
-        if (store.AppStateStore.showHowToPlayPokerModal) {
-          navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
         }
 
         const deviceTokenData = await getFirebaseNotificationToken()

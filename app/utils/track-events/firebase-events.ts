@@ -57,7 +57,7 @@ export const trackEventFirebaseRegistration = async (userId, username, signUpCod
     if (userId) {
       await analytics().setUserId(parseString(userId))
     }
-    await analytics().logSignUp({ method: parseString(method), ...eventData })
+    await analytics().logSignUp({ method: parseString(method) })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }

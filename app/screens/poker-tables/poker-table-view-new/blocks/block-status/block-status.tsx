@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-status.styles'
 import { animateTiming } from '../common/common'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
@@ -20,10 +20,11 @@ export interface BlocStatusProps {
   duration: DURATION_TYPE
   point: AnimatedPoint
   seatIndex?: number
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef((props, ref) => {
-  const { point, duration: DURATION } = props
+  const { point, blocksNotInitialized, duration: DURATION } = props
 
   const imageRef = useRef(null)
   const visibility = useSharedValue(0, true)
@@ -42,7 +43,8 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
     const opacity = visibility.value * rotateTranslate.value
     const translateX = coords.translateX * rotateTranslate.value
     const translateY = coords.translateY * rotateTranslate.value
-    return Device.isIOS ? {
+
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX },
@@ -95,10 +97,11 @@ export interface BlocStatusesProps {
   points: PlayerPoints
   duration: DURATION_TYPE
   ref?: Ref<BlocStatusesRef>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockStatuses: React.FunctionComponent<BlocStatusesProps> = forwardRef((props, ref) => {
-  const { points, duration } = props
+  const { points, duration, blocksNotInitialized } = props
 
   const statusesRefs = useRef<BlocStatusRef[]>([])
 
@@ -115,6 +118,7 @@ export const BlockStatuses: React.FunctionComponent<BlocStatusesProps> = forward
           point={point}
           seatIndex={seatIndex}
           duration={duration}
+          blocksNotInitialized={blocksNotInitialized}
           ref={(ref) => { statusesRefs.current[seatIndex] = ref }}
         />
       )}

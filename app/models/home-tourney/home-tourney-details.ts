@@ -172,7 +172,7 @@ export const HomeTourneyDetailsModel = types
             if (!maxPlayers) {
               Logger.warn(translate('tourney.canNotOpenEmptyTable'))
             } else if (maxPlayers <= 8) {
-              return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers }
+              return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
             } else {
               Logger.warn(translate('tourney.doesNotSupportNinePlayer'))
             }

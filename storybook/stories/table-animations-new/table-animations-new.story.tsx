@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
-
+import { useSharedValue } from 'react-native-reanimated'
 import { CustomImage, CustomImageBackground, CustomButton } from '@components'
 import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-points'
 import { assets } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.assets'
@@ -22,7 +22,6 @@ import {
   BlockBankChips, BlockBankChipsRef,
   BlockUserChips, BlockUserChipsRef,
   BlockChatsBubble, BlockChatsBubbleRef,
-  BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra, BlockTimeExtraRef,
   BlockStatuses, BlocStatusesRef,
@@ -31,49 +30,11 @@ import {
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
-const NUMBER_OF_SEATS = 8
-const NUMBER_OF_CARDS = 6
-const PERIMETER_POINTS_COUNT = 100
-
-const TABLE_DESK_TYPE = 'classic'
-const IS_PLO6 = false
-
-const SEAT_IDS = Array(NUMBER_OF_SEATS)
-  .fill(0)
-  .reduce((prev) => {
-    const randomUnique = (prev, min, max) => {
-      const number = random(min, max)
-      if (prev.includes(number)) {
-        return randomUnique(prev, min, max)
-      }
-      return number
-    }
-    const number = randomUnique(prev, 0, NUMBER_OF_SEATS - 1)
-    prev.push(number)
-    return prev
-  }, [])
-
-const USER_INFO = {
-  avatarId: 1,
-  cards: ['CB', 'CB'],
-  level: 'SOLDIER',
-  seatId: 1,
-  stake: 28.46,
-  state: 'waitingForBlinds',
-  userId: 1631253,
-  username: 'user871',
-}
-
-const DISABLED_SEAT = []
-
-const USERS = SEAT_IDS.map((seatId) => Object.assign({}, USER_INFO, { stake: seatId, seatId })).filter(user => !DISABLED_SEAT.includes(user.seatId))
-
 interface GameBlocks {
   dealCards: React.MutableRefObject<BlockDealCardsRef>,
   bankChips: React.MutableRefObject<BlockBankChipsRef>,
   userChips: React.MutableRefObject<BlockUserChipsRef>,
   openCards: React.MutableRefObject<BlockOpenCardsRef>,
-  playerHandStrength: React.MutableRefObject<BlockPlayerHandStrengthRef>,
   dealer: React.MutableRefObject<BlockDealersRef>,
   winner: React.MutableRefObject<BlockWinnersRef>,
   timing: React.MutableRefObject<BlockTimingsRef>,
@@ -86,7 +47,52 @@ interface GameBlocks {
   status: React.MutableRefObject<BlocStatusesRef>,
 }
 
-export const NewTableAnimationStory = () => {
+export const NewTableAnimationStory = (props) => {
+
+  const blocksNotInitialized = useSharedValue(false, true)
+
+  const { numberOfCards, numberOfSeats } = props.route.params || { numberOfCards: 2, numberOfSeats: 8 }
+
+  const { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS, SEAT_IDS } = useMemo(() => {
+
+    const NUMBER_OF_SEATS = numberOfSeats
+    const NUMBER_OF_CARDS = numberOfCards
+    const PERIMETER_POINTS_COUNT = 100
+
+    const TABLE_DESK_TYPE = 'classic'
+
+    const SEAT_IDS = Array(NUMBER_OF_SEATS)
+      .fill(0)
+      .reduce((prev) => {
+        const randomUnique = (prev, min, max) => {
+          const number = random(min, max)
+          if (prev.includes(number)) {
+            return randomUnique(prev, min, max)
+          }
+          return number
+        }
+        const number = randomUnique(prev, 0, NUMBER_OF_SEATS - 1)
+        prev.push(number)
+        return prev
+      }, [])
+
+    const USER_INFO = {
+      avatarId: 1,
+      cards: ['CB', 'CB'],
+      level: 'SOLDIER',
+      seatId: 1,
+      stake: 28.46,
+      state: 'waitingForBlinds',
+      userId: 1631253,
+      username: 'user871',
+    }
+
+    const DISABLED_SEAT = []
+
+    const USERS = SEAT_IDS.map((seatId) => Object.assign({}, USER_INFO, { stake: seatId, seatId })).filter(user => !DISABLED_SEAT.includes(user.seatId))
+
+    return { NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT, TABLE_DESK_TYPE, USERS, SEAT_IDS }
+  }, [numberOfCards, numberOfSeats])
 
   const points = useGamePoints('demo-table', NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT)
 
@@ -100,7 +106,6 @@ export const NewTableAnimationStory = () => {
     bankChips: useRef(null),
     userChips: useRef(null),
     openCards: useRef(null),
-    playerHandStrength: useRef(null),
     dealer: useRef(null),
     winner: useRef(null),
     timing: useRef(null),
@@ -238,7 +243,7 @@ export const NewTableAnimationStory = () => {
       const length = 3
       const ritLength = 3
       blocks.bankChips.current.updatePotsAmounts(animation, {
-        pots: new Array(length).fill(0).map((_, i) => (i + multiplier) * 1),
+        pots: new Array(length).fill(0).map((_, i) => (i + multiplier)),
         potsRit: new Array(ritLength).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
       }, (value) => `${value}`)
     }
@@ -932,7 +937,7 @@ export const NewTableAnimationStory = () => {
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (point, seatIndex) => {
-        await blocks.dealCards.current.showPercentage(true, seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random() * 1))
+        await blocks.dealCards.current.showPercentage(true, seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random()))
       })
     }
     const hide = () => {
@@ -1031,7 +1036,7 @@ export const NewTableAnimationStory = () => {
       blocks.players.current.getByIndex(0).getSeat().setType(true, RANDOM)
     }
 
-    const hide = (animation) => {
+    const hide = () => {
       blocks.players.current.getAll().forEach(async (player) => {
         await player.getSeat().setVisibility(false, false)
         await Promise.all([
@@ -1043,7 +1048,7 @@ export const NewTableAnimationStory = () => {
       })
     }
 
-    const show = (animation) => {
+    const show = () => {
       blocks.players.current.getAll().forEach(async (player) => {
         await player.getSeat().setVisibility(true, false)
         await player.setVisibility(true, true)
@@ -1051,10 +1056,10 @@ export const NewTableAnimationStory = () => {
     }
 
     const playerRandom = () => {
-      blocks.players.current.getAll().forEach((player) => {
-        player.setAvatar(1)
+      blocks.players.current.getAll().forEach((player, index) => {
+        player.setAvatar(index + 1)
         player.getBountyChip().show(true, random(10, 1000))
-        player.setUsername(`User-${Math.round(Math.random() * 25)}`)
+        player.setUsername(`User-${index}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
     }
@@ -1066,13 +1071,13 @@ export const NewTableAnimationStory = () => {
       })
     }
 
-    const bump = (animation) => {
+    const bump = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.bump(true)
       })
     }
 
-    const flip = (animation) => {
+    const flip = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.flip(true)
       })
@@ -1180,7 +1185,7 @@ export const NewTableAnimationStory = () => {
         console.log('winners show', err)
       }
     }
-    const hide = async (animation) => {
+    const hide = async () => {
       try {
         await Promise.all(
           winners.map(index => {
@@ -1318,40 +1323,6 @@ export const NewTableAnimationStory = () => {
 
     return (
       <UseCase text="Rit animation">
-        <View style={styles.Column}>
-          <CustomButton
-            type={'solid'}
-            title="Show"
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            onPress={() => show()}
-            containerStyle={styles.ButtonContainer}
-          />
-          <CustomButton
-            type={'solid'}
-            title="Hide"
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            onPress={() => hide()}
-            containerStyle={styles.ButtonContainer}
-          />
-        </View>
-      </UseCase>
-    )
-  }
-
-  const PlayerHandStrengthUseCase = () => {
-
-    const show = () => {
-      blocks.playerHandStrength.current.show(true, '10')
-    }
-
-    const hide = () => {
-      blocks.playerHandStrength.current.hide(true)
-    }
-
-    return (
-      <UseCase text="Player Hand Strength animation">
         <View style={styles.Column}>
           <CustomButton
             type={'solid'}
@@ -1571,21 +1542,20 @@ export const NewTableAnimationStory = () => {
     return (
       <CustomImageBackground source={backgroundSource} style={styles.Table} >
         <CustomImage style={styles.TableBackground} source={imageSource} fadeDuration={0} />
-        <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} />
-        <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} />
-        <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
-        <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} />
-        <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} />
-        <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />
-        <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} />
-        <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />
-        <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} />
-        <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} />
-        <BlockPlayerHandStrength ref={blocks.playerHandStrength} duration={DURATION_BLOCKS} />
-        <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} />
-        <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
-        <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
-        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} />
+        <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>
+        <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>
+        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
          {tests.renderButtons()}
       </CustomImageBackground>
     )
@@ -1597,11 +1567,11 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <StatusesUseCase/>
             <WinnerUseCase/>
             <StatusUseCase/>
             <DealCardsUseCase/>
             <ChatsBubbleUseCase/>
-            <StatusesUseCase/>
             <BankUseCase/>
             <ChipsUseCase/>
             <BankUseCase/>
@@ -1611,7 +1581,6 @@ export const NewTableAnimationStory = () => {
             <PlayerUseCase/>
             <ResetUseCase/>
             <CardsHandStrengthUseCase/>
-            <PlayerHandStrengthUseCase/>
             <RitUseCase/>
             <SeatsSpinUseCase/>
             <EmojiUseCase/>

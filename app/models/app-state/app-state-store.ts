@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -19,9 +19,6 @@ export const AppStateModel = types
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
-    isBottom: types.optional(types.boolean, false),
-    tableAnimations: types.optional(types.boolean, true),
-    tutorialInHindi: types.optional(types.boolean, false),
     muteTutorialAudio: types.optional(types.boolean, false),
     isProPlayer: types.optional(types.boolean, false),
   })
@@ -126,20 +123,12 @@ export const AppStateModel = types
     toggleAppLanguage: () => {
       const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
       self.appLanguage = (newAppLanguage)
-      trackCustomEventFirebase(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
+      trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
         {
           appLanguage: newAppLanguage,
           screenName: self.rootStore?.NavigationState.currentRouteName
         }
       )
-    },
-
-    toggleTabType: () => {
-      self.isBottom = !self.isBottom
-    },
-
-    toggleTableAnimations: () => {
-      self.tableAnimations = !self.tableAnimations
     },
 
     toggleAppDrawer: () => {
@@ -170,10 +159,6 @@ export const AppStateModel = types
 
     setStartTutorialVisible: (status: boolean) => {
       self.isStartTutorialVisible = status
-    },
-
-    setTutorialInHindi: (status: boolean) => {
-      self.tutorialInHindi = status
     },
 
     setMuteTutorialAudio: (status: boolean) => {

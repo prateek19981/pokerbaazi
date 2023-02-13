@@ -2,7 +2,10 @@ package com.baazigames.pokerbaazi;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.os.Bundle;
+import android.os.Parcelable;
 import android.util.Log;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
@@ -13,14 +16,12 @@ import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPack
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification;
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage;
 import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
-import com.baazigames.pokerbaazi.nativemodules.sign3.Sign3Package;
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
 import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage;
 import com.baazigames.pokerbaazi.newarchitecture.MainApplicationReactNativeHost;
 import com.clevertap.android.sdk.ActivityLifecycleCallback;
 import com.clevertap.android.sdk.CleverTapAPI;
 import com.clevertap.android.sdk.pushnotification.CTPushNotificationListener;
-import com.clevertap.android.sdk.pushnotification.PushConstants;
 import com.facebook.react.PackageList;
 import com.facebook.react.ReactApplication;
 import com.facebook.react.ReactInstanceManager;
@@ -31,6 +32,9 @@ import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.config.ReactFeatureFlags;
 import com.facebook.react.modules.i18nmanager.I18nUtil;
 import com.facebook.soloader.SoLoader;
+import com.livefront.bridge.Bridge;
+import com.livefront.bridge.SavedStateHandler;
+import com.livefront.bridge.ViewSavedStateHandler;
 import com.microsoft.codepush.react.CodePush;
 
 import org.json.JSONObject;
@@ -40,12 +44,12 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import javax.annotation.Nullable;
 
 import expo.modules.ApplicationLifecycleDispatcher;
 import expo.modules.ReactNativeHostWrapper;
+import icepick.Icepick;
 import io.branch.rnbranch.RNBranchModule;
 
 public class MainApplication extends MultiDexApplication implements ReactApplication, CTPushNotificationListener {
@@ -62,13 +66,12 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
       @Override
       protected List<ReactPackage> getPackages() {
         List<ReactPackage> packages = new PackageList(this).getPackages();
-        // Packages that cannot be autolinked yet can be added manually here, for example:
+        // Packages that cannot be auto-linked yet can be added manually here, for example:
 
         packages.add(new BuildConfigPackage());
         packages.add(new UtilsPackage());
         packages.add(new CTNotificationPackage());
         packages.add(new ShieldPackage());
-        packages.add(new Sign3Package());
         packages.add(new TruecallerAuthPackage());
         packages.add(new HaptikChatBotPackage());
         packages.add(new AppUtilPackage());
@@ -131,6 +134,39 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     }
   }
 
+  public void initialiseBridge(){
+    Bridge.initialize(
+      getApplicationContext(),
+      new SavedStateHandler() {
+        @Override
+        public void saveInstanceState(@NonNull Object target, @NonNull Bundle state) {
+          Icepick.saveInstanceState(target, state);
+        }
+
+        @Override
+        public void restoreInstanceState(@NonNull Object target, @Nullable Bundle state) {
+          Icepick.restoreInstanceState(target, state);
+        }
+      },
+
+      new ViewSavedStateHandler() {
+        @NonNull
+        @Override
+        public <T extends View> Parcelable saveInstanceState(
+          @NonNull T target,
+          @Nullable Parcelable parentState) {
+          return Icepick.saveInstanceState(target, parentState);
+        }
+
+        @Nullable
+        @Override
+        public <T extends View> Parcelable restoreInstanceState(
+          @NonNull T target,
+          @Nullable Parcelable state) {
+          return Icepick.restoreInstanceState(target, state);
+        }
+      });
+  }
   @Override
   public void onCreate() {
     ActivityLifecycleCallback.register(this);
@@ -139,16 +175,20 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     ReactFeatureFlags.useTurboModules = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
-    CleverTapAPI.enableXiaomiPushOn(PushConstants.ALL_DEVICES);
-    CleverTapAPI.getDefaultInstance(this).suspendInAppNotifications();
-    CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
-    RNBranchModule.setRequestMetadata("$clevertap_attribution_id", CleverTapAPI.getDefaultInstance(this).getCleverTapID());
+
+    CleverTapAPI clevertapInstance = CleverTapAPI.getDefaultInstance(this);
+    if(clevertapInstance != null){
+      clevertapInstance.suspendInAppNotifications();
+      clevertapInstance.setCTPushNotificationListener(this);
+      RNBranchModule.setRequestMetadata("$clevertap_attribution_id", clevertapInstance.getCleverTapID());
+    }
+
     RNBranchModule.getAutoInstance(this);
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();
     sharedI18nUtilInstance.forceRTL(this, false);
     sharedI18nUtilInstance.allowRTL(this, false);
     ApplicationLifecycleDispatcher.onApplicationCreate(this);
-
+    initialiseBridge();
   }
 
   @Override

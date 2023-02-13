@@ -9,12 +9,10 @@ import { useStores } from '@models'
 
 interface TableNextButtonProps {
   table: any
-  modals: any
-  gameState: any
 }
 
 export const TableNextButton = observer((props: TableNextButtonProps) => {
-  const { table, modals } = props
+  const { table } = props
   const store = useStores()
 
   const handlePress = () => {
@@ -24,7 +22,7 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
 
   const handleLongPress = () => {
     table.c.fireAnimationEvent('table-show-tooltip', {
-      title: 'Next',
+      title: 'Next  ',
       modalContainerStyle: {
         top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale),
       },
@@ -35,10 +33,6 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
 
   const handlePressOut = () => {
     table.c.fireAnimationEvent('table-hide-tooltip')
-  }
-
-  if (!table.isTutorial) {
-    return null
   }
 
   return store.PokerTables?.activeTable?.showNextButton ? (

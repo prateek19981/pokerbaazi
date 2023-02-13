@@ -1,7 +1,7 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent } from '@utils'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
@@ -196,8 +196,8 @@ const rootAppStateActions = (self) => {
               self.sfsMainLobbyConnector.removeAllListeners()
               self.sfsMainLobbyConnector.removeAllSfsListeners()
               Object.values(self.zoomLobbyConnector).forEach((address:string) => {
-                self.zoomLobbyConnector[address].removeAllListeners()
-                self.zoomLobbyConnector[address].removeAllSfsListeners()
+                self.zoomLobbyConnector[address]?.removeAllListeners()
+                self.zoomLobbyConnector[address]?.removeAllSfsListeners()
                 self.setZoomLobbyConnector(null, address)
                 delete self.zoomLobbyConnector[address]
                 delete self.isZoomLobbyConnected[address]
@@ -233,13 +233,19 @@ const rootAppStateActions = (self) => {
             /** Exiting the tutorial if user has already joined rooms for new game server  */
             const tableToExit = self.PokerTables.activeTable
             if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
-              self.rootStore.AppStateStore.setTutorialClosed(false)
-              self.rootStore.AppStateStore.setStartTutorialVisible(false)
-              tableToExit?.setTableExiting?.(true)
-              self.PokerTables?.exitTable?.(tableToExit, true)
+              tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true })
               Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-                { text: translate(`commonMessages.continue`), onPress: () => { } },
+                {
+                  text: translate(`commonMessages.continue`),
+                  onPress: () => {
+                    RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+                  },
+                },
               ])
+            }
+
+            if (self.NavigationState.currentRouteName === 'HomeNavigationModal') {
+              RootNavigation.goBack()
             }
 
             self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
@@ -336,21 +342,6 @@ const rootNavStateActions = (self) => {
 
     logout: flow(function* () {
       yield self.AuthStore.logout()
-    }),
-
-    validateNavState: flow(function* () {
-      if (self.NavigationState.state) {
-        let stack
-        if (Device.isDebug) {
-          stack = self.NavigationState.state.routes.find((route) => route.name === 'MainStack')
-        } else {
-          stack = self.NavigationState.state
-        }
-        const guestStack = stack?.state?.routeNames?.find((routeName) => routeName === 'GuestStack')
-        if ((self.AuthStore.isLoggedIn && guestStack) || (!self.AuthStore.isLoggedIn && !guestStack)) {
-          self.NavigationState = { state: null }
-        }
-      }
     }),
   }
 }

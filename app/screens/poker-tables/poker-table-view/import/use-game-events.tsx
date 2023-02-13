@@ -87,8 +87,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         backgroundType = 'tourneyBackgroundAof'
         deskType = 'tourneyDeskAof'
       } else if (table.isTutorial) {
-        backgroundType = 'tutorialBackground0'
-        deskType = 'tutorialDesk0'
+        backgroundType = 'tutorialBackground1'
+        deskType = 'tutorialDesk1'
       }
       if (!isFinalGame && !tableThemeId) {
         // Updating Desk image
@@ -265,7 +265,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.moveChips.current?.reset()
         blocks.player.current?.clean(false, false, true)
         blocks.dealCards.current?.resetPercentage()
-        blocks.handStrength.current?.hide()
         blocks.rit.current?.hide()
         blocks.winner.current?.reset()
         blocks.timing.current?.hide()
@@ -524,8 +523,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
       } else if (event === 'table-player-hand-strength-show') {
         blocks.handStrength.current?.show(params.handStrength)
-      } else if (event === 'table-player-hand-strength-hide') {
-        blocks.handStrength.current?.hide()
       } else if (event === 'table-rit-show') {
         blocks.rit.current?.show()
       } else if (event === 'table-rit-hide') {
@@ -589,9 +586,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-hand-strength-meter-show') {
         if (store.PokerTables.isShowHandStrengthSelected) {
           modals.handStrengthMeter.current?.show(params.handStrength)
+          blocks.handStrength.current?.show(params.handStrength)
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter.current?.hide()
+        blocks.handStrength.current?.hide()
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //
@@ -601,6 +600,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           modals.raiseAction.current?.hide()
         }
         if (modals.raiseAction.current && !modals.raiseAction.current.isRaiseActionVisible()) {
+          // TODO: - Remove this, when server sends 'game.auto_post_bb' event for hiding Post Blind button
+          modals.postBlinds.current?.hide()
           modals.playerAction.current?.show(params)
           modals.raiseAction.current?.setData(params)
         }
@@ -627,6 +628,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-advance-action-show') {
         const stake = gameState.userSeats.find(user => user.seatId === gameState.userSeatId)?.stake || 0
         if (!gameState.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
+          // TODO: - Remove this, when server sends 'game.auto_post_bb' event for hiding Post Blind button
+          modals.postBlinds.current?.hide()
           modals.advanceAction.current?.show(params)
         }
       } else if (event === 'table-player-advance-action-hide') {
@@ -676,6 +679,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-add-on-modal-hide') {
         modals.addOn.current?.hide()
       } else if (event === 'table-rejoin-show') {
+        // TODO: - Remove this, when server sends 'game.auto_post_bb' event for hiding Post Blind button
+        modals.postBlinds.current?.hide()
         modals.reJoin.current?.show(params.isAutoSitout)
       } else if (event === 'table-rejoin-hide') {
         modals.reJoin.current?.hide()
@@ -818,7 +823,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
       else if (event === 'table-show-hand-rank') {
-        modals.handStrengthMeter?.current?.handleShowHandRankModal(params)
+        modals.handStrengthMeter.current?.handleShowHandRankModal(params)
       }
       else if (event === 'table-show-review-hand-ranking') {
         modals.reviewHandRanking?.current?.show()
@@ -830,20 +835,24 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         store.PokerTables?.activeTable?.setRaisedAmount?.(params)
       }
       else if (event === 'table-show-hand-strength-meter') {
-        modals.handStrengthMeter?.current?.show()
+        modals.handStrengthMeter.current?.show()
       }
       else if (event === 'table-show-your-seat-image') {
         blocks.details.current?.toggleYourSeatImage(params)
         blocks.details.current?.rotate()
       }
       else if (event === 'table-close-tutorial') {
-        modals.closeTutorial?.current?.closeTutorial({ openModal: true })
+        modals.closeTutorial?.current?.closeTutorial(params?.tutorialClosedManually)
       }
       else if (event === 'table-mute-unmute-audio') {
         modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
       }
       else if (event === 'table-tutorial-toggle-next-button') {
-        store.PokerTables?.activeTable?.setShowNextButton?.(!store.PokerTables?.activeTable?.showNextButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowNextButton?.(true)
+        } else {
+          store.PokerTables?.activeTable?.setShowNextButton?.(false)
+        }
       }
       else if (event === 'table-show-tooltip') {
         modals.tooltip?.current?.show(params)
@@ -876,10 +885,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.tutorialSecondHand?.current?.hide()
       }
       else if (event === 'table-animate-dealer') {
-        blocks.dealer?.current?.getByIndex()?.scaleUp()
+        // blocks.dealer?.current?.getByIndex()?.scaleUp()
       }
       else if (event === 'table-toggle-pause-gameplay') {
-        store.PokerTables?.activeTable?.setShowPauseButton?.(!store.PokerTables?.activeTable?.showPauseButton)
+        if (params.show) {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+        }
+        else {
+          store.PokerTables?.activeTable?.setShowPauseButton?.(false)
+        }
       }
       else if (event === 'table-tutorial-toggle-audio') {
         modals.narratorText?.current?.toggleAudio(params)

@@ -66,6 +66,22 @@ const modalContentKeys = {
   'WTSD': {
     header: 'accountApi.wentToShowdownHeader',
     description: 'accountApi.wentToShowdownMessage'
+  },
+  'ALL-IN': {
+    header: 'accountApi.allInStatsHeader',
+    description: 'accountApi.allInStatsMessage'
+  },
+  'ATS': {
+    header: 'accountApi.atsStatsHeader',
+    description: 'accountApi.atsStatsMessage'
+  },
+  'FOLD': {
+    header: 'accountApi.foldStatsHeader',
+    description: 'accountApi.foldStatsMessage'
+  },
+  'FTA': {
+    header: 'accountApi.ftaStatsHeader',
+    description: 'accountApi.ftaStatsMessage'
   }
 }
 

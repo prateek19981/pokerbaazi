@@ -28,9 +28,16 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const onPress = useRef((item) => {
-    navigation.goBack()
+    navigation.goBack(null)
     deeplinkNavigate(navigation, item, store, 'HomeNavigationModal')
   }).current
+
+  const goBackHandler = () => {
+    navigation.goBack(null)
+  }
+  const goBackHandlerCross = () => {
+    navigation.goBack(null)
+  }
 
   const renderItem = useCallback(({ item }) => {
 
@@ -52,14 +59,14 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
   }, [])
 
   const ListFooter = () => (
-    <CustomTouchableOpacity onPress={navigation.goBack} style={styles.CrossIconStyle}>
+    <CustomTouchableOpacity onPress={goBackHandlerCross} style={styles.CrossIconStyle}>
       <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
     </CustomTouchableOpacity>
   )
 
   return (
     <CustomBlurView blurAmount={isDark ? 10 : 16} blurType={isDark ? 'dark' : 'light'} style={[styles.Container, Device.isAndroid && styles.ContainerAndroid]}>
-      <CustomPressable animated={false} onPress={navigation.goBack} style={styles.ContentWrapper}>
+      <CustomPressable animated={false} onPress={goBackHandler} style={styles.ContentWrapper}>
         <FlatList
           data={appAllGamesBanners?.length ? appAllGamesBanners : []}
           renderItem={renderItem}

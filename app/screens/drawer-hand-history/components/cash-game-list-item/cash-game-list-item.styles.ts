@@ -39,8 +39,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ZoomTag: {
     marginLeft: 6,
-    width: 89,
-    height: 16
+    width: 42,
+    height: 17,
   } as ImageStyle,
 
   AofTag: {

@@ -29,7 +29,7 @@ export const PokerShuffledFavouriteEmoji = () => {
     emojiId = emojiId.replace("emojiId-", "")
   } else {
     const index = Number(store.AuthStore.userId) % EmojiPreset.emojis.length
-    emojiId = EmojiPreset.emojis[index].id
+    emojiId = String(EmojiPreset.emojis[index].id)
   }
 
   const { favouriteEmojiId } = store.PokerShuffledStore

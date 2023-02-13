@@ -1,6 +1,6 @@
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate, cancelAnimation } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
 import { TOGGLE, RANDOM, AnimationConfig, animateTiming } from '../common/common'
 import { CustomFastImage, ReanimatedFastImage } from '../../../../../components/custom-fast-image'
@@ -92,6 +92,7 @@ export interface BlockCardRef {
   setBezel?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   getShadow: () => number
   setShadow: (value: number, animationConfig?: AnimationConfig) => Promise<void>
+  pauseAnimation: () => void
 }
 
 export interface BlockCardProps {
@@ -114,6 +115,7 @@ export interface BlockCardProps {
   supportDoubleFace?: boolean
   supportShadowAnimation?: boolean
   supportShadow?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   ref: Ref<BlockCardRef>
 }
 
@@ -122,7 +124,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   const { id, size = BlockCardSize.Large, card = 'CB', deck = 'classic', style } = props
   const { supportFlip = true, supportShade = true, supportBezel = true, supportDoubleFace = false } = props
   const { emergence, position = { x: 0, y: 0 }, visibility = true, angle = 0, scale = 1.00, flip = false, shade = false, bezel = false } = props
-  const { supportShadow = true, supportShadowAnimation = true } = props
+  const { supportShadow = true, supportShadowAnimation = true, blocksNotInitialized } = props
 
   const sizeStyle = {
     width: styles[size].width,
@@ -298,12 +300,12 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
         card = allCards[Math.round(Math.random() * (allCards.length - 1))] as CardType
       }
       if (cardImageRef.current && (card !== cardValueRef.current)) {
-        if (!cards[deckBackValueRef.current] || !cards[deckBackValueRef.current][card]) {
+        if (!cards[deckFrontValueRef.current] || !cards[deckFrontValueRef.current][card]) {
           return
         }
         cardValueRef.current = card
         if (supportDoubleFace || !flipValueRef.current) {
-          cardImageRef.current.setNativeProps({ source: cards[deckBackValueRef.current][card] })
+          cardImageRef.current.setNativeProps({ source: cards[deckFrontValueRef.current][card] })
         }
       }
     },
@@ -481,6 +483,15 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       //  animationConfig = { duration: SHADE_DURATION }
       await animateTiming(shadowProgress, value, animationConfig)
     },
+
+    pauseAnimation: () => {
+      const sharedValueArray:Array<SharedValue<any>|false> = [positionX, positionY, visibilityType, visibilityProgress, angleType, angleProgress, scaleProgress, flipProgress, flipType, shadeProgress, bezelProgress, shadeProgress, enableElevation]
+      sharedValueArray.forEach((sharedVal) => {
+        if (sharedVal) {
+          cancelAnimation(sharedVal)
+        }
+      })
+    }
 
   }))
 

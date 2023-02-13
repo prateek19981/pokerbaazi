@@ -12,9 +12,10 @@ import {
   CustomTouchableOpacity,
   Icon,
   Switch,
+  TABS_TYPE,
 } from '@components'
 import { useStores } from '@models'
-import { CodePush, deeplinkNavigate, images, Storage } from '@utils'
+import { deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
@@ -22,6 +23,7 @@ import { config } from '@config'
 
 import { makeStyles } from './app-debug.styles'
 import { translate } from '@translate'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -36,9 +38,9 @@ export const AppDebug = observer(() => {
 
   const appSessionCountRef = useRef(null)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, newBlocksEnabled, uatConfig, showAllInTriangle } = store.AppStaticConfigStore
-  const { isM0M3User, isBottom, tableAnimations, appSessionCount } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
+  const { isM0M3User, appSessionCount } = store.AppStateStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -55,8 +57,12 @@ export const AppDebug = observer(() => {
     store?.AppStateStore?.isM0M3User
       ? store?.AppStateStore?.setAppSessionCount(1000)
       : store?.AppStateStore?.setAppSessionCount(0)
-    store?.AppStaticConfigStore?.fetchAppStaticConfig('')
+    store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }).current
+
+  const onPressWelcomeScreenShow = () => {
+    store.AuthStore.setTutorialShow(!store.AuthStore.tutorialShow)
+  }
 
   const toggleUAT = () => {
     if (uatConfig.uatEnabled) {
@@ -69,11 +75,6 @@ export const AppDebug = observer(() => {
       config.SFS_SERVER.useSSL = true
     }
     store.AppStaticConfigStore.toggleUAT()
-  }
-
-  const onPressToggleTabs = () => {
-    store.AppStateStore.toggleTabType()
-    CodePush.restartApp(false)
   }
 
   const onPressToggleMMKVStorage = () => {
@@ -90,19 +91,26 @@ export const AppDebug = observer(() => {
   }).current
 
   const openTutorial = useRef(() => {
-    if (store.PokerTables.openTables.length < 1) {
-      store.DebuggerStore.setShowDebugModal(false)
-      navigation.navigate('WelcomeUser')
-    } else {
-      Alert.alert(
-        translate(`tutorial.alreadyJoined`),
-        translate(`tutorial.alreadyActiveTable`),
-        [
-          { text: translate(`commonMessages.continue`), onPress: () => { } }
-        ]
-      )
+    if (store.AuthStore.tutorialShow) {
+      if (store.PokerTables.openTables.length < 1) {
+        store.DebuggerStore.setShowDebugModal(false)
+        navigation.navigate('WelcomeUser')
+      } else {
+        Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+          { text: translate(`commonMessages.continue`), onPress: () => {} },
+        ])
+      }
     }
   }).current
+
+  const openVideoPlayer = () => {
+    const { learnVideoConfig } = store.AppStaticConfigStore
+    if (learnVideoConfig?.videoUrlEn) {
+      const width = 200
+      const height = Math.round(width / (learnVideoConfig?.videoAspectRatio || 0.46))
+      store.AppStateStore.showFloatingVideoPlayer(true, learnVideoConfig?.videoUrlEn, width, height)
+    }
+  }
 
   const onChangeIconPress = async () => {
     const res: {[key: string]: any} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
@@ -149,32 +157,12 @@ export const AppDebug = observer(() => {
       value: networkLoggingEnabled
     },
     {
-      key: 'new-poker-animations',
-      type: 'toggle',
-      title: 'New Poker Animations',
-      onPress: store.AppStaticConfigStore.toggleNewBlocksEnabled,
-      value: newBlocksEnabled
-    },
-    {
-      key: 'table-animations',
-      type: 'toggle',
-      title: 'Table Animations',
-      onPress: store.AppStateStore.toggleTableAnimations,
-      value: tableAnimations
-    },
-    {
-      key: 'show-all-in-triangle',
-      type: 'toggle',
-      title: 'Show All In Triangle on all seats',
-      onPress: store.AppStaticConfigStore.toggleShowAllInTriangle,
-      value: showAllInTriangle
-    },
-    {
       key: 'enable-uat',
       type: 'toggle',
       title: 'Enable UAT',
       onPress: toggleUAT,
-      value: uatConfig.uatEnabled
+      value: uatConfig.uatEnabled,
+      disabled: Device.isProd && !uatConfig.uatEnabled,
     },
     {
       key: 'mmkv-storage',
@@ -182,13 +170,6 @@ export const AppDebug = observer(() => {
       title: 'MMKV Storage',
       onPress: onPressToggleMMKVStorage,
       value: mmkvEnabled
-    },
-    {
-      key: 'use-bottom-tabs',
-      type: 'toggle',
-      title: 'Use Bottom Tabs',
-      onPress: onPressToggleTabs,
-      value: isBottom
     },
     {
       key: 'app-session-count',
@@ -231,7 +212,49 @@ export const AppDebug = observer(() => {
       title: 'Force Biometrics On Login',
       onPress: store.AppStaticConfigStore.toggleForceBiometrics,
       value: biometricsConfig.force
-    }
+    },
+    {
+      key: 'show-interactive-tutorial',
+      type: 'toggle',
+      title: 'Show Tutorial Welcome Screen',
+      onPress: onPressWelcomeScreenShow,
+      value: store.AuthStore.tutorialShow
+    },
+    {
+      key: 'enable-interactive-tutorial',
+      type: 'toggle',
+      title: 'Enable Tutorial',
+      onPress: store.AppStaticConfigStore.toggleEnableTutorial,
+      value: store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial
+    },
+    {
+      key: 'enable-animated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
+      value: selectedTabsType === TABS_TYPE.ANIMATED
+    },
+    {
+      key: 'enable-animated-ref-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated Ref',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED_REF),
+      value: selectedTabsType === TABS_TYPE.ANIMATED_REF
+    },
+    {
+      key: 'enable-reanimated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED),
+      value: selectedTabsType === TABS_TYPE.REANIMATED
+    },
+    {
+      key: 'enable-reanimated-gesture-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated Gesture',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
+      value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
+    },
   ]
 
   const navigationItems = [
@@ -277,6 +300,12 @@ export const AppDebug = observer(() => {
       onPress: openTutorial
     },
     {
+      key: 'open-floating-player',
+      type: 'navigation',
+      title: 'Open Floating Player',
+      onPress: openVideoPlayer,
+    },
+    {
       key: 'dial-pad',
       type: 'navigation',
       title: 'Dial Pad',
@@ -297,8 +326,7 @@ export const AppDebug = observer(() => {
       type: 'custom',
       title: 'Clear async storage',
       onPress: handleResetAsyncStorage
-    },
-
+    }
   ]
 
   const tabs = [
@@ -319,7 +347,7 @@ export const AppDebug = observer(() => {
 
   const onPressAppSessionCountSave = () => {
     store?.AppStateStore?.setAppSessionCount(Number(appSessionCountValueRef.current))
-    store?.AppStaticConfigStore?.fetchAppStaticConfig('')
+    store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
   const AppSessionContent = () => {
@@ -350,6 +378,7 @@ export const AppDebug = observer(() => {
       </View>
       {
         menuItems[activeTab]?.map(menuItem => {
+          if (menuItem.disabled) return null
           const isToggle = menuItem.type === 'toggle'
           const isNavigation = menuItem.type === 'navigation'
           return (

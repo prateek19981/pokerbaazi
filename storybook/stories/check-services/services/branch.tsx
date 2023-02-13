@@ -2,10 +2,10 @@ import React, { useEffect } from 'react'
 import { Alert } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
-import { RNBranch } from '@utils'
 
 import { Box } from '../components/box'
 import { styles } from '../check-services.styles'
+import { RNBranch } from '@services'
 
 export interface BranchServiceProps {}
 

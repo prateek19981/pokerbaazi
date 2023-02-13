@@ -1,5 +1,7 @@
-import { ERROR_CODES, GENERAL_ERROR_CODES, TOKEN_ERROR_CODES } from './api-error-code'
 import axios from 'axios'
+import { Device } from '@baazi-games/rn-utils-device'
+
+import { ERROR_CODES, GENERAL_ERROR_CODES, TOKEN_ERROR_CODES } from './api-error-code'
 
 export interface ERROR_MSG {
   kind: string;
@@ -27,15 +29,17 @@ export type GeneralApiProblem = ERROR_MSG;
  * @param response The account-api-invokes response.
  */
 export function getGeneralApiProblem(data): GeneralApiProblem {
+  const requestUrl = Device.isRelease ? '' : ` - ${data?.config?.baseURL || ''}${data?.config?.url}`
+
   if (axios.isCancel(data)) {
     throw new APIError(
-      'Unable to connect to the internet. Please check your internet connection',
+      `Unable to connect to the internet. Please check your internet connection - ${Date.now()}${requestUrl}`,
       ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR
     )
   } else if (data instanceof Error) {
     // This is an exception object. No need to handle this.
     throw new APIError(
-      data.message,
+      `${data.message}${requestUrl}`,
       ERROR_CODES.CUSTOM_API_DEFAULT_ERROR
     )
   }
@@ -50,5 +54,5 @@ export function getGeneralApiProblem(data): GeneralApiProblem {
     // TODO: Logout the user
     // rootStore.userStore.setAuthenticated(false)
   }
-  throw new APIError(message || details, code)
+  throw new APIError((message || details) + requestUrl, code)
 }

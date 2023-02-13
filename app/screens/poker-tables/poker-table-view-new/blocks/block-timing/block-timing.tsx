@@ -1,6 +1,6 @@
-import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, ViewStyle } from 'react-native'
+import { AppState, AppStateStatus, StyleProp, ViewStyle } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
@@ -15,6 +15,7 @@ export interface BlockTimingProps {
   duration: DURATION_TYPE
   visible?: boolean
   style?: StyleProp<ViewStyle>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export interface BlockTimingRef {
@@ -29,7 +30,7 @@ const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
 export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRef<BlockTimingRef>) => {
 
-  const { point, visible = false, duration: DURATION } = props
+  const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
 
   const tickCallback = useRef(null)
   const timingTextRef = useRef(null)
@@ -39,6 +40,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   const finishing = useSharedValue(0, true)
   const visibility = useSharedValue(visible ? 1 : 0, true)
   const visibilityRef = useRef(!!visible)
+  const timestampRef = useRef(null)
 
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
@@ -63,7 +65,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       point.points.spreadingTimeline,
     )
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
       transform: [
         { translateX: coords.translateX },
@@ -78,6 +80,18 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       scaleY: 1 + finishing.value * (1 - visibility.value),
     }
   })
+
+  const handleAppStateChange = useCallback(async (nextAppState: AppStateStatus) => {
+    if (nextAppState === 'active' && timestampRef.current !== null) {
+      const progress = Math.min(1, Math.max(0, Date.now() - timestampRef.current.start) / Math.max(0, timestampRef.current.end - timestampRef.current.start))
+      lottieRef.current?.setNativeProps({ progress })
+    }
+  }, [])
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', handleAppStateChange)
+    return () => subscription.remove()
+  }, [])
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
@@ -96,8 +110,11 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       finishing.value = 0
       visibility.value = 0
+      timestampRef.current = { start: Date.now(), end: endingTimestamp }
       visibilityRef.current = false
       tickCallback.current = callback
+
+      isLock.current = true
 
       lottieRef.current?.pause()
       lottieRef.current?.reset()
@@ -133,6 +150,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
               await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
               visibilityRef.current = false
               finishing.value = 0
+              timestampRef.current = null
             }
           }
 
@@ -142,6 +160,10 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
       visibilityRef.current = true
+
+      queueRef.current.forEach(resolve => resolve(true))
+      queueRef.current = []
+      isLock.current = false
 
     },
 
@@ -155,16 +177,18 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       isLock.current = true
       finishing.value = 0
+      timestampRef.current = null
       lottieRef.current?.pause()
 
-      const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
+      // const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
+      visibility.value = 0
 
-      if (finished) {
-        visibilityRef.current = false
-        lottieRef.current?.reset()
-        lottieRef.current?.setNativeProps({ sourceJson: null })
-        tickCallback.current = null
-      }
+      // if (finished) {
+      visibilityRef.current = false
+      lottieRef.current?.reset()
+      lottieRef.current?.setNativeProps({ sourceJson: null })
+      tickCallback.current = null
+      // }
 
       queueRef.current.forEach(resolve => resolve(true))
       queueRef.current = []
@@ -182,6 +206,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       isLock.current = true
       finishing.value = 0
+      timestampRef.current = null
       lottieRef.current?.pause()
 
       const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
@@ -224,6 +249,7 @@ export interface BlockTimingsProps {
   ref?: Ref<BlockTimingsRef>,
   duration: DURATION_TYPE,
   points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export interface BlockTimingsRef {
@@ -232,7 +258,7 @@ export interface BlockTimingsRef {
 
 export const BlockTimings = forwardRef((props: BlockTimingsProps, ref: Ref<BlockTimingsRef>) => {
 
-  const { points, duration } = props
+  const { points, blocksNotInitialized, duration } = props
 
   const timingRef = useRef<BlockTimingRef>()
 
@@ -243,7 +269,7 @@ export const BlockTimings = forwardRef((props: BlockTimingsProps, ref: Ref<Block
   return (
     <>
       {points.timings.map((point, index) => (
-        <BlockTiming key={`timing-${index}`} ref={timingRef} point={point} duration={duration}/>
+        <BlockTiming key={`timing-${index}`} ref={timingRef} point={point} duration={duration} blocksNotInitialized={blocksNotInitialized}/>
       ))}
     </>
   )

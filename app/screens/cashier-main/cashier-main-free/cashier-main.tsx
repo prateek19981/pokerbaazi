@@ -172,7 +172,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
                     )
               }
               <OtherBalanceSection/>
-              <HowToPlayTile />
+              <HowToPlayTile source={'FREE_APP_CASHIER'}/>
               { playStoreHideDetails ? null : <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/> }
               <View style={styles.PaddingBottom} />
             </ScrollView>

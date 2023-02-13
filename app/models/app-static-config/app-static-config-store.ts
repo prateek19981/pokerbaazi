@@ -33,6 +33,7 @@ import { biometricsConfig } from './static-biometrics-config'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameConfig } from './cash-game-config'
 import { homeVideoConfig } from './home-video-config'
+import { learnVideoConfig } from './learn-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
@@ -40,6 +41,7 @@ import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
 import { privateTableConfig } from './private-table-config'
 import { tutorialUsersData, tutorialConfig } from './static-tutorial-events'
+import { tutorialEnableConfig } from './tutorial-enable-config'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
@@ -81,6 +83,7 @@ export const AppStaticConfigData = {
   sitAndGoConfig,
   cashGameConfig,
   homeVideoConfig,
+  learnVideoConfig,
   updateUsernameConfig,
   howToPlayPokerTileConfig,
   chatBotConfig,
@@ -88,6 +91,7 @@ export const AppStaticConfigData = {
   responsibleGamingConfig,
   privateTableConfig,
   tutorialConfig,
+  tutorialEnableConfig,
   tutorialUsersData,
   myCareerConfig,
   emojiConfig,
@@ -117,16 +121,20 @@ const staticConfigActions = (self) => ({
 
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
+      self.tutorialConfig = AppStaticConfigData.tutorialConfig
+      self.tutorialUsersData = AppStaticConfigData.tutorialUsersData
+      self.achievementsConfig = AppStaticConfigData.achievementsConfig
+
       const response = yield Api.getAppStaticConfig(segmentKey)
       const data = response?.msg
 
       if (data) {
         const { chatConfig, cashierConfig, socialLinkConfig } = data
-        self.chatPhrases = chatConfig?.chatPhrases
-        self.voiceMaxDuration = chatConfig?.voiceMaxDuration
-        self.bannedState = cashierConfig?.bannedStates
-        self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
-        self.socialMedia = socialLinkConfig
+        if (chatConfig?.chatPhrases) self.chatPhrases = chatConfig?.chatPhrases
+        if (chatConfig?.voiceMaxDuration) self.voiceMaxDuration = chatConfig?.voiceMaxDuration
+        if (cashierConfig?.bannedStates) self.bannedState = cashierConfig?.bannedStates
+        if (cashierConfig?.suggestedAddCashAmounts) self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
+        if (socialLinkConfig) self.socialMedia = socialLinkConfig
 
         self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
         self.sessionConfig = data.sessionConfig || AppStaticConfigData.sessionConfig
@@ -171,13 +179,15 @@ const staticConfigActions = (self) => ({
 
         if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
 
+        if (data.learnVideoConfig) self.learnVideoConfig = data.learnVideoConfig
+
         if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
 
         if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
-        // refreshing tutorialConfig after ever app start
-        self.tutorialConfig = AppStaticConfigData.tutorialConfig
         if (data.tutorialConfig) self.tutorialConfig = data.tutorialConfig
+
+        if (data.tutorialEnableConfig) self.tutorialEnableConfig = data.tutorialEnableConfig
 
         if (data.tutorialUsersData) self.tutorialUsersData = data.tutorialUsersData
 
@@ -189,8 +199,6 @@ const staticConfigActions = (self) => ({
 
         if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
 
-        // refreshing achievementsConfig after ever app start
-        self.achievementsConfig = AppStaticConfigData.achievementsConfig
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
 
         const homeConfig = data.homeConfig
@@ -253,8 +261,10 @@ const staticConfigActions = (self) => ({
         ])
       }
     }
-    self.fullHomeConfig.homeConfig = self.homeConfig
-    self.fullHomeConfig.homeBanners = self.rootStore.AppConfigStore.homeBanners
+    self.fullHomeConfig = {
+      homeConfig: self.homeConfig,
+      homeBanners: self.rootStore.AppConfigStore.homeBanners
+    }
   }),
 
   getErrorText: function (error, defaultErrorMessage = '') {
@@ -309,11 +319,10 @@ export const AppStaticConfigModel = types
     sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
+    learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    newBlocksEnabled: types.optional(types.boolean, true),
-    showAllInTriangle: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, true),
     drawerStatus: types.optional(types.string, 'closed'),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
@@ -328,6 +337,7 @@ export const AppStaticConfigModel = types
     snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
     homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
     achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
+    tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
 
     blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
     blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),
@@ -423,9 +433,6 @@ export const AppStaticConfigModel = types
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
     },
-    toggleNewBlocksEnabled: () => {
-      self.newBlocksEnabled = !self.newBlocksEnabled
-    },
     toggleOptionsOpen: () => {
       self.optionsOpen = !self.optionsOpen
     },
@@ -494,7 +501,8 @@ export const AppStaticConfigModel = types
       self.blockStatusesEnabled = !self.blockStatusesEnabled
     },
 
-    toggleShowAllInTriangle: () => {
-      self.showAllInTriangle = !self.showAllInTriangle
+    toggleEnableTutorial: () => {
+      self.tutorialEnableConfig = { enableTutorial: !self.tutorialEnableConfig.enableTutorial }
     },
+
   }))

@@ -21,7 +21,6 @@ import {
   countryCode,
   Device,
   images,
-  initBranch,
   SignInMethods,
   TRACK_EVENTS,
   trackCustomEventFirebase,
@@ -73,7 +72,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   const imageLogoOpacity = useRef(new Animated.Value(0)).current
 
   const listeners = useRef({
-    branchUnsubscribe: null,
     keyboardShowListener: null,
     keyboardHideListener: null,
   }).current
@@ -90,8 +88,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
   useEffect(() => {
     (async () => {
-
-      listeners.branchUnsubscribe = await initBranch(navigation, store)
 
       StatusBar.setBarStyle('light-content', true)
 
@@ -120,7 +116,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     })()
 
     return () => {
-      listeners.branchUnsubscribe?.()
       listeners.keyboardShowListener?.remove()
       listeners.keyboardHideListener?.remove()
     }
@@ -157,8 +152,9 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
   const goToContactUs = useRef(() => {
     navigation.navigate('GuestBrowserView', {
-      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
+      uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
+      showHeader: !Device.isFull,
     })
   }).current
 
@@ -179,8 +175,8 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
       if (result?.authType === 'login') {
         addLoginEvent(SignInMethods.SignInTrueCaller)
       } else {
-        store.AppStateStore.setShowHowToPlayPokerModal(true)
         store.AppStateStore.setAppSessionCount(0)
+        store.AuthStore.setTutorialShow(false)
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }

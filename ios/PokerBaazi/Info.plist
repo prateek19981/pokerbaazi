@@ -51,6 +51,16 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>amzn-$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+				<string>juspay-$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+				<string>$(PRODUCT_BUNDLE_IDENTIFIER).cred</string>
+			</array>
+		</dict>
+		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>fb$(FACEBOOK_APP_ID)</string>
@@ -85,8 +95,8 @@
 	<string>$(CODE_PUSH_DEPLOYMENT_KEY)</string>
 	<key>FacebookAppID</key>
 	<string>$(FACEBOOK_APP_ID)</string>
-  <key>FacebookClientToken</key>
-  <string>$(FACEBOOK_CLIENT_TOKEN)</string>
+	<key>FacebookClientToken</key>
+	<string>$(FACEBOOK_CLIENT_TOKEN)</string>
 	<key>FacebookDisplayName</key>
 	<string>PokerBaazi</string>
 	<key>FirebaseAutomaticScreenReportingEnabled</key>
@@ -131,6 +141,10 @@
 		<string>phonepe</string>
 		<string>paytmmp</string>
 		<string>tez</string>
+		<string>credpay</string>
+		<string>paytm</string>
+		<string>bhim</string>
+		<string>myairtel</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -173,6 +187,13 @@
 	<string>This app requires a photo-library access to run and function properly</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>The information collected will help us provide a personalized experience for you in compliance with our Privacy Policy</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>FiraSans-Bold.ttf</string>
+		<string>FiraSans-Medium.ttf</string>
+		<string>FiraSans-Regular.ttf</string>
+		<string>FiraSans-SemiBold.ttf</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -207,12 +228,5 @@
 	<string>$(SHIELD_SITE_ID)</string>
 	<key>supportsAlternateIcons</key>
 	<true/>
-	<key>UIAppFonts</key>
-	<array>
-		<string>FiraSans-Bold.ttf</string>
-		<string>FiraSans-Medium.ttf</string>
-		<string>FiraSans-Regular.ttf</string>
-		<string>FiraSans-SemiBold.ttf</string>
-	</array>
 </dict>
 </plist>

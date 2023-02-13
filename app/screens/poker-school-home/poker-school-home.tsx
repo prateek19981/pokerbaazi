@@ -156,10 +156,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         Storage.remove('IOS_NOTIFICATION', false)
       }
 
-      if (store.AppStateStore.showHowToPlayPokerModal) {
-        navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
-      }
-
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
@@ -565,7 +561,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               <View key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}
                 onTouchEnd={() => { AudioPlayer.playClickSound() }}>
-                <HowToPlayTile />
+                <HowToPlayTile source={'SCHOOL_APP_HOME_TILE'}/>
               </View>
             )
           }

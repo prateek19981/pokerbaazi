@@ -3,21 +3,19 @@ import { Alert, BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar } from '@components'
-import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar, TABS_TYPE } from '@components'
+import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 
-import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableViewNew } from '../poker-table-view-new/poker-table-view-new'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
-import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomTabView } from '../../../components/custom-tab-view'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
@@ -305,10 +303,18 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     ]),
   )
 
+  useEffect(() => {
+    const table = store.PokerTables.activeTable
+
+    if (table?.isTutorial && table?.resettingTable) {
+      blockerRef.current?.show('Initializing...')
+    } else if (table?.isTutorial && !table?.resettingTable) {
+      blockerRef.current?.hide()
+    }
+  }, [store.PokerTables?.activeTable?.resettingTable])
+
   const renderTable = useRef(({ item }) => {
-    return (store.AppStaticConfigStore.newBlocksEnabled)
-      ? <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
-      : <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
+    return <PokerTableViewNew key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
   }).current
 
   const tables = useMemo(() => {
@@ -323,7 +329,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
-        reanimated={false}
+        tabsType={Device.isProd ? (Device.isIOS ? TABS_TYPE.REANIMATED_GESTURE : TABS_TYPE.REANIMATED) : store.DebuggerStore.selectedTabsType}
         onActiveIndexChange={onActiveIndexChange}
         renderTabs={
         isTutorial

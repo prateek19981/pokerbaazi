@@ -14,7 +14,6 @@ import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 import SummaryIcon from './assets/summary-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
 import BalanceMechanics from './assets/balance-mechanics-icon.svg'
-import SliderDragArrow from './assets/slider-drag-arrow.svg'
 import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
@@ -532,7 +531,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     endColor={colors.palette.greyEB}
                     limit={0}
                   />
-                  <SliderDragArrow />
                 </View>
                 <View style={styles.WithdrawLimitDivider} />
                 <View style={styles.WithdrawLimitHeaderView}>
@@ -547,7 +545,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     endColor={colors.palette.greyEB}
                     limit={dailyTransactionAmountLimitUsed}
                   />
-                  <SliderDragArrow />
                 </View>
               </CardView>
               <CardView style={styles.WithdrawContainer}>

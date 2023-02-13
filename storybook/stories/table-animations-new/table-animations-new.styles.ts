@@ -52,14 +52,28 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blueDC,
     borderRadius: 3,
   },
+
   TableButtonTitle: {
     fontSize: 12,
     color: colors.palette.white
   },
+
   SpinButton: {
     flex: 1,
     marginVertical: 3,
     paddingTop: 5,
     paddingBottom: 5,
-  }
+  },
+
+  ConfigContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+
+  ConfigButtonContainer: {
+    marginHorizontal: 4,
+    backgroundColor: colors.palette.blueDC,
+  },
 })

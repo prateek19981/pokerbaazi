@@ -35,10 +35,11 @@ export interface BlockHandStrengthProps {
   point: AnimatedPoint,
   numberOfCards: number
   visibility?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> = forwardRef((props, ref) => {
-  const { duration: DURATION, point, numberOfCards, visibility = false } = props
+  const { duration: DURATION, blocksNotInitialized, point, numberOfCards, visibility = false } = props
 
   const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
   const visibilityRef = useRef(!!visibility)
@@ -48,7 +49,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   const percentageRef = useRef(null)
 
   const percentageStyle = useAnimatedStyle(() => {
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       transform: [{ translateX: positionX.value }],
       opacity: visibilityProgress.value,
       backgroundColor: percentageColor.value,
@@ -79,7 +80,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
         : (PERCENTAGE_WIDTH * -1) + (2.5 * Device.tableScale)) + (2.5 * Device.tableScale * (isUserCurrent ? 1 : 0))
 
       percentageRef?.current?.setNativeProps({ text: `${text}` })
-      percentageColor.value = maxWinPercent ? colors.palette.green09 : colors.palette.red121
+      percentageColor.value = maxWinPercent ? colors.palette.green0F : colors.palette.red121
 
       if (visibilityRef.current) return
       visibilityRef.current = true
@@ -129,6 +130,7 @@ export interface BlockDealCardProps {
   isUserCurrent: SharedValue<number>
   showCardDetails: any,
   showBezel?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   onPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
 
@@ -148,6 +150,7 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
     showBezel,
     position = { x: 0, y: 0 },
     onPress,
+    blocksNotInitialized,
   } = props
 
   const cardValueRef = useRef<CardType>('CB')
@@ -305,6 +308,7 @@ export interface BlockDealCardsProps {
   duration: DURATION_TYPE
   points: PlayerPoints
   table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
   onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
 
@@ -312,7 +316,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   props: BlockDealCardsProps,
   ref: React.RefObject<BlockDealCardsRef>) => {
 
-  const { points, onCardPress, duration: DURATION, table } = props
+  const { points, blocksNotInitialized, onCardPress, duration: DURATION, table } = props
 
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
@@ -381,7 +385,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const translateX = offsetPointCards + (openProgress.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
 
-      return Device.isIOS ? {
+      return Device.isIOS || blocksNotInitialized.value ? {
         opacity,
         transform: [
           { translateY: coords.translateY },
@@ -475,24 +479,33 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         dealing.value = 1
         end()
       }
-
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
+      await isWait()
+
       const duration = DURATION.DEAL_CARDS_OPEN
 
       await Promise.all(userSeats.map(async info => {
         const seat = seatValues[info.seatId]
         const cards = info.cards.filter((card) => (card !== 'CB'))
-
         if (cards.length <= 0) return
+
+        let currentUserCards = ''
+        info.cards.forEach((card, index) => {
+          const cardId = info.seatId + index * points.numberOfSeats
+          const cardRef = cardRefs.current[cardId]
+          currentUserCards = currentUserCards + cardRef.getCard()
+        })
+
+        const isUserCardDifferent = currentUserCards !== info.cards.join('')
 
         if (!seat.isUserCurrentRef.current && userCurrentSeatId === info.seatId) {
           seat.isUserCurrent.value = 1
           seat.isUserCurrentRef.current = true
         }
 
-        if (seat.openRef.current) return
+        if (seat.openRef.current && !isUserCardDifferent) return
         // if (seat.openProgress.value) {
         //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
         //     seat.openProgress.value = 0.2
@@ -517,10 +530,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
               points.seatShiftTimeline,
               points.spreadingTimeline,
             )
-            cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
-            cardRef.setCard(card)
+            cardRef?.setPosition({ y: coords.translateY, x: coords.translateX })
+            cardRef?.setCard(card)
             if (card && card !== 'CB') {
-              cardRef.setDeck(frontDeckType)
+              cardRef?.setDeck(frontDeckType)
             }
           })
         }
@@ -541,7 +554,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       }))
 
       onFinished && onFinished()
-
     },
 
     bump: async (animate = true, userSeats = []): Promise<void> => {
@@ -564,7 +576,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     removeCards: async (animate = true, seatId: number) => {
-
       const duration = DURATION.DEAL_CARDS_REMOVE
       const seat = seatValues[seatId]
 
@@ -589,7 +600,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     reset: async (animate = true) => {
-      // console.log('  reset/animate: ', animate)
       isLock.current = true
       showCardDetailsValue.current = false
 
@@ -711,6 +721,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           showBezel={table?.isTutorial}
           seatBlackout={seat.blackout}
           isUserCurrent={seat.isUserCurrent}
+          blocksNotInitialized={blocksNotInitialized}
           ref={(ref) => { cardRefs.current[cardId] = ref }}
         />
       )
@@ -720,6 +731,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         point={point}
         duration={DURATION}
         numberOfCards={points.numberOfCards}
+        blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { handStrengthRefs.current[seatIndex] = ref }}
       />
     ])

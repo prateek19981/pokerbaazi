@@ -5,11 +5,28 @@ import { StyleSheet, TextStyle, ViewStyle } from "react-native"
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: colors.palette.blueE47,
     overflow: 'hidden'
   } as ViewStyle,
+
+  Circle1: {
+    position: 'absolute',
+    top: Device.screenHeight / 2,
+    left: 50 * Device.tableScale
+  },
+
+  Circle2: {
+    position: 'absolute',
+    top: Device.screenHeight / 5,
+    left: Device.screenWidth / 4.8
+  },
+
+  Arc: {
+    position: 'absolute',
+    top: 0,
+    right: -60 * Device.tableScale,
+    transform: [{ rotate: '-10deg' }]
+  },
 
   WelcomeText: {
     fontSize: 18,
@@ -91,6 +108,7 @@ export const styles = StyleSheet.create({
   },
 
   Center: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -104,6 +122,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     color: colors.palette.white,
     marginTop: 20
+  },
+
+  ButtonSubtitleText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    letterSpacing: 0.2,
+    marginVertical: 5
   },
 
   ArrowNext: {

@@ -1,5 +1,5 @@
 import React, { memo } from 'react'
-import { Animated } from 'react-native'
+import { Animated, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 interface ShadowProps {
@@ -33,7 +33,7 @@ const ShadowInside = memo((props: ShadowProps) => {
     opacity,
     height: height - scaleRatio * 2,
     width,
-  }
+  } as ViewStyle
 
   return (
     <Animated.View

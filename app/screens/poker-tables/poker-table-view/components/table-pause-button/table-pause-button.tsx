@@ -9,8 +9,6 @@ import { useStores } from '@models'
 
 interface TablePauseButtonProps {
   table: any
-  modals: any
-  gameState: any
 }
 
 export const TablePauseButton = observer((props: TablePauseButtonProps) => {
@@ -18,10 +16,6 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
   const store = useStores()
   const [paused, setPaused] = useState(false)
   const { isAppMinimized } = store
-
-  if (!table.isTutorial) {
-    return null
-  }
 
   /** Looping through all the events that are ongoing to pause or resume all those events
    * @param pause: { 'true' to pause and 'false' to resume all the events }

@@ -37,8 +37,8 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
       const videoDuration = await playerRef.current.getDuration() || 0
       const videoDurationPercentage = Math.round(videoDuration) / 100
       const eventElapsedSec = Math.round(elapsedSec)
-      const eventData = formatSecToHMS(Math.floor(elapsedSec))
-      onVideoProgress({ eventData, eventElapsedSec, videoDurationPercentage })
+      const currentVideoProgress = formatSecToHMS(Math.floor(elapsedSec))
+      onVideoProgress({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
     }, 1000)
   }
 

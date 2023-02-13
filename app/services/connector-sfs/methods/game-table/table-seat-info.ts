@@ -2,7 +2,7 @@ import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-vi
 import { RoomHandler } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
-import { GAME_TYPE } from '@constants'
+import { GAME_TYPE, LOBBY_ID } from '@constants'
 
 function getUserCaption(this: RoomHandler, user) {
   if (user.caption === 'Sitout') {
@@ -221,7 +221,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
       this.fireAnimationEvent('table-zoom-players-hide', freeSeat)
 
       // User was seated
-      this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
+      this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
       this.fireAnimationEvent('table-post-blinds-hide', hideState)
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
       this.fireAnimationEvent('table-player-action-hide', hideState)
@@ -308,7 +308,8 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       gameState.gameTableMessagesDetails = {
         id: 299,
         message: 'You need to add more chips to the table in order to continue.',
-        timestamp: null
+        timestamp: null,
+        isAllInFold: this.roomProperties?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
       }
       gameState.gameHandId = this.gameHandId
       this.fireAnimationEvent('table-common-message-show', gameState)
@@ -384,7 +385,6 @@ async function processGameSeatInfo(this:RoomHandler, params) {
         this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
 
         if (freeSeat.userWasSeated) {
-          this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
           this.fireAnimationEvent('table-post-blinds-hide', hideState)
           this.fireAnimationEvent('table-player-advance-action-hide', hideState)
           this.fireAnimationEvent('table-player-action-hide', hideState)

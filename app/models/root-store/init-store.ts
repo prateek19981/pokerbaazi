@@ -68,11 +68,11 @@ export async function initStore() {
         const validationErrors = RootStoreModel.validate(dataFromStorage, [{ path: '', type: RootStoreModel }])
 
         if (validationErrors.length) {
-          Sentry.log(`********* Root store validation failed ********* `)
           validationErrors.forEach(validationError => {
-            Sentry.log('RootStore' + validationError.context.map(context => context.path).join('/'), validationError.message)
+            Sentry.addBreadcrumb(`RootStore ${validationError.context.map(context => context.path).join('/')} - ${validationError.message}`)
           })
           rootStore = RootStoreModel.create({}, env)
+          Sentry.log('Root store validation failed')
         } else {
           if (storeMigrationResult.storesMigrated?.length) {
             for (const store of storeMigrationResult.storesMigrated) {

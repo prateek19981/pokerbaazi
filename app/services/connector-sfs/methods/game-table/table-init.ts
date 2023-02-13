@@ -280,7 +280,7 @@ function getTimerName(this: RoomHandler, response: any) {
 
 function getCurrentUserSeatId(this:RoomHandler) {
   const user = this.userList.find(_user => _user.username === sfsLoginDetails.username)
-  return user.seatId
+  return user?.seatId ?? -1
 }
 
 function getAdvanceTurnInfo(this: RoomHandler, params: any) {
@@ -574,7 +574,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const gameChips = getGameChipsInfo.call(this, params)
     const flopState = getFlopStateInfo.call(this, params)
     const dealSeatId = getDealerSeatIdInfo.call(this, params)
-    const waitingListDetails = getWaitingListInfo.call(this, params)
     const handStrengthInfo = getHandStrengthInfo.call(this, params)
     const userTurnOptions = getTurnInfo.call(this, params)
     const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, params)
@@ -615,7 +614,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       isCashGame,
       isZoomGame,
       isAllInFold,
-      gameName,
       anteAmount,
       gameHandId,
       gameMaxBuyIn,
@@ -767,7 +765,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     // Show hand strength
     if (handStrengthInfo.handStrength) {
-      this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
+      this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthInfo)
     }
 
     if (userSeated) {

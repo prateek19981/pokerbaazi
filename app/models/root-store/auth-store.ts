@@ -30,6 +30,9 @@ import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),
   userNickname: types.optional(types.string, ''),
+
+  /** tutorialShow is added - To show Welcome screen to new user specific to tutorial */
+  tutorialShow: false
 }
 
 const authInstance = () => ({
@@ -627,6 +630,10 @@ const authUserDataActions = (self) => ({
     self.userPromoBalance = promoBalance
   },
 
+  setTutorialShow: (tutorialShow: boolean) => {
+    self.tutorialShow = tutorialShow
+  },
+
   saveUsername: (username: string) => {
     self.userNickname = username
   },
@@ -753,7 +760,7 @@ const authSignupInCreds = (self) => ({
               const mfaChannels: MfaChannels = { phno: data.phno, for_app: Device.appGroupType }
               // send new observable back to the front en
               const response = yield self.sendOTP({ 'mfa_channels': mfaChannels })
-              const emailSent = response?.data['is_email_sent'] || false
+              const emailSent = response?.data?.is_email_sent || false
               return <SignUpFlowTypes>({ 'mfa_flow': 'CUSTOM_MFA', userInfo: data, emailSent })
             } else
               // server doesn't support custom MFA , or the default is not set to custom
@@ -835,7 +842,7 @@ const authSignUpInOTP = (self) => ({
         const mfaChannels: MfaChannels = { phno: { 'number': phno, 'country_code': countryCode }, for_app: Device.appGroupType }
         Sentry.addBreadcrumb(`Sending OTP for sign-in mfaChannels : ${JSON.stringify(mfaChannels)}`)
         const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
-        const emailSent = apiStatus?.data['is_email_sent'] || false
+        const emailSent = apiStatus?.data?.is_email_sent || false
         if (!apiStatus?.error) {
           Sentry.addBreadcrumb(`Sending OTP for sign-in success`)
           trackEventCleverTap(TRACK_EVENTS.OTP_SENT, self)
@@ -900,8 +907,8 @@ const authSignUpInOTP = (self) => ({
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
         Sentry.addBreadcrumb(`Signup using OTP success`)
-        self.rootStore.AppStateStore.setShowHowToPlayPokerModal(true)
         self.rootStore.AppStateStore.setAppSessionCount(0)
+        self.rootStore.AuthStore.setTutorialShow(true)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error

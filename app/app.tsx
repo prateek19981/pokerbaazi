@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
@@ -28,10 +28,11 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, Sign3, startNetworkLogging } from '@services'
+import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import { Audio } from 'expo-av'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -117,6 +118,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     initSounds()
     getCommonParams(true)
     initTheme()
+    Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
 
     // Initialize firebase app
     await store.AuthStore.init()
@@ -131,10 +133,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
     AppState.addEventListener('change', appStateListener)
-    CleverTap.createNotificationChannel()
-    CleverTap.registerForPush()
+    CleverTap.init()
     CleverTap.addNotificationClickedListener(onNotificationClickedListener)
-    CleverTap.onInAppNotificationClick(onNotificationClickedListener)
+    CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
 
@@ -209,23 +210,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   }
 
-  const setSentryUserData = useCallback((isLoggedIn) => {
-    if (isLoggedIn && !Device.isDebug) {
-      Sentry.setUser({
-        id: store?.AuthStore.userId,
-        username: store?.AuthStore?.userNickname,
-      })
-    }
-  }, [])
-
   const startApp = async () => {
     try {
       starterRef.current?.updateInitStatus('Logging you in')
       const checkSessionComplete = await appCheckSession()
       if (checkSessionComplete) {
         // Required to clear the navigation state
-        await store.validateNavState()
-
         starterRef.current?.updateInitStatus('')
         await starterRef.current?.hide()
       } else {
@@ -253,7 +243,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           } else {
             // Initial checks complete
             Shield.initShieldModule()
-            Sign3.init()
             await startApp()
           }
         }
@@ -263,7 +252,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   useEffect(() => {
     (async () => {
-      setSentryUserData(isLoggedIn)
 
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()

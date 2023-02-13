@@ -26,7 +26,7 @@ const HeaderComponent = (props: any) => {
   return (
     <View style={styles.FlashIconContainer}>
       <FlashIcon style={styles.FlashIcon} width={30} height={30} />
-      <CustomText style={styles.FlashIconText}>Try Flash</CustomText>
+      <CustomText style={styles.FlashIconText}>Try FAST</CustomText>
     </View>
   )
 }

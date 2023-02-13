@@ -88,32 +88,27 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const validateBuyInAmount = (changeSliderValue = true) => {
+      let validatedValue = buyInData.sliderContent
       if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
+        validatedValue = String(buyInData.minBuyIn)
         handleBuyInData({ sliderContent: String(buyInData.minBuyIn), })
       } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
+        validatedValue = String(buyInData.maxBuyIn)
         handleBuyInData({ sliderContent: String(buyInData.maxBuyIn), })
       }
 
-      setBuyInInput(buyInData.sliderContent)
+      setBuyInInput(validatedValue)
       if (changeSliderValue) {
-        sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
+        sliderRef.current && sliderRef.current.setValue(parseInt(validatedValue))
       }
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/^(?:0|[1-9]\d+|)?(?:.?\d{0,2})?$/g, '')
+      value = value.replace(/\D/g, '')
       value = value ? parseInt(value) : ''
       if (value !== '' && !isNaN(value)) {
-        if (value > buyInData.maxBuyIn) {
-          value = buyInData.maxBuyIn
-        }
-        if (value < buyInData.minBuyIn) {
-          setSliderContent(buyInData.minBuyIn)
-          sliderRef.current.setValue(buyInData.minBuyIn)
-        } else {
-          setSliderContent(value)
-          sliderRef.current.setValue(value)
-        }
+        setSliderContent(value)
+        sliderRef.current.setValue(value)
       }
 
       setBuyInInput(value)

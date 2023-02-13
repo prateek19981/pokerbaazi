@@ -1,7 +1,7 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 
 import { Logger, TableConnector } from '@services'
-import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards, LOBBY_ID } from '@constants'
+import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards, LOBBY_ID, COIN_TYPE } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -16,6 +16,8 @@ const pokerTableProps = {
   lobbyId: types.integer,
   serverId: types.integer,
   serverUrl: types.string,
+  coinTypeId: types.optional(types.number, COIN_TYPE.CASH),
+  numberOfSeats: types.number
 }
 
 const pokerTableInstances = () => ({
@@ -44,8 +46,8 @@ const pokerTableInitState = () => ({
   userKickedOut: false,
   isTableClosed: false,
   shiftSeatsProgress: 0,
-  isTableExiting: false
-
+  isTableExiting: false,
+  isDetached: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -61,10 +63,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
-
-  /** @param numberOfSeats: {types.number} */
-  numberOfSeats: 0,
-
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -83,6 +81,8 @@ const pokerTableModelHooks = (self) => ({
     self.c.removeAllListeners('reconnecting')
     self.c.removeAllListeners('connected')
     self.c.disconnect()
+
+    self.isDetached = true
   }),
 
   initializeConnector: flow(function*() {
@@ -178,12 +178,9 @@ const pokerTableModelHooks = (self) => ({
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
         yield self.rootStore.PokerTables.exitTable(exitTable, false)
       }
-      self.c.gameState.setState({ chatMessages: [] })
-      const exitTableState = self.c.gameState
       self.destroyConnector()
       self.roomId = roomId
       self.initializeConnector()
-      self.c.gameState = exitTableState
       yield self.connect()
     }
   }),
@@ -283,10 +280,6 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setNumberOfSeats(value:number) {
-    if (value !== self.numberOfSeats) self.numberOfSeats = value
-  },
-
   setTableExiting(value:boolean) {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
@@ -321,7 +314,7 @@ const pokerTableEventActions = (self) => ({
 const pokerTableViews = (self) => ({
 
   get tableIndex () {
-    return self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAnimationShiftSeats() {
@@ -337,7 +330,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isReconnecting() {
-    return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT
+    return [CONNECT_STATUS.RECONNECTING, CONNECT_STATUS.DISCONNECT, CONNECT_STATUS.ERROR].includes(self.connectStatus)
   },
 
   get isCannotConnect() {
@@ -345,7 +338,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAlive() {
-    return isAlive(self)
+    return isAlive(self) && !self.isDetached
   },
 
   // get connected() {
@@ -394,6 +387,10 @@ const pokerTableViews = (self) => ({
 
   get numberOfCards() {
     return GameVariantsCards[self.gameId]
+  },
+
+  get isPracticeTable() {
+    return self.coinTypeId === COIN_TYPE.PRACTICE
   },
 
   get isTourney() {

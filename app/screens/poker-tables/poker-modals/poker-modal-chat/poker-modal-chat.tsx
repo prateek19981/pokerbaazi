@@ -36,11 +36,10 @@ const CancelButton = props => {
 
 const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatComponentProps, ref) => {
-    const { onHide, onSendPress, chatHistory, users, renderContent } = props
+    const { onHide, onSendPress, chatHistory, users, renderContent, isChatBlocked } = props
 
     const store = useStores()
     const table = store.PokerTables.activeTable
-    const gameState = table?.c?.gameState || {}
     const authDetails = store.AuthStore
     const { userNickname: username } = authDetails
     const chatPhrasesFromConfig = store.AppStaticConfigStore.chatPhrases
@@ -236,12 +235,11 @@ const PokerModalChatComponent = memo(
       }, 250)
     }).current
 
-    const show = useRef(() => {
-      const { isChatBlocked } = gameState || {}
+    const show = useCallback(() => {
       StatusBar.setHidden(false)
       gameModalRef.current?.show()
       showChatBlock(isChatBlocked)
-    }).current
+    }, [isChatBlocked])
 
     const hide = useRef(() => {
       gameModalRef.current?.hide()
@@ -378,7 +376,7 @@ const PokerModalChatComponent = memo(
         msgOptionRef.current && msgOptionRef.current.setNativeProps({ display: 'none' })
         inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
       }
-      const msg = Device.isIOS ? message : message.length > 40 ? `${message.slice(0, 40)}...` : message
+      const msg = Device.isIOS ? message : message?.length > 40 ? `${message?.slice(0, 40)}...` : message
       replyNameRef.current.setNativeProps({ text: username })
       messageRef.current.setNativeProps({ text: msg })
       replyBoxRef.current.setNativeProps({ display: 'flex' })
@@ -852,7 +850,7 @@ const PokerModalChatComponent = memo(
   }),
 )
 
-const initialState = { loaded: false, chatMessages: [], users: [] }
+const initialState = { loaded: false, chatMessages: [], users: [], isChatBlocked: false }
 
 export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const store = useStores()
@@ -869,6 +867,7 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
       loaded: true,
       chatMessages: gameState?.chatMessages || [],
       users: gameState?.userSeats?.filter(seat => seat.seatId !== gameState.userSeatId) || [],
+      isChatBlocked: gameState?.isChatBlocked
     }
     setData(chatData.current)
   }).current
@@ -903,6 +902,7 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
       onSendPress={onSendPress}
       renderContent={data.loaded}
       onHide={onHide}
+      isChatBlocked={data.isChatBlocked}
     />
   )
 })

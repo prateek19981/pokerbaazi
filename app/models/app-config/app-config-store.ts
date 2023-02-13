@@ -2,6 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
+import { CustomFastImage, Source } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 // TODO: remove Device.isProd check when BO code moves to prod
@@ -14,6 +15,8 @@ const appStaticActions = self => ({
       const data = response.msg
 
       if (data) {
+
+        const bannersToPreload: Source[] = []
 
         if (data.tournamentList) self.tournamentList = data.tournamentList
         if (data.sitAndGoList) self.sitAndGoList = data.sitAndGoList
@@ -59,6 +62,26 @@ const appStaticActions = self => ({
         homeBanners.homePokerShuffled = data.homePokerShuffled || self.homeBanners.homePokerShuffled || []
         homeBanners.homeFtd = data.homeFtd || self.homeBanners.homeFtd || []
         homeBanners.homeKyc = data.homeKyc || self.homeBanners.homeKyc || []
+
+        Object.keys(homeBanners).forEach(bannerCategory => {
+          homeBanners[bannerCategory]?.forEach(banner => {
+            if (banner.imageUri) {
+              const uri = banner.imageUri
+              bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
+            }
+          })
+        })
+
+        self.appAllGames?.forEach(banner => {
+          if (banner.imageUri) {
+            const uri = banner.imageUri
+            bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
+          }
+        })
+
+        if (bannersToPreload?.length) {
+          CustomFastImage.preload(bannersToPreload)
+        }
 
         self.homeBanners = homeBanners
 
@@ -164,7 +187,7 @@ export const AppConfigModel = types
     cashSmashBanners: types.maybe(types.frozen()),
     licBanners: types.maybe(types.frozen()),
     tinyCarouselNew: types.maybe(types.frozen()),
-    homeBanners: types.maybe(types.frozen()),
+    homeBanners: types.optional(types.frozen(), {}),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
     appAllGames: types.maybe(types.frozen()),

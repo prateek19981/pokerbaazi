@@ -156,6 +156,7 @@ import { PostClaimTargetMilestone } from '../api-invokes/post-claim-target-miles
 import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments'
 import { GetTargetCoinsDetails } from '../api-invokes/get-target-coins-details'
 import { GetPokerShuffleData } from '../api-invokes/get-poker-shuffle-data'
+import { PostProfileUpdateExperiencedUser } from '../api-invokes/post-profile-update-experienced-user'
 
 /**
  * Manages all requests to the API.
@@ -436,6 +437,13 @@ export class Api {
    */
   static async postProfileDetails(payload) {
     return new PostProfileDetails().invoke(payload)
+  }
+
+  /**
+   * Post user update experienced user flag
+   */
+  static async postProfileUpdateExperiencedUser(payload) {
+    return new PostProfileUpdateExperiencedUser().invoke(payload)
   }
 
   /**

@@ -1,7 +1,7 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
 import { AppHaptics, convertNumberToCommasKLC } from '@utils'
-import { GAME_TYPE, MAX_OPEN_TABLES } from '@constants'
+import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
 
@@ -178,7 +178,6 @@ const pokerTableMainActions = (self) => ({
       else {
         table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
       }
-      table.setNumberOfSeats(tableInfo.numberOfSeats)
       self.openTables.push(table)
       return table
 
@@ -207,9 +206,11 @@ const pokerTableMainActions = (self) => ({
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
-    if (quitTable) yield openTable.exit()
-    openTable.setWillDestroy(true)
-    detach(openTable)
+    if (openTable) {
+      if (quitTable) yield openTable.exit()
+      openTable.setWillDestroy(true)
+      detach(openTable)
+    }
     return null
   }),
 
@@ -374,12 +375,12 @@ const pokerTableMainViews = (self) => ({
 
   get isBBTourneySelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('Tourney')
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('Tourney')
   },
 
   get isBBCashGameSelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('CashGame')
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('CashGame')
   },
 
   get isSoundSelected() {
@@ -416,7 +417,7 @@ const pokerTableMainViews = (self) => ({
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
     if (balance && bigBlind) {
-      if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney) || force) {
+      if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney && self.activeTable?.lobbyId !== LOBBY_ID.TUTORIAL) || force) {
 
         return convertNumberToCommasKLC(
           (balance / bigBlind) || 0,
@@ -511,7 +512,6 @@ const pokerTableSettingsActions = self => ({
     yield self.setTableSettings(settingOptions)
     if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
       self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide'))
-      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-hide'))
     }
   }),
 

@@ -34,12 +34,6 @@ export interface GameListProps {
   activeLeaderboards?
 }
 
-const FreeHowToPlayPoker = () => (
-  <View style={styles.FreeHowToPlayPoker}>
-    <HowToPlayTile />
-  </View>
-)
-
 const EmptyComponent = () => (
   <GenericErrorLottie
     detail={translate(`emptyStateMessages.noGamesAvailable`)}
@@ -50,7 +44,7 @@ const EmptyComponent = () => (
 )
 
 const FooterComponent = () => (
-  Device.isFull ? null : <FreeHowToPlayPoker />
+  Device.isFull ? null : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/>
 )
 
 const Loader = () => (

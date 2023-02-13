@@ -18,11 +18,11 @@ export const styles = StyleSheet.create({
 
   UpperContainer: {
     width: Device.screenWidth - 50,
-    backgroundColor: colors.palette.blue969,
     padding: 18,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: colors.palette.black13,
   },
 
   CloseButtonContainer: {
@@ -45,8 +45,8 @@ export const styles = StyleSheet.create({
 
   WatchTips: {
     fontSize: 16,
-    paddingTop: 15,
-    paddingBottom: 10,
+    marginTop: 10,
+    marginBottom: 20,
     color: colors.palette.white70,
     fontFamily: fonts.regular,
   },
@@ -54,32 +54,38 @@ export const styles = StyleSheet.create({
   LowerContainer: {
     paddingTop: 20,
     paddingBottom: 25,
-    paddingHorizontal: 28,
     borderBottomLeftRadius: 16,
     borderBottomRightRadius: 16,
-    backgroundColor: colors.palette.blue232,
-    alignItems: 'center'
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    backgroundColor: colors.palette.black13,
   },
 
   ButtonContainer: {
+    backgroundColor: colors.palette.black46,
+    width: 140,
+    height: 46,
     paddingVertical: 12,
+    marginHorizontal: 10,
     borderRadius: 8,
-    width: '100%',
+    justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.blue18B,
-  },
+    alignContent: 'center'
+  } as ViewStyle,
 
-  ContinueLaterText: {
-    color: colors.palette.whiteD3,
-    fontSize: 18,
-    fontFamily: fonts.regular,
-    paddingTop: 18,
-  },
+  ButtonContainerSkip: {
+    backgroundColor: colors.palette.redAE3,
+  } as ViewStyle,
 
-  TakeMeBackText: {
-    color: colors.palette.whiteD3,
-    fontSize: 18,
+  ButtonContainerResume: {
+    backgroundColor: colors.palette.green04,
+  } as ViewStyle,
+
+  ButtonText: {
+    color: colors.palette.white,
+    fontSize: 15,
     fontFamily: fonts.regular,
-  }
+  },
 
 })

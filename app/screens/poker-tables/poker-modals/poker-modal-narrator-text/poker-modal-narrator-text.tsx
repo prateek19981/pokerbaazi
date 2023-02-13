@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import LinearGradient from 'react-native-linear-gradient'
 import { animateTiming } from '../../poker-table-view-new/blocks'
+import { AppLanguage } from '../../../../models/app-state'
 
 export const PokerModalNarratorText = observer(
   forwardRef((props: NarratorTextProps, ref) => {
@@ -20,7 +21,7 @@ export const PokerModalNarratorText = observer(
     const store = useStores()
     const animatedTextOpacity = useSharedValue(1)
     const animatedTextTranslate = useSharedValue(0)
-    const { tutorialInHindi } = store.AppStateStore
+    const { appLanguage } = store.AppStateStore
 
     const TextContainerStyle = useAnimatedStyle(() => {
       return {
@@ -44,11 +45,10 @@ export const PokerModalNarratorText = observer(
     const updateText = async (params) => {
       const { text, sound } = params
       const { muteTutorialAudio } = store.AppStateStore
-      const languagePreferred = tutorialInHindi ? 'hindi' : 'english'
+      const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
       const audio = sound?.[languagePreferred]
-
       if (audio) {
-        await audioPlayerRef.current.resetAudio()
+        audioPlayerRef.current?.resetAudio()
         setSound(audio)
       }
 
@@ -59,10 +59,7 @@ export const PokerModalNarratorText = observer(
       ])
 
       /** resetting animation so that new animation can be animated again */
-      await Promise.all([
-        animateTiming(animatedTextOpacity, 0, { duration: 0 }),
-        animateTiming(animatedTextTranslate, -1, { duration: 0 })
-      ])
+      await Promise.all([animateTiming(animatedTextOpacity, 0, { duration: 0 }), animateTiming(animatedTextTranslate, -1, { duration: 0 })])
 
       if (text?.[languagePreferred]) {
         setNarratorText(text[languagePreferred])
@@ -75,23 +72,27 @@ export const PokerModalNarratorText = observer(
       ])
 
       /** playing audio at the end when animation and state of new sound has been set. */
-      if (audio) {
-        audioPlayerRef.current.play()
-        audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
+      if (audio && audioPlayerRef.current) {
+        const isLoaded = await audioPlayerRef.current.load(audio + '.mp3')
+        if (isLoaded) {
+          if (!store.PokerTables?.activeTable?.pauseGameplay) {
+            audioPlayerRef.current.play()
+          }
+          audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
+        }
       }
-
     }
 
     const resetHandler = () => {
-      audioPlayerRef.current.resetAudio()
+      audioPlayerRef.current?.resetAudio()
       setSound('')
     }
 
     const toggleAudio = (state) => {
       if (state?.pause) {
-        audioPlayerRef.current.pause()
+        audioPlayerRef.current?.pause()
       } else {
-        audioPlayerRef.current.play()
+        audioPlayerRef.current?.play()
       }
     }
 
@@ -151,13 +152,7 @@ export const PokerModalNarratorText = observer(
           end={{ x: 1, y: 0.1 }}
           style={styles.TextContainer}
         >
-          <CustomAudioPlayerComponent
-            ref={audioPlayerRef}
-            audio={sound}
-            isMainPlayer={true}
-            childStyling={styles.ProgressStyle}
-            childProgressSize={Device.screenWidth / 15}
-          >
+          <CustomAudioPlayerComponent ref={audioPlayerRef} childStyle={styles.ProgressStyle} childProgressSize={Device.screenWidth / 15}>
             <CustomImage style={styles.NarratorImage} source={images['image_narrator']} />
           </CustomAudioPlayerComponent>
           <Animated.View style={[styles.Flex, TextContainerStyle]}>

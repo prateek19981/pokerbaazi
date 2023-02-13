@@ -1,5 +1,5 @@
-import React, { useCallback, useRef } from 'react'
-import { Text, View } from 'react-native'
+import React, { useCallback, useEffect, useRef } from 'react'
+import { View } from 'react-native'
 
 import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImageBackground, SwipeModal, StatusBar } from '@components'
 import { colors } from '@theme'
@@ -18,14 +18,24 @@ export const HeadToPracticeTableModal = observer(() => {
   const buttonAnimationRef = useRef(null)
 
   const { headToPracticeGamesModalVisible } = store.UserStore
+  const { appLanguage } = store.AppStateStore
 
   useFocusEffect(
     useCallback(() => {
       if (headToPracticeGamesModalVisible) {
-        buttonAnimationRef.current.animateButton()
+        buttonAnimationRef.current?.animateButton()
       }
     }, [headToPracticeGamesModalVisible]),
   )
+
+  useEffect(() => {
+    if (headToPracticeGamesModalVisible) {
+      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_COMPLETED, store.AuthStore, {
+        hands_completed: 2,
+        language: appLanguage
+      })
+    }
+  }, [headToPracticeGamesModalVisible])
 
   const hide = useRef(() => {
     store.UserStore.setHeadToPracticeGamesModalVisible(false)
@@ -33,18 +43,22 @@ export const HeadToPracticeTableModal = observer(() => {
 
   const navigateToPracticeTable = useRef((userClicked?: boolean) => {
     const { tutorialScreenNo, headToPracticeGamesModalVisible } = store.UserStore
+    const { appLanguage } = store.AppStateStore
 
     if (!headToPracticeGamesModalVisible) {
       return
     }
 
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED_COMPLETED, store.AuthStore, {
-      screenNumber: tutorialScreenNo,
-      source: userClicked ? 'manual' : 'auto'
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_PRACTICE_CLICKED, store.AuthStore, {
+      screen_number: tutorialScreenNo,
+      hands_completed: 2,
+      source: userClicked ? 'manual' : 'auto',
+      language: appLanguage
     })
+
     hide()
     navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
-    buttonAnimationRef.current.resetAnimation()
+    buttonAnimationRef.current?.resetAnimation()
   }).current
 
   if (!headToPracticeGamesModalVisible) {
@@ -68,8 +82,8 @@ export const HeadToPracticeTableModal = observer(() => {
           slideDirection={'bottom'}
         >
           <View style={styles.ModalBackground}>
-            <CustomImageBackground source={images['image_background_tutorial_0']} style={styles.ImageBackground}>
-              <CustomFastImage source={images['image_desk_tutorial_0']} style={styles.TableBackground} resizeMode="contain" />
+            <CustomImageBackground source={images['image_background_tutorial_1']} style={styles.ImageBackground}>
+              <CustomFastImage source={images['image_desk_tutorial_1']} style={styles.TableBackground} resizeMode="contain" />
               <CustomFastImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
               <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie

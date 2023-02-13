@@ -190,15 +190,14 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/^(?:0|[1-9]\d+|)?(?:.?\d{0,2})?$/g, '')
-      let updatedValue = value ? parseInt(value) : ''
+      value = value.replace(/\D/g, '')
+      value = value ? parseInt(value) : ''
       if (value !== '' && !isNaN(value)) {
-        updatedValue = validateValue(value)
-        setSliderContent(updatedValue)
-        sliderRef.current?.setValue(updatedValue)
+        setSliderContent(value)
+        sliderRef.current?.setValue(value)
       }
 
-      setBuyInInput(updatedValue)
+      setBuyInInput(value)
     }
 
     const validateBuyInAmount = () => {
@@ -539,7 +538,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         eventName = table?.isTourney ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
       }
       trackCustomEventFB(eventName, store.AuthStore, {
-        roomId: table.roomId,
+        roomId: table?.roomId,
         buyIn,
       })
     }

@@ -17,7 +17,7 @@ export interface CustomYoutubeIframeProps {
   /**
    * callback for capturing video elapsed duration
    */
-  onVideoProgress?: ({ eventData, eventElapsedSec, videoDurationPercentage }) => void;
+  onVideoProgress?: ({ currentVideoProgress, eventElapsedSec, videoDurationPercentage }) => void;
 
   /**
    * callback for when the player's state changes.

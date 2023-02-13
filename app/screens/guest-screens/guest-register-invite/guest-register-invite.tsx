@@ -21,6 +21,7 @@ import WalletIcon from './assets/wallet-icon.svg'
 import { useRegisterHook } from './guest-register-hook'
 
 import { makeStyles } from './guest-register-invite.styles'
+import { translate } from '@translate'
 
 export interface GuestRegisterInviteProps {
   route?: any
@@ -144,8 +145,9 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   const handleContactUsBtn = () => {
     navigation.navigate('GuestBrowserView', {
-      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
-      title: 'Contact Us',
+      uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
+      title: translate("auth.contactUs"),
+      showHeader: !Device.isFull,
     })
   }
 

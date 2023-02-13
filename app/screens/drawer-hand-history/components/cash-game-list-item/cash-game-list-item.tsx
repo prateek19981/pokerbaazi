@@ -60,7 +60,7 @@ export const CashGameItem = (props) => {
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderIconContainer}>
           <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId] || 'NA'}</CustomText>
-          {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomTag} />}
+          {isZoomGame && <CustomImage source={images['image_flash_logo']} style={styles.ZoomTag} />}
           {isAllInFold && <CustomImage source={images['image_aof_tag']} style={styles.AofTag} />}
         </View>
         <View style={styles.TimeIconContainer}>

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { PanGestureHandler } from 'react-native-gesture-handler'
@@ -12,6 +12,7 @@ import { makeStyles } from './debug-modal.styles'
 import { AppDebug } from '../app-debug'
 import { BlurView } from '@react-native-community/blur'
 import { images } from '@utils'
+import { config } from '@config'
 
 const BUTTON_SIZE = 50
 const MIN_TRANSLATE_X = 0
@@ -78,10 +79,19 @@ export const DebugModal = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const { showDebugModal, showDebugButton } = store.DebuggerStore
+  const { uatConfig } = store.AppStaticConfigStore
 
   const onCloseOptions = useRef(() => {
     store.DebuggerStore.setShowDebugModal(false)
   }).current
+
+  useEffect(() => {
+    if (uatConfig.uatEnabled) {
+      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
+      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+      config.SFS_SERVER.useSSL = true
+    }
+  }, [])
 
   if (showDebugModal) {
     return (

@@ -19,11 +19,12 @@ export interface BlockEmojiProps {
   ref?: Ref<BlockEmojiRef>
   point: AnimatedPoint
   duration: DURATION_TYPE
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((props, ref) => {
 
-  const { point, duration: DURATION } = props
+  const { point, duration: DURATION, blocksNotInitialized } = props
 
   const lottieRef = useRef(null)
   const containerRef = useRef(null)
@@ -142,7 +143,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
     }
 
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX },
@@ -180,11 +181,12 @@ export interface BlockEmojisProps {
   ref?: Ref<BlockEmojisRef>
   duration: DURATION_TYPE
   points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockEmojis: React.FunctionComponent<BlockEmojisProps> = forwardRef((props, ref) => {
 
-  const { points, duration } = props
+  const { points, duration, blocksNotInitialized } = props
 
   const emojisRefs = useRef<BlockEmojiRef[]>([])
 
@@ -200,6 +202,7 @@ export const BlockEmojis: React.FunctionComponent<BlockEmojisProps> = forwardRef
     <>
       {points.seats.map((point, seatId) => (
         <BlockEmoji
+          blocksNotInitialized={blocksNotInitialized}
           ref={ref => { emojisRefs.current[seatId] = ref }}
           key={`player-emoji-${seatId}`}
           duration={duration}

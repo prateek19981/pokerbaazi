@@ -1,9 +1,10 @@
 import React, { FunctionComponent } from "react"
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs"
-import { Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device } from '@utils'
 import { useTheme } from "@theme"
 import { makeTopTabBarScreenOptions, TAB_BAR_TOURNEY_DETAILS_HEIGHT } from "@navigation"
 import { CustomText } from '@components'
+
 import { styles } from './home-tourney-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
@@ -37,6 +38,7 @@ export const HomeTourneyTopNavigator: FunctionComponent<HomeTourneyTopNavigatorP
             <Tab.Screen name={tab.name}
               key={tab.name}
               options={{
+                tabBarItemStyle: [styles.TabBarItem, { width: width / tabs.length }],
                 tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, {
                   color: focused
                     ? colors.bottomTabNavigatorIconColorActive

@@ -23,7 +23,7 @@ import { TableCoinsPopupButton } from '../poker-table-view-new/components/table-
 import { tableBackgrounds, tableDesks } from './assets'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
-import { GameVariants, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { GameVariants, GAME_LIST_TYPE } from '@constants'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
@@ -35,8 +35,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const { roomId, sharedComponents } = props
 
   const store = useStores()
-  const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-  const tableIndex = store.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
+  const table = store.PokerTables?.openTables?.find((table) => table.roomId === roomId)
+  const tableIndex = store.PokerTables?.openTables?.findIndex((table) => table.roomId === roomId)
   const gameState = table?.c?.gameState
   const prevRoomId = useRef<number>(null)
   // numberOfCards, numberOfSeats - params added in table store
@@ -49,7 +49,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
   const appStateRef = useRef(AppState.currentState)
 
-  const appStateHandler = async (nextAppState: AppStateStatus) => {
+  const appStateHandler = (nextAppState: AppStateStatus) => {
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
       // Firing dummy table-connect to clear open cards
@@ -314,11 +314,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     if (!store.PokerTables.isShowHandStrengthSelected) {
-      blocks.handStrength?.current?.hide()
-      modals.handStrengthMeter?.current?.hide()
+      blocks.handStrength.current?.hide()
+      modals.handStrengthMeter.current?.hide()
     } else {
       if (gameState?.userSeated) {
-        modals.handStrengthMeter?.current?.show()
+        modals.handStrengthMeter.current?.show()
       }
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
@@ -334,11 +334,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
-      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} table={table} roomId={roomId} />
-      <TableCloseButton modals={modals} table={table} gameState={gameState}/>
-      <TableNextButton modals={modals} table={table} gameState={gameState}/>
-      <TableSoundButton modals={modals} table={table} gameState={gameState}/>
-      <TablePauseButton modals={modals} table={table} gameState={gameState}/>
+      <TableCoinsPopupButton sharedComponents={sharedComponents} gameState={gameState} roomId={roomId} table={table} />
+
+      {table.isTutorial ? (
+        <>
+          <TableCloseButton modals={modals} />
+          <TableNextButton table={table} />
+          <TableSoundButton table={table} />
+          <TablePauseButton table={table} />
+        </>
+      ) : null}
 
       <View style={styles.TableContainer}>
         <CustomImage

@@ -30,10 +30,10 @@ export const PokerToolTipModal = observer(
       const { pauseGameplay } = store.PokerTables.activeTable
 
       if (data.title === 'sound') {
-        data.title = muteTutorialAudio ? 'Unmute' : 'Mute'
+        data.title = muteTutorialAudio ? 'Unmute  ' : 'Mute  '
       }
       if (data.title === 'pause') {
-        data.title = pauseGameplay ? ' Play' : ' Pause'
+        data.title = pauseGameplay ? '  Play' : '  Pause'
       }
       setState(() => {
         return { ...state, ...data }
@@ -59,10 +59,10 @@ export const PokerToolTipModal = observer(
         enableSwipe={false}
         backdropColor={colors.transparent}
         containerStyle={styles.Container}
-        slideDirection={slideInDirection}
+        slideDirection={slideInDirection as any}
       >
         <CustomImageBackground source={images[customImageName]} resizeMode={'contain'} style={styles.TextContainer}>
-          <Text style={styles.HandRankingText}>{title}</Text>
+          <Text style={styles.ToolTipText}>{title}</Text>
         </CustomImageBackground>
       </SwipeModal>
     )

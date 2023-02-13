@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -39,6 +39,7 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
+import { Sentry } from '@services'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -56,6 +57,7 @@ const InitialLayout = {
   width: Device.screenWidth,
   height: Device.screenHeight
 }
+
 const MainTabs = createMaterialTopTabNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
@@ -127,15 +129,15 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
     <>
       <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'} detachInactiveScreens={true}>
         <LobbyTabs.Screen name='Home' component={Screens.LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-          {
-            store.AppStaticConfigStore.rewardsConfig.rewardsEnabled
-              ? <LobbyTabs.Screen name='Rewards' component={Screens.LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
-              : <LobbyTabs.Screen name='Referral' component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
-          }
-          <LobbyTabs.Screen name='Winners' component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
-          <LobbyTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
-          <LobbyTabs.Screen name='More' component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
-        </LobbyTabs.Navigator>
+        {
+          store.AppStaticConfigStore.rewardsConfig.rewardsEnabled
+            ? <LobbyTabs.Screen name='Rewards' component={Screens.LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
+            : <LobbyTabs.Screen name='Referral' component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
+        }
+        <LobbyTabs.Screen name='Winners' component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
+        <LobbyTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
+        <LobbyTabs.Screen name='More' component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
+      </LobbyTabs.Navigator>
       <Screens.LobbyDrawer />
     </>
   )
@@ -309,15 +311,21 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
   }, [store.lobbyConnector])
 
+  const initialRouteName = store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? 'WelcomeUser' : 'LobbyNavigator'
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
-      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props} initialRouteName={initialRouteName}>
+        {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
+          <>
+            <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={styles.fadeScreenConfig} />
+          </>
+        ) : null}
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyTabsNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
+
         <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='WelcomeUser' component={Screens.WelcomeUser} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='LoadingExperience' component={Screens.LoadingExperience} options={styles.fadeScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesJoinTableModal' component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesCreateTableModal' component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig}/>
@@ -400,7 +408,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='PersonalisedTargetExpiredTargetsList' component={Screens.PersonalisedTargetExpiredTargetsList} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PersonalisedTargetSummary' component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PersonalisedTargetDetails' component={Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='VideoPlayer' component={Screens.VideoPlayer} options={styles.mainScreenConfig}/>
         {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
       </LobbyStack.Navigator>
@@ -475,7 +482,6 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
         <LobbyFreeStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
       </LobbyFreeStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
@@ -550,7 +556,6 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
-        <LobbySchoolStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='Cashier' component={Screens.CashierMain} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='CashierVerifyAccount' component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig}/>
       </LobbySchoolStack.Navigator>
@@ -574,37 +579,47 @@ const GuestStackNavigator = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
+  const [isLoaded, setLoaded] = useState(false)
+
   useEffect(() => {
-    if (store.AuthStore.autoLogout) {
-      navigation.navigate('HomeNavigator')
+    if (isLoaded && store.AuthStore.autoLogout) {
+      navigation.navigate('GuestAutoLogout')
     }
-  }, [store.AuthStore.autoLogout])
+  }, [isLoaded, store.AuthStore.autoLogout])
+
+  useEffect(() => setLoaded(true), [])
+
+  if (!isLoaded) return null
 
   return (
-    <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-      {store.AuthStore.autoLogout && (
-        <GuestStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
-      )}
-      {/* <GuestStack.Screen name='GuestWelcome' component={Screens.GuestWelcome} options={styles.mainScreenConfig}/> */}
-      <GuestStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestRegisterInvite' component={Screens.GuestRegisterInvite} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestVerifyMobile' component={Screens.GuestVerifyMobile} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestBrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
-      {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
-    </GuestStack.Navigator>
+    <>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
+      <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+        {store.AuthStore.autoLogout && (
+          <GuestStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
+        )}
+        <GuestStack.Screen name='GuestWelcome' component={Screens.GuestWelcome} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestRegisterInvite' component={Screens.GuestRegisterInvite} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestVerifyMobile' component={Screens.GuestVerifyMobile} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestBrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
+        <GuestStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
+        {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<GuestStack.Screen name={'Storybook'} component={Storybook}/>)}
+      </GuestStack.Navigator>
+    </>
   )
 })
 
 const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
   const { colors } = useTheme()
+
   const appOpenScript = async () => {
     const installParams = await getBranchInstallParams()
     if (installParams['~channel']) {
@@ -626,6 +641,15 @@ const SwitchTabsNavigator = observer((props) => {
     appOpenScript()
   }, [])
 
+  useEffect(() => {
+    if (store.AuthStore.isLoggedIn) {
+      Sentry.setUser({
+        id: store.AuthStore.userId,
+        username: store.AuthStore.userNickname,
+      })
+    }
+  }, [store.AuthStore.isLoggedIn])
+
   let stackNavigatorComponent = LobbyStackNavigator
   if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator
   else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
@@ -641,11 +665,18 @@ const SwitchTabsNavigator = observer((props) => {
         backBehavior={'history'}
         tabBar={() => null}
         sceneContainerStyle={SceneContainerStyle}
+        initialRouteName={'HomeNavigator'}
         initialLayout={InitialLayout}
         {...props}
       >
-        <MainTabs.Screen name='HomeNavigator' component={store.AuthStore.isLoggedIn ? stackNavigatorComponent : GuestStackNavigator} />
+        {
+          store.AuthStore.isLoggedIn
+            ? <MainTabs.Screen name='HomeNavigator' component={stackNavigatorComponent} />
+            : <MainTabs.Screen name='HomeNavigator' component={GuestStackNavigator} />
+        }
+
         <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
+
       </MainTabs.Navigator>
       {
         Device.isRelease ? null : (
@@ -672,4 +703,4 @@ const MainStackNavigator = (props) => {
   )
 }
 
-export const RootNavigator = MainStackNavigator
+export const RootNavigator = Device.isIOS ? SwitchTabsNavigator : MainStackNavigator

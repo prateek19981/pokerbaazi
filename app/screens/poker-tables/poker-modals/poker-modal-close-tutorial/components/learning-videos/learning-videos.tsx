@@ -1,26 +1,57 @@
-import React from 'react'
-import { Text, View } from 'react-native'
-
-import { CustomImage, CustomImageBackground } from '@components'
-
+import React, { useRef, useState } from 'react'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomVideo } from '@components'
 import { styles } from './learning-videos.styles'
 import { images } from '@utils'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
+import { View } from 'react-native'
+import { AppLanguage } from '../../../../../../models/app-state'
 
 interface LearningVideosProps {
-  video: any
+  videoRef: any
 }
 
-export const LearningVideos = (props: LearningVideosProps) => {
-  const { video } = props
+export const LearningVideos = observer((props: LearningVideosProps) => {
+  const [showVideo, setShowVideo] = useState(false)
+  const store = useStores()
+  const { learnVideoConfig } = store.AppStaticConfigStore
+  const { appLanguage } = store.AppStateStore
+
+  const { videoRef } = props
+
+  const onPress = useRef(() => {
+    setShowVideo(!showVideo)
+  }).current
+
+  const uri = appLanguage === AppLanguage.HINDI ? learnVideoConfig?.videoUrlHi : learnVideoConfig?.videoUrlEn
+
   return (
     <View style={styles.Container}>
-      <View style={styles.VideoContainer} key={video?.videoId}>
-        <CustomImageBackground style={styles.VideoImage} resizeMode={'contain'} source={video?.thumbnail}>
-          <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_play_button']} />
+      {!showVideo || !uri ? (
+        <CustomImageBackground
+          style={styles.VideoImage}
+          resizeMode={'contain'}
+          source={images[appLanguage === AppLanguage.HINDI ? 'image_learn_poker_hindi' : 'image_learn_poker_english']}
+        >
+          <CustomPressable style={styles.ButtonContainer} useRn={true} onPress={onPress}>
+            <CustomImage style={styles.PlayButton} resizeMode={'contain'} source={images['image_play_button']} />
+          </CustomPressable>
+          <View style={styles.Overlay}></View>
         </CustomImageBackground>
-        <Text style={styles.Title}>{video?.title}</Text>
-        <Text style={styles.Duration}>{video?.duration}</Text>
+      ) : (
+        <CustomVideo
+          ref={videoRef}
+          style={[styles.VideoImage, styles.Video]}
+          source={{ uri }}
+          isLooping={false}
+          useNativeControls={true}
+          shouldPlay={true}
+        />
+      )}
+      <View>
+        <CustomText style={styles.Title}>{learnVideoConfig?.videoTitle}</CustomText>
+        <CustomText style={styles.Duration}>{learnVideoConfig?.videoDurationText}</CustomText>
       </View>
     </View>
   )
-}
+})

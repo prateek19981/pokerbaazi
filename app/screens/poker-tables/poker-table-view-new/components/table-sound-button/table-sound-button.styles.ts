@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    top: Device.tableShift - 5 * Device.tableScale,
+    top: Device.tableShift - Device.tableScale,
     right: 10,
     zIndex: 11,
     padding: 15,

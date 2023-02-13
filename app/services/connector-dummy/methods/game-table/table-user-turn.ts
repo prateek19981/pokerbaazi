@@ -25,7 +25,7 @@ function getStatusName(this: DummyRoomHandler, response: any) {
 
 function getCurrentUserSeatId(this: DummyRoomHandler, response: any) {
   const user = this.userList.find((_user) => _user.username === response.whoseTurn)
-  return user?.seatId
+  return user?.seatId ?? -1
 }
 
 function getTurnInfo(this: DummyRoomHandler, response: any) {
@@ -85,7 +85,7 @@ function getSpinnerInfo(this: DummyRoomHandler, response: any) {
   const seatId = getCurrentUserSeatId.call(this, response)
 
   result.spinnerInfo.timerName = getTimerName.call(this, response)
-  result.spinnerInfo.timerTime = this.parseInt(response.turnTime)
+  result.spinnerInfo.timerTime = this.parseInt(response.turnTime[response.tutorialLanguage || 'english'])
   result.spinnerInfo.turnSeatId = this.parseInt(seatId)
   result.spinnerInfo.availableExtraTime = this.parseInt(response.availableExtraTime)
 

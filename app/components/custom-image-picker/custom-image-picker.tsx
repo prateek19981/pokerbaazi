@@ -9,7 +9,7 @@ import { CustomImagePickerProps } from './custom-image-picker.props'
 export const CustomImagePicker = memo((props: CustomImagePickerProps) => {
 
   const pickerHandler = () => {
-    const imageOptions: ImageLibraryOptions = {}
+    const imageOptions: ImageLibraryOptions = { mediaType: 'mixed' }
     if (props.mediaType) imageOptions.mediaType = props.mediaType
     if (props.quality) imageOptions.quality = props.quality
     if (props.maxHeight) imageOptions.maxHeight = props.maxHeight

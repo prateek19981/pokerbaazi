@@ -1,0 +1,41 @@
+diff --git a/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts b/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
+index 42792c6..d0c6c48 100644
+--- a/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
++++ b/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
+@@ -127,6 +127,16 @@ declare type NavigationHelpersCommon<ParamList extends ParamListBase, State exte
+      * @param action Action object or update function.
+      */
+     dispatch(action: NavigationAction | ((state: State) => NavigationAction)): void;
++
++    /**
++     *  Added to remove the eslint warnings
++     *  Navigate to a route in current navigation tree.
++     *
++     * @param screenName Name of the route to navigate to.
++     * @param [params] Params object for the route.
++     */
++    navigate<RouteName extends keyof ParamList>(screenName:string, params?:any): void;
++
+     /**
+      * Navigate to a route in current navigation tree.
+      *
+diff --git a/node_modules/@react-navigation/core/src/types.tsx b/node_modules/@react-navigation/core/src/types.tsx
+index 20685bb..e09e42c 100644
+--- a/node_modules/@react-navigation/core/src/types.tsx
++++ b/node_modules/@react-navigation/core/src/types.tsx
+@@ -174,6 +174,15 @@ type NavigationHelpersCommon<
+     action: NavigationAction | ((state: State) => NavigationAction)
+   ): void;
+ 
++  /**
++   *  Added to remove the eslint warnings
++   *  Navigate to a route in current navigation tree.
++   *
++   * @param screenName Name of the route to navigate to.
++   * @param [params] Params object for the route.
++   */
++  navigate<RouteName extends keyof ParamList>(screenName:string, params?:any): void;
++
+   /**
+    * Navigate to a route in current navigation tree.
+    *

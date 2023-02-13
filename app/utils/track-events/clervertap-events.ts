@@ -27,7 +27,7 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
 
   CleverTap.recordEvent(eventName,
     {
-      userName: parseString(authDetails.userNickname),
+      userName: parseString(authDetails?.userNickname),
       userId: parseString(authDetails?.userId),
       timeStamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)),
       ...deviceParams,

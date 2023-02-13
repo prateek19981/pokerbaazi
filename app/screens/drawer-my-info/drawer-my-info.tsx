@@ -708,7 +708,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     <CustomText style={styles.ContactText}>{translate('accountApi.customerCareLink')}</CustomText>
                   </CustomTouchableOpacity>
                 </>
-                  : <View style={styles.HowToPlayContainer}><HowToPlayTile /></View>
+                  : <View style={styles.HowToPlayContainer}><HowToPlayTile source={'FREE_APP_DRAWER_MY_INFO'} /></View>
               }
             </View>
           </TouchableWithoutFeedback>

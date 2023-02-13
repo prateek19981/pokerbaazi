@@ -36,7 +36,7 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
   useEffect(() => {
     (async () => {
       setLoading(true)
-      await store.GamingHistoryStore.getHandHistoryDetail(API_GAME_NAME_TYPES[sessionData.gameName] || sessionData.gameName, handId)
+      await store.GamingHistoryStore.getHandHistoryDetail(API_GAME_NAME_TYPES[sessionData.gameName] || 'tournament', handId)
       setLoading(false)
     })()
   }, [handId])
