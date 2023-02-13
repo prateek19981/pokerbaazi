@@ -716,12 +716,12 @@ export class SfsConnector extends SfSBaseConnector {
         }
       }
 
-      Logger.info('handleExtensionResponse', evtParams?.room?.name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
       const room = roomManager.getRoomUsingRoomId(evtParams?.room?.name)
       if (room) {
         room.roomHandler.handleExtensionResponse(evtParams)
       } else {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
+        Logger.info(`Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
         const eventName = evtParams.cmd
         if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
           const { configId, miniGameTypeId, maxSize } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
