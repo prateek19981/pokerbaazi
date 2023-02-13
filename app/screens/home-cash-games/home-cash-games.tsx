@@ -113,7 +113,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const tooltipRef = useRef(null)
 
   const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
-  const listBanners = isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
+
+  const listBanners = isCashGames
+    ? store?.AppConfigStore?.cashGamesList
+    : isAof
+      ? store?.AppConfigStore?.allinOrFoldList
+      : store?.AppConfigStore?.freeRollList
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })

@@ -207,7 +207,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async () => {
       try {
-        store.AppStateStore.updateAppSessionCount()
+        await store.AppStateStore.updateAppSessionCount()
         store.AppBannersStore.fetchAppBanners()
         store.AppStaticConfigStore.fetchAppStaticConfig()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
