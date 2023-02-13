@@ -319,7 +319,11 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
           <>
             <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={styles.fadeScreenConfig} />
+            <LobbyStack.Screen
+              name="LoadingExperience"
+              component={Screens.LoadingExperience}
+              options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }}
+            />
           </>
         ) : null}
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyTabsNavigator} options={styles.mainScreenConfig}/>
