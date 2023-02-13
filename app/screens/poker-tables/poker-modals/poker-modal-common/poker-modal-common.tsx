@@ -96,6 +96,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const show = useRef((data) => {
+    // reset previous text before showing the modal
+    descriptionInputRef.current.setNativeProps({ text: '' })
     commonModalRef?.current && commonModalRef.current.show()
     setData(data)
   }).current
