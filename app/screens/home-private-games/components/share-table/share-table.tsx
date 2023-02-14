@@ -42,7 +42,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   const privateTableShareCustomMetadata = {
     "redirection_type": 'SCREEN',
     "redirection_url": 'HomePrivateGamesJoinTableModal',
-    "invite_code": item.inviteCode.toString(),
+    "invite_code": String(item?.inviteCode),
   }
 
   const copyToClipboard = () => {

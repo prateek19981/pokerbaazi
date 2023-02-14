@@ -92,7 +92,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
     // TODO: move this subscription code to firestore service file or personalised target store
     const subscriber = firestore()
       .collection('user')
-      .doc(userId.toString())
+      .doc(String(userId))
       .onSnapshot(documentSnapshot => {
         const allTargets = documentSnapshot?.data()?.personalisedTarget
         if (allTargets?.length) {

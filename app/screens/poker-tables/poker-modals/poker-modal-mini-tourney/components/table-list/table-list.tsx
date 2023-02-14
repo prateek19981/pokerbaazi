@@ -69,7 +69,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
         data={tableList}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.tableId.toString()}
+        keyExtractor={item => String(item.tableId)}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
         style={styles.ListContainer}
       />
