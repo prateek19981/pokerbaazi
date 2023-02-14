@@ -1,6 +1,6 @@
 import React, { ForwardedRef, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { AppState, AppStateStatus, StyleProp, ViewStyle } from 'react-native'
+import { AppState, AppStateStatus, StyleProp, ViewStyle, View } from 'react-native'
 import { styles, TIMING_CUTOFF, TIMING_HEIGHT } from './block-timing.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
@@ -51,9 +51,12 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     tickCallback.current && tickCallback.current(value)
   }, [])
 
-  const cutoffStyle = useAnimatedStyle(() => ({
-    height: finishing.value ? TIMING_HEIGHT : TIMING_CUTOFF,
-  }))
+  const cutoffStyle = { height: TIMING_CUTOFF }
+
+  // Following is causing issues on Android 7.x
+  // const cutoffStyle = useAnimatedStyle(() => ({
+  //   height: finishing.value ? TIMING_HEIGHT : TIMING_CUTOFF,
+  // }))
 
   const tickerContainerStyle = useAnimatedStyle(() => {
 
@@ -70,14 +73,14 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
-        { scale: 1 + finishing.value * (1 - visibility.value) },
+        // { scale: 1 + finishing.value * (1 - visibility.value) },
       ],
     } : {
       opacity: visibility.value,
       translateX: coords.translateX,
       translateY: coords.translateY,
-      scaleX: 1 + finishing.value * (1 - visibility.value),
-      scaleY: 1 + finishing.value * (1 - visibility.value),
+      // scaleX: 1 + finishing.value * (1 - visibility.value),
+      // scaleY: 1 + finishing.value * (1 - visibility.value),
     }
   })
 
@@ -228,7 +231,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
   return (
     <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
-      <Animated.View style={[styles.Overflow, cutoffStyle]}>
+      <View style={[styles.Overflow, cutoffStyle]}>
         <CustomTextInput ref={timingTextRef} style={styles.AmountTextInput} editable={false} underlineColorAndroid={null}/>
         <CustomLottieView
             style={styles.SpinnerLottie}
@@ -239,7 +242,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
             autoPlay={false}
             resizeMode={'contain'}
           />
-      </Animated.View>
+      </View>
     </Animated.View>
   )
 
