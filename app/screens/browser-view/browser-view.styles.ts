@@ -10,6 +10,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  WebView: {
+    opacity: 0.99
+  },
+
   BrowserView: {
     ...StyleSheet.absoluteFillObject,
     alignItems: 'center',

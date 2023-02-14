@@ -115,6 +115,8 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
             const { data } = event.nativeEvent
             handleBrowserMessage(data)
           }}
+          style={styles.WebView}
+          androidLayerType={'software'}
           onLoadEnd={() => setLoading(false) }
           onLoadError={() => setLoading(false) }
           // For media autoplay
