@@ -246,8 +246,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       modals.commonMessage.current.show({
         header: translate('pokerTable.aofHeader'),
         message: translate('pokerTable.aofInfo'),
-        secondHeader: translate('pokerTable.aofStackResetHeader'),
-        secondDescription: translate('pokerTable.aofStackResetInfo'),
+        leftAlign: true,
         buttons: [
           { label: 'Okay', handler: () => modals.commonMessage.current?.hide() },
         ],
@@ -904,8 +903,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             modals.commonMessage.current.show({
               header: translate('pokerTable.aofHeader'),
               message: translate('pokerTable.aofInfo'),
-              secondHeader: translate('pokerTable.aofStackResetHeader'),
-              secondDescription: translate('pokerTable.aofStackResetInfo'),
+              leftAlign: true,
               buttons: [
                 { label: 'Okay', handler: () => modals.commonMessage.current?.hide() },
               ],
