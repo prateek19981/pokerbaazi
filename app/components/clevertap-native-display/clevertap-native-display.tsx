@@ -31,13 +31,13 @@ export const ClevertapNativeDisplay = observer(() => {
   }
 
   const onSegmentSelected = useRef((segment) => {
-    store.AppStaticConfigStore.fetchAppStaticConfig(segment.segmentKey)
+    store.AppStaticConfigStore.fetchAppStaticConfig(false, segment.segmentKey)
     onModalHide()
   }).current
 
   const getNativeDisplayData = async () => {
     const response = await CleverTap.getCTUserSegment()
-    store.AppStaticConfigStore.fetchAppStaticConfig(response)
+    store.AppStaticConfigStore.fetchAppStaticConfig(false, response)
     setNativeKV(response)
   }
 

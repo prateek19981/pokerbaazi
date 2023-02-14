@@ -26,11 +26,11 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer(() => {
     }
   }, [videoUrl])
 
-  if (!store.AppStateStore.showVideoPlayer || !store.AppStateStore.lastPlayedVideoUrl) {
-    return null
-  } else {
-    store.AppStateStore.showFloatingVideoPlayer(true, store.AppStateStore.lastPlayedVideoUrl, videoWidth, videoHeight)
-  }
+  useEffect(() => {
+    if (store.AppStateStore.showVideoPlayer && store.AppStateStore.lastPlayedVideoUrl) {
+      store.AppStateStore.showFloatingVideoPlayer(true, store.AppStateStore.lastPlayedVideoUrl, videoWidth, videoHeight)
+    }
+  }, [store.AppStateStore.showVideoPlayer, store.AppStateStore.lastPlayedVideoUrl])
 
   return null
 

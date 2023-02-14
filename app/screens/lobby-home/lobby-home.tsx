@@ -125,6 +125,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
   const isInitialDataFetched = useRef(false)
   const isFocused = useIsFocused()
@@ -153,7 +154,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppStaticConfigStore.fetchAppStaticConfig()
+    await store.AppStaticConfigStore.fetchAppStaticConfig(true)
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
@@ -208,8 +209,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     (async () => {
       try {
         await store.AppStateStore.updateAppSessionCount()
+        await store.AppStaticConfigStore.fetchAppStaticConfig()
+        setIsInitialConfigLoading(false)
+
         store.AppBannersStore.fetchAppBanners()
-        store.AppStaticConfigStore.fetchAppStaticConfig()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
@@ -277,10 +280,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         isRefreshing={isRefreshing}
         onRefresh={getAppConfig}
         isNudgeVisible={showUpdatePrompt}
-
+        isLoading={isInitialConfigLoading}
       />
     )
-  }, [isRefreshing, showUpdatePrompt, isDark])
+  }, [isRefreshing, showUpdatePrompt, isDark, isInitialConfigLoading])
 
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
