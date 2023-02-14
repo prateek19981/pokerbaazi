@@ -36,7 +36,7 @@ const TabScreen = React.memo((props:any) => {
   } else {
     return renderScreen({ item, index })
   }
-}, () => true)
+}, (prevProps, nextProps) => prevProps.isCircular === nextProps.isCircular && prevProps.index === nextProps.index)
 
 export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref) => {
   const { tabsData, isCircular, renderScreen, renderTabs, onActiveIndexChange } = props
