@@ -76,7 +76,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         header: data.header || 'Info',
         secondHeader: data.secondHeader,
         secondDescription: data.secondDescription,
-        footerText: data.footerText
+        footerText: data.footerText,
+        leftAlign: data.leftAlign || false
       }
     }
 
@@ -87,6 +88,12 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       footerTextRef.current.setNativeProps({ text: `${data.footerText || ''}` })
     } else {
       secondHeaderRef.current.setNativeProps({ display: 'none' })
+    }
+
+    if (data.leftAlign) {
+      descriptionInputRef.current.setNativeProps({ style: { textAlign: 'left' } })
+    } else {
+      descriptionInputRef.current.setNativeProps({ style: { textAlign: 'center' } })
     }
 
     headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })

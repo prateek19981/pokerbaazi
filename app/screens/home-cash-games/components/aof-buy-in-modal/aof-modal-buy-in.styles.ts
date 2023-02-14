@@ -127,6 +127,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     marginTop: 20,
     marginBottom: 15,
+    width: MODAL_WIDTH - 40,
+    height: 50,
+    borderRadius: 8,
   } as ViewStyle,
 
   BuyInButtonText: {
