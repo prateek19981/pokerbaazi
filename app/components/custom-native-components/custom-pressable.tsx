@@ -1,5 +1,5 @@
 import React, { ForwardedRef, forwardRef, useRef } from 'react'
-import { Animated, GestureResponderEvent, Pressable, PressableProps, ViewStyle } from 'react-native'
+import { Animated, GestureResponderEvent, Pressable, PressableProps } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { commonStyles, useTheme } from '@theme'
 import { makeStyles } from './custom-pressable.styles'
@@ -8,7 +8,6 @@ import { config } from '@config'
 export enum ButtonType {
   DEFAULT = 'default',
   SMALL = 'small',
-  MEDIUM = 'medium',
   LARGE = 'large'
 }
 
@@ -196,16 +195,9 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     previousPressedTimestamp.current = buttonPressedTimestamp
   }
 
-  let customStyle = {
-    width: null,
-    height: null,
-    borderRadius: null
-  } as ViewStyle
-  if ([ButtonType.LARGE, ButtonType.MEDIUM].includes(buttonType)) {
+  let customStyle = { }
+  if (buttonType === ButtonType.LARGE) {
     customStyle = commonStyles.BigButton
-  }
-  if (buttonType === ButtonType.MEDIUM) {
-    customStyle.width = '100%'
   }
 
   if (useRn) {

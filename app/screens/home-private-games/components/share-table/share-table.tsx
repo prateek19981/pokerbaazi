@@ -118,7 +118,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
               </View>
             </CustomTouchableOpacity>
           </View>
-          <CustomPressable buttonType={ButtonType.MEDIUM} onPress={onShare} style={styles.JoinButton} >
+          <CustomPressable onPress={onShare} style={styles.JoinButton} >
             <CustomText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</CustomText>
           </CustomPressable>
         </CardView>
