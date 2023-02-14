@@ -80,7 +80,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible, activeLeaderboards } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, cashGameList, flashGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible, activeLeaderboards } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
@@ -101,7 +101,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFlashList = applyFilters && parseBool(route?.params?.flash)
   const filterDetails = isAof ? aofFilterDetails : (isFlashList ? zoomFilterDetails : cashFilterDetails)
-  const filteredList = isAof ? aofGameList : (isFlashList ? zoomGameList : cashGameList)
+  const filteredList = isAof ? aofGameList : (isFlashList ? flashGameList : cashGameList)
 
   const gameSelected = useRef(null)
   const buyInModalRef = useRef(null)
