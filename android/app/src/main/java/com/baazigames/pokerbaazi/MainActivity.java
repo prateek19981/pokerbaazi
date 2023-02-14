@@ -54,7 +54,7 @@ public class MainActivity extends ReactActivity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
+    super.onCreate(null);
     Bridge.restoreInstanceState(this, savedInstanceState);
 
     switch (BuildConfig.APP_TYPE) {
