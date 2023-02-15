@@ -1101,7 +1101,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             const player = blocks.player?.current?.getByIndex(seatId)
             if (!player) return Promise.resolve()
             return Promise.all([
-              player.getStatus().showSitout(shouldAnimate, false),
+              player.getStatus().hide(false),
               player.setVisibility(shouldAnimate, false),
               player.getSeat().setVisibility(shouldAnimate, true),
             ])
