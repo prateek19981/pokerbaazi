@@ -50,6 +50,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const lastTab = useSharedValue(0)
   const currentTabsLength = useSharedValue(1)
   const activeIndex = useSharedValue(0)
+  const scrollEnabled = useSharedValue(0)
 
   const circularRequired = useSharedValue(false)
 
@@ -62,56 +63,56 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }).current
 
   const setActiveTabIndex = useRef((index, animated = true) => {
-    const prevIndex = tabPositionData.activeIndex
     if (index !== tabPositionData.activeIndex) {
       tabPositionData.activeIndex = index
       activeIndex.value = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
 
-    if (prevIndex !== index) {
-      requestAnimationFrame(() => {
-        sceneViewContainerRef.current?.scrollTo({ x: initialScrollOffset.value + (index * width), animated })
-      })
-    }
+    scrollEnabled.value = 0
+    requestAnimationFrame(() => {
+      sceneViewContainerRef.current?.scrollTo({ x: initialScrollOffset.value + (index * width), animated })
+    })
   }).current
 
-  const onScrollEvent = useAnimatedScrollHandler((event) => {
-    scrollX.value = event.contentOffset.x - initialScrollOffset.value
+  const onScrollEvent = useAnimatedScrollHandler({
+    onBeginDrag: () => { scrollEnabled.value = 1 },
+    onScroll: (event) => {
+      scrollX.value = event.contentOffset.x - initialScrollOffset.value
 
-    const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
-    if (circularRequired.value) {
+      const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
+      if (circularRequired.value) {
 
-      const distanceToEdge = Math.abs(scrollX.value % width)
-      if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
+        const distanceToEdge = Math.abs(scrollX.value % width)
+        if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
 
-        lastTab.value = 0
-        firstTab.value = 0
+          lastTab.value = 0
+          firstTab.value = 0
 
-        scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
+          scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
 
-      } else {
-        if (scrollX.value > (width * (currentTabsLength.value - 1))) {
-          if (firstTab.value !== 1) {
-            firstTab.value = 1
+        } else {
+          if (scrollX.value > (width * (currentTabsLength.value - 1))) {
+            if (firstTab.value !== 1) {
+              firstTab.value = 1
+              lastTab.value = 0
+            }
+          } else if (scrollX.value < 0) {
+            if (lastTab.value !== 1) {
+              firstTab.value = 0
+              lastTab.value = 1
+            }
+          } else {
+            firstTab.value = 0
             lastTab.value = 0
           }
-        } else if (scrollX.value < 0) {
-          if (lastTab.value !== 1) {
-            firstTab.value = 0
-            lastTab.value = 1
-          }
-        } else {
-          firstTab.value = 0
-          lastTab.value = 0
         }
       }
-    }
 
-    if (newIndex !== activeIndex.value) {
-      tabPositionData.activeIndex = newIndex
-      activeIndex.value = newIndex
-      runOnJS(onActiveIndexChange)(newIndex)
+      if (newIndex !== activeIndex.value && scrollEnabled.value) {
+        activeIndex.value = newIndex
+        runOnJS(onActiveIndexChange)(newIndex)
+      }
     }
 
   }, [tabsData.length, isCircular])
@@ -145,7 +146,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         <Animated.ScrollView
           ref={sceneViewContainerRef}
           style={styles.ScenesContainer}
-          scrollEnabled={tabsData.length > 1}
           horizontal={true}
           showsHorizontalScrollIndicator={false}
           snapToInterval={width}
