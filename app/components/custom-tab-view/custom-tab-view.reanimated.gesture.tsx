@@ -70,12 +70,11 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }).current
 
   const setActiveTabIndex = useRef((index, animated = true) => {
-
-    tabPositionData.activeIndex = index
     activeIndex.value = index
     scrollX.value = -(index * width)
 
     if (index !== tabPositionData.activeIndex) {
+      tabPositionData.activeIndex = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
 
@@ -184,7 +183,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         <PanGestureHandler
           onGestureEvent={onGestureEvent}
           enabled={isCircularRequired}
-          activeOffsetX={[-1, 1]}
+          activeOffsetX={[-10, 10]}
           activeOffsetY={[-1000000, 1000000]}
         >
           <Animated.View style={animatedStyle}>
