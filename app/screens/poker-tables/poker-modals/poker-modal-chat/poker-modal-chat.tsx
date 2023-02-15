@@ -22,6 +22,17 @@ import { styles } from './poker-modal-chat.style'
 
 const CHAT_OPTION_ITEM_HEIGHT = 50
 
+const isDeprecatedAndroid = Device.isAndroid && Device.getAndroidVersion() <= 28
+const DeprecatedChat = () => (
+  <GenericErrorLottie
+    containerStyle={{}}
+    detail={'Chat is only supported on Android Version 10 & above'}
+    lottieSource={images['image_no_chats']}
+    isLottie={false}
+    isImage={true}
+  />
+)
+
 const CancelButton = props => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
@@ -842,7 +853,7 @@ const PokerModalChatComponent = memo(
             keyboardVerticalOffset={15}
             enabled={!(Device.isAndroid && [28, 29].includes(Number(Platform.Version))) }
           >
-           {chatContent()}
+           {isDeprecatedAndroid ? <DeprecatedChat /> : chatContent()}
           </CustomKeyboardAvoidingView>
         </View>
       </SwipeModal>
