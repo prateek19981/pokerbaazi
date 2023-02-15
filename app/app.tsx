@@ -130,7 +130,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     addNotificationListener(appNotificationListener)
     appTrackingTransparency()
     pushNotificationPermission()
-    store.AppStaticConfigStore.fetchAppStaticConfig()
+    store.AppStaticConfigStore.fetchDefaultAppStaticConfig()
 
     AppState.addEventListener('change', appStateListener)
     CleverTap.init()

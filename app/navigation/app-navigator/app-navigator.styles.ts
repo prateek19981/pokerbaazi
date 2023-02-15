@@ -12,6 +12,10 @@ export const fadeScreenConfig: NativeStackNavigationOptions = {
   animation: 'fade',
 }
 
+export const disableGestureConfig: NativeStackNavigationOptions = {
+  gestureEnabled: false
+}
+
 export const baseModalConfig: NativeStackNavigationOptions =
   Device.isAndroid
     ? mainScreenConfig

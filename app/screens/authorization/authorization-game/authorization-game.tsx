@@ -18,7 +18,7 @@ const AuthorizationErrorModal = ({ onLogout, onRetry, isRetrying, errorMessage }
     <View style={styles.Container}>
       <View style={styles.ErrorComponent}>
         <GenericErrorLottie
-          detail={errorMessage.toString()}
+          detail={String(errorMessage)}
           lottieSource={images['image_no_internet']}
           isLottie={false}
           isImage={true}

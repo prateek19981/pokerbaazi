@@ -157,7 +157,7 @@ const AOFModalBuyInComponent = memo(
           </View>
           <View style={styles.ContentContainer}>
               <View ref={errorFalseRef}>
-                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
+                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>Buy-in For ₹</CustomText>
                   <CustomTextInput
                     ref={inputRef}

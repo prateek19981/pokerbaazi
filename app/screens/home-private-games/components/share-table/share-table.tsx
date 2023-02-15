@@ -42,7 +42,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   const privateTableShareCustomMetadata = {
     "redirection_type": 'SCREEN',
     "redirection_url": 'HomePrivateGamesJoinTableModal',
-    "invite_code": item.inviteCode.toString(),
+    "invite_code": String(item?.inviteCode),
   }
 
   const copyToClipboard = () => {
@@ -118,7 +118,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
               </View>
             </CustomTouchableOpacity>
           </View>
-          <CustomPressable buttonType={ButtonType.LARGE} onPress={onShare} style={styles.JoinButton} >
+          <CustomPressable onPress={onShare} style={styles.JoinButton} >
             <CustomText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</CustomText>
           </CustomPressable>
         </CardView>

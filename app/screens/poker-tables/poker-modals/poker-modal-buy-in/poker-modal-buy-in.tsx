@@ -630,6 +630,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         const maxBuyIn = gameState.gameMaxBuyIn
         if (gameState.userStake > maxBuyIn) {
           table.c.joinGame(seatId, maxBuyIn, false)
+          store.AppStateStore.updateAoFBuyInCount()
           return
         }
       }
