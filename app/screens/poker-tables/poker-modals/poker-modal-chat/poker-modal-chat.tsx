@@ -22,7 +22,6 @@ import { styles } from './poker-modal-chat.style'
 
 const CHAT_OPTION_ITEM_HEIGHT = 50
 
-const isDeprecatedAndroid = Device.isAndroid && Device.getAndroidVersion() <= 28
 const DeprecatedChat = () => (
   <GenericErrorLottie
     containerStyle={{}}
@@ -827,6 +826,8 @@ const PokerModalChatComponent = memo(
     }, [chatInputRef.current])
 
     useImperativeHandle(ref, () => ({ show, hide }))
+
+    const isDeprecatedAndroid = Device.isAndroid && Device.getAndroidVersion() <= 28
 
     return (
       <SwipeModal
