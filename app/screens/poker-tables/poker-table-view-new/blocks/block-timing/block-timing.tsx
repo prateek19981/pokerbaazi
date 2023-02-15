@@ -28,6 +28,8 @@ const TIMER_LOTTIE_FRAMERATE = 60
 const TIMER_LOTTIE_FRAMES = 60
 const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
+const cutoffStyle = { height: TIMING_CUTOFF }
+
 export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRef<BlockTimingRef>) => {
 
   const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
@@ -37,7 +39,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   const lottieRef = useRef(null)
   const intervalRef = useRef(null)
 
-  const finishing = useSharedValue(0, true)
+  // const finishing = useSharedValue(0, true)
   const visibility = useSharedValue(visible ? 1 : 0, true)
   const visibilityRef = useRef(!!visible)
   const timestampRef = useRef(null)
@@ -50,8 +52,6 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     timingTextRef.current?.setNativeProps({ text: `0${value}`.slice(-2) })
     tickCallback.current && tickCallback.current(value)
   }, [])
-
-  const cutoffStyle = { height: TIMING_CUTOFF }
 
   // Following is causing issues on Android 7.x
   // const cutoffStyle = useAnimatedStyle(() => ({
@@ -111,7 +111,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       const endingTimestamp = Date.now() + milliseconds
       let timingTextValue = Math.round(Math.max(0, milliseconds) / 1000)
 
-      finishing.value = 0
+      // finishing.value = 0
       visibility.value = 0
       timestampRef.current = { start: Date.now(), end: endingTimestamp }
       visibilityRef.current = false
@@ -149,10 +149,10 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
             if (currentTime === 0) {
               clearInterval(intervalRef.current)
               intervalRef.current = null
-              finishing.value = 1
+              // finishing.value = 1
               await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
               visibilityRef.current = false
-              finishing.value = 0
+              // finishing.value = 0
               timestampRef.current = null
             }
           }
@@ -179,7 +179,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       intervalRef.current = null
 
       isLock.current = true
-      finishing.value = 0
+      // finishing.value = 0
       timestampRef.current = null
       lottieRef.current?.pause()
 
@@ -208,7 +208,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       intervalRef.current = null
 
       isLock.current = true
-      finishing.value = 0
+      // finishing.value = 0
       timestampRef.current = null
       lottieRef.current?.pause()
 
