@@ -5,7 +5,7 @@ import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, AndroidUtils } from '@utils'
 import React, { observer } from 'mobx-react-lite'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming } from '../poker-tables/poker-table-view-new/blocks'
@@ -90,7 +90,7 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
           {translate(isProPlayer ? 'tutorial.loadingExperience' : 'tutorial.loadingTutorial')}
         </CustomText>
       </View>
-      <Animated.View style={[styles.Progress, progressStyle]}></Animated.View>
+      <Animated.View style={[styles.Progress, !AndroidUtils.isDeprecatedAndroid() && progressStyle]}></Animated.View>
 
       <View style={styles.ListContainer}>
         {achievementsConfig.map((item, index) => {

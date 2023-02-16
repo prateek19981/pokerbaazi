@@ -827,8 +827,6 @@ const PokerModalChatComponent = memo(
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
-    const isDeprecatedAndroid = Device.isAndroid && Device.getAndroidVersion() <= 28
-
     return (
       <SwipeModal
         tag={'PokerModalChat'}
@@ -854,7 +852,7 @@ const PokerModalChatComponent = memo(
             keyboardVerticalOffset={15}
             enabled={!(Device.isAndroid && [28, 29].includes(Number(Platform.Version))) }
           >
-           {isDeprecatedAndroid ? <DeprecatedChat /> : chatContent()}
+           {AndroidUtils.isDeprecatedAndroid() ? <DeprecatedChat /> : chatContent()}
           </CustomKeyboardAvoidingView>
         </View>
       </SwipeModal>

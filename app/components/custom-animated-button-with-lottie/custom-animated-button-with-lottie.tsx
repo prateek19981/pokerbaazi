@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useState } from 'react'
 import { Text, View } from 'react-native'
 import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
-import { images } from '@utils'
+import { AndroidUtils, images } from '@utils'
 
 import { styles } from './custom-animated-button-with-lottie.styles'
 import { CustomLottieView } from '../custom-lottie-view'
@@ -49,7 +49,7 @@ export const CustomAnimatedButtonWithLottie = memo(
         <CustomLottieView style={styles.DownArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
         <CustomTouchableOpacity style={styles.ButtonContainer} onPress={handleOnPress} activeOpacity={0.7}>
           <>
-            <Animated.View style={[styles.Progress, progressStyle]}></Animated.View>
+            <Animated.View style={[styles.Progress, !AndroidUtils.isDeprecatedAndroid() && progressStyle]}></Animated.View>
             <Text style={styles.ButtonText}>{title}</Text>
             <CustomImage source={images['image_ribbon']} style={styles.RibbonImage} />
           </>
