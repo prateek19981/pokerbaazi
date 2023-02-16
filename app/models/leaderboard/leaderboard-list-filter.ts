@@ -1,17 +1,25 @@
 import { types } from 'mobx-state-tree'
 
+// const filterConfig = [
+//   { key: 'gameTypeTexas', title: 'Texas' },
+//   { key: 'gameTypePlo', title: 'PLO' },
+//   { key: 'blindsMicro', title: 'Micro' },
+//   { key: 'blindsLow', title: 'Low' },
+//   { key: 'blindsMid', title: 'Mid' },
+//   { key: 'blindsHigh', title: 'High' },
+// ]
+
 const filterConfig = [
-  { key: 'gameTypeTexas', title: 'Texas' },
-  { key: 'gameTypePlo', title: 'PLO' },
-  { key: 'blindsMicro', title: 'Micro' },
-  { key: 'blindsLow', title: 'Low' },
-  { key: 'blindsMid', title: 'Mid' },
-  { key: 'blindsHigh', title: 'High' },
+  { key: 'all', title: 'All', start: 0, end: 24 },
+  { key: 'timeSlot1', title: '12AM-6AM', start: 0, end: 6 },
+  { key: 'timeSlot2', title: '6AM-12PM', start: 6, end: 12 },
+  { key: 'timeSlot3', title: '12PM-6PM', start: 12, end: 18 },
+  { key: 'timeSlot4', title: '6PM-12AM', start: 18, end: 24 },
 ]
 
 const GAME_TYPE = {
   TEXAS: 'texas',
-  PLO: 'plo'
+  PLO: 'plo',
 }
 
 const STAKE_TYPE = {
@@ -22,10 +30,10 @@ const STAKE_TYPE = {
 }
 
 const STAKE_SORTING_VALUE = {
-  'micro': 1,
-  'low': 2,
-  'mid': 3,
-  'high': 4,
+  micro: 1,
+  low: 2,
+  mid: 3,
+  high: 4,
 }
 
 const sortComparator = (item1, item2) => {
@@ -58,14 +66,18 @@ export const LeaderboardListFilterModel = types
       blindsLow: false,
       blindsMid: false,
       blindsHigh: false,
+      all: true,
+      timeSlot1: false,
+      timeSlot2: false,
+      timeSlot3: false,
+      timeSlot4: false,
       promotionType: '',
       activeIndex: 0,
-    }
+    },
   }))
-  .views(self => ({
-
+  .views((self) => ({
     get filters() {
-      return filterConfig.map(item => ({ ...item, selected: self.filterData[item.key] }))
+      return filterConfig.map((item) => ({ ...item, selected: self.filterData[item.key] }))
     },
 
     getBlindsFilteredResult(item) {
@@ -79,7 +91,6 @@ export const LeaderboardListFilterModel = types
         (self.filterData.blindsMid && item.stakesGroup === STAKE_TYPE.MID) ||
         (self.filterData.blindsHigh && item.stakesGroup === STAKE_TYPE.HIGH)
       )
-
     },
 
     getGameTypeFilteredResult(item) {
@@ -92,33 +103,81 @@ export const LeaderboardListFilterModel = types
       )
     },
 
+    getTimebasedResult(item, slots) {
+      const startTime = parseInt(item.startTime.substring(0, 2))
+      const endTime = parseInt(item.endTime.substring(0, 2))
+
+      return slots.some((element) => {
+        return startTime >= element.start && endTime <= element.end
+      })
+    },
   }))
-  .views(self => ({
-    filter: (data:any = []) => {
+  .views((self) => ({
+    filter: (data: any = []) => {
       const promotion = data[self.filterData.activeIndex]
+
       if (promotion?.leaderboardGroup?.length) {
-        return promotion.leaderboardGroup.filter(item => {
-          let isAllowed = true
-          if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
-          if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-          return isAllowed
-        }).sort(sortComparator)
+        return promotion.leaderboardGroup
+          .filter((item) => {
+            let isAllowed = true
+            if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
+            if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+            return isAllowed
+          })
+          .sort(sortComparator)
       }
       return []
-    }
+    },
+    filterByTime: (data: any = []) => {
+      const promotion = data[self.filterData.activeIndex]
+
+      const slots = filterConfig.filter((item) => {
+        return self.filterData[item.key]
+      })
+
+      if (promotion?.leaderboardGroup?.length) {
+        const copy = promotion.leaderboardGroup
+          .filter((item) => {
+            if (self.filterData.all) return true
+            return self.getTimebasedResult(item, slots)
+          })
+          .sort(sortComparator)
+
+        return copy
+      }
+      return []
+    },
   }))
-  .actions(self => ({
-
+  .actions((self) => ({
     applyFilter: (selectedFilter) => {
-      const updatedFilterData:any = { ...self.filterData }
+      const updatedFilterData: any = { ...self.filterData }
 
-      if (selectedFilter.key === 'gameTypePlo') updatedFilterData.gameTypeTexas = false
-      else if (selectedFilter.key === 'gameTypeTexas') updatedFilterData.gameTypePlo = false
+      if (updatedFilterData.all && selectedFilter.key === 'all') return
+
+      if (selectedFilter.key === 'all') {
+        updatedFilterData.timeSlot1 = false
+        updatedFilterData.timeSlot2 = false
+        updatedFilterData.timeSlot3 = false
+        updatedFilterData.timeSlot4 = false
+      }
+      if (updatedFilterData.all && selectedFilter.key !== 'all') {
+        updatedFilterData.all = false
+      }
       updatedFilterData[selectedFilter.key] = !updatedFilterData[selectedFilter.key]
 
+      if (!updatedFilterData.timeSlot1 && !updatedFilterData.timeSlot2 && !updatedFilterData.timeSlot3 && !updatedFilterData.timeSlot4) {
+        updatedFilterData.all = true
+      }
       self.filterData = updatedFilterData
-    },
+      return
+      // const updatedFilterData: any = { ...self.filterData }
 
+      // if (selectedFilter.key === 'gameTypePlo') updatedFilterData.gameTypeTexas = false
+      // else if (selectedFilter.key === 'gameTypeTexas') updatedFilterData.gameTypePlo = false
+      // updatedFilterData[selectedFilter.key] = !updatedFilterData[selectedFilter.key]
+
+      // self.filterData = updatedFilterData
+    },
     updateSelectedPromotion: (activeIndex, promotionType) => {
       if (self.filterData.activeIndex !== activeIndex) {
         self.filterData = { ...self.filterData, promotionType, activeIndex }
@@ -133,8 +192,13 @@ export const LeaderboardListFilterModel = types
         blindsLow: false,
         blindsMid: false,
         blindsHigh: false,
+        all: true,
+        timeSlot1: false,
+        timeSlot2: false,
+        timeSlot3: false,
+        timeSlot4: false,
         promotionType: '',
         activeIndex: 0,
       }
-    }
+    },
   }))

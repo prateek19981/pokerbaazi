@@ -6,7 +6,7 @@ const App = types.model({
   appName: types.string,
   isSystem: types.boolean,
   packageName: types.string,
-  appInstallTime: types.string
+  appInstallTime: types.string,
 })
 
 export const InstalledAppsModel = types

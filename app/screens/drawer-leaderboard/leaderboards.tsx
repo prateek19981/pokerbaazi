@@ -4,6 +4,9 @@ import { ScreenHeader } from '@components'
 import { styles } from './leaderboards.styles'
 import { useNavigation } from '@react-navigation/core'
 import { LeaderboardsTopNavigator } from '../../navigation/drawer-leaderboard-navigator'
+import { LeaderboardDashboardListing } from './leaderboard-dashboard-list'
+import { CashLeaderboardDashboardListing } from './cash-leaderboard-dashboard'
+import { StakesSelection } from './stakes-selection'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -30,8 +33,15 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route
   }
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Leaderboards'} onBackButtonPress={onBackButtonPress}/>
-      <LeaderboardsTopNavigator/>
+      <ScreenHeader title={'My Leaderboards'} onBackButtonPress={onBackButtonPress} />
+      <LeaderboardsTopNavigator />
     </View>
   )
+}
+
+export const LeaderboardDashboard = {
+  leaderboard: LeaderboardDashboardListing,
+  cashLeaderboard: CashLeaderboardDashboardListing,
+  stakesSelection: StakesSelection,
+  myLeaderBoard: Leaderboards,
 }
