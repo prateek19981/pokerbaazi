@@ -96,9 +96,9 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           <ListItem
             item={item}
             isShareableContent={false}
-            isPlaceholder={false}
             sharePrivateTable={() => null}
             modalShow={() => null}
+            onPress={() => null}
           />
         </View>
 

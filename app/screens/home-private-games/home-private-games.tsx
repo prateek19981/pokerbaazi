@@ -175,14 +175,16 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   }, [])
 
   const renderListItem = ({ item }) => {
+    const onPress = async () => {
+      await handleJoinPrivateTable(item.inviteCode)
+    }
+
     return (
       <ListItem
         item={item}
-        isTouchable={true}
-        isPlaceholder={!!item.isPlaceholder}
         sharePrivateTable={() => { navigation.navigate('HomePrivateGamesShareTableModal', { item }) }}
         modalShow={show}
-        onPress={async () => { await handleJoinPrivateTable(item.inviteCode) }}
+        onPress={onPress}
       />
     )
   }
