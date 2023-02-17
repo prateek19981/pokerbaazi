@@ -1,12 +1,12 @@
 [
   {
-    "time": "2023-02-17T09:55:16.487Z",
-    "version": "3.3.1+staging-test.hard",
+    "time": "2023-02-17T10:28:56.630Z",
+    "version": "3.3.2+staging-test.hard",
     "changes": [
-      "UAT env with 8443 port"
+      "UAT env with 443 port"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.3.1.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.3.2.apk"
   },
   {
     "time": "2023-02-16T12:18:55.309Z",
