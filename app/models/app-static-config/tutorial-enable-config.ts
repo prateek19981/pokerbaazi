@@ -1,3 +1,3 @@
 export const tutorialEnableConfig = {
-  enableTutorial: false,
+  enableTutorial: true,
 }
