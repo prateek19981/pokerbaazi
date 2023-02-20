@@ -883,7 +883,7 @@ export class SfsConnector extends SfSBaseConnector {
       roomManager.getAllRooms().forEach((room) => {
         if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
           room.roomHandler.fireAnimationEvent('table-closed', {})
-        } else if (!userJoinedTables.includes(room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
+        } else if (room?.roomHandler?.room && !userJoinedTables.includes(room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
           // For reconnection of tables on which current user is not playing
           const result = {
             zoomTable: null,
