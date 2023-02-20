@@ -1,12 +1,13 @@
 [
   {
-    "time": "2023-02-20T09:23:32.908Z",
-    "version": "3.3.4+staging-prod.soft",
+    "time": "2023-02-20T13:30:24.684Z",
+    "version": "3.3.5+staging-prod.soft",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Fixed app crash for NGE table while maximising/minimising",
+      "Changed second hand river card"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.3.4.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.3.5.apk"
   },
   {
     "time": "2023-02-16T12:18:55.309Z",
