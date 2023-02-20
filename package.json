@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "3.3.5+staging-prod.soft",
+  "version": "3.4.0+release.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.17",
   "scripts": {
