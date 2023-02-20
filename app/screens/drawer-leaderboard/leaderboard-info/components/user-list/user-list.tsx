@@ -90,7 +90,7 @@ const ListItem = memo((props: ListItemProps) => {
 
 const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) => {
 
-  const { gameType, selectedCashPromotion, isActive, leaderBoardFinished, startingIn, leaderboardTypeDetails, promotionType, floatView, setFloatView, } = props
+  const { gameType, selectedCashPromotion, isActive, leaderBoardFinished, startingIn, leaderboardTypeDetails, promotionType, floatView, setFloatView, onScrollToIndexFailed } = props
 
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
@@ -450,6 +450,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           keyExtractor={(item) => `${item.section || item.rank}`}
           contentContainerStyle={styles.FlatListContentContainer}
           stickyHeaderIndices={showEmptyComponentInList || !!promotionType ? [2] : [1]}
+          initialScrollIndex={0}
+          onScrollToIndexFailed={onScrollToIndexFailed}
         />
       )}
     </>
