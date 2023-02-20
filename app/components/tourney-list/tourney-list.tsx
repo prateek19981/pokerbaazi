@@ -4,7 +4,7 @@ import { useNavigation } from "@react-navigation/native"
 import { observer } from "mobx-react-lite"
 
 import { colors, useTheme } from "@theme"
-import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from "@utils"
+import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEventFirebase } from "@utils"
 import { translate } from "@translate"
 import { useStores } from "@models"
 import { GAME_LIST_TYPE, GameVariants } from "@constants"
@@ -248,9 +248,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? (
         <View style={styles.HeaderContainer}>
-          <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={false}/>
+          <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
         </View>
-      ) : <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={true}/>
+      ) : <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid}/>
     } else {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? <View style={styles.HeaderContainer} /> : null
     }

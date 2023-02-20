@@ -5,8 +5,10 @@ import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
+
 import { CustomImage, CustomPressable } from '../../custom-native-components'
 import { LeaderboardDailyWinningsCashList } from '../../leaderboard-daily-winnings'
+import { CustomHorizontalList } from '../../custom-horizontal-list'
 
 import { makeStyles } from './tiny-carousel-reanimated.styles'
 import { ReanimatedCarousel } from '../carousel-reanimated'
@@ -25,6 +27,8 @@ export interface TinyCarouselReanimatedComponentProps {
   autoplay?: boolean
   loop?: boolean
   scrollAnimationDuration?: number
+  autoPlayInterval?: number
+  useHorizontalScroll?: boolean
 }
 
 const LEADERBOARD_TYPE = [
@@ -66,9 +70,11 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     from = "",
     showLb = false,
     showHowToPlay = false,
-    autoplay = false,
+    autoplay = true,
     loop = true,
     scrollAnimationDuration = 500,
+    autoPlayInterval = 2000,
+    useHorizontalScroll = false
   } = props
 
   const itemHeight = height || (width / 5)
@@ -107,34 +113,45 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
   }).current
 
   if (banners?.length) {
-    return (
-      <>
-        <ReanimatedCarousel
-          loop={loop}
-          width={Device.screenWidth}
-          height={itemHeight + 20}
-          autoPlay={autoplay}
+    if (useHorizontalScroll) {
+      return (
+        <CustomHorizontalList
+          containerStyle={[styles.HorizontalListContainer, { height: itemHeight + 20 }]}
           data={banners}
-          scrollAnimationDuration={scrollAnimationDuration}
           renderItem={renderTinyItem}
-          onProgressChange={(_, absoluteProgress) =>
-            (progressValue.value = absoluteProgress)
-          }
         />
-        {(showPaginationDots && banners.length && progressValue) ? (
-          <Pagination
-            length={banners.length}
-            progressValue={progressValue}
-            inactiveColor={colors.paginationDotsColor}
-            activeColor={colors.paginationDotsColor}
-            activeScaleSize={1}
-            inactiveScaleSize={0.9}
-            activeOpacity={1}
-            inactiveOpacity={0.2}
+      )
+    } else {
+      return (
+        <>
+          <ReanimatedCarousel
+            loop={loop}
+            width={Device.screenWidth}
+            height={itemHeight + 20}
+            autoPlay={autoplay}
+            data={banners}
+            autoPlayInterval={autoPlayInterval}
+            scrollAnimationDuration={scrollAnimationDuration}
+            renderItem={renderTinyItem}
+            onProgressChange={(_, absoluteProgress) =>
+              (progressValue.value = absoluteProgress)
+            }
           />
-        ) : null}
-      </>
-    )
+          {(showPaginationDots && banners.length && progressValue) ? (
+            <Pagination
+              length={banners.length}
+              progressValue={progressValue}
+              inactiveColor={colors.paginationDotsColor}
+              activeColor={colors.paginationDotsColor}
+              activeScaleSize={1}
+              inactiveScaleSize={0.9}
+              activeOpacity={1}
+              inactiveOpacity={0.2}
+            />
+          ) : null}
+        </>
+      )
+    }
   } else {
     return null
   }

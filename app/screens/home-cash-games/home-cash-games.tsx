@@ -2,13 +2,13 @@ import React, { FunctionComponent, useCallback, useEffect, useRef, useState } fr
 import { Alert, View } from 'react-native'
 import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { parseBool } from '@baazi-games/js-common-utils'
+import { Portal } from '@gorhom/portal'
 
 import { CashGameList, CustomImageBackground, CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, Icon } from '@components'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, parseBool, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 
@@ -352,13 +352,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         </View>
         <HomeCashGamesSortModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
-      {!isFetchingData
-        ? <>
-            <LobbyBuyinModal ref={buyInModalRef} />
-            <AOFModalBuyIn ref={aofModalRef} />
-          </>
-        : null
-      }
+      <Portal hostName={'PracticeGames'}>
+        {!isFetchingData
+          ? <>
+              <LobbyBuyinModal ref={buyInModalRef} />
+              <AOFModalBuyIn ref={aofModalRef} />
+            </>
+          : null
+        }
+      </Portal>
     </View>
   )
 })
