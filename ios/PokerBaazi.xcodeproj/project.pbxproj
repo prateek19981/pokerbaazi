@@ -105,6 +105,7 @@
 		2459E9C729A24F81009CFC5E /* player_action_fold_voice.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96929A24F80009CFC5E /* player_action_fold_voice.mp3 */; };
 		2459E9C829A24F81009CFC5E /* h1d12_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96A29A24F80009CFC5E /* h1d12_hi.mp3 */; };
 		2459E9C929A24F81009CFC5E /* h1d12_en.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96B29A24F80009CFC5E /* h1d12_en.mp3 */; };
+		245CC02029A322B300A3409E /* special_theme_anthem.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 245CC01F29A322B200A3409E /* special_theme_anthem.mp3 */; };
 		2536B5962AE44CF79F04A093 /* FiraSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 21936F5F77C24BE2A6ADC0F2 /* FiraSans-SemiBold.ttf */; };
 		37E334872586364A00268BED /* generate-bridging-header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E334862586364A00268BED /* generate-bridging-header.swift */; };
 		5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5426A1A0285B866D00645145 /* HaptikChatBotModule.m */; };
@@ -268,6 +269,7 @@
 		2459E96929A24F80009CFC5E /* player_action_fold_voice.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = player_action_fold_voice.mp3; sourceTree = "<group>"; };
 		2459E96A29A24F80009CFC5E /* h1d12_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d12_hi.mp3; sourceTree = "<group>"; };
 		2459E96B29A24F80009CFC5E /* h1d12_en.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d12_en.mp3; sourceTree = "<group>"; };
+		245CC01F29A322B200A3409E /* special_theme_anthem.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = special_theme_anthem.mp3; sourceTree = "<group>"; };
 		27FBEF919215741A3B0790A7 /* Pods-PokerBaazi-CleverTapNotification.stagingtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingtestschool.xcconfig"; sourceTree = "<group>"; };
 		2B5E4A87AE8E497AAC887542 /* FiraSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "FiraSans-Medium.ttf"; path = "../assets/fonts/FiraSans-Medium.ttf"; sourceTree = "<group>"; };
 		2B6EAB59BD2D87851137D221 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-PokerBaazi/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
@@ -374,6 +376,7 @@
 		2459E90D29A24F80009CFC5E /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
+				245CC01F29A322B200A3409E /* special_theme_anthem.mp3 */,
 				2459E90E29A24F80009CFC5E /* chip_distribution.mp3 */,
 				2459E90F29A24F80009CFC5E /* h1d2_hi.mp3 */,
 				2459E91029A24F80009CFC5E /* h1d2_en.mp3 */,
@@ -777,6 +780,7 @@
 				2459E9BA29A24F81009CFC5E /* h1d10_hi.mp3 in Resources */,
 				2459E97029A24F81009CFC5E /* h1d21_hi.mp3 in Resources */,
 				2459E99C29A24F81009CFC5E /* h1d16_hi.mp3 in Resources */,
+				245CC02029A322B300A3409E /* special_theme_anthem.mp3 in Resources */,
 				2459E96F29A24F81009CFC5E /* h2d10_en.mp3 in Resources */,
 				2459E97F29A24F81009CFC5E /* h1d19_hi.mp3 in Resources */,
 				2459E97C29A24F81009CFC5E /* h2d12_en.mp3 in Resources */,
