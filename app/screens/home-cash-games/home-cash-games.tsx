@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { Fragment, FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -86,6 +86,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
+  const isPracticeGames = gameListType === GAME_LIST_TYPE.PRACTICE_GAME
   const isAof = gameListType === GAME_LIST_TYPE.All_IN_OR_FOLD
   const applyFilters = parseBool(route?.params?.applyFilters || false)
 
@@ -119,6 +120,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     : isAof
       ? store?.AppConfigStore?.allinOrFoldList
       : store?.AppConfigStore?.freeRollList
+
+  const BuyInContainer: any = Device.isAndroid && isPracticeGames ? Portal : Fragment
+  const buyInContainerProps: any = Device.isAndroid && isPracticeGames ? { hostName: 'PracticeGames' } : {}
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
@@ -352,7 +356,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         </View>
         <HomeCashGamesSortModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
-      <Portal hostName={'PracticeGames'}>
+      <BuyInContainer {...buyInContainerProps}>
         {!isFetchingData
           ? <>
               <LobbyBuyinModal ref={buyInModalRef} />
@@ -360,7 +364,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             </>
           : null
         }
-      </Portal>
+      </BuyInContainer>
     </View>
   )
 })
