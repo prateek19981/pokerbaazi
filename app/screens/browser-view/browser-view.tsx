@@ -53,7 +53,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   const isDarkBg = tinycolor(headerColor).getBrightness() <= 128
 
-  const handleBrowserMessage = (message) => {
+  const handleBrowserMessage = ({ nativeEvent: { data: message } }) => {
     try {
       const params = JSON.parse(message)
 
@@ -111,17 +111,13 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           onNavigationStateChange={onNavigationStateChange}
           injectedJavaScript={injectedJavaScript}
           originWhitelist={['*']}
-          onMessage={event => {
-            const { data } = event.nativeEvent
-            handleBrowserMessage(data)
-          }}
+          onMessage={handleBrowserMessage}
           style={styles.WebView}
-          androidLayerType={'software'}
+          androidLayerType={'hardware'}
           onLoadEnd={() => setLoading(false) }
           onLoadError={() => setLoading(false) }
           // For media autoplay
           mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
-          // userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
         />
        {
         isLoading ? (
