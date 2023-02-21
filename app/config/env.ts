@@ -117,6 +117,7 @@ export default {
     pokerModalMiniTourney: enableMainModals && true,
     pokerModalHandHistory: enableMainModals && true,
     pokerModalChat: enableMainModals && true,
+    pokerModalLeaderboard: enableMainModals && true,
     pokerModalBuyIn: enableMainModals && true,
     pokerModalRemoveChips: enableMainModals && true,
     pokerModalTopUp: enableMainModals && true,

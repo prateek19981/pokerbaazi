@@ -21,11 +21,11 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
       <CustomSvg.Svg height={56} width={Device.screenWidth - 40}>
         <CustomSvg.Defs>
           <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-            <CustomSvg.Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
-            <CustomSvg.Stop offset="1" stopColor={colors.palette.cyan2C} stopOpacity="1" />
+            <CustomSvg.Stop offset="0" stopColor={colors.palette.purpleBA} stopOpacity="1" />
+            <CustomSvg.Stop offset="1" stopColor={colors.palette.purple99} stopOpacity="1" />
           </CustomSvg.LinearGradient>
         </CustomSvg.Defs>
-        <CustomSvg.Rect rx={6} ry={6} x="0" y="0" width="100%" height="56" fill="url(#grad)" />
+        <CustomSvg.Rect rx={8} ry={8} x="0" y="0" width="100%" height="56" fill="url(#grad)" />
       </CustomSvg.Svg>
       <View style={styles.LinearGradientContainer}>
         <View style={styles.LinearGradientContentContainer}>

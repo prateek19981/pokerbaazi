@@ -32,7 +32,6 @@ export const StakeSelectionListingItem = (props: ItemPropsType) => {
     <GradientBorder style={styles.Container} gradient={getBorderGradient(borderColor)}>
       <CustomGradient
         colors={gradient}
-        // style={styles.innerContainer}
         useAngle={true}
         angle={80}
         start={{ x: 0, y: 0 }}

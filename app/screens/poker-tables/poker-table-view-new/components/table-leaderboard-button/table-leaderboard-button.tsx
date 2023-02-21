@@ -20,7 +20,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const store = useStores()
   const navigation = useNavigation()
 
-  const { table } = props
+  const { table, sharedComponents } = props
 
   const handleOpenLeaderboard = useCallback(async() => {
     const { gameState } = table.c
@@ -36,6 +36,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         isTournament: gameState?.isTourney
       },
     )
+    
+    
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
 
@@ -44,27 +46,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     //   return
     // }
 
+    console.log(leaderboardData, gameState)
     if (leaderboardData?.leaderboardId) {
-      const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = leaderboardData || {}
-      navigation.navigate('LeaderboardInfo', {
-        gameType: gameState?.isTourney ? 'tournament' : 'cash',
-        startingIn: 'Active Now',
-        isIntervalActive: true,
-        isAfterStartTime: true,
-        leaderBoardFinished: false,
-        goBackRoute: 'PokerTableMain',
-        groupId,
-        promotionType,
-        selectedPromotionIndex,
-        overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
-      })
-      if (userRank) {
-        table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
-          paidPlaces,
-          userRank,
-          promotionName,
-        })
-      }
+      sharedComponents?.leaderboard?.current?.show(leaderboardData, gameState)
     } else {
       navigation.navigate('Leaderboards', {
         screen: 'Cash',

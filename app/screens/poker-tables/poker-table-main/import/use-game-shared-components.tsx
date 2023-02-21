@@ -17,6 +17,7 @@ import {
 } from '../../poker-modals'
 
 import { TableTabs } from '../components/table-tabs/table-tabs'
+import { PokerModalLeaderboard } from '../../poker-modals/poker-modal-leaderboard/poker-modal-leaderboard'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -49,6 +50,7 @@ export interface SharedComponentsRef {
   miniTourney: MutableRefObject<Modal>
   handHistory: MutableRefObject<Modal>
   chat: MutableRefObject<Modal>
+  leaderboard: MutableRefObject<Modal>
   topUp: MutableRefObject<Modal>
   tabs: MutableRefObject<Tabs>
   desk: MutableRefObject<any>
@@ -71,6 +73,7 @@ export const useGameSharedComponents = function() {
     miniTourney: useRef<Modal>(null),
     handHistory: useRef<Modal>(null),
     chat: useRef<Modal>(null),
+    leaderboard: useRef<Modal>(null),
     topUp: useRef<Modal>(null),
     tabs: useRef<Tabs>(null),
     commonModal: useRef<Modal>(null),
@@ -91,6 +94,7 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalLeaderboard && <PokerModalLeaderboard ref={componentsRef.leaderboard} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
       {config.ENABLED_MODALS.removeChips && <PokerModalRemoveChips ref={componentsRef.removeChips}/>}

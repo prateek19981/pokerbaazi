@@ -9,8 +9,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginHorizontal: 16,
       marginVertical: 8,
       borderRadius: 10,
-      borderWidth: 1,
-      borderColor: colors.palette.white03,
+      shadowColor: 'white',
+      shadowRadius: 2
     } as ViewStyle,
     innerContainer1: {
       width: '70%',

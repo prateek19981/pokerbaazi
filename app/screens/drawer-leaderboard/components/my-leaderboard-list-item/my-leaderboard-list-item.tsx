@@ -146,9 +146,10 @@ export const MyLeaderboardListItem = React.memo(
         // onPress={onPress}
       >
         <Animated.View style={animatedRight}>
-          <CustomGradient colors={['#000000', '#CE3E10', '#CE3E10']} useAngle={true} angle={90} style={[styles.rankContainer]}>
+          <CustomGradient colors={['#000000', '#CE3E10', '#CE3E10']} 
+          useAngle={true} angle={90} style={[styles.rankContainer]}>
             <View style={[styles.StopWatchContainer]}>
-              <Icon name={'stopwatch'} color={colors.palette.white} size={15} />
+              <Icon name='stopwatch' color={colors.palette.white} size={15} />
               <CustomText style={styles.CountDown}>Ends in 9m</CustomText>
             </View>
             <View style={styles.durationInfo}>
@@ -176,7 +177,7 @@ export const MyLeaderboardListItem = React.memo(
           })}
           style={styles.innerContainer1}
         >
-          <ShadowMask />
+          {/* <ShadowMask /> */}
           <View style={styles.titleContainer}>
             <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
               {'Texas (Low)'}

@@ -36,11 +36,11 @@ export const LEADERBOARD_TABS = {
 }
 
 export const CASH_LEADERBOARD_TABS = {
-  cashGames: {
+  holdem: {
     name: 'holdem',
     label: `Hold'em`,
   },
-  tournaments: {
+  plo: {
     name: 'plo',
     label: 'PLO-4,5,6',
   },

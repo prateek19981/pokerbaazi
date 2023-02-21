@@ -74,6 +74,26 @@ export const MyLeaderboardTab: React.FunctionComponent<LeaderboardsProps> = ({ r
       </CustomGradient>
 
       <MyLeaderboardListItem />
+
+      {/* <View style={{
+     width: 0,
+     height: 0,
+     backgroundColor: 'transparent',
+     borderStyle: 'solid',
+     borderTopWidth: 0,
+     borderRightWidth: 40,
+     borderBottomWidth: 30,
+     borderLeftWidth: 40,
+     borderTopColor: 'transparent',
+     borderRightColor: 'transparent',
+    borderBottomColor: 'red',
+     borderLeftColor: 'transparent',
+     transform:[{rotateZ: '1.57rad'}],
+     marginLeft: 20,
+     borderWidth:2,
+     
+   }}></View> */}
+
     </View>
   )
 }

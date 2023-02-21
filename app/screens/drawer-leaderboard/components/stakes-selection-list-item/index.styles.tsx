@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     padding: 15,
     paddingVertical: 20,
     flexDirection: 'row',
-    borderRadius: 5,
+    borderRadius: 5
   },
   titleContainer: {
     flex: 1,

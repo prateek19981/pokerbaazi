@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useCallback, useRef } from 'react'
 import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -14,7 +14,8 @@ import LeaderboardThree from '../../../assets/winner-three-icon.svg'
 import { UserRank } from '../user-rank/user-rank'
 
 import { ListItemProps, UserListProps } from './user-list.props'
-import { makeStyles } from './user-list.styles'
+import { makeStyles } from './user-list.styles.v2'
+import { WinnersDefault } from './winners-default'
 
 const badgesIndexImages = {
   3: images.image_leaderboard_badge_one,
@@ -36,7 +37,16 @@ const ListItem = memo((props: ListItemProps) => {
           <UserRank rank={rank} username={username} points={points} prize={prize} isPodium={isPodium} />
         </CardView>
       ) : (
-        <CardView isTouchable={true} style={styles.CardContainer} onPress={onPress}>
+       
+        <CardView isTouchable={true} onPress={onPress} 
+        style={styles.CardContainer}
+        >
+          <CustomGradient colors={[colors.palette.purple8C + '00', colors.palette.purple8C ]} style={{flex: 1,
+    borderRadius: 6}}>
+           <CustomGradient colors={[colors.palette.purple8C +'00', '#251653' ]} 
+           start={{ x: -20, y: 0 }}
+          end={{ x: 1, y: 1 }}
+           style={styles.CardGradientContainer}>
           <View style={styles.FistItemRowContent}>
             <CustomText style={styles.TextParagraph}>{rank}</CustomText>
           </View>
@@ -57,7 +67,10 @@ const ListItem = memo((props: ListItemProps) => {
               </CustomText>
             )}
           </View>
+          </CustomGradient>
+          </CustomGradient>
         </CardView>
+        
       )}
     </>
   )
@@ -141,81 +154,81 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
       onPress={() => navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })} />
   )
 
-  const WinnersDefault = () => (
-    <View style={styles.WinnerTopContainer}>
-      <View style={styles.TopWinnerView}>
-        <View style={styles.BadgeInnerView}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-            {topUsers?.rank2?.username}
-          </CustomText>
-          <CustomTouchableOpacity
-            style={styles.BadgeView}
-            activeOpacity={0.9}
-            onPress={() => onUserPress(topUsers?.rank2)}>
-            <LeaderboardTwo style={styles.Badge} />
-            {topUsers?.rank2?.prize === '' ? (
-              <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
-            ) : (
-              <CustomText style={styles.PrizeText}>
-                {'\u20B9'}
-                {isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
-              </CustomText>
-            )}
-            {!showEmptyComponentInList && (
-              <View style={styles.TopWinnerPoints}>
-                <CustomText style={styles.Points}>{convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}</CustomText>
-                <CustomText style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
-              </View>
-            )}
-          </CustomTouchableOpacity>
-        </View>
-        <View style={styles.BadgeTopWinner}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>{topUsers?.rank1?.username}</CustomText>
-          <CustomTouchableOpacity
-            style={styles.BadgeView}
-            activeOpacity={0.9}
-            onPress={() => onUserPress(topUsers?.rank1)}
-          >
-            <LeaderboardOne style={styles.Badge} />
-            {topUsers?.rank1?.prize === '' ? (
-              <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
-            ) : (
-              <CustomText style={styles.PrizeText}>
-                {'\u20B9'}
-                {isPodium ? topUsers?.rank1?.prize : convertNumberToCommasKLC(topUsers?.rank1?.prize.split(' ')[0], true, false)}
-              </CustomText>
-            )}
-            {!showEmptyComponentInList && (
-              <View style={styles.TopWinnerPoints}>
-                <CustomText style={styles.Points}>{convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}</CustomText>
-                <CustomText style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
-              </View>
-            )}
-          </CustomTouchableOpacity>
-        </View>
-        <View style={styles.BadgeInnerView}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>{topUsers?.rank3?.username}</CustomText>
-          <CustomTouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank3)}>
-            <LeaderboardThree style={styles.Badge} />
-            {topUsers?.rank3?.prize === '' ? (
-              <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
-            ) : (
-              <CustomText style={styles.PrizeText}>
-                {'\u20B9'}
-                {isPodium ? topUsers?.rank3?.prize : convertNumberToCommasKLC(topUsers?.rank3?.prize.split(' ')[0], true, false)}
-              </CustomText>
-            )}
-            {!showEmptyComponentInList && (
-              <View style={styles.TopWinnerPoints}>
-                <CustomText style={styles.Points}>{convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}</CustomText>
-                <CustomText style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
-              </View>
-            )}
-          </CustomTouchableOpacity>
-        </View>
-      </View>
-    </View>
-  )
+  // const WinnersDefault = () => (
+  //   <View style={styles.WinnerTopContainer}>
+  //     <View style={styles.TopWinnerView}>
+  //       <View style={styles.BadgeInnerView}>
+  //         <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+  //           {topUsers?.rank2?.username}
+  //         </CustomText>
+  //         <CustomTouchableOpacity
+  //           style={styles.BadgeView}
+  //           activeOpacity={0.9}
+  //           onPress={() => onUserPress(topUsers?.rank2)}>
+  //           <LeaderboardTwo style={styles.Badge} />
+  //           {topUsers?.rank2?.prize === '' ? (
+  //             <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
+  //           ) : (
+  //             <CustomText style={styles.PrizeText}>
+  //               {'\u20B9'}
+  //               {isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
+  //             </CustomText>
+  //           )}
+  //           {!showEmptyComponentInList && (
+  //             <View style={styles.TopWinnerPoints}>
+  //               <CustomText style={styles.Points}>{convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}</CustomText>
+  //               <CustomText style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+  //             </View>
+  //           )}
+  //         </CustomTouchableOpacity>
+  //       </View>
+  //       <View style={styles.BadgeTopWinner}>
+  //         <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>{topUsers?.rank1?.username}</CustomText>
+  //         <CustomTouchableOpacity
+  //           style={styles.BadgeView}
+  //           activeOpacity={0.9}
+  //           onPress={() => onUserPress(topUsers?.rank1)}
+  //         >
+  //           <LeaderboardOne style={styles.Badge} />
+  //           {topUsers?.rank1?.prize === '' ? (
+  //             <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
+  //           ) : (
+  //             <CustomText style={styles.PrizeText}>
+  //               {'\u20B9'}
+  //               {isPodium ? topUsers?.rank1?.prize : convertNumberToCommasKLC(topUsers?.rank1?.prize.split(' ')[0], true, false)}
+  //             </CustomText>
+  //           )}
+  //           {!showEmptyComponentInList && (
+  //             <View style={styles.TopWinnerPoints}>
+  //               <CustomText style={styles.Points}>{convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}</CustomText>
+  //               <CustomText style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+  //             </View>
+  //           )}
+  //         </CustomTouchableOpacity>
+  //       </View>
+  //       <View style={styles.BadgeInnerView}>
+  //         <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>{topUsers?.rank3?.username}</CustomText>
+  //         <CustomTouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank3)}>
+  //           <LeaderboardThree style={styles.Badge} />
+  //           {topUsers?.rank3?.prize === '' ? (
+  //             <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
+  //           ) : (
+  //             <CustomText style={styles.PrizeText}>
+  //               {'\u20B9'}
+  //               {isPodium ? topUsers?.rank3?.prize : convertNumberToCommasKLC(topUsers?.rank3?.prize.split(' ')[0], true, false)}
+  //             </CustomText>
+  //           )}
+  //           {!showEmptyComponentInList && (
+  //             <View style={styles.TopWinnerPoints}>
+  //               <CustomText style={styles.Points}>{convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}</CustomText>
+  //               <CustomText style={styles.PointsText}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+  //             </View>
+  //           )}
+  //         </CustomTouchableOpacity>
+  //       </View>
+  //     </View>
+  //   </View>
+  // )
 
   const WinnersLic = () => (
     <View style={styles.WinnerTopContainer}>
@@ -405,11 +418,12 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
 
   const renderItem = useCallback(({ item, index }) => {
     if (item.section === 'licComponent') {
+      return null
       return <LicComponent/>
     } else if (item.section === 'emptyComponent') {
       return <ListEmptyComponent/>
     } else if (item.section === 'rank' && !isPodium) {
-      return promotionType === 'lic' ? <WinnersLic/> : <WinnersDefault/>
+      return promotionType === 'lic' ? <WinnersLic/> : <WinnersDefault isPodium={isPodium} leaderboardTypeDetails={leaderboardTypeDetails} onUserPress={onUserPress} showEmptyComponentInList={showEmptyComponentInList} topUsers={topUsers}/>
     } else if (item.section === 'rank' && isPodium) {
       return <WinnersPodium/>
     } else if (item.section === 'prizeStructure') {

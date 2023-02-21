@@ -1,7 +1,7 @@
 import * as React from 'react'
-import LinearGradient from 'react-native-linear-gradient'
+import LinearGradient, { LinearGradientProps } from 'react-native-linear-gradient'
 
-export const CustomGradient = (props) => {
+export const CustomGradient = (props : LinearGradientProps) => {
   return (
     <LinearGradient {...props}/>
   )

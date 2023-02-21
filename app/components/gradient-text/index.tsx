@@ -1,12 +1,13 @@
 import { Text } from 'react-native'
 import MaskedView from '@react-native-masked-view/masked-view'
 import LinearGradient from 'react-native-linear-gradient'
+import { colors } from '@theme'
 
 export const GradientText = (props) => {
   return (
     <MaskedView maskElement={<Text {...props} />}>
       <LinearGradient
-        colors={['#F8BC24', 'rgba(217, 217, 217, 1)', '#F8BC24']}
+        colors={[colors.palette.yellow923, colors.palette.yellowB41, colors.palette.yellow923]}
         useAngle={true}
         angle={0}
         start={{ x: 0, y: 0 }}

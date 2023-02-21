@@ -74,11 +74,11 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     }
   }
 
-  const onTabPress = () => {
-    // navigation.navigate('CashLeaderboards')
+  const onTabPress = (stake) => {
+    console.log(route.params)
     // const previousFilters = {
     //   gameTypeTexas: false,
-    //   gameTypePlo: true,
+    //   gameTypePlo: false,
     //   blindsMicro: false,
     //   blindsLow: false,
     //   blindsMid: true,
@@ -96,7 +96,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     <View style={styles.Container}>
       <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} />
       {tabs.map((item) => (
-        <StakeSelectionListingItem tab={item} onPress={onTabPress} />
+        <StakeSelectionListingItem tab={item} onPress={() => onTabPress(item)} />
       ))}
     </View>
   )

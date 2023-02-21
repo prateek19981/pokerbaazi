@@ -9,6 +9,7 @@ import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS } from '@constants'
 import WinnerPodium from '../assets/winner-podium_1.svg'
 import { CashLeaderboardDashboardListingItem } from '../components/cash-leaderboard-list-item'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
+import { colors } from '@theme'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -22,14 +23,19 @@ export interface LeaderboardsProps {
 }
 
 const tabs: any = [
-  { name: CASH_LEADERBOARD_TABS.cashGames.name, label: CASH_LEADERBOARD_TABS.cashGames.label, image: 'image_playing_cards' },
-  {
-    name: CASH_LEADERBOARD_TABS.tournaments.name,
-    label: CASH_LEADERBOARD_TABS.tournaments.label,
-    image: 'image_suit',
+  { name: CASH_LEADERBOARD_TABS.holdem.name, 
+    label: CASH_LEADERBOARD_TABS.holdem.label, 
+    image: 'image_playing_cards',
+    borderColor: colors.palette.blueDB2,
   },
   {
-    name: CASH_LEADERBOARD_TABS.tournaments.name,
+    name: CASH_LEADERBOARD_TABS.plo.name,
+    label: CASH_LEADERBOARD_TABS.plo.label,
+    image: 'image_suit',
+    borderColor: colors.palette.red9B2
+  },
+  {
+    name: CASH_LEADERBOARD_TABS.myLeaderboards.name,
     label: CASH_LEADERBOARD_TABS.myLeaderboards.label,
     image: 'image_suit',
   },
@@ -57,7 +63,7 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
       <ScreenHeader title={'Cash Leader Dashboard'} onBackButtonPress={onBackButtonPress} />
 
       <View style={{ flexDirection: 'row' }}>
-        <CashLeaderboardDashboardListingItem gradient={['#3763FDB2', '#15BFFDB2', '#15BFFD00']} tab={tabs[0]} onPress={onTabPress} />
+        <CashLeaderboardDashboardListingItem tab={tabs[0]} onPress={onTabPress} />
         <CashLeaderboardDashboardListingItem tab={tabs[1]} onPress={onTabPress} />
       </View>
 

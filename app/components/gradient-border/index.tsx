@@ -9,8 +9,7 @@ const innerColors = ['#9C37FDB2', '#15BFFDB2', '#15BFFDB2', '#9C37FDB2']
 const GradientBorder = (props) => {
   return (
     <LinearGradient
-      // colors={props?.gradient || containerColors}
-      colors={containerColors}
+      colors={props?.gradient || containerColors}
       style={[styles.Container, props.style]}
       start={{ x: 0, y: 1 }}
       end={{ x: 1, y: 1 }}

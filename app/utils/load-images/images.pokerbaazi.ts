@@ -134,6 +134,9 @@ export const images = {
   'releasable_bonus': getSource(require('../../screens/cashier-main/assets/relasable-bonus.png')),
   'claimed_bg_confetti': getSource(require('../../screens/ftd-bonus-details/assets/Confetti.png')),
 
+  'image-leaderboard-treasure': getSource(
+    require('../../screens/drawer-leaderboard/assets/treasure.png'),
+  ),
   'image_leaderboard_stats_background': getSource(
     require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.webp'),
   ),
@@ -577,6 +580,7 @@ export const images = {
     require('../../screens/poker-tables/poker-table-view/blocks/block-hand-strength-meter/assets/hand-strength-meter.png'),
   ),
   'image_is_live_in': getSource(require('../../screens/drawer-leaderboard/assets/live-in.png')),
+  'image_is_active': getSource(require('../../screens/drawer-leaderboard/assets/active-dot.png')),
   'image_leaderboard_not_started': getSource(require('../../screens/drawer-leaderboard/assets/leaderboard-not-started.png')),
   'image_play_icon': getSource(require('../../components/audio-player-component/assets/play.png')),
   'image_pause_icon': getSource(require('../../components/audio-player-component/assets/pause.png')),
