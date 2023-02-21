@@ -2,7 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 import { Alert } from 'react-native'
 
 import { DIALOG_STATE } from '@constants'
-import { DATE_FORMAT, formatDate } from '@utils'
+import { DATE_FORMAT, Device, formatDate, getAppInstanceId } from '@utils'
 
 import { Api } from '../../../services/account-api/network/api'
 import { withRootStore } from '../../extensions/with-root-store'
@@ -46,7 +46,9 @@ const pokerBreakActions = self => ({
     const updatedSelectedValue = {
       'poker_break': self.selectedOption.value,
       'custom_date': customDate,
-      otp
+      otp,
+      'app_instance_id': yield getAppInstanceId(),
+      'app_type': Device.appType
     }
     try {
       self.isPokerBreakRequestInProgress = true
