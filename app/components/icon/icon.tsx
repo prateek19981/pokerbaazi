@@ -13,6 +13,4 @@ export const initIcons = async () => {
   await Font.loadAsync({ 'custom-icons-fonts': require('./IcoMoon.ttf') })
 }
 
-initIcons()
-
 export const Icon = createIconSetFromIcoMoon(icoMoonConfig, 'custom-icons-fonts')

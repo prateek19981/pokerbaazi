@@ -38,6 +38,7 @@ export const AppStateModel = types
     isDrawerOpen: false,
     isStartTutorialVisible: false,
     isTutorialClosed: false,
+    appLaunchChecksComplete: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -237,6 +238,12 @@ export const AppStateModel = types
 
     setTutorialClosed: (status: boolean) => {
       self.isTutorialClosed = status
+    },
+
+    setAppLaunchChecksComplete: (value: boolean) => {
+      if (self.appLaunchChecksComplete !== value) {
+        self.appLaunchChecksComplete = value
+      }
     },
 
     clearAchievedMilestone: () => {

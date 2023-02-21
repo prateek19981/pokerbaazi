@@ -65,7 +65,8 @@ const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const GuestStack = createNativeStackNavigator()
-const MainStack = createNativeStackNavigator()
+// const MainStack = createNativeStackNavigator()
+const AppLaunchStack = createNativeStackNavigator()
 
 // const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 
@@ -692,12 +693,25 @@ const SwitchTabsNavigator = observer((props) => {
 //    -> react-native-pager-view version downgraded to version 5.1.10 to fix the buyin slider issue in practice game listing on Android
 //  This is a hot-fix - Need to find a better solution to this.
 
-const MainStackNavigator = (props) => {
-  return (
-    <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-      <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
-    </MainStack.Navigator>
-  )
-}
+// const MainStackNavigator = (props) => {
+//   return (
+//     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+//       <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
+//     </MainStack.Navigator>
+//   )
+// }
 
-export const RootNavigator = Device.isIOS ? SwitchTabsNavigator : MainStackNavigator
+const AppLaunchStackNavigator = observer((props) => {
+
+  const store = useStores()
+  if (store.AppStateStore.appLaunchChecksComplete) {
+    return <SwitchTabsNavigator {...props} />
+  }
+  return (
+    <AppLaunchStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <AppLaunchStack.Screen name='AppLaunchMain' component={Screens.AppLaunchMain} options={styles.mainScreenConfig}/>
+      <AppLaunchStack.Screen name='AppLaunchMaintenance' component={Screens.AppLaunchMaintenance} options={styles.mainScreenConfig}/>
+    </AppLaunchStack.Navigator>
+  )
+})
+export const RootNavigator = AppLaunchStackNavigator
