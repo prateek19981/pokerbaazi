@@ -16,7 +16,7 @@ const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
 const VERSION_BUMP = 'patch'
 // const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
 const COMMIT_MSG = 'Deploying $VERSION$'
-const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
+const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/$TYPE$/PokerBaazi-$TYPE$-$VERSION$.apk'
 const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
 const IPA_TEST_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793'
 const IPA_PROD_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104'
@@ -187,7 +187,7 @@ async function enquireUser() {
       return 'Performance improvements & bug fixes'
     },
     filter: (text) => {
-      const list = text.split('\n').map(line => line.trim()).filter(line => line.length)
+      const list = text.trim().split('\n').map(line => line.trim())
       changesList.push(...list)
       return list
     },
@@ -273,7 +273,7 @@ async function saveChanges() {
 
     const APK_URL = isRelease ? APK_RELEASE_URL : APK_STAGING_URL
     update['ipa_url'] = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
-    update['apk_url'] = APK_URL.replace('$TYPE$', config.type).replace('$VERSION$', config.version)
+    update['apk_url'] = APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
 
     if (isHard && isRelease) await updateAndroidBuildVersionCode(config.version)
 

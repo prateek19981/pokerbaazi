@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { FlatList, View } from 'react-native'
+import { FlatList } from 'react-native'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -62,7 +62,7 @@ const Loader = () => (
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
 
-  const renderItem = useCallback(({ item, index }) => {
+  const renderItem = useCallback(({ item }) => {
 
     const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
     item = {
@@ -90,7 +90,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
       </>
     )
-  }, [])
+  }, [banners])
 
   const keyExtractor = (item, i) => `cash-item-${i}-${item.id}`
 

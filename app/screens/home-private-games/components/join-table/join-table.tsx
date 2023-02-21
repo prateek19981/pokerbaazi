@@ -71,7 +71,8 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
         lobbyId: item.lobbyId,
         serverUrl: item.serverUrl,
         gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
+        numberOfSeats: item.numberOfSeats
       }],
       disableAnimation: true
     })

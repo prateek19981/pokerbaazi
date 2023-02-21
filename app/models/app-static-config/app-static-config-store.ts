@@ -70,6 +70,10 @@ export const AppStaticConfigData = {
     homeConfig,
     homeBanners: {}
   },
+  baseHomeConfig: {
+    homeConfig,
+    homeBanners: {}
+  },
   loaderConfig,
   moreConfig,
   moreFreeConfig,
@@ -237,33 +241,49 @@ const staticConfigActions = (self) => ({
     }
   }),
 
-  fetchAppStaticConfig: flow(function* (forceFetchSegmentKey = "") {
-
+  fetchDefaultAppStaticConfig: flow(function* () {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
       new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
     ])
-
-    if (Device.isFull) {
-      const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
-      const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
-      const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
-      Logger.info(JSON.stringify({
-        localUserSegment,
-        cleverTapUserSegment,
-        finalUserSegment
-      }, null, 2))
-      self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
-      if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
-        yield Promise.all([
-          new Promise((resolve) => self.fetchConfig(finalUserSegment).then(resolve)),
-          new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve))
-        ])
-      }
-    }
-    self.fullHomeConfig = {
+    self.baseHomeConfig = {
       homeConfig: self.homeConfig,
       homeBanners: self.rootStore.AppConfigStore.homeBanners
+    }
+    self.isDefaultConfigFetched = true
+  }),
+
+  fetchAppStaticConfig: flow(function* (force = false, forceFetchSegmentKey = "") {
+    try {
+      if (!self.isDefaultConfigFetched || force) {
+        yield self.fetchDefaultAppStaticConfig()
+      }
+
+      if (Device.isFull) {
+        const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
+        const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
+        const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
+        Logger.info(JSON.stringify({
+          localUserSegment,
+          cleverTapUserSegment,
+          finalUserSegment
+        }, null, 2))
+        self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
+        if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
+          yield Promise.all([
+            new Promise((resolve) => self.fetchConfig(finalUserSegment).then(resolve)),
+            new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve))
+          ])
+        }
+      }
+      self.fullHomeConfig = {
+        homeConfig: { ...self.baseHomeConfig.homeConfig, ...self.homeConfig },
+        homeBanners: { ...self.baseHomeConfig.homeBanners, ...self.rootStore.AppConfigStore.homeBanners }
+      }
+    } catch (err) {
+      Sentry.log(`'[fetchAppStaticConfig_error]': ${err}`)
+      Logger.error('fetchAppStaticConfig_error', err)
+      self.fullHomeConfig = self.baseHomeConfig
     }
   }),
 
@@ -306,6 +326,7 @@ export const AppStaticConfigModel = types
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
     fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
+    baseHomeConfig: types.frozen<any>(AppStaticConfigData.baseHomeConfig),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
@@ -355,6 +376,9 @@ export const AppStaticConfigModel = types
     blockEmojisEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.emoji),
     blockStatusesEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.statuses),
   })
+  .volatile(() => ({
+    isDefaultConfigFetched: false
+  }))
   .extend(withRootStore)
   .actions(staticConfigActions)
   .views((self) => ({

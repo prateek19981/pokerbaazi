@@ -56,7 +56,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         groupId,
         promotionType,
         selectedPromotionIndex,
-        overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
+        overrideParams: { key: 'leaderboard_id', value: leaderboardId },
       })
       table?.c?.fireAnimationEvent('table-details-show-leaderboard-data', {})
     } else {

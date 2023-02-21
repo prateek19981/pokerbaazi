@@ -47,5 +47,3 @@
 -keep class com.facebook.applinks.** { *; }
 -keepclassmembers class com.facebook.applinks.** { *; }
 -keep class com.facebook.FacebookSdk { *; }
-
-#-keep class expo.modules.** { *; }

@@ -244,6 +244,10 @@ const rootAppStateActions = (self) => {
               ])
             }
 
+            if (self.NavigationState.currentRouteName === 'HomeNavigationModal') {
+              RootNavigation.goBack()
+            }
+
             self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
           })
         }

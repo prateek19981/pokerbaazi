@@ -12,7 +12,7 @@ export const remoteImages = {
 
 export const images = {
   ...remoteImages,
-  'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen-school.jpg')),
+  'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen-school.webp')),
   'image_quiz_placeholder': getSource(require('../../components/poker-school-quiz-card/assets/quiz.png')),
 
   'image_filled_star': getSource(require('../../screens/poker-school-video-player/assets/star-filled.png')),

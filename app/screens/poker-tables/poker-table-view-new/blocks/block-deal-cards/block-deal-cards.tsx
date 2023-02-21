@@ -530,10 +530,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
               points.seatShiftTimeline,
               points.spreadingTimeline,
             )
-            cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
-            cardRef.setCard(card)
+            cardRef?.setPosition({ y: coords.translateY, x: coords.translateX })
+            cardRef?.setCard(card)
             if (card && card !== 'CB') {
-              cardRef.setDeck(frontDeckType)
+              cardRef?.setDeck(frontDeckType)
             }
           })
         }

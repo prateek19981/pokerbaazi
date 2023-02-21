@@ -4,11 +4,13 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Parcel;
 import android.view.View;
 import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 
+import com.baazigames.pokerbaazi.utils.Logger;
 import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler;
 import com.clevertap.android.sdk.CleverTapAPI;
 import com.clevertap.android.sdk.pushnotification.PushConstants;
@@ -53,7 +55,7 @@ public class MainActivity extends ReactActivity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
+    super.onCreate(null);
     switch (BuildConfig.APP_TYPE) {
 
       case "free" :
@@ -70,10 +72,10 @@ public class MainActivity extends ReactActivity {
     }
 
     CleverTapAPI.setNotificationHandler(new PushTemplateNotificationHandler());
-    if (BuildConfig.BUILD_TYPE != "release") {
-      CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.DEBUG);
-    } else {
+    if (BuildConfig.BUILD_TYPE.equals("release")) {
       CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.OFF);
+    } else {
+      CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.DEBUG);
     }
     CleverTapAPI.enableXiaomiPushOn(PushConstants.XIAOMI_MIUI_DEVICES );
 
@@ -103,6 +105,35 @@ public class MainActivity extends ReactActivity {
   public void onConfigurationChanged(@NonNull Configuration newConfig) {
     super.onConfigurationChanged(newConfig);
     getReactInstanceManager().onConfigurationChanged(this,newConfig);
+  }
+
+  @Override
+  protected void onSaveInstanceState(@NonNull Bundle outState) {
+    try {
+      super.onSaveInstanceState(outState);
+      Parcel parcel = Parcel.obtain();
+      int size;
+
+      parcel.writeBundle(outState);
+      size = parcel.dataSize();
+
+      // This was determined by looking at Bugsnag errors like:
+      // "java.lang.RuntimeException: android.os.TransactionTooLargeException: data parcel size 529044 bytes"
+      //
+      // There were no errors for parcels with size < 520000 and many
+      // above. As such, we limit the parcel size to 500000 to have a bit
+      // of leeway.
+      int maximumParcelSize = 500000;
+      if (size > maximumParcelSize) {
+        outState.clear();
+      }
+
+      parcel.recycle();
+    } catch (Exception e) {
+      Logger.i("onSaveInstanceState","TransactionTooLargeException - Handled", true);
+      // Failed saves don't hurt anyone, so we just swallow the errors
+      // Alternatively log a handled error
+    }
   }
 
   public void hideNavigationBar() {

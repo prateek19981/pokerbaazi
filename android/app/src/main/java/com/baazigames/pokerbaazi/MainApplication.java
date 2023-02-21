@@ -38,7 +38,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import javax.annotation.Nullable;
 
@@ -60,7 +59,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
       @Override
       protected List<ReactPackage> getPackages() {
         List<ReactPackage> packages = new PackageList(this).getPackages();
-        // Packages that cannot be autolinked yet can be added manually here, for example:
+        // Packages that cannot be auto-linked yet can be added manually here, for example:
 
         packages.add(new BuildConfigPackage());
         packages.add(new UtilsPackage());
@@ -136,9 +135,14 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     ReactFeatureFlags.useTurboModules = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
     SoLoader.init(this, /* native exo-package */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
-    CleverTapAPI.getDefaultInstance(this).suspendInAppNotifications();
-    CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
-    RNBranchModule.setRequestMetadata("$clevertap_attribution_id", CleverTapAPI.getDefaultInstance(this).getCleverTapID());
+
+    CleverTapAPI clevertapInstance = CleverTapAPI.getDefaultInstance(this);
+    if(clevertapInstance != null){
+      clevertapInstance.suspendInAppNotifications();
+      clevertapInstance.setCTPushNotificationListener(this);
+      RNBranchModule.setRequestMetadata("$clevertap_attribution_id", clevertapInstance.getCleverTapID());
+    }
+
     RNBranchModule.getAutoInstance(this);
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();
     sharedI18nUtilInstance.forceRTL(this, false);

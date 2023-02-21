@@ -43,7 +43,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   const [isFetching, setIsFetching] = useState(true)
   const isInitialDataFetched = useRef(false)
 
-  const { list } = store.HomeCashGamesGroupsStore
+  const { ringList } = store.HomeCashGamesGroupsStore
   const { recentlyPlayedCashGames } = store.PokerTables
 
   const {
@@ -93,7 +93,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
     }
     const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
 
-    const realCashGamesItem = list?.find(item => {
+    const realCashGamesItem = ringList?.find(item => {
       return (
         (item.gameId === cashGamesItem.gameType) &&
         (item.smallBlind === cashGamesItem.smallBlind) &&
@@ -120,7 +120,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         isRecentlyPlayed={true}
       />
     )
-  }, [list, isFetching])
+  }, [ringList, isFetching])
 
   const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
   if (!slicedRecentlyPlayedCashGames.length)

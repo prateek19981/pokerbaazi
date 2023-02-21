@@ -105,7 +105,11 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
       // Reset event queue upon receiving table-reset
       if (event === 'table-reset') {
-
+        // Resetting userList when table-init getting cleared in eventQueue
+        // causing player invisible issue for nge
+        if (table.newGameEngine && !table.isZoom && table.eventQueueManager.checkInitEvent()) {
+          table.c.setUserList([])
+        }
         table.eventQueueManager.clearEventQueue(false)
         table.eventQueueManager.emit('model', event, params)
         return

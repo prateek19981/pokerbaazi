@@ -58,7 +58,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
         serverUrl: item.serverUrl,
         gameId: item.gameId,
         gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
-        numberOfSeats: item.maxPlayers,
+        numberOfSeats: item.numberOfSeats,
       }],
       disableAnimation: true
     })

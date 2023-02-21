@@ -32,7 +32,7 @@ export const CleverTap: any = {
       config.NOTIFICATION_TOURNEY_CHANNEL_DESC,
       3,
       true,
-      'goat.wav'
+      'tourney_theme.mp3'
     )
   },
 

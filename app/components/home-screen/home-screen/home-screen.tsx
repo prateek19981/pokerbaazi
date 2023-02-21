@@ -18,6 +18,7 @@ import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-but
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
+import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -25,6 +26,7 @@ export interface HomeScreenProps {
   showFtdTile?: boolean
   appLanguage?: any
   isNudgeVisible?: boolean
+  isLoading: boolean
 }
 
 const SCROLL_THRESHOLD = 300
@@ -33,7 +35,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isRefreshing, onRefresh, isNudgeVisible } = props
+  const { isRefreshing, onRefresh, isNudgeVisible, isLoading } = props
 
   const { fullHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
@@ -111,6 +113,10 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         scrollButtonRef.current?.hide()
       }
     }
+  }
+
+  if (isLoading) {
+    return <HomeScreenLoader />
   }
 
   return (

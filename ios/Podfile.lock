@@ -1264,7 +1264,7 @@ PODS:
     - React-Core
   - react-native-otp-verify (1.1.4):
     - React-Core
-  - react-native-pager-view (5.1.10):
+  - react-native-pager-view (6.1.4):
     - React-Core
   - react-native-performance (4.0.0):
     - React-Core
@@ -1444,7 +1444,7 @@ PODS:
   - RNScreens (3.19.0):
     - React-Core
     - React-RCTImage
-  - RNSentry (5.0.0-beta.1):
+  - RNSentry (5.0.0-rc.1):
     - React-Core
     - Sentry/HybridSDK (= 8.0.0)
   - RNShare (8.1.0):
@@ -1912,7 +1912,7 @@ SPEC CHECKSUMS:
   Base64: cecfb41a004124895a7bcee567a89bae5a89d49b
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   BoringSSL-GRPC: 3175b25143e648463a56daeaaa499c6cb86dad33
-  Branch: 1fc81857f63403d4682305088b11270719dca8db
+  Branch: c1a7fa1811ef9203c01bc6c2588a229eb3ee1a84
   BVLinearGradient: 34a999fda29036898a09c6a6b728b0b4189e1a44
   CleverTap-iOS-SDK: 124ee0f4bd90c5ffa213b2da05f81496d7339015
   clevertap-react-native: 1fd21f3fae8672c564100d793c206496c4b0ee5f
@@ -2024,7 +2024,7 @@ SPEC CHECKSUMS:
   react-native-image-picker: 8cb4280e2c1efc3daeb2d9d597f9429a60472e40
   react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-otp-verify: d30202ea73a15bfc85026320498b20cadf041110
-  react-native-pager-view: 967d50ce0f1b72e434a2d9f3b739ddbf7d5bbf83
+  react-native-pager-view: b58cb9e9f42f64e50cab3040815772c1d119a2e2
   react-native-performance: 224bd53e6a835fda4353302cf891d088a0af7406
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-safe-area-context: 39c2d8be3328df5d437ac1700f4f3a4f75716acc
@@ -2069,7 +2069,7 @@ SPEC CHECKSUMS:
   RNPermissions: dcdb7b99796bbeda6975a6e79ad519c41b251b1c
   RNReanimated: 3eb05867410b44acaa81dd423945af3093305bd4
   RNScreens: ea4cd3a853063cda19a4e3c28d2e52180c80f4eb
-  RNSentry: d93e2e96555087b71bd6960796c5f9cd1218875f
+  RNSentry: f99992a7652ffb69d82651c8e8de66acf52676bc
   RNShare: 48b3113cd089a2be8ff0515c3ae7a46a4db8a76b
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
   RNSVG: d787d64ca06b9158e763ad2638a8c4edce00782a

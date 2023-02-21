@@ -75,7 +75,7 @@ export const PersonalisedTargetExpiredTargetDetails: React.FunctionComponent<Per
           </View>
           {targetId ? (
             <View style={styles.ClaimDetailView}>
-              <PersonalisedTargetClaimDetail targetId={targetId.toString()} />
+              <PersonalisedTargetClaimDetail targetId={String(targetId)} />
             </View>
           ) : null}
         </ScrollView>

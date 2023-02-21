@@ -62,7 +62,6 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
       <View style={styles.Container}>
         <CustomText style={styles.WinnerTestimonialText}>Winner's Testimonial</CustomText>
         <ReanimatedCarousel
-          mode="parallax"
           modeConfig={carousalConfig}
           loop={true}
           width={Device.screenWidth}

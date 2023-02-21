@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
-import { TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -21,6 +21,8 @@ export const AppStateModel = types
     showHowToUnlockFtd: types.optional(types.boolean, true),
     muteTutorialAudio: types.optional(types.boolean, false),
     isProPlayer: types.optional(types.boolean, false),
+    aofBuyInCount: types.optional(types.number, 0),
+    aofStackInfoPopUpCount: types.optional(types.number, 0)
   })
   .volatile(() => ({
     isSplashVisible: true,
@@ -47,6 +49,10 @@ export const AppStateModel = types
         return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
       }
       return DEFAULT_SEGMENT_KEY
+    },
+
+    get showAofInfoStackPopUp() {
+      return self.aofStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.allinOrFoldGameConfig?.maxInfoPopUpCount || 3) && self.aofBuyInCount > self.aofStackInfoPopUpCount
     }
   }))
   .actions((self) => ({
@@ -88,6 +94,66 @@ export const AppStateModel = types
       }
       console.log('setAppSessionCount', JSON.stringify({
         appSessionCount: self.appSessionCount
+      }, null, 2))
+    }),
+
+    updateAoFBuyInCount: flow(function* () {
+      try {
+        const firebaseUserData = yield Firestore.getUserData()
+        if (firebaseUserData?.aofBuyInCount > 0) {
+          self.aofBuyInCount = firebaseUserData.aofBuyInCount
+        }
+      } catch (e) {
+        Sentry.log(`updateAoFBuyInCount ERROR ${e}`)
+      }
+      self.aofBuyInCount += 1
+      yield Firestore.updateUserData({ aofBuyInCount: self.aofBuyInCount })
+      Logger.info('updateAoFBuyInCount', JSON.stringify({
+        aofBuyInCount: self.aofBuyInCount
+      }, null, 2))
+    }),
+
+    setAoFBuyInCount: flow(function* (value: number) {
+      try {
+        if (self.aofBuyInCount !== value) {
+          self.aofBuyInCount = value
+        }
+        yield Firestore.updateUserData({ aofBuyInCount: value })
+      } catch (e) {
+        console.log(e)
+      }
+      console.log('setAOFBuyInCount', JSON.stringify({
+        aofBuyInCount: self.aofBuyInCount
+      }, null, 2))
+    }),
+
+    updateAoFStackInfoPopUpCount: flow(function* () {
+      try {
+        const firebaseUserData = yield Firestore.getUserData()
+        if (firebaseUserData?.aofStackInfoPopUpCount > 0) {
+          self.aofStackInfoPopUpCount = firebaseUserData.aofStackInfoPopUpCount
+        }
+      } catch (e) {
+        Sentry.log(`updateAoFStackInfoPopUpCount ERROR ${e}`)
+      }
+      self.aofStackInfoPopUpCount += 1
+      yield Firestore.updateUserData({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount })
+      Logger.info('updateAoFStackInfoPopUpCount', JSON.stringify({
+        aofStackInfoPopUpCount: self.aofStackInfoPopUpCount
+      }, null, 2))
+    }),
+
+    setAoFStackInfoPopUpCount: flow(function* (value: number) {
+      try {
+        if (self.aofStackInfoPopUpCount !== value) {
+          self.aofStackInfoPopUpCount = value
+        }
+        yield Firestore.updateUserData({ aofStackInfoPopUpCount: value })
+      } catch (e) {
+        console.log(e)
+      }
+      console.log('setAoFStackInfoPopUpCount', JSON.stringify({
+        aofStackInfoPopUpCount: self.aofStackInfoPopUpCount
       }, null, 2))
     }),
 

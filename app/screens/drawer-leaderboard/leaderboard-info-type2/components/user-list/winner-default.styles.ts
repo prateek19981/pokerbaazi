@@ -1,0 +1,81 @@
+import { colors, fonts } from '@theme'
+import { StyleSheet, TextStyle } from 'react-native'
+
+export const styles = StyleSheet.create({
+  Container: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: 40,
+  },
+  rowDirection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  infoSection: {
+    justifyContent: 'center',
+    flex: 1,
+    alignItems: 'center',
+  },
+  myInfoPadding: {
+    paddingVertical: 15,
+  },
+  TimeText: {
+    fontSize: 12,
+    color: colors.background,
+    fontFamily: fonts.regular,
+  },
+  TitleText: {
+    fontSize: 18,
+    color: colors.text,
+    fontFamily: fonts.medium,
+    paddingVertical: 2,
+  },
+  Description: {
+    fontSize: 12,
+    color: colors.palette.gray,
+    fontFamily: fonts.regular,
+    paddingVertical: 2,
+  },
+  PrizeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingBottom: 15,
+  },
+  PrizeText: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.palette.greyBDB,
+    paddingVertical: 2,
+    paddingHorizontal: 5,
+  } as TextStyle,
+  PrizeMoney: {
+    fontFamily: fonts.bold,
+    fontSize: 20,
+    paddingVertical: 2,
+  } as TextStyle,
+  TimeContainer: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    backgroundColor: colors.palette.redA80,
+    flexDirection: 'row',
+    paddingHorizontal: 15,
+    padding: 5,
+  },
+  Divider: {
+    height: 1,
+    width: '100%',
+    backgroundColor: colors.palette.black26,
+  },
+  activeBadge: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    borderBottomLeftRadius: 4,
+    borderBottomRightRadius: 4,
+    padding: 2,
+    paddingRight: 10,
+  },
+})

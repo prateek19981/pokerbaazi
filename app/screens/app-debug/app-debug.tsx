@@ -12,6 +12,7 @@ import {
   CustomTouchableOpacity,
   Icon,
   Switch,
+  TABS_TYPE,
 } from '@components'
 import { useStores } from '@models'
 import { deeplinkNavigate, images, Storage } from '@utils'
@@ -39,7 +40,7 @@ export const AppDebug = observer(() => {
 
   const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount } = store.AppStateStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -178,6 +179,13 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
+      key: 'aof-info-popup-count',
+      type: 'toggle',
+      title: 'Reset AoF Pop Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
       key: 'all-in-or-fold',
       type: 'toggle',
       title: 'All-In or Fold',
@@ -225,6 +233,34 @@ export const AppDebug = observer(() => {
       title: 'Enable Tutorial',
       onPress: store.AppStaticConfigStore.toggleEnableTutorial,
       value: store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial
+    },
+    {
+      key: 'enable-animated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
+      value: selectedTabsType === TABS_TYPE.ANIMATED
+    },
+    {
+      key: 'enable-animated-ref-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated Ref',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED_REF),
+      value: selectedTabsType === TABS_TYPE.ANIMATED_REF
+    },
+    {
+      key: 'enable-reanimated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED),
+      value: selectedTabsType === TABS_TYPE.REANIMATED
+    },
+    {
+      key: 'enable-reanimated-gesture-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated Gesture',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
+      value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
   ]
 
@@ -321,10 +357,28 @@ export const AppDebug = observer(() => {
     store?.AppStaticConfigStore?.fetchAppStaticConfig()
   }
 
-  const AppSessionContent = () => {
-    return (
+  const resetAofPopUpCount = () => {
+    store?.AppStateStore?.setAoFStackInfoPopUpCount(0)
+    store?.AppStateStore?.setAoFBuyInCount(0)
+  }
+
+  const ResetContent = ({ type }) => {
+    return type === 'aof-info-popup-count' ? (
       <View style={styles.AppSessionContainer}>
-        <CustomTextInput placeholder={String(appSessionCountValueRef.current)} onChangeText={handleValueChange} ref={appSessionCountRef} style={styles.MenuItemInput} keyboardType={'number-pad'} maxLength={4}/>
+        <CustomPressable onPress={resetAofPopUpCount} style={styles.AppSessionSave}>
+          <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
+        </CustomPressable>
+      </View>
+    ) : (
+      <View style={styles.AppSessionContainer}>
+        <CustomTextInput
+          placeholder={String(appSessionCountValueRef.current)}
+          onChangeText={handleValueChange}
+          ref={appSessionCountRef}
+          style={styles.MenuItemInput}
+          keyboardType={'number-pad'}
+          maxLength={4}
+        />
         <CustomPressable onPress={onPressAppSessionCountSave} style={styles.AppSessionSave}>
           <CustomText style={styles.AppSessionSaveText}>Save</CustomText>
         </CustomPressable>
@@ -367,8 +421,8 @@ export const AppDebug = observer(() => {
               <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
               <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
               {
-                menuItem.key === 'app-session-count'
-                  ? <AppSessionContent />
+                ['app-session-count', 'aof-info-popup-count'].includes(menuItem.key)
+                  ? <ResetContent type={menuItem.key} />
                   : isToggle
                     ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
                     : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />

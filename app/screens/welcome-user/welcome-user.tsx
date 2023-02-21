@@ -46,7 +46,7 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props)
   })
 
   const navigateTo = () => {
-    navigation.navigate('LoadingExperience', { disableAnimation: true, swipeEnabled: false })
+    navigation.navigate('LoadingExperience', { disableAnimation: true })
   }
 
   useEffect(() => {

@@ -13,7 +13,7 @@ import { styles } from './table-leaderboard-button.styles'
 
 interface TableTopUpProps {
   table: PokerTableView
-  sharedComponents : SharedComponentsRef
+  sharedComponents: SharedComponentsRef
 }
 
 export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
@@ -22,22 +22,19 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const { table, sharedComponents } = props
 
-  const handleOpenLeaderboard = useCallback(async() => {
+  const handleOpenLeaderboard = useCallback(async () => {
     const { gameState } = table.c
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
-      {
-        miniGameTypeId: table?.gameId,
-        bigBlind: gameState?.gameBigBlind,
-        gameNumberOfSeats: gameState?.gameNumberOfSeats,
-        isFreeRollTourney: gameState?.isFreeRollTourney,
-        isPracticeGame: gameState?.isPracticeGame,
-        isPrivateTable: gameState?.isPrivateTable,
-        isSng: gameState?.isSng,
-        isTournament: gameState?.isTourney
-      },
-    )
-    
-    
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore, {
+      miniGameTypeId: table?.gameId,
+      bigBlind: gameState?.gameBigBlind,
+      gameNumberOfSeats: gameState?.gameNumberOfSeats,
+      isFreeRollTourney: gameState?.isFreeRollTourney,
+      isPracticeGame: gameState?.isPracticeGame,
+      isPrivateTable: gameState?.isPrivateTable,
+      isSng: gameState?.isSng,
+      isTournament: gameState?.isTourney,
+    })
+
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
 
@@ -67,5 +64,4 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       </CustomTouchableOpacity>
     )
   }
-
 })

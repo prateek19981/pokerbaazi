@@ -10,7 +10,7 @@ const SliderButtonComponent: FunctionComponent<SliderButtonProps> = (props) => {
 
   return (
       <View style={[styles.SliderButton, customStyle]}>
-        <CustomPressable useRn={true} animationType={AnimationType.OPACITY} onPress={onPress} style={styles.SliderButtonPressable}>
+        <CustomPressable debounceDelay={0} useRn={true} animationType={AnimationType.OPACITY} onPress={onPress} style={styles.SliderButtonPressable}>
           <CustomText style={styles.SliderButtonText}>{title}</CustomText>
         </CustomPressable>
       </View>

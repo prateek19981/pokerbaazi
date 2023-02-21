@@ -124,7 +124,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         lobbyId: item.lobbyId,
         serverUrl: item.serverUrl,
         gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
+        numberOfSeats: item.numberOfSeats
       }],
       disableAnimation: true
     })
@@ -174,14 +175,16 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   }, [])
 
   const renderListItem = ({ item }) => {
+    const onPress = async () => {
+      await handleJoinPrivateTable(item.inviteCode)
+    }
+
     return (
       <ListItem
         item={item}
-        isTouchable={true}
-        isPlaceholder={!!item.isPlaceholder}
         sharePrivateTable={() => { navigation.navigate('HomePrivateGamesShareTableModal', { item }) }}
         modalShow={show}
-        onPress={async () => { await handleJoinPrivateTable(item.inviteCode) }}
+        onPress={onPress}
       />
     )
   }

@@ -16,7 +16,8 @@ function processPrivateTable(this: LobbyConnector, response: any) {
       smallBlind: this.parseInt(source.smallBlind),
       bigBlind: this.parseInt(source.bigBlind),
       serverId: this.parseInt(source.serverId),
-      serverUrl: this.parseString(source.serverURL)
+      serverUrl: this.parseString(source.serverURL),
+      numberOfSeats: this.parseInt(source.maxPlayers),
     }
 
   } else {

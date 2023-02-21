@@ -34,6 +34,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
+    height: 54,
+    borderRadius: 8,
+    width: '100%'
   } as ViewStyle,
 
   JoinButtonText: {
@@ -103,8 +106,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ShareablePrivateTableWrapper: {
-    flexDirection: 'row',
-    marginVertical: 30
+    marginVertical: 30,
   } as ViewStyle,
 
   ShareCodeText: {

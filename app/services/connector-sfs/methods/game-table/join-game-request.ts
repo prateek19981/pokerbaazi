@@ -81,7 +81,7 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
           processMethod: processJoinTable,
         }
       ],
-      5000,
+      10000,
       params.sendRequest ?? true
     )
 

@@ -1,68 +1,50 @@
 [
   {
-    "time": "2023-02-08T12:58:02.216Z",
-    "version": "2.2.649+staging-prod.hard",
+    "time": "2023-02-20T14:44:32.395Z",
+    "version": "3.4.0+release.hard",
+    "changes": [
+      "This isn’t an Upgrade, it’s an UpGreat.",
+      "",
+      "🚀 Performance UpGreats",
+      "200% Faster - Table opening speed",
+      "80% Reduction - Memory consumption",
+      "50% Lesser - CPU consumption",
+      "",
+      "🎭 Design UpGreats",
+      "New Emojis and Throwables",
+      "New Custom Table Themes",
+      "",
+      "🤩 Gameplay UpGreats",
+      "New timer animation",
+      "Winning hand rank display",
+      "One push All-in triangle",
+      "Improved Hand Strength meter",
+      "Cyclic table swipe",
+      "",
+      "🤑😲 Introducing All-In or Fold",
+      "For the first time in India, a quick game format that will test your skill and decision making",
+      "",
+      "Gear up for a new PokerBaazi experience"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.4.0.apk"
+  },
+  {
+    "time": "2023-02-16T12:18:55.309Z",
+    "version": "3.3.0+release.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.649.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.3.0.apk"
   },
   {
-    "time": "2023-01-17T14:17:05.942Z",
-    "version": "2.2.594+release.hard",
+    "time": "2023-02-15T10:00:26.882Z",
+    "version": "3.2.0+release.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.594.apk"
-  },
-  {
-    "time": "2023-01-17T10:54:36.417Z",
-    "version": "2.2.593+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.593.apk"
-  },
-  {
-    "time": "2023-01-09T08:34:24.416Z",
-    "version": "2.2.575+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.575.apk"
-  },
-  {
-    "time": "2023-01-04T06:59:42.443Z",
-    "version": "2.2.574+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.574.apk"
-  },
-  {
-    "time": "2022-12-28T07:21:59.226Z",
-    "version": "2.2.563+release.hard",
-    "changes": [
-      "A throwback to your achievements and our's with #PokerBaaziShuffled2022",
-      "Holiday spirit ka special update: Minimum withdrawal down to ₹50 from ₹100"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.563.apk"
-  },
-  {
-    "time": "2022-12-06T13:51:35.195Z",
-    "version": "2.2.526+release.hard",
-    "changes": [
-      "The Holiday season is here. Celebrate with the new Santa Emoji.",
-      "Sending some critical performance enhancement fixes.",
-      "Happy Holidays!! 🎄🎅🏼"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.526.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.2.0.apk"
   }
 ]

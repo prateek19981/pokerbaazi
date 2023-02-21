@@ -45,7 +45,7 @@ const TabScreen = React.memo((props:any) => {
   } else {
     return renderScreen({ item, index })
   }
-}, () => true)
+}, (prevProps, nextProps) => prevProps.isCircular === nextProps.isCircular && prevProps.index === nextProps.index)
 
 export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref) => {
   const { tabsData, isCircular, renderScreen, renderTabs, onActiveIndexChange } = props
@@ -70,12 +70,11 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }).current
 
   const setActiveTabIndex = useRef((index, animated = true) => {
-
-    tabPositionData.activeIndex = index
     activeIndex.value = index
     scrollX.value = -(index * width)
 
     if (index !== tabPositionData.activeIndex) {
+      tabPositionData.activeIndex = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
 
@@ -119,7 +118,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         } else {
           finalValue = Math.round((scrollX.value - width / 2) / width) * width
         }
-        duration = (finalValue - scrollX.value) / (event.velocityX / 1000)
+        duration = (finalValue - scrollX.value) / (event.velocityX / 500)
       }
       scrollX.value = withTiming(finalValue, duration ? { duration } : undefined)
     },
@@ -131,7 +130,8 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
       if (circularRequired.value) {
 
-        if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
+        const distanceToEdge = Math.abs(scrollX.value % width)
+        if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
           requestAnimationFrame(() => {
             scrollX.value = -(activeIndex.value * width)
             lastTab.value = 0
@@ -174,12 +174,18 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
   return useMemo(() => {
+    console.log('TAB VIEW RENDERED - REANIMATED GESTURE')
 
     return (
       <>
         {renderTabs({ position, reanimated: true })}
 
-        <PanGestureHandler onGestureEvent={onGestureEvent} enabled={isCircularRequired}>
+        <PanGestureHandler
+          onGestureEvent={onGestureEvent}
+          enabled={isCircularRequired}
+          activeOffsetX={[-10, 10]}
+          activeOffsetY={[-1000000, 1000000]}
+        >
           <Animated.View style={animatedStyle}>
             {isCircularRequired ? <View style={styles.EmptyView} /> : null}
             {tabsData.map((item, index) => {

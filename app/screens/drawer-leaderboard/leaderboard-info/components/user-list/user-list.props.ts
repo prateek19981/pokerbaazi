@@ -20,4 +20,5 @@ export interface UserListProps {
   startingIn: string
   leaderboardTypeDetails: any
   selectedCashPromotion: any
+  onScrollToIndexFailed: (info: any) => void
 }
