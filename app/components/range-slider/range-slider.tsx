@@ -4,7 +4,7 @@ import debounce from 'lodash/debounce'
 
 import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
 import { colors } from '@theme'
-import { Logger } from '@services'
+import { Logger, Sentry } from '@services'
 
 import { CustomImage } from '../custom-native-components'
 
@@ -56,10 +56,10 @@ export const RangeSlider = React.memo(
 
     const _roundDigits = Math.floor(step) === step ? 0 : (step?.toString()?.split('.')[1]?.length || 1)
     if (sliderMin > sliderMax) {
-      throw Error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
+      Sentry.error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
     }
     if (type === 'range' && valueMin >= valueMax) {
-      throw Error(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
+      Sentry.error(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
     }
     if (((_sliderMax.current - _sliderMin.current) * 100) % (_step.current * 100) !== 0) {
       // Logger.warn(
@@ -454,10 +454,12 @@ export const RangeSlider = React.memo(
 
     return (
       <View
+        /* eslint-disable-next-line react-native/no-inline-styles */
         style={[styles.Container, containerStyle, { flexDirection: horizontal ? 'row' : 'column' }]}
         onLayout={onLayout}
       >
         <View
+          /* eslint-disable-next-line react-native/no-inline-styles */
           style={{
             position: 'absolute',
             alignSelf: 'center',
@@ -466,6 +468,7 @@ export const RangeSlider = React.memo(
           }}
         >
           <View
+            /* eslint-disable-next-line react-native/no-inline-styles */
             style={{
               flex: 1,
               overflow: 'hidden',
@@ -478,6 +481,7 @@ export const RangeSlider = React.memo(
             <TapGestureHandler enabled={!_disabled && type === 'value'} onHandlerStateChange={onTapGestureEvent}>
               <Animated.View style={styles.Flex}>
                 <Animated.View
+                  /* eslint-disable-next-line react-native/no-inline-styles */
                   style={{
                     position: 'absolute',
                     height: horizontal ? barWidth : containerSize.current,
@@ -511,6 +515,7 @@ export const RangeSlider = React.memo(
                 />
                 {type === 'range' ? (
                   <Animated.View
+                    /* eslint-disable-next-line react-native/no-inline-styles */
                     style={{
                       position: 'absolute',
                       height: horizontal ? barWidth : containerSize.current,

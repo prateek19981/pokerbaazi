@@ -1,9 +1,10 @@
 import React, { useRef } from 'react'
-import { Clipboard, Share, View } from 'react-native'
+import { Share, View } from 'react-native'
+import Clipboard from '@react-native-community/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { ButtonType, CardView, CustomLottieView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Header, Icon } from '@components'
+import { CardView, CustomLottieView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Header, Icon } from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -96,9 +97,9 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           <ListItem
             item={item}
             isShareableContent={false}
-            isPlaceholder={false}
             sharePrivateTable={() => null}
             modalShow={() => null}
+            onPress={() => null}
           />
         </View>
 

@@ -4,18 +4,19 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Parcel;
 import android.view.View;
 import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 
+import com.baazigames.pokerbaazi.utils.Logger;
 import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler;
 import com.clevertap.android.sdk.CleverTapAPI;
 import com.clevertap.android.sdk.pushnotification.PushConstants;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
-import com.livefront.bridge.Bridge;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
 import expo.modules.ReactActivityDelegateWrapper;
@@ -44,7 +45,7 @@ public class MainActivity extends ReactActivity {
       new ReactActivityDelegate(this, getMainComponentName()) {
         @Override
         protected ReactRootView createRootView() {
-          CustomRootView reactRootView = new CustomRootView(getContext());
+          ReactRootView reactRootView = new ReactRootView(getContext());
           // If you opted-in for the New Architecture, we enable the Fabric Renderer.
           reactRootView.setIsFabric(BuildConfig.IS_NEW_ARCHITECTURE_ENABLED);
           return reactRootView;
@@ -55,8 +56,6 @@ public class MainActivity extends ReactActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(null);
-    Bridge.restoreInstanceState(this, savedInstanceState);
-
     switch (BuildConfig.APP_TYPE) {
 
       case "free" :
@@ -110,8 +109,31 @@ public class MainActivity extends ReactActivity {
 
   @Override
   protected void onSaveInstanceState(@NonNull Bundle outState) {
-    super.onSaveInstanceState(outState);
-    Bridge.saveInstanceState(this, outState);
+    try {
+      super.onSaveInstanceState(outState);
+      Parcel parcel = Parcel.obtain();
+      int size;
+
+      parcel.writeBundle(outState);
+      size = parcel.dataSize();
+
+      // This was determined by looking at Bugsnag errors like:
+      // "java.lang.RuntimeException: android.os.TransactionTooLargeException: data parcel size 529044 bytes"
+      //
+      // There were no errors for parcels with size < 520000 and many
+      // above. As such, we limit the parcel size to 500000 to have a bit
+      // of leeway.
+      int maximumParcelSize = 500000;
+      if (size > maximumParcelSize) {
+        outState.clear();
+      }
+
+      parcel.recycle();
+    } catch (Exception e) {
+      Logger.i("onSaveInstanceState","TransactionTooLargeException - Handled", true);
+      // Failed saves don't hurt anyone, so we just swallow the errors
+      // Alternatively log a handled error
+    }
   }
 
   public void hideNavigationBar() {
@@ -165,9 +187,4 @@ public class MainActivity extends ReactActivity {
     }
   }
 
-  @Override
-  protected void onDestroy() {
-    super.onDestroy();
-    Bridge.clear(this);
-  }
 }

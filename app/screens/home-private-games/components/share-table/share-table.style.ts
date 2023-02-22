@@ -106,8 +106,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ShareablePrivateTableWrapper: {
-    flexDirection: 'row',
-    marginVertical: 30
+    marginVertical: 30,
   } as ViewStyle,
 
   ShareCodeText: {

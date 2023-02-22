@@ -30,7 +30,7 @@ buildscript {
 //    classpath("com.facebook.react:react-native-gradle-plugin")
     classpath("de.undercouch:gradle-download-task:5.0.1")
 
-    classpath('com.google.gms:google-services:4.3.14')
+    classpath('com.google.gms:google-services:4.3.15')
     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
 
     // NOTE: Do not place your application dependencies here; they belong
@@ -62,7 +62,6 @@ allprojects {
     maven { url 'https://artifacts.netcore.co.in/artifactory/android' }
     maven { url "https://cashshield-sdk.s3.amazonaws.com/release/" }
     maven { url "https://jcenter.bintray.com" }
-    maven { url "https://clojars.org/repo/" }
     mavenCentral {
       // We don't want to fetch react-native from Maven Central as there are
       // older versions over there.

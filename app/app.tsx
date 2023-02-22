@@ -5,6 +5,7 @@ import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { PortalProvider } from '@gorhom/portal'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
 import { initTheme } from '@theme'
@@ -294,9 +295,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         <RootStoreProvider value={store}>
           <CustomThemeProvider>
             <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-              <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
-                <RootNavigator />
-              </NavigationContainer>
+              <PortalProvider>
+                <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
+                  <RootNavigator />
+                </NavigationContainer>
+              </PortalProvider>
               <Toaster navigationRef={appNavRef} />
               <AppStarter ref={starterRef}
                 onRendered={performInitialChecks}

@@ -978,9 +978,10 @@ const authSignUpInOTP = (self) => ({
       const response = self.validateResponse(result.msg)
 
       if (response?.data && !response?.error) {
+        const decodedData = parseJwt(response.data)
+        self.rootStore.AuthStore.setTutorialShow(decodedData?.claims?.cst_auth_type !== 'login')
         yield self.makeFirebaseSession(response.data)
         const success = yield self.login()
-        const decodedData = parseJwt(response.data)
 
         return {
           success,
