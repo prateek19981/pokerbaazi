@@ -245,7 +245,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           renderItem={renderItem}
           ListHeaderComponent={ListHeaderComponent}
           ListFooterComponent={ListFooterComponent}
-          keyExtractor={item => item.id.toString()}
+          keyExtractor={item => String(item.id)}
           extraData={item}
           getItemLayout={getItemLayout}
           ListEmptyComponent={ListEmptyComponent}

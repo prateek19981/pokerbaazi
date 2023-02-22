@@ -90,10 +90,13 @@ export const PokerModalTourneyMessage = memo(
       infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'none' } })
       maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'none' } })
       headerLabelRef.current && headerLabelRef.current.setNativeProps({ style: { marginLeft: 9 } })
+      headerRef.current && headerRef.current.setNativeProps({ style: { marginTop: 2 } })
 
       switch (messageId) {
         case MESSAGE_ID.BLINDS_UP: {
           blindsIconRef.current && blindsIconRef.current.setNativeProps({ style: { display: 'flex' } })
+          headerRef.current && headerRef.current.setNativeProps({ style: { marginTop: 20 } })
+          messageContainerRef.current && messageContainerRef.current.setNativeProps({ style: { marginTop: 40 } })
           break
         }
         case MESSAGE_ID.SERVER_MAINTENANCE: {

@@ -1,12 +1,12 @@
+import { FunctionComponent, useCallback, useEffect } from 'react'
+import { BackHandler, View } from 'react-native'
 import { CustomFastImage, CustomImage, CustomImageBackground, CustomText } from '@components'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, AndroidUtils } from '@utils'
 import React, { observer } from 'mobx-react-lite'
-import { FunctionComponent, useEffect } from 'react'
-import { View } from 'react-native'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming } from '../poker-tables/poker-table-view-new/blocks'
 import { styles } from './loading-experience.styles'
@@ -72,6 +72,17 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
     })()
   }, [])
 
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => true
+      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+
+      return () => {
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+      }
+    }, [])
+  )
+
   return (
     <CustomImageBackground source={images[isProPlayer ? 'pro_user_bg' : 'beg_user_bg']} style={styles.Container}>
       <View style={styles.TextBackground}>
@@ -79,7 +90,7 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
           {translate(isProPlayer ? 'tutorial.loadingExperience' : 'tutorial.loadingTutorial')}
         </CustomText>
       </View>
-      <Animated.View style={[styles.Progress, progressStyle]}></Animated.View>
+      <Animated.View style={[styles.Progress, !AndroidUtils.isDeprecatedAndroid() && progressStyle]}></Animated.View>
 
       <View style={styles.ListContainer}>
         {achievementsConfig.map((item, index) => {

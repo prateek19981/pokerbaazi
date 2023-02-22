@@ -176,7 +176,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         addLoginEvent(SignInMethods.SignInTrueCaller)
       } else {
         store.AppStateStore.setAppSessionCount(0)
-        store.AuthStore.setTutorialShow(false)
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }

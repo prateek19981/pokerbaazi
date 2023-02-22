@@ -5,10 +5,11 @@ import { observer } from 'mobx-react-lite'
 import { Audio } from 'expo-av'
 
 import { AnimationType, CustomImage, CustomPressable, CustomVideo } from '@components'
-import { Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AndroidUtils, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './floating-video.styles'
+import { Sentry } from '@services'
 
 const MIN_TRANSLATE_X = 20
 
@@ -93,10 +94,11 @@ const FloatingVideoComponent = observer(() => {
 
   const onError = useCallback((error) => {
     Logger.info('error', error)
+    Sentry.error(`floating_video_error url - ${floatingVideoPlayerDetails?.videoUrl} - ${error}`)
     hidePlayer()
   }, [])
 
-  if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl) {
+  if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl || AndroidUtils.isDeprecatedAndroid()) {
     return null
   }
 

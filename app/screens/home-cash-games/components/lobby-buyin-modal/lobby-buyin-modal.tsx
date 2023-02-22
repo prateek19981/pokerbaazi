@@ -3,7 +3,7 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -134,7 +134,7 @@ const LobbyBuyInModalComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount(false)
-      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
         gameType: GameVariants[gameId],
         listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
         bigBlind,
@@ -270,7 +270,7 @@ const LobbyBuyInModalComponent = memo(
                     containerStyle={styles.SliderStyle}
                   />
                 </View>
-                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
+                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
                   <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
                     <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>

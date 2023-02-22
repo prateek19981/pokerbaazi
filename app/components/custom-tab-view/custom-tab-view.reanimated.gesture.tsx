@@ -45,7 +45,7 @@ const TabScreen = React.memo((props:any) => {
   } else {
     return renderScreen({ item, index })
   }
-}, () => true)
+}, (prevProps, nextProps) => prevProps.isCircular === nextProps.isCircular && prevProps.index === nextProps.index)
 
 export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref) => {
   const { tabsData, isCircular, renderScreen, renderTabs, onActiveIndexChange } = props
@@ -70,12 +70,11 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }).current
 
   const setActiveTabIndex = useRef((index, animated = true) => {
-
-    tabPositionData.activeIndex = index
     activeIndex.value = index
     scrollX.value = -(index * width)
 
     if (index !== tabPositionData.activeIndex) {
+      tabPositionData.activeIndex = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
 
@@ -184,7 +183,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         <PanGestureHandler
           onGestureEvent={onGestureEvent}
           enabled={isCircularRequired}
-          activeOffsetX={[-1, 1]}
+          activeOffsetX={[-10, 10]}
           activeOffsetY={[-1000000, 1000000]}
         >
           <Animated.View style={animatedStyle}>

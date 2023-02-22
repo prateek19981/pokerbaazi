@@ -13,9 +13,7 @@ export interface ListItemProps {
     onPress?: (item: object) => void
     item?: HomeCashGamesItemInterface
     isLoading?: boolean
-    isTouchable?: boolean
     index?: number
-    isPlaceholder: boolean,
     sharePrivateTable: (item: any) => void,
     isShareableContent?: boolean,
     modalShow: (id: any) => void,

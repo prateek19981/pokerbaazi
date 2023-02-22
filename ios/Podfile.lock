@@ -1268,7 +1268,7 @@ PODS:
     - React-Core
   - react-native-otp-verify (1.1.4):
     - React-Core
-  - react-native-pager-view (5.1.10):
+  - react-native-pager-view (6.1.4):
     - React-Core
   - react-native-performance (4.0.0):
     - React-Core
@@ -1448,7 +1448,7 @@ PODS:
   - RNScreens (3.19.0):
     - React-Core
     - React-RCTImage
-  - RNSentry (5.0.0-beta.1):
+  - RNSentry (5.0.0-rc.1):
     - React-Core
     - Sentry/HybridSDK (= 8.0.0)
   - RNShare (8.1.0):
@@ -2034,7 +2034,7 @@ SPEC CHECKSUMS:
   react-native-image-picker: 8cb4280e2c1efc3daeb2d9d597f9429a60472e40
   react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-otp-verify: d30202ea73a15bfc85026320498b20cadf041110
-  react-native-pager-view: 967d50ce0f1b72e434a2d9f3b739ddbf7d5bbf83
+  react-native-pager-view: b58cb9e9f42f64e50cab3040815772c1d119a2e2
   react-native-performance: 224bd53e6a835fda4353302cf891d088a0af7406
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-safe-area-context: 39c2d8be3328df5d437ac1700f4f3a4f75716acc
@@ -2079,7 +2079,7 @@ SPEC CHECKSUMS:
   RNPermissions: dcdb7b99796bbeda6975a6e79ad519c41b251b1c
   RNReanimated: 3eb05867410b44acaa81dd423945af3093305bd4
   RNScreens: ea4cd3a853063cda19a4e3c28d2e52180c80f4eb
-  RNSentry: d93e2e96555087b71bd6960796c5f9cd1218875f
+  RNSentry: f99992a7652ffb69d82651c8e8de66acf52676bc
   RNShare: 48b3113cd089a2be8ff0515c3ae7a46a4db8a76b
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
   RNSVG: d787d64ca06b9158e763ad2638a8c4edce00782a

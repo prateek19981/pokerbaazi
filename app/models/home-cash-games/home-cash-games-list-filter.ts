@@ -37,8 +37,6 @@ export const HomeCashGamesListFilterModel = types
     blindsMid: false,
     flash: false,
     blindsHigh: false,
-    minBuyIn: 0,
-    maxBuyIn: 300000,
     totalFilterCount: types.integer,
   })
   .views(self => ({
@@ -115,17 +113,6 @@ export const HomeCashGamesListFilterModel = types
   .actions(self => ({
     setSortBy: (key) => {
       self.sortBy = key
-    },
-
-    setBuyInRange: (list) => {
-      let maxBuyIn = 50000
-      let minBuyIn = 20
-      list.forEach(ele => {
-        ele.minBuyIn > maxBuyIn && (maxBuyIn = ele.minBuyIn)
-        ele.minBuyIn < minBuyIn && (minBuyIn = ele.minBuyIn)
-      })
-      self.minBuyIn = minBuyIn
-      self.maxBuyIn = maxBuyIn
     },
 
     resetFilter: () => {

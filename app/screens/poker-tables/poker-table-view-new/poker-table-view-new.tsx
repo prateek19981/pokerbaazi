@@ -48,6 +48,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const events = useGameEvents(table, points, blocks, modals, sharedComponents)
   // const tests = useGameTests(points, blocks, modals, table)
   const appStateRef = useRef(AppState.currentState)
+  const appMinimizeTime = useRef(null)
+  const appMaximizeTime = useRef(null)
 
   const trackTableOpened = useCallback(() => {
     const gameState = table?.c?.gameState
@@ -172,9 +174,18 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
       // Firing dummy table-connect to clear open cards
-      table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
+      appMaximizeTime.current = Date.now()
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
-      table.setInitialized(false)
+      appMinimizeTime.current = Date.now()
+    }
+
+    if (appMaximizeTime.current - appMinimizeTime.current > 5000) {
+      const appState = appStateRef.current
+      if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
+        // Firing dummy table-connect to clear open cards
+        table.setInitialized(false)
+        table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
+      }
     }
     appStateRef.current = nextAppState
   }

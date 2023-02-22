@@ -26,30 +26,14 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const {
-    showCustomScrollbar = true,
-    onPress,
-    onLongPress,
-    gameListType
-  } = props
+  const { showCustomScrollbar = true, onPress, onLongPress, gameListType } = props
 
-  const { list } = store.HomeCashGamesGroupsStore
+  const { beginnerGameList } = store.HomeCashGamesGroupsStore
   const { openTablesConfigIds } = store.PokerTables
   const { cashGameConfig } = store.AppStaticConfigStore
 
   const scrollXPosition = useRef(0)
   const animatedValue = useRef(new Animated.Value(0)).current
-
-  const beginnerGameList = list.filter(item => {
-    let isAllowed = false
-    cashGameConfig?.beginnerTagInfo?.forEach(tag => {
-      if (tag.bigBlind === item.bigBlind && tag.gameId === item.gameId) {
-        isAllowed = true
-      }
-    })
-    return isAllowed
-  })
-  beginnerGameList.sort((item1, item2) => item2.playersCount - item1.playersCount)
 
   const onItemPress = useRef((item) => {
     onPress && onPress(item)

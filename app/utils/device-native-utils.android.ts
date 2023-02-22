@@ -56,5 +56,9 @@ export const AndroidUtils = {
 
   getDeviceDefaultLanguage: () => {
     return NativeModules.I18nManager.localeIdentifier
+  },
+
+  isDeprecatedAndroid: () => {
+    return Device.isAndroid && Device.getAndroidVersion() <= 28
   }
 }

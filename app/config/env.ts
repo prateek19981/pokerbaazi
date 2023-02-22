@@ -37,12 +37,12 @@ export default {
   UPDATE_HISTORY_URL_RELEASE: 'https://mobile.pokerbaazi.com/sources/release-history.json',
   UPDATE_APK_PROVIDER_RELEASE: 'com.baazigames.pokerbaazi.new.provider',
 
-  UPDATE_VERSION_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod-version.json',
-  UPDATE_HISTORY_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod-history.json',
+  UPDATE_VERSION_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-version.json',
+  UPDATE_HISTORY_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-history.json',
   UPDATE_APK_PROVIDER_STAGING_PROD: 'com.baazigames.pokerbaazi.new.provider',
 
-  UPDATE_VERSION_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test-version.json',
-  UPDATE_HISTORY_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test-history.json',
+  UPDATE_VERSION_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-version.json',
+  UPDATE_HISTORY_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-history.json',
   UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider',
 
   DEEP_LINKING_CONFIG: {

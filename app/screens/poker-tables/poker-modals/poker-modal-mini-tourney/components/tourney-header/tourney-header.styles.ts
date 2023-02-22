@@ -61,10 +61,6 @@ export const styles = StyleSheet.create({
     flex: 5,
   },
 
-  ContentFirstRowBiggerContainer: {
-    flex: 8,
-  },
-
   EntrantsContainer: {
     alignItems: 'center',
     flex: 1,
@@ -107,7 +103,7 @@ export const styles = StyleSheet.create({
 
   BountyContainer: {
     flex: 0.1,
-    paddingBottom: 16,
+    paddingTop: 5,
     backgroundColor: colors.palette.black11,
   },
 
@@ -147,8 +143,7 @@ export const styles = StyleSheet.create({
   },
 
   PD8: {
-    paddingTop: 8,
-    paddingBottom: 8,
+    paddingVertical: 8,
   },
 
   InnerHeader: {
@@ -165,7 +160,6 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 10,
   },
 
   TitleLabel: {

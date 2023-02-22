@@ -63,9 +63,6 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
         onOTPSubmit={(otp) => {
-          trackEventCleverTap(TRACK_EVENTS.POKER_BREAK, store.AuthStore, {
-            active: true
-          })
           store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit(otp)
         }
         }

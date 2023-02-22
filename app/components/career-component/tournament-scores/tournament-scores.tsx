@@ -33,7 +33,7 @@ export const TournamentScore: React.FunctionComponent<TournamentScoreProps> = (p
   return (
     <CardView style={styles.ListItemContainer}>
       <View style={styles.RankContainer}>
-        <CustomText style={[styles.RankText, rank.toString().length > 2 && styles.RankTextSmall]}>{rank}</CustomText>
+        <CustomText style={[styles.RankText, String(rank).length > 2 && styles.RankTextSmall]}>{rank}</CustomText>
         <CustomText style={styles.RankLabel}>Rank</CustomText>
       </View>
       <View style={styles.NameContainer}>

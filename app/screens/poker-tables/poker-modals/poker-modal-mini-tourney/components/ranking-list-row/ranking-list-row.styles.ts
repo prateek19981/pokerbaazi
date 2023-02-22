@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
   UsernameLabel: {
     flex: 0.52,
     fontSize: 12,
-    paddingLeft: 10,
+    paddingHorizontal: 10,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,

@@ -241,6 +241,18 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       modals.tourneyMessage?.current?.hide()
     }
 
+    if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
+      store.AppStateStore.updateAoFStackInfoPopUpCount()
+      modals.commonMessage.current.show({
+        header: translate('pokerTable.aofHeader'),
+        message: translate('pokerTable.aofInfo'),
+        leftAlign: true,
+        buttons: [
+          { label: 'Okay', handler: () => modals.commonMessage.current?.hide() },
+        ],
+      })
+    }
+
     const currentUserData = seats.find(user => user.seatId === params.userSeatId)
     currentUserSeatedRef.current = params.userSeated
 
@@ -886,6 +898,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-player-show') {
         if (params.userSeated) {
           // blocks.commonValues?.current?.setCurrentUserSeated(true)
+          if (table.isTableAllInFold && store.AppStateStore.showAofInfoStackPopUp) {
+            store.AppStateStore.updateAoFStackInfoPopUpCount()
+            modals.commonMessage.current.show({
+              header: translate('pokerTable.aofHeader'),
+              message: translate('pokerTable.aofInfo'),
+              leftAlign: true,
+              buttons: [
+                { label: 'Okay', handler: () => modals.commonMessage.current?.hide() },
+              ],
+            })
+          }
           currentUserSeatedRef.current = true
         }
 
@@ -1078,7 +1101,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             const player = blocks.player?.current?.getByIndex(seatId)
             if (!player) return Promise.resolve()
             return Promise.all([
-              player.getStatus().showSitout(shouldAnimate, false),
+              player.getStatus().hide(false),
               player.setVisibility(shouldAnimate, false),
               player.getSeat().setVisibility(shouldAnimate, true),
             ])

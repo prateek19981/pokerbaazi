@@ -76,7 +76,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         header: data.header || 'Info',
         secondHeader: data.secondHeader,
         secondDescription: data.secondDescription,
-        footerText: data.footerText
+        footerText: data.footerText,
+        leftAlign: data.leftAlign || false
       }
     }
 
@@ -89,6 +90,12 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       secondHeaderRef.current.setNativeProps({ display: 'none' })
     }
 
+    if (data.leftAlign) {
+      descriptionInputRef.current.setNativeProps({ style: { textAlign: 'left' } })
+    } else {
+      descriptionInputRef.current.setNativeProps({ style: { textAlign: 'center' } })
+    }
+
     headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })
     descriptionInputRef.current.setNativeProps({ text: `${data.description || ''}` })
     messageId.current = data.id
@@ -96,8 +103,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const show = useRef((data) => {
-    commonModalRef?.current && commonModalRef.current.show()
     setData(data)
+    commonModalRef?.current && commonModalRef.current.show()
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))

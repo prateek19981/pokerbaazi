@@ -7,7 +7,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { makeStyles } from './table-coins-popup-button.styles'
 import { useTheme } from '@theme'
-import { fixedToDecimal, images } from '@utils'
+import { AndroidUtils, fixedToDecimal, images } from '@utils'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -92,7 +92,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
     // TODO: move this subscription code to firestore service file or personalised target store
     const subscriber = firestore()
       .collection('user')
-      .doc(userId.toString())
+      .doc(String(userId))
       .onSnapshot(documentSnapshot => {
         const allTargets = documentSnapshot?.data()?.personalisedTarget
         if (allTargets?.length) {
@@ -128,7 +128,8 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
         showPersonalisedTargetTableCoinsPopup &&
         !isLoadingPersonalisedTargetTablePopupData &&
         table.userSeated &&
-        !table.isTourney
+        !table.isTourney &&
+        !AndroidUtils.isDeprecatedAndroid()
           ? (
           <CustomView style={styles.Container}>
             <CustomView style={styles.MoneyBagIconContainer}>

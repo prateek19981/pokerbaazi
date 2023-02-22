@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, ScrollView, View } from 'react-native'
+import { InteractionManager, ScrollView, View } from 'react-native'
+import Clipboard from '@react-native-community/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 

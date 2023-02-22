@@ -43,11 +43,11 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
     gameListType
   } = props
 
-  const { zoomList } = store.HomeCashGamesGroupsStore
+  const { flashList } = store.HomeCashGamesGroupsStore
   const { openTablesConfigIds } = store.PokerTables
   const { zoomGameConfig } = store.AppStaticConfigStore
 
-  const flashGameList = zoomList.filter(item => item.listType === GAME_LIST_TYPE.ZOOM_GAME)
+  const flashGameList = flashList.filter(item => item.listType === GAME_LIST_TYPE.ZOOM_GAME)
   flashGameList.sort((flashItem1, flashItem2) => flashItem2.playersCount - flashItem1.playersCount)
 
   const onFlashItemPress = (flashItem) => {
