@@ -1,20 +1,20 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from "react"
 import { TouchableWithoutFeedback, View } from "react-native"
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated"
 
 import { AnimationType, CustomLottieView, CustomPressable, CustomText, Input, RangeSlider } from "@components"
-import { AudioPlayer, SoundType } from "@utils"
+import { AudioPlayer, SoundType, animateTiming } from "@utils"
 import { colors } from "@theme"
 import { useStores } from "@models"
 import { config } from "@config"
 import { Logger } from "@services"
 
-import { PokerModalPlayerRaiseActionProps } from "./poker-modal-player-raise-action.props"
-import { styles } from "./poker-modal-player-raise-action.styles"
 import { PresetButton, SliderButton } from "./components"
 import pointerLottie from "./assets/finger-gesture.json"
 import pulseLottie from "./assets/pulse.json"
-import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated"
-import { animateTiming } from "../../poker-table-view-new/blocks"
+
+import { PokerModalPlayerRaiseActionProps } from "./poker-modal-player-raise-action.props"
+import { styles } from "./poker-modal-player-raise-action.styles"
 
 const ALL_IN_LABEL = `All-in`
 const POT_LABEL = `Pot`
@@ -102,7 +102,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
       if (table.isTutorial) {
         movingPointerRef.current.setNativeProps({ display: 'flex' })
-        animateTiming(movingPointer, 1, { duration: 3200 }).then((finished) => {
+        animateTiming(movingPointer, 1, { duration: 3200 }).then(() => {
           movingPointerRef.current.setNativeProps({ display: 'none' })
         })
       }

@@ -13,17 +13,17 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef
-  gameState: any
   table: PokerTableView
 }
 
 export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
 
-  const { sharedComponents, gameState, table } = props
+  const { sharedComponents, table } = props
 
   const store = useStores()
 
   const handleHandHistory = useCallback(() => {
+    const { gameState } = table.c
     trackCustomEventFirebase(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,

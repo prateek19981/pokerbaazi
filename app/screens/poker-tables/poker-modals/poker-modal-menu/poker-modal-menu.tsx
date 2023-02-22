@@ -26,7 +26,7 @@ interface PokerModalMenuComponentProps {
 }
 
 const isOFC = false
-const DEBOUNCE_DELAY = 2000
+const DEBOUNCE_DELAY = 1000
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
   const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props

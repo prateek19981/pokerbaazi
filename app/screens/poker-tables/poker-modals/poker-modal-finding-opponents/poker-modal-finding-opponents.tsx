@@ -1,19 +1,18 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { AppState, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
 import { CustomLottieView } from '@components'
-
-import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
-
-import findingOpponents from './assets/finding-opponent-lottie.json'
-import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
-import { styles } from './poker-modal-finding-opponents.style'
-import { AudioPlayer } from '@utils'
-import { Logger } from '@baazi-games/rn-services-logger'
+import { AudioPlayer, Logger, animateTiming } from '@utils'
 import { Sentry } from '@services'
 import { config } from '@config'
 import { useStores } from '@models'
-import { animateTiming } from '../../poker-table-view-new/blocks'
+
+import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+import findingOpponents from './assets/finding-opponent-lottie.json'
+
+import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
+import { styles } from './poker-modal-finding-opponents.style'
 
 const AnimatedView = Animated.createAnimatedComponent(View)
 

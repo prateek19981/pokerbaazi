@@ -1,9 +1,8 @@
-import { colors, fonts } from '@theme'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { actionBottomPlacement } from './../constants'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { ImageStyle } from 'react-native-fast-image'
 
 const CONTAINER_PADDING_H = 10 * Device.tableScale
 

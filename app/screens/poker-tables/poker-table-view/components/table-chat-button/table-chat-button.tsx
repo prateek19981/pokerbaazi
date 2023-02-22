@@ -5,7 +5,6 @@ import { CustomTouchableOpacity, Icon } from '@components'
 import { colors } from '@theme'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { LOBBY_ID } from '@constants'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
@@ -14,18 +13,17 @@ import { styles } from './table-chat-button.styles'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
-  gameState: any
   table: PokerTableView
 }
 
 export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
 
-  const { sharedComponents, gameState, table } = props
-
-  const isZoomGame = table?.lobbyId && table?.lobbyId === LOBBY_ID.ZOOM_GAME
+  const { sharedComponents, table } = props
 
   const handleChatSidebar = useRef(() => {
+    const gameState = table?.c?.gameState
+
     trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
@@ -38,10 +36,11 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
         isTournament: gameState?.isTourney
       },
     )
-    sharedComponents?.chat.current && sharedComponents?.chat.current.show(gameState)
+
+    sharedComponents?.chat?.current?.show()
   }).current
 
-  if (isZoomGame || table.isTutorial) {
+  if (table.isZoom || table.isTutorial) {
     return null
   } else {
     return (

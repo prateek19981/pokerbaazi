@@ -1,34 +1,51 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
-
-import { CustomFastImage, CustomImage, CustomLottieView, CustomTextInput } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import { TextInput, View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { colors } from '@theme'
+import { styles } from './block-details.style'
 import { GameVariants } from '@constants'
+import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { useStores } from '@models'
+import { CustomFastImage, CustomImage, CustomLottieView } from '@components'
+import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
+import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import downArrowLottie from './assets/down-arrow.json'
 import { Sentry } from '@services'
 
-import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
+export interface BlockDetailsRef {
+  setData: (data: ObjectType, animate?: boolean) => Promise<void>
+  // handleLeaderboardData: (params: ObjectType) => Promise<void>
+  showHandleLeaderboardData: (params: ObjectType) => Promise<void>
+}
 
-import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
-import { styles } from './block-details.style'
-import downArrowLottie from './assets/down-arrow.json'
-import { animateTiming } from '../../../../../screens/poker-tables/poker-table-view-new/blocks'
+export interface BlockDetailsProps {
+  duration: DURATION_TYPE
+  ref?: Ref<BlockDetailsRef>
+  table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
 
-export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
-  const { table } = props
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+
+export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
+  const { duration: DURATION, table } = props
 
   const store = useStores()
 
+  const gameInfoProgress = useSharedValue(0, true)
+  const timerInfoProgress = useSharedValue(0, true)
+  const gameInfoBoolRef = useRef(false)
+  const timerInfoBoolRef = useRef(false)
+
   const gameNameRef = useRef(null)
   const gameInfoRef = useRef(null)
-  const timerInfo = useRef(null)
-  const rankAndPaidPlacesRef = useRef(null)
+  const timerInfoRef = useRef(null)
+  const rotateBackground = useSharedValue(0, true)
+
   const yourSeatImageRef = useRef(null)
-
-  const rotateBackground = useSharedValue(0)
-
+  const rankAndPaidPlacesRef = useRef(null)
   const details = useRef({
     gameName: '',
     gameSmallBlind: 0,
@@ -42,6 +59,18 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
     gameId: 1,
   })
 
+  const gameInfoStyle = useAnimatedStyle(() => {
+    return { opacity: gameInfoProgress.value }
+  })
+
+  const timerInfoStyle = useAnimatedStyle(() => {
+    return { opacity: timerInfoProgress.value }
+  })
+
+  const toggleYourSeatImage = useRef((params) => {
+    yourSeatImageRef?.current?.setNativeProps({ display: params.show ? 'flex' : 'none' })
+  }).current
+
   const tutorialBackground = useAnimatedStyle(() => {
     const rotate = interpolate(rotateBackground.value, [0, 1], [0, 200])
     return {
@@ -51,100 +80,127 @@ export const BlockDetails: React.FunctionComponent<any> = memo(forwardRef((props
     }
   })
 
-  const setData = useRef((data) => {
-    details.current = { ...details.current, ...data }
-    const {
-      gameName,
-      gameSmallBlind,
-      gameBigBlind,
-      anteAmount,
-      gameRitAllowed,
-      isTourney,
-      gameId,
-      timerTournamentRemainingMinutes,
-      timerTournamentRemainingLevel,
-      timerTournament,
-    } = details.current
+  useImperativeHandle(ref, () => ({
+    setData: async (data, animate = true) => {
+      details.current = { ...details.current, ...data }
+      const {
+        gameName,
+        gameSmallBlind,
+        gameBigBlind,
+        anteAmount,
+        gameRitAllowed,
+        isTourney,
+        gameId,
+        timerTournamentRemainingMinutes,
+        timerTournamentRemainingLevel,
+        timerTournament,
+      } = details.current
+      const promises = []
+      const smallBlind = convertNumberToCommasKLC(gameSmallBlind, false, false, false, false)
+      const bigBlind = convertNumberToCommasKLC(gameBigBlind, false, false, false, false)
 
-    const smallBlind = convertNumberToCommasKLC(gameSmallBlind, false, false, false, false)
-    const bigBlind = convertNumberToCommasKLC(gameBigBlind, false, false, false, false)
+      if (isTourney) {
 
-    if (isTourney) {
-      gameNameRef.current.setNativeProps({ text: `${gameName}` })
-      gameInfoRef.current.setNativeProps({
-        display: 'flex',
-        text: `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}`
-      })
-      if (timerTournament) {
-        timerInfo.current.setNativeProps({
-          display: 'flex',
-          text: `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}`,
-        })
+        gameNameRef?.current?.setNativeProps({ text: `${gameName}` })
+        gameInfoRef?.current?.setNativeProps({ text: `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}` })
+        if (!gameInfoBoolRef.current) {
+          promises.push(
+            animateTiming(gameInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }, () => {
+              gameInfoBoolRef.current = true
+            }),
+          )
+        }
+        if (timerTournament) {
+          timerInfoRef?.current?.setNativeProps({ text: `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}` })
+          if (!gameInfoBoolRef.current) {
+            promises.push(
+              animateTiming(timerInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }, () => {
+                timerInfoBoolRef.current = true
+              }),
+            )
+          }
+        }
+      } else {
+        const text = `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}`
+        gameNameRef?.current?.setNativeProps({ text: `${text}` })
+        if (timerInfoBoolRef.current) {
+          promises.push(
+            animateTiming(timerInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }, () => {
+              timerInfoBoolRef.current = false
+            }),
+          )
+        }
+
+        if (gameInfoBoolRef.current) {
+          promises.push(
+            animateTiming(gameInfoProgress, 0, animate && { duration: DURATION.DETAILS_HIDE }, () => {
+              gameInfoBoolRef.current = false
+            }),
+          )
+        }
       }
-    } else {
-      timerInfo.current.setNativeProps({ display: 'none' })
-      gameInfoRef.current.setNativeProps({ display: 'none' })
-      gameNameRef.current.setNativeProps({ text: `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}` })
-    }
-  }).current
+      await Promise.all(promises)
+    },
 
-  const showLeaderboardData = useRef(async () => {
-    try {
-      if (!table?.isTourney) {
-        const { gameBigBlind } = table?.c?.gameState || {}
-        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, true)
-        rankAndPaidPlacesRef.current?.showLeaderboardData(data)
+    showHandleLeaderboardData: async () => {
+      try {
+        if (!table?.isTourney) {
+          const { gameBigBlind } = table?.c?.gameState || {}
+          const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, true)
+          rankAndPaidPlacesRef.current?.showLeaderboardData(data)
+        }
+      } catch (err) {
+        Sentry.error(`Fetch table leaderboard data ${err})}`)
       }
-    } catch (err) {
-      Sentry.error(`Fetch table leaderboard data ${err})}`)
-    }
-  }).current
+    },
+    rotate: async (animate = true): Promise<void> => {
+      const duration = 10000
 
-  const toggleYourSeatImage = useRef((params) => {
-    yourSeatImageRef?.current?.setNativeProps({ display: params.show ? 'flex' : 'none' })
-  }).current
+      rotateBackground.value = 0
 
-  const rotate = useRef(async(animate = true) => {
-    const duration = 10000
+      await animateTiming(rotateBackground, 1, animate && { duration, easing: Easing.linear })
+    },
 
-    rotateBackground.value = 0
-
-    await animateTiming(rotateBackground, 1, animate && { duration, easing: Easing.linear })
-  }).current
-
-  useImperativeHandle(ref, () => ({ setData, showLeaderboardData, toggleYourSeatImage, rotate }))
+    toggleYourSeatImage
+  }))
 
   return (
-      <View style={styles.Container}>
-        <CustomTextInput
-          ref={gameNameRef}
-          editable={false}
-          underlineColorAndroid={colors.palette.transparent}
-          style={styles.TableName}
-        />
-        <CustomTextInput
-          ref={gameInfoRef}
-          editable={false}
-          underlineColorAndroid={colors.palette.transparent}
-          style={styles.TableName}
-        />
-        <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table}/>
-        <CustomTextInput
-          ref={timerInfo}
-          editable={false}
-          underlineColorAndroid={colors.palette.transparent}
-          style={styles.TableName}
-        />
-        {table?.isTutorial ? (
-          <View ref={yourSeatImageRef} style={styles.YourSeatContainer}>
-            <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-            <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
-            <Animated.View style={[styles.BackgroundContainer, tutorialBackground]}>
-              <CustomFastImage style={styles.TutorialSeatBackground} resizeMode={'contain'} source={images['image-tutorial-seat-background']} />
+    <View style={styles.Container}>
+      {table?.isTutorial ? (
+        <View ref={yourSeatImageRef} style={styles.YourSeatContainer}>
+          <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+          <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
+          <Animated.View style={[styles.BackgroundContainer, tutorialBackground]}>
+            <CustomFastImage
+              style={styles.TutorialSeatBackground}
+              resizeMode={'contain'}
+              source={images['image-tutorial-seat-background']}
+            />
           </Animated.View>
-          </View>
-        ) : null}
-      </View>
+        </View>
+      ) : (
+        <>
+          <AnimatedTextInput
+            ref={gameNameRef}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={styles.TableName}
+          />
+          <AnimatedTextInput
+            ref={gameInfoRef}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={[styles.TableName, gameInfoStyle]}
+          />
+          <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
+          <AnimatedTextInput
+            ref={timerInfoRef}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={[styles.TableName, timerInfoStyle]}
+          />
+        </>
+      )}
+    </View>
   )
-}
-))
+})

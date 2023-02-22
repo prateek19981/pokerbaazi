@@ -14,16 +14,16 @@ import { styles } from './table-leaderboard-button.styles'
 interface TableTopUpProps {
   table: PokerTableView
   sharedComponents : SharedComponentsRef
-  gameState: any
 }
 
 export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { gameState, table } = props
+  const { table } = props
 
   const handleOpenLeaderboard = useCallback(async() => {
+    const { gameState } = table.c
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
@@ -45,7 +45,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     // }
 
     if (leaderboardData?.leaderboardId) {
-      const { promotionType, selectedPromotionIndex, leaderboardId, groupId } = leaderboardData
+      const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = leaderboardData || {}
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',
@@ -58,7 +58,13 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         selectedPromotionIndex,
         overrideParams: { key: 'leaderboard_id', value: leaderboardId },
       })
-      table?.c?.fireAnimationEvent('table-details-show-leaderboard-data', {})
+      if (userRank) {
+        table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
+          paidPlaces,
+          userRank,
+          promotionName,
+        })
+      }
     } else {
       navigation.navigate('Leaderboards', {
         screen: 'Cash',

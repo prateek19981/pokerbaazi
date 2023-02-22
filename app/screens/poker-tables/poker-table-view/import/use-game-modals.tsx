@@ -2,7 +2,6 @@ import React, { useMemo, useRef } from 'react'
 import { Keyboard } from 'react-native'
 
 import { config } from '@config'
-import { Device } from '@utils'
 
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -30,14 +29,14 @@ import {
   PokerModalFindingOpponents,
   PokerModalHandId,
   PokerModalNarratorText,
+  PokerModalReviewHandRanking,
   PokerModalCloseTutorial,
   PokerToolTipModal,
   PokerTableTutorialAnimations,
   PokerTutorialSecondHandModal
 } from '../../poker-modals'
 import { LobbyBuyinModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
-import { PokerModalReviewHandRanking } from '../../poker-modals/poker-modal-review-hand-ranking/poker-modal-review-hand-ranking'
-
+import { Device } from '@baazi-games/rn-utils-device'
 interface Blocks {
   show: (...args) => void
   hide: (...args) => void
@@ -45,7 +44,6 @@ interface Blocks {
 }
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
-
   const modals = {
     playerAction: useRef<Blocks>(null),
     raiseAction: useRef<Blocks>(null),
@@ -68,8 +66,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     zoomBuyIn: useRef(null),
     findingOpponents: useRef<Blocks>(null),
     handId: useRef(null),
-    narratorText: useRef(null),
     playerTutorialAction: useRef(null),
+    narratorText: useRef(null),
     reviewHandRanking: useRef(null),
     closeTutorial: useRef(null),
     tooltip: useRef(null),
@@ -109,7 +107,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {config.ENABLED_MODALS.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {config.ENABLED_MODALS.findingOpponents && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
-      {config.ENABLED_MODALS.zoomModalBuyIn && table.isZoom && <LobbyBuyinModal ref={modals.zoomBuyIn} keyboardVerticalOffset={-140}/>}
+      {config.ENABLED_MODALS.zoomModalBuyIn && table.isZoom && <LobbyBuyinModal ref={modals.zoomBuyIn}/>}
 
       {config.ENABLED_MODALS.userPostBlinds && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
@@ -123,8 +121,9 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.winnerModal && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
       {config.ENABLED_MODALS.reBuyModal && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {config.ENABLED_MODALS.tourneyAddOnAction && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
-      {config.ENABLED_MODALS.tourneyMessageModal && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {config.ENABLED_MODALS.tourneyMessageModal && (table.isTourney || table.newGameEngine) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
+
       {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
 
       {/* Tutorial specific modals */}
@@ -135,6 +134,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.tooltip && table?.isTutorial && <PokerToolTipModal ref={modals.tooltip}/>}
       {config.ENABLED_MODALS.tableTutorialAnimations && table?.isTutorial && <PokerTableTutorialAnimations ref={modals.tableTutorialAnimations} />}
       {config.ENABLED_MODALS.tutorialSecondHand && table?.isTutorial && <PokerTutorialSecondHandModal ref={modals.tutorialSecondHand} table={table} modals={modals}/>}
+
     </>
   ), [])
 

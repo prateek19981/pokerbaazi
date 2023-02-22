@@ -16,8 +16,17 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
   const store = useStores()
 
   const handlePress = () => {
+    const { setPauseGameplay, pauseGameplay, setPausedManually } = store.PokerTables?.activeTable || {}
+
     table.c.onPressNextButton()
+    setPauseGameplay(false)
     store.UserStore.setSkipTutorial(false)
+
+    /** if user has paused gameplay we are resuming it when user presses next button */
+    if (pauseGameplay) {
+      table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
+      setPausedManually(false)
+    }
   }
 
   const handleLongPress = () => {
@@ -27,7 +36,7 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
         top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale),
       },
       customImageName: 'image_right_arrow_tooltip',
-      slideInDirection: 'right'
+      slideInDirection: 'right',
     })
   }
 

@@ -1,16 +1,17 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import LinearGradient from 'react-native-linear-gradient'
+import Animated, { useSharedValue, useAnimatedStyle, interpolate } from 'react-native-reanimated'
+import { observer } from 'mobx-react-lite'
 
 import { CustomImage, SwipeModal, Text, CustomAudioPlayerComponent } from '@components'
 import { colors } from '@theme'
-import Animated, { useSharedValue, useAnimatedStyle, interpolate } from 'react-native-reanimated'
+import { Device, images, animateTiming } from '@utils'
+import { useStores } from '@models'
+
+import { AppLanguage } from '../../../../models/app-state'
+
 import { NarratorTextProps } from './poker-modal-narrator-text.props'
 import { styles } from './poker-modal-narrator-text.styles'
-import { Device, images } from '@utils'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import LinearGradient from 'react-native-linear-gradient'
-import { animateTiming } from '../../poker-table-view-new/blocks'
-import { AppLanguage } from '../../../../models/app-state'
 
 export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextProps, ref) => {
   const store = useStores()

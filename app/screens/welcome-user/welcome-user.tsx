@@ -1,22 +1,24 @@
-import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity } from '@components'
-import { useStores } from '@models'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { translate } from '@translate'
-import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import React, { observer } from 'mobx-react-lite'
 import { FunctionComponent, useEffect, useRef } from 'react'
 import { View } from 'react-native'
-import { styles } from './welcome-user.styles'
-import mainArrowLottie from './assets/main-arrow.json'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import React, { observer } from 'mobx-react-lite'
+
+import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity } from '@components'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../poker-tables/poker-table-view-new/blocks'
+import { translate } from '@translate'
+import { Device, images, trackEventCleverTap, TRACK_EVENTS, animateTiming } from '@utils'
+import { useStores } from '@models'
+
+import mainArrowLottie from './assets/main-arrow.json'
 import Circle1 from './assets/Circle1.svg'
 import Circle2 from './assets/Circle2.svg'
 import Arc from './assets/Arc.svg'
 
+import { styles } from './welcome-user.styles'
+
 interface WelcomeUserProps {}
 
-export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer((props) => {
+export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const proButtonTranslateX = useSharedValue(0)

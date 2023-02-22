@@ -1,147 +1,132 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, View } from 'react-native'
-
-import { CustomText, CustomTextInput } from '@components'
-import { Device } from '@utils'
-
-import { DURATION_BLOCKS } from '../../poker-table-view.config'
-
-import { BlockChatBubbleProps } from './block-chat-bubble.props'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import { TextInput } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { Device, animateSpring, animateTiming } from '@utils'
 import { styles } from './block-chat-bubble.styles'
+import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+import { getPointCoordinates } from '../../import/use-game-points-native'
 
-export const ChatBubble: React.FunctionComponent<any> = memo(
-  forwardRef((props, ref: Ref<any>) => {
-    const { messageRef, bubblePoint, index } = props
+export interface BlockChatBubbleRef {
+  show: (animate: boolean, message: string) => Promise<void>
+  hide: (animate?: boolean) => Promise<void>
+}
 
-    const [text, setText] = useState<string>('')
+export interface BlockChatBubbleProps {
+  ref?: Ref<BlockChatBubbleRef>
+  point: AnimatedPoint
+  duration: DURATION_TYPE
+  visible?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+const MAX_MESSAGE_LENGTH = 46
 
-    const bubbleContainerRef = useRef<View>(null)
-    const arrowContainerRef = useRef<View>(null)
-    const opacity = useRef(new Animated.Value(0)).current
+export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props, ref) => {
+  const { point, blocksNotInitialized, visible = false, duration: DURATION } = props
 
-    const onTextLayout = useCallback(
-      e => {
-        let message = ''
-        const lines = e.nativeEvent.lines
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
-        if (e.nativeEvent.lines.length > 2) {
-          message += lines[0].text
-          message += lines[1].text.substring(0, lines[1].text.length - 10).replace(/\s*$/, '') + '...'
-        } else message = text
+  const messageRef = useRef(null)
+  const positionX = useSharedValue(0, true)
+  const positionY = useSharedValue(0, true)
+  const tableWidth = (Device.tableWidth / 2) * Device.tableScale
 
-        messageRef[index] && messageRef[index].setNativeProps({ text: message })
-      },
-      [text],
-    )
-
-    const hideBubble = useRef(() => {
-      bubbleContainerRef.current && bubbleContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      arrowContainerRef.current && arrowContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    }).current
-
-    const fadeOutAnimation = () => {
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: DURATION_BLOCKS.CHAT_BUBBLE_HIDE,
-        delay: 3000,
-        useNativeDriver: true,
-      }).start(hideBubble)
+  const containerStyle = useAnimatedStyle(() => {
+    const opacity = visibility.value
+    const translateY = positionY.value
+    const translateX = positionX.value
+    return Device.isIOS || blocksNotInitialized.value ? {
+      transform: [
+        { translateX },
+        { translateY }
+      ],
+      opacity,
+    } : {
+      translateX,
+      translateY,
+      opacity,
     }
+  })
 
-    const fadeInAnimation = () => {
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
-        useNativeDriver: true,
-      }).start(fadeOutAnimation)
-    }
+  useImperativeHandle(ref, () => ({
 
-    const showBubble = useRef((message: string) => {
-      setText(message)
-      fadeInAnimation()
-      bubbleContainerRef.current && bubbleContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      arrowContainerRef.current && arrowContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    }).current
+    show: async (animate: boolean, message: string) => {
 
-    useImperativeHandle(ref, () => ({ showBubble, hideBubble }))
-    const anim = useMemo(() => {
-      return {
-        bubbleTransform: [{
-          translateX: Animated.add(bubblePoint.x,
-            Animated.add(
-              Animated.diffClamp(bubblePoint.x, -28 * Device.tableScale, 0),
-              Animated.multiply(Animated.diffClamp(bubblePoint.x, 0, 1), -65 * Device.tableScale)
-            )),
-        },
-        {
-          translateY: bubblePoint.y
-        }
-        ],
-        arrowTransform: [
-          { translateX: bubblePoint.x },
-          { translateY: bubblePoint.y }
-        ]
+      const coords = getPointCoordinates(
+        point.params.value,
+        point.points.seatShiftActual,
+        point.points.seatShiftTarget,
+        point.points.seatShiftTimeline,
+        point.points.spreadingTimeline,
+      )
+      if (message.length > MAX_MESSAGE_LENGTH) {
+        message = message.substring(0, MAX_MESSAGE_LENGTH - 3).replace(/\s*$/, '') + '...'
       }
-    }, [bubblePoint])
+      messageRef?.current?.setNativeProps({ text: `${message}` })
 
-    return (
-      <>
-        <Animated.View ref={bubbleContainerRef} style={[styles.Container, { transform: anim.bubbleTransform, opacity }]}>
-          <View style={styles.MessageInputTextContainer}>
-            <CustomTextInput
-              ref={ref => { messageRef[index] = ref }}
-              style={styles.MessageTextInput}
-              pointerEvents={'none'}
-              editable={false}
-              multiline={true}
-              numberOfLines={3}
-              scrollEnabled={false}
-              underlineColorAndroid={null}
-              textAlignVertical={'center'}
-            />
-          </View>
-          <View style={styles.MessageTextContainer}>
-            <CustomText style={styles.MessageText} onTextLayout={onTextLayout}>{text}</CustomText>
-          </View>
-        </Animated.View>
-        <Animated.View ref={arrowContainerRef} style={[styles.DownArrow, { transform: anim.arrowTransform, opacity }]} />
-      </>
-    )
-  }),
-)
+      const x = coords.translateX - interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [-28 * Device.tableScale, -28 * Device.tableScale, 40 * Device.tableScale])
+      const y = coords.translateY - (60 * Device.tableScale)
+      positionX.value = x - 5
+      positionY.value = y + 20
 
-export const BlockChatBubble: React.FunctionComponent<any> = memo(
-  forwardRef((props: BlockChatBubbleProps, ref: Ref<any>) => {
-    const { playerChatBubbles } = props.points
-    const chatBubbleRef = useRef<any>([]).current
-    const messageRef = useRef<Array<any>>([]).current
-
-    const show = useRef((seatId: number, message: string) => {
-      if (seatId < 0) {
-        return null
+      const animateVisibility = async () => {
+        await animateTiming(visibility, 1, animate && { duration: DURATION.CHAT_BUBBLE_SHOW })
+        await animateTiming(visibility, 0, { delay: DURATION.CHAT_BUBBLE_DELAY, duration: DURATION.CHAT_BUBBLE_HIDE })
       }
-      chatBubbleRef[seatId] && chatBubbleRef[seatId].showBubble(message)
-    }).current
 
-    const hide = useRef(seatId => {
-      chatBubbleRef[seatId] && chatBubbleRef[seatId].hideBubble()
-    }).current
+      await Promise.all([
+        animateVisibility(),
+        animateSpring(positionX, x),
+        animateSpring(positionY, y)
+      ])
+      positionX.value = x - 5
+      positionY.value = y + 20
+    },
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+    hide: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.CHAT_BUBBLE_HIDE })
+    },
+  }))
 
-    return (
-      <>
-        {playerChatBubbles && playerChatBubbles.map((point, key) => (
-          <ChatBubble
-            ref={ref => { chatBubbleRef[key] = ref }}
-            key={`player-chat-bubble-${key}`}
-            messageRef={messageRef}
-            bubblePoint={point}
-            hide={hide}
-            index={key}
-          />
-        ))}
-      </>
-    )
-  }),
-)
+  return (
+    <Animated.View style={[containerStyle, styles.MessageView]}>
+     <AnimatedTextInput
+       style={styles.Message}
+       ref={messageRef}
+       pointerEvents={'none'}
+       editable={false}
+       multiline={true}
+       scrollEnabled={false}
+       underlineColorAndroid={null}
+       textAlignVertical={'center'}
+       allowFontScaling={false}
+     />
+   </Animated.View>
+  )
+})
+
+export interface BlockChatsBubbleRef {
+  getByIndex: (index: number) => BlockChatBubbleRef
+}
+
+export interface BlockChatsBubbleProps {
+  ref?: Ref<BlockChatsBubbleRef>
+  duration: DURATION_TYPE
+  points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
+
+export const BlockChatsBubble: React.FunctionComponent<BlockChatsBubbleProps> = forwardRef((props, ref) => {
+  const { points, blocksNotInitialized, duration } = props
+
+  const chatsRefs = useRef<BlockChatBubbleRef[]>([])
+
+  useImperativeHandle(ref, () => ({
+    getByIndex: (index) => chatsRefs.current[index],
+    getAll: () => chatsRefs.current,
+  }))
+
+  return (<>{points.seats?.map((point, seatIndex) => <BlockChatBubble key={seatIndex} point={point} duration={duration} ref={(ref) => { chatsRefs.current[seatIndex] = ref }} blocksNotInitialized={blocksNotInitialized} />)}</>)
+
+})

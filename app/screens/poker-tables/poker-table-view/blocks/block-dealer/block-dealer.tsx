@@ -1,100 +1,106 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated } from 'react-native'
-
-import { AnimatedFastImage } from '@components'
-import { isNumber } from '@utils'
-
-import assets from './block-dealer.assets'
+import React, { Ref, forwardRef, useRef, useImperativeHandle, ForwardedRef } from 'react'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
+import { Device, images, animateTiming } from '@utils'
 import { styles } from './block-dealer.styles'
-import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
+import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
+import { StyleProp, ViewStyle } from 'react-native'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 
-export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
-  const {
-    points,
-    duration,
-    onShowAnimationStart,
-    onShowAnimationEnd,
-    onHideAnimationStart,
-    onHideAnimationEnd,
-  } = props
-  const toggleRef = useRef(0)
-  const dealer = useRef(new Animated.Value(0)).current
+const VISIBILITY_SCALE = 0.75
 
-  const opacitys = useMemo(() => {
-    return [
-      dealer.interpolate({
-        inputRange: [0, 1, 2, 3],
-        outputRange: [0, 1, 0, 0],
-      }),
-      dealer.interpolate({
-        inputRange: [0, 1, 2, 3],
-        outputRange: [0, 0, 1, 0],
-      })
-    ]
-  }, [dealer])
+export interface BlockDealerProps {
+  point: FloatingPoint
+  visible?: boolean
+  duration: DURATION_TYPE
+  style?: StyleProp<ViewStyle>
+  table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
 
-  const show = (time: number, seatId: number) => {
-    toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
-    points.shiftPoint(seatId, points.dealer[toggleRef.current - 1])
-    onShowAnimationStart && onShowAnimationStart()
-    if (isNumber(time) && time < duration.DEALER_SHOW) {
-      dealer.setValue(toggleRef.current - (1 - (time / duration.DEALER_SHOW)))
-      Animated.timing(dealer, {
-        toValue: toggleRef.current,
-        duration: duration.DEALER_SHOW - time,
-        useNativeDriver: true,
-      }).start(() => {
-        onShowAnimationEnd && onShowAnimationEnd()
-      })
-    } else {
-      dealer.setValue(toggleRef.current)
-    }
-  }
+export interface BlockDealerRef {
+  show: (animate: boolean, seatId?: number) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
+}
 
-  const hide = (time) => {
-    const toggle = toggleRef.current <= 1 ? 0 : 3
-    onHideAnimationStart && onHideAnimationStart()
-    if (isNumber(time) && time < duration.DEALER_HIDE) {
-      if (toggleRef.current !== toggle) {
-        dealer.setValue(
-          toggle <= 1
-            ? (time / duration.DEALER_HIDE)
-            : (toggle - (1 - (time / duration.DEALER_HIDE)))
-        )
-        Animated.timing(dealer, {
-          toValue: toggle,
-          duration: duration.DEALER_HIDE - time,
-          useNativeDriver: true,
-        }).start(() => {
-          onHideAnimationEnd && onHideAnimationEnd()
-        })
-      }
-    } else {
-      dealer.setValue(toggle)
-    }
-    toggleRef.current = toggle
-  }
+export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRef<BlockDealerRef>) => {
+  const { point, visible = false, duration: DURATION, blocksNotInitialized } = props
 
-  useImperativeHandle(ref, () => ({ show, hide }))
-  const dealerIcons = points.dealer.map((point, key) => {
-    const opacity = Animated.multiply(opacitys[key], points.seatOpacity)
-    const transform = [
-      { translateX: Animated.multiply(point.x, points.seatOpacity) },
-      { translateY: Animated.multiply(point.y, points.seatOpacity) },
-    ]
-    return (
-      <AnimatedFastImage
-        key={key}
-        style={[styles.Dealer, { opacity, transform }]}
-        source={assets.dealerMark}
-      />
+  const imageSource = images['image_dealer_button']
+  const visibility = useSharedValue(visible ? 1 : 0, true)
+
+  const containerStyle = useAnimatedStyle(() => {
+
+    const coords = getPointCoordinates(
+      point.params.value,
+      point.points.seatShiftActual,
+      point.points.seatShiftTarget,
+      point.points.seatShiftTimeline,
+      point.points.spreadingTimeline,
     )
+
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity: visibility.value,
+      transform: [
+        { translateX: coords.translateX },
+        { translateY: coords.translateY },
+        { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
+      ],
+    } : {
+      opacity: visibility.value,
+      translateX: coords.translateX,
+      translateY: coords.translateY,
+      scaleX: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
+      scaleY: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]),
+    }
   })
+
+  // Externally exposed methods
+  useImperativeHandle(ref, () => ({
+
+    show: async (animate: boolean, seatId?: number) => {
+      if (seatId > -1) { point.seatId = seatId }
+      await animateTiming(visibility, 1, animate && { duration: DURATION.DEALER_HIDE })
+    },
+
+    hide: async (animate: boolean) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.DEALER_HIDE })
+    },
+
+  }))
+
+  return <ReanimatedFastImage style={[styles.Container, containerStyle]} source={imageSource} />
+})
+
+export interface BlockDealersRef {
+  getByIndex: () => BlockDealerRef
+}
+
+export interface BlockDealersProps {
+  ref?: Ref<BlockDealersRef>
+  points: PlayerPoints
+  duration: DURATION_TYPE
+  table: PokerTableView | PokerTableViewNew
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
+
+export const BlockDealers = forwardRef((props: BlockDealersProps, ref: Ref<BlockDealersRef>) => {
+  const { points, duration, table, blocksNotInitialized } = props
+
+  const dealerRef = useRef<BlockDealerRef>()
+
+  useImperativeHandle(ref, () => ({
+    getByIndex: () => dealerRef.current,
+  }))
 
   return (
     <>
-      {dealerIcons}
+      {points.dealers.map((point, index) => (
+        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} table={table} blocksNotInitialized={blocksNotInitialized} />
+      ))}
     </>
   )
-
-}), () => true)
+})

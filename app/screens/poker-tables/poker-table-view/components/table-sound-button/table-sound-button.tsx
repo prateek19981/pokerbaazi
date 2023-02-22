@@ -42,7 +42,7 @@ export const TableSoundButton = observer((props: TableSoundButtonProps) => {
       onPressOut={handlePressOut}
       delayLongPress={500}
     >
-      <CustomImage source={images[muteTutorialAudio ? 'image_unmute_button' : 'image_mute_button']} style={styles.SoundButton} />
+      <CustomImage source={images[muteTutorialAudio ? 'image_mute_button' : 'image_unmute_button']} style={styles.SoundButton} />
     </CustomTouchableOpacity>
   )
 })

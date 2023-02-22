@@ -1,16 +1,14 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { ActivityIndicator, KeyboardAvoidingView, TouchableWithoutFeedback, View } from 'react-native'
+import Reanimated, { Extrapolate, interpolate, useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { Device, PanGestureHandler, State } from '@utils'
+import { Device, Logger, PanGestureHandler, State, animateSpring, animateTiming } from '@utils'
 import { colors } from '@theme'
 
 import { CustomText } from '../custom-native-components'
 
 import { ModalAnimation, SwipeModalProps } from './swipe-modal.props'
 import { styles } from './swipe-modal.styles'
-import Reanimated, { Extrapolate, interpolate, useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateSpring, animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 const AnimatedView = Reanimated.createAnimatedComponent(View)
 

@@ -1,252 +1,173 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated } from 'react-native'
-
-import { CustomAnimatedTextInput, CustomImage, CustomLottieView } from '@components'
-import { images, sin } from '@utils'
-
-import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-
-import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
+import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { StyleProp, ViewStyle } from 'react-native'
+import { Device, images, animateTiming } from '@utils'
+import { CustomImage, CustomLottieView, CustomTextInput } from "@components"
 import { styles } from './block-winner.styles'
+import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
+import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
-import winTheButtonLottie from './assets/win-the-button-lottie.json'
-import winnerLottie from './assets/winner-lottie.json'
+import lottieWinNormal from './assets/winner-lottie.json'
+import lottieWinButton from './assets/win-the-button-lottie.json'
+import { getPointCoordinates } from '../../import/use-game-points-native'
 
-const uniq = (a, key) => {
-  const seen = {}
-  return a.filter((item) => {
-    const target = item[key]
-    return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
-  })
+export interface BlockWinnerProps {
+  point: FloatingPoint
+  duration: DURATION_TYPE
+  visible?: boolean
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+  style?: StyleProp<ViewStyle>
 }
 
-const Winner: React.FunctionComponent<any> = memo(props => {
-  const { duration, meta, abort, progress, blockOpacity } = props
+export interface BlockWinnerRef {
+  show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
+  jump: (toSeatId: number, showImmediately?: boolean) => void
+  reset: (animate?: boolean) => Promise<void>
+}
 
-  const { point, visible, amount, isWinTheButton } = meta
+export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
-  const isNotWinTheButton = Animated.subtract(1, isWinTheButton)
+  const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
 
-  const opacity = Animated.multiply(Animated.subtract(1, abort), blockOpacity)
-  const animatedPoint = { x: Animated.multiply(point.x, blockOpacity), y: Animated.multiply(point.y, blockOpacity) }
+  const lottieRef = useRef(null)
+  const glowRef = useRef(null)
+  const containerRef = useRef(null)
 
-  const timeline = useMemo(
-    () =>
-      Animated.multiply(
-        duration.WINNER_END,
-        Animated.multiply(progress, visible),
-      ),
-    [progress, visible],
-  )
+  const visibility = useSharedValue(visible ? 1 : 0, true)
+  const amountRef = useRef(null)
 
-  const { fadeIn } = useMemo(() => ({
-    fadeIn: Animated.multiply(opacity, timeline.interpolate({
-      inputRange: [duration.WINNER_START, duration.WINNER_SHOW, duration.WINNER_HIDE, duration.WINNER_END],
-      outputRange: [0, 1, 1, 0],
-    })),
-  }), [timeline])
+  const glowSource = images['image_winner_top_glow']
 
-  const textAnimatedStyles = useMemo(() => {
+  const containerStyle = useAnimatedStyle(() => {
 
-    const animatedValue = sin(
-      timeline.interpolate({
-        inputRange: [duration.WINNER_START, duration.WINNER_SHOW],
-        outputRange: [0, Math.PI / 2],
-        extrapolate: 'clamp',
-      }),
+    const coords = getPointCoordinates(
+      point.params.value,
+      point.points.seatShiftActual,
+      point.points.seatShiftTarget,
+      point.points.seatShiftTimeline,
+      point.points.spreadingTimeline,
     )
 
-    const translateY = Animated.multiply(animatedValue, -30)
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity: visibility.value,
+      transform: [
+        { translateX: coords.translateX },
+        { translateY: coords.translateY },
+        { scale: visibility.value },
+      ],
+    } : {
+      opacity: visibility.value,
+      translateX: coords.translateX,
+      translateY: coords.translateY,
+      scaleX: visibility.value,
+      scaleY: visibility.value,
+    }
+  })
 
-    return [{ scale: animatedValue }, { translateY }]
-  }, [timeline])
+  const resetSpinningState = useRef(() => {
+    lottieRef?.current?.pause()
+    lottieRef?.current?.reset()
+  }).current
+
+  // Externally exposed methods
+  useImperativeHandle(ref, () => ({
+
+    show: async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
+
+      // Sync with player bump animate
+      const delay = DURATION.BANK_CHIPS_WIN_MERGE + DURATION.BANK_CHIPS_WIN_DISTRIBUTE
+
+      amountRef?.current?.setNativeProps({
+        text: `${amount}`,
+        opacity: [0, '0', '0BB'].includes(amount) ? 0 : 1
+      })
+
+      resetSpinningState()
+
+      lottieRef?.current?.setNativeProps({
+        sourceJson: JSON.stringify(isWinTheButton ? lottieWinButton : lottieWinNormal),
+        transform: [{ scale: isWinTheButton ? 0.96 : 1.25 }],
+      })
+
+      glowRef.current?.setNativeProps({
+        display: isWinTheButton ? 'none' : 'flex',
+        style: { position: isWinTheButton ? 'relative' : 'absolute' }
+      })
+
+      containerRef.current?.setNativeProps({
+        zIndex: isWinTheButton ? Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON : Z_INDEX_BLOCKS.WINNER_IMAGE
+      })
+
+      point.seatId = seatId
+
+      visibility.value = 0
+
+      lottieRef?.current?.play()
+      await animateTiming(visibility, 1, animate && { delay, duration: DURATION.WINNER_SHOW })
+      await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
+
+      resetSpinningState()
+
+    },
+
+    hide: async (animate: boolean) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.WINNER_HIDE })
+      resetSpinningState()
+    },
+
+    reset: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
+      resetSpinningState()
+    },
+
+    jump: (seatId: number, showImmediately = false) => {
+      point.seatId = seatId
+      if (showImmediately)
+        visibility.value = 1
+    },
+
+  }))
+
+  return (
+    <Animated.View ref={containerRef} style={[styles.Container, containerStyle]} pointerEvents={'none'}>
+      <CustomTextInput style={styles.Amount} ref={amountRef} editable={false} underlineColorAndroid={null}/>
+      <CustomImage ref={glowRef} style={styles.Backer} resizeMode={'contain'} source={glowSource} />
+      <CustomLottieView style={styles.LottieContainer} ref={lottieRef} source={undefined} loop={true} />
+    </Animated.View>
+  )
+
+})
+
+export interface BlockWinnersProps {
+  ref?: Ref<BlockWinnersRef>,
+  duration: DURATION_TYPE
+  points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
+
+export interface BlockWinnersRef {
+  getByIndex: (winnerIndex: number) => BlockWinnerRef
+  getAll: () => BlockWinnerRef[]
+}
+
+export const BlockWinners = forwardRef((props: BlockWinnersProps, ref: Ref<BlockWinnersRef>) => {
+
+  const { points, blocksNotInitialized, duration } = props
+
+  const winnerRefs = useRef<BlockWinnerRef[]>([])
+
+  useImperativeHandle(ref, () => ({
+    getByIndex: (winnerIndex) => winnerRefs.current[winnerIndex],
+    getAll: () => winnerRefs.current,
+  }))
 
   return (
     <>
-      <Animated.View
-        style={[
-          styles.GlowContainer,
-          {
-            opacity: fadeIn,
-            transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
-          },
-        ]}
-      >
-        <CustomImage source={images['image_winner_top_glow']} style={styles.WinnerImage} resizeMode={'contain'} />
-      </Animated.View>
-
-      <Animated.View
-        ref={meta.winTheButtonLottieContainer}
-        style={[styles.WinTheButtonLottieContainer, {
-          opacity: Animated.multiply(isWinTheButton, fadeIn),
-          transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
-        }]}>
-        <CustomLottieView
-          ref={meta.winTheButtonLottie}
-          source={winTheButtonLottie}
-        />
-      </Animated.View>
-
-      <Animated.View
-        ref={meta.winnerLottieContainer}
-        style={[styles.WinnerLottieContainer, {
-          opacity: Animated.multiply(isNotWinTheButton, fadeIn),
-          transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }],
-        }]}>
-        <CustomLottieView
-          loop={true}
-          ref={meta.winnerLottie}
-          source={winnerLottie}
-        />
-      </Animated.View>
-
-      <CustomAnimatedTextInput
-        ref={amount}
-        editable={false}
-        underlineColorAndroid={null}
-        style={[
-          styles.Container,
-          styles.AmountText,
-          {
-            opacity: fadeIn,
-            transform: [
-              { translateX: animatedPoint.x },
-              { translateY: animatedPoint.y },
-              ...textAnimatedStyles,
-            ],
-          },
-        ]}
-      />
+      {points.winners.map((point, index) => (
+        <BlockWinner key={`winner-${index}`} duration={duration} ref={(ref) => { winnerRefs.current[index] = ref }} point={point} blocksNotInitialized={blocksNotInitialized} />
+      ))}
     </>
   )
+
 })
-
-export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
-  forwardRef((props: BlockWinnerProps, ref: Ref<BlockWinnerRef>) => {
-    const { points, duration, onStartAnimationStart, onStartAnimationEnd } = props
-
-    const animations = useRef({
-      start: null,
-    }).current
-
-    const abort = useRef(new Animated.Value(0)).current
-    const progress = useRef(new Animated.Value(0)).current
-
-    const metadata = useMemo(
-      () =>
-        points.winner.map((point, id) => ({
-          id,
-          point,
-          visible: new Animated.Value(0),
-          isWinTheButton: new Animated.Value(0),
-
-          amount: { current: null },
-          winTheButtonLottie: { current: null },
-          winTheButtonLottieContainer: { current: null },
-          winnerLottie: { current: null },
-          winnerLottieContainer: { current: null },
-        })),
-      [points],
-    )
-
-    const reset = () => {
-      progress.setValue(0)
-      abort.setValue(0)
-      metadata.forEach(meta => {
-        if (meta.visible) {
-          meta.visible.stopAnimation()
-          meta.visible.setValue(0)
-          meta.isWinTheButton.setValue(0)
-          meta.amount.current && meta.amount.current.setNativeProps({ text: `0` })
-          if (meta.winTheButtonLottie.current) {
-            meta.winTheButtonLottie.current.pause()
-            meta.winTheButtonLottie.current.reset()
-          }
-          if (meta.winnerLottie.current) {
-            meta.winnerLottie.current.pause()
-            meta.winnerLottie.current.reset()
-          }
-          meta.winTheButtonLottieContainer.current && meta.winTheButtonLottieContainer.current.setNativeProps({ style: { zIndex: 0 } })
-        }
-      })
-      if (animations.start) {
-        animations.start.stop()
-        animations.start = null
-      }
-    }
-
-    const show = (time, winners) => {
-      if (!winners.length) {
-        return null
-      }
-
-      onStartAnimationStart && onStartAnimationStart()
-      animations.start && reset()
-
-      uniq(winners, 'seatId').forEach((winner, index) => {
-        const meta = metadata[index]
-        if (meta) {
-          if (winner.isWinTheButton) {
-            meta.winTheButtonLottieContainer.current && meta.winTheButtonLottieContainer.current.setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON } })
-            meta.isWinTheButton.setValue(1)
-            meta.winTheButtonLottie.current && meta.winTheButtonLottie.current.play()
-          }
-
-          meta.winnerLottie.current && meta.winnerLottie.current.play()
-
-          points.shiftPoint(winner.seatId, meta.point)
-          if (meta.amount.current && winner.winnerProfit) {
-            meta.amount.current.setNativeProps({
-              text: [0, '0', '0BB'].includes(winner.winnerProfit) ? '' : `+${winner.winnerProfit}`
-            })
-          }
-          meta.visible.setValue(1)
-        }
-      })
-
-      if (time < duration.WINNER_END) {
-        time > 0 && progress.setValue(time / duration.WINNER_END)
-        animations.start = Animated.timing(progress, {
-          toValue: 1,
-          duration: duration.WINNER_END - time,
-          useNativeDriver: true,
-        })
-        animations.start.start(({ finished }) => {
-          animations.start = null
-          onStartAnimationEnd && onStartAnimationEnd()
-          finished && reset()
-        })
-      }
-    }
-
-    // Only used in storybook
-    const hide = (time: number) => {
-      const WINNING_HIDE_DURATION = duration.WINNER_END - duration.WINNER_HIDE
-      if (animations.start && time < WINNING_HIDE_DURATION) {
-        time > 0 && abort.setValue(time / duration.WINNER_END)
-        Animated.timing(abort, {
-          toValue: 1,
-          duration: WINNING_HIDE_DURATION - time,
-          useNativeDriver: true,
-        }).start(({ finished }) => {
-          finished && reset()
-        })
-      }
-    }
-
-    useImperativeHandle(ref, () => ({ show, hide, reset }))
-
-    const components = metadata.map(meta => (
-      <Winner
-        duration={duration}
-        key={meta.id}
-        meta={meta}
-        abort={abort}
-        progress={progress}
-        blockOpacity={points.seatOpacity}
-      />
-    ))
-
-    return <>{components}</>
-  })
-)

@@ -1,13 +1,12 @@
-import React, { forwardRef, memo, useImperativeHandle, useState } from 'react'
+import React, { forwardRef, memo, useImperativeHandle } from 'react'
 import { Text, View } from 'react-native'
 import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
-import { AndroidUtils, images } from '@utils'
+import { AndroidUtils, images, animateTiming } from '@utils'
 
 import { styles } from './custom-animated-button-with-lottie.styles'
 import { CustomLottieView } from '../custom-lottie-view'
 import downArrowLottie from './assets/down-arrow.json'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
-import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 
 interface CustomAnimatedButtonProps {
   title: string
@@ -19,7 +18,7 @@ interface CustomAnimatedButtonProps {
 
 export const CustomAnimatedButtonWithLottie = memo(
   forwardRef((props: CustomAnimatedButtonProps, ref) => {
-    const { title, showLottie, containerStyle, animationDuration, onPress } = props
+    const { title, containerStyle, animationDuration, onPress } = props
     const progress = useSharedValue(0)
 
     const progressStyle = useAnimatedStyle(() => {

@@ -2,12 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 import { CustomImage, CustomImageBackground, CustomButton } from '@components'
-import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-points'
-import { assets } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.assets'
-import { DURATION_BLOCKS } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.config'
+import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view/import/use-game-points'
+import { assets } from '../../../app/screens/poker-tables/poker-table-view/poker-table-view.assets'
+import { DURATION_BLOCKS } from '../../../app/screens/poker-tables/poker-table-view/poker-table-view.config'
 import { UseCase } from '../../views'
 import { styles } from './table-animations-new.styles'
-import { useGameTests } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-tests'
+import { useGameTests } from '../../../app/screens/poker-tables/poker-table-view/import/use-game-tests'
 
 import {
   ALL_CARDS, RANDOM,
@@ -26,7 +26,7 @@ import {
   BlockTimeExtra, BlockTimeExtraRef,
   BlockStatuses, BlocStatusesRef,
   DeckType,
-} from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
+} from '../../../app/screens/poker-tables/poker-table-view/blocks'
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 

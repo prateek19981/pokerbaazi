@@ -1,7 +1,6 @@
 import { ImageStyle, StatusBar, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   TableRemoveChipsButton: {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
@@ -19,7 +19,7 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
 
   /** Looping through all the events that are ongoing to pause or resume all those events
    * @param pause: { 'true' to pause and 'false' to resume all the events }
-  */
+   */
   const handlePauseTutorialEvents = (pause: boolean) => {
     const { tutorialTimer } = store.PokerTables?.activeTable || {}
 
@@ -30,32 +30,35 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
         tutorialTimer?.[key]?.pause()
       } else {
         tutorialTimer?.[key]?.resume()
-
       }
     }
   }
 
   /** handling pause or play functionality on press of a pause/play button */
-  const handlePress = () => {
-    const { setPauseGameplay, pauseGameplay } = store.PokerTables.activeTable
+  const handlePress = useCallback(() => {
+    const { setPauseGameplay, pauseGameplay, setPausedManually } = store.PokerTables.activeTable
     if (!pauseGameplay) {
       handlePauseTutorialEvents(true)
+      setPausedManually(true)
       table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: true })
     } else {
       handlePauseTutorialEvents(false)
       table.c.onPressPlay()
+      setPausedManually(false)
       table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
     }
-    setPaused(!pauseGameplay)
     setPauseGameplay(!pauseGameplay)
-  }
+  }, [])
 
   const handleLongPress = () => {
     table.c.fireAnimationEvent('table-show-tooltip', {
       title: 'pause',
-      modalContainerStyle: { top: (Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale)), left: 62 },
+      modalContainerStyle: {
+        top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale),
+        left: 62,
+      },
       customImageName: 'image_left_arrow_tooltip',
-      slideInDirection: 'left'
+      slideInDirection: 'left',
     })
   }
 
@@ -65,22 +68,29 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
 
   /** useEffect added for app minimized functionality i.e pause the tutorial when app gets minimized */
   useEffect(() => {
-    const { setPauseGameplay, tutorialModalOpened, showPauseButton } = store.PokerTables?.activeTable || {}
+    const { setPauseGameplay, tutorialModalOpened, pausedManually } = store.PokerTables?.activeTable || {}
     if (isAppMinimized) {
       handlePauseTutorialEvents(true)
-      setPaused(true)
-      setPauseGameplay(true)
-    }
-    /** !isAppMinimized - to check if app is maximized again
-     *  !tutorialModalOpened - to check if any other modal is opened or not (we have already paused the gameplay while opening that modal)
-     *  showPauseButton - this check is added to confirm if pause button is shown or not
-     */
-    else if (!isAppMinimized && !tutorialModalOpened && showPauseButton) {
+      setPauseGameplay?.(true)
+    } else if (!isAppMinimized && !tutorialModalOpened && !pausedManually) {
+      /** !isAppMinimized - to check if app is maximized again
+       *  !tutorialModalOpened - to check if any other modal is opened or not (we have already paused the gameplay while opening that modal)
+       *  pausedManually - this check is added to confirm if pause button is clicked by user or not
+       */
       handlePauseTutorialEvents(false)
-      setPaused(false)
-      setPauseGameplay(false)
+      table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
+      setPaused?.(false)
+      table?.c?.onPressPlay()
+      setPauseGameplay?.(false)
     }
   }, [isAppMinimized])
+
+  useEffect(() => {
+    const { pauseGameplay } = store.PokerTables?.activeTable || {}
+    if (pauseGameplay !== undefined) {
+      setPaused(pauseGameplay)
+    }
+  }, [store.PokerTables?.activeTable?.pauseGameplay])
 
   return store.PokerTables?.activeTable?.showPauseButton ? (
     <CustomTouchableOpacity
