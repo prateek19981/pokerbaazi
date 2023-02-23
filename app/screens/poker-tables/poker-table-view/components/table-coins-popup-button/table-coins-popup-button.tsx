@@ -7,11 +7,10 @@ import Animated, {
 } from 'react-native-reanimated'
 import { makeStyles } from './table-coins-popup-button.styles'
 import { useTheme } from '@theme'
-import { AndroidUtils, fixedToDecimal, images } from '@utils'
+import { AndroidUtils, animateTiming, fixedToDecimal, images } from '@utils'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { animateTiming } from '../../blocks'
 import { translate } from '@translate'
 // TODO: Do not use @react-native-firebase/firestore directly
 import firestore from '@react-native-firebase/firestore'
@@ -82,7 +81,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
     sharedComponents.personalisedTarget.current.arrowButtonRef.current = animateArrowButtonBackward
   }
   useEffect(() => {
-    if (table.isReady) {
+    if (table.isReady && showPersonalisedTargetTableCoinsPopup && table.userSeated) {
       getPopupData()
       startAnimations()
     }
