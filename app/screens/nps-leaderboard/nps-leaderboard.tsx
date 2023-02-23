@@ -5,7 +5,6 @@ import React, { observer } from 'mobx-react-lite'
 import { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View, ScrollView } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../poker-tables/poker-table-view-new/blocks'
 import { NpsLeaderboardTab, NpsPodiumTab } from './components'
 import { styles } from './nps-leaderboard.styles'
 

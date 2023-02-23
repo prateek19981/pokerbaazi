@@ -1,4 +1,4 @@
-import { CustomAnimatedTabs, CustomText, CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
+import { CustomAnimatedTabs, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import { colors, palette } from '@theme'
 import React, { observer } from 'mobx-react-lite'
@@ -74,7 +74,6 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
       }
       setActiveSections([0])
       setDaySelected(DEFAULT_DAY_SELECTED)
-
     })()
   }, [])
 

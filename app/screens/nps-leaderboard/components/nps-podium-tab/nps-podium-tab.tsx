@@ -1,12 +1,11 @@
 import { CustomImage, CustomText } from '@components'
 import { NPS_PODIUM_BANNERS, NPS_PODIUM_RULES_LIST } from '@constants'
 import { translate } from '@translate'
-import { images } from '@utils'
-import { animateTiming } from '../../../../screens/poker-tables/poker-table-view-new/blocks'
+import { animateTiming, images } from '@utils'
 import React, { observer } from 'mobx-react-lite'
-import { forwardRef, FunctionComponent, useEffect, useImperativeHandle } from 'react'
+import { forwardRef, useImperativeHandle } from 'react'
 import { View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { styles } from './nps-podium-tab.styles'
 
 interface NpsPodiumTabProps {
