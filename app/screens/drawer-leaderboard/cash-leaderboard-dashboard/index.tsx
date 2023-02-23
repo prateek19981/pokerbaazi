@@ -23,8 +23,9 @@ export interface LeaderboardsProps {
 }
 
 const tabs: any = [
-  { name: CASH_LEADERBOARD_TABS.holdem.name, 
-    label: CASH_LEADERBOARD_TABS.holdem.label, 
+  {
+    name: CASH_LEADERBOARD_TABS.holdem.name,
+    label: CASH_LEADERBOARD_TABS.holdem.label,
     image: 'image_playing_cards',
     borderColor: colors.palette.blueDB2,
   },
@@ -32,7 +33,7 @@ const tabs: any = [
     name: CASH_LEADERBOARD_TABS.plo.name,
     label: CASH_LEADERBOARD_TABS.plo.label,
     image: 'image_suit',
-    borderColor: colors.palette.red9B2
+    borderColor: colors.palette.red9B2,
   },
   {
     name: CASH_LEADERBOARD_TABS.myLeaderboards.name,
@@ -60,9 +61,9 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Cash Leader Dashboard'} onBackButtonPress={onBackButtonPress} />
+      <ScreenHeader title={'Cash Leader Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
 
-      <View style={{ flexDirection: 'row' }}>
+      <View style={styles.rowDirection}>
         <CashLeaderboardDashboardListingItem tab={tabs[0]} onPress={onTabPress} />
         <CashLeaderboardDashboardListingItem tab={tabs[1]} onPress={onTabPress} />
       </View>

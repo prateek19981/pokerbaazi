@@ -1,16 +1,16 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
     margin: 10,
   } as ViewStyle,
   innerContainer: {
     margin: 1,
-    padding: 30,
-    paddingBottom: 20,
+    padding: 5,
+    paddingVertical: 10,
+    paddingRight: 20,
+    flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.palette.black18,
     borderRadius: 5,
@@ -23,12 +23,12 @@ export const styles = StyleSheet.create({
   },
   Title: {
     fontFamily: fonts.medium,
-    color: 'white',
-    fontSize: 16,
+    color: colors.white,
+    fontSize: 18,
   },
   subTitle: {
     fontFamily: fonts.regular,
-    color: '#6E7A84',
+    color: colors.palette.grey84,
     fontSize: 12,
     lineHeight: 18,
   },

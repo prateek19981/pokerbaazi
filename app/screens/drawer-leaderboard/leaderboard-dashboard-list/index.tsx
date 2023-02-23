@@ -10,6 +10,7 @@ import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-
 import Money from '../assets/money_1.svg'
 import WinnerPodium from '../assets/winner-podium_1.svg'
 import Versus from '../assets/versus_1.svg'
+import { colors } from '@theme'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -55,9 +56,9 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Leader Dashboard'} onBackButtonPress={onBackButtonPress} />
+      <ScreenHeader title={'Leader Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
       {tabs.map((item) => (
-        <LeaderboardDashboardListingItem tab={item} onPress={onTabPress} />
+        <LeaderboardDashboardListingItem key={item.name} tab={item} onPress={onTabPress} />
       ))}
     </View>
   )

@@ -131,6 +131,8 @@ export const LeaderboardListFilterModel = types
     filterByTime: (data: any = []) => {
       const promotion = data[self.filterData.activeIndex]
 
+      console.log(self?.filterData)
+      console.log(promotion?.leaderboardGroup)
       const slots = filterConfig.filter((item) => {
         return self.filterData[item.key]
       })
@@ -138,11 +140,16 @@ export const LeaderboardListFilterModel = types
       if (promotion?.leaderboardGroup?.length) {
         const copy = promotion.leaderboardGroup
           .filter((item) => {
-            if (self.filterData.all) return true
-            return self.getTimebasedResult(item, slots)
+            let isAllowed = true
+            if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
+            if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+            return isAllowed
+            // if (self.filterData.all) return true
+            // return self.getTimebasedResult(item, slots)
           })
           .sort(sortComparator)
 
+        console.log(copy)
         return copy
       }
       return []
@@ -150,33 +157,7 @@ export const LeaderboardListFilterModel = types
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {
-      const updatedFilterData: any = { ...self.filterData }
-
-      if (updatedFilterData.all && selectedFilter.key === 'all') return
-
-      if (selectedFilter.key === 'all') {
-        updatedFilterData.timeSlot1 = false
-        updatedFilterData.timeSlot2 = false
-        updatedFilterData.timeSlot3 = false
-        updatedFilterData.timeSlot4 = false
-      }
-      if (updatedFilterData.all && selectedFilter.key !== 'all') {
-        updatedFilterData.all = false
-      }
-      updatedFilterData[selectedFilter.key] = !updatedFilterData[selectedFilter.key]
-
-      if (!updatedFilterData.timeSlot1 && !updatedFilterData.timeSlot2 && !updatedFilterData.timeSlot3 && !updatedFilterData.timeSlot4) {
-        updatedFilterData.all = true
-      }
-      self.filterData = updatedFilterData
-      return
-      // const updatedFilterData: any = { ...self.filterData }
-
-      // if (selectedFilter.key === 'gameTypePlo') updatedFilterData.gameTypeTexas = false
-      // else if (selectedFilter.key === 'gameTypeTexas') updatedFilterData.gameTypePlo = false
-      // updatedFilterData[selectedFilter.key] = !updatedFilterData[selectedFilter.key]
-
-      // self.filterData = updatedFilterData
+      self.filterData = { ...selectedFilter }
     },
     updateSelectedPromotion: (activeIndex, promotionType) => {
       if (self.filterData.activeIndex !== activeIndex) {

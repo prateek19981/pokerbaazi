@@ -1,6 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -20,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   Title: {
     fontFamily: fonts.medium,
-    color: 'white',
+    color: colors.white,
     fontSize: 18,
   },
   subTitle: {

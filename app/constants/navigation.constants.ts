@@ -27,7 +27,7 @@ export const LEADERBOARD_TABS = {
   },
   tournaments: {
     name: 'TournamentLeaderboard',
-    label: 'Tournament',
+    label: 'Tournaments',
   },
   myLeaderboards: {
     name: 'myLeaderboard',

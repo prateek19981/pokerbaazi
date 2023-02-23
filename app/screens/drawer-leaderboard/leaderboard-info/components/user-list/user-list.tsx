@@ -39,14 +39,11 @@ const ListItem = memo((props: ListItemProps) => {
       ) : (
         <CardView isTouchable={true} onPress={onPress} style={styles.CardContainer}>
           <CustomGradient colors={[colors.palette.purple8C + '00', colors.palette.purple8C]} style={styles.UserContainer}>
-            <CustomGradient
-              colors={[colors.palette.purple8C + '00', '#251653']}
-              start={{ x: -20, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.CardGradientContainer}
+            <View
+              style={styles.UserInnerContainer}
             >
               <View style={styles.FistItemRowContent}>
-                <CustomText style={styles.TextParagraph}>{rank}</CustomText>
+                <CustomText style={styles.TextParagraph}>#{rank}</CustomText>
               </View>
               <View style={styles.SecondItemRowContent}>
                 <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>
@@ -67,7 +64,7 @@ const ListItem = memo((props: ListItemProps) => {
                   </CustomText>
                 )}
               </View>
-            </CustomGradient>
+            </View>
           </CustomGradient>
         </CardView>
       )}

@@ -25,6 +25,7 @@ import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import { makeStyles } from './leaderboard-list.styles'
 import { LeaderboardListItem } from './leaderboard-list-item'
 import { FlashList } from '@shopify/flash-list'
+import { MyLeaderboardListItem } from '../my-leaderboard-list-item'
 
 const gameTypeBadge = {
   texas: {
@@ -301,7 +302,12 @@ export const LeaderboardList = ({ listData, listType, promotionType, selectedPro
 
   const renderItem = useRef(({ item }) => {
     return (
-      <LeaderboardListItem item={item} listType={listType} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex} />
+      <MyLeaderboardListItem
+        item={item}
+        listType={listType}
+        promotionType={promotionType}
+        selectedPromotionIndex={selectedPromotionIndex}
+      />
     )
   }).current
 

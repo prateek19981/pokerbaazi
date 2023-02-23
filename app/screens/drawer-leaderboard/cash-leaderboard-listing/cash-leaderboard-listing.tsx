@@ -13,7 +13,7 @@ import { RecentWinnings } from '../components/recent-winnings/recents-winnings'
 import { makeStyles } from './cash-leaderboard-listing.styles'
 import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 
-export const CashLeaderboardListing = observer((props:any) => {
+export const CashLeaderboardListing = observer((props: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -45,19 +45,24 @@ export const CashLeaderboardListing = observer((props:any) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} />
-      { banners && <TinyCarousel tournamentBanners={banners} from={promotionType} /> }
-      <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
-         <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
+      {banners && <TinyCarousel tournamentBanners={banners} from={promotionType} />}
+      <View style={[styles.FilterContainer, banners && banners.length > 0 && styles.FilterContainerBanners]}>
+        <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter} />
       </View>
-      <RecentWinnings title={title} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex}/>
+      <RecentWinnings title={title} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex} />
       <View style={styles.FlatListContainer}>
-        {
-          isLoading
-            ? <LoadProgress/>
-            : <LeaderboardList listData={filteredCashLeaderBoard} listType={'cash'} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex}/>
-        }
+        {isLoading ? (
+          <LoadProgress />
+        ) : (
+          <LeaderboardList
+            listData={filteredCashLeaderBoard}
+            listType={'cash'}
+            promotionType={promotionType}
+            selectedPromotionIndex={selectedPromotionIndex}
+          />
+        )}
       </View>
-      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'}/>
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
     </View>
   )
 })

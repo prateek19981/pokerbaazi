@@ -4,7 +4,7 @@ import { ScreenHeader } from '@components'
 import { styles } from './index.styles'
 import { useNavigation } from '@react-navigation/core'
 
-import { LEADERBOARD_TABS, STAKE_TYPES } from '@constants'
+import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS, STAKE_TYPES } from '@constants'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 
 import Profit1 from '../assets/profits_1.svg'
@@ -13,6 +13,7 @@ import Profit3 from '../assets/profits_3.svg'
 import Profit4 from '../assets/profits_4.svg'
 import { StakeSelectionListingItem } from '../components/stakes-selection-list-item'
 import { useStores } from '@models'
+import { colors } from '@theme'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -30,32 +31,32 @@ const tabs: any = [
     name: STAKE_TYPES.MICRO,
     label: 'Micro',
     stake: 'Stakes-5/2,5/10',
-    borderColor: '#CE3E10',
-    gradient: ['#000000', '#CE3E10', '#CE3E10', '#000000'],
+    borderColor: colors.palette.redE10,
+    gradient: [colors.palette.blackT90, colors.palette.redE10],
     image: () => <Profit1 />,
   },
   {
     name: STAKE_TYPES.LOW,
     label: 'Low',
     stake: 'Stakes-10/25,25/50',
-    borderColor: '#073DA1',
-    gradient: ['#073DA1', '#2A80DF'],
+    borderColor: colors.palette.blueDA1,
+    gradient: [colors.palette.blueDA1, colors.palette.blue0DF],
     image: () => <Profit2 />,
   },
   {
     name: STAKE_TYPES.MID,
     label: 'Mid',
     stake: 'Stakes-50/100,100/200',
-    borderColor: '#8026E0',
-    gradient: ['#311381', '#8026E0', '#621EAA'],
+    borderColor: colors.palette.purple6E0,
+    gradient: [colors.palette.purple381, colors.palette.purple6E0, colors.palette.purpleEAA],
     image: () => <Profit3 />,
   },
   {
     name: STAKE_TYPES.HIGH,
     label: 'High',
     stake: 'Stakes-250/100',
-    borderColor: '#B56700',
-    gradient: ['#B56700', '#FFD97A', '#B56700'],
+    borderColor: colors.palette.yellow700,
+    gradient: [colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700],
     image: () => <Profit4 />,
   },
 ]
@@ -65,6 +66,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
   const store = useStores()
+
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
@@ -75,28 +77,38 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   }
 
   const onTabPress = (stake) => {
-    console.log(route.params)
-    // const previousFilters = {
-    //   gameTypeTexas: false,
-    //   gameTypePlo: false,
-    //   blindsMicro: false,
-    //   blindsLow: false,
-    //   blindsMid: true,
-    //   blindsHigh: false,
-    //   promotionType: '',
-    //   activeIndex: 0,
+    const { filterDetails } = store.LeaderboardStore
+    // console.log(filterDetails)
+    const filters = {
+      ...filterDetails.filterData,
+      // all: false,
+      gameTypeTexas: route.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name,
+      gameTypePlo: route.params?.gameType === CASH_LEADERBOARD_TABS.plo.name,
+      blindsMicro: stake.name === STAKE_TYPES.MICRO,
+      blindsLow: stake.name === STAKE_TYPES.LOW,
+      blindsMid: stake.name === STAKE_TYPES.MID,
+      blindsHigh: stake.name === STAKE_TYPES.HIGH,
+      promotionType: '',
+      activeIndex: 0,
+    }
 
-    // }
-    // store.LeaderboardStore.filterDetails.applyFilter(previousFilters)
+    store.LeaderboardStore.filterDetails.applyFilter(filters)
 
-    navigation.navigate('CashLeaderboardListing', { title: 'Test', promotionType: 'TestType', selectedPromotionIndex: 0 })
+    let headerTitle = route.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em -` : `PLO -`
+    tabs.forEach((item, index) => {
+      if (item.name === stake.name) {
+        headerTitle = headerTitle + tabs[index].label
+      }
+    })
+
+    navigation.navigate('CashLeaderboardListing', { title: headerTitle, promotionType: 'TestType', selectedPromotionIndex: 0 })
   }
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} />
+      <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
       {tabs.map((item) => (
-        <StakeSelectionListingItem tab={item} onPress={() => onTabPress(item)} />
+        <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
       ))}
     </View>
   )

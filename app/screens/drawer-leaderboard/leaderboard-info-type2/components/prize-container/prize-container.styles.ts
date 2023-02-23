@@ -19,12 +19,12 @@ export const styles = StyleSheet.create({
   PointsText: {
     fontSize: 10,
     color: colors.dim,
-    fontFamily: fonts.regular
+    fontFamily: fonts.regular,
   },
   TimeText: {
     fontSize: 12,
     color: colors.background,
-    fontFamily: fonts.regular
+    fontFamily: fonts.regular,
   },
   Nametext: {
     fontSize: 10,
@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#26126B',
+    backgroundColor: colors.palette.purple26B,
     height: 24,
     width: 24,
     borderRadius: 10,
@@ -80,13 +80,13 @@ export const styles = StyleSheet.create({
     top: 10,
     left: 10,
   },
-  TimeContainer:{
-    position:'absolute',
+  TimeContainer: {
+    position: 'absolute',
     right: 0,
     top: 0,
     backgroundColor: colors.palette.redA80,
-    flexDirection:'row',
-    paddingHorizontal:15,
-    padding:5
-  }
+    flexDirection: 'row',
+    paddingHorizontal: 15,
+    padding: 5,
+  },
 })

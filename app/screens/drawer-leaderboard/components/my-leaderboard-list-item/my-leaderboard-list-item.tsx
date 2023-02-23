@@ -1,26 +1,28 @@
 import * as React from 'react'
 import { View } from 'react-native'
-import { makeStyles } from './index.styles'
+import { makeStyles } from './my-leaderboard-list-item.styles'
 
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import SunIcon from '../../assets/sun.svg'
 import { colors, useTheme } from '@theme'
-import { CardView, CustomGradient, CustomImage, CustomText, Icon } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, Icon, styles } from '@components'
 import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { images } from '@utils'
+import {
+  checkDateInBetween,
+  checkIsAfter,
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getCountDownTime,
+  getDateDifference,
+  getDateFromTime,
+  getDateInUTC,
+  getFormattedDate,
+  images,
+  TIME_HANDS,
+} from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import LinearGradient from 'react-native-linear-gradient'
-
-type PropsItemsType = {
-  name: string
-  label: string
-  image: Function
-}
-
-interface ItemPropsType {
-  //   onPress: (type: string) => void
-}
+import { STAKES_COLOR_CONFIG } from '@constants'
 
 const gameTypeBadge = {
   texas: {
@@ -42,45 +44,103 @@ enum BUTTON_TEXT {
   STARTING_SOON = 'Starting soon',
 }
 
-const ShadowMask = () => {
-  return (
-    <LinearGradient
-      colors={['#2E3546', '#2E3546', colors.palette.transparent]}
-      start={{ x: -0.3, y: 0.5 }}
-      end={{ x: 1, y: 0.5 }}
-      style={{
-        height: 60,
-        width: '120%',
-        position: 'absolute',
-        borderBottomColor: colors.palette.black18,
-        borderRightWidth: 40,
-        borderBottomWidth: 140,
-        borderRightColor: colors.palette.transparent,
-        opacity: 0.6,
-      }}
-    />
-  )
+export const getLeaderboardDetails = (item, isDark) => {
+  const currentTime = getDateFromTime(null, DATE_FORMAT.HH_mm_ss)
+  const currentDate = getDateInUTC(new Date(), true)
+  const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`), true)
+  const isAfterStartTime = checkIsAfter(currentDate, startDate)
+  const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`), true)
+  const isAfterEndTime = checkIsAfter(currentDate, endDate)
+  // Calculating active interval or next interval to be started on the basis of current time
+  // for handling multiple interval scenario
+  const intervalInfo =
+    item?.intervals.map((i) => {
+      const _startTime = getDateFromTime(i.startTime, DATE_FORMAT.HH_mm_ss)
+      const _endTime = getDateFromTime(i.endTime, DATE_FORMAT.HH_mm_ss)
+      const inBetweenInterval = checkDateInBetween(_startTime, _endTime, currentTime)
+      const diff = getDateDifference(_startTime, currentTime, TIME_HANDS.SECONDS)
+      const isActive = !isAfterEndTime && isAfterStartTime && (diff === 0 || inBetweenInterval)
+      return { diff, isActive, startTime: i.startTime }
+    }) || []
+  const isIntervalActive = intervalInfo.filter((i) => i.isActive).length > 0
+  const startTimeForNextInterval = intervalInfo
+    .filter((i) => i.diff > 0)
+    .reduce((prev, curr) => (prev?.diff < curr?.diff ? prev : curr), null)
+
+  if (item.isActive || isIntervalActive) {
+    const endDate = Date.now() + (item.startTime > item.endTime ? 86400000 : 0)
+    const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${item.endTime}`)
+
+    return {
+      text: BUTTON_TEXT.ACTIVE,
+      isIntervalActive,
+      isAfterStartTime,
+      countDownTime,
+    }
+  } else if (isAfterEndTime) {
+    return {
+      buttonStyle: { backgroundColor: colors.palette.redC5 },
+      text: BUTTON_TEXT.FINISHED,
+      finished: true,
+      isAfterStartTime,
+    }
+  } else {
+    let time
+    let alreadyStarted = false
+    if (new Date(item?.startDate) < new Date()) {
+      const leaderboardStartTime = startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
+      const startTime = getDateFromTime(leaderboardStartTime, DATE_FORMAT.HH_mm_ss)
+      const _time = startTime.diff(currentTime, 'hours')
+      if (_time === 0) {
+        const timeInMin = startTime.diff(currentTime, 'minutes')
+        time = timeInMin <= 0 ? BUTTON_TEXT.STARTING_SOON : `${timeInMin}m`
+        alreadyStarted = timeInMin <= 0
+      } else if (_time < 0) {
+        time = `${24 + _time}h`
+      } else {
+        time = `${_time}h`
+      }
+    } else {
+      const _time = startDate.diff(currentDate, 'days')
+      if (_time > 0) {
+        time = `${_time}d`
+      } else {
+        const timeInHrs = startDate.diff(currentDate, 'hours')
+        const timeInMin = startDate.diff(currentDate, 'minutes')
+        if (timeInHrs > 0) {
+          time = `${timeInHrs}h`
+        } else {
+          time = timeInMin <= 0 ? BUTTON_TEXT.STARTING_SOON : `${timeInMin}m`
+          alreadyStarted = timeInMin <= 0
+        }
+      }
+    }
+    return {
+      buttonStyle: { backgroundColor: 'none', borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
+      textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
+      text: alreadyStarted ? time : `Starts in ${time}`,
+      arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
+      isAfterStartTime,
+    }
+  }
 }
 
 export const MyLeaderboardListItem = React.memo(
   ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
+    const { name = '', prizePool = '', gameType = '', stakesGroup = '' } = item
     const { colors, isDark } = useTheme()
-    const styles = makeStyles(colors, isDark)
+    const styles = makeStyles(colors, isDark, stakesGroup)
 
     const position = useSharedValue(150)
 
     const navigation = useNavigation()
-
-    // const {
-    //   buttonStyle = {},
-    //   textStyle = {},
-    //   text,
-    //   arrowStyle = {},
-    //   isIntervalActive = false,
-    //   finished = false,
-    //   isAfterStartTime,
-    //   countDownTime,
-    // } = getLeaderboardDetails(item, isDark)
+    const {
+      text,
+      isIntervalActive = false,
+      finished = false,
+      isAfterStartTime,
+      countDownTime,
+    } = getLeaderboardDetails(item, isDark)
 
     const gameTypeStrip = {
       texas: {
@@ -115,19 +175,6 @@ export const MyLeaderboardListItem = React.memo(
       },
     ]
 
-    // const onPress = () => {
-    //   navigation.navigate('LeaderboardInfo', {
-    //     gameType: listType,
-    //     promotionType,
-    //     selectedPromotionIndex,
-    //     groupId: item.id,
-    //     startingIn: text,
-    //     isIntervalActive,
-    //     leaderBoardFinished: finished,
-    //     isAfterStartTime,
-    //   })
-    // }
-
     const animatedRight = useAnimatedStyle(() => {
       return {
         right: position.value,
@@ -139,19 +186,29 @@ export const MyLeaderboardListItem = React.memo(
       }
     })
 
+    const onPress = () => {
+      navigation.navigate('LeaderboardInfo', {
+        gameType: listType,
+        promotionType,
+        selectedPromotionIndex,
+        groupId: item.id,
+        startingIn: text,
+        isIntervalActive,
+        leaderBoardFinished: finished,
+        isAfterStartTime,
+      })
+    }
+
+    const ShadowMask = () => {
+      return (
+        <LinearGradient colors={[colors.palette.grey546, colors.palette.grey546, colors.palette.black18]} useAngle={true} angle={100} style={styles.ShadowMask} />
+      )
+    }
+
     return (
-      <CardView
-        style={styles.CardContainer}
-        isTouchable={true}
-        // onPress={onPress}
-      >
+      <CardView style={styles.CardContainer} isTouchable={true} onPress={onPress}>
         <Animated.View style={animatedRight}>
-          <CustomGradient colors={['#000000', '#CE3E10', '#CE3E10']} 
-          useAngle={true} angle={90} style={[styles.rankContainer]}>
-            <View style={[styles.StopWatchContainer]}>
-              <Icon name='stopwatch' color={colors.palette.white} size={15} />
-              <CustomText style={styles.CountDown}>Ends in 9m</CustomText>
-            </View>
+          <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
             <View style={styles.durationInfo}>
               <SunIcon />
               <CustomText style={styles.durationText}>{'11AM-1PM'}</CustomText>
@@ -163,24 +220,28 @@ export const MyLeaderboardListItem = React.memo(
             </View>
           </CustomGradient>
 
-          <View style={[styles.ActiveTextContainer]}>
-            <CustomText style={[styles.ActiveText]}>{'Active now'}</CustomText>
+          <View style={styles.ActiveTextContainer}>
+            <CustomText style={styles.ActiveText}>{text}</CustomText>
             <View style={styles.ArrowWrapper}>
-              <View style={[styles.Arrow]} />
+              <View style={styles.Arrow} />
             </View>
+          </View>
+          <View style={styles.StopWatchContainer}>
+            <Icon name="stopwatch" color={colors.palette.white} size={15} />
+            <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
           </View>
         </Animated.View>
         <Animated.View
           entering={SlideInLeft.duration(1000).withCallback(() => {
             'worklet'
-            position.value = withTiming(0, { duration: 300 })
+            position.value = withTiming(0, { duration: 500 })
           })}
           style={styles.innerContainer1}
         >
-          {/* <ShadowMask /> */}
+          <ShadowMask />
           <View style={styles.titleContainer}>
             <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
-              {'Texas (Low)'}
+              {name}
             </CustomText>
           </View>
 
@@ -197,14 +258,18 @@ export const MyLeaderboardListItem = React.memo(
           </View>
         </Animated.View>
 
-        <CustomGradient colors={['#3A4650', '#1B242B']} useAngle={true} angle={90} style={styles.CashItemContainer}>
-          <View style={{ backgroundColor: '#4F5E6B', borderRadius: 10 }}>
+        <CustomGradient colors={[colors.palette.grey650, colors.palette.grey42B]} useAngle={true} angle={90} style={styles.CashItemContainer}>
+          <View style={styles.SmallCupContainer}>
             <SmallCupIcon />
           </View>
-          <CustomText style={[styles.ValueText, styles.PrizeText]}>{` \u20B9 ${convertNumberToCommasKLC(200, true, false)}`}</CustomText>
+          <CustomText style={[styles.ValueText, styles.PrizeText]}>{` \u20B9 ${convertNumberToCommasKLC(
+            prizePool,
+            true,
+            false,
+          )}`}</CustomText>
         </CustomGradient>
 
-        {true ? (
+        {gameType === 'plo' ? (
           <CustomGradient
             colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
             useAngle={true}

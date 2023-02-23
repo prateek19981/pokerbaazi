@@ -1,30 +1,32 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+import { STAKES_COLOR_CONFIG } from '@constants'
 
-export const makeStyles = (colors: any, isDark: boolean) =>
+export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
   StyleSheet.create({
     CardContainer: {
       flexDirection: 'row',
       marginHorizontal: 16,
-      marginVertical: 8,
+      marginVertical: 15,
       borderRadius: 10,
-      shadowColor: 'white',
-      shadowRadius: 2
+      shadowColor: colors.white,
+      shadowRadius: 2,
+      backgroundColor: colors.palette.transparent,
     } as ViewStyle,
     innerContainer1: {
       width: '70%',
       borderRadius: 10,
       borderBottomRightRadius: 0,
       borderBottomColor: colors.palette.black18,
-      borderBottomWidth: 140,
+      borderBottomWidth: 141,
       borderRightWidth: 40,
-      borderRightColor: 'rgba(255, 0, 0, 0.05)',
+      borderRightColor: colors.palette.transparent,
     },
     titleContainer: {
       borderBottomWidth: 2,
       position: 'absolute',
-      borderColor: '#202331',
+      borderColor: colors.palette.grey331,
       width: '100%',
       height: 45,
       justifyContent: 'flex-end',
@@ -59,10 +61,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 14,
       lineHeight: 20,
       textAlign: 'left',
-      //   left: 20,
-      color: colors.inverseBlackWhiteColor,
-      //   position: 'absolute',
-      //   top: 20,
+      color: colors.text,
     } as TextStyle,
 
     Description: {
@@ -123,7 +122,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignSelf: 'center',
       alignItems: 'center',
       paddingHorizontal: 10,
-      backgroundColor: 'transparent',
+      backgroundColor: colors.palette.transparent,
       borderBottomLeftRadius: 10,
       zIndex: 2,
     } as ViewStyle,
@@ -233,7 +232,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     StatText: {
       fontFamily: fonts.regular,
       fontSize: 18,
-      color: colors.inverseBlackWhiteColor,
+      color: colors.text,
     } as TextStyle,
 
     StatDataWrapper: {
@@ -244,7 +243,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     durationInfo: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: 'rgba(255, 255, 255, 0.75)',
+      backgroundColor: colors.palette.white75,
       borderRadius: 8,
       paddingHorizontal: 10,
       marginBottom: 5,
@@ -275,9 +274,11 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       right: 0,
       left: 0,
       paddingLeft: '20%',
-      backgroundColor: '#680E0E',
+      backgroundColor: STAKES_COLOR_CONFIG[stake].backgroundColor,
       borderTopRightRadius: 10,
       alignSelf: 'stretch',
+      zIndex: 20,
+      overflow: 'visible',
     } as ViewStyle,
 
     DescriptionContainer: {
@@ -285,4 +286,20 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
     } as ViewStyle,
+    ShadowMask: {
+      height: 60,
+      width: '100%',
+      position: 'absolute',
+      borderBottomColor: colors.palette.black18,
+      borderRightWidth: 40,
+      borderBottomWidth: 140,
+      borderRightColor: colors.palette.transparent,
+      opacity: 0.6,
+      borderRadius: 10,
+      overflow: 'hidden',
+    },
+    SmallCupContainer: {
+      backgroundColor: colors.palette.greyE6B,
+      borderRadius: 10,
+    },
   })

@@ -102,7 +102,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignSelf: 'center',
       alignItems: 'center',
       paddingHorizontal: 10,
-      backgroundColor: 'transparent',
+      backgroundColor: colors.palette.transparent,
       borderBottomLeftRadius: 10,
     } as ViewStyle,
 
@@ -233,7 +233,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center',
       paddingLeft: '20%',
       flex: 0.4,
-      backgroundColor: '#680E0E',
+      backgroundColor: colors.palette.redE0E,
       alignItems: 'center',
       borderTopRightRadius: 10,
     } as ViewStyle,

@@ -22,8 +22,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     FistItemRowContent: {
       flex: 0.4,
+      height: '50%',
       alignItems: 'center',
       justifyContent: 'center',
+      backgroundColor: colors.palette.purple969,
+      borderTopRightRadius: 15,
+      borderBottomRightRadius: 15,
     } as ViewStyle,
 
     SecondItemRowContent: {
@@ -75,16 +79,18 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 56,
       flexDirection: 'row',
       borderRadius: 6,
-      marginHorizontal: 20,
-      marginVertical: 4,
+      marginHorizontal: 15,
+      marginVertical: 5,
     } as ViewStyle,
-    CardGradientContainer: {
+    UserInnerContainer: {
       flex: 1,
-      height: 56,
       flexDirection: 'row',
       borderRadius: 6,
-      paddingHorizontal: 20,
+      paddingRight: 10,
       margin: 0.2,
+      backgroundColor: colors.palette.purple653,
+      justifyContent: 'center',
+      alignItems: 'center',
     } as ViewStyle,
 
     PrizeContainer: {
@@ -136,8 +142,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.screenBackgroundColorLow,
       backgroundColor: colors.palette.gray22,
       flexDirection: 'row',
-      paddingVertical: 10,
-      justifyContent: 'space-around',
+      paddingVertical: 8,
+      // justifyContent: 'space-between',
     } as ViewStyle,
 
     PrizeListHeader: {
