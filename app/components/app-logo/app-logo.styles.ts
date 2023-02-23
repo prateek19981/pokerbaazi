@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LogoImage: {
-    width: 54,
+    width: 194,
     height: 54,
     marginRight: 10,
   } as ImageStyle,

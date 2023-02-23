@@ -5,7 +5,7 @@ import { AppLogo, AppUpdater, CustomLottieView, CustomPressable, CustomText, ini
 import { initTheme, useTheme } from '@theme'
 import { useStores } from '@models'
 
-import { LOGO_WIDTH, makeStyles } from './app-launch-main.styles'
+import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 import {
   AndroidUtils,
   appTrackingTransparency,
@@ -23,7 +23,7 @@ import {
 } from '@utils'
 import { Audio } from 'expo-av'
 import RNBootSplash from 'react-native-bootsplash'
-import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
 import NoInternet from './assets/no-internet.json'
@@ -41,7 +41,7 @@ const APP_LAUNCH_PROGRESS = {
   SESSION: { START: 80, END: 100, TEXT: 'Logging you in...' }
 }
 
-const LOGO_POSITION = (-Device.screenHeight / 2) + (Device.insetTop + 30) + (LOGO_WIDTH / 2)
+const LOGO_POSITION = (-Device.screenHeight / 2) + (Device.insetTop + 30) + (LOGO_HEIGHT / 2)
 
 interface AppLaunchMainProps {}
 
@@ -52,20 +52,24 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const styles = makeStyles(colors, isDark)
 
   const appUpdaterRef = useRef(null)
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
   const progressTextValue = useSharedValue(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
   const failedValue = useSharedValue(0)
   const animatedLogoValue = useSharedValue(0)
 
   const [progress, setProgress] = useState(0)
-  const [isIconsLoaded, setIsIconsLoaded] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(false)
 
   const animatedLogoStyle = useAnimatedStyle(() => {
+    const scale = interpolate(animatedLogoValue.value, [0, 0.5, 1], [1, 0.5, 1])
     const translateY = animatedLogoValue.value * LOGO_POSITION
     return {
       transform: [
-        { translateY }
+        { translateY },
+        { scale }
       ]
     }
   }, [])
@@ -99,6 +103,14 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     } as any
   }, [])
 
+  const animateLogo = async () => {
+    isLock.current = true
+    await animateTiming(animatedLogoValue, 1, { duration: 1000, delay: 500 })
+    isLock.current = false
+    queueRef.current.forEach(resolve => resolve(true))
+    queueRef.current = []
+  }
+
   const checkVersionAssets = async () => {
     if (Device.isAndroid) {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY)
@@ -114,7 +126,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
-  const networkError = (from) => {
+  const networkError = (from = '') => {
     console.log('Network Error from: ', from, Date.now())
     animateTiming(failedValue, 1, { duration: 500 })
   }
@@ -181,7 +193,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
     setProgress(APP_LAUNCH_PROGRESS.SESSION.END)
     console.log(`Check Session END, ${Date.now() - time}ms`)
-
+    await isWait()
     if (checkSessionComplete) {
       setTimeout(() => {
         progressTextValue.value = ''
@@ -198,6 +210,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
     StatusBar.setBarStyle('light-content', false)
     RNBootSplash.hide({ fade: true })
+    animateLogo()
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.END)
 
     console.log(`Hiding BootSplash END, ${Date.now() - time}ms`)
@@ -211,8 +224,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.START)
 
     await initIcons()
-    setIsIconsLoaded(true)
-    animateTiming(animatedLogoValue, 1, { duration: 500, delay: 500 })
     await checkVersionAssets()
     initSounds()
     getCommonParams(true)
@@ -304,7 +315,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
         </Animated.View>
         <Animated.View style={[styles.SuccessFailedContainer, successStyle]}>
           <Animated.View style={[styles.LogoContainer, animatedLogoStyle]}>
-            {isIconsLoaded ? <AppLogo logoStyle={styles.LogoStyle} textLogoSize={20} subTitleStyle={styles.SubLogoText}/> : null}
+            <AppLogo pbIcon={isDark ? 'normal' : 'black'} logoStyle={styles.LogoStyle} subTitleStyle={styles.SubLogoText} />
           </Animated.View>
           <Animated.View style={animatedLottieStyle}>
             <CustomLottieView style={styles.LoadingLottie} source={Loading} autoPlay loop />

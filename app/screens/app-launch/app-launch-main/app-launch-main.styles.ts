@@ -5,19 +5,16 @@ import { fonts } from '@theme'
 export const BORDER_RADIUS = 16
 const SPLASH_IMAGE_WIDTH = Device.screenWidth
 const SPLASH_IMAGE_HEIGHT = SPLASH_IMAGE_WIDTH * 1133 / 510
-export const LOGO_WIDTH = 44
+export const LOGO_WIDTH = 158
+export const LOGO_HEIGHT = 44
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.inverseWhiteBlackColor,
     justifyContent: 'center',
     alignContent: 'center',
     alignItems: 'center'
-  } as ViewStyle,
-
-  HeaderContainer: {
-    backgroundColor: colors.headerColor,
   } as ViewStyle,
 
   SplashContainer: {
@@ -39,7 +36,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ProgressText: {
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     marginBottom: 10,
     fontSize: 16,
     fontFamily: fonts.regular,
@@ -48,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContainerProgress: {
     borderRadius: 7,
     borderColor: colors.palette.orange505,
-    backgroundColor: colors.palette.black00,
+    backgroundColor: isDark ? colors.palette.black38 : colors.palette.whiteD3,
     height: 4,
   },
 
@@ -107,11 +104,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LogoStyle: {
     width: LOGO_WIDTH,
-    height: LOGO_WIDTH,
+    height: LOGO_HEIGHT,
   },
 
   SubLogoText: {
     fontSize: 16,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
 })
