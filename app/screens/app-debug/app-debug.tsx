@@ -103,6 +103,11 @@ export const AppDebug = observer(() => {
     }
   }).current
 
+  const openNps = () => {
+    store.DebuggerStore.setShowDebugModal(false)
+    navigation.navigate('NpsHomeScreen')
+  }
+
   const openVideoPlayer = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
     if (learnVideoConfig?.videoUrlEn) {
@@ -305,6 +310,13 @@ export const AppDebug = observer(() => {
       title: 'Interactive Tutorial',
       redirectionType: 'SCREEN',
       onPress: openTutorial
+    },
+    {
+      key: 'national-poker-series',
+      type: 'navigation',
+      title: 'National Poker Series',
+      redirectionType: 'SCREEN',
+      onPress: openNps
     },
     {
       key: 'open-floating-player',

@@ -681,4 +681,18 @@ export const images = {
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/player.webp')),
   'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-timing/assets/time-frame.png')),
 
+  'image_nps_banner_1': getSource(require('../../screens/nps-home-screen/assets/banner-1.webp')),
+  'image_nps_banner_2': getSource(require('../../screens/nps-home-screen/assets/banner-2.webp')),
+  'image_nps_banner_3': getSource(require('../../screens/nps-home-screen/assets/banner-3.webp')),
+  'image_nps_banner_4': getSource(require('../../screens/nps-home-screen/assets/banner-4.webp')),
+  'image_nps_banner_5': getSource(require('../../screens/nps-home-screen/assets/banner-5.webp')),
+  'image_leaderboard_button': getSource(require('../../screens/nps-home-screen/assets/leaderboard-button.webp')),
+  'image_schedule_button': getSource(require('../../screens/nps-home-screen/assets/schedule-button.webp')),
+  'image_glowing_tab': getSource(require('../../components/custom-animated-tab/assets/glowing-tab.webp')),
+  'image_nps_podium_banner_1': getSource(require('../../screens/nps-leaderboard/assets/podium-banner-1.webp')),
+  'image_nps_podium_banner_2': getSource(require('../../screens/nps-leaderboard/assets/podium-banner-2.webp')),
+  'image_nps_podium_banner_3': getSource(require('../../screens/nps-leaderboard/assets/podium-banner-3.webp')),
+  'image_nps_podium': getSource(require('../../screens/nps-leaderboard/assets/nps-podium.webp')),
+  'image_ellipses': getSource(require('../../screens/nps-home-screen/assets/ellipse.webp')),
+  'image_empty_circle': getSource(require('../../screens/nps-home-screen/assets/empty-circle.webp')),
 }
