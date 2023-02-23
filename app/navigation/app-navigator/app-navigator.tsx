@@ -708,7 +708,7 @@ const AppLaunchStackNavigator = observer((props) => {
     return <SwitchTabsNavigator {...props} />
   }
   return (
-    <AppLaunchStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+    <AppLaunchStack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false, fullScreenGestureEnabled: false }} {...props}>
       <AppLaunchStack.Screen name='AppLaunchMain' component={Screens.AppLaunchMain} options={styles.mainScreenConfig}/>
       <AppLaunchStack.Screen name='AppLaunchMaintenance' component={Screens.AppLaunchMaintenance} options={styles.mainScreenConfig}/>
     </AppLaunchStack.Navigator>

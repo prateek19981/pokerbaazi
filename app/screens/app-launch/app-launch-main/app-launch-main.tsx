@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useRef, useState } from 'react'
+import React, { FunctionComponent, useMemo, useRef, useState } from 'react'
 import { StatusBar, TextInput, View } from 'react-native'
 
 import { AppLogo, AppUpdater, CustomLottieView, CustomPressable, CustomText, initIcons, ProgressBar } from '@components'
@@ -26,17 +26,16 @@ import RNBootSplash from 'react-native-bootsplash'
 import Animated, { interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
-import NoInternet from './assets/no-internet.json'
 import Loading from '../../poker-tables/poker-modals/poker-modal-player-details/assets/emoji-lotties/emoji-lottie-13.json'
 
 const APP_VERSION_KEY = 'APP_VERSION'
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const APP_LAUNCH_PROGRESS = {
-  NATIVE_SPLASH: { START: 10, END: 20, TEXT: 'Loading' },
-  INITIALIZE: { START: 40, END: 50, TEXT: 'Initializing' },
-  MAINTENANCE: { START: 55, END: 65, TEXT: 'Initializing...' },
-  UPDATES: { START: 70, END: 80, TEXT: 'Checking for updates...' },
+  NATIVE_SPLASH: { START: 10, END: 20, TEXT: 'Initializing' },
+  INITIALIZE: { START: 20, END: 40, TEXT: 'Initializing.' },
+  MAINTENANCE: { START: 40, END: 60, TEXT: 'Initializing..' },
+  UPDATES: { START: 60, END: 80, TEXT: 'Checking for updates...' },
   BIOMETRICS: { START: 80, END: 100, TEXT: 'Authenticating Biometrics...' },
   SESSION: { START: 80, END: 100, TEXT: 'Logging you in...' }
 }
@@ -56,11 +55,12 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const queueRef = useRef<((value: unknown) => void)[]>([])
   const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
-  const progressTextValue = useSharedValue(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
-  const failedValue = useSharedValue(0)
-  const animatedLogoValue = useSharedValue(0)
+  const progressTextValue = useSharedValue(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT, true)
+  const failedValue = useSharedValue(0, true)
+  const animatedLogoValue = useSharedValue(0, true)
 
   const [progress, setProgress] = useState(0)
+  const [isFailed, setIsFailed] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(false)
 
   const animatedLogoStyle = useAnimatedStyle(() => {
@@ -105,7 +105,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
   const animateLogo = async () => {
     isLock.current = true
-    await animateTiming(animatedLogoValue, 1, { duration: 1000, delay: 500 })
+    await animateTiming(animatedLogoValue, 1, { duration: 750, delay: 400 })
     isLock.current = false
     queueRef.current.forEach(resolve => resolve(true))
     queueRef.current = []
@@ -126,10 +126,11 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
-  const networkError = (from = '') => {
+  const networkError = useRef((from = '') => {
     console.log('Network Error from: ', from, Date.now())
+    setIsFailed(true)
     animateTiming(failedValue, 1, { duration: 500 })
-  }
+  }).current
 
   const appCheckSession = async () => {
 
@@ -303,15 +304,21 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
+  const NetworkErrorComponent = useMemo(() => (
+    <>
+      <CustomLottieView style={styles.NoInternetLottie} source={require('./assets/no-internet.json')} autoPlay loop />
+      <CustomText style={styles.RetryText}>Network Error</CustomText>
+      <CustomPressable style={styles.RetryContainer} onPress={() => CodePush.restartApp(false)}>
+        <CustomText style={styles.RetryText}>Retry</CustomText>
+      </CustomPressable>
+    </>
+  ), [])
+
   return (
     <>
       <View style={styles.Container} onLayout={appLaunchTasks}>
         <Animated.View style={[styles.SuccessFailedContainer, failedStyle]}>
-          <CustomLottieView style={styles.NoInternetLottie} source={NoInternet} autoPlay loop />
-          <CustomText style={styles.RetryText}>Network Error</CustomText>
-          <CustomPressable style={styles.RetryContainer} onPress={() => CodePush.restartApp(false)}>
-            <CustomText style={styles.RetryText}>Retry</CustomText>
-          </CustomPressable>
+          {isFailed ? NetworkErrorComponent : null}
         </Animated.View>
         <Animated.View style={[styles.SuccessFailedContainer, successStyle]}>
           <Animated.View style={[styles.LogoContainer, animatedLogoStyle]}>
@@ -327,7 +334,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
               width={200}
               style={styles.ContainerProgress}
               progressStyle={styles.Progress}
-              duration={300}
+              duration={500}
             />
           </View>
         </Animated.View>
