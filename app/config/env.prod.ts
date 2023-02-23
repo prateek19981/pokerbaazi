@@ -88,6 +88,9 @@ export const coreEnv = {
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi',
+  NOTIFICATION_TOURNEY_CHANNEL_ID: 'POKERBAAZI_TOURNEY',
+  NOTIFICATION_TOURNEY_CHANNEL_NAME: 'PokerBaazi',
+  NOTIFICATION_TOURNEY_CHANNEL_DESC: 'PokerBaazi',
 
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',
