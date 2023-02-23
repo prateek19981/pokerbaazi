@@ -1,11 +1,10 @@
 import { View, ScrollView } from 'react-native'
-import { CustomImage, CustomText, CustomTouchableOpacity, CustomVideo, Icon, ScreenHeader } from '@components'
+import { CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, CustomVideo, Icon, ScreenHeader } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import React, { observer } from 'mobx-react-lite'
 import { FunctionComponent, useRef, useState } from 'react'
 import { styles } from './nps-home-screen.styles'
-import { Device, images } from '@utils'
-import LinearGradient from 'react-native-linear-gradient'
+import { images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import TnC from './assets/TnC.svg'
@@ -86,7 +85,7 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
         <CustomImage style={styles.BannerStyle5} source={images['image_nps_banner_5']} resizeMode={'contain'} />
 
         <CustomTouchableOpacity activeOpacity={0.7} onPress={navigateToTnC}>
-          <LinearGradient colors={[colors.palette.gray34, colors.palette.black00]} style={styles.TnCContainer}>
+          <CustomGradient colors={[colors.palette.gray34, colors.palette.black00]} style={styles.TnCContainer}>
             <View style={styles.Flex}>
               <TnC width={20} height={20} />
               <CustomText style={styles.TnCTitle}>{translate('nps.TnCTitle')}</CustomText>
@@ -95,7 +94,7 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
               <CustomText style={styles.ReadMoreText}>{translate('nps.read')}</CustomText>
               <Icon name={'arrow-up'} color={colors.palette.yellowE31} size={15} style={styles.ArrowRight} />
             </View>
-          </LinearGradient>
+          </CustomGradient>
         </CustomTouchableOpacity>
       </ScrollView>
     </View>

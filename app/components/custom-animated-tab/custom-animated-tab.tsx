@@ -21,7 +21,6 @@ export const CustomAnimatedTabs: FunctionComponent<CustomAnimatedTabsProps> = ob
   const { tabs, onPress, selectedTab, containerStyle } = props
   const sliderLeftRight = useSharedValue(0)
   const activeGlowingTab = useSharedValue(0)
-  const inActiveGlowingTab = useSharedValue(0)
 
   const SlideLeftRight = useAnimatedStyle(() => {
     return {
@@ -37,14 +36,13 @@ export const CustomAnimatedTabs: FunctionComponent<CustomAnimatedTabsProps> = ob
 
   const InActiveGlowingTab = useAnimatedStyle(() => {
     return {
-      transform: [{ translateX: interpolate(inActiveGlowingTab.value, [0, 1], [0, -TAB_WIDTH / 2 + EXTRA_TAB_WIDTH]) }],
+      transform: [{ translateX: interpolate(activeGlowingTab.value, [0, 1], [0, -TAB_WIDTH / 2 + EXTRA_TAB_WIDTH]) }],
     }
   })
 
   const handleTabShifting = (index, id) => {
     animateTiming(sliderLeftRight, index, { duration: 600 })
     animateTiming(activeGlowingTab, index, { duration: 600 })
-    animateTiming(inActiveGlowingTab, index, { duration: 600 })
     onPress?.(id)
   }
 

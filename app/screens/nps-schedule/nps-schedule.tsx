@@ -1,11 +1,10 @@
-import { CustomAnimatedTabs, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomAnimatedTabs, CustomGradient, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import { colors, palette } from '@theme'
 import React, { observer } from 'mobx-react-lite'
 import { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View, ScrollView, Animated, Easing } from 'react-native'
 import Accordion from 'react-native-collapsible/Accordion'
-import LinearGradient from 'react-native-linear-gradient'
 import { styles } from './nps-schedule.styles'
 import Money from './assets/money.svg'
 import { NPS_FREEROLLS_TAB, NPS_SCHEDULE_TAB, SCHEDULE_TABS } from '@constants'
@@ -107,10 +106,10 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
     return section.content.length ? (
       <Animated.View style={scheduleListStyle(index)}>
         <CustomTouchableOpacity activeOpacity={0.8} onPress={() => handleOpenSchedule(activeSections, section.id, index)}>
-          <LinearGradient colors={[colors.palette.gray34, colors.palette.black00]} style={styles.QuestionContainer}>
+          <CustomGradient colors={[colors.palette.gray34, colors.palette.black00]} style={styles.QuestionContainer}>
             <CustomText style={styles.QuestionText}>{section.title}</CustomText>
             <DownArrow style={[styles.ExpandIcon, transformStyle]} color={palette.yellowE31} />
-          </LinearGradient>
+          </CustomGradient>
         </CustomTouchableOpacity>
       </Animated.View>
     ) : (
