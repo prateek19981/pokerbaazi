@@ -6,8 +6,8 @@ import { animateTiming } from '../common/common'
 import { styles, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-user-chips.style'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
 import { Device, images } from '@utils'
-import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+import { ReanimatedCustomImage } from '@components'
 
 export interface BlockUserChipRef {
   betProgress: SharedValue<number>,
@@ -120,7 +120,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
 
   return (
     <Animated.View style={[styles.Container, containerStyle, style]}>
-      <ReanimatedFastImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
+      <ReanimatedCustomImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
       <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
     </Animated.View>
   )

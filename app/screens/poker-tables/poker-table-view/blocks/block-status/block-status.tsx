@@ -4,9 +4,9 @@ import { styles } from './block-status.styles'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
-import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { Statuses, statuses } from './block-status.assets'
 import { Device, animateTiming } from '@utils'
+import { ReanimatedCustomImage } from '@components'
 
 export interface BlocStatusRef {
   show: (animate: boolean) => Promise<void>
@@ -78,7 +78,7 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
   }))
 
   return (
-    <ReanimatedFastImage
+    <ReanimatedCustomImage
       ref={imageRef}
       resizeMode={'contain'}
       source={source}

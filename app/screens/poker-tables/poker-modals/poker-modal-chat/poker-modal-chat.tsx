@@ -4,7 +4,7 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
-import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedFastImage, SwipeModal, Icon } from '@components'
+import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedCustomImage, SwipeModal, Icon } from '@components'
 import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase, animateTiming } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -709,7 +709,7 @@ const PokerModalChatComponent = memo(
                         style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]}
                         onPress={checkPermissionAudio}
                       >
-                        <ReanimatedFastImage
+                        <ReanimatedCustomImage
                           source={images['image_audio_note']}
                           style={[styles.StartRecordButton, audioButtonStyle]}
                           resizeMode="contain"
@@ -718,7 +718,7 @@ const PokerModalChatComponent = memo(
                     )}
                     <CustomPressable
                       animationType={AnimationType.OPACITY} style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
-                      <ReanimatedFastImage
+                      <ReanimatedCustomImage
                         source={images['image_send_button']}
                         style={[styles.SendButton, sendButtonImageStyle]}
                         resizeMode="contain"

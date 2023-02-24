@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
-import { ImageStyle } from 'react-native-fast-image'
+import { CustomImageStyle } from '@components'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
@@ -341,5 +341,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 47,
     alignSelf: 'center',
     marginVertical: 50,
-  } as ImageStyle,
+  } as CustomImageStyle,
 })

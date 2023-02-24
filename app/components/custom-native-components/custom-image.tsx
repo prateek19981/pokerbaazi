@@ -1,9 +1,9 @@
-import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
-import { ImageStyle, Source } from 'react-native-fast-image'
+import React, { ComponentClass, ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
+import { Animated, StyleProp, StyleSheet, ViewStyle } from 'react-native'
 
 import { images } from '@utils'
-import { CustomFastImage, CustomFastImageProps } from '../custom-fast-image'
+import { CustomFastImage, CustomFastImageProps, ImageStyle, Source } from '../custom-fast-image'
+import Reanimated from 'react-native-reanimated'
 
 export interface CustomImageRef {
   setNativeProps?: (nativeProps: ObjectType) => void
@@ -42,7 +42,6 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
   } = props
 
   const imageRef = useRef<any>(null)
-  const [loaded, setLoaded] = useState(false)
 
   const imageWidth = width ? { width } : {}
   const imageHeight = height ? { height } : {}
@@ -51,27 +50,15 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
     imageRef.current.setNativeProps(nativeProps)
   }
 
-  const onImageLoad = (e) => {
-    onLoad?.(e)
-    setLoaded(true)
-  }
-
   useImperativeHandle(ref, () => ({ setNativeProps }))
-  if (source?.isLocal) {
-    return (
-      <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest} onLoad={onLoad}/>
-    )
-  } else {
-    return (
-      <View style={[style, styles.Container, containerStyle]}>
-        <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest} onLoad={onImageLoad}/>
-        {/* { */}
-        {/*  !loaded && <CustomFastImage source={placeholder} style={[style, styles.Placeholder, imageWidth, imageHeight]} {...rest}/> */}
-        {/* } */}
-      </View>
-    )
-  }
+  return (
+    <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest} onLoad={onLoad}/>
+  )
 
 })
 
-// export const AnimatedFastImage = Animated.createAnimatedComponent(Image)
+export type CustomImageStyle = ImageStyle
+export type CustomImageSource = Source
+
+export const ReanimatedCustomImage = Reanimated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
+export const AnimatedCustomImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)

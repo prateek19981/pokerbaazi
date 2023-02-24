@@ -1,7 +1,6 @@
-import React, { ComponentClass, forwardRef, memo } from 'react'
-import { Animated, Image, ImageStyle, NativeModules, requireNativeComponent } from 'react-native'
-import Reanimated from 'react-native-reanimated'
-import { Source, CustomFastImageProps, FastImageStaticProperties, resizeMode, priority, cacheControl } from './custom-fast-image.props'
+import React, { forwardRef, memo } from 'react'
+import { Image, ImageStyle, NativeModules, requireNativeComponent } from 'react-native'
+import { cacheControl, CustomFastImageProps, FastImageStaticProperties, priority, resizeMode, Source } from './custom-fast-image.props'
 
 const FastImageViewNativeModule = NativeModules.FastImageView
 
@@ -90,6 +89,3 @@ const FastImageView = (requireNativeComponent as any)('FastImageView', CustomFas
 })
 
 export { CustomFastImage }
-
-export const ReanimatedFastImage = Reanimated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
-export const AnimatedFastImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)

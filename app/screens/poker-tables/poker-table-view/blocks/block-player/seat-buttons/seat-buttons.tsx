@@ -2,9 +2,9 @@ import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, SharedValue } from 'react-native-reanimated'
 import { styles, SEAT_SIZE } from './seat-buttons.styles'
 import { SEAT_TYPES, ALL_SEAT_TYPES, SeatType } from './seat-buttons.assets'
-import { ReanimatedFastImage } from '../../../../../../components/custom-fast-image'
 import { DURATION_TYPE } from '../../../poker-table-view.config'
 import { Device, TOGGLE, RANDOM, animateTiming } from '@utils'
+import { ReanimatedCustomImage } from '@components'
 
 export {
   SeatType,
@@ -99,6 +99,6 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
   }))
 
   return (
-    <ReanimatedFastImage ref={typeImageRef} style={[styles.Container, containerStyle]} source={typeImageSource} />
+    <ReanimatedCustomImage ref={typeImageRef} style={[styles.Container, containerStyle]} source={typeImageSource} />
   )
 })

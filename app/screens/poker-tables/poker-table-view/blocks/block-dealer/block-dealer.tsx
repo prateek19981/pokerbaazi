@@ -1,6 +1,5 @@
 import React, { Ref, forwardRef, useRef, useImperativeHandle, ForwardedRef } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
-import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { Device, images, animateTiming } from '@utils'
 import { styles } from './block-dealer.styles'
 import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
@@ -9,6 +8,7 @@ import { DURATION_TYPE } from '../../poker-table-view.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
+import { ReanimatedCustomImage } from '@components'
 
 const VISIBILITY_SCALE = 0.75
 
@@ -72,7 +72,7 @@ export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRe
 
   }))
 
-  return <ReanimatedFastImage style={[styles.Container, containerStyle]} source={imageSource} />
+  return <ReanimatedCustomImage style={[styles.Container, containerStyle]} source={imageSource} />
 })
 
 export interface BlockDealersRef {

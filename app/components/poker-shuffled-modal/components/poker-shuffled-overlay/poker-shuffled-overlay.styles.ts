@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { ImageStyle } from 'react-native-fast-image'
 import { colors } from '@theme'
+import { CustomImageStyle } from '@components'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
   Logo: {
     width: 106,
     height: 32,
-  } as ImageStyle,
+  } as CustomImageStyle,
 
   HeaderRightContainer: {
     flexDirection: 'row',
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
   Share: {
     width: 184,
     height: 47,
-  } as ImageStyle,
+  } as CustomImageStyle,
 
   Slash: {
     position: 'absolute',

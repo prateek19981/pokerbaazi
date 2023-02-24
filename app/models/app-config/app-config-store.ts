@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
-import { CustomFastImage, Source } from '@components'
+import { CustomImageSource } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 // TODO: remove Device.isProd check when BO code moves to prod
@@ -16,7 +16,7 @@ const appStaticActions = self => ({
 
       if (data) {
 
-        const bannersToPreload: Source[] = []
+        const bannersToPreload: CustomImageSource[] = []
 
         if (data.tournamentList) self.tournamentList = data.tournamentList
         if (data.sitAndGoList) self.sitAndGoList = data.sitAndGoList
@@ -80,7 +80,7 @@ const appStaticActions = self => ({
         })
 
         if (bannersToPreload?.length) {
-          CustomFastImage.preload(bannersToPreload)
+          // CustomImage.preload(bannersToPreload)
         }
 
         self.homeBanners = homeBanners

@@ -8,7 +8,7 @@ import { styles } from './block-details.style'
 import { GameVariants } from '@constants'
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { useStores } from '@models'
-import { CustomFastImage, CustomImage, CustomLottieView } from '@components'
+import { CustomImage, CustomLottieView } from '@components'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import downArrowLottie from './assets/down-arrow.json'
@@ -171,7 +171,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
           <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
           <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
           <Animated.View style={[styles.BackgroundContainer, tutorialBackground]}>
-            <CustomFastImage
+            <CustomImage
               style={styles.TutorialSeatBackground}
               resizeMode={'contain'}
               source={images['image-tutorial-seat-background']}

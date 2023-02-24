@@ -7,14 +7,13 @@ import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFF
 import { Device, animateTiming } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { cards, SHOW_CARD_ICON, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-cards.assets'
-import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
+import { ReanimatedCustomImage } from '@components'
 
 export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
-const AnimatedImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
@@ -278,8 +277,8 @@ export const BlockDealCard: React.FunctionComponent<BlockDealCardProps> = forwar
 
   return (
     <AnimatedPress style={[styles.Container, styles.Shadow, backgroundStyle, containerStyle]} onPress={onHandlerPress}>
-      <AnimatedImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
-      <AnimatedImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
+      <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
+      <ReanimatedCustomImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
       {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} />}
     </AnimatedPress>
   )

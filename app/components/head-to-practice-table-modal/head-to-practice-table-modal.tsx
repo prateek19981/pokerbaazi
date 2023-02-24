@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomAnimatedButtonWithLottie, CustomFastImage, CustomImageBackground, SwipeModal, StatusBar } from '@components'
+import { CustomAnimatedButtonWithLottie, CustomImage, CustomImageBackground, SwipeModal, StatusBar } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './head-to-practice-table-modal.styles'
@@ -83,8 +83,8 @@ export const HeadToPracticeTableModal = observer(() => {
         >
           <View style={styles.ModalBackground}>
             <CustomImageBackground source={images['image_background_tutorial_1']} style={styles.ImageBackground}>
-              <CustomFastImage source={images['image_desk_tutorial_1']} style={styles.TableBackground} resizeMode="contain" />
-              <CustomFastImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
+              <CustomImage source={images['image_desk_tutorial_1']} style={styles.TableBackground} resizeMode="contain" />
+              <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
               <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie
                   ref={buttonAnimationRef}

@@ -1,13 +1,17 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, BackHandler, NativeModules, RefreshControl, ScrollView, StatusBar, View, Alert } from 'react-native'
+import { Alert, Animated, BackHandler, NativeModules, RefreshControl, ScrollView, StatusBar, View } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
+  CustomHorizontalList,
   CustomImage,
+  CustomImageStyle,
+  CustomText,
   CustomTouchableOpacity,
   HeaderAddCashButton,
   HeaderSection,
+  HowToPlayTile,
   LoadProgress,
   PokerSchoolFeedsCard,
   PokerSchoolHomeCourseCard,
@@ -16,9 +20,6 @@ import {
   ScreenHeader,
   SwipeModal,
   UpdateUsernameTileView,
-  HowToPlayTile,
-  CustomHorizontalList,
-  CustomText,
 } from '@components'
 import {
   AppHaptics,
@@ -27,12 +28,13 @@ import {
   deeplinkNavigate,
   Device,
   initBranch,
+  pendingDeeplink,
   Storage,
   TRACK_EVENTS,
   trackCustomEventFirebase,
+  trackPokerSchoolEvent,
   trackScreenView,
   transformDateTime,
-  trackPokerSchoolEvent, pendingDeeplink,
 } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { useTheme } from '@theme'
@@ -45,7 +47,6 @@ import ReminderSuccess from './assets/reminder-success.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
 import { Sentry } from '@services'
-import { ImageStyle } from 'react-native-fast-image'
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 
 export interface SchoolHomeProps {}
@@ -245,7 +246,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         <Animated.View style={animatedScaleStyle}>
           <CustomImage
             resizeMode={'cover'}
-            style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
+            style={{ ...styles.SectionBannerImage, width, height } as CustomImageStyle}
             source={{ uri: item.imageUri }}
             // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />

@@ -2,7 +2,7 @@ import React, { memo, forwardRef, useImperativeHandle, useRef, useEffect } from 
 import { Animated, Easing, View } from 'react-native'
 import uniq from 'lodash/uniq'
 
-import { IconCard, CustomLottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput, Icon } from '@components'
+import { IconCard, CustomLottieView, CustomImage, AnimatedCustomImage, CustomTouchableOpacity, CustomText, CustomTextInput, CustomAnimatedTextInput, Icon } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
@@ -329,7 +329,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 resizeMode={'contain'}
               />
 
-              <AnimatedFastImage
+              <AnimatedCustomImage
                 style={[styles.PokerTableTabsButtonImage,
                   { opacity: Animated.subtract(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
                 source={images['image_table_switch_active']}
@@ -353,7 +353,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 focusable={false}
                 underlineColorAndroid={null}
               />
-              <AnimatedFastImage
+              <AnimatedCustomImage
                 source={images['image_flash_logo']}
                 style={[styles.ZoomLogoImage, { opacity: Animated.subtract(tabInfo.isZoom, tabInfo.cardsOpacity) }]}
                 resizeMode={'contain'}

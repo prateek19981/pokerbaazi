@@ -1,10 +1,9 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { images, Device, animateTiming } from '@utils'
-import { CustomFastImage } from '../../../../../components/custom-fast-image'
 import { styles } from './block-time-extra.styles'
 import { DURATION_TYPE } from '../../poker-table-view.config'
-import { CustomTextInput } from "@components"
+import { CustomImage, CustomTextInput } from '@components'
 
 export interface BlockTimeExtraProps {
   duration: DURATION_TYPE
@@ -70,7 +69,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
 
   return (
     <Animated.View style={[styles.Container, style]}>
-      <CustomFastImage style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']} />
+      <CustomImage style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']} />
       <CustomTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} value='00' />
     </Animated.View>
   )

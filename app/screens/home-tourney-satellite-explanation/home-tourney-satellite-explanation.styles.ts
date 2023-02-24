@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { ImageStyle } from 'react-native-fast-image'
+import { CustomImageStyle } from '@components'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -11,7 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Image: {
     height: 170,
     width: '100%',
-  } as ImageStyle,
+  } as CustomImageStyle,
 
   IconContainer: {
     padding: 20,
