@@ -1,14 +1,17 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 
-export const makeStyles = (colors: any, isDark: boolean) =>
+export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
   StyleSheet.create({
     Container: {
       flex: 1,
-      backgroundColor: colors.palette.purple832,
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.containerBack,
     },
-
+    HeaderContainer: {
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.headerBack,
+    } as ViewStyle,
     LeaderboardInfoSection: {
       alignContent: 'center',
       borderBottomWidth: 0.5,
@@ -34,6 +37,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.infoBack,
+      height: 24,
+      width: 24,
+      borderRadius: 12,
+      position: 'absolute',
+      top: (Device.isIOS ? 44 : 50) + Device.statusBarHeight + 70,
+      left: 5,
+      zIndex: 1
     },
 
     LeaderboardUpdateText: {
@@ -71,7 +82,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     ListHeaderContainer: {
       flex: 1,
       marginBottom: 15,
-      backgroundColor: colors.palette.purple832,
+      marginTop: 65,
     } as ViewStyle,
 
     floatView: {
@@ -214,10 +225,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
     } as ViewStyle,
-
     PreviousIconContainer: {
       padding: 3,
-      backgroundColor: colors.white,
+      backgroundColor: colors.background,
       borderRadius: 15,
       alignItems: 'center',
       justifyContent: 'center',
@@ -225,10 +235,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 30,
       marginHorizontal: 5,
     } as ViewStyle,
-
     NextIconContainer: {
       padding: 3,
-      backgroundColor: colors.white,
+      backgroundColor: colors.background,
       borderRadius: 15,
       alignItems: 'center',
       justifyContent: 'center',
@@ -236,4 +245,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 30,
       transform: [{ rotate: '180deg' }],
     } as ViewStyle,
+    buttonsContainer: {
+      position: 'absolute',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      left: 12,
+      right: 12,
+      top: 110,
+    },
+    DateContainer: {
+      position: 'absolute',
+      width: '100%',
+      marginTop: (Device.isIOS ? 44 : 50) + Device.statusBarHeight,
+    },
   })

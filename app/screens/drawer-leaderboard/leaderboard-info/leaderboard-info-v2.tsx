@@ -16,7 +16,7 @@ import {
 import { DATE_FORMAT, Device, formatDate } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
@@ -64,17 +64,13 @@ export interface LeaderboardInfoProps {
       desc?: string
       leaderboardId?: string
       goBackRoute?: string
+      stakesGroup?: string
     }
   }
 }
 
 export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = observer((props) => {
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  const navigation = useNavigation()
-  const store = useStores()
-  const { avatarImage, userNickname } = store.AuthStore
 
   const {
     gameType,
@@ -88,8 +84,17 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     overrideParams,
     title,
     desc,
+    stakesGroup,
     goBackRoute,
   } = props?.route?.params || {}
+
+  console.log("stakesGroup : ", LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup].containerBack)
+  const styles = makeStyles(colors, isDark, stakesGroup)
+
+  const navigation = useNavigation()
+  const store = useStores()
+  const { avatarImage, userNickname } = store.AuthStore
+
   const { cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
     store.LeaderboardStore
 
@@ -370,56 +375,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         title={title || `${leaderboardTypeDetails?.name}`}
         rightComponent={getRightComponent()}
         onBackButtonPress={goBackRoute && onBackButtonPress}
+        containerStyle={styles.HeaderContainer}
       />
 
       {leaderboardTypeDetails && isLoading ? (
         <LoadProgress />
       ) : (
         <>
-          {isAfterStartTime && (
-            <View
-              style={
-                [
-                  // styles.LeaderboardInfoSection,
-                  // {
-                  //   backgroundColor: isPodium
-                  //     ? isDark
-                  //       ? colors.headerColor
-                  //       : colors.palette.white
-                  //     : isDark
-                  //     ? colors.headerColor
-                  //     : colors.palette.greyF2,
-                  // },
-                ]
-              }
-            >
-              <DateContainer date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} />
-
-              {/* <PrizeContainer avatars={[{image: avatarImage, name: userNickname}]} onInfoPress={openInfoModal}/> */}
-
-              {/* <CustomText style={styles.LeaderboardInfoText}>Leaderboard for {<CustomText style={styles.LeaderboardInfoTextDate}>{dateFormat()}</CustomText>}</CustomText> */}
-
-              {/* {!!filterHeaderText && (
-                <View style={styles.FilterContainer}>
-                  <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onPreviousPress}>
-                    <View style={styles.PreviousIconContainer}>
-                      <Arrow/>
-                    </View>
-                    <CustomText style={styles.SelectLeaderboardPrevious}>PREVIOUS</CustomText>
-                  </CustomTouchableOpacity>
-                  <CustomTouchableOpacity onPress={filterTypeDate}>
-                    <CustomText style={styles.SelectLeaderboard}>{filterHeaderText}</CustomText>
-                  </CustomTouchableOpacity>
-                  <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onNextPress}>
-                    <CustomText style={styles.SelectLeaderboardNext}>NEXT</CustomText>
-                    <View style={styles.NextIconContainer}>
-                      <Arrow/>
-                    </View>
-                  </CustomTouchableOpacity>
-                </View>
-              )} */}
-            </View>
-          )}
           <View style={styles.ListHeaderContainer}>
             <UserList
               floatView={floatView}
@@ -455,6 +417,31 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               </CustomTouchableOpacity>
             ) : null}
           </View>
+
+          <CustomTouchableOpacity
+            style={styles.LeaderboardUpdateView}
+            onPress={openInfoModal}
+          >
+            <Icon name="info-icon-big" color={colors.text} size={12} />
+          </CustomTouchableOpacity>
+
+          {isAfterStartTime && (
+            <View
+              style={styles.DateContainer}
+            >
+              <DateContainer date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} />
+
+<View style={styles.buttonsContainer}>
+  <CustomTouchableOpacity onPress={onPreviousPress} style={styles.PreviousIconContainer}>
+    <Arrow />
+  </CustomTouchableOpacity>
+  <CustomTouchableOpacity onPress={onNextPress} style={styles.NextIconContainer}>
+    <Arrow />
+  </CustomTouchableOpacity>
+</View>
+
+            </View>
+          )}
 
           <RNDateTimePickerModal
             onChange={(event) => onChange(event)}

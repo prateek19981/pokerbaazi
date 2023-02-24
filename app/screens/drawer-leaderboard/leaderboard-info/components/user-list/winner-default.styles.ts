@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   Avatar: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   AvatarImage: { marginBottom: 20 },
   PointsText: {
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
   },
   PrizeText: {
     fontFamily: fonts.bold,
-    fontSize: 18,
+    fontSize: 16,
     marginLeft: 5,
     includeFontPadding: false,
     color: colors.palette.white,

@@ -183,6 +183,7 @@ export const MyLeaderboardListItem = React.memo(
         width: position.value === 150 ? '0%' : '50%',
         backgroundColor: 'green',
         borderRadius: 10,
+        opacity: position.value < 100 ? 1 : 0
       }
     })
 
@@ -196,6 +197,7 @@ export const MyLeaderboardListItem = React.memo(
         isIntervalActive,
         leaderBoardFinished: finished,
         isAfterStartTime,
+        stakesGroup
       })
     }
 

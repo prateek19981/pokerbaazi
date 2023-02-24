@@ -5,14 +5,20 @@ export const styles = StyleSheet.create({
   Container: {
     flexDirection: 'row',
     backgroundColor: colors.palette.black,
+    height: 64,
   },
-  DateContainer: { position: 'absolute', top: 0, left: 0, bottom: 0, justifyContent: 'center', paddingHorizontal: 20 },
+  DateContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+  },
   timeContainer: {
     flex: 1,
     backgroundColor: colors.palette.black,
     justifyContent: 'center',
-    paddingHorizontal: 20,
-    zIndex: -1,
   },
   title: {
     fontSize: 10,

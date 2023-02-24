@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   },
   Title: {
     fontFamily: fonts.medium,
-    color: colors.white,
+    color: colors.text,
     fontSize: 18,
   },
   subTitle: {

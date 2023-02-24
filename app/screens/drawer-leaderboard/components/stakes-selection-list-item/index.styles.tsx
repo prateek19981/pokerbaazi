@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     padding: 15,
     paddingVertical: 20,
     flexDirection: 'row',
-    borderRadius: 5
+    borderRadius: 5,
   },
   titleContainer: {
     flex: 1,
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   Title: {
     fontFamily: fonts.medium,
-    color: colors.white,
+    color: colors.text,
     fontSize: 18,
   },
   subTitle: {

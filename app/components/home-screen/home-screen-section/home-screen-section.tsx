@@ -12,6 +12,7 @@ import { PersonalisedTargetsHomeScreenTile } from '../../../components/personali
 import { HomeFAQ } from '../home-faq/home-faq'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
+import { LeaderboardWinnings } from '@components'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -42,10 +43,10 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     userNickname,
     homeBanners,
     showFtdTile = false,
-    ftdFeaturedCode = "",
+    ftdFeaturedCode = '',
     showKycTile = false,
     appLanguage,
-    activeTargets = []
+    activeTargets = [],
   } = props
 
   const { colors, isDark } = useTheme()
@@ -163,11 +164,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         return null
 
       case 'HOW_TO_PLAY':
-        if (
-          (!Device.isFull || isM0M3User) &&
-          section.itemsKey &&
-          homeBanners[section.itemsKey]?.length
-        ) {
+        if ((!Device.isFull || isM0M3User) && section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
               <HomeScreenSectionHeader
@@ -211,7 +208,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
                 navigateTo={() => {
                   trackEventCleverTap(TRACK_EVENTS.DEPOSIT_CODE_BANNER_CLICKED, store.AuthStore, {
-                    banner_name: section.key
+                    banner_name: section.key,
                   })
                   onFtdPress()
                 }}
@@ -242,7 +239,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
                 navigateTo={() => {
                   trackEventCleverTap(TRACK_EVENTS.UPDATE_YOUR_KYC_BANNER_CLICKED, store.AuthStore, {
-                    banner_name: section.key
+                    banner_name: section.key,
                   })
                   onKycPress()
                 }}
@@ -278,6 +275,9 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         if (section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+              <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+                <LeaderboardWinnings type={'home'} />
+              </View>
               <HomeScreenSectionHeader
                 section={section}
                 customMainTitleStyle={homeConfigTheme.mainTitleStyle}

@@ -353,6 +353,10 @@ export const LeaderboardModel = types
 
     get filteredFinishedLeaderBoard() {
       return self.finishedLeaderboardFilterDetails.filter(self.finishedLeaderboards)
+    },
+
+    get filteredStakes() {
+      return self.filterDetails.filterStakes(self.cashLeaderboardData)
     }
 
   }))

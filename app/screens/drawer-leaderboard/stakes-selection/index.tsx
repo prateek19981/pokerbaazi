@@ -33,7 +33,7 @@ const tabs: any = [
     stake: 'Stakes-5/2,5/10',
     borderColor: colors.palette.redE10,
     gradient: [colors.palette.blackT90, colors.palette.redE10],
-    image: () => <Profit1 />,
+    image: 'image_profit_micro',
   },
   {
     name: STAKE_TYPES.LOW,
@@ -41,7 +41,7 @@ const tabs: any = [
     stake: 'Stakes-10/25,25/50',
     borderColor: colors.palette.blueDA1,
     gradient: [colors.palette.blueDA1, colors.palette.blue0DF],
-    image: () => <Profit2 />,
+    image: 'image_profit_low',
   },
   {
     name: STAKE_TYPES.MID,
@@ -49,7 +49,7 @@ const tabs: any = [
     stake: 'Stakes-50/100,100/200',
     borderColor: colors.palette.purple6E0,
     gradient: [colors.palette.purple381, colors.palette.purple6E0, colors.palette.purpleEAA],
-    image: () => <Profit3 />,
+    image: 'image_profit_mid',
   },
   {
     name: STAKE_TYPES.HIGH,
@@ -57,7 +57,7 @@ const tabs: any = [
     stake: 'Stakes-250/100',
     borderColor: colors.palette.yellow700,
     gradient: [colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700],
-    image: () => <Profit4 />,
+    image: 'image_profit_high',
   },
 ]
 
@@ -66,6 +66,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
   const store = useStores()
+  const { filterDetails, filteredStakes } = store.LeaderboardStore
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
@@ -77,7 +78,6 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   }
 
   const onTabPress = (stake) => {
-    const { filterDetails } = store.LeaderboardStore
     // console.log(filterDetails)
     const filters = {
       ...filterDetails.filterData,
@@ -104,11 +104,13 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     navigation.navigate('CashLeaderboardListing', { title: headerTitle, promotionType: 'TestType', selectedPromotionIndex: 0 })
   }
 
+  console.log("STAKES SELECTION : ", filteredStakes)
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
       {tabs.map((item) => (
-        <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
+        filteredStakes[item.name] && <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
       ))}
     </View>
   )

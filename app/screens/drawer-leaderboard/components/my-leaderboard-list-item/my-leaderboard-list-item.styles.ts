@@ -10,7 +10,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       marginHorizontal: 16,
       marginVertical: 15,
       borderRadius: 10,
-      shadowColor: colors.white,
+      // shadowColor: colors.white,
       shadowRadius: 2,
       backgroundColor: colors.palette.transparent,
     } as ViewStyle,
@@ -18,10 +18,10 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       width: '70%',
       borderRadius: 10,
       borderBottomRightRadius: 0,
-      borderBottomColor: colors.palette.black18,
       borderBottomWidth: 141,
       borderRightWidth: 40,
-      borderRightColor: colors.palette.transparent,
+      borderRightColor: colors.palette.almostTransparent,
+      borderBottomColor: colors.palette.black18,
     },
     titleContainer: {
       borderBottomWidth: 2,
@@ -247,6 +247,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       borderRadius: 8,
       paddingHorizontal: 10,
       marginBottom: 5,
+      height: 18
     } as ViewStyle,
     durationText: {
       fontFamily: fonts.regular,

@@ -73,18 +73,17 @@ export const LeaderboardListFilterModel = types
       timeSlot4: false,
       promotionType: '',
       activeIndex: 0,
+      stakes: {}
     },
   }))
   .views((self) => ({
     get filters() {
       return filterConfig.map((item) => ({ ...item, selected: self.filterData[item.key] }))
     },
-
     getBlindsFilteredResult(item) {
       if (!self.filterData.blindsMicro && !self.filterData.blindsLow && !self.filterData.blindsMid && !self.filterData.blindsHigh) {
         return true
       }
-
       return (
         (self.filterData.blindsMicro && item.stakesGroup === STAKE_TYPE.MICRO) ||
         (self.filterData.blindsLow && item.stakesGroup === STAKE_TYPE.LOW) ||
@@ -154,6 +153,22 @@ export const LeaderboardListFilterModel = types
       }
       return []
     },
+    filterStakes: (data: any = []) => {
+      const stakes = {}
+      let length = 0
+      const promotion = data[self.filterData.activeIndex]
+      console.log(promotion)
+
+      if (promotion?.leaderboardGroup?.length) {
+        promotion.leaderboardGroup.forEach(item => {
+          if (!stakes[item.stakesGroup]) {
+            stakes[item.stakesGroup] = true
+            length++
+          }
+        })
+      }
+      return stakes
+    }
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {
@@ -180,6 +195,7 @@ export const LeaderboardListFilterModel = types
         timeSlot4: false,
         promotionType: '',
         activeIndex: 0,
+        stakes: {}
       }
     },
   }))

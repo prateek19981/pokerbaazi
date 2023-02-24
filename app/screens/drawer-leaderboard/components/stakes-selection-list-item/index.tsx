@@ -1,13 +1,10 @@
 import * as React from 'react'
-import { Text, View, Image } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
+import { Text, View } from 'react-native'
 import { styles } from './index.styles'
-
-import SmallCupIcon from '../../assets/money_1.svg'
 import { colors } from '@theme'
-import { CustomTouchableOpacity, Icon } from '@components'
+import { CustomTouchableOpacity, Icon, CustomGradient, CustomImage } from '@components'
 import GradientBorder from '../../../../components/gradient-border'
-import { CustomGradient } from '@components'
+import { images } from '@utils'
 
 type PropsItemsType = {
   name: string
@@ -15,7 +12,7 @@ type PropsItemsType = {
   stake: string
   borderColor: string
   gradient: string[]
-  image: Function
+  image: string
 }
 interface ItemPropsType {
   tab: PropsItemsType
@@ -30,15 +27,9 @@ export const StakeSelectionListingItem = (props: ItemPropsType) => {
   const { label, stake, borderColor, gradient, image } = props.tab
   return (
     <GradientBorder style={styles.Container} gradient={getBorderGradient(borderColor)}>
-      <CustomGradient
-        colors={gradient}
-        useAngle={true}
-        angle={80}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-      >
+      <CustomGradient colors={gradient} useAngle={true} angle={80} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
         <CustomTouchableOpacity onPress={props.onPress} style={styles.innerContainer}>
-          {image()}
+          <CustomImage source={images[image]} height={50} width={60} resizeMode='contain'/>
           <View style={styles.titleContainer}>
             <Text style={styles.Title}>
               {label}

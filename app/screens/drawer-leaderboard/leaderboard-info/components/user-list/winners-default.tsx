@@ -52,7 +52,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           points={points + convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
           winning={isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
           size={40}
-          marginTop={70}
+          marginTop={80}
         />
         <AvatarInfo
           avatar={topUsers?.rank1}
@@ -66,17 +66,8 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           points={points + convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
           winning={isPodium ? topUsers?.rank3?.prize : convertNumberToCommasKLC(topUsers?.rank3?.prize.split(' ')[0], true, false)}
           size={40}
-          marginTop={120}
+          marginTop={100}
         />
-      </View>
-
-      <View style={styles.buttonsContainer}>
-        <CustomTouchableOpacity style={styles.PreviousIconContainer}>
-          <Arrow />
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.NextIconContainer}>
-          <Arrow />
-        </CustomTouchableOpacity>
       </View>
 
       <View style={styles.TimeContainer}>
