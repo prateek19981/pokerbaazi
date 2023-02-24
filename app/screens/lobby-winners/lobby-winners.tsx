@@ -15,7 +15,7 @@ import {
   Tooltip,
 } from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, getAvatarIcon, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, delay, Device, formatDate, getAvatarIcon, images } from '@utils'
 import { useTheme } from '@theme'
 import { config } from '@config'
 
@@ -87,6 +87,13 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
       await fetch(ScreenId, ref.offset)
       setIsScrollLoading(false)
     }
+  }
+
+  const onScrollToIndexFailed = (info: any) => {
+    const wait = delay(500)
+    wait.then(() => {
+      flatListRef?.current && flatListRef.current.scrollToIndex({ index: info.index })
+    })
   }
 
   const renderPopover = () => (
@@ -218,7 +225,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}
               showsVerticalScrollIndicator={false}
-              onScrollToIndexFailed={() => console.log('Scroll To Index has failed')}
+              initialScrollIndex={0}
+              onScrollToIndexFailed={onScrollToIndexFailed}
             />
             )
         }
