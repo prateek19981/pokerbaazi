@@ -114,7 +114,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const handleTableSetting = useRef(() => {
     tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
 
-    isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables.activeTable.gameId)
+    isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables?.activeTable?.gameId)
 
     if (store.PokerTables?.activeTable) {
       const isTableAllInFold = store.PokerTables?.activeTable?.isTableAllInFold
