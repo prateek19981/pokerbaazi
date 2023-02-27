@@ -1,16 +1,18 @@
 [
   {
-    "time": "2023-02-27T11:25:56.299Z",
-    "version": "3.4.9+staging-test.hard",
+    "time": "2023-02-27T12:08:21.370Z",
+    "version": "3.4.10+staging-prod.hard",
     "changes": [
       "NPS native screen",
       "NPS music theme",
+      "Replaced NPS tab with winners tab, Winners moved to Drawer",
       "Events - KYC, Buy In Event",
       "Sentry issues fixes - on exit table, lobby-winners",
-      "Commision withdrawl UI screen arrow overlap"
+      "Commision withdrawl UI screen arrow overlap",
+      "Holi App icon"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.4.9.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.4.10.apk"
   },
   {
     "time": "2023-02-20T14:44:32.395Z",
