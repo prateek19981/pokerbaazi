@@ -37,7 +37,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: -46,
   },
   EndColorView: {
-    height: 1,
+    height: 4,
     width: '100%',
     position: 'absolute',
     top: 0,
