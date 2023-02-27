@@ -1,10 +1,11 @@
 import { CustomImage, CustomText, ScreenHeader } from '@components'
 import { TNC_LIST } from '@constants'
-import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { images, ScrollView } from '@utils'
 import React, { observer } from 'mobx-react-lite'
-import { Fragment, FunctionComponent, useRef } from 'react'
-import { View } from 'react-native'
+import { Fragment, FunctionComponent, useRef, useCallback } from 'react'
+import { View, BackHandler } from 'react-native'
 import { styles } from './nps-terms-and-conditions.styles'
 
 interface NpsTermsAndConditionsProps {}
@@ -27,10 +28,25 @@ const SubTitle = ({ subTitle }) => {
 
 export const NpsTermsAndConditions: FunctionComponent<NpsTermsAndConditionsProps> = observer((props) => {
   const navigation = useNavigation()
+  const store = useStores()
 
   const onBackButtonPress = useRef(() => {
-    navigation.navigate('NpsHomeScreen', { playShortVideo: true })
+    store.AppStateStore.setShowNpsShortVideo(true)
+    navigation.goBack()
   }).current
+
+  useFocusEffect(
+    useCallback(() => {
+      const onHardwareBackButtonPress = () => {
+        onBackButtonPress()
+        return true
+      }
+
+      BackHandler.addEventListener('hardwareBackPress', onHardwareBackButtonPress)
+
+      return () => BackHandler.removeEventListener('hardwareBackPress', onHardwareBackButtonPress)
+    }, []),
+  )
 
   return (
     <View style={styles.Container}>

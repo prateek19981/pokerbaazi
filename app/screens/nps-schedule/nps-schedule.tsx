@@ -1,14 +1,15 @@
 import { CustomAnimatedTabs, CustomGradient, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors, palette } from '@theme'
 import React, { observer } from 'mobx-react-lite'
-import { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, ScrollView, Animated, Easing } from 'react-native'
+import { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { View, ScrollView, Animated, Easing, BackHandler } from 'react-native'
 import Accordion from 'react-native-collapsible/Accordion'
 import { styles } from './nps-schedule.styles'
 import Money from './assets/money.svg'
 import { NPS_FREEROLLS_TAB, NPS_SCHEDULE_TAB, SCHEDULE_TABS } from '@constants'
 import DownArrow from './assets/down-arrow.svg'
+import { useStores } from '@models'
 
 interface NpsScheduleProps {}
 
@@ -16,6 +17,7 @@ const DEFAULT_DAY_SELECTED = 'day1'
 
 export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props) => {
   const navigation = useNavigation()
+  const store = useStores()
   const [selectedTab, setSelectedTab] = useState('schedule')
   const [activeSections, setActiveSections] = useState([])
   const [daySelected, setDaySelected] = useState('')
@@ -28,8 +30,22 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
   })
 
   const onBackButtonPress = useRef(() => {
-    navigation.navigate('NpsHomeScreen', { playShortVideo: true })
+    store.AppStateStore.setShowNpsShortVideo(true)
+    navigation.goBack()
   }).current
+
+  useFocusEffect(
+    useCallback(() => {
+      const onHardwareBackButtonPress = () => {
+        onBackButtonPress()
+        return true
+      }
+
+      BackHandler.addEventListener('hardwareBackPress', onHardwareBackButtonPress)
+
+      return () => BackHandler.removeEventListener('hardwareBackPress', onHardwareBackButtonPress)
+    }, []),
+  )
 
   const changeSelectedTab = (id: string) => {
     setSelectedTab(id)
@@ -74,9 +90,9 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
           })()
         })
       }
-      setListRendered(true)
       setActiveSections([0])
       setDaySelected(DEFAULT_DAY_SELECTED)
+      setListRendered(true)
     })()
   }, [])
 

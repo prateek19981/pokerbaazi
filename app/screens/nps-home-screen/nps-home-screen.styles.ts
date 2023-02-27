@@ -42,6 +42,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     zIndex: 2,
+    backgroundColor: colors.palette.black00
   },
 
   VideoShort: {

@@ -40,6 +40,7 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
 
   const onBackButtonPress = useRef(() => {
     navigation.goBack()
+    store.AppStateStore.setShowNpsShortVideo(false)
   }).current
 
   const navigateTo = useRef((screenName) => {
@@ -79,11 +80,15 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
 
   useFocusEffect(
     useCallback(() => {
-      setShowVideo(true)
       scrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+      if (store.AppStateStore.showNpsShortVideo) {
+        shortVideoRef?.current?.setNativeProps({ style: { display: 'flex' } })
+      } else {
+        setShowVideo(true)
+      }
       return () => {
-        setVideoCompleted(false)
         setShowVideo(false)
+        setVideoCompleted(false)
         shortVideoRef?.current?.setNativeProps({ style: { display: 'none' } })
       }
     }, []),
@@ -131,7 +136,7 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.VideoContainer}>
-          {showVideo && !props.route?.params?.playShortVideo && (
+          {showVideo && !store.AppStateStore.showNpsShortVideo && (
             <CustomVideo
               style={styles.VideoLong}
               source={VIDEO}
