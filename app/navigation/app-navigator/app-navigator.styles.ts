@@ -94,3 +94,7 @@ export const schoolFreeGamesLottie = {
   width: 120,
   height: 120
 }
+
+export const NpsIconContainer: ViewStyle = { marginBottom: 15 * Device.tableScale }
+export const NpsBackgroundImage: ViewStyle = { width: 72, height: 72 }
+export const MedalAnimation: ViewStyle = { width: 72, height: 72, marginTop: -5 }

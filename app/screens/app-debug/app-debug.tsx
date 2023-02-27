@@ -103,6 +103,11 @@ export const AppDebug = observer(() => {
     }
   }).current
 
+  const openNps = () => {
+    store.DebuggerStore.setShowDebugModal(false)
+    navigation.navigate('NpsHomeScreen')
+  }
+
   const openVideoPlayer = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
     if (learnVideoConfig?.videoUrlEn) {
@@ -262,6 +267,13 @@ export const AppDebug = observer(() => {
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
       value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
+    {
+      key: 'enable-nps',
+      type: 'toggle',
+      title: 'Enable NPS',
+      onPress: store.AppStaticConfigStore.toggleNpsEnable,
+      value: store.AppStaticConfigStore.npsConfig?.npsEnabled
+    }
   ]
 
   const navigationItems = [
@@ -305,6 +317,13 @@ export const AppDebug = observer(() => {
       title: 'Interactive Tutorial',
       redirectionType: 'SCREEN',
       onPress: openTutorial
+    },
+    {
+      key: 'national-poker-series',
+      type: 'navigation',
+      title: 'National Poker Series',
+      redirectionType: 'SCREEN',
+      onPress: openNps
     },
     {
       key: 'open-floating-player',

@@ -51,6 +51,7 @@ import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 import { snowfallConfig } from './snowfall-config'
 import { sessionConfig } from './session-config'
 import { achievementsConfig } from './achievements-config'
+import { npsConfig } from './nps-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
@@ -105,7 +106,8 @@ export const AppStaticConfigData = {
   snowfallConfig,
   sessionConfig,
   homeFaqConfig,
-  achievementsConfig
+  achievementsConfig,
+  npsConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -128,6 +130,7 @@ const staticConfigActions = (self) => ({
       self.tutorialConfig = AppStaticConfigData.tutorialConfig
       self.tutorialUsersData = AppStaticConfigData.tutorialUsersData
       self.achievementsConfig = AppStaticConfigData.achievementsConfig
+      self.npsConfig = AppStaticConfigData.npsConfig
 
       const response = yield Api.getAppStaticConfig(segmentKey)
       const data = response?.msg
@@ -204,6 +207,8 @@ const staticConfigActions = (self) => ({
         if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
 
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
+
+        if (data.npsConfig) self.npsConfig = data.npsConfig
 
         const homeConfig = data.homeConfig
 
@@ -359,6 +364,7 @@ export const AppStaticConfigModel = types
     homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
     achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
+    npsConfig: types.frozen<any>(AppStaticConfigData.npsConfig),
 
     blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
     blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),
@@ -529,4 +535,7 @@ export const AppStaticConfigModel = types
       self.tutorialEnableConfig = { enableTutorial: !self.tutorialEnableConfig.enableTutorial }
     },
 
+    toggleNpsEnable: () => {
+      self.npsConfig = { ...self.npsConfig, npsEnabled: !self.npsConfig.npsEnabled }
+    }
   }))

@@ -3,10 +3,11 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  // TODO: Add padding bottom later when NPS is removed
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingBottom: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 15
+    // paddingBottom: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 15
   } as ViewStyle,
 
   HeaderContainer: {
