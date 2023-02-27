@@ -44,7 +44,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       position: 'absolute',
       top: (Device.isIOS ? 44 : 50) + Device.statusBarHeight + 70,
       left: 5,
-      zIndex: 1
+      zIndex: 1,
     },
 
     LeaderboardUpdateText: {
@@ -249,9 +249,9 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       position: 'absolute',
       flexDirection: 'row',
       justifyContent: 'space-between',
-      left: 12,
+      left: 8,
       right: 12,
-      top: 110,
+      top: 130,
     },
     DateContainer: {
       position: 'absolute',

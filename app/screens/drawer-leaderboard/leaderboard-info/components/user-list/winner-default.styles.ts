@@ -8,14 +8,16 @@ export const styles = StyleSheet.create({
   },
   AvatarInfo: {
     flexDirection: 'row',
+    justifyContent: 'center',
     position: 'absolute',
     top: 60,
     bottom: 100,
+    width: '100%',
   },
   Avatar: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    width: '25%'
   },
   AvatarImage: { marginBottom: 20 },
   PointsText: {
@@ -93,5 +95,6 @@ export const styles = StyleSheet.create({
   },
   Podium: {
     marginBottom: -12,
+    marginLeft: 14
   },
 })

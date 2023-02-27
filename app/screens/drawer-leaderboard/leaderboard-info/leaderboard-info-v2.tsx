@@ -21,7 +21,7 @@ import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
 import { UserRank } from './components/user-rank/user-rank'
-import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
+import { FloatingRedirection } from '../components/floating-redirection'
 
 import { makeStyles } from './leaderboard-info-v2-styles'
 import DateContainer from './components/date-container/date-container'
@@ -88,7 +88,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     goBackRoute,
   } = props?.route?.params || {}
 
-  console.log("stakesGroup : ", LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup].containerBack)
   const styles = makeStyles(colors, isDark, stakesGroup)
 
   const navigation = useNavigation()

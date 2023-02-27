@@ -942,4 +942,5 @@ export const images = {
   'image_profit_low': getSource(require('../../screens/drawer-leaderboard/assets/profits_low.webp')),
   'image_profit_mid': getSource(require('../../screens/drawer-leaderboard/assets/profits_mid.webp')),
   'image_profit_high': getSource(require('../../screens/drawer-leaderboard/assets/profits_high.webp')),
+  'leaderboard_button': getSource(require('../../screens/drawer-leaderboard/assets/leaderboard-button.webp'))
 }

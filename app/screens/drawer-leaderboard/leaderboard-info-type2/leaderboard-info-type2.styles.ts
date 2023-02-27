@@ -8,7 +8,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.black24,
   },
-  HeaderContainer:{
+  HeaderContainer: {
     backgroundColor: colors.palette.grey28
   },
   LeaderboardInfoSection: {
@@ -74,7 +74,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ListHeaderContainer: {
     flex: 1,
     marginBottom: 15,
-    backgroundColor:colors.palette.black24
+    backgroundColor: colors.palette.black24
   } as ViewStyle,
 
   floatView: {
@@ -225,7 +225,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     width: 30,
-    height:30,
+    height: 30,
     marginHorizontal: 5
   } as ViewStyle,
 
@@ -236,8 +236,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     width: 30,
-    height:30,
-    transform:[{rotate:'180deg' }]
+    height: 30,
+    transform: [{ rotate: '180deg' }]
   } as ViewStyle
 
 })

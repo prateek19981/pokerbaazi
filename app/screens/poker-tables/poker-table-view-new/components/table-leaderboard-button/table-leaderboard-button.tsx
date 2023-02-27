@@ -43,7 +43,6 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     //   return
     // }
 
-    console.log(leaderboardData, gameState)
     if (leaderboardData?.leaderboardId) {
       sharedComponents?.leaderboard?.current?.show(leaderboardData, gameState)
     } else {

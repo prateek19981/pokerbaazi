@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.redA80,
     flexDirection: 'row',
     paddingHorizontal: 15,
-    padding: 5,
+    padding: 3,
   },
   Divider: {
     height: 1,
@@ -78,4 +78,9 @@ export const styles = StyleSheet.create({
     padding: 2,
     paddingRight: 10,
   },
+  TableLeaderboardButton: {
+    position: 'absolute',
+    top: 25,
+    right: 5
+  }
 })

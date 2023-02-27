@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { CustomGradient, CustomImage, CustomText, GradientText } from '@components'
+import { CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { ImageBackground, Text, View, StyleSheet, TextStyle } from 'react-native'
 import backDrop from '../../../assets/leaderboard-info-type2-backdrop.png'
 
@@ -8,7 +8,7 @@ import { fonts } from '@theme'
 import { images } from '@utils'
 
 import { styles } from './winner-default.styles'
-
+import { useNavigation } from '@react-navigation/native'
 interface WinnersDefaultProps {
   promotion: any
   topUsers: any
@@ -18,10 +18,32 @@ interface WinnersDefaultProps {
   onUserPress: (data: any) => void
 }
 
+const LeaderboardButton = (props) => {
+  const { navigation, gameType, startingIn, isAfterStartTime, isIntervalActive, goBackRoute, groupId, promotionType, selectedPromotionIndex, overrideParams } = props
+  const handleButton = () => {
+    navigation.navigate('LeaderboardInfo', {
+      gameType,
+      startingIn,
+      isIntervalActive,
+      isAfterStartTime,
+      leaderBoardFinished: false,
+      goBackRoute,
+      groupId,
+      promotionType,
+      selectedPromotionIndex,
+      overrideParams,
+    })
+  }
+  return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleButton}>
+  <CustomImage source={images['leaderboard_button']} height={50} width={50} />
+</CustomTouchableOpacity>
+}
+
 const WinnersDefault = (props: WinnersDefaultProps) => {
   const { leaderboardTypeDetails } = props
   const { promotionName, promotionPrizePool } = props?.promotion || {}
   const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
+  const navigation = useNavigation()
   return (
     <ImageBackground source={backDrop} style={styles.Container}>
       <CustomImage source={images['image-leaderboard-treasure']} height={80} resizeMode="contain" width={80}></CustomImage>
@@ -71,6 +93,12 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <CustomImage source={images['image_is_active']} height={10} width={20} resizeMode="contain" />
         <CustomText style={styles.TimeText}>LIVE</CustomText>
       </CustomGradient>
+
+      <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={null}>
+        <CustomImage source={images['leaderboard_button']} height={50} width={50} />
+      </CustomTouchableOpacity>
+
+      <LeaderboardButton navigation={navigation} {...props}/>
     </ImageBackground>
   )
 }

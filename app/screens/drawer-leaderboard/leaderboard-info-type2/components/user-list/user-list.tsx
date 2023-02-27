@@ -345,6 +345,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
         <WinnersLic />
       ) : (
         <WinnersDefault
+          {...props}
           promotion={selectedCashPromotion}
           isPodium={isPodium}
           leaderboardTypeDetails={leaderboardTypeDetails}
