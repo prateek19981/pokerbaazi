@@ -5,7 +5,8 @@ import { EXTRA_TAB_WIDTH, GLOWING_TAB_HEIGHT, styles, TAB_HEIGHT, TAB_WIDTH } fr
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
-import { animateTiming, Device, images } from '@utils'
+import { Device, images } from '@utils'
+import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 
 interface CustomAnimatedTabsProps {
   tabs: {
