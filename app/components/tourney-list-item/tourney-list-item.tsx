@@ -88,7 +88,7 @@ const FirstPrizeTicket = (props:any) => {
 }
 
 const BottomContainerData = (props:any) => {
-  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime } = props
+  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime, status } = props
 
   let completionTimeText = ''
   if (completionTime) {
@@ -109,7 +109,7 @@ const BottomContainerData = (props:any) => {
         }
       </View>
       {
-        completionTime
+        completionTime && [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(Number(status))
           ? <CustomText style={styles.TournamentEndText}>{`Takes ~ ${completionTimeText} to complete`}</CustomText>
           : null
       }
@@ -250,6 +250,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               prize={prize}
               isMultiDay={isMultiDay}
               completionTime={completionTime}
+              status={status}
             />
           : null
       }
