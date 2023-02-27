@@ -512,6 +512,8 @@ const pokerTableSettingsActions = self => ({
     yield self.setTableSettings(settingOptions)
     if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
       self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide'))
+    } else {
+      self.openTables.forEach(table => table.c?.gameState?.handStrength && table.c?.fireAnimationEvent('table-player-hand-strength-meter-show', table.c?.gameState?.handStrength))
     }
   }),
 

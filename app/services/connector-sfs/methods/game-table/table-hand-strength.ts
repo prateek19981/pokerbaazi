@@ -18,6 +18,7 @@ function getHandStrengthInfo(this: RoomHandler, response) {
 async function processHandStrengthInfo(this: RoomHandler, response) {
   const handStrengthInfo = getHandStrengthInfo.call(this, response)
   if (handStrengthInfo.handStrength) {
+    this.gameState.setState({ handStrength: handStrengthInfo })
     this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthInfo)
   }
 }
