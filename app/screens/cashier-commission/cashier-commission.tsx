@@ -12,7 +12,6 @@ import { useTheme } from '@theme'
 
 import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog'
 import TDSIcon from './assets/tds-icon.svg'
-import SliderDragArrow from '../cashier-withdraw-funds/assets/slider-drag-arrow.svg'
 
 import { makeStyles } from './cashier-commission.styles'
 

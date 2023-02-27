@@ -327,6 +327,7 @@ export const images = {
   'image_cash_emoji': getSource(require('../../components/generic-error-lottie/assets/cash-emoji.webp')),
   'cash_background': getSource(require('../../screens/home-cash-games/assets/cash-background.webp')),
   'progress_drag_icon': getSource(require('../../components/linear-progress/assets/slider-drag-arrow.png')),
+  'progress_drag_icon_dark': getSource(require('../../components/linear-progress/assets/slider-drag-arrow-dark.png')),
   'image_practice_poker': getSource(require('../../components/head-to-practice-table-modal/assets/practice-poker.webp')),
   'image_ribbon': getSource(require('../../components/custom-animated-button-with-lottie/assets/ribbon.png')),
   'image_learn_poker': getSource(require('../../components/start-tutorial-modal/assets/learn-poker.webp')),
