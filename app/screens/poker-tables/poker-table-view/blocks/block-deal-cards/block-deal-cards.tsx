@@ -476,8 +476,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
-      await isWait()
-
       const duration = DURATION.DEAL_CARDS_OPEN
 
       await Promise.all(userSeats.map(async info => {
@@ -485,21 +483,20 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         const cards = info.cards.filter((card) => (card !== 'CB'))
         if (cards.length <= 0) return
 
-        let currentUserCards = ''
-        info.cards.forEach((card, index) => {
-          const cardId = info.seatId + index * points.numberOfSeats
-          const cardRef = cardRefs.current[cardId]
-          currentUserCards = currentUserCards + cardRef.getCard()
-        })
-
-        const isUserCardDifferent = currentUserCards !== info.cards.join('')
-
         if (!seat.isUserCurrentRef.current && userCurrentSeatId === info.seatId) {
           seat.isUserCurrent.value = 1
           seat.isUserCurrentRef.current = true
         }
 
-        if (seat.openRef.current && !isUserCardDifferent) return
+        const animateOpenProgress = async (update?: () => void) => {
+          await animateTiming(seat.openProgress, 0.5, { duration }, update)
+          await animateTiming(seat.openProgress, 1, { duration })
+        }
+
+        if (seat.openRef.current) {
+          animate && await animateOpenProgress()
+          return
+        }
         // if (seat.openProgress.value) {
         //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
         //     seat.openProgress.value = 0.2
@@ -535,8 +532,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.visible.value = 1
 
         if (animate) {
-          await animateTiming(seat.openProgress, 0.5, { duration }, update)
-          await animateTiming(seat.openProgress, 1, { duration })
+          await animateOpenProgress(update)
           return null
         }
 
