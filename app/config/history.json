@@ -1,12 +1,14 @@
 [
   {
-    "time": "2023-02-27T14:21:33.098Z",
-    "version": "3.4.11+staging-test.soft",
+    "time": "2023-02-28T06:46:51.090Z",
+    "version": "3.4.12+staging-test.soft",
     "changes": [
-      "NPS fixes"
+      "NPS fixes",
+      "Removed ICICI from net banking",
+      "Estimated time showing for only announced and registering"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.4.11.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.4.12.apk"
   },
   {
     "time": "2023-02-20T14:44:32.395Z",
