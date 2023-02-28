@@ -703,8 +703,7 @@ export const images = {
   'image_insurance': getSource(require('../../screens/drawer-leaderboard/assets/insurance.webp')),
   'image_calendar': getSource(require('../../screens/drawer-leaderboard/assets/calender.webp')),
 
-  'image_nps_bottom_icon': getSource(require('../../navigation/app-navigator/assets/nps-bottom-icon.png')),
-  'images_nps_medal': getSource(require('../../navigation/app-navigator/assets/nps-medal-animation.webp')),
+  'image_nps_bottom_icon': getSource(require('../../components/nps-tab-bar-icon/assets/nps-bottom-icon.png')),
   'image_nps_banner_1': getSource(require('../../screens/nps-home-screen/assets/banner-1.webp')),
   'image_nps_banner_2': getSource(require('../../screens/nps-home-screen/assets/banner-2.webp')),
   'image_nps_banner_3': getSource(require('../../screens/nps-home-screen/assets/banner-3.webp')),

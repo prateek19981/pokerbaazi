@@ -2,10 +2,10 @@ import { CustomAnimatedTabs, CustomGradient, CustomText, CustomTouchableOpacity,
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors, palette } from '@theme'
 import React, { observer } from 'mobx-react-lite'
-import { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { FunctionComponent, useCallback, useRef, useState } from 'react'
 import { View, ScrollView, Animated, Easing, BackHandler } from 'react-native'
 import Accordion from 'react-native-collapsible/Accordion'
-import { styles } from './nps-schedule.styles'
+import { NPS_SCHEDULE_LIST_TRANSLATEX, styles } from './nps-schedule.styles'
 import Money from './assets/money.svg'
 import { NPS_FREEROLLS_TAB, NPS_SCHEDULE_TAB, SCHEDULE_TABS } from '@constants'
 import DownArrow from './assets/down-arrow.svg'
@@ -25,17 +25,44 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
 
   const scheduleList = useRef(NPS_SCHEDULE_TAB.map(() => new Animated.Value(0))).current
 
-  const scheduleListStyle = (index) => ({
-    opacity: scheduleList[index],
-  })
+  const scheduleListStyle = (index) => {
+    return {
+      opacity: scheduleList[index],
+      transform: [
+        {
+          translateX: scheduleList[index].interpolate({
+            inputRange: [0, 1],
+            outputRange: [0, -NPS_SCHEDULE_LIST_TRANSLATEX],
+          }),
+        },
+      ],
+    }
+  }
 
   const onBackButtonPress = useRef(() => {
     store.AppStateStore.setShowNpsShortVideo(true)
     navigation.goBack()
   }).current
 
+  const handleAnimation = () => {
+    for (const listItem in NPS_SCHEDULE_TAB) {
+      (async () => {
+        Animated.timing(scheduleList[listItem], {
+          toValue: 1,
+          duration: 600,
+          easing: Easing.linear,
+          useNativeDriver: true,
+        }).start()
+      })()
+    }
+    setActiveSections([0])
+    setDaySelected(DEFAULT_DAY_SELECTED)
+    setListRendered(true)
+  }
+
   useFocusEffect(
     useCallback(() => {
+      handleAnimation()
       const onHardwareBackButtonPress = () => {
         onBackButtonPress()
         return true
@@ -74,28 +101,6 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
     }
   }
 
-  useEffect(() => {
-    (async () => {
-      for (const listItem in NPS_SCHEDULE_TAB) {
-        await new Promise((resolve) => {
-          (async () => {
-            Animated.timing(scheduleList[listItem], {
-              toValue: 1,
-              duration: 50,
-              easing: Easing.linear,
-              useNativeDriver: true,
-            }).start(() => {
-              resolve('true')
-            })
-          })()
-        })
-      }
-      setActiveSections([0])
-      setDaySelected(DEFAULT_DAY_SELECTED)
-      setListRendered(true)
-    })()
-  }, [])
-
   const renderItem = (item) => {
     if (!item) return null
     const buyIn = item['BUY-IN']
@@ -124,7 +129,7 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
   const _renderHeader = (section, index: number, isActive: boolean) => {
     const transformStyle = { transform: [{ rotate: `${isActive ? 180 : 0}deg` }] }
     return section.content.length ? (
-      <Animated.View style={scheduleListStyle(index)}>
+      <Animated.View style={[styles.LeftPosition, scheduleListStyle(index)]}>
         <CustomTouchableOpacity activeOpacity={0.8} onPress={() => handleOpenSchedule(activeSections, section.id, index)}>
           <CustomGradient colors={[colors.palette.gray34, colors.palette.black00]} style={styles.QuestionContainer}>
             <CustomText style={styles.QuestionText}>{section.title}</CustomText>
@@ -133,7 +138,7 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
         </CustomTouchableOpacity>
       </Animated.View>
     ) : (
-      <Animated.View style={scheduleListStyle(index)}>
+      <Animated.View style={[styles.LeftPosition, scheduleListStyle(index)]}>
         <CustomTouchableOpacity activeOpacity={1} onPress={() => null}>
           <View style={[styles.QuestionContainer, styles.BreakDay]}>
             <CustomText style={styles.Title}>{section.title}</CustomText>
@@ -143,14 +148,14 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
     )
   }
 
-  const _renderContent = (section) => {
+  const _renderContent = (section, index) => {
     if (daySelected !== section.id) return null
     return (
-      <View style={styles.AnswerContainer}>
+      <Animated.View style={[styles.AnswerContainer, scheduleListStyle(index)]}>
         {section.content?.map((item) => {
           return renderItem(item)
         })}
-      </View>
+      </Animated.View>
     )
   }
 

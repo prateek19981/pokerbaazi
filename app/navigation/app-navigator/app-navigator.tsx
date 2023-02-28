@@ -31,6 +31,7 @@ import {
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
+  NpsTabBarIcon
 } from '@components'
 
 import { Storybook } from '../../../storybook'
@@ -82,16 +83,6 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
     )
   }
 
-  const getNpsIcon = () => {
-    return (
-      <View style={styles.NpsIconContainer}>
-        <CustomImageBackground source={images['image_nps_bottom_icon']} style={styles.NpsBackgroundImage} resizeMode={'contain'}>
-          <CustomImage style={styles.MedalAnimation} source={images['images_nps_medal']} resizeMode={'contain'} />
-        </CustomImageBackground>
-      </View>
-    )
-  }
-
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -109,7 +100,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         case 'footer-refer':
           return <View>{getRewardsIcon()}</View>
         case 'footer-nps':
-          return <View>{getNpsIcon()}</View>
+          return <NpsTabBarIcon />
         default:
           return <IconFooter icon={icon} active={focused} />
       }
