@@ -30,6 +30,10 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
     presentFullscreenPlayer: () => {
       videoRef.current?.presentFullscreenPlayer()
     },
+    // TO BE ADDED
+    // seekTo: (seconds: number) => {
+    //   videoRef.current?.seek(seconds)
+    // }
 
   }))
 

@@ -16,7 +16,7 @@ const SubTitle = ({ subTitle }) => {
     <View style={styles.Margin}>
       {subTitle.map((item) => (
         <View style={[styles.Flex, styles.SubTitle]} key={item.id}>
-          <CustomImage style={styles.ElipseImage} source={images['image_empty_circle']} resizeMode={'contain'} />
+          {!item.hideBullets && <CustomImage style={styles.ElipseImage} source={images['image_empty_circle']} resizeMode={'contain'} />}
           <CustomText key={item.id} style={styles.TnCText}>
             {item.title}
           </CustomText>
@@ -56,8 +56,8 @@ export const NpsTermsAndConditions: FunctionComponent<NpsTermsAndConditionsProps
           {TNC_LIST.map((item) => (
             <Fragment key={item.id}>
               <View style={styles.Flex}>
-                {!item.noBullets && <CustomImage style={styles.ElipseImage} source={images['image_ellipses']} resizeMode={'contain'} />}
-                <CustomText key={item.id} style={[styles.TnCText, item.noBullets && styles.marginLeft13]}>
+                {!item.showBullets && <CustomImage style={styles.ElipseImage} source={images['image_ellipses']} resizeMode={'contain'} />}
+                <CustomText key={item.id} style={[styles.TnCText, item.showBullets && styles.marginLeft13]}>
                   {item.title}
                 </CustomText>
               </View>

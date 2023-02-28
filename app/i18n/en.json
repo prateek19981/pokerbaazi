@@ -1040,6 +1040,8 @@
     "npsTnCStatement15": "In case of multi flight events, if a user qualifies for day 2 from more than one qualifier, the qualification with the highest chip count will be considered and rest will be cancelled.",
     "npsTnCStatement16": " PokerBaazi and National Poker Series reserves the right to change the terms and conditions without prior notice.",
     "npsTnCStatement17": "By taking part in this promotion, you agree to allow PokerBaazi and National Poker Series to share your name, username and images to social media and third party media channels.",
+    "npsTnCStatement18": "Series Leaderboard Formula:", 
+    "npsTnCStatement19": "Podium Leaderboard Formula:", 
     "npsTnCSubStatement12_1": "SUNDAY SLAMDUNK 60L GTD (RE)",
     "npsTnCSubStatement12_2": "NPS FREEZOUT 15L GTD QUALIFIER 1 (FO)",
     "npsTnCSubStatement12_3": "(PLO-6) HIGHROLLER 30L GTD (RE)",
@@ -1053,6 +1055,16 @@
     "npsTnCSubStatement13_1": "10 L",
     "npsTnCSubStatement13_2": "7.5 L",
     "npsTnCSubStatement13_3": "2.5 L",
+    "npsTnCSubStatement18_1": "Points = 10 * [sqrt(A)/sqrt(B)] * [1+log(C+0.25)]",
+    "npsTnCSubStatement18_2": "Where A is the number of entrants, B is the place of finish, and C is the buy-in amount.",
+    "npsTnCSubStatement18_3": "Qualifiers of Multi-Flight events are not included while calculating the Leaderboards points.",
+    "npsTnCSubStatement19_1": "Weightage of Gold medal is 10 Points, Silver is 5 points and that of Bronze is 2 points. In case of multiple users having the same points in the PODIUM Leaderboard, The criteria used to find Leaderboard winners will be:",
+    "npsTnCSubStatement19_2": "No of gold medals",
+    "npsTnCSubStatement19_3": "No of Silver Medals",
+    "npsTnCSubStatement19_4": "No of Bronze Medals",
+    "npsTnCSubStatement19_5": "No of tournaments cashed",
+    "npsTnCSubStatement19_6": "Total Winnings in the series",
+
     "TnCTitle": "NPS: Terms & Conditions",
     "read": "Read"
   }

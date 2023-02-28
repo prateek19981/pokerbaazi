@@ -1,6 +1,5 @@
 import { View, ScrollView, Linking } from 'react-native'
 import {
-  CustomGradient,
   CustomImage,
   CustomImageBackground,
   CustomText,
@@ -13,7 +12,7 @@ import {
 } from '@components'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import React, { observer } from 'mobx-react-lite'
-import { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { FunctionComponent, useCallback, useRef, useState } from 'react'
 import { styles } from './nps-home-screen.styles'
 import { images } from '@utils'
 import { colors } from '@theme'
@@ -31,11 +30,9 @@ const SHORT_VIDEO = require('./assets/nps-short.mp4')
 export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
-  const [showVideo, setShowVideo] = useState(true)
-  const [videoCompleted, setVideoCompleted] = useState(false)
   const [onVideoError, setOnVideoError] = useState(false)
-  const shortVideoRef = useRef(null)
   const scrollRef = useRef(null)
+  const videoRef = useRef(null)
   const { homeScreenConfig } = store.AppStaticConfigStore.npsConfig
 
   const onBackButtonPress = useRef(() => {
@@ -51,23 +48,18 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
     navigation.navigate('HomeTourney', { tab: 'TAB4' })
   }).current
 
-  const setVideoState = () => {
-    setVideoCompleted(true)
-    if (showVideo) {
-      setShowVideo(false)
-    }
+  const seekVideo = () => {
+    // videoRef?.current?.seekTo(3500)
   }
 
   const _onPlaybackStatusUpdate = (playbackStatus) => {
-    if (playbackStatus?.didJustFinish && !videoCompleted) {
-      setVideoState()
-    }
+    // if (playbackStatus?.didJustFinish) {
+    //   videoRef.current?.playFromPositionAsync?.(3500)
+    // }
   }
 
   const onEndReached = () => {
-    if (!videoCompleted) {
-      setVideoState()
-    }
+    // seekVideo()
   }
 
   const onErrorCustom = () => {
@@ -81,16 +73,6 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
   useFocusEffect(
     useCallback(() => {
       scrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
-      if (store.AppStateStore.showNpsShortVideo) {
-        shortVideoRef?.current?.setNativeProps({ style: { display: 'flex' } })
-      } else {
-        setShowVideo(true)
-      }
-      return () => {
-        setShowVideo(false)
-        setVideoCompleted(false)
-        shortVideoRef?.current?.setNativeProps({ style: { display: 'none' } })
-      }
     }, []),
   )
 
@@ -104,10 +86,6 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
       onPress={onVideoReload}
     />
   )
-
-  const onLoad = () => {
-    shortVideoRef?.current?.setNativeProps({ style: { display: 'flex' } })
-  }
 
   const onSocialMediaIconPress = useRef((item) => {
     Linking.openURL(item.redirectionUrl)
@@ -136,29 +114,16 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.VideoContainer}>
-          {showVideo && !store.AppStateStore.showNpsShortVideo && (
-            <CustomVideo
-              style={styles.VideoLong}
-              source={VIDEO}
-              isLooping={false}
-              useNativeControls={false}
-              shouldPlay={true}
-              onLoad={onLoad}
-              onEnd={onEndReached} // Android
-              onPlaybackStatusUpdate={(playbackStatus) => _onPlaybackStatusUpdate(playbackStatus)} // IOS
-            />
-          )}
-          <View style={styles.ShortVideoContainer} ref={shortVideoRef}>
-            <CustomVideo
-              style={styles.VideoShort}
-              source={SHORT_VIDEO}
-              isLooping={true}
-              useNativeControls={false}
-              shouldPlay={!showVideo}
-              onEnd={onEndReached} // Android
-              onPlaybackStatusUpdate={(playbackStatus) => _onPlaybackStatusUpdate(playbackStatus)} // IOS
-            />
-          </View>
+          <CustomVideo
+            ref={videoRef}
+            style={styles.VideoLong}
+            source={VIDEO}
+            isLooping={true}
+            useNativeControls={false}
+            shouldPlay={true}
+            onEnd={onEndReached} // Android
+            onPlaybackStatusUpdate={(playbackStatus) => _onPlaybackStatusUpdate(playbackStatus)} // IOS
+          />
         </View>
         <View style={styles.ButtonsContainer}>
           <CustomTouchableOpacity style={styles.LeftCTAButtonContainer} activeOpacity={0.6} onPress={() => navigateTo('NpsSchedule')}>
@@ -214,7 +179,7 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
         </CustomImageBackground>
 
         <CustomTouchableOpacity activeOpacity={0.7} onPress={() => navigateTo('NpsTermsAndConditions')}>
-          <CustomGradient colors={[colors.palette.gray34, colors.palette.black00]} style={styles.TnCContainer}>
+          <View style={styles.TnCContainer}>
             <View style={styles.Flex}>
               <TnC width={20} height={20} />
               <CustomText style={styles.TnCTitle}>{translate('nps.TnCTitle')}</CustomText>
@@ -223,7 +188,7 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
               <CustomText style={styles.ReadMoreText}>{translate('nps.read')}</CustomText>
               <Icon name={'arrow-up'} color={colors.palette.yellowE31} size={15} style={styles.ArrowRight} />
             </View>
-          </CustomGradient>
+          </View>
         </CustomTouchableOpacity>
       </ScrollView>
     </View>

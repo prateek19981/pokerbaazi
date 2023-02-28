@@ -50,7 +50,7 @@ export const NpsLeaderboard: FunctionComponent<NpsLeaderboardProps> = observer((
   }
 
   useEffect(() => {
-    npsPodiumRef && npsPodiumRef.current.animate()
+    npsPodiumRef?.current?.animate()
   }, [])
 
   return (

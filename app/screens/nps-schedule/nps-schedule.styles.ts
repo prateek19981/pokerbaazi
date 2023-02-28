@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.black00,
+    paddingBottom: 10
   } as ViewStyle,
 
   HeaderStyle: {
@@ -22,7 +23,6 @@ export const styles = StyleSheet.create({
   ScrollViewContainer: {
     flex: 1,
     marginTop: 20,
-    marginBottom: 10
   },
 
   FlatList: {
@@ -35,7 +35,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 3
+    marginTop: 3,
+    backgroundColor: colors.palette.blackFF
   } as ViewStyle,
 
   Title: {

@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './home-screen-nps-videos.styles'
 import { CustomText, CustomTouchableOpacity, CustomVideo } from '@components'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '@utils'
+import { animateTiming } from '../../../screens/poker-tables/poker-table-view-new/blocks'
 
 interface HomeHomeScreenNpsVideoProps {}
 

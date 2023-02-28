@@ -111,7 +111,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         ? 1
         : null
 
-    const tabBarStyle = { display: label ? "flex" : "none" }
+    const tabBarStyle = label ? { position: 'absolute' } : { display: 'none' }
 
     return {
       tabBarStyle,

@@ -172,6 +172,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 10,
     marginBottom: 15,
+    backgroundColor: colors.palette.blackFF
   } as ViewStyle,
 
   Flex: {
