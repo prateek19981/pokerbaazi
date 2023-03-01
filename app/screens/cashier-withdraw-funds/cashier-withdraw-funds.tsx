@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomButton, CustomImage, CustomText, CustomTouchableOpacity, Icon, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, TRACK_EVENTS, transformDateTime } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS, transformDateTime } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -221,7 +221,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           {
             actionText: 'PROCEED',
             action: () => {
-              trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+              trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
                 {
                   clicked_item_text: 'PROCEED'
                 }
@@ -231,7 +231,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           },
           {
             actionText: 'CANCEL',
-            action: () => { trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+            action: () => { trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
               {
                 clicked_item_text: 'CANCEL'
               }
