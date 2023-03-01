@@ -3,28 +3,29 @@ export const apiErrorConfig = {
   '50': { 'fallbackMessage': 'There seems to be a technical glitch. Please try again after sometime or contact support' },
   '100': { 'fallbackMessage': 'Two factor authentication required' },
   '101': {
-    'fallbackMessage': 'Please enter a valid OTP',
-    // 'userMfaFailed': 'User MFA Failed'
+    'fallbackMessage': 'Verification failed! The OTP entered is either incorrect or expired. Please try again.',
   },
   '102': {
     'fallbackMessage': 'There was an error in sending OTP. Please try again or contact support',
     'userNotFound': 'User not found.',
   },
-  '103': { 'fallbackMessage': 'Session expired. Please login again' },
-  '120': { 'fallbackMessage': 'We could not find any details for this account. Please try again' },
+  '103': {
+    'fallbackMessage': 'Your session has expired. Please login again',
+    'autoLoginFailed': 'Auto login failed. Please try to login manually'
+  },
+  '120': { 'fallbackMessage': 'No account found with the entered details. Please try again with the correct account details.' },
   '121': { 'fallbackMessage': 'There seems to be multiple accounts with these details. Please contact support' },
-  '122': { 'fallbackMessage': 'These details are already in use. Either choose different information or try to log-in' },
+  '122': { 'fallbackMessage': 'This phone number has already been registered. Please try again with a valid number.' },
   '123': { 'fallbackMessage': 'USER_FLOW_VALIDATION_FAILED' },
-  '124': { 'fallbackMessage': 'Phone number is not verified, Please verify once.' },
-  '125': { 'fallbackMessage': 'User\'s email is not verified , this flow requires email to be verified' },
-  '130': { 'fallbackMessage': 'Phone number is already registered with another account' },
+  '124': { 'fallbackMessage': 'Verify your phone number by entering the verification code before going forward.' },
+  '125': { 'fallbackMessage': 'Please verify your email address. Your email, once verified, cannot be changed.' },
+  '130': { 'fallbackMessage': 'The entered mobile number is already in use. Either try with a new number or reach out to us at playerrelations@pokerbaazi.com.' },
   '403': { 'fallbackMessage': 'You are restricted from playing poker. For more info, please contact support' },
   '500': { 'fallbackMessage': 'We are facing issues while connecting to our servers. Please try again' },
   '1000': { 'fallbackMessage': 'SDK_ERROR_CODE' },
   '1001': { 'fallbackMessage': 'SDK API VERSION NOT SUPPORTED' },
   '1002': { 'fallbackMessage': 'Expected user info from server' },
   '4050': { 'fallbackMessage': 'CONTEXTUAL_PARAM_VALIDATION_FAILED' },
-
   '422028': {
     'fallbackMessage': 'The amount must be at least AMOUNT',
   },
@@ -35,7 +36,7 @@ export const apiErrorConfig = {
     'fallbackMessage': 'Your deposit amount per transaction has exceeded',
   },
   "422008": {
-    "fallbackMessage": "Your daily deposit limit has exceeded"
+    "fallbackMessage": "You have entered an invalid Referral Code. Please check the code and try again."
   },
   '422009': {
     'fallbackMessage': 'Your daily deposit count has exceeded',
@@ -65,6 +66,12 @@ export const apiErrorConfig = {
   },
   '422099': {
     'fallbackMessage': 'Invalid card details',
+  },
+  '422036': {
+    'fallbackMessage': 'The password you have entered is incorrect. Please try again.',
+  },
+  '422037': {
+    'fallbackMessage': 'The entered password has been used by you previously. Please create a new password.',
   },
   '422039': {
     'fallbackMessage': 'Invalid payment method',
@@ -133,10 +140,10 @@ export const apiErrorConfig = {
     'fallbackMessage': 'Your bank is already verified.',
   },
   '422124': {
-    'fallbackMessage': 'Your otp has been expired. Please try again after some time',
+    'fallbackMessage': 'The entered OTP has expired. Please generate a new OTP and try again.',
   },
   '422123': {
-    'fallbackMessage': 'Maximum limit of verification is exceeded. Please try again after some time',
+    'fallbackMessage': 'You have exceeded the OTP request limit for now. Please try again in 30 mins',
   },
   '422075': {
     'fallbackMessage': 'Something went wrong. Please try again',
@@ -151,7 +158,7 @@ export const apiErrorConfig = {
     'yourEmailIsNotVerified': 'Your Email is not verified. Please verify your email',
     'completeOtherKycStepsToVerifyBank': 'Oh-oh, You need to complete other KYC steps to verify bank',
     'documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain': 'Oh-oh, Please select a valid document type and try again',
-    'invalidEmail': 'Your given email is invalid',
+    'invalidEmail': 'You have entered an invalid e-mail address. Please enter your correct e-mail.',
     'emailIsRequired': 'Please verify your email before proceeding',
     'yourGivenEmailIsAlreadyExistsInOurRecord': 'This Email ID already exists',
     'yourGivenEmailIsInvalid': 'Your given email is not valid',
@@ -189,7 +196,7 @@ export const apiErrorConfig = {
   '422006': {
     'fallbackMessage': 'You may have requested OTP too many times. Please try again after sometime',
     'youHaveEnteredWrongOtpForEmail': 'You have entered wrong otp',
-    'thisOTPHasBeenExpired': 'This OTP has been Expired.',
+    'thisOTPHasBeenExpired': 'You have entered an incorrect or expired OTP. Press \'Resend OTP \' and try again.',
     'maximumLimitOfVerificationIsExceeded': 'Maximum limit of verification is exceeded',
     'otpValidationError': 'Otp Validation Error.',
   },
@@ -227,6 +234,9 @@ export const apiErrorConfig = {
   '422136': {
     'fallbackMessage': 'Powerups exhausted for current week.',
   },
+  '422131': {
+    'fallbackMessage': 'Haven\'t received an OTP yet? Please click on resend OTP and try again.',
+  },
   '422133': {
     'fallbackMessage': 'Nothing to Update.',
   },
@@ -240,6 +250,7 @@ export const apiErrorConfig = {
     'giftCardCanBeRedeemedAfterMakingMinimum1SuccessfulDeposit': 'Gift card can be redeemed after making minimum 1 successful deposit',
     'alreadyRedeemed': 'Gift voucher is already redeemed',
     'promoCampaignExpired': 'Campaign associated with this gift card is Expired',
+    'loginUsingPhoneNumber': 'Please login using your registered phone number and OTP.'
   },
   '422202': {
     'fallbackMessage': 'User request is already in pending',
@@ -326,7 +337,7 @@ export const apiErrorConfig = {
     'yourAadharIsAlreadyVerified': 'Your Aadhar is already verified.'
   },
   '500000': {
-    'fallbackMessage': 'Something went wrong. Please try again',
+    'fallbackMessage': 'There is an issue at our end, please try again in 5 minutes',
   },
   '500002': {
     'fallbackMessage': 'Something went wrong. Please try again',
@@ -335,7 +346,7 @@ export const apiErrorConfig = {
     'fallbackMessage': 'Unable to verify document! Please check that the document ID entered matches with the uploaded document',
   },
   '401000': { 'fallbackMessage': 'Unauthorized to access' },
-  '401001': { 'fallbackMessage': 'Invalid Credentials' },
+  '401001': { 'fallbackMessage': 'The password you have entered is incorrect. Please recheck your password and try again.' },
   '401002': { 'fallbackMessage': 'Invalid Token' },
   '401003': { 'fallbackMessage': 'Token expired' },
   '401004': { 'fallbackMessage': 'Poker break' },
@@ -343,22 +354,24 @@ export const apiErrorConfig = {
   '401007': { 'fallbackMessage': 'Login in somewhere else' },
   '401009': { 'fallbackMessage': 'Only 2 signups allowed in a device every 24 hours' },
   '422000': { 'fallbackMessage': 'Unprocessable Entity: Required Parameter(s) Missing' },
-  '422001': { 'fallbackMessage': 'Mobile validation error' },
-  '422003': { 'fallbackMessage': 'Username validation error' },
-  '422004': { 'fallbackMessage': 'Password validation error' },
+  '422001': { 'fallbackMessage': 'The entered number already exists. Please enter a valid number.' },
+  '422003': { 'fallbackMessage': 'You have entered an invalid username. Please enter your correct username.' },
+  '422004': { 'fallbackMessage': 'The password you have entered is incorrect. Please recheck your password and try again.' },
   '422005': { 'fallbackMessage': 'Invalid signup bonus. Please try again' },
   // '422007': { 'fallbackMessage': 'The code is not valid for you.' },
   '422017': { 'fallbackMessage': 'The auth type field is required' },
-  '422128': { 'fallbackMessage': 'As per Government regulations, you are restricted from playing poker. For more info, please email us at playerrelations@pokerbaazi.com' },
+  '422128': { 'fallbackMessage': 'You are trying to login from a restricted region, Contact - playerrelations@pokerbaazi.com to understand this better.' },
+  '422129': { 'fallbackMessage': 'You have exceeded the OTP request limit for now. Please try again in 30 mins.' },
+  '422130': { 'fallbackMessage': 'We are facing an issue while logging you in via Truecaller. Please try to login using your phone number and OTP.' },
   '422089': { 'fallbackMessage': 'Password is expired, Please change your password.' },
   '422125': { 'fallbackMessage': 'Referral benefit can not be provided since referrer and referee are signing up from the same device.' },
   '422126': { 'fallbackMessage': 'Referral benefit will be provided only to the 1st account created in a device.' },
   '423001': { 'fallbackMessage': 'Account blocked' },
-  '423002': { 'fallbackMessage': 'Account inactive' },
+  '423002': { 'fallbackMessage': 'Your account is currently inactive. Please share your concern at playerrelations@pokerbaazi.com.' },
   '450000': { 'fallbackMessage': 'IP Blocked' },
   '450001': { 'fallbackMessage': 'Ip blocked due to multiple attempt' },
   '450002': { 'fallbackMessage': 'Ip blocked permanently ' },
-  '500001': { 'fallbackMessage': 'Database connection error' },
+  '500001': { 'fallbackMessage': 'There is an issue at our end, please try again in 5 minutes' },
   '600001': { 'fallbackMessage': 'Mobile No already verified' },
   '422194': { 'fallbackMessage': 'Poker break limit exceeded.\tPoker break can be applied only once in a financial year\tTable Limit' },
   '45444': {
