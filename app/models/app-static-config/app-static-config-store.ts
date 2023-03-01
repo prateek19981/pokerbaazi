@@ -537,5 +537,10 @@ export const AppStaticConfigModel = types
 
     toggleNpsEnable: () => {
       self.npsConfig = { ...self.npsConfig, npsEnabled: !self.npsConfig.npsEnabled }
-    }
+    },
+
+    toggleNpsVideoState: () => {
+      self.npsConfig = { ...self.npsConfig, enableUseNpsRemoteVideo: !self.npsConfig.enableUseNpsRemoteVideo }
+    },
+
   }))

@@ -37,17 +37,34 @@ export const styles = StyleSheet.create({
     marginBottom: 40 * Device.tableScale,
   },
 
+  VideoBackground: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    zIndex: 1
+  },
+
+  VideoImageErrorBackground: {
+    width: '100%',
+    height: '100%',
+  },
+
   VideoLong: {
     position: 'absolute',
     width: '100%',
     height: '100%',
-    zIndex: 2,
-    backgroundColor: colors.palette.black00
+    zIndex: 10,
   },
 
   VideoShort: {
     width: '100%',
     height: '100%',
+  },
+
+  LocalVideo: {
+    width: '100%',
+    height: '100%',
+    zIndex: 10
   },
 
   ShortVideoContainer: {

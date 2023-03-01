@@ -704,6 +704,8 @@ export const images = {
   'image_calendar': getSource(require('../../screens/drawer-leaderboard/assets/calender.webp')),
 
   'image_nps_bottom_icon': getSource(require('../../components/nps-tab-bar-icon/assets/nps-bottom-icon.png')),
+  'image_nps_default_video_banner': getSource(require('../../screens/nps-home-screen/assets/default-video-banner.webp')),
+  'image_nps_video_error': getSource(require('../../screens/nps-home-screen/assets/nps-video-error.webp')),
   'image_nps_banner_1': getSource(require('../../screens/nps-home-screen/assets/banner-1.webp')),
   'image_nps_banner_2': getSource(require('../../screens/nps-home-screen/assets/banner-2.webp')),
   'image_nps_banner_3': getSource(require('../../screens/nps-home-screen/assets/banner-3.webp')),

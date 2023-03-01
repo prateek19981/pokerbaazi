@@ -19,6 +19,8 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import TnC from './assets/TnC.svg'
 import { useStores } from '@models'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { animateTiming } from '../poker-tables/poker-table-view-new/blocks'
 
 interface NpsHomeScreenProps {
   route?: any
@@ -30,14 +32,29 @@ const SHORT_VIDEO = require('./assets/nps-short.mp4')
 export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
+  const [showVideo, setShowVideo] = useState(true)
+  const [videoCompleted, setVideoCompleted] = useState(false)
   const [onVideoError, setOnVideoError] = useState(false)
   const scrollRef = useRef(null)
-  const videoRef = useRef(null)
+  const longVideoRef = useRef(null)
+  const shortVideoRef = useRef(null)
+  const [videoLoadingFailed, setVideoLoadingFailed] = useState(false)
+  const imageOpacity = useSharedValue(0)
+
   const { homeScreenConfig } = store.AppStaticConfigStore.npsConfig
+
+  const ImageOpacity = useAnimatedStyle(() => {
+    return {
+      opacity: imageOpacity.value,
+    }
+  })
 
   const onBackButtonPress = useRef(() => {
     navigation.goBack()
     store.AppStateStore.setShowNpsShortVideo(false)
+    store.AudioPlayerStore.setForcePause(false)
+    setVideoLoadingFailed(false)
+    animateTiming(imageOpacity, 0, { duration: 1000 })
   }).current
 
   const navigateTo = useRef((screenName) => {
@@ -48,18 +65,23 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
     navigation.navigate('HomeTourney', { tab: 'TAB4' })
   }).current
 
-  const seekVideo = () => {
-    // videoRef?.current?.seekTo(3500)
+  const setVideoState = () => {
+    setVideoCompleted(true)
+    if (showVideo) {
+      setShowVideo(false)
+    }
   }
 
   const _onPlaybackStatusUpdate = (playbackStatus) => {
-    // if (playbackStatus?.didJustFinish) {
-    //   videoRef.current?.playFromPositionAsync?.(3500)
-    // }
+    if (playbackStatus?.didJustFinish && !videoCompleted) {
+      setVideoState()
+    }
   }
 
   const onEndReached = () => {
-    // seekVideo()
+    if (!videoCompleted) {
+      setVideoState()
+    }
   }
 
   const onErrorCustom = () => {
@@ -72,7 +94,19 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
 
   useFocusEffect(
     useCallback(() => {
+      store.AudioPlayerStore.setForcePause(true)
+
       scrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+      if (!store.AppStateStore.showNpsShortVideo) {
+        setShowVideo(true)
+        setVideoCompleted(false)
+      }
+      longVideoRef?.current?.playAsync()
+      shortVideoRef?.current?.playAsync()
+      return () => {
+        longVideoRef?.current?.stopAsync()
+        shortVideoRef?.current?.stopAsync()
+      }
     }, []),
   )
 
@@ -86,6 +120,11 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
       onPress={onVideoReload}
     />
   )
+
+  const onError = () => {
+    setVideoLoadingFailed(true)
+    animateTiming(imageOpacity, 1, { duration: 500 })
+  }
 
   const onSocialMediaIconPress = useRef((item) => {
     Linking.openURL(item.redirectionUrl)
@@ -114,16 +153,39 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer((pr
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.VideoContainer}>
-          <CustomVideo
-            ref={videoRef}
-            style={styles.VideoLong}
-            source={VIDEO}
-            isLooping={true}
-            useNativeControls={false}
-            shouldPlay={true}
-            onEnd={onEndReached} // Android
-            onPlaybackStatusUpdate={(playbackStatus) => _onPlaybackStatusUpdate(playbackStatus)} // IOS
-          />
+          {videoLoadingFailed ? (
+            <Animated.View style={[styles.VideoBackground, ImageOpacity]}>
+              <CustomImageBackground style={styles.VideoImageErrorBackground} source={images['image_nps_video_error']} resizeMode={'contain'} />
+            </Animated.View>
+          ) : (
+            <>
+              {showVideo && !store.AppStateStore.showNpsShortVideo && (
+                <>
+                  <CustomImageBackground style={styles.VideoBackground} source={images['image_nps_default_video_banner']} resizeMode={'contain'}/>
+                  <CustomVideo
+                    ref={longVideoRef}
+                    style={styles.VideoLong}
+                    source={VIDEO}
+                    isLooping={false}
+                    useNativeControls={false}
+                    shouldPlay={true}
+                    onError={onError}
+                    onEnd={onEndReached} // Android
+                    onPlaybackStatusUpdate={(playbackStatus) => _onPlaybackStatusUpdate(playbackStatus)} // IOS
+                  />
+                </>
+              )}
+              <CustomVideo
+                ref={shortVideoRef}
+                style={styles.VideoShort}
+                source={SHORT_VIDEO}
+                isLooping={true}
+                useNativeControls={false}
+                onError={onError}
+                shouldPlay={false}
+              />
+            </>
+          )}
         </View>
         <View style={styles.ButtonsContainer}>
           <CustomTouchableOpacity style={styles.LeftCTAButtonContainer} activeOpacity={0.6} onPress={() => navigateTo('NpsSchedule')}>

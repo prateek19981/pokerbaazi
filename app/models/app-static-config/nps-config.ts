@@ -1,8 +1,11 @@
 export const npsConfig = {
   npsEnabled: true,
+  enableUseNpsRemoteVideo: true,
   homeScreenConfig: {
     videoId1: 'JEsdjKuCc8I',
     videoId2: 'hRj3dsWvfOA',
+    npsMainVideo: 'https://pb-app-download.sgp1.digitaloceanspaces.com/nps.mp4',
+    npsShortVideo: 'https://pb-app-download.sgp1.digitaloceanspaces.com/nps-short.mp4',
     socialMedia: [
       {
         imageUrl: 'https://mobile.alphabetabox.com/config/assets/social-images/facebook_circle.png',

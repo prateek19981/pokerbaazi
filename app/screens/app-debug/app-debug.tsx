@@ -273,6 +273,13 @@ export const AppDebug = observer(() => {
       title: 'Enable NPS',
       onPress: store.AppStaticConfigStore.toggleNpsEnable,
       value: store.AppStaticConfigStore.npsConfig?.npsEnabled
+    },
+    {
+      key: 'enable-nps-remote-video',
+      type: 'toggle',
+      title: 'Enable NPS Remote Video',
+      onPress: store.AppStaticConfigStore.toggleNpsVideoState,
+      value: store.AppStaticConfigStore.npsConfig?.enableUseNpsRemoteVideo
     }
   ]
 

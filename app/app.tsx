@@ -7,7 +7,7 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
+import { AudioPlayerComponent, CustomFastImage, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
 import { initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
@@ -23,6 +23,7 @@ import {
   getPackVersion,
   handleNotification,
   handleNotificationClicked,
+  images,
   initSounds,
   pushNotificationPermission,
   setRootNavigation,
@@ -139,6 +140,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
+
+    CustomFastImage.preload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
 
     return true
 
