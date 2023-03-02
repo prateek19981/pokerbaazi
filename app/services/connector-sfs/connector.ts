@@ -541,6 +541,7 @@ export class SfsConnector extends SfSBaseConnector {
   protected isConnectionInProgress = false
   private reconnectAttemptCount = 0
   private willReconnect = false
+  private timeout = null
 
   constructor(address) {
     super()
@@ -994,6 +995,10 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onPingPong() {
+    clearTimeout(this.timeout)
+    this.timeout = setTimeout(() => {
+      this.emit('disconnected')
+    }, RESPONSE_TIMEOUT)
     this.sendExtensionRequest(CONSTANTS.LOBBY_DUMMY_REQUEST, null)
   }
 
