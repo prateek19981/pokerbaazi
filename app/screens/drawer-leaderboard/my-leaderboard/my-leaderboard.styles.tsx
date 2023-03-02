@@ -1,45 +1,69 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     flexGrow: 1,
-    backgroundColor: colors.palette.black18,
+    backgroundColor: colors.palette.black24,
+  } as ViewStyle,
+  HeaderContainer: {
+    backgroundColor: colors.palette.black24,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.grey31,
+    marginBottom: 10,
+  },
+  FilterContainer: {
+    marginTop: 20,
+    marginBottom: 5,
   } as ViewStyle,
 
-  CashItemContainer: {
+  FilterContainerBanners: {
+    marginTop: 0,
+  } as ViewStyle,
+
+  FlatListContainer: {
+    flex: 1,
+    paddingTop: 16,
+  } as ViewStyle,
+
+  CompleteBoardContainer: {
+    height: 55,
+    marginTop: 15,
+    backgroundColor: colors.palette.white,
     flexDirection: 'row',
     alignItems: 'center',
+    paddingHorizontal: 15,
   } as ViewStyle,
 
-  InfoBlock: {
-    flex: 0.8,
-    paddingLeft: 10,
-  },
-  prizeBlock: {
+  FlagIcon: {
+    height: 24,
+    width: 24,
+  } as ImageStyle,
+
+  TextContainer: {
     flex: 1,
-    alignItems: 'flex-end',
-    paddingRight: 20,
-  },
-  SmallCup: { height: 19, width: 19 },
+    marginLeft: 15,
+  } as ViewStyle,
 
-  Heading: {
-    fontSize: 18,
+  LinkText: {
     fontFamily: fonts.medium,
-    color: colors.palette.white,
-  },
-
-  SubText: {
     fontSize: 12,
-    color: colors.palette.whiteEA,
-  },
-
-  ValueText: {
-    fontFamily: fonts.bold,
-    fontSize: 22,
-    marginLeft: 5,
-    includeFontPadding: false,
-    color: colors.palette.white,
+    color: colors.palette.blue67,
+    textAlign: 'center',
   } as TextStyle,
+
+  TitleText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.greyD4D,
+  } as TextStyle,
+
+  DescriptionText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.grey70,
+  } as TextStyle,
+  Promotion: {
+    marginRight: 10,
+  },
 })

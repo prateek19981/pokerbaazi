@@ -228,10 +228,12 @@ export const MyLeaderboardListItem = React.memo(
               <View style={styles.Arrow} />
             </View>
           </View>
-          <View style={styles.StopWatchContainer}>
+
+          {countDownTime && <View style={styles.StopWatchContainer}>
             <Icon name="stopwatch" color={colors.palette.white} size={15} />
             <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
           </View>
+          }
         </Animated.View>
         <Animated.View
           entering={SlideInLeft.duration(1000).withCallback(() => {

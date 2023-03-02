@@ -78,7 +78,6 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   }
 
   const onTabPress = (stake) => {
-    // console.log(filterDetails)
     const filters = {
       ...filterDetails.filterData,
       // all: false,
@@ -104,13 +103,11 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     navigation.navigate('CashLeaderboardListing', { title: headerTitle, promotionType: 'TestType', selectedPromotionIndex: 0 })
   }
 
-  console.log("STAKES SELECTION : ", filteredStakes)
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
       {tabs.map((item) => (
-        filteredStakes[item.name] && <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
+        <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
       ))}
     </View>
   )

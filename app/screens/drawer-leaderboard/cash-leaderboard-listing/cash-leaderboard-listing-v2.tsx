@@ -8,7 +8,6 @@ import { useTheme } from '@theme'
 import { LeaderboardGameType } from '@constants'
 
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
-import { RecentWinnings } from '../components/recent-winnings/recents-winnings'
 
 import { makeStyles } from './cash-leaderboard-listing-v2.styles'
 import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'

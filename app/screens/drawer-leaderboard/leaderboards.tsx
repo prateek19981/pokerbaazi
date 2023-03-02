@@ -33,7 +33,7 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route
   }
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'My Leaderboards'} onBackButtonPress={onBackButtonPress} />
+      <ScreenHeader title={'My Leaderboards'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer}/>
       <LeaderboardsTopNavigator />
     </View>
   )

@@ -3,7 +3,6 @@ import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 
 export const styles = StyleSheet.create({
-
   TableLeaderboardButton: {
     height: 44,
     width: 44,
@@ -16,8 +15,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LeaderboardIcon: {
-    height: 56,
-    width: 56
+    height: 40,
+    width: 40,
   } as ImageStyle,
-
+  CircleProgress: {
+    position: 'absolute',
+    top: 0,
+  },
 })

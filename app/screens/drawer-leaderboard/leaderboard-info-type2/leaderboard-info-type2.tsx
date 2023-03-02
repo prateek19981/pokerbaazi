@@ -109,7 +109,6 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
     }
   }, [])
 
-  console.log(leaderboardTypeDetails, selectedCashPromotion)
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title || `${leaderboardTypeDetails?.name}`} containerStyle={styles.HeaderContainer} showBackButton={false} />

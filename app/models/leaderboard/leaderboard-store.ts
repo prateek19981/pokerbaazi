@@ -357,6 +357,9 @@ export const LeaderboardModel = types
 
     get filteredStakes() {
       return self.filterDetails.filterStakes(self.cashLeaderboardData)
-    }
+    },
 
+    get myRecentLeaderboards() {
+      return self.filterDetails.filterRecentLeaderboard(self.cashLeaderboardData)
+    }
   }))

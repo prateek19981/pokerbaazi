@@ -942,5 +942,8 @@ export const images = {
   'image_profit_low': getSource(require('../../screens/drawer-leaderboard/assets/profits_low.webp')),
   'image_profit_mid': getSource(require('../../screens/drawer-leaderboard/assets/profits_mid.webp')),
   'image_profit_high': getSource(require('../../screens/drawer-leaderboard/assets/profits_high.webp')),
-  'leaderboard_button': getSource(require('../../screens/drawer-leaderboard/assets/leaderboard-button.webp'))
+  'leaderboard_button': getSource(require('../../screens/drawer-leaderboard/assets/leaderboard-button.webp')),
+  'image_leaderboard_medal_1': getSource(require('../../screens/drawer-leaderboard/assets/medal-1.webp')),
+  'image_leaderboard_medal_2': getSource(require('../../screens/drawer-leaderboard/assets/medal-2.webp')),
+  'image_leaderboard_medal_3': getSource(require('../../screens/drawer-leaderboard/assets/medal-3.webp'))
 }

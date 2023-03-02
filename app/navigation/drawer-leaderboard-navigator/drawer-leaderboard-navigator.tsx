@@ -9,26 +9,27 @@ import { CashLeaderboardTab } from '../../screens/drawer-leaderboard/cash-leader
 import { TournamentLeaderboardTab } from '../../screens/drawer-leaderboard/tournament-leaderboard-tab'
 
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
-import { MyLeaderboardTab } from '../../screens/drawer-leaderboard/my-leaderboard'
+import { MyLeaderboard } from '../../screens/drawer-leaderboard/my-leaderboard'
+import { makeMyLeaderboardScreenOptions } from './drawer-leaderboard.styles'
 const Tab = createMaterialTopTabNavigator()
 
 const tabs: any = [
-  { name: 'recent', component: CashLeaderboardTab, options: { title: 'Recent' } },
-  { name: 'current', component: TournamentLeaderboardTab, options: { title: 'Current' } },
-  { name: 'most', component: MyLeaderboardTab, options: { title: 'Most' } },
+  { name: 'recent', component: MyLeaderboard, options: { title: 'Recent' } },
+  { name: 'current', component: MyLeaderboard, options: { title: 'Current' } },
+  { name: 'most', component: MyLeaderboard, options: { title: 'Most' } },
 ]
 
 export interface LeaderboardsTopNavigatorProps {}
 
 export const LeaderboardsTopNavigator: FunctionComponent<LeaderboardsTopNavigatorProps> = () => {
   const { colors, isDark } = useTheme()
-  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 3)
+  const topTabBarScreenOptions = makeMyLeaderboardScreenOptions(colors, isDark, true, 3)
 
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: Device.screenWidth, height: 100 }}
-      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
+      sceneContainerStyle={{ backgroundColor: colors.black18 }}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />

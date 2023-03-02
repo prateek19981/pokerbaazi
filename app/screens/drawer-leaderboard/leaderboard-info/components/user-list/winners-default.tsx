@@ -1,5 +1,5 @@
 import React from 'react'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { convertNumberToCommasKLC, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
 import { CustomImage, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
 import { ImageBackground, Text, View } from 'react-native'
 import backDrop from '../../../assets/leaderboard-info-prize-bg.png'
@@ -9,9 +9,15 @@ import Podium from '../../../assets/leaderboard-podium.svg'
 import Arrow from '../../../assets/gradient-arrow.svg'
 
 import { fonts } from '@theme'
-import { images } from '@utils'
+import { images, DATE_FORMAT } from '@utils'
 
 import { styles } from './winner-default.styles'
+
+const getCountDown = (startTime, endTime) => {
+  const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
+  const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
+  return countDownTime
+}
 interface WinnersDefaultProps {
   topUsers: any
   isPodium: boolean
@@ -38,7 +44,12 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop }) => {
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
   const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress } = props
+
+  const { intervals } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
+
+  const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
+
   return (
     <ImageBackground source={backDrop} style={styles.Container}>
       <WinnerGlow />
@@ -72,7 +83,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
 
       <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
-        <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>9m</Text>
+        <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
       </View>
     </ImageBackground>
   )

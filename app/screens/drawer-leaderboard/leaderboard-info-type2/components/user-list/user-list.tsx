@@ -18,12 +18,12 @@ import { makeStyles } from './user-list.styles.v2'
 import WinnersDefault from './winners-default'
 
 const badgesIndexImages = {
-  3: images.image_leaderboard_badge_one,
-  4: images.image_leaderboard_badge_two,
-  5: images.image_leaderboard_badge_three,
+  2: images.image_leaderboard_medal_1,
+  3: images.image_leaderboard_medal_2,
+  4: images.image_leaderboard_medal_3,
 }
 
-const badgesIndex = [3, 4, 5]
+const badgesIndex = [2, 3, 4]
 
 const ListItem = memo((props: ListItemProps) => {
   const { username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress } = props
@@ -33,9 +33,16 @@ const ListItem = memo((props: ListItemProps) => {
   const UserView = () => (
     <>
       <CustomTouchableOpacity onPress={onPress} style={styles.CardContainer}>
-        <View style={styles.FistItemRowContent}>
+      <View style={styles.FistItemRowContent}>
+        {badgesIndex.includes(index) ? (
+          <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} resizeMode="contain"/>
+        ) : (
           <CustomText style={styles.TextParagraph}>{rank}</CustomText>
-        </View>
+        )}
+      </View>
+        {/* <View style={styles.FistItemRowContent}>
+          <CustomText style={styles.TextParagraph}>{rank}</CustomText>
+        </View> */}
         <View style={styles.SecondItemRowContent}>
           <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>
             {username || '-'}
@@ -82,7 +89,8 @@ const ListItem = memo((props: ListItemProps) => {
     </CardView>
   )
 
-  return showEmptyComponentInList ? <PrizeView /> : <UserView />
+  return <UserView />
+  // return showEmptyComponentInList ? <PrizeView /> : <UserView />
 })
 
 const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) => {

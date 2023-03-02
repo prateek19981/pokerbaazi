@@ -73,6 +73,9 @@ export const LeaderboardListFilterModel = types
       timeSlot4: false,
       promotionType: '',
       activeIndex: 0,
+      current: false,
+      recent: false,
+      most: false,
       stakes: {}
     },
   }))
@@ -121,7 +124,37 @@ export const LeaderboardListFilterModel = types
             let isAllowed = true
             if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
             if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+            if (isAllowed) {
+              if (!self.filterData.current) return true
+              return item.isActive
+            }
             return isAllowed
+          })
+          .sort(sortComparator)
+      }
+      return []
+    },
+    filterRecentLeaderboard: (data: any = []) => {
+      const promotion = data[self.filterData.activeIndex]
+
+      if (promotion?.leaderboardGroup?.length) {
+        return promotion.leaderboardGroup
+          .filter((item) => {
+            if (!self.filterData.recent) return true
+            return true
+          })
+          .sort(sortComparator)
+      }
+      return []
+    },
+    filterCurrentLeaderboard: (data: any = []) => {
+      const promotion = data[self.filterData.activeIndex]
+
+      if (promotion?.leaderboardGroup?.length) {
+        return promotion.leaderboardGroup
+          .filter((item) => {
+            if (!self.filterData.current) return true
+            return item.isActive
           })
           .sort(sortComparator)
       }
@@ -142,6 +175,10 @@ export const LeaderboardListFilterModel = types
             let isAllowed = true
             if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
             if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+            if (isAllowed) {
+              if (!self.filterData.current) return true
+              return item.isActive
+            }
             return isAllowed
             // if (self.filterData.all) return true
             // return self.getTimebasedResult(item, slots)
@@ -172,6 +209,7 @@ export const LeaderboardListFilterModel = types
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {
+      console.log("APPLY : ", selectedFilter)
       self.filterData = { ...selectedFilter }
     },
     updateSelectedPromotion: (activeIndex, promotionType) => {

@@ -82,7 +82,6 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     ListHeaderContainer: {
       flex: 1,
       marginBottom: 15,
-      marginTop: 65,
     } as ViewStyle,
 
     floatView: {
@@ -250,12 +249,10 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       left: 8,
-      right: 12,
-      top: 130,
+      right: 8,
+      top: 200,
     },
     DateContainer: {
-      position: 'absolute',
       width: '100%',
-      marginTop: (Device.isIOS ? 44 : 50) + Device.statusBarHeight,
     },
   })

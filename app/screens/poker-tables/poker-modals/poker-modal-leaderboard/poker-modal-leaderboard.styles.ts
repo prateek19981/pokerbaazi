@@ -6,15 +6,15 @@ import { Device } from '@utils'
 
 const leaderboardContainerHeight = Device.isIOS ? 105 : 85
 
-
 export const styles = StyleSheet.create({
-
-    MainContainer: {
-        width: MODAL_WIDTH,
-        backgroundColor: colors.palette.blue112,
-        height: Device.screenHeight,
-      } as ViewStyle,
-    
+  MainContainer: {
+    width: MODAL_WIDTH,
+    backgroundColor: colors.palette.blue112,
+    height: Device.screenHeight,
+  } as ViewStyle,
+  LeaderboardContainer: {
+    flex: 1,
+  },
   Modal: {
     zIndex: Z_INDEX_MODALS.CHAT,
   } as ViewStyle,
@@ -24,7 +24,6 @@ export const styles = StyleSheet.create({
     height: Device.screenHeight - leaderboardContainerHeight,
     paddingHorizontal: 25,
   } as ViewStyle,
-
 
   ModalContainer: {
     height: Device.screenHeight,
@@ -85,7 +84,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 16,
     fontFamily: fonts.regular,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   AddOnText: {
@@ -109,5 +108,4 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
   } as ViewStyle,
-
 })

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
 import { CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { ImageBackground, Text, View, StyleSheet, TextStyle } from 'react-native'
 import backDrop from '../../../assets/leaderboard-info-type2-backdrop.png'
@@ -9,6 +9,7 @@ import { images } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { useNavigation } from '@react-navigation/native'
+
 interface WinnersDefaultProps {
   promotion: any
   topUsers: any
@@ -39,11 +40,20 @@ const LeaderboardButton = (props) => {
 </CustomTouchableOpacity>
 }
 
+const getCountDown = (startTime, endTime) => {
+  const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
+  const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
+  return countDownTime
+}
+
 const WinnersDefault = (props: WinnersDefaultProps) => {
   const { leaderboardTypeDetails } = props
   const { promotionName, promotionPrizePool } = props?.promotion || {}
   const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
   const navigation = useNavigation()
+
+  const { intervals } = leaderboardTypeDetails
+  const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
   return (
     <ImageBackground source={backDrop} style={styles.Container}>
       <CustomImage source={images['image-leaderboard-treasure']} height={80} resizeMode="contain" width={80}></CustomImage>
@@ -86,7 +96,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
       </View>
       <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
-        <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>9m</Text>
+        <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
       </View>
 
       <CustomGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>

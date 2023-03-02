@@ -381,7 +381,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         <LoadProgress />
       ) : (
         <>
-          <View style={styles.ListHeaderContainer}>
+            <View style={styles.ListHeaderContainer}>
+            {(isAfterStartTime && !!filterHeaderText) ? <View style={styles.DateContainer}>
+              <DateContainer date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} />
+            </View> : null
+            }
             <UserList
               floatView={floatView}
               setFloatView={setFloatView}
@@ -417,30 +421,23 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             ) : null}
           </View>
 
-          <CustomTouchableOpacity
+         {isAfterStartTime && <CustomTouchableOpacity
             style={styles.LeaderboardUpdateView}
             onPress={openInfoModal}
           >
             <Icon name="info-icon-big" color={colors.text} size={12} />
           </CustomTouchableOpacity>
+}
 
-          {isAfterStartTime && (
-            <View
-              style={styles.DateContainer}
-            >
-              <DateContainer date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} />
-
-<View style={styles.buttonsContainer}>
-  <CustomTouchableOpacity onPress={onPreviousPress} style={styles.PreviousIconContainer}>
-    <Arrow />
-  </CustomTouchableOpacity>
-  <CustomTouchableOpacity onPress={onNextPress} style={styles.NextIconContainer}>
-    <Arrow />
-  </CustomTouchableOpacity>
-</View>
-
-            </View>
-          )}
+         {isAfterStartTime && !!filterHeaderText && <View style={styles.buttonsContainer}>
+        <CustomTouchableOpacity onPress={onPreviousPress} style={styles.PreviousIconContainer}>
+          <Arrow />
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity onPress={onNextPress} style={styles.NextIconContainer}>
+          <Arrow />
+        </CustomTouchableOpacity>
+      </View>
+}
 
           <RNDateTimePickerModal
             onChange={(event) => onChange(event)}
