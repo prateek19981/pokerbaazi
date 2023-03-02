@@ -5,8 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device } from '@utils'
-import { DIALOG_STATE } from '@constants'
+import { convertNumberToCommasKLC, Device, getCardType } from '@utils'
+import { DIALOG_STATE, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
 import InfoIcon from './assets/info.svg'
@@ -14,6 +14,7 @@ import Lock from './assets/lock.svg'
 
 import { makeStyles } from './cashier-add-card.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
+import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../cashier-add-cash-method/assets/cards'
 
 const MAX_CARD_NUMBER_LENGTH = 23
 
@@ -24,6 +25,20 @@ const REGEX = {
   EXPIRY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/,
   EXPIRY_DATE_WITH_FULL_YEAR: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
   CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
+}
+
+const cardTypeImage = (type) => {
+  switch (type) {
+    case 'VISA': return VISA
+    case 'MASTERCARD': return MASTER
+    case 'AMERICAN-EXPRESS': return AMEX
+    case 'DISCOVER': return DISCOVER
+    case 'JCB': return JCB
+    case 'MAESTRO': return MAESTRO
+    case 'RUPAY': return RUPAY
+    case 'DINERS': return DINERS
+    default: return MAESTRO
+  }
 }
 
 export interface AddCardProps {
@@ -39,6 +54,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCVV] = useState('')
+  let SVG = cardTypeImage(getCardType(cardNumber))
   const [saveCard, setSaveCard] = useState(true)
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
@@ -48,12 +64,13 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const { amount, selectedPaymentMode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
+  const isRazorPay = selectedPaymentMode === PaymentModes.RAZORPAY
 
   const onSubmit = async () => {
     Keyboard.dismiss()
     const cardNo = cardNumber.replace(/\W/gi, '')
     let hasError = false
-    const expiryRegex = isPayU ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
+    const expiryRegex = isPayU || isRazorPay ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
     if (!expiryRegex.test(expiry)) {
       hasError = true
       setErrorMsgForExpiry('Invalid expiry date')
@@ -74,7 +91,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       setErrorMsgForCardNumber('Invalid card number')
     }
     if (!hasError) {
-      if (isPayU) {
+      if (isPayU || isRazorPay) {
         const card = {
           cardNo: String(cardNo),
           expiryDate: expiry,
@@ -130,6 +147,10 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     if (/^[\d ]*$/.test(text)) {
       setCardNumber(getFormattedCardNo(text))
     }
+    if (text.length === 4) {
+      const typeOfCard = getCardType(cardNumber)
+      SVG = cardTypeImage(typeOfCard)
+    }
     setErrorMsgForCardNumber('')
   }
   const handleExpiryTextChanges = (text) => {
@@ -150,6 +171,13 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       header: 'accountApi.cvvInfoHeader',
       message: 'accountApi.cvvInfoMessage',
     })
+  }
+
+  const renderCardImage = () => {
+    if (cardNumber.length >= 4) {
+      return <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
+    }
+    return null
   }
 
   return (
@@ -177,6 +205,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
             autoFocus={true}
             onChangeText={handleCardNumberTextChange}
             contextMenuHidden={true}
+            rightIcon={renderCardImage}
           />
           <View style={styles.CVVContainer}>
             <View style={styles.ExpiryInputContainer}>
@@ -186,11 +215,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                 keyboardType={'numbers-and-punctuation'}
                 value={expiry}
                 returnKeyType={'next'}
-                descriptiveText={`MM/${isPayU ? 'YYYY' : 'YY'}`}
+                descriptiveText={`MM/${isPayU || isRazorPay ? 'YYYY' : 'YY'}`}
                 isError={errorMsgForExpiry}
                 errorText={errorMsgForExpiry}
                 autoFocus={false}
-                maxLength={isPayU ? 7 : 5}
+                maxLength={isPayU || isRazorPay ? 7 : 5}
                 onChangeText={handleExpiryTextChanges}
                 contextMenuHidden={true}
               />
