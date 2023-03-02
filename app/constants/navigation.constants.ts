@@ -33,6 +33,11 @@ export const LEADERBOARD_TABS = {
     name: 'myLeaderboard',
     label: 'My Leaderboards',
   },
+  myWinnings: {
+    name: 'lifetimeWinnings',
+    label: 'Lifetime Winnings',
+  }
+
 }
 
 export const CASH_LEADERBOARD_TABS = {

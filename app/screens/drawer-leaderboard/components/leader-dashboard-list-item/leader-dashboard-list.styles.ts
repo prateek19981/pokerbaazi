@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     paddingRight: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.palette.black18,
+    backgroundColor: colors.palette.greyB2F,
     borderRadius: 5,
   },
   titleContainer: {
@@ -31,5 +31,15 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey84,
     fontSize: 12,
     lineHeight: 18,
+  },
+  OpacityMask: {
+    flex: 1,
+    backgroundColor: colors.text,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    opacity: 0.02,
   },
 })

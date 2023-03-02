@@ -10,7 +10,6 @@ import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-
 import Money from '../assets/money_1.svg'
 import WinnerPodium from '../assets/winner-podium_1.svg'
 import Versus from '../assets/versus_1.svg'
-import { colors } from '@theme'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -31,6 +30,11 @@ const tabs: any = [
     label: LEADERBOARD_TABS.myLeaderboards.label,
     image: () => <WinnerPodium />,
   },
+  {
+    name: LEADERBOARD_TABS.myWinnings.name,
+    label: LEADERBOARD_TABS.myWinnings.label,
+    image: () => <WinnerPodium />,
+  },
 ]
 
 export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsProps> = ({ route }) => {
@@ -47,11 +51,22 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
   }
 
   const onTabPress = (type) => {
-    if (type === 'myLeaderboard') {
-      navigation.navigate('MyLeaderboards', { listType: type })
-      return
+    switch (type) {
+      case LEADERBOARD_TABS.myLeaderboards.name:
+        navigation.navigate('MyLeaderboards', { listType: type })
+        break
+      case LEADERBOARD_TABS.tournaments.name:
+        navigation.navigate('Tournament', { listType: type })
+        break
+      case LEADERBOARD_TABS.cashGames.name:
+        navigation.navigate('CashLeaderboards', { listType: type })
+        break
+      case LEADERBOARD_TABS.myWinnings.name:
+        navigation.navigate('LeaderboardUserStats', { listType: type })
+        break
+      default:
+        break
     }
-    navigation.navigate('CashLeaderboards', { listType: type })
   }
 
   return (

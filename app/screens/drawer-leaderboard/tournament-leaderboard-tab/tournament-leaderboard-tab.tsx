@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, TinyCarousel } from '@components'
+import { LoadProgress, ScreenHeader, TinyCarousel } from '@components'
 import { useStores } from '@models'
 import { LeaderboardGameType } from '@constants'
 import { useTheme } from '@theme'
@@ -42,6 +42,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
 
   return (
     <View style={styles.Container}>
+      <ScreenHeader title='Tournaments'/>
       {banners && <TinyCarousel tournamentBanners={banners} from={'tournamentLeaderboard'} />}
       <View style={styles.FlatListContainer}>
         {isLoading ? (

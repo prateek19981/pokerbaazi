@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     padding: 30,
     paddingBottom: 20,
     alignItems: 'center',
-    backgroundColor: colors.palette.black18,
+    backgroundColor: colors.palette.greyB2F,
     borderRadius: 5,
   },
   titleContainer: {

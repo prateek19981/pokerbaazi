@@ -1,9 +1,7 @@
 import * as React from 'react'
 import { Text, View, Image } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
 import { styles } from './leader-dashboard-list.styles'
 
-import SmallCupIcon from '../../assets/money_1.svg'
 import { colors } from '@theme'
 import { CustomTouchableOpacity, Icon } from '@components'
 import GradientBorder from '../../../../components/gradient-border'
@@ -11,11 +9,17 @@ import GradientBorder from '../../../../components/gradient-border'
 type PropsItemsType = {
   name: string
   label: string
-  image: Function
+  image: () => void
 }
 interface ItemPropsType {
   tab: PropsItemsType
   onPress: (type: string) => void
+}
+
+const BackgroundMask = () => {
+  return (
+    <View style={styles.OpacityMask}></View>
+  )
 }
 
 export const LeaderboardDashboardListingItem = (props: ItemPropsType) => {
@@ -26,6 +30,7 @@ export const LeaderboardDashboardListingItem = (props: ItemPropsType) => {
   return (
     <GradientBorder style={styles.Container}>
       <CustomTouchableOpacity onPress={onPress} style={styles.innerContainer}>
+        {/* <BackgroundMask/> */}
         {image()}
         <View style={styles.titleContainer}>
           <Text style={styles.Title}>

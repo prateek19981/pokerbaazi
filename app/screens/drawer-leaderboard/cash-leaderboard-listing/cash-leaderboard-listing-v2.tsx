@@ -47,9 +47,9 @@ export const CashLeaderboardListing = observer((props: any) => {
       <ScreenHeader title={title} containerStyle={styles.HeaderContainer} />
 
       <CurrentPromotion styles={styles.Promotion} />
-      {/* <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
+      <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
-      </View> */}
+      </View>
       <View style={styles.FlatListContainer}>
         {isLoading ? (
           <LoadProgress />
