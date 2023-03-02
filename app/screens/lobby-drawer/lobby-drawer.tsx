@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal, IconFooter } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
@@ -162,6 +162,12 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}>
               <Icon name={'lobby-drawer-leaderboard'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && store.AppStaticConfigStore.npsConfig.npsEnabled && (
+            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('LobbyWinners')}>
+              <IconFooter icon={'footer-winners'} active={isDark} />
+              <CustomText style={styles.MenuItemText}>Winners</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (

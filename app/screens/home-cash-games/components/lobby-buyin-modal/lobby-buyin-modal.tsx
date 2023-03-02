@@ -15,7 +15,7 @@ import { makeStyles } from './lobby-buyin-modal.styles'
 
 const LobbyBuyInModalComponent = memo(
   forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset, listType } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -136,7 +136,7 @@ const LobbyBuyInModalComponent = memo(
       validateBuyInAmount(false)
       trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
         gameType: GameVariants[gameId],
-        listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+        listType,
         bigBlind,
         buyinAmount: buyInData.sliderContent,
         screenName: store.NavigationState.currentRouteName || "",
@@ -153,7 +153,7 @@ const LobbyBuyInModalComponent = memo(
           clicked_item_text: 'ADD CASH',
           clicked_item_section: 'BuyIn Popup',
           gameType: GameVariants[gameId],
-          listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+          listType,
           screenName: store.NavigationState.currentRouteName || "",
           bigBlind
         })
@@ -316,6 +316,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     gameId: 1,
     reservedSeatId: 2,
     lobbyId: 1,
+    listType: null
   })
 
   const [buyInData, setBuyInState] = useState({
@@ -464,8 +465,8 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       updatedData = await showRing(data)
     }
 
-    const { smallBlind, bigBlind, tableId, lobbyId } = data
-    setData({ ...data, smallBlind, bigBlind, tableId, lobbyId })
+    const { smallBlind, bigBlind, tableId, lobbyId, listType } = data
+    setData({ ...data, smallBlind, bigBlind, tableId, lobbyId, listType })
     hideModalLoader()
     updateModalUI(updatedData)
   }).current
@@ -512,6 +513,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       smallBlind={data.bigBlind}
       bigBlind={data.smallBlind}
       gameId={data.gameId || 1} // gameId not coming in response
+      listType={data.listType}
       onModalHide={hide}
       onPress={onBuyInPress}
       buyInData={buyInData}

@@ -18,6 +18,7 @@ import {
   BannerModal,
   BonusModal,
   CustomImage,
+  CustomImageBackground,
   CustomLottieView,
   CustomText,
   HeadToPracticeTableModal,
@@ -29,6 +30,7 @@ import {
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
+  NpsTabBarIcon
 } from '@components'
 
 import { Storybook } from '../../../storybook'
@@ -97,6 +99,8 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
             style={styles.rewardsTab} /></View>
         case 'footer-refer':
           return <View>{getRewardsIcon()}</View>
+        case 'footer-nps':
+          return <NpsTabBarIcon />
         default:
           return <IconFooter icon={icon} active={focused} />
       }
@@ -107,7 +111,10 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         ? 1
         : null
 
+    const tabBarStyle = label ? { position: 'absolute' } : { display: 'none' }
+
     return {
+      tabBarStyle,
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
       tabBarLabelPosition: 'below-icon',
@@ -127,16 +134,26 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
 
   return (
     <>
-      <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'} detachInactiveScreens={true}>
-        <LobbyTabs.Screen name='Home' component={Screens.LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-        {
-          store.AppStaticConfigStore.rewardsConfig.rewardsEnabled
-            ? <LobbyTabs.Screen name='Rewards' component={Screens.LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
-            : <LobbyTabs.Screen name='Referral' component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
-        }
-        <LobbyTabs.Screen name='Winners' component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
-        <LobbyTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
-        <LobbyTabs.Screen name='More' component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
+      <LobbyTabs.Navigator
+        {...props}
+        screenOptions={styles.tabBarOptions}
+        safeAreaInsets={styles.safeAreaInsets}
+        backBehavior={'history'}
+        detachInactiveScreens={true}
+      >
+        <LobbyTabs.Screen name="Home" component={Screens.LobbyHome} options={getTabOptions('footer-home', 'Home')} />
+        {store.AppStaticConfigStore.rewardsConfig.rewardsEnabled ? (
+          <LobbyTabs.Screen name="Rewards" component={Screens.LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
+        ) : (
+          <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
+        )}
+        {store.AppStaticConfigStore.npsConfig.npsEnabled ? (
+          <LobbyTabs.Screen name="Nps" component={Screens.NpsHomeScreen} options={getTabOptions('footer-nps', '')} />
+        ) : (
+          <LobbyTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
+        )}
+        <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
+        <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
       </LobbyTabs.Navigator>
       <Screens.LobbyDrawer />
     </>
@@ -412,6 +429,9 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='NpsSchedule' component={Screens.NpsSchedule} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsLeaderboard' component={Screens.NpsLeaderboard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsTermsAndConditions' component={Screens.NpsTermsAndConditions} options={styles.mainScreenConfig}/>
+        {store.AppStaticConfigStore.npsConfig?.npsEnabled && (
+          <LobbyStack.Screen name="LobbyWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />
+        )}
         {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
       </LobbyStack.Navigator>
       <ActiveTableBadge/>

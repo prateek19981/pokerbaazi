@@ -38,6 +38,7 @@ export const AppStateModel = types
     isDrawerOpen: false,
     isStartTutorialVisible: false,
     isTutorialClosed: false,
+    showNpsShortVideo: false,
     appLaunchChecksComplete: false,
   }))
   .extend(withRootStore)
@@ -238,6 +239,10 @@ export const AppStateModel = types
 
     setTutorialClosed: (status: boolean) => {
       self.isTutorialClosed = status
+    },
+
+    setShowNpsShortVideo: (status: boolean) => {
+      self.showNpsShortVideo = status
     },
 
     setAppLaunchChecksComplete: (value: boolean) => {

@@ -3,11 +3,11 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { ButtonType, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { COIN_TYPE, GameVariants } from '@constants'
+import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
@@ -81,6 +81,13 @@ const AOFModalBuyInComponent = memo(
     }
 
     const onPressBuyIn = () => {
+      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
+        gameType: GameVariants[gameId],
+        listType: GAME_LIST_TYPE.All_IN_OR_FOLD,
+        screenName: store.NavigationState.currentRouteName || "",
+        bigBlind,
+        buyinAmount: buyInData.minBuyIn
+      })
       onPress()
     }
 
@@ -88,6 +95,14 @@ const AOFModalBuyInComponent = memo(
       if (Device.isFree) {
         store.CashierStore.claimPracticeChips()
       } else {
+        trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+          clicked_item_text: 'Add Cash',
+          clicked_item_section: 'BuyIn Popup',
+          gameType: GameVariants[gameId],
+          listType: GAME_LIST_TYPE.All_IN_OR_FOLD,
+          screenName: store.NavigationState.currentRouteName || "",
+          bigBlind
+        })
         closeModal()
         navigation.navigate('CashierAddCash')
       }

@@ -115,6 +115,10 @@ export const TNC_LIST = [
         title: translate('nps.npsTnCSubStatement12_5'),
       },
       {
+        id: '12_6',
+        title: translate('nps.npsTnCSubStatement12_6'),
+      },
+      {
         id: '12_7',
         title: translate('nps.npsTnCSubStatement12_7'),
       },
@@ -153,7 +157,7 @@ export const TNC_LIST = [
   {
     id: '14',
     title: translate('nps.npsTnCStatement14'),
-    noBullets: true,
+    showBullets: true,
   },
   {
     id: '15',
@@ -166,6 +170,57 @@ export const TNC_LIST = [
   {
     id: '17',
     title: translate('nps.npsTnCStatement17'),
+  },
+  {
+    id: '18',
+    title: translate('nps.npsTnCStatement18'),
+    subTitle: [
+      {
+        id: '18_1',
+        title: translate('nps.npsTnCSubStatement18_1'),
+        hideBullets: true,
+      },
+      {
+        id: '18_2',
+        title: translate('nps.npsTnCSubStatement18_2'),
+        hideBullets: true,
+      },
+      {
+        id: '18_3',
+        title: translate('nps.npsTnCSubStatement18_3'),
+      },
+    ],
+  },
+  {
+    id: '19',
+    title: translate('nps.npsTnCStatement19'),
+    subTitle: [
+      {
+        id: '19_1',
+        title: translate('nps.npsTnCSubStatement19_1'),
+        hideBullets: true,
+      },
+      {
+        id: '19_2',
+        title: translate('nps.npsTnCSubStatement19_2'),
+      },
+      {
+        id: '19_3',
+        title: translate('nps.npsTnCSubStatement19_3'),
+      },
+      {
+        id: '19_4',
+        title: translate('nps.npsTnCSubStatement19_4'),
+      },
+      {
+        id: '19_5',
+        title: translate('nps.npsTnCSubStatement19_5'),
+      },
+      {
+        id: '19_6',
+        title: translate('nps.npsTnCSubStatement19_6'),
+      },
+    ],
   },
 ]
 
@@ -1791,7 +1846,7 @@ export const NPS_FREEROLLS_TAB = [
       {
         DATE: '28th Mar',
         NAME: '#2 NPS Freeroll 10L GTD Qualifier 3',
-        TIME: '3:00 PM',
+        TIME: '3:15 PM',
       },
       {
         DATE: '28th Mar',
@@ -1896,5 +1951,45 @@ export const NPS_LEADERBOARD_TAB_DATA = [
   {
     rank: '#15',
     prize: '1.1L',
+  },
+  {
+    rank: '#16',
+    prize: '90K',
+  },
+  {
+    rank: '#17',
+    prize: '90K',
+  },
+  {
+    rank: '#18',
+    prize: '90K',
+  },
+  {
+    rank: '#19',
+    prize: '90K',
+  },
+  {
+    rank: '#20',
+    prize: '90K',
+  },
+  {
+    rank: '#21',
+    prize: '80K',
+  },
+  {
+    rank: '#22',
+    prize: '80K',
+  },
+  {
+    rank: '#23',
+    prize: '80K',
+  },
+  {
+    rank: '#24',
+    prize: '80K',
+  },
+  {
+    rank: '#25',
+    prize: '80K',
   },
 ]

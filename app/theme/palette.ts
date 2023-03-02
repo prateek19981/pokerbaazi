@@ -662,6 +662,7 @@ export const palette = {
   brownFF: '#FF6A00',
   brown08: '#592F08',
   brown20: '#C88520',
+  brown0F: '#B56B0F',
 
   blueBA9: '#1D5BA9',
   blue25A: '#0A325A',

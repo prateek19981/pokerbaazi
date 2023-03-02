@@ -112,6 +112,7 @@ export * from './app-logo'
 export * from './floating-video'
 export * from './icon'
 export * from './custom-animated-tab'
+export * from './nps-tab-bar-icon'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

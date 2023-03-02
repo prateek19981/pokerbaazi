@@ -41,6 +41,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   const authDetails = store.AuthStore
   const navigation = useNavigation()
   const ref = useRef({ offset: 0 }).current
+  const { npsEnabled } = store.AppStaticConfigStore.npsConfig
 
   const fetch = async (screenId, offset = 0, limit = 10) => {
     await store.WinnersStore.fetchWinners(offset, limit)
@@ -202,10 +203,11 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
       <ScreenHeader
         title={Device.isFull ? 'Winners' : ''}
         titleColor={colors.headerTitleColor}
-        avatarImage={authDetails.avatarImage}
+        avatarImage={npsEnabled ? '' : authDetails.avatarImage}
         containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
         rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
         centerComponent={Device.isFull ? null : <></>}
+        onBackButtonPress={npsEnabled ? navigation.goBack : () => null}
       />
       <View style={styles.FF}>
         <CustomText style={styles.HeadingText}>

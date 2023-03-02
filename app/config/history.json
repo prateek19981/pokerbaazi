@@ -1,25 +1,20 @@
 [
   {
-    "time": "2023-02-23T11:20:57.243Z",
-    "version": "3.4.8+staging-prod.hard",
+    "time": "2023-03-01T13:47:56.575Z",
+    "version": "3.5.0+release.hard",
     "changes": [
-      "Performance improvements & bug fixes"
+      "We wanted to make March a colourful month for you.",
+      "National Poker Series ‘23 will be bringing in the Gold.",
+      "Add a tint of Glory with the new NPS music.",
+      "Enhanced performance will make the app brighter and cheerful.",
+      "Wishing you a joyful Holi!"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.4.8.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.5.0.apk"
   },
   {
     "time": "2023-02-20T14:44:32.395Z",
     "version": "3.4.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.4.0.apk"
-  },
-  {
-    "time": "2023-02-16T12:18:55.309Z",
-    "version": "3.3.0+release.hard",
     "changes": [
       "This isn’t an Upgrade, it’s an UpGreat.",
       "",

@@ -267,6 +267,20 @@ export const AppDebug = observer(() => {
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
       value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
+    {
+      key: 'enable-nps',
+      type: 'toggle',
+      title: 'Enable NPS',
+      onPress: store.AppStaticConfigStore.toggleNpsEnable,
+      value: store.AppStaticConfigStore.npsConfig?.npsEnabled
+    },
+    {
+      key: 'enable-nps-remote-video',
+      type: 'toggle',
+      title: 'Enable NPS Remote Video',
+      onPress: store.AppStaticConfigStore.toggleNpsVideoState,
+      value: store.AppStaticConfigStore.npsConfig?.enableUseNpsRemoteVideo
+    }
   ]
 
   const navigationItems = [
