@@ -144,7 +144,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
     showHandleLeaderboardData: async () => {
       try {
-        if (!table?.isTourney && !table?.isTableAllInFold) {
+        if (!table?.isTourney) {
           const { gameBigBlind } = table?.c?.gameState || {}
           const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, true)
           rankAndPaidPlacesRef.current?.showLeaderboardData(data)
