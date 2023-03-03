@@ -5,7 +5,7 @@ import { DURATION_TYPE } from '../../poker-table-view.config'
 import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { colors } from '@theme'
 import { styles } from './block-details.style'
-import { GameVariants } from '@constants'
+import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { useStores } from '@models'
 import { CustomFastImage, CustomImage, CustomLottieView } from '@components'
@@ -145,8 +145,9 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
     showHandleLeaderboardData: async () => {
       try {
         if (!table?.isTourney) {
-          const { gameBigBlind } = table?.c?.gameState || {}
-          const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, true)
+          const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
+          const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
+          const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true)
           rankAndPaidPlacesRef.current?.showLeaderboardData(data)
         }
       } catch (err) {
