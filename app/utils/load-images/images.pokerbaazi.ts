@@ -945,5 +945,17 @@ export const images = {
   'leaderboard_button': getSource(require('../../screens/drawer-leaderboard/assets/leaderboard-button.webp')),
   'image_leaderboard_medal_1': getSource(require('../../screens/drawer-leaderboard/assets/medal-1.webp')),
   'image_leaderboard_medal_2': getSource(require('../../screens/drawer-leaderboard/assets/medal-2.webp')),
-  'image_leaderboard_medal_3': getSource(require('../../screens/drawer-leaderboard/assets/medal-3.webp'))
+  'image_leaderboard_medal_3': getSource(require('../../screens/drawer-leaderboard/assets/medal-3.webp')),
+  'image_micro_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/micro-stake-background.webp')),
+  'image_low_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/low-stake-background.webp')),
+  'image_mid_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/mid-stake-background.webp')),
+  'image_high_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/high-stake-background.webp')),
+  'image_user_rank_winning_micro': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-micro.webp')),
+  'image_user_rank_winning_low': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-low.webp')),
+  'image_user_rank_winning_mid': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-mid.webp')),
+  'image_user_rank_winning_high': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-high.webp')),
+  'image_blue_oval_shape': getSource(require('../../screens/drawer-leaderboard/assets/blue-oval-shape.webp')),
+  'image_dark_yellow_oval_shape': getSource(require('../../screens/drawer-leaderboard/assets/dark-yellow-oval-shape.webp')),
+  'image_red_oval_shape': getSource(require('../../screens/drawer-leaderboard/assets/red-oval-shape.webp')),
+  'image_congratulations': getSource(require('../../screens/drawer-leaderboard/assets/congratulations.webp')),
 }

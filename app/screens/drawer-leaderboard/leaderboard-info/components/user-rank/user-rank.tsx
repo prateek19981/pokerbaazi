@@ -1,33 +1,28 @@
 import React from 'react'
-import { View } from 'react-native'
+import { ImageBackground, View } from 'react-native'
 
-import { CustomImage, CustomText } from '@components'
+import { CustomGradient, CustomImage, CustomText } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, images } from '@utils'
-import { colors } from '@theme'
 
 import { styles } from './user-rank.styles'
+import { LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
 
 interface UserRankProps {
   rank: number
   username: string
   prize: any
   points: number
-  isPodium: boolean
+  isPodium: boolean,
+  stakesGroup: string
 }
 
-export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, username, prize, points, isPodium }) => {
+export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, username, prize, points, isPodium, stakesGroup }) => {
+  const stopColor1 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup].userRankGradient[0]
+  const stopColor2 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup].userRankGradient[1]
   return (
     <>
-      <CustomSvg.Svg height={56} width={Device.screenWidth - 40}>
-        <CustomSvg.Defs>
-          <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-            <CustomSvg.Stop offset="0" stopColor={colors.palette.purpleBA} stopOpacity="1" />
-            <CustomSvg.Stop offset="1" stopColor={colors.palette.purple99} stopOpacity="1" />
-          </CustomSvg.LinearGradient>
-        </CustomSvg.Defs>
-        <CustomSvg.Rect rx={8} ry={8} x="0" y="0" width="100%" height="56" fill="url(#grad)" />
-      </CustomSvg.Svg>
-      <View style={styles.LinearGradientContainer}>
+      <CustomGradient start={{ x: 0.5, y: 0 }} end={{ x: 1, y: 1 }} style={styles.LinearGradientContainer} colors={[stopColor1, stopColor2]}>
+      {/* <View style={styles.LinearGradientContainer}> */}
         <View style={styles.LinearGradientContentContainer}>
           <View style={styles.FistItemRowContent}>
             <CustomText style={styles.LinearGradientText}>{rank ?? 'N/R'}</CustomText>
@@ -40,8 +35,8 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
           <View style={styles.ThirdItemRowContent}>
             <CustomText style={styles.LinearGradientText}>{convertNumberToCommasKLC(points, true, false) ?? '-'}</CustomText>
           </View>
-          <View style={styles.FourthItemRowContent}>
-            <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
+          <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].rankBackground]} resizeMode="contain" style={styles.FourthItemRowContent}>
+          <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
             {prize === '' ? (
               <CustomText style={styles.LinearGradientText}>{'\u20B9'} 0</CustomText>
             ) : (
@@ -50,9 +45,10 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
                 {isPodium ? prize : convertNumberToCommasKLC(prize.split(' ')[0], true, false)}
               </CustomText>
             )}
-          </View>
+          </ImageBackground>
         </View>
-      </View>
+      {/* </View> */}
+      </CustomGradient>
     </>
   )
 }

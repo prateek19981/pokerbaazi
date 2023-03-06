@@ -19,6 +19,7 @@ import {
   getFormattedDate,
   images,
   TIME_HANDS,
+  transformDateTime,
 } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import LinearGradient from 'react-native-linear-gradient'
@@ -67,6 +68,8 @@ export const getLeaderboardDetails = (item, isDark) => {
     .filter((i) => i.diff > 0)
     .reduce((prev, curr) => (prev?.diff < curr?.diff ? prev : curr), null)
 
+  const _startTime = transformDateTime(item.startTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.hA)
+  const _endTime = transformDateTime(item.endTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.hA)
   if (item.isActive || isIntervalActive) {
     const endDate = Date.now() + (item.startTime > item.endTime ? 86400000 : 0)
     const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${item.endTime}`)
@@ -76,6 +79,7 @@ export const getLeaderboardDetails = (item, isDark) => {
       isIntervalActive,
       isAfterStartTime,
       countDownTime,
+      interval: _startTime + '-' + _endTime
     }
   } else if (isAfterEndTime) {
     return {
@@ -83,6 +87,7 @@ export const getLeaderboardDetails = (item, isDark) => {
       text: BUTTON_TEXT.FINISHED,
       finished: true,
       isAfterStartTime,
+      interval: _startTime + '-' + _endTime
     }
   } else {
     let time
@@ -121,6 +126,7 @@ export const getLeaderboardDetails = (item, isDark) => {
       text: alreadyStarted ? time : `Starts in ${time}`,
       arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       isAfterStartTime,
+      interval: _startTime + '-' + _endTime
     }
   }
 }
@@ -140,6 +146,7 @@ export const MyLeaderboardListItem = React.memo(
       finished = false,
       isAfterStartTime,
       countDownTime,
+      interval
     } = getLeaderboardDetails(item, isDark)
 
     const gameTypeStrip = {
@@ -183,7 +190,8 @@ export const MyLeaderboardListItem = React.memo(
         width: position.value === 150 ? '0%' : '50%',
         backgroundColor: 'green',
         borderRadius: 10,
-        opacity: position.value < 100 ? 1 : 0
+        opacity: position.value < 100 ? 1 : 0,
+        // overflow: 'hidden',
       }
     })
 
@@ -213,7 +221,7 @@ export const MyLeaderboardListItem = React.memo(
           <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
             <View style={styles.durationInfo}>
               <SunIcon />
-              <CustomText style={styles.durationText}>{'11AM-1PM'}</CustomText>
+              <CustomText style={styles.durationText}>{interval}</CustomText>
             </View>
             <CustomText style={styles.StatDescriptionText}>{stats[2].title}</CustomText>
             <View style={styles.StatDataWrapper}>

@@ -10,6 +10,8 @@ import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-
 import Money from '../assets/money_1.svg'
 import WinnerPodium from '../assets/winner-podium_1.svg'
 import Versus from '../assets/versus_1.svg'
+import Winnings from '../assets/winning-coins.svg'
+import { LeaderboardCongratulations } from '../components/leaderboard-congratulations/leaderboard-congratulations'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -33,7 +35,7 @@ const tabs: any = [
   {
     name: LEADERBOARD_TABS.myWinnings.name,
     label: LEADERBOARD_TABS.myWinnings.label,
-    image: () => <WinnerPodium />,
+    image: () => <Winnings height={80}/>,
   },
 ]
 
@@ -68,7 +70,7 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
         break
     }
   }
-
+  // return <LeaderboardCongratulations/>
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Leader Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />

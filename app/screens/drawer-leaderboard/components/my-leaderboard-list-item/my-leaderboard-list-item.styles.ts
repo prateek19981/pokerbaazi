@@ -5,6 +5,14 @@ import { STAKES_COLOR_CONFIG } from '@constants'
 
 export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
   StyleSheet.create({
+    GradientContainer: {
+      marginHorizontal: 16,
+      marginVertical: 15,
+      borderRadius: 10,
+      // shadowColor: colors.white,
+      shadowRadius: 2,
+      backgroundColor: colors.palette.transparent,
+    } as ViewStyle,
     CardContainer: {
       flexDirection: 'row',
       marginHorizontal: 16,
@@ -213,12 +221,10 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
     } as ViewStyle,
     rankContainer: {
       flex: 1.5,
-      //   flexDirection: 'row',
       paddingTop: 20,
       justifyContent: 'space-evenly',
       alignItems: 'center',
       paddingLeft: '25%',
-      // backgroundColor: isDark ? colors.palette.black18 : colors.palette.grayF7,
       borderTopRightRadius: 10,
     } as ViewStyle,
 
@@ -247,7 +253,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       borderRadius: 8,
       paddingHorizontal: 10,
       marginBottom: 5,
-      height: 18
+      height: 18,
     } as ViewStyle,
     durationText: {
       fontFamily: fonts.regular,

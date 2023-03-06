@@ -4,21 +4,21 @@ import { StyleSheet } from 'react-native'
 export const styles = StyleSheet.create({
   Container: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.black,
+    backgroundColor: colors.palette.transparent,
     height: 64,
+    alignItems: 'center',
+    overflow: 'hidden',
   },
   DateContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    bottom: 0,
+    flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
   timeContainer: {
     flex: 1,
-    backgroundColor: colors.palette.black,
     justifyContent: 'center',
+    paddingHorizontal: 20,
+    height: '100%',
   },
   title: {
     fontSize: 10,
@@ -30,4 +30,19 @@ export const styles = StyleSheet.create({
     color: colors.text,
     fontFamily: fonts.semibold,
   },
+  DividerContainer: {
+    flex: 0.06,
+    justifyContent: 'center',
+  },
+  DividerTriangle: {
+    height: 64,
+    width: 20,
+    backgroundColor: colors.transparent,
+    position: 'absolute',
+    transform: [{ translateX: -10 }],
+    borderTopWidth: 32,
+    borderBottomWidth: 32,
+    borderLeftWidth: 20,
+    borderLeftColor: colors.transparent,
+  }
 })

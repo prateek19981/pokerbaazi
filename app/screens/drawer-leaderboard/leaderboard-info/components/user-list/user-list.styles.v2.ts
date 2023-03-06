@@ -1,7 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 
-export const makeStyles = (colors: any, isDark: boolean) =>
+export const makeStyles = (colors: any, isDark: boolean, stake) =>
   StyleSheet.create({
     FlatListContentContainer: {
       marginBottom: 10,
@@ -25,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: '50%',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.palette.purple969,
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.userListRankContainer,
       borderTopRightRadius: 15,
       borderBottomRightRadius: 15,
     } as ViewStyle,
@@ -88,7 +89,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 6,
       paddingRight: 10,
       margin: 0.2,
-      backgroundColor: colors.palette.purple653,
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.userContainer || colors.transparent,
       justifyContent: 'center',
       alignItems: 'center',
     } as ViewStyle,

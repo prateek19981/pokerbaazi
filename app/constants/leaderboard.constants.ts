@@ -9,7 +9,7 @@ export const STAKE_TYPES = {
   MICRO: 'micro',
   LOW: 'low',
   MID: 'mid',
-  HIGH: 'high',
+  HIGH: 'high'
 }
 
 // export const STAKE_TYPES_CONFIG = [
@@ -47,6 +47,13 @@ export const STAKE_TYPES = {
 //   },
 // ]
 
+export const STAKES_IMAGE_BACKGROUND = {
+  micro: { winnerBackground: 'image_micro_stake_background', rankBackground: 'image_user_rank_winning_micro' },
+  low: { winnerBackground: 'image_low_stake_background', rankBackground: 'image_user_rank_winning_low' },
+  mid: { winnerBackground: 'image_mid_stake_background', rankBackground: 'image_user_rank_winning_mid' },
+  high: { winnerBackground: 'image_high_stake_background', rankBackground: 'image_user_rank_winning_high' }
+}
+
 export const STAKES_COLOR_CONFIG = {
   micro: { gradient: ['#000000', '#CE3E10'], backgroundColor: '#680E0E' },
   low: { gradient: ['#2A80DF', '#073DA1'], backgroundColor: '#0D346C' },
@@ -55,8 +62,8 @@ export const STAKES_COLOR_CONFIG = {
 }
 
 export const LEADERBOARD_INFO_COLOR_CONFIG = {
-  micro: { gradient: ['#000000', '#CE3E10'], containerBack: colors.palette.purple26B, infoBack: '#680E0E', headerBack: colors.palette.purple832 },
-  low: { gradient: ['#2A80DF', '#073DA1'], containerBack: colors.palette.purple26B, infoBack: '#0D346C', headerBack: colors.palette.purple832 },
-  mid: { gradient: ['#621EAA', '#8026E0', '#311381'], containerBack: colors.palette.purple832, infoBack: colors.palette.purple26B, headerBack: colors.palette.purple832 },
-  high: { gradient: ['#B56700', '#FFD97A'], containerBack: colors.palette.purple26B, infoBack: '#3C2302', headerBack: colors.palette.purple832 },
+  micro: { gradient: ['#000000', '#CE3E10'], containerBack: colors.palette.brownA00, infoBack: '#680E0E', timeContainer: colors.palette.red306, userContainer: colors.palette.red200, userListRankContainer: colors.palette.redD08, userRankGradient: [colors.palette.red615, `${colors.palette.grey050}`] },
+  low: { gradient: ['#2A80DF', '#073DA1'], containerBack: colors.palette.purple26B, infoBack: '#0D346C', timeContainer: colors.palette.purpleC26, userContainer: colors.palette.blue753, userListRankContainer: colors.palette.blue369, userRankGradient: [colors.palette.blue3CE, `${colors.palette.grey050}`] },
+  mid: { gradient: ['#621EAA', '#8026E0', '#311381'], containerBack: colors.palette.purple92F, infoBack: colors.palette.purple26B, timeContainer: colors.palette.purpleC26, userContainer: colors.palette.purple653, userListRankContainer: colors.palette.purple969, userRankGradient: [colors.palette.purpleBA, `${colors.palette.grey050}`] },
+  high: { gradient: ['#B56700', '#FFD97A'], containerBack: colors.palette.brownA00, infoBack: '#3C2302', timeContainer: colors.palette.yellow302, userContainer: colors.palette.yellow500, userListRankContainer: colors.palette.yellowF08, userRankGradient: [colors.palette.yellow700, `${colors.palette.grey050}`] },
 }

@@ -1,4 +1,7 @@
+import { StyleProp } from "react-native"
+
 export interface ListItemProps {
+  styles: StyleProp<any>
   index: number
   username: string
   rank: number
@@ -8,6 +11,7 @@ export interface ListItemProps {
   isCurrentUser: boolean
   showEmptyComponentInList: boolean
   onPress: FunctionType
+  stakesGroup: string
 }
 
 export interface UserListProps {
@@ -21,4 +25,5 @@ export interface UserListProps {
   leaderboardTypeDetails: any
   selectedCashPromotion: any
   onScrollToIndexFailed: (info: any) => void
+  stakesGroup: string
 }

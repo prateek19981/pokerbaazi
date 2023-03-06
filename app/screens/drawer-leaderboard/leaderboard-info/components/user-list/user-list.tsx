@@ -16,6 +16,7 @@ import { UserRank } from '../user-rank/user-rank'
 import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles.v2'
 import { WinnersDefault } from './winners-default'
+import { FlashList, FlashListProps } from '@shopify/flash-list'
 
 const badgesIndexImages = {
   3: images.image_leaderboard_badge_one,
@@ -26,9 +27,9 @@ const badgesIndexImages = {
 const badgesIndex = [3, 4, 5]
 
 const ListItem = memo((props: ListItemProps) => {
-  const { username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress } = props
+  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup } = props
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  // const styles = makeStyles(colors, isDark, stakesGroup)
 
   const UserView = () => (
     <>
@@ -97,7 +98,7 @@ const ListItem = memo((props: ListItemProps) => {
   return showEmptyComponentInList ? <PrizeView /> : <UserView />
 })
 
-const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) => {
+const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListProps>) => {
   const {
     gameType,
     selectedCashPromotion,
@@ -109,11 +110,12 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
     floatView,
     setFloatView,
     onScrollToIndexFailed,
+    stakesGroup
   } = props
 
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const styles = makeStyles(colors, isDark, stakesGroup)
 
   const store = useStores()
   const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
@@ -470,6 +472,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           onUserPress={onUserPress}
           showEmptyComponentInList={showEmptyComponentInList}
           topUsers={topUsers}
+          stakesGroup={stakesGroup}
         />
       )
     } else if (item.section === 'rank' && isPodium) {
@@ -485,6 +488,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
     } else {
       return (
         <ListItem
+          styles={styles}
           username={item.username}
           points={item.points}
           prize={item.prize}
@@ -494,6 +498,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           isPodium={isPodium}
           isCurrentUser={item.username === currentUser.username}
           onPress={() => onUserPress(item)}
+          stakesGroup={stakesGroup}
         />
       )
     }
@@ -504,7 +509,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
       {data.length === 2 && !!promotionType && <LicComponent />}
       {data.length === 2 && gameType === 'cash' && <ListEmptyComponent />}
       {((gameType === 'cash' && data.length > 2) || gameType === 'tournament') && (
-        <FlatList
+        <FlashList
           onViewableItemsChanged={onViewableItemsChanged}
           ref={ref}
           data={data}
@@ -513,7 +518,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           contentContainerStyle={styles.FlatListContentContainer}
           stickyHeaderIndices={showEmptyComponentInList || !!promotionType ? [2] : [1]}
           initialScrollIndex={0}
-          onScrollToIndexFailed={onScrollToIndexFailed}
+          estimatedItemSize={56}
+          // onScrollToIndexFailed={onScrollToIndexFailed}
         />
       )}
     </>

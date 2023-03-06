@@ -10,7 +10,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.containerBack,
     },
     HeaderContainer: {
-      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.headerBack,
+      backgroundColor: colors.palette.transparent,
     } as ViewStyle,
     LeaderboardInfoSection: {
       alignContent: 'center',
@@ -87,7 +87,9 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     floatView: {
       height: 56,
       borderRadius: 6,
-      alignSelf: 'center',
+      justifyContent: 'center',
+      alignItems: 'center',
+      alignContent: 'center'
     } as ViewStyle,
 
     ModalIcon: {

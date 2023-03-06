@@ -41,17 +41,7 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   useEffect(() => {
     InteractionManager.runAfterInteractions(() => {
       right.value = withRepeat(
-        withDelay(
-          2000,
-          withRepeat(
-            withSequence(
-              // split duration of 500ms to 250ms
-              withTiming(-90, { duration: 500 }),
-              withDelay(1000, withTiming(0, { duration: 500 })),
-            ),
-            1,
-          ),
-        ),
+        withDelay(2000, withRepeat(withSequence(withTiming(-90, { duration: 500 }), withDelay(1000, withTiming(0, { duration: 500 }))), 1)),
         -1,
       )
     })

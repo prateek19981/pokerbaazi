@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { FlatList, View } from 'react-native'
+import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -13,10 +13,10 @@ import {
   ScreenHeader,
   SwipeModal,
 } from '@components'
-import { DATE_FORMAT, Device, formatDate } from '@utils'
+import { DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
+import { DIALOG_STATE, STAKES_IMAGE_BACKGROUND } from '@constants'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
@@ -370,22 +370,24 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   return (
     <View style={styles.Container}>
+      <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]}>
       <ScreenHeader
         title={title || `${leaderboardTypeDetails?.name}`}
         rightComponent={getRightComponent()}
         onBackButtonPress={goBackRoute && onBackButtonPress}
         containerStyle={styles.HeaderContainer}
       />
+      {(isAfterStartTime && !!filterHeaderText) ? <View style={styles.DateContainer}>
+              <DateContainer stakesGroup={stakesGroup} date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} />
+            </View> : null
+            }
+      </ImageBackground>
 
       {leaderboardTypeDetails && isLoading ? (
         <LoadProgress />
       ) : (
         <>
-            <View style={styles.ListHeaderContainer}>
-            {(isAfterStartTime && !!filterHeaderText) ? <View style={styles.DateContainer}>
-              <DateContainer date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} />
-            </View> : null
-            }
+          <View style={styles.ListHeaderContainer}>
             <UserList
               floatView={floatView}
               setFloatView={setFloatView}
@@ -397,6 +399,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               startingIn={startingIn}
               leaderboardTypeDetails={leaderboardTypeDetails}
               selectedCashPromotion={selectedCashPromotion}
+              stakesGroup={stakesGroup}
             />
             {floatView && currentUser.username && leaderboardUserList?.length > 0 ? (
               <CustomTouchableOpacity
@@ -416,6 +419,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   username={currentUser.username}
                   points={currentUser.points}
                   prize={currentUser.prize}
+                  stakesGroup={stakesGroup}
                 />
               </CustomTouchableOpacity>
             ) : null}
@@ -528,7 +532,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           </SwipeModal>
         </>
       )}
-      <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} />
+      {!isLoading && <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} />}
     </View>
   )
 })

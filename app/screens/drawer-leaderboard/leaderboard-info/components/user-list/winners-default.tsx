@@ -3,6 +3,7 @@ import { convertNumberToCommasKLC, getCountDownTime, getFormattedDate } from '@b
 import { CustomImage, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
 import { ImageBackground, Text, View } from 'react-native'
 import backDrop from '../../../assets/leaderboard-info-prize-bg.png'
+import StakeBackground from '../../../assets/winner-info-micro-back.svg'
 import WinnerGlow from '../../../assets/leaderboard-winner-glow.svg'
 import Podium from '../../../assets/leaderboard-podium.svg'
 
@@ -12,18 +13,21 @@ import { fonts } from '@theme'
 import { images, DATE_FORMAT } from '@utils'
 
 import { styles } from './winner-default.styles'
+import { STAKES_IMAGE_BACKGROUND } from '@constants'
 
 const getCountDown = (startTime, endTime) => {
   const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
   const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
   return countDownTime
 }
+
 interface WinnersDefaultProps {
   topUsers: any
   isPodium: boolean
   showEmptyComponentInList: boolean
   leaderboardTypeDetails: any
   onUserPress: (data: any) => void
+  stakesGroup: string
 }
 
 const AvatarInfo = ({ avatar, points, winning, size, marginTop }) => {
@@ -43,7 +47,7 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop }) => {
 }
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
-  const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress } = props
+  const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress, stakesGroup } = props
 
   const { intervals } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
@@ -51,7 +55,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
   const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
 
   return (
-    <ImageBackground source={backDrop} style={styles.Container}>
+    <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
       <WinnerGlow />
       <View style={styles.Podium}>
         <Podium />
