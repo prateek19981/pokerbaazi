@@ -1,8 +1,6 @@
 import React, { useMemo, useRef } from 'react'
 import { Keyboard } from 'react-native'
 
-import { config } from '@config'
-
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
@@ -36,7 +34,8 @@ import {
   PokerTutorialSecondHandModal
 } from '../../poker-modals'
 import { LobbyBuyinModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
-import { Device } from '@baazi-games/rn-utils-device'
+import { Device } from '@utils'
+import { useStores } from '@models'
 interface Blocks {
   show: (...args) => void
   hide: (...args) => void
@@ -44,6 +43,9 @@ interface Blocks {
 }
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
+  const store = useStores()
+  const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
+
   const modals = {
     playerAction: useRef<Blocks>(null),
     raiseAction: useRef<Blocks>(null),
@@ -101,39 +103,39 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
 
   const cachedModals = useMemo(() => (
     <>
-      {config.ENABLED_MODALS.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
-      {config.ENABLED_MODALS.userActionRaise && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
-      {config.ENABLED_MODALS.userActionAdvance && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
-      {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} />}
-      {config.ENABLED_MODALS.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} />}
-      {config.ENABLED_MODALS.findingOpponents && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
-      {config.ENABLED_MODALS.zoomModalBuyIn && table.isZoom && <LobbyBuyinModal ref={modals.zoomBuyIn}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserActionMain) && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserActionRaise) && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserActionAdvance) && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalReJoinTable) && <PokerModalRejoin ref={modals.reJoin} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalZoomBuyIn) && table.isZoom && <LobbyBuyinModal ref={modals.zoomBuyIn}/>}
 
-      {config.ENABLED_MODALS.userPostBlinds && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
-      {config.ENABLED_MODALS.joinWaitingList && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
-      {config.ENABLED_MODALS.pokerModalBuyIn && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserPostBlinds) && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalJoinWaitingList) && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalBuyIn) && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
 
-      {config.ENABLED_MODALS.dealAction && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
-      {config.ENABLED_MODALS.dealAction && table.isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
-      {config.ENABLED_MODALS.pokerModalDeal && table.isTourney && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
-      {config.ENABLED_MODALS.tourneyBreak && table.isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
-      {config.ENABLED_MODALS.addOnModal && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
-      {config.ENABLED_MODALS.winnerModal && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
-      {config.ENABLED_MODALS.reBuyModal && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
-      {config.ENABLED_MODALS.tourneyAddOnAction && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
-      {config.ENABLED_MODALS.tourneyMessageModal && (table.isTourney || table.newGameEngine) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
-      {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalDeal) && table.isTourney && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalWinnerModal) && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyAddOnAction) && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && (table.isTourney || table.newGameEngine) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalMeter) && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
 
-      {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalHandId) && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
 
       {/* Tutorial specific modals */}
-      {config.ENABLED_MODALS.userTutorialAction && table?.isTutorial && <PokerModalPlayerActionTutorial ref={modals.playerTutorialAction} table={table} onRaisePress={showRaiseActions} />}
-      {config.ENABLED_MODALS.narratorText && table?.isTutorial && <PokerModalNarratorText ref={modals.narratorText}/>}
-      {config.ENABLED_MODALS.reviewHandRanking && table?.isTutorial && <PokerModalReviewHandRanking ref={modals.reviewHandRanking}/>}
-      {config.ENABLED_MODALS.closeTutorial && table?.isTutorial && <PokerModalCloseTutorial ref={modals.closeTutorial} table={table}/>}
-      {config.ENABLED_MODALS.tooltip && table?.isTutorial && <PokerToolTipModal ref={modals.tooltip}/>}
-      {config.ENABLED_MODALS.tableTutorialAnimations && table?.isTutorial && <PokerTableTutorialAnimations ref={modals.tableTutorialAnimations} />}
-      {config.ENABLED_MODALS.tutorialSecondHand && table?.isTutorial && <PokerTutorialSecondHandModal ref={modals.tutorialSecondHand} table={table} modals={modals}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserTutorialAction) && table?.isTutorial && <PokerModalPlayerActionTutorial ref={modals.playerTutorialAction} table={table} onRaisePress={showRaiseActions} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalNarratorText) && table?.isTutorial && <PokerModalNarratorText ref={modals.narratorText}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalReviewHandRanking) && table?.isTutorial && <PokerModalReviewHandRanking ref={modals.reviewHandRanking}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalCloseTutorial) && table?.isTutorial && <PokerModalCloseTutorial ref={modals.closeTutorial} table={table}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalTooltip) && table?.isTutorial && <PokerToolTipModal ref={modals.tooltip}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalTableTutorialAnimations) && table?.isTutorial && <PokerTableTutorialAnimations ref={modals.tableTutorialAnimations} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTutorialSecondHand) && table?.isTutorial && <PokerTutorialSecondHandModal ref={modals.tutorialSecondHand} table={table} modals={modals}/>}
 
     </>
   ), [])

@@ -52,6 +52,8 @@ import { snowfallConfig } from './snowfall-config'
 import { sessionConfig } from './session-config'
 import { achievementsConfig } from './achievements-config'
 import { npsConfig } from './nps-config'
+import { gameTableComponentsConfig } from './game-table-components-config'
+
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
@@ -107,7 +109,8 @@ export const AppStaticConfigData = {
   sessionConfig,
   homeFaqConfig,
   achievementsConfig,
-  npsConfig
+  npsConfig,
+  gameTableComponentsConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -366,21 +369,8 @@ export const AppStaticConfigModel = types
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
     npsConfig: types.frozen<any>(AppStaticConfigData.npsConfig),
 
-    blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
-    blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),
-    blockDetailsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.details),
-    blockRitEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.rit),
-    blockBankChipsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.moveChips),
-    blockOpenCardsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.openCards),
-    blockDealersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.dealer),
-    blockDealCardsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.dealCards),
-    blockUserChipsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.moveChips),
-    blockPlayersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.player),
-    blockTimingsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timing),
-    blockWinnersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.winner),
-    blockChatsBubbleEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.chatBubble),
-    blockEmojisEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.emoji),
-    blockStatusesEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.statuses),
+    gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
+
   })
   .volatile(() => ({
     isDefaultConfigFetched: false
@@ -471,66 +461,6 @@ export const AppStaticConfigModel = types
       self.drawerStatus = status
     },
 
-    toggleBlockTimeExtraEnabled: () => {
-      self.blockTimeExtraEnabled = !self.blockTimeExtraEnabled
-    },
-
-    toggleBlockHandStrengthEnabled: () => {
-      self.blockHandStrengthEnabled = !self.blockHandStrengthEnabled
-    },
-
-    toggleBlockDetailsEnabled: () => {
-      self.blockDetailsEnabled = !self.blockDetailsEnabled
-    },
-
-    toggleBlockRitEnabled: () => {
-      self.blockRitEnabled = !self.blockRitEnabled
-    },
-
-    toggleBlockBankChipsEnabled: () => {
-      self.blockBankChipsEnabled = !self.blockBankChipsEnabled
-    },
-
-    toggleBlockOpenCardsEnabled: () => {
-      self.blockOpenCardsEnabled = !self.blockOpenCardsEnabled
-    },
-
-    toggleBlockDealersEnabled: () => {
-      self.blockDealersEnabled = !self.blockDealersEnabled
-    },
-
-    toggleBlockDealCardsEnabled: () => {
-      self.blockDealCardsEnabled = !self.blockDealCardsEnabled
-    },
-
-    toggleBlockUserChipsEnabled: () => {
-      self.blockUserChipsEnabled = !self.blockUserChipsEnabled
-    },
-
-    toggleBlockPlayersEnabled: () => {
-      self.blockPlayersEnabled = !self.blockPlayersEnabled
-    },
-
-    toggleBlockTimingsEnabled: () => {
-      self.blockTimingsEnabled = !self.blockTimingsEnabled
-    },
-
-    toggleBlockWinnersEnabled: () => {
-      self.blockWinnersEnabled = !self.blockWinnersEnabled
-    },
-
-    toggleBlockChatsBubbleEnabled: () => {
-      self.blockChatsBubbleEnabled = !self.blockChatsBubbleEnabled
-    },
-
-    toggleBlockEmojisEnabled: () => {
-      self.blockEmojisEnabled = !self.blockEmojisEnabled
-    },
-
-    toggleBlockStatusesEnabled: () => {
-      self.blockStatusesEnabled = !self.blockStatusesEnabled
-    },
-
     toggleEnableTutorial: () => {
       self.tutorialEnableConfig = { enableTutorial: !self.tutorialEnableConfig.enableTutorial }
     },
@@ -541,6 +471,10 @@ export const AppStaticConfigModel = types
 
     toggleNpsVideoState: () => {
       self.npsConfig = { ...self.npsConfig, enableUseNpsRemoteVideo: !self.npsConfig.enableUseNpsRemoteVideo }
+    },
+
+    toggleGameTableComponents: (componentName) => {
+      self.gameTableComponentsConfig = { ...self.gameTableComponentsConfig, [componentName]: !self.gameTableComponentsConfig[componentName] }
     },
 
   }))
