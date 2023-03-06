@@ -743,6 +743,7 @@ const AppLaunchStackNavigator = observer((props) => {
     <AppLaunchStack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false, fullScreenGestureEnabled: false }} {...props}>
       <AppLaunchStack.Screen name='AppLaunchMain' component={Screens.AppLaunchMain} options={styles.mainScreenConfig}/>
       <AppLaunchStack.Screen name='AppLaunchMaintenance' component={Screens.AppLaunchMaintenance} options={styles.mainScreenConfig}/>
+      <AppLaunchStack.Screen name='AppLaunchNetworkError' component={Screens.AppLaunchNetworkError} options={styles.mainScreenConfig}/>
     </AppLaunchStack.Navigator>
   )
 })

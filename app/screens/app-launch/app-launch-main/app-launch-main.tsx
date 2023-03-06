@@ -1,35 +1,34 @@
-import React, { FunctionComponent, useMemo, useRef, useState } from 'react'
-import { StatusBar, TextInput, View } from 'react-native'
+import React, { FunctionComponent, useRef, useState } from 'react'
+import { StatusBar, View } from 'react-native'
 
-import { AppLogo, AppUpdater, CustomLottieView, CustomPressable, CustomText, initIcons, ProgressBar } from '@components'
+import { AppLogo, AppUpdater, CustomLottieView, CustomText, initIcons, ProgressBar } from '@components'
 import { initTheme, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 import {
   AndroidUtils,
+  animateTiming,
   appTrackingTransparency,
   Biometrics,
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS,
-  CodePush,
+  delay,
   Device,
   getCommonParams,
   getPackVersion,
   initSounds,
   pushNotificationPermission,
   Storage,
-  animateTiming
 } from '@utils'
 import { Audio } from 'expo-av'
 import RNBootSplash from 'react-native-bootsplash'
-import Animated, { interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
 import Loading from '../../poker-tables/poker-modals/poker-modal-player-details/assets/emoji-lotties/emoji-lottie-13.json'
 
 const APP_VERSION_KEY = 'APP_VERSION'
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const APP_LAUNCH_PROGRESS = {
   NATIVE_SPLASH: { START: 10, END: 20, TEXT: 'Initializing' },
@@ -55,12 +54,10 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const queueRef = useRef<((value: unknown) => void)[]>([])
   const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
-  const progressTextValue = useSharedValue(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT, true)
-  const failedValue = useSharedValue(0, true)
   const animatedLogoValue = useSharedValue(0, true)
 
   const [progress, setProgress] = useState(0)
-  const [isFailed, setIsFailed] = useState(false)
+  const [loadingText, setLoadingText] = useState(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
   const [showUpdateModal, setShowUpdateModal] = useState(false)
 
   const animatedLogoStyle = useAnimatedStyle(() => {
@@ -81,26 +78,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
         { scale }
       ]
     }
-  }, [])
-
-  const failedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: failedValue.value,
-      transform: [{ scale: failedValue.value }]
-    }
-  }, [])
-
-  const successStyle = useAnimatedStyle(() => {
-    return {
-      opacity: 1 - failedValue.value,
-      transform: [{ scale: 1 - failedValue.value }]
-    }
-  }, [])
-
-  const progressTextProps = useAnimatedProps(() => {
-    return {
-      text: `${progressTextValue.value}`
-    } as any
   }, [])
 
   const animateLogo = async () => {
@@ -126,17 +103,18 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
-  const networkError = useRef((from = '') => {
+  const networkError = useRef(async (from = '') => {
     console.log('Network Error from: ', from, Date.now())
-    setIsFailed(true)
-    animateTiming(failedValue, 1, { duration: 500 })
+    await isWait()
+    await delay(250)
+    navigation.navigate('AppLaunchNetworkError')
   }).current
 
   const appCheckSession = async () => {
 
     const time = Date.now()
     console.log('Check Session START', time)
-    progressTextValue.value = APP_LAUNCH_PROGRESS.SESSION.TEXT
+    setLoadingText(APP_LAUNCH_PROGRESS.SESSION.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.SESSION.START)
 
     let checkSessionComplete = true
@@ -160,7 +138,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     if (!isBiometricsEnabled) {
       allowAutoLogin = true
     } else if (isBiometricsEnabledForUser) {
-      progressTextValue.value = APP_LAUNCH_PROGRESS.BIOMETRICS.TEXT
+      setLoadingText(APP_LAUNCH_PROGRESS.BIOMETRICS.TEXT)
       try {
         const biometricsResponse: BIOMETRICS_RESPONSE = await Biometrics.checkBiometrics()
         allowAutoLogin = biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS
@@ -173,7 +151,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
 
     if (allowAutoLogin) {
-      progressTextValue.value = APP_LAUNCH_PROGRESS.SESSION.TEXT
+      setLoadingText(APP_LAUNCH_PROGRESS.SESSION.TEXT)
       const checkSession = await store.AuthStore.check(true)
       if (checkSession?.networkError) {
         networkError('Check Session')
@@ -195,11 +173,10 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.SESSION.END)
     console.log(`Check Session END, ${Date.now() - time}ms`)
     await isWait()
+    await delay(250)
     if (checkSessionComplete) {
-      setTimeout(() => {
-        progressTextValue.value = ''
-        store.AppStateStore.setAppLaunchChecksComplete(true)
-      }, 50)
+      setLoadingText('')
+      store.AppStateStore.setAppLaunchChecksComplete(true)
     }
   }
 
@@ -207,7 +184,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     const time = Date.now()
     console.log('Hiding BootSplash START', Date.now())
 
-    progressTextValue.value = APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT
+    setLoadingText(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
     StatusBar.setBarStyle('light-content', false)
     RNBootSplash.hide({ fade: true })
@@ -221,7 +198,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     const time = Date.now()
     console.log('Initialise App START', time)
 
-    progressTextValue.value = APP_LAUNCH_PROGRESS.INITIALIZE.TEXT
+    setLoadingText(APP_LAUNCH_PROGRESS.INITIALIZE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.START)
 
     await initIcons()
@@ -243,7 +220,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     const time = Date.now()
     console.log('Check For Maintenance START', time)
 
-    progressTextValue.value = APP_LAUNCH_PROGRESS.MAINTENANCE.TEXT
+    setLoadingText(APP_LAUNCH_PROGRESS.MAINTENANCE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.START)
     let maintenanceData: MaintenanceDataInterface = null
     if (!Device.isDebug) {
@@ -268,7 +245,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     const time = Date.now()
     console.log('Check For Updates START', time)
 
-    progressTextValue.value = APP_LAUNCH_PROGRESS.UPDATES.TEXT
+    setLoadingText(APP_LAUNCH_PROGRESS.UPDATES.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.START)
     const appUpdate = await appUpdaterRef.current?.checkForUpdate() || {}
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.END)
@@ -304,40 +281,25 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
-  const NetworkErrorComponent = useMemo(() => (
-    <>
-      <CustomLottieView style={styles.NoInternetLottie} source={require('./assets/no-internet.json')} autoPlay loop />
-      <CustomText style={styles.RetryText}>Network Error</CustomText>
-      <CustomPressable style={styles.RetryContainer} onPress={() => CodePush.restartApp(false)}>
-        <CustomText style={styles.RetryText}>Retry</CustomText>
-      </CustomPressable>
-    </>
-  ), [])
-
   return (
     <>
       <View style={styles.Container} onLayout={appLaunchTasks}>
-        <Animated.View style={[styles.SuccessFailedContainer, failedStyle]}>
-          {isFailed ? NetworkErrorComponent : null}
+        <Animated.View style={[styles.LogoContainer, animatedLogoStyle]}>
+          <AppLogo pbIcon={isDark ? 'normal' : 'black'} logoStyle={styles.LogoStyle} subTitleStyle={styles.SubLogoText} />
         </Animated.View>
-        <Animated.View style={[styles.SuccessFailedContainer, successStyle]}>
-          <Animated.View style={[styles.LogoContainer, animatedLogoStyle]}>
-            <AppLogo pbIcon={isDark ? 'normal' : 'black'} logoStyle={styles.LogoStyle} subTitleStyle={styles.SubLogoText} />
-          </Animated.View>
-          <Animated.View style={animatedLottieStyle}>
-            <CustomLottieView style={styles.LoadingLottie} source={Loading} autoPlay loop />
-          </Animated.View>
-          <View style={styles.ProgressContainer}>
-            <AnimatedTextInput animatedProps={progressTextProps} numberOfLines={1} style={styles.ProgressText} editable={false} underlineColorAndroid={null}/>
-            <ProgressBar
-              progress={progress}
-              width={200}
-              style={styles.ContainerProgress}
-              progressStyle={styles.Progress}
-              duration={500}
-            />
-          </View>
+        <Animated.View style={animatedLottieStyle}>
+          <CustomLottieView style={styles.LoadingLottie} source={Loading} autoPlay loop />
         </Animated.View>
+        <View style={styles.ProgressContainer}>
+          <CustomText style={styles.ProgressText}>{loadingText}</CustomText>
+          <ProgressBar
+            progress={progress}
+            width={200}
+            style={styles.ContainerProgress}
+            progressStyle={styles.Progress}
+            duration={500}
+          />
+        </View>
       </View>
       <AppUpdater type={'modal'} onUpdateLaterPress={onUpdateLaterPress} ref={appUpdaterRef} enabled={showUpdateModal}/>
     </>

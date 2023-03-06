@@ -2,7 +2,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 import { fonts } from '@theme'
 
-export const BORDER_RADIUS = 16
 const SPLASH_IMAGE_WIDTH = Device.screenWidth
 const SPLASH_IMAGE_HEIGHT = SPLASH_IMAGE_WIDTH * 1133 / 510
 export const LOGO_WIDTH = 158
@@ -53,41 +52,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 4,
     borderRadius: 7,
     backgroundColor: colors.palette.orange505,
-  },
-
-  RetryContainer: {
-    backgroundColor: colors.palette.green04,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 6,
-    marginTop: 34,
-    width: 200,
-    height: 48,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  RetryText: {
-    color: colors.palette.white,
-    fontSize: 14,
-    fontFamily: fonts.regular,
-    textAlign: 'center'
-  } as TextStyle,
-
-  SuccessFailedContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: Device.screenWidth,
-    height: Device.screenHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignContent: 'center',
-  } as ViewStyle,
-
-  NoInternetLottie: {
-    height: 240,
-    width: 240,
   },
 
   LoadingLottie: {
