@@ -114,14 +114,14 @@ const leaderboardActions = self => ({
     }
   }),
 
-  fetchLeaderboardForTable: flow(function* (gameType: number, bigBlind: number) {
+  fetchLeaderboardForTable: flow(function* (gameType: number, bigBlind: number, tournamentTypeId: number) {
     try {
-      const leaderboardKey = `${gameType}-${bigBlind}`
+      const leaderboardKey = `${gameType}-${bigBlind}-${tournamentTypeId}`
       const lastUpdated = self.tableLeaderboards[leaderboardKey]?.lastUpdated
       const currentTime = new Date(Date.now() - LATENCY_DELAY)
 
       if (!lastUpdated || lastUpdated.getHours() !== currentTime.getHours()) {
-        const { msg } = yield Api.getLeaderboardForTable({ mini_game_type: gameType, big_blind: bigBlind })
+        const { msg } = yield Api.getLeaderboardForTable({ mini_game_type: gameType, big_blind: bigBlind, tournament_type_id: tournamentTypeId })
         self.tableLeaderboards = { ...self.tableLeaderboards, [leaderboardKey]: { ...msg, lastUpdated: new Date() } }
       }
 
@@ -275,9 +275,9 @@ const leaderboardActions = self => ({
     }
   }),
 
-  fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, hideError = false) {
+  fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, tournamentTypeId, hideError = false) {
     try {
-      const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind)
+      const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind, tournamentTypeId)
       if (data?.groupId) {
         const { groupId } = data
         const gameType = LeaderboardGameType.CashLeaderboard

@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle, StatusBar } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
-import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view-new/poker-table-view-new.config'
+import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Modal: {

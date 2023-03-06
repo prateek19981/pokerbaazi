@@ -5,7 +5,7 @@ import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
 import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedFastImage, SwipeModal, Icon } from '@components'
-import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase, animateTiming } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -14,7 +14,6 @@ import { Logger } from '@services'
 
 import { MODAL_WIDTH } from '../constants'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../../poker-table-view-new/blocks'
 import { ChatItem, RecordingAnimation } from './components'
 
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'

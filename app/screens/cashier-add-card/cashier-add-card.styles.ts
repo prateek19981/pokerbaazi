@@ -19,6 +19,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.headerTitleColor
   } as TextStyle,
 
+  MasterCardImage: {
+    height: 43,
+    width: 50,
+    resizeMode: 'contain'
+  } as ImageStyle,
+
+  CardImageContainer: {
+    minWidth: 40,
+    alignItems: 'center',
+    marginRight: 14
+  } as ViewStyle,
+
   AddAmountValue: {
     fontSize: 18,
     lineHeight: 25,

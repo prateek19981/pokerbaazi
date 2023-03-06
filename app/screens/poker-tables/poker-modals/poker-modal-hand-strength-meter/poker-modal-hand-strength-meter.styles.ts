@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { PLAYER_WIDTH } from '../../poker-table-view-new/blocks/block-player/block-player.styles'
+import { PLAYER_WIDTH } from '../../poker-table-view/blocks/block-player/block-player.styles'
 
 const barWidth = Math.ceil(2.5 * Device.tableScale)
 const barHeight = Math.ceil(12 * Device.tableScale)

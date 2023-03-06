@@ -13,6 +13,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 12,
     height: 7.68,
   } as ImageStyle,
+  ImageDark: {
+    width: 15.5,
+    height: 11.5,
+  } as ImageStyle,
   ImageContainer: {
     paddingTop: 5,
     justifyContent: 'flex-start',

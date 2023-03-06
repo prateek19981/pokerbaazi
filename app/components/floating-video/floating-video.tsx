@@ -1,8 +1,7 @@
-import React, { useRef, memo, useCallback } from 'react'
+import React, { useRef, memo, useCallback, useEffect } from 'react'
 import { Animated, View } from 'react-native'
 import { GestureEvent, PanGestureHandler, PanGestureHandlerEventPayload, State } from 'react-native-gesture-handler'
 import { observer } from 'mobx-react-lite'
-import { Audio } from 'expo-av'
 
 import { AnimationType, CustomImage, CustomPressable, CustomVideo } from '@components'
 import { AndroidUtils, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -97,6 +96,13 @@ const FloatingVideoComponent = observer(() => {
     Sentry.error(`floating_video_error url - ${floatingVideoPlayerDetails?.videoUrl} - ${error}`)
     hidePlayer()
   }, [])
+
+  useEffect(() => {
+    if (!AndroidUtils.isDeprecatedAndroid() && floatingVideoPlayerDetails.isVisible && floatingVideoPlayerDetails.videoUrl) {
+      store.AudioPlayerStore.setPlaying(false)
+    }
+
+  }, [floatingVideoPlayerDetails])
 
   if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl || AndroidUtils.isDeprecatedAndroid()) {
     return null

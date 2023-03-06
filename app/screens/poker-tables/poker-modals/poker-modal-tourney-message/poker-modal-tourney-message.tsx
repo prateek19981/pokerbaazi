@@ -90,6 +90,7 @@ export const PokerModalTourneyMessage = memo(
       infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'none' } })
       maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'none' } })
       headerLabelRef.current && headerLabelRef.current.setNativeProps({ style: { marginLeft: 9 } })
+      headerRef.current && headerRef.current.setNativeProps({ style: { marginTop: 2 } })
 
       switch (messageId) {
         case MESSAGE_ID.BLINDS_UP: {

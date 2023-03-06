@@ -86,7 +86,7 @@ class Sound {
     return this.icon
   }
 
-  play(onEnd, soundCategory = "") {
+  play(onEnd, soundCategory = 'Playback') {
     if (soundCategory) {
       this.adapters[0].setCategory(soundCategory as any)
     }

@@ -1,17 +1,17 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { FlatList, Keyboard, View } from 'react-native'
 
 import { CustomText, CustomTextInput, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { Juspay } from '@services'
+import { PaymentService } from '@services'
 import { TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-net-banking.styles'
+import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
-const ScreenId = 'Cashier.NetBanking'
 const ITEM_HEIGHT = 56
 interface CashierNetBankingProps {}
 
@@ -20,26 +20,10 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-
-  const [depositInProcess, setDepositProcessStatus] = useState(false)
   const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
+  const { depositInProcess, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
-  const isJuspay = selectedPaymentMode === 'juspay'
-
-  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
-    setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
-      clicked_item_text: 'Add Cash',
-      selected_amount: amount,
-      deposit_code: appliedDepositCode || ''
-    })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
-      await cb(clientAuthToken, orderId)
-    }
-    setDepositProcessStatus(false)
-  }
 
   const onNetBankingPress = async (bank) => {
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption({ ...bank, code: bank.value })
@@ -54,7 +38,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      return await Juspay.netBanking(orderId, clientAuthToken, bank.value)
+      return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.value)
     })
   }
 

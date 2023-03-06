@@ -2,7 +2,7 @@ import EventEmitter from 'events'
 
 import { Logger } from '@services'
 
-import { getEventExpiry } from '../../screens/poker-tables/poker-table-view-new/poker-table-view-new.config'
+import { getEventExpiry } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 
 interface EventQueue {
   type: string

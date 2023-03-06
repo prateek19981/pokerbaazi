@@ -4,11 +4,10 @@ import LinearGradient from 'react-native-linear-gradient'
 
 import { colors } from '@theme'
 import { CustomImageBackground } from '@components'
-import { images } from '@utils'
+import { images, animateTiming } from '@utils'
 
 import { styles } from './personalised-targets-progress-bar.styles'
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
-import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 
 type ProgressBarProps = {
   progressPercentage: number

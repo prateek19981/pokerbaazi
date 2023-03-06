@@ -22,6 +22,6 @@ export class ValidateDepositAmount implements BaseApiHandler {
 
   transformResponse = ({ response }) => {
     const { data } = response || {}
-    return { juspayCustomerId: data.juspay_cust_id }
+    return { customerId: data.customer_id }
   }
 }

@@ -6,10 +6,9 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
 
   Container: {
-    width: '100%',
-    height: '100%',
-    flex: 1,
-    overflow: 'hidden'
+    width: Device.screenWidth,
+    height: Device.screenHeight,
+    overflow: 'hidden',
   } as ViewStyle,
 
   Animations: {
@@ -45,6 +44,10 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   TableContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'column',
+
     width: Device.tableWidth,
     height: Device.tableHeight,
     marginTop: Device.tableShift,
@@ -56,7 +59,7 @@ export const styles = StyleSheet.create({
   TableBackground: {
     width: Device.tableWidth,
     height: Device.tableHeight,
-  } as ImageStyle,
+  },
 
   CenteredText: {
     position: 'absolute',

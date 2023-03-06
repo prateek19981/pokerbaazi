@@ -5,7 +5,7 @@ import { actionBottomPlacement } from './../constants'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
 const CONTAINER_PADDING_H = 10 * Device.tableScale
-const LOTTIE_PADDDING = 20 * Device.tableScale
+const LOTTIE_PADDING = 20 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {
@@ -92,7 +92,7 @@ export const styles = StyleSheet.create({
     top: 0,
     left: 0,
     zIndex: 20,
-    paddingLeft: 2 * LOTTIE_PADDDING,
+    paddingLeft: 2 * LOTTIE_PADDING,
   },
 
   TransparentContainer: {
@@ -115,8 +115,8 @@ export const styles = StyleSheet.create({
     top: Device.isAndroid ? 8 : 9.5,
     width: Device.isAndroid ? 60 : 30,
     height: Device.isAndroid ? 60 : 30,
-    paddingLeft: Device.isAndroid ? LOTTIE_PADDDING / 0.8 : LOTTIE_PADDDING / 1.1,
-    marginBottom: LOTTIE_PADDDING,
+    paddingLeft: Device.isAndroid ? LOTTIE_PADDING / 0.8 : LOTTIE_PADDING / 1.1,
+    marginBottom: LOTTIE_PADDING,
   },
 
   pointerLottie: {

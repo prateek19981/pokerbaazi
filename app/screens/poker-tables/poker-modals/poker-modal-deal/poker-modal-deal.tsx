@@ -1,13 +1,11 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModalNonAnimated, Icon } from '@components'
 import { colors } from '@theme'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { translate } from '@translate'
-
-import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../../poker-table-view-new/blocks'
 
 import { PokerModalDealProps } from './poker-modal-deal.props'
 import { styles } from './poker-modal-deal.style'

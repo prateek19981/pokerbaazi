@@ -1,5 +1,7 @@
 import React, { MutableRefObject, useMemo, useRef } from 'react'
-import { config } from '@config'
+
+import { useStores } from '@models'
+import { Device } from '@utils'
 
 import {
   PokerModalChat,
@@ -64,6 +66,9 @@ export interface SharedComponentsRef {
 
 export const useGameSharedComponents = function() {
 
+  const store = useStores()
+  const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
+
   const componentsRef = {
     menu: useRef<Modal>(null),
     settings: useRef<Modal>(null),
@@ -86,19 +91,19 @@ export const useGameSharedComponents = function() {
 
   const modals = useMemo(() => (
     <>
-      {config.ENABLED_MODALS.pokerModalMenu && <PokerModalMenu ref={componentsRef.menu} componentsRef={componentsRef} />}
-      {config.ENABLED_MODALS.pokerModalSettings && <PokerModalSettings ref={componentsRef.settings} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalTheme && <PokerModalTheme ref={componentsRef.theme} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalPlayerDetails && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalLeaderboard && <PokerModalLeaderboard ref={componentsRef.leaderboard} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
-      {config.ENABLED_MODALS.removeChips && <PokerModalRemoveChips ref={componentsRef.removeChips}/>}
-      {config.ENABLED_MODALS.personalisedTarget && <PokerModalPersonalisedTarget ref={componentsRef.personalisedTarget}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalMenu) && <PokerModalMenu ref={componentsRef.menu} componentsRef={componentsRef} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalSettings) && <PokerModalSettings ref={componentsRef.settings} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalTheme) && <PokerModalTheme ref={componentsRef.theme} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalPlayerDetails) && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalGameTableStats) && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalHandHistory) && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalChat) && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalChat) && <PokerModalLeaderboard ref={componentsRef.leaderboard} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalTopUp) && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalCommon) && <PokerModalCommon ref={componentsRef.commonModal}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={componentsRef.removeChips}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalPersonalisedTarget) && <PokerModalPersonalisedTarget ref={componentsRef.personalisedTarget}/>}
 
     </>
   ), [])

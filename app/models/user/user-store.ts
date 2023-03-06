@@ -151,23 +151,25 @@ const userActions = self => ({
 
   getPersonalisedTargetsTablePopupData: (roomId) => {
     self.isLoadingPersonalisedTargetTablePopupData = true
-    const table = self.rootStore.PokerTables.openTables.find((table) => table.roomId === roomId)
-    const gameState = table?.c?.gameState
-    const { activeTargets } = self.personalisedTargets
-    const target = activeTargets?.find(target => {
-      const { stakes, gameTypes } = target
-      const isMiniGameType = gameTypes.find(gameType => gameType.miniGamesTypeId === table.gameId)
-      const isStake = stakes.find(stake => +fixedToDecimal(stake.bigBlind, 2, false, false) === gameState.gameBigBlind && +fixedToDecimal(stake.smallBlind, 2, false, false) === gameState.gameSmallBlind)
-      if (isMiniGameType && isStake) {
-        return target
+    const table = self.rootStore.PokerTables.openTables.find((table) => table?.roomId === roomId)
+    if (table) {
+      const gameState = table?.c?.gameState
+      const { activeTargets } = self.personalisedTargets
+      const target = activeTargets?.find(target => {
+        const { stakes, gameTypes } = target
+        const isMiniGameType = gameTypes.find(gameType => gameType.miniGamesTypeId === table.gameId)
+        const isStake = stakes.find(stake => +fixedToDecimal(stake.bigBlind, 2, false, false) === gameState.gameBigBlind && +fixedToDecimal(stake.smallBlind, 2, false, false) === gameState.gameSmallBlind)
+        if (isMiniGameType && isStake) {
+          return target
+        }
+        return null
+      })
+      if (target) {
+        self.updatePersonalisedTargetTableModalData(target)
+        self.personalisedTargetTablePopupData = target
+        self.showPersonalisedTargetTableCoinsPopup = true
+        self.isLoadingPersonalisedTargetTablePopupData = false
       }
-      return null
-    })
-    if (target) {
-      self.updatePersonalisedTargetTableModalData(target)
-      self.personalisedTargetTablePopupData = target
-      self.showPersonalisedTargetTableCoinsPopup = true
-      self.isLoadingPersonalisedTargetTablePopupData = false
     }
   },
 

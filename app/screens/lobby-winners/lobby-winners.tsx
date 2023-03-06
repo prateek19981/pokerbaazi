@@ -15,7 +15,7 @@ import {
   Tooltip,
 } from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, getAvatarIcon, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, delay, Device, formatDate, getAvatarIcon, images } from '@utils'
 import { useTheme } from '@theme'
 import { config } from '@config'
 
@@ -41,6 +41,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   const authDetails = store.AuthStore
   const navigation = useNavigation()
   const ref = useRef({ offset: 0 }).current
+  const { npsEnabled } = store.AppStaticConfigStore.npsConfig
 
   const fetch = async (screenId, offset = 0, limit = 10) => {
     await store.WinnersStore.fetchWinners(offset, limit)
@@ -87,6 +88,13 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
       await fetch(ScreenId, ref.offset)
       setIsScrollLoading(false)
     }
+  }
+
+  const onScrollToIndexFailed = (info: any) => {
+    const wait = delay(500)
+    wait.then(() => {
+      flatListRef?.current && flatListRef.current.scrollToIndex({ index: info.index })
+    })
   }
 
   const renderPopover = () => (
@@ -195,10 +203,11 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
       <ScreenHeader
         title={Device.isFull ? 'Winners' : ''}
         titleColor={colors.headerTitleColor}
-        avatarImage={authDetails.avatarImage}
+        avatarImage={npsEnabled ? '' : authDetails.avatarImage}
         containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
         rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
         centerComponent={Device.isFull ? null : <></>}
+        onBackButtonPress={npsEnabled ? navigation.goBack : () => null}
       />
       <View style={styles.FF}>
         <CustomText style={styles.HeadingText}>
@@ -218,7 +227,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}
               showsVerticalScrollIndicator={false}
-              onScrollToIndexFailed={() => console.log('Scroll To Index has failed')}
+              initialScrollIndex={0}
+              onScrollToIndexFailed={onScrollToIndexFailed}
             />
             )
         }

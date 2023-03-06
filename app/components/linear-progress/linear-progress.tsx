@@ -19,7 +19,6 @@ interface LinearProgressProps {
 export const LinearProgress: React.FunctionComponent<LinearProgressProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
   const { progress, width, startColor, endColor, limit } = props
   return (
     <View style={[styles.ProgressBox, { width }]}>
@@ -29,7 +28,7 @@ export const LinearProgress: React.FunctionComponent<LinearProgressProps> = (pro
         backgroundColor: startColor,
       }]} />
       <View style={[styles.ImageContainer, { left: (progress * width) - 5 }]}>
-        <Image style={styles.Image} source={images['progress_drag_icon']} resizeMode='cover' />
+        <Image style={isDark ? styles.ImageDark : styles.Image} source={ isDark ? images['progress_drag_icon_dark'] : images['progress_drag_icon'] } resizeMode='cover' />
       </View>
       <View style={[styles.TextContainer, { left: (progress * width - 2) }]}>
         <CustomText style={styles.LimitText}>{convertNumberToCommasKLC(limit, false, true)}</CustomText>

@@ -354,7 +354,6 @@ const authSessionActions = (self) => ({
                 return { success: false, message: translate('authApi.getUserInfoFailed') }
               }
 
-              if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']

@@ -1,514 +1,263 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
-import { colors } from '@theme'
-import { Animated, Easing } from 'react-native'
+import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
+import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard } from './block-card'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
+import { delay, Device, AsyncQueue, animateTiming } from '@utils'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, cancelAnimation } from 'react-native-reanimated'
+import { styles } from './block-card.styles'
 
-import Card from './components/card'
-import { distanceToTable, perspective, scaleRatio, size } from './block-open-cards.styles'
-import { Device, isNumber, translateZ } from '@utils'
-import { OpenCardsProps, OpenCardsRef } from './block-open-cards.props'
-import { CardType } from './components/card.props'
-
-const center = {
-  y: Device.tableHeight / 2 - size.height / 2,
-  x: Device.tableWidth / 2,
+export interface BlockOpenCardsRef {
+  open: (animate: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
+  reset: (animate: boolean) => Promise<void>
+  updateCards: (frontDeckType: string, backDeckType: string) => void
 }
 
-enum ROUND_CARDS {
-  FLOP = 3,
-  TURN = 4,
-  RIVER = 5,
-  FLOP_RIT = 8,
-  TURN_RIT = 9,
-  RIVER_RIT = 10
+export interface BlockOpenCardsProps {
+  ref: Ref<BlockOpenCardsRef>
+  points: PlayerPoints
+  duration: DURATION_TYPE
+  pointInitial?: StaticPoint
+  pointOpened?: StaticPoint
+  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
-export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
-  forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
-    const {
-      onAnimationStart,
-      onAnimationEnd,
-      pointInitial = { y: center.y + 120, x: center.x },
-      pointOpened = { y: center.y - 14, x: center.x },
-      marginX = 3,
-      duration,
-      blocksCommonValues
-    } = props
+const openCardsCenter = {
+  y: 0,
+  x: BlockCardStyle[BlockCardSize.Larger].width / 2,
+}
 
-    const cardsTemplate = ['flop', 'flop', 'flop', 'turn', 'turn']
-    cardsTemplate.push(...cardsTemplate)
+enum CardOpenAnimationType {
+  Flop,
+  Turn,
+}
 
-    const STEPS = [
-      { key: 'START', value: 0 },
+interface BlockOpenCardsInternalCard extends BlockCardRef {
+  rit: boolean,
+  index: number,
+  type: CardOpenAnimationType,
+}
 
-      { key: 'FLOP_START', value: 0 },
-      { key: 'FLOP_POSITION', value: duration.OPEN_CARDS_FLOP_MOVE_1 },
-      { key: 'FLOP_END', value: duration.OPEN_CARDS_FLOP_OPEN_1 },
+// const MOVE_DURATION = 250
+// const SHOW_DURATION = 250
 
-      { key: 'TURN_START', value: 0 },
-      { key: 'TURN_POSITION', value: duration.OPEN_CARDS_TURN_MOVE_1 },
-      { key: 'TURN_END', value: duration.OPEN_CARDS_TURN_OPEN_1 },
+export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forwardRef((
+  props: BlockOpenCardsProps,
+  ref: Ref<BlockOpenCardsRef>) => {
 
-      { key: 'RIVER_START', value: 0 },
-      { key: 'RIVER_POSITION', value: duration.OPEN_CARDS_RIVER_MOVE_1 },
-      { key: 'RIVER_END', value: duration.OPEN_CARDS_RIVER_OPEN_1 },
+  const animQueue = new AsyncQueue()
 
-      { key: 'END', value: 1 },
-      { key: 'START_RIT', value: 0 },
+  const {
+    points,
+    blocksNotInitialized,
+    pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
+    pointOpened = { y: openCardsCenter.y - 14, x: openCardsCenter.x },
+    duration: DURATION,
+  } = props
 
-      { key: 'FLOP_START_RIT', value: 0 },
-      { key: 'FLOP_POSITION_RIT', value: duration.OPEN_CARDS_FLOP_MOVE_2 },
-      { key: 'FLOP_END_RIT', value: duration.OPEN_CARDS_FLOP_OPEN_2 },
+  const template = [
+    CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+    CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+  ]
 
-      { key: 'TURN_START_RIT', value: 0 },
-      { key: 'TURN_POSITION_RIT', value: duration.OPEN_CARDS_TURN_MOVE_2 },
-      { key: 'TURN_END_RIT', value: duration.OPEN_CARDS_TURN_OPEN_2 },
+  const cardLength = useRef<number>(0)
+  const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
+  const wrap = useSharedValue(0, true)
 
-      { key: 'RIVER_START_RIT', value: 0 },
-      { key: 'RIVER_POSITION_RIT', value: duration.OPEN_CARDS_RIVER_MOVE_2 },
-      { key: 'RIVER_END_RIT', value: duration.OPEN_CARDS_RIVER_OPEN_2 },
+  const style = useAnimatedStyle(() => {
+    const opacity = wrap.value
+    const scale = interpolate(wrap.value, [0, 1], [0.5, 1])
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity,
+      transform: [{ scale }],
+    } : {
+      opacity,
+      scaleX: scale,
+      scaleY: scale,
+    }
 
-      { key: 'END_RIT', value: 1 },
-    ]
-      .reduce((total, delay, index) => {
-        const prev = total[index - 1]
-        delay.value = ((prev?.value) || 0) + delay.value
-        total.push(delay)
-        return total
-      }, [])
-      .reduce((total, delay) => {
-        total[delay.key] = delay.value
-        return total
-      }, {})
+  }, [])
 
-    const cards = useRef<string[]>([])
+  const _open = async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
+    wrap.value = 1
 
-    const metadata = useMemo(() => {
-      const reset = new Animated.Value(0)
-      const timeline = new Animated.Value(STEPS.START)
+    const isPLO6 = points.numberOfCards === 6
 
-      const getValue = (id: number, rit = false) => {
-        switch (id) {
-          case 4:
-            return timeline.interpolate({
-              inputRange: rit
-                ? [STEPS.RIVER_START_RIT, STEPS.RIVER_POSITION_RIT, STEPS.RIVER_END_RIT]
-                : [STEPS.RIVER_START, STEPS.RIVER_POSITION, STEPS.RIVER_END],
-              outputRange: [0, 1, 1],
-              extrapolate: 'clamp',
-            })
-          case 3:
-            return timeline.interpolate({
-              inputRange: rit
-                ? [STEPS.TURN_START_RIT, STEPS.TURN_POSITION_RIT, STEPS.TURN_END_RIT]
-                : [STEPS.TURN_START, STEPS.TURN_POSITION, STEPS.TURN_END],
-              outputRange: [0, 1, 2],
-              extrapolate: 'clamp',
-            })
-          default:
-            return timeline.interpolate({
-              inputRange: rit
-                ? [STEPS.FLOP_START_RIT, STEPS.FLOP_POSITION_RIT, STEPS.FLOP_END_RIT]
-                : [STEPS.FLOP_START, STEPS.FLOP_POSITION, STEPS.FLOP_END],
-              outputRange: [0, 1, 2],
-              extrapolate: 'clamp',
-            })
+    const blocks = newCards.slice(cardLength.current)
+      .reduce((previous, front: CardType, index) => {
+        const id = cardLength.current + index
+        const cardRef = cardRefs.current[id]
+        const blocks = previous[previous.length - 1]
+        if (
+          cardRef.type !== CardOpenAnimationType.Flop ||
+          (blocks[blocks.length - 1] && blocks[blocks.length - 1].cardRef.type !== CardOpenAnimationType.Flop)
+        ) {
+          previous.push([])
         }
-      }
+        previous[previous.length - 1].push({ cardRef, front })
+        return previous
+      }, [[]])
 
-      const getOpacity = (id: number, card) => {
-        switch (id) {
-          case 4:
-          case 3:
-            return card.interpolate({
-              inputRange: [0, 0.4, 1],
-              outputRange: [0, 1, 1],
-              extrapolate: 'clamp',
-            })
-          case 1:
-          case 0:
-            return card.interpolate({
-              inputRange: [0, 0.99, 1, 2],
-              outputRange: [0, 0, 1, 1],
-              extrapolate: 'clamp',
-            })
-          default:
-            return card.interpolate({
-              inputRange: [0, 0.4, 2],
-              outputRange: [0, 1, 1],
-              extrapolate: 'clamp',
-            })
+    for (let blockIndex = 0; blockIndex < blocks.length; blockIndex++) {
+      const enableElevation = blockIndex !== 9 && !isPLO6
+
+      await Promise.all(blocks[blockIndex].map(async ({ cardRef, front }) => {
+
+        if (!front || !cardRef) return
+
+        const { width, height } = cardRef.getVariables()
+        const firstX = pointOpened.x - 2.5 * width - (cardRef.rit ? 10 : 0)
+        const initialX = pointOpened.x // - width / 2
+        const initialY = pointInitial.y // - height / 2
+        const openedY = pointOpened.y - height / 2
+        const x = firstX + ((width + (cardRef.rit ? 1.5 : 0)) * cardRef.index)
+        const y = openedY + (cardRef.rit ? (height + (5 * Device.tableScale)) : 0)
+
+        cardRef.setCard(front)
+        cardRef.setDeck(backDeckType, frontDeckType)
+
+        await Promise.all([
+          cardRef.setPosition({ x: initialX, y: initialY }, false),
+          cardRef.setScale(1.20, false),
+          cardRef.setVisibility(false, false),
+        ])
+
+        if (!animate) {
+          await Promise.all([
+            cardRef.setVisibility(true, false),
+            cardRef.setPosition({ x, y }, false),
+            cardRef.setScale(1, false),
+            cardRef.setShadow(0.5, enableElevation, false),
+          ])
+          return
         }
-      }
 
-      const getScale = (id: number, card) => {
-        let inputRange: any[]
-        switch (id) {
-          case 4:
-            inputRange = [0, 0.75, 1]
+        const flopConfig = {
+          delay: DURATION.OPEN_CARDS_FLIP_FLOP_MOVE_DELAY * cardRef.index,
+          duration: DURATION.OPEN_CARDS_FLIP_FLOP_MOVE
+        }
+
+        switch (cardRef.type) {
+
+          case CardOpenAnimationType.Flop:
+            await Promise.all([
+              cardRef.setFlip(true, false),
+              cardRef.setVisibility(true, flopConfig),
+              cardRef.setPosition({ x: firstX, y }, flopConfig),
+              cardRef.setShadow(1, enableElevation, flopConfig),
+              cardRef.setScale(1, flopConfig),
+              cardRef.setShadow(0.5, enableElevation, flopConfig),
+            ])
+
+            await delay((DURATION.OPEN_CARDS_FLIP_FLOP_MOVE_DELAY * 3) - flopConfig.delay)
+
+            await Promise.all([
+              cardRef.setPosition(
+                { x: firstX + (((width / 2) + (cardRef.rit ? 1.5 : 0)) * cardRef.index), y },
+                { duration: DURATION.OPEN_CARDS_FLIP_FLOP_DROP }
+              ),
+              delay(DURATION.OPEN_CARDS_FLIP_FLOP_DROP)
+            ])
+
+            await delay(DURATION.OPEN_CARDS_FLIP_FLOP_FLIP_DELAY * cardRef.index)
+
+            await Promise.all([
+              cardRef.setFlip(false, { duration: DURATION.OPEN_CARDS_FLIP_FLOP_FLIP }),
+              cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_FLIP_FLOP_FLIP })
+            ])
+
             break
-          case 3:
-            inputRange = [0, 0.75, 1]
-            break
-          case 2:
-            inputRange = [0, 1.65, 2]
-            break
-          case 1:
-            inputRange = [0, 1.325, 1.65]
-            break
-          default:
-            inputRange = [0, 1, 1.325]
+
+          case CardOpenAnimationType.Turn:
+            await cardRef.setShadow(1, false)
+            await Promise.all([
+              cardRef.setFlip(true, false),
+              cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
+              cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
+              cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
+              cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_MOVE })
+            ])
+            // await Promise.all([
+            //   cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
+            //   cardRef.setScale(1.20, { duration: DURATION.OPEN_CARDS_TURN_DROP })
+            // ])
+            await cardRef.setFlip(false, { duration: DURATION.OPEN_CARDS_TURN_FLIP })
+            // await Promise.all([
+            //   cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
+            //   cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_DROP })
+            // ])
             break
         }
 
-        return translateZ(
-          perspective,
-          Animated.multiply(
-            distanceToTable,
-            card.interpolate({
-              inputRange,
-              outputRange: [1, 1, 0],
-              extrapolate: 'clamp',
-            }),
-          ),
-        )
-      }
+      }))
+    }
 
-      const getTranslateX = (id: number, rit: boolean, coordinates, card) => {
-        const { x, width } = coordinates
-        switch (id) {
-          case 4:
-          case 3:
-            return card.interpolate({
-              inputRange: [0, 0.65],
-              outputRange: [x.initial, x.firstCard + (width + marginX) * id],
-              extrapolate: 'clamp',
-            })
-          case 2:
-            return card.interpolate({
-              inputRange: [0, 0.65, 1, 1.325, 1.65],
-              outputRange: [
-                x.initial,
-                x.firstCard,
-                x.firstCard,
-                x.firstCard + (width + marginX),
-                x.firstCard + (width + marginX) * id,
-              ],
-              extrapolate: 'clamp',
-            })
-          case 1:
-            return card.interpolate({
-              inputRange: [0, 0.65, 1, 1.325],
-              outputRange: [
-                x.initial,
-                x.firstCard,
-                x.firstCard,
-                x.firstCard + (width + marginX) * id,
-              ],
-              extrapolate: 'clamp',
-            })
-          default:
-            return card.interpolate({
-              inputRange: [0, 0.65],
-              outputRange: [x.initial, x.firstCard],
-              extrapolate: 'clamp',
-            })
-        }
-      }
+    cardLength.current = newCards.length
+    onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
+    animQueue.acknowledgement(`Open Cards ${newCards.join(' ')}`)
+  }
 
-      const getTranslateY = (id: number, rit: boolean, coordinates, card) => {
-        const { y } = coordinates
-        switch (id) {
-          case 4:
-          case 3:
-            return card.interpolate({
-              inputRange: [0, 0.65],
-              outputRange: [y.initial, y.opened],
-              extrapolate: 'clamp',
-            })
-          default:
-            return card.interpolate({
-              inputRange: [0, 0.65],
-              outputRange: [y.initial, y.opened],
-              extrapolate: 'clamp',
-            })
-        }
-      }
+  const pauseAnimation = () => {
+    cancelAnimation(wrap)
+    cardRefs.current.map(async card => {
+      card.pauseAnimation()
+    })
+  }
 
-      const geOpenValue = (id: number, rit = false) => {
-        switch (id) {
-          case 4:
-            return timeline.interpolate({
-              inputRange: rit ? [STEPS.RIVER_POSITION_RIT, STEPS.RIVER_END_RIT] : [STEPS.RIVER_POSITION, STEPS.RIVER_END],
-              outputRange: [0, 1],
-              extrapolate: 'clamp',
-            })
-          case 3:
-            return timeline.interpolate({
-              inputRange: rit
-                ? [STEPS.TURN_POSITION_RIT, STEPS.TURN_END_RIT]
-                : [STEPS.TURN_POSITION, STEPS.TURN_END],
-              outputRange: [0, 1],
-              extrapolate: 'clamp',
-            })
-          default:
-            return timeline.interpolate({
-              inputRange: rit
-                ? [STEPS.FLOP_POSITION_RIT, STEPS.FLOP_END_RIT]
-                : [STEPS.FLOP_POSITION, STEPS.FLOP_END],
-              outputRange: [0, 1],
-              extrapolate: 'clamp',
-            })
-        }
-      }
+  const _reset = async (animate = true) => {
+    pauseAnimation()
 
-      const getShadow = (card, disableElevation = false) => ({
-        backgroundColor: 'transparent',
-        shadowColor: colors.palette.shadowColor,
-        shadowOpacity: Animated.add(0.34, Animated.multiply(card, 0.24)),
-        shadowRadius: Animated.add(6.27, Animated.multiply(card, 9.73)),
-        shadowOffset: {
-          width: 0,
-          height: Animated.add(5, Animated.multiply(card, 7))
-        },
-        elevation: disableElevation
-          ? Animated.multiply(Animated.subtract(1, blocksCommonValues.animatedValues.isPLO6), Animated.add(10, Animated.multiply(card, 14)))
-          : Animated.add(10, Animated.multiply(card, 14))
+    cardLength.current = 0
+
+    await animateTiming(wrap, 0, animate && { duration: DURATION.RESET })
+
+    await Promise.all([
+      cardRefs.current.map(async card => {
+        card.setCard('CB')
+        await card.setVisibility(false, false)
+        await card.setPosition({ x: 0, y: 0 }, false)
       })
+    ])
 
-      const isReset = reset.interpolate({
-        inputRange: [duration.OPEN_CARDS_RESET_START, duration.OPEN_CARDS_RESET_END],
-        outputRange: [1, 0],
-        extrapolate: 'clamp',
-      })
+    animQueue.acknowledgement('Reset OpenCards')
+  }
 
-      const notReset = Animated.subtract(1, isReset)
+  useImperativeHandle(ref, () => ({
 
-      const items = cardsTemplate.map((template: CardType, index: number) => {
-        const id = index % 5
-        const rit = index > 4
-        const disableElevation = index === 9
-        const ratio = rit ? 0.8 : 1
-        const width = size.width * ratio
-        const height = size.height * ratio
-        const cardRef = { current: null }
+    open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
+      if (!newCards.length) return null
+      animQueue.enqueue(_open.bind(null, animate, newCards, frontDeckType, backDeckType, onOpenCardsAnimationFinished), `Open ${newCards.join(' ')}`)
+    },
+    reset: async (animate = true) => {
+      animQueue.flush()
+      animQueue.enqueue(_reset.bind(null, animate), 'Reset OpenCards')
+    },
+    updateCards: (deck: DeckType) => {
+      cardRefs.current.forEach((card) => card.setDeck(deck, deck))
+    },
 
-        const coordinates = {
-          width,
-          height,
-          ratio,
-          x: {
-            initial: pointOpened.x - width / 2,
-            firstCard: pointOpened.x - (width * 2.5 + marginX * 2),
-          },
-          y: {
-            initial: pointInitial.y - height / 2,
-            opened: pointOpened.y - height / 2,
-          },
-        }
-        const enabled = new Animated.Value(0)
-        const card = getValue(id, rit)
-        const isOpen = geOpenValue(id, rit)
+  }))
 
-        const opacity = Animated.multiply(Animated.multiply(getOpacity(id, card), enabled), isReset)
+  const components = template.map((type: CardOpenAnimationType, key) => {
+    const id = `block-open-cards-${type}-${key}`
+    const index = key % 5
+    const rit = key > 4
+    const size = rit ? BlockCardSize.Smaller : BlockCardSize.Larger
 
-        const shadow = getShadow(
-          isOpen.interpolate({
-            inputRange: [0, 0.5, 1],
-            outputRange: [0, 1, 0],
-            extrapolate: 'clamp',
-          }),
-          disableElevation
-        )
-
-        const offsetY = rit ? 60 : 0
-        const offsetX = id >= 4 ? Animated.add(rit ? marginX : 0, Animated.multiply(width / 4, notReset)) : 0
-
-        const scale = Animated.multiply(Animated.multiply(getScale(id, card), ratio), isReset)
-        const translateXLeft = Animated.multiply(notReset, coordinates.x.initial)
-        const translateX = Animated.multiply(getTranslateX(id, rit, coordinates, card), isReset)
-        const translateY = Animated.add(
-          Animated.add(offsetY, getTranslateY(id, rit, coordinates, card)),
-          Animated.multiply(rit ? -33 : 33, notReset),
-        )
-
-        const transform = [
-          { translateX: translateXLeft },
-          { translateX: Animated.add(translateX, offsetX) },
-          { translateY },
-          { scale },
-        ]
-
-        const setCard = (icon: string, frontDeckType?: string, backDeckType?: string) => {
-          return cardRef.current?.setIcon(icon, frontDeckType, backDeckType)
-        }
-
-        const updateDeckType = (frontDeckType: string, backDeckType: string) => {
-          return cardRef.current?.setDeckType(frontDeckType, backDeckType)
-        }
-
-        return {
-          isOpen,
-          template,
-          enabled,
-          cardRef,
-          setCard,
-          updateDeckType,
-          style: {
-            shadow,
-            card: { opacity, transform },
-          },
-        }
-      })
-
-      return {
-        timeline,
-        reset,
-        items,
-      }
-    }, [])
-
-    const open = useCallback(
-      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string, onOpenCardsAnimationFinished) => {
-        if (!newCards.length) {
-          return null
-        }
-        const { timeline } = metadata
-        const getValue = (cardsLength: number) => {
-
-          let fromValue = 0
-          let toValue = 0
-
-          if (cardsLength === ROUND_CARDS.FLOP) {
-            toValue = STEPS.FLOP_END
-            fromValue = 0
-          }
-
-          else if (cardsLength === ROUND_CARDS.TURN) {
-            toValue = STEPS.TURN_END
-            fromValue = STEPS.FLOP_END
-          }
-
-          else if (cardsLength === ROUND_CARDS.RIVER) {
-            toValue = STEPS.RIVER_END
-            fromValue = STEPS.TURN_END
-          }
-
-          else if (cardsLength === ROUND_CARDS.FLOP_RIT) {
-            toValue = STEPS.FLOP_END_RIT
-            fromValue = STEPS.RIVER_END
-          }
-
-          else if (cardsLength === ROUND_CARDS.TURN_RIT) {
-            toValue = STEPS.TURN_END_RIT
-            fromValue = STEPS.FLOP_END_RIT
-          }
-
-          else if (cardsLength === ROUND_CARDS.RIVER_RIT) {
-            toValue = STEPS.RIVER_END_RIT
-            fromValue = STEPS.TURN_END_RIT
-          }
-
-          return [toValue, fromValue]
-        }
-
-        const oldCardsLength = cards.current.length
-        const [toValue, fromValue] = getValue(newCards.length)
-
-        const durationOpen = toValue - fromValue
-
-        cards.current = newCards
-
-        newCards.slice(oldCardsLength).forEach((card: string, index) => {
-          const id = oldCardsLength + index
-
-          const meta = metadata.items[id]
-
-          if (card && meta) {
-            meta.enabled.setValue(1)
-            meta.setCard(card, frontDeckType, backDeckType)
-          }
-
-        })
-
-        if (isNumber(time) && time < durationOpen) {
-          !!onAnimationStart && onAnimationStart()
-
-          timeline.setValue(fromValue + time)
-
-          Animated.timing(timeline, {
-            toValue,
-            duration: durationOpen,
-            easing: Easing.linear,
-            useNativeDriver: true,
-          }).start(({ finished }) => {
-            if (finished) {
-              onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
-            }
-            !!onAnimationEnd && onAnimationEnd()
-          })
-
-        } else {
-          timeline.setValue(toValue)
-          onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
-        }
-      },
-      [cards],
+    return (
+      <BlockCard
+        id={id}
+        key={id}
+        size={size}
+        visibility={false}
+        supportFlip={true}
+        supportBezel={false}
+        supportShade={false}
+        style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
+        blocksNotInitialized={blocksNotInitialized}
+        ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}
+      />
     )
+  })
 
-    const updateCards = useCallback((frontDeckType: string, backDeckType: string) => {
-      cards.current.forEach((card, index) => {
-        const meta = metadata.items[index]
-        if (card && meta) {
-          meta.updateDeckType(frontDeckType, backDeckType)
-        }
-      })
-    }, [cards.current])
-
-    const reset = useCallback((time = 0) => {
-      const { reset, timeline } = metadata
-      const cleanup = () => {
-        timeline.setValue(STEPS.START)
-        reset.setValue(duration.OPEN_CARDS_RESET_START)
-        metadata.items.forEach(meta => {
-          meta.enabled.setValue(0)
-          meta.setCard('CB')
-        })
-        cards.current = []
-      }
-      if (isNumber(time) && time < duration.OPEN_CARDS_RESET_END) {
-        if (time) {
-          metadata.reset.setValue(time)
-        }
-        Animated.timing(reset, {
-          toValue: duration.OPEN_CARDS_RESET_END,
-          duration: duration.OPEN_CARDS_RESET_END - time,
-          useNativeDriver: true,
-        }).start(cleanup)
-      } else {
-        cleanup()
-      }
-    }, [])
-
-    useImperativeHandle(ref, () => ({ open, updateCards, reset }))
-
-    const renderCards = useMemo(() =>
-      metadata.items.map((meta, key) =>
-        <Card
-          {...size}
-          key={`card-${key}`}
-          cardRef={meta.cardRef}
-          type={meta.template}
-          style={meta.style.card}
-          shadow={meta.style.shadow}
-          scaleRatio={scaleRatio}
-          perspective={perspective}
-          translateZValue={distanceToTable}
-          animatedValue={meta.isOpen}
-          supportHighlight={false}
-        />
-      ), [])
-
-    return (<>{renderCards}</>)
-  }),
-  () => true,
-)
+  return (<Animated.View pointerEvents={'none'} style={[styles.wrap, style]}>{components}</Animated.View>)
+})

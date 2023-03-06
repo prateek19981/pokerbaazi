@@ -17,6 +17,7 @@ import {
   RETRY_APIS,
 } from './api-constants'
 import { ERROR_CODES, TOKEN_ERROR_CODES } from './api-error-code'
+import { Device, getAppInstanceId } from '@utils'
 
 const isUnauthorizedResponse = (res) => {
   return res?.error && res.error[0]?.code && TOKEN_ERROR_CODES.includes(res.error[0].code)
@@ -386,8 +387,10 @@ class ApiService {
   post = async (apiPath: string, payload: Record<string, any>, options?: Options) : Promise<any> => {
     const source = axios.CancelToken.source()
     const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
+    const appInstanceId = await getAppInstanceId()
+    const payloadWithAppId = { ...payload, app_instance_id: appInstanceId, app_type: Device.appType }
     return await this.axiosClient
-      .post(apiPath, JSON.stringify(payload), {
+      .post(apiPath, JSON.stringify(payloadWithAppId), {
         baseURL: options?.baseURL,
         cancelToken: source.token,
         headers: API_CONFIG.headers,

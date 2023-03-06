@@ -8,16 +8,17 @@ import { AppHaptics, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, tra
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { Juspay } from '@services'
+import { PaymentService, Logger } from "@services"
 import { useTheme } from '@theme'
 
 import { AddedCardList, AddNewButton, Loader, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
+import { useDeposit } from './deposit-hook'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
-  { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI', transactionSuccessRate: TransactionSuccessRate.GOOD },
+  // { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI', transactionSuccessRate: TransactionSuccessRate.GOOD },
   { img: images['image_kotak'], name: 'KOTAK', code: 'NB_KOTAK', transactionSuccessRate: TransactionSuccessRate.GOOD },
   { img: images['image_yes'], name: 'YES', code: 'NB_YESB', transactionSuccessRate: TransactionSuccessRate.GOOD },
   // { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI', transactionSuccessRate: TransactionSuccessRate.GOOD },
@@ -39,53 +40,52 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const store = useStores()
 
   const [isLoading, setLoading] = useState(false)
-  const [isJuspayInitiateFailed, setJuspayInitiateFailedStatus] = useState(false)
-  const [depositInProcess, setDepositProcessStatus] = useState(false)
-
-  const { amount, paymentUrl, paymentParameters, selectedPaymentMode, juspayCustomerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp } = store.PaymentStore
+  const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
+  const [isDeletingCard, setIsDeletingCard] = useState(false)
+  const { amount, paymentUrl, paymentParameters, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp } = store.PaymentStore
+  const { depositInProcess, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
-  const isJuspayMode = selectedPaymentMode === PaymentModes.JUSPAY
   const paytmWallet = ((walletsList || []).filter(({ name }) => (name || '').toLowerCase().includes('paytm')) || [])[0]
   const isPaytmAppExist = ((availableApps || []).filter(({ appName }) => (appName || '').toLowerCase().includes('paytm')) || [])[0]
 
-  const initiateHyperSdk = async (withLoader = false) => {
+  const initiatePaymentSDK = async (withLoader = false) => {
     if (withLoader) setLoading(true)
-    const { status = '' } = await Juspay.initiateHyperSdk(juspayCustomerId)
-    setJuspayInitiateFailedStatus(status !== 'success')
+    const initiated = await PaymentService.initSDK(customerId)
+    setPaymentInitiateFailedStatus(!initiated)
     if (withLoader) setLoading(false)
     return true
   }
 
-  const juspayErrorListener = useCallback(({ juspayError, isAborted }) => {
+  const errorListener = useCallback(({ customError, isAborted }) => {
+    Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
     store.PaymentStore.clearPaymentState(false, isAborted)
     store.ToasterStore.showSnackbar({
       id: ScreenId,
       status: SNACKBAR_STATUS.ERROR,
-      error: 'accountApi.juspayError',
-      dynamicValues: { juspayError }
+      error: 'accountApi.paymentCustomError',
+      dynamicValues: { customError }
     })
   }, [])
 
-  const juspaySuccessListener = useCallback((payload) => {
+  const successListener = useCallback((response) => {
+    Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
     store.PaymentStore.clearPaymentState(true)
-    store.PaymentStore.updateTransactionId(payload.orderId)
+    store.PaymentStore.updateTransactionId(response.orderId)
     navigation.navigate('CashierPaymentStatus')
   }, [])
 
   useEffect(() => {
     (async () => {
       setLoading(true)
-      Juspay.init(juspayErrorListener, juspaySuccessListener)
       const paymentMode = await store.PaymentStore.getPaymentStoreData()
-      if (PaymentModes.JUSPAY === paymentMode) {
-        await initiateHyperSdk()
-        const { availableApps = [] } = await Juspay.getAvailableApps()
-        store.PaymentStore.updateAvailableApps(availableApps)
-      }
+      PaymentService.init(paymentMode, errorListener, successListener)
+      await initiatePaymentSDK()
+      const availableApps = await PaymentService.getAvailableUpiApps()
+      store.PaymentStore.updateAvailableApps(availableApps)
       setLoading(false)
     })()
-    return Juspay.terminate
+    return PaymentService.terminate()
   }, [])
 
   useEffect(() => {
@@ -102,22 +102,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }, [lastBankUpdatedTimeStamp])
 
-  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
-    Keyboard.dismiss()
-    console.log('onDeposit')
-    setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
-      clicked_item_text: 'Add Cash',
-      selected_amount: amount,
-      deposit_code: appliedDepositCode || ''
-    })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash()
-    if (clientTokenExpiry > +new Date() && orderId && isJuspayMode) {
-      await cb?.(clientAuthToken, orderId)
-    }
-    setDepositProcessStatus(false)
-  }
-
   const onNetBankingPress = async (bank) => {
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
@@ -130,7 +114,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      return await Juspay.netBanking(orderId, clientAuthToken, bank.code)
+      return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.code)
     })
   }
 
@@ -146,7 +130,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      return await Juspay.wallet(orderId, clientAuthToken, wallet.code)
+      return await PaymentService.payWithWallet(orderId, clientAuthToken, wallet.code)
     })
   }
 
@@ -161,7 +145,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      return await Juspay.getSavedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
+      return await PaymentService.payWithCard(orderId, clientAuthToken, card)
     })
   }
 
@@ -183,12 +167,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         {
           actionText: 'YES',
           action: async () => {
-            setDepositProcessStatus(true)
+            setIsDeletingCard(true)
             const deleted = await store.PaymentStore.deleteCard(paymentOptionId)
             if (deleted) {
               await store.PaymentStore.getPaymentStoreData()
             }
-            setDepositProcessStatus(false)
+            setIsDeletingCard(false)
           }
         },
       ]
@@ -206,7 +190,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      return Juspay.upiIntent(orderId, clientAuthToken, app.packageName)
+      return PaymentService.payWithUpiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 
@@ -220,13 +204,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      const { status } = await Juspay.isAppReady()
-      if (status) {
-        await Juspay.paytmAllInOne(orderId, clientAuthToken, true)
-      } else {
-        return await Juspay.wallet(orderId, clientAuthToken, paytmWallet?.code)
-      }
-      return true
+      return await PaymentService.payWithWallet(orderId, clientAuthToken, paytmWallet.code)
     })
   }
 
@@ -272,7 +250,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   useEffect(() => {
-    if (paymentUrl.length > 0) {
+    if (paymentUrl?.length > 0) {
       const paymentMethodOptions = getPaymentMethodOptions()
       navigation.navigate('BrowserView', {
         uri: paymentUrl,
@@ -284,13 +262,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     }
   }, [paymentUrl])
 
-  if (isJuspayInitiateFailed) {
+  if (isPaymentInitiateFailed) {
     return (
       <View style={styles.Container}>
         <ScreenHeader title={'Add Cash'} />
         <View style={styles.SdkInitiateFailedContainer}>
           <CustomText>Failed to initiate payment. Please retry</CustomText>
-          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} >
+          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={() => initiatePaymentSDK(true)} >
             <CustomText style={styles.ButtonText}>RETRY</CustomText>
           </CustomTouchableOpacity>
         </View>
@@ -348,7 +326,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         <Loader />
       ) : (
         <>
-          { depositInProcess ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/> : null }
+          { (depositInProcess || isDeletingCard) ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/> : null }
 
           <View style={styles.AddAmountContainer}>
             <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
@@ -356,7 +334,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
           </View>
           <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
 
-            {(Device.isAndroid && (isPaytmAppExist || paytmWallet)) ? <RecommendedSection/> : null}
+            {(Device.isAndroid && isPaytmAppExist && !!paytmWallet) ? <RecommendedSection/> : null}
 
             {cardList?.length ? <CardPaymentMethod title={'VIEW SAVED CREDIT / DEBIT CARDS' }/> : null}
 

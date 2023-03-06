@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 
 import { Button, CustomLottieView, CustomTouchableOpacity } from '@components'

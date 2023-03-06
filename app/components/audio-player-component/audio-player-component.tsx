@@ -73,6 +73,9 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
     if (audioManager) {
       store.AudioPlayerStore.setTitle(audioManager.getTitle())
       store.AudioPlayerStore.setTotalDuration(Math.round(audioManager.getTotalDuration()))
+      if (shouldPlayAudio) {
+        playAudio()
+      }
     }
   }
 
@@ -111,7 +114,7 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
   }, [isMiniPlayer, shouldPlayAudio])
 
   useEffect(() => {
-    if (audio && audio !== currentAudio && specialThemeAnthemConfig?.enabled) {
+    if ((audio && audio !== currentAudio && specialThemeAnthemConfig?.enabled) || !audioManager || !audioAdapter) {
       currentAudio = audio
       loadAudio()
     }

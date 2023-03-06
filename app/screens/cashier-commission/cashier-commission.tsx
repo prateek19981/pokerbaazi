@@ -12,7 +12,6 @@ import { useTheme } from '@theme'
 
 import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog'
 import TDSIcon from './assets/tds-icon.svg'
-import SliderDragArrow from '../cashier-withdraw-funds/assets/slider-drag-arrow.svg'
 
 import { makeStyles } from './cashier-commission.styles'
 
@@ -353,7 +352,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                   endColor={colors.palette.greyEB}
                   limit={0}
                 />
-                <SliderDragArrow />
               </View>
               <View style={styles.WithdrawLimitDivider} />
               <View style={styles.WithdrawLimitHeaderView}>
@@ -368,7 +366,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                   endColor={colors.palette.greyEB}
                   limit={dailyTransactionAmountLimitUsedCommission}
                 />
-                <SliderDragArrow />
               </View>
             </CardView>
             <CardView style={styles.KycStatusContainer}>

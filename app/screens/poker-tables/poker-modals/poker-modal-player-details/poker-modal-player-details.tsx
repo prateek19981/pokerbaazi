@@ -5,7 +5,6 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { GAME_LIST_TYPE, SNACKBAR_STATUS } from '@constants'
-import { config } from '@config'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
@@ -270,7 +269,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       location: gameAnonymous && isOpponent ? '' : location,
       isAnonymous: gameAnonymous,
       isTourney,
-      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects,
+      throwingObjectsEnabled: userSeated,
       isAllInFold
     })
     currentUserId.current = userId

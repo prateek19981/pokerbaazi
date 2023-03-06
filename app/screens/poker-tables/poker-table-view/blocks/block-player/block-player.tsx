@@ -1,821 +1,420 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo } from 'react'
-import { Animated, Easing, View, ViewStyle } from 'react-native'
+import React, { forwardRef, useRef, useCallback, useImperativeHandle, ForwardedRef, Ref, useMemo } from 'react'
+import { StyleProp, ViewStyle, Pressable, View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, IconAvatar } from '@components'
-import { Device, getAvatarIcon, images, isNumber } from '@utils'
 import { colors } from '@theme'
-
-import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.props'
-import { scaleAvatar, styles } from './block-player.styles'
 import { useStores } from '@models'
+import { CustomTextInput, CustomFastImage } from "@components"
+import { Device, images, getAvatarIcon, TOGGLE, animateTiming } from '@utils'
 
-const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
+import { styles, PLAYER_HEIGHT } from './block-player.styles'
+import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { SeatButton, SeatButtonRef } from './seat-buttons/seat-buttons'
+import { StatusLabels, StatusLabelsRef, BlockPlayerTurnsBadge } from './status-labels/status-labels'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
+import { LayoutType } from '../../import/use-game-points-layout'
 
-const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
-
-const getBadgeStyle = (turn) => {
-  if (turn) {
-    return styles[upperFirst(turn)]
-  }
+export interface BlockPlayerProps {
+  username?: string
+  balance?: string
+  avatar?: number
+  point: AnimatedPoint
+  visibility?: boolean
+  style?: StyleProp<ViewStyle>
+  seatIndex?: number
+  duration: DURATION_TYPE
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+  onPress?: (seatIndex: number) => void
 }
 
-const getBadgeTextStyle = (turn) => {
-  if (turn) {
-    return styles[upperFirst(turn) + "Text"]
-  }
+export interface BlockPlayerRef {
+  getUsername?: () => string
+  setUsername?: (value: string) => void
+  getBalance?: () => string
+  setBalance?: (value: string) => void
+  getAvatar?: () => number
+  setAvatar?: (avatarId: number) => void
+  getVisibility?: () => boolean
+  setVisibility?: (animate: boolean, value: boolean) => Promise<void>
+  bump: (animate?: boolean) => Promise<void>
+  flip: (animate?: boolean) => Promise<void>
+  getSeat(): SeatButtonRef,
+  getStatus(): StatusLabelsRef
+  getBountyChip(): BountyChipsRef
+  updateBorder: (color?: string) => void
+  handStrength: (animate: boolean, types: string[]) => void
 }
 
-const imageAction = {
-  seatStatusImage: {
-    none: images['image_seat_plus'],
-    empty: images['image_seat_empty'],
-    reserved: images['image_seat_reserved']
-  },
-  userStatusImage: {
-    sitOut: images['image_sitting_out'],
-  }
+export interface BlockPlayersProps {
+  points: PlayerPoints
+  duration: DURATION_TYPE
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+  onPress?: (seatIndex: number) => void
 }
 
-const badgeActions = [
-  { value: 'call', title: 'Call', black: false, big: false },
-  { value: 'fold', title: 'Fold', black: false, big: false },
-  { value: 'raise', title: 'Raise', black: false, big: false },
-  { value: 'check', title: 'Check', black: false, big: false },
-  { value: 'allin', title: 'All in', black: false, big: false },
-  { value: 'straddle', title: 'Straddle', black: false, big: false },
-  { value: 'muck', title: 'Muck', black: true, big: true },
-  { value: 'sb', title: 'SB', black: false, big: false },
-  { value: 'bb', title: 'BB', black: false, big: false },
-  { value: 'waitingForBlinds', title: 'Waiting for Blinds', black: true, big: false },
-  { value: 'waitingForRebuy', title: 'Waiting For Rebuy', black: true, big: false }
-]
+export interface BlockPlayersRef {
+  getByIndex: (index: number) => BlockPlayerRef
+  getAll: () => BlockPlayerRef[]
+  showPlaceholder: (userData) => void
+}
 
-const otherBadgeActions = [
-  { value: 'extraTime', title: 'Extra Time', black: true, big: false },
-  { value: 'disconnectedTime', title: 'Disconnect Time', black: true, big: false }
-]
+const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
-const badgeLabelsType = [
-  { value: 'action', }, { value: 'otherAction' }
-]
+export { BlockPlayerTurnsBadge }
 
-export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
-  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom, onLongPressHandler } = props
+export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
-  const anim = useMemo(() => {
-    const _scaleAvatar = isZoom ? 0 : scaleAvatar
-    return {
-      container: {
-        opacity: Animated.multiply(blockOpacity, visible),
-        transform: [
-          { translateX: point.x },
-          { translateY: point.y },
-          { scale: Animated.add(_scaleAvatar, Animated.multiply(visible, 1 - _scaleAvatar)) },
-        ]
-      } as Animated.WithAnimatedObject<ViewStyle>,
-      status: {
-        transform: [
-          { scale: status.userStatusImage },
-        ]
-      },
-      cross: {
-        opacity: Animated.multiply(blockOpacity, Animated.subtract(1, visible)),
-        // TODO - Need to verify the translation formula.
-        transform: [
-          { translateY: point.y },
-          { translateX: point.x },
-          // { translateX: Animated.add(point.x, Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1))) },
-          // {
-          //   translateY: Animated.add(point.y, Animated.multiply(45 * Device.tableScale,
-          //     Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
-          //   ))
-          // },
-          { scale: status.seatStatusImage }
-        ],
-      },
-      blackout: {
-        opacity: and(visible, status.isFade)
-      },
+  const { style } = props
+  const { username = 'User', balance = '100.00', avatar = 1, point, visibility = false, onPress, seatIndex = -1, duration: DURATION, blocksNotInitialized } = props
+  const store = useStores()
+
+  const imageSource = images[getAvatarIcon()]
+  const flareSource = images['image_sun_flare']
+  const dividerSource = images['image_divider']
+  const dividerWinnerSource = images['image_winner_divider']
+  const backgroundSource = images['image_winner_background']
+
+  const imageRef = useRef(null)
+
+  const seatRef = useRef<SeatButtonRef>(null)
+  const statusRef = useRef<StatusLabelsRef>(null)
+  const bountyChipRef = useRef<BountyChipsRef>(null)
+
+  const typesRef = useRef(null)
+  const usernameValue = useRef(username)
+  const usernameText = useRef(username)
+  const balanceValue = useRef(`${balance}`)
+
+  const usernameRef = useRef(null)
+  const balanceRef = useRef(null)
+
+  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
+  const scaleProgress = useSharedValue(0, true)
+  const flipProgress = useSharedValue(0, true)
+  const typesProgress = useSharedValue(0, true)
+
+  const badgeColor = useSharedValue(colors.palette.grey70, true)
+
+  const avatarValueRef = useRef<number>(avatar)
+  const visibilityValueRef = useRef<boolean>(visibility)
+
+  const containerStyle = useAnimatedStyle(() => {
+
+    const coords = getPointCoordinates(
+      point.params.value,
+      point.points.seatShiftActual,
+      point.points.seatShiftTarget,
+      point.points.seatShiftTimeline,
+      point.points.spreadingTimeline,
+    )
+    const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
+
+    return Device.isIOS || blocksNotInitialized.value ? {
+      transform: [
+        { translateX: coords.translateX },
+        { translateY: coords.translateY + 15 * Device.tableScale },
+        { scale: scaleValue },
+      ],
+    } : {
+      translateX: coords.translateX,
+      translateY: coords.translateY + 15 * Device.tableScale,
+      scaleX: scaleValue,
+      scaleY: scaleValue,
     }
-  }, [point, status, visible])
+  })
+
+  const playerStyle = useAnimatedStyle(() => {
+
+    const scale = interpolate(visibilityProgress.value, [0, 1], [0.75, 1])
+
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity: visibilityProgress.value,
+      transform: [{ scale }],
+    } : {
+      opacity: visibilityProgress.value,
+      scaleX: scale,
+      scaleY: scale,
+    }
+  })
+
+  const avatarStyle = useAnimatedStyle(() => {
+    const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0])
+    return {
+      transform: [
+        { rotateY: `${rotate}deg` },
+        { perspective: 1000 }
+      ],
+    }
+  })
+
+  const badgeStyle = useAnimatedStyle(() => {
+    return {
+      borderColor: badgeColor.value,
+    }
+  })
+
+  const typesStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(typesProgress.value, [0, 1], [0, 1])
+    const scale = interpolate(typesProgress.value, [0, 1], [0, 1])
+    const translateY = interpolate(typesProgress.value, [0, 1], [0, PLAYER_HEIGHT * 0.25])
+
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity,
+      transform: [{ scale }, { translateY }],
+    } : {
+      opacity,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
+    }
+  }, [])
+
+  // Externally exposed methods
+  useImperativeHandle(ref, () => ({
+
+    getUsername: () => {
+      return usernameValue.current
+    },
+
+    setUsername: (value: string) => {
+      usernameValue.current = value
+
+      if (value.length > 10) {
+        value = value.substring(0, 7).replace(/\s*$/, '') + '...'
+      }
+      if (value !== usernameText.current) {
+        usernameText.current = value
+        usernameRef?.current?.setNativeProps({ text: `${value}`, })
+      }
+    },
+
+    getBalance: () => {
+      return balanceValue.current
+    },
+
+    setBalance: (value: string) => {
+      if (value !== balanceValue.current) {
+        balanceValue.current = value
+        balanceRef?.current?.setNativeProps({ text: `${value || 0}`, })
+      }
+    },
+
+    getAvatar: () => {
+      return avatarValueRef.current
+    },
+
+    setAvatar: (avatarId: number) => {
+      if (imageRef.current && (avatarId !== avatarValueRef.current)) {
+
+        const source = images[getAvatarIcon(avatarId, store)]
+        avatarValueRef.current = avatarId
+        imageRef.current?.setNativeProps({ source })
+      }
+    },
+
+    getVisibility: () => {
+      return visibilityValueRef.current
+    },
+
+    setVisibility: async (animate, value: boolean | typeof TOGGLE) => {
+      if (visibilityValueRef.current !== value || value === TOGGLE) {
+        visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
+        await animateTiming(visibilityProgress, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+      }
+    },
+
+    bump: async (animate = true): Promise<void> => {
+      const duration = DURATION.WINNER_BUMP_DURATION
+      const delay = DURATION.WINNER_BUMP_DELAY
+
+      scaleProgress.value = 0
+      await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.linear })
+    },
+
+    flip: async (animate = true): Promise<void> => {
+      const duration = 250
+
+      flipProgress.value = 0
+
+      await animateTiming(flipProgress, 1, animate && { duration, easing: Easing.linear })
+    },
+
+    updateBorder: async (color?: string) => {
+      badgeColor.value = color || colors.palette.grey70
+    },
+
+    handStrength: async (animate, types: []) => {
+      const value = types.filter((type: string) => type && type.length)
+      typesRef?.current?.setNativeProps({ text: value.join('\n'), })
+
+      if (value.length) {
+        await animateTiming(typesProgress, 1, animate && { duration: 250, easing: Easing.linear })
+      } else {
+        await animateTiming(typesProgress, 0, animate && { duration: DURATION.RESET, easing: Easing.linear })
+      }
+    },
+
+    getSeat: () => seatRef.current,
+
+    getStatus: () => statusRef.current,
+
+    getBountyChip: () => bountyChipRef.current,
+
+  }))
 
   const onPressHandler = useCallback(() => {
-    onPress && onPress(seatId)
-  }, [onPress, seatId])
-
-  const seatStatus = useMemo(
-    () => (
-      <Animated.View style={[styles.SeatStatus, anim.container, anim.cross]}>
-        <CustomImage ref={playerRef.seatStatusImageRef} source={images['image_seat_plus']} style={styles.SeatStatusIcon}/>
-      </Animated.View>
-    ),
-    [anim]
-  )
-
-  const badgeLabelsComponent = useMemo(() => badgeLabelsType.map(({ value }) => {
-    const userStatus = status[value]
-    const animatedValue = and(visible, userStatus.value)
-    return (
-      <Animated.View
-        key={value}
-        ref={userStatus.viewRef}
-        style={[
-          styles.BadgeLabelContainer,
-          { opacity: Animated.multiply(blockOpacity, animatedValue) }
-        ]}
-      >
-        <CustomTextInput
-          ref={userStatus.inputRef}
-          style={styles.BadgeBlackText}
-          underlineColorAndroid={null}
-          textAlignVertical={'center'}
-          editable={false}
-        />
-      </Animated.View>
-    )
-
-  }), [])
+    onPress && onPress(seatIndex)
+  }, [onPress, seatIndex])
 
   return (
     <>
-      {seatStatus}
-
-      <Animated.View
-        style={[
-          styles.Container,
-          styles.ImageContainer,
-          anim.container
-        ]}
-      >
-        <CustomImageBackground source={images['image_sun_flare']} style={styles.AvatarContainer}>
-          <IconAvatar ref={playerRef.avatarRef} animated={true} icon={getAvatarIcon()} style={styles.AvatarInner} />
-
-          <Animated.View style={[styles.AvatarInner, styles.Blackout, anim.blackout]} />
-
-          {/*  User Status */}
-          <Animated.View style={[styles.StatusContainer, anim.status]}>
-            <CustomImage ref={playerRef.userStatusImageRef} source={images['sitting-out']} style={styles.UserStatusIcon}/>
+      <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
+        <SeatButton duration={DURATION} ref={seatRef} blocksNotInitialized={blocksNotInitialized} />
+        <Animated.View style={[styles.TypesContainer, typesStyle]}>
+          <CustomFastImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
+          <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
+          <CustomFastImage style={styles.TypesDivider} source={dividerWinnerSource} />
+        </Animated.View>
+        <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
+          <Animated.View style={[styles.Avatar, avatarStyle]}>
+            <CustomFastImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
+            <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
+          </Animated.View >
+          <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>
+            <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
+            <CustomFastImage source={dividerSource} style={styles.Divider} />
+            <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
           </Animated.View>
-
-        </CustomImageBackground>
-        <CustomImage ref={playerRef.fireRimRef} source={images['image_fire_rim']} style={styles.FireRimImage}/>
-      </Animated.View>
-
-      {/* ---------------------> Badge <---------------------- */}
-
-      <Animated.View
-        ref={playerRef.containerRef}
-        style={[
-          styles.Container,
-          styles.BadgeContainer,
-          anim.container,
-        ]}
-      >
-        <Animated.View ref={playerRef.blackoutRef} style={[styles.BadgeContainer, styles.BadgeBlackOutContainer, styles.Blackout, anim.blackout]} />
-
-        {badgeLabelsComponent}
-
-        <View ref={playerRef.noteIndicatorRef} style={styles.NoteIndicatorBlock}>
-          <CustomText style={styles.NoteIndicatorText}>N</CustomText>
-        </View>
-        <CustomTextInput ref={playerRef.nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
-        <CustomImage
-          source={images['image_divider']}
-          style={styles.Divider}
-        />
-        <CustomTextInput ref={playerRef.balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
-      </Animated.View>
-
-      <CustomTouchableOpacity style={[styles.Container, styles.TouchableContainer, anim.container]} onPress={onPressHandler} onLongPress={onLongPressHandler} activeOpacity={1}/>
+        </Animated.View>
+      </AnimatedPress>
+      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION} blocksNotInitialized={blocksNotInitialized}>
+        <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef} blocksNotInitialized={blocksNotInitialized}/>
+      </StatusLabels>
     </>
   )
+
 })
 
-export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
-  forwardRef((props: BlockPlayerProps, ref: Ref<BlockPlayerRef>) => {
-    const {
-      points,
-      onPress,
-      onStatusAnimationStart,
-      onStatusAnimationEnd,
-      onHideAnimationStart,
-      onHideAnimationEnd,
-      onShowAnimationStart,
-      onShowAnimationEnd,
-      duration,
-      blocksCommonValues,
-      isZoom
-    } = props
-    const store = useStores()
-    const table = store.PokerTables.activeTable
+export interface BlockPlayerPlaceholderRef {
+  setUsername?: (value: string) => void
+  setBalance?: (value: string) => void
+  setAvatar?: (avatarId: number) => void
+  setVisibility?: (value: boolean) => void
+}
 
-    const metadata = useMemo(() => points.playerImages.map((point, index) => {
-      const statusAnimated = null // Keeps reference of the animation running to show or hide badge
-      const playerSeated = false
+export interface BlockPlayerPlaceholderProps {
+  points: PlayerPoints
 
-      const playerRef = {
-        avatarRef: { current: null },
-        userStatusImageRef: { current: null }, // Status image on user avatar
-        seatStatusImageRef: { current: null }, // Status image on empty seat
-        nameRef: { current: null }, // Username in badge
-        balanceRef: { current: null }, // User's balance in badge
-        containerRef: { current: null }, // Badge container
-        noteIndicatorRef: { current: null }, // User badge notes indicator
-        blackoutRef: { current: null }, // Black overlay
-        fireRimRef: { current: null } // Avatar background/rim
+}
+export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderProps, ref: ForwardedRef<BlockPlayerPlaceholderRef>) => {
+
+  const { points } = props
+  const store = useStores()
+
+  const imageSource = images[getAvatarIcon()]
+  const flareSource = images['image_sun_flare']
+  const dividerSource = images['image_divider']
+
+  const containerRef = useRef(null)
+  const imageRef = useRef(null)
+  const balanceRef = useRef(null)
+  const usernameRef = useRef(null)
+
+  const containerStyle = useMemo(() => {
+
+    const pointsConfig = points.tableConfig[LayoutType.Seat]
+    const point = pointsConfig.points[0]
+    return ({
+      position: 'relative',
+      display: 'none',
+      transform: [
+        { translateX: point.x },
+        { translateY: point.y + 15 * Device.tableScale }
+      ]
+    }) as ViewStyle
+  }, [])
+
+  // Externally exposed methods
+  useImperativeHandle(ref, () => ({
+
+    setUsername: (value: string) => {
+      if (value.length > 10) {
+        value = value.substring(0, 7).replace(/\s*$/, '') + '...'
       }
+      usernameRef?.current?.setNativeProps({ text: `${value}`, })
+    },
 
-      const visible = blocksCommonValues.animatedValues.seatsTaken[index] // Manage visibility of whole block
+    setBalance: (value: string) => {
+      balanceRef?.current?.setNativeProps({ text: `${value || 0}` })
+    },
 
-      const status = {
-        isFade: new Animated.Value(0),
-        seatStatusImage: new Animated.Value(1),
-        userStatusImage: new Animated.Value(0),
-        statusName: 'none',
-        statusType: 'seatStatusImage',
-        action: { value: new Animated.Value(0), viewRef: { current: null }, inputRef: { current: null } },
-        otherAction: { value: new Animated.Value(0), viewRef: { current: null }, inputRef: { current: null } },
-      }
+    setAvatar: (avatarId: number) => {
+      const source = images[getAvatarIcon(avatarId, store)]
+      imageRef.current?.setNativeProps({ source })
+    },
 
-      const setImageStatus = (statusName: string) => {
-        if (statusName in imageAction.userStatusImage) { // Setting user image status
-          playerRef.userStatusImageRef.current && playerRef.userStatusImageRef.current.setNativeProps({ source: imageAction.userStatusImage[statusName] })
-        } else if (statusName in imageAction.seatStatusImage) { // Setting seat image status
-          if ((blocksCommonValues.values.currentUserSeated && statusName === 'none') || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
-            playerRef.seatStatusImageRef.current && playerRef.seatStatusImageRef.current.setNativeProps({ source: imageAction.seatStatusImage['empty'] })
-          } else {
-            playerRef.seatStatusImageRef.current && playerRef.seatStatusImageRef.current.setNativeProps({ source: imageAction.seatStatusImage[statusName] })
-          }
-        } else {
-          // Uncomment this to debug missing/unhandled statuses
-          // Logger.warn('Status not found', statusName)
-        }
-      }
-
-      const setBorderColor = (userId?: number, userNotes = [], userName = '') => {
-        const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
-        const userNote = table?.newGameEngine ? userNotes.find(user => user.userName === userName) : userNotes.find(user => user.userId === userId)
-        if (userNote) {
-          if (userNote.color && colorRegex.test(userNote.color)) {
-            playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
-          } else if (userNote?.color === '') {
-            playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({
-              borderColor: colors.palette.grey70,
-              borderWidth: 0.5 * Device.tableScale
-            })
-          }
-
-          if (userNote.message) {
-            playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'flex', opacity: 1 })
-          } else {
-            playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
-          }
-        } else {
-          // Clearing out left-over border due to disconnection
-          playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({
-            borderColor: colors.palette.grey70,
-            borderWidth: 0.5 * Device.tableScale
-          })
-          playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
-        }
-      }
-
-      // This will track the current action/status of user, the value param here will decide whether the badge will fade or not
-      const statusName = { label: 'none', type: 'action', value: new Animated.Value(0) }
-
-      const setName = (name?: string) => {
-        name = (name && name.length > 10) ? `${name.split('').splice(0, 7).join('')}...` : name
-        playerRef.nameRef.current && playerRef.nameRef.current.setNativeProps({ text: `${name || ''}` })
-      }
-
-      const setBalance = (balance?: string) => {
-        playerRef.balanceRef.current && playerRef.balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
-      }
-
-      const setBadgeStatus = (userStatus: string, value: string) => {
-        if (!status[userStatus]) return
-
-        if (value === 'waitingForBlinds') {
-          status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ text: '' })
-          status[userStatus].viewRef.current && status[userStatus].viewRef.current.setNativeProps({ style: { backgroundColor: colors.transparent } })
-        } else {
-          const isBlack = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.black // Finding badges with black background
-          const isBig = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.big // Finding badges with black background and increased height
-          const viewStyle = isBlack ? styles.BadgeBlack : { ...styles.LastTurnBadge, ...getBadgeStyle(value) }
-          const inputStyle = isBlack ? (isBig ? styles.BadgeBlackTextBig : styles.BadgeBlackText) : { ...styles.LastTurnBadgeText, ...getBadgeTextStyle(value) }
-          const statusValue = [...otherBadgeActions, ...badgeActions].find(val => val.value === value)?.title || ''
-
-          if (status[userStatus] && statusValue) {
-            status[userStatus].viewRef.current && status[userStatus].viewRef.current.setNativeProps({ style: viewStyle })
-            status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ style: inputStyle })
-            status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ text: `${statusValue}` })
-          }
-        }
-      }
-
-      const setAvatar = (avatarId?: number) => { playerRef.avatarRef.current?.setIcon(getAvatarIcon(avatarId, store)) }
-
-      const setUserOnFire = (onFire: boolean) => {
-        playerRef.fireRimRef.current && playerRef.fireRimRef.current.setNativeProps({ opacity: onFire ? 1 : 0 })
-      }
-
-      return {
-        playerRef,
-        statusAnimated,
-        playerSeated,
-        setBadgeStatus,
-        setAvatar,
-        setImageStatus,
-        point,
-        visible,
-        status,
-        statusName,
-        setName,
-        setBalance,
-        setBorderColor,
-        setUserOnFire
-      }
-    }), [points])
-
-    const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForRebuy']
-
-    const setEmpty = (showEmpty: boolean) => {
-      metadata.forEach(meta => {
-        meta.playerRef.seatStatusImageRef.current.setNativeProps({ source: imageAction.seatStatusImage[showEmpty ? 'empty' : 'none'] })
-      })
-    }
-
-    const status = (time: number, seatId: number, statusName: string, isSitOut = false) => {
-      const meta = metadata[seatId]
-      if (meta) {
-        // if (meta.statusName.label === 'fold' && !forceRemoveFold) return // Only resetting fold state when new game starts
-
-        // This is for handling the use case when user rejoins in a Tournament
-        // only for this case, we will get 'rejoin' status
-        // Do nothing if user is folded and rejoins
-        // Changing status to none so that user will be active when user is 'sit-out' and rejoins
-        // Ignore in case of zoom if user is folded and statusName is inuse coming from seat-info
-        if (meta.statusName.label === 'fold' && (statusName === 'rejoin' || statusName === "inuse")) return
-
-        if ((meta.statusName.label === 'sitOut' || !isSitOut) && statusName === 'rejoin') {
-          statusName = 'none'
-        }
-
-        // if(meta.sta)
-
-        // Fade player image and badge
-        if (['fold', 'waitingForBlinds', 'sitOut', 'disconnected'].includes(statusName) || isSitOut) {
-          meta.status.isFade.setValue(1)
-        } else {
-          meta.status.isFade.setValue(0)
-        }
-
-        // Return if we receive same status name
-        // Here none is made exception, because to remove reserve status from image in case of auto buyIn closes
-        if (meta.status.statusName === statusName && meta.statusName.label === statusName && statusName !== 'none') return
-
-        if (turns.includes(statusName)) {
-          meta.status['otherAction'].value.setValue(0) // Removing extra timer and disconnected timer badge when we receive any turn badge
-        }
-
-        // Finding user status for badge
-        let userBadgeStatus = null
-
-        if (badgeActions.find(val => val.value === statusName)) {
-          userBadgeStatus = 'action'
-        } else if (otherBadgeActions.find(val => val.value === statusName)) {
-          userBadgeStatus = 'otherAction'
-        }
-
-        // If user gets status of none i.e. active in the game and user was previously in waitingForBlinds then hide waitingForBlinds badge
-        // Maybe manage this exception in better way
-        if (statusName === 'none' && meta.statusName.label === 'waitingForBlinds') {
-          meta.status['action'].value.setValue(0)
-        }
-
-        // Below is to store the current status/action of the user
-        if (statusName !== 'none') { // If status is not none then only set badge
-          meta.statusName.label = statusName
-          meta.statusName.type = userBadgeStatus
-        }
-
-        // Below block is just for animation and setting the status/badge
-        if (userBadgeStatus) {
-          const current = meta.status[userBadgeStatus].value
-
-          if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
-            onStatusAnimationStart && onStatusAnimationStart()
-            if (meta.statusAnimated) {
-              meta.statusAnimated.stop()
-            }
-
-            if (time > 0) {
-              current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
-            }
-
-            Animated.timing(current, {
-              // This animation has one another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
-              toValue: 0,
-              duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
-              easing: Easing.linear,
-              useNativeDriver: true
-            }).start(({ finished }) => {
-              if (finished) {
-                meta.setBadgeStatus(userBadgeStatus, statusName)
-              }
-              meta.statusAnimated = null
-              onStatusAnimationEnd && onStatusAnimationEnd()
-
-              Animated.timing(current, {
-                toValue: 1,
-                duration: (duration.PLAYER_BADGE_SHOW - time) / 2,
-                easing: Easing.linear,
-                useNativeDriver: true
-              }).start()
-            })
-
-          } else {
-            meta.setBadgeStatus(userBadgeStatus, statusName)
-            current && current.setValue(1)
-          }
-        }
-
-        // Finding user status for image
-        let userImageStatus
-
-        if ([...turns, 'none', 'waitingForBlinds'].includes(statusName)) {
-          meta.status.userStatusImage.setValue(0)
-        }
-        if (['none', 'empty', 'reserved'].includes(statusName)) {
-          userImageStatus = 'seatStatusImage'
-        } else if (['sitOut'].includes(statusName) || isSitOut) {
-          userImageStatus = 'userStatusImage'
-        }
-
-        if (userImageStatus) {
-
-          const currentStatus = meta.status[userImageStatus]
-          const prvStatus = meta.status[meta.status.statusType]
-
-          meta.status.statusName = statusName
-          meta.status.statusType = userImageStatus
-
-          if (isNumber(time) && time < duration.PLAYER_IMAGE_STATUS) {
-
-            if (meta.statusAnimated) {
-              meta.statusAnimated.stop()
-            }
-
-            if (time > 0) {
-              prvStatus && prvStatus.setValue(time / duration.PLAYER_IMAGE_STATUS)
-            }
-
-            meta.statusAnimated = prvStatus && Animated.timing(prvStatus, {
-              // This animation has one another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
-              toValue: 0,
-              duration: (duration.PLAYER_IMAGE_STATUS - time) / 2,
-              easing: Easing.linear,
-              useNativeDriver: true,
-            }).start(({ finished }) => {
-
-              if (finished) {
-              // Setting empty seat if user is seating or game is tourney
-                meta.setImageStatus(isSitOut ? 'sitOut' : statusName)
-              }
-              meta.statusAnimated = null
-              onStatusAnimationEnd && onStatusAnimationEnd()
-
-              currentStatus && Animated.timing(currentStatus, {
-                toValue: 1,
-                duration: (duration.PLAYER_IMAGE_STATUS - time) / 2,
-                easing: Easing.linear,
-                useNativeDriver: true,
-              }).start()
-            })
-
-          } else {
-            meta.setImageStatus(isSitOut ? 'sitOut' : statusName)
-            prvStatus && prvStatus.setValue(0) // Hide previous status
-            currentStatus && currentStatus.setValue(1) // Show current status
-          }
-        }
-      }
-    }
-
-    const clean = (roundResp = false, flipResp = false, resetResp = false) => {
-      for (let i = 0; i < metadata.length; i++) {
-        if (flipResp && (['fold', 'muck'].includes(metadata[i].statusName.label))) {
-          continue
-        }
-        if (roundResp && (metadata[i].statusName.label === 'fold' || metadata[i].statusName.label === 'allin')) {
-          continue
-        }
-
-        const otherStatus = metadata[i].status['otherAction']
-        otherStatus && otherStatus.value.setValue(0)
-
-        if (metadata[i].statusName.label !== 'waitingForBlinds') {
-          const status = metadata[i].status['action']
-          status.value && status.value.setValue(0)
-          metadata[i].statusName.label = 'none'
-          metadata[i].statusName.type = 'action'
-        }
-      }
-
-      metadata.forEach((meta) => {
-        if (!['waitingForBlinds', 'sitOut'].includes(meta.status.statusName)) {
-          let statusType
-          if (['none', 'empty', 'reserved'].includes(meta.status.statusType)) {
-            statusType = 'seatStatusImage'
-          } else if (['sitOut', 'waitingForBlinds', 'fold'].includes(meta.status.statusType)) {
-            statusType = 'userStatusImage'
-          }
-
-          meta.status[statusType] && meta.status[statusType].setValue(0)
-          resetResp && meta.status.isFade.setValue(0)
-          meta.status.statusName = 'none'
-          meta.status.statusType = 'seatStatusImage'
-        } else {
-
-        }
-      })
-    }
-
-    const show = (time: number, user, userNotes) => {
-      const meta = metadata[user.seatId]
-      if (meta) {
-        onShowAnimationStart && onShowAnimationStart()
-        if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
-          setEmpty(true)
-        }
-        status(time, user.seatId, user.state, user.isSitOut)
-        meta.setName(user.username)
-        meta.setBalance(user.stake)
-        !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
-        meta.setAvatar(user.avatarId)
-        meta.playerSeated = true
-
-        if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
-          time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
-          Animated.timing(meta.visible, {
-            toValue: 1,
-            duration: duration.PLAYER_IMAGE_SHOW - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            onShowAnimationEnd && onShowAnimationEnd()
-          })
-        } else {
-          meta.visible.setValue(1)
-        }
-      }
-    }
-
-    const hide = (time: number, seatId: number) => {
-
-      const meta = metadata[seatId]
-
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
-        setEmpty(true)
+    setVisibility: (value:boolean) => {
+      if (value) {
+        containerRef.current.setNativeProps({ display: 'flex', position: 'absolute' })
       } else {
-        setEmpty(false)
+        containerRef.current.setNativeProps({ display: 'none', position: 'relative' })
       }
+    },
 
-      if (meta) {
+  }))
 
-        meta.status.statusName = null
-        meta.status.statusType = 'seatStatusImage'
-        meta.playerSeated = false
+  return (
+    <View ref={containerRef} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
+      <View style={[styles.Avatar, { transform: [{ translateY: -0.0125 }] }]}>
+        <CustomFastImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
+        <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
+      </View >
+      <View style={styles.Badge} pointerEvents={'none'}>
+        <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
+        <CustomFastImage source={dividerSource} style={styles.Divider} />
+        <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
+      </View>
+    </View>
+  )
 
-        const update = () => {
-          meta.playerRef.nameRef.current && meta.playerRef.nameRef.current.setNativeProps('')
-          meta.playerRef.balanceRef.current && meta.playerRef.balanceRef.current.setNativeProps('0')
-          meta.playerRef.containerRef.current && meta.playerRef.containerRef.current.setNativeProps({
-            borderColor: colors.palette.grey70,
-            borderWidth: 0.5 * Device.tableScale
-          })
-          meta.playerRef.noteIndicatorRef.current && meta.playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
-        }
+})
 
-        if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {
-          const start = 1 - (time / duration.PLAYER_IMAGE_HIDE)
-          time > 0 && meta.visible.setValue(start)
-          onHideAnimationStart && onHideAnimationStart()
-          Animated.timing(meta.visible, {
-            toValue: 0,
-            duration: duration.PLAYER_IMAGE_HIDE - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            update()
-            meta.setAvatar()
-            meta.status.seatStatusImage.setValue(1)
-            onHideAnimationEnd && onHideAnimationEnd()
-          })
-        } else {
-          meta.visible.setValue(0)
-          update()
-          meta.setAvatar()
-          meta.status.seatStatusImage.setValue(1)
-        }
-      }
-    }
+export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<BlockPlayersRef>) => {
+  const { points, duration, blocksNotInitialized, onPress } = props
 
-    const showMultiple = (time, users, userNotes, isZoom) => {
-      const animArray = []
-      // For zoom always setEmpty
-      if (isZoom) {
-        setEmpty(true)
-      }
-      users.forEach(user => {
-        const meta = metadata[user.seatId]
-        if (meta) {
-          onShowAnimationStart && onShowAnimationStart()
+  const playerRefs = useRef<BlockPlayerRef[]>([])
+  const placeholderRef = useRef<BlockPlayerPlaceholderRef>(null)
+  const timeoutRef = useRef(null)
 
-          meta.setBalance(user.stake)
-          if (!meta.playerSeated) {
-            status(time, user.seatId, user.state, user.isSitOut)
-            meta.setName(user.username)
-            !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
-            meta.setAvatar(user.avatarId)
-            meta.playerSeated = true
-            if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW_MULTIPLE) {
-              time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW_MULTIPLE)
-              animArray.push(Animated.timing(meta.visible, {
-                toValue: 1,
-                duration: duration.PLAYER_IMAGE_SHOW_MULTIPLE - time,
-                useNativeDriver: true,
-                easing: Easing.linear,
-              }))
-            } else {
-              meta.visible.setValue(1)
-            }
-          }
-        }
-      })
-      Animated.parallel(animArray).start(() => {
-        onShowAnimationEnd && onShowAnimationEnd()
-      })
-    }
+  useImperativeHandle(ref, () => ({
+    getByIndex: (index) => playerRefs.current[index],
+    getAll: () => playerRefs.current,
+    showPlaceholder: async (userData) => {
 
-    const hideMultiple = (time:number, seatIdArr:[]) => {
-      const animArr = []
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
-        setEmpty(true)
-      } else {
-        setEmpty(false)
-      }
-      seatIdArr.forEach(seatId => {
-        const meta = metadata[seatId]
-        if (meta) {
+      clearTimeout(timeoutRef.current)
 
-          meta.status.statusName = null
-          meta.status.statusType = 'seatStatusImage'
-          meta.playerSeated = false
+      const player = playerRefs.current.find(playerRef => playerRef.getUsername() === userData.username)
 
-          const update = () => {
-            meta.playerRef.nameRef.current && meta.playerRef.nameRef.current.setNativeProps('')
-            meta.playerRef.balanceRef.current && meta.playerRef.balanceRef.current.setNativeProps('0')
-            meta.playerRef.containerRef.current && meta.playerRef.containerRef.current.setNativeProps({
-              borderColor: colors.palette.grey70,
-              borderWidth: 0.5 * Device.tableScale
-            })
-            meta.playerRef.noteIndicatorRef.current && meta.playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
+      player?.setVisibility(false, false)
 
-            meta.setAvatar()
-            meta.status.seatStatusImage.setValue(1)
-            onHideAnimationEnd && onHideAnimationEnd()
-          }
+      placeholderRef.current?.setVisibility(true)
 
-          if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE_MULTIPLE) {
-            const start = 1 - (time / duration.PLAYER_IMAGE_HIDE_MULTIPLE)
-            time > 0 && meta.visible.setValue(start)
-            onHideAnimationStart && onHideAnimationStart()
-            animArr.push({
-              anim: Animated.timing(meta.visible, {
-                toValue: 0,
-                duration: duration.PLAYER_IMAGE_HIDE_MULTIPLE - time,
-                useNativeDriver: true,
-                easing: Easing.linear,
-              }),
-              fn: update
-            })
-          } else {
-            meta.visible.setValue(0)
-            update()
-            meta.setAvatar()
-            meta.status.seatStatusImage.setValue(1)
-          }
-        }
-      })
+      placeholderRef.current?.setUsername(userData.username)
+      placeholderRef.current?.setAvatar(userData.avatarId)
+      placeholderRef.current?.setBalance(userData.stake)
 
-      Animated.parallel(animArr.map(i => i.anim)).start(() => {
-        animArr.forEach(({ fn }) => {
-          fn()
-        })
-      })
+      timeoutRef.current = setTimeout(() => placeholderRef.current?.setVisibility(false), 100)
 
-    }
+      await new Promise(resolve => setTimeout(resolve, 32))
 
-    const init = (time: number | null, userInfo = [], userNotes = [], clear = false) => {
-      if (clear) { // Updating table seats on reconnection, when some user leaves on disconnection
-        metadata.forEach((_, index) => {
-          if (!userInfo.find(user => user.seatId === index)) {
-            hide(null, index)
-          }
-        })
-      }
+    },
 
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
-        setEmpty(true)
-      } else {
-        setEmpty(false)
-      }
+  }))
 
-      userInfo.forEach(user => {
-        const meta = metadata[user.seatId]
-        if (meta) {
-          meta.setName(user.username)
-          meta.setBalance(user.stake)
-          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
-          meta.setAvatar(user.avatarId)
-          status(time, user.seatId, user.state, user.isSitOut)
-          meta.visible.setValue(1)
-          meta.setUserOnFire(user.isOnFire)
-        }
-      })
-    }
-
-    const update = (time, userInfo) => {
-      userInfo.forEach(user => {
-        const meta = metadata[user.seatId]
-        if (meta) {
-          meta.setBalance(user.stake)
-          if (['muck', 'sitOut'].includes(user.state) || user.isSitOut) {
-            status(time, user.seatId, user.state, user.isSitOut)
-          }
-        }
-      })
-    }
-
-    const updateAvatar = (user) => {
-      const meta = metadata[user.seatId]
-      if (meta) {
-        meta.setAvatar(user.avatarId)
-      }
-    }
-
-    const balance = (amounts = []) => {
-      amounts.forEach(({ seatId, balance }) => {
-        const meta = metadata[seatId]
-        meta && meta.setBalance(balance)
-      })
-    }
-
-    const updateBorder = (seatId, params) => {
-      const { userId, userName, userNotes } = params
-      const meta = metadata[seatId]
-      !blocksCommonValues.values.isAnonymousTable && meta && meta.setBorderColor(userId, userNotes, userName)
-    }
-
-    const setOnFire = (seatIds = []) => {
-      metadata.forEach((meta, seatId) => meta.setUserOnFire(seatIds.includes(seatId)))
-    }
-
-    useImperativeHandle(ref, () => ({
-      init,
-      show,
-      hide,
-      showMultiple,
-      hideMultiple,
-      status,
-      clean,
-      updateAvatar,
-      balance,
-      updateBorder,
-      setOnFire,
-      update
-    }))
-
-    return (
-      <>
-        {metadata.map((meta, key) => (
-          <Player
-            key={`player-image-${key}`}
-            seatId={key}
-            blockOpacity={points.seatOpacity}
-            visible={meta.visible}
-            point={meta.point}
-            status={meta.status}
-            onPress={onPress}
-            statusName={meta.statusName}
-            playerRef={meta.playerRef}
-            isZoom={isZoom}
-            onLongPressHandler={store.PokerTables.formatBalance}
-          />
-        ))}
-      </>
-    )
-  }),
-  () => true
-)
+  return (<>
+    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} duration={duration} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(ref) => { playerRefs.current[seatIndex] = ref }} />)}
+    <BlockPlayerPlaceholder points={points} ref={placeholderRef}/>
+  </>)
+})

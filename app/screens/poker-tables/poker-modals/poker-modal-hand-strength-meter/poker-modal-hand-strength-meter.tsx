@@ -8,7 +8,7 @@ import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
-import { animateSpring } from '../../poker-table-view-new/blocks'
+import { animateSpring } from '../../poker-table-view/blocks'
 
 export const handStrengthDetails = [
   {

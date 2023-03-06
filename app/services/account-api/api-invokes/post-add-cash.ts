@@ -4,6 +4,7 @@ import { APIResult, BaseApiHandler } from '../network/api-types'
 import { config } from '@config'
 import { API_PATH } from '../network/api-constants'
 import { Device, getAppInstanceId } from '@utils'
+import { PaymentModes } from '@constants'
 
 export class PostAddCash implements BaseApiHandler {
   /**
@@ -21,7 +22,7 @@ export class PostAddCash implements BaseApiHandler {
   transformResponse = (payload) => {
     return ({ response }) => {
       const { data } = response
-      if (payload.gateway_code === 'juspay') {
+      if (payload.gateway_code === PaymentModes.JUSPAY) {
         const {
           id,
           order_id: orderId,
@@ -30,6 +31,16 @@ export class PostAddCash implements BaseApiHandler {
         } = data
 
         return { id, orderId, clientAuthToken, clientTokenExpiry: +new Date(clientTokenExpiry) }
+      } else if (payload.gateway_code === PaymentModes.RAZORPAY) {
+        return {
+          orderId: data?.order_id,
+          txnId: data?.txnid,
+          amount: data?.amount_in_paise,
+          customerDetails: {
+            email: data?.email,
+            mobile: data?.mobile
+          }
+        }
       } else {
         const {
           hash,

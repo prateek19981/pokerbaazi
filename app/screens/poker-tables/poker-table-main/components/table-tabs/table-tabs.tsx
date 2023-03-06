@@ -24,7 +24,9 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
     const currentScreensCount = tabsRef.current?.getCurrentTabsCount()
 
     openTables.forEach((table, index) => {
-      tabsRef.current.setGameId(index, table.gameId, table?.lobbyId && table?.lobbyId === 11)
+      if (table) {
+        tabsRef.current.setGameId(index, table.gameId, table?.lobbyId && table?.lobbyId === 11)
+      }
     })
 
     if (newScreensCount > currentScreensCount) {

@@ -12,44 +12,24 @@ import {
 } from '@components'
 import { convertNumberToCommasKLC, Device, images, payOptionImageName, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { Juspay } from '@services'
+import { PaymentService } from '@services'
 
 import { makeStyles } from '../cashier-add-card/cashier-add-card.styles'
-import { PaymentMethods } from '@constants'
+import { PaymentMethods, PaymentModes } from '@constants'
 import { useTheme } from '@theme'
+import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
 export interface AddUpiProps {
   route?: any
 }
-
-const ScreenId = 'Cashier.AddUpi'
 
 export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
-
-  const [depositInProcess, setDepositProcessStatus] = useState(false)
-
-  const { amount, depositCash, availableApps, updateSelectedPaymentMethod, selectedPaymentMode, appliedDepositCode } = rootStore.PaymentStore
-
-  const isJuspay = selectedPaymentMode === 'juspay'
-
-  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
-    Keyboard.dismiss()
-    setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
-      clicked_item_text: 'Add Cash',
-      selected_amount: amount,
-      deposit_code: appliedDepositCode || ''
-    })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
-      await cb(clientAuthToken, orderId)
-    }
-    setDepositProcessStatus(false)
-  }
+  const { depositInProcess, onDeposit } = useDeposit()
+  const { amount, availableApps, updateSelectedPaymentMethod, appliedDepositCode } = rootStore.PaymentStore
 
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod('upi')
@@ -62,7 +42,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
-      return await Juspay.upiIntent(orderId, clientAuthToken, app.packageName)
+      return await PaymentService.payWithUpiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 

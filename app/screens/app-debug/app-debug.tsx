@@ -15,7 +15,7 @@ import {
   TABS_TYPE,
 } from '@components'
 import { useStores } from '@models'
-import { deeplinkNavigate, images, Storage } from '@utils'
+import { Device, deeplinkNavigate, images, Storage } from '@utils'
 import { Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
@@ -23,7 +23,6 @@ import { config } from '@config'
 
 import { makeStyles } from './app-debug.styles'
 import { translate } from '@translate'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -33,12 +32,12 @@ export const AppDebug = observer(() => {
 
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
-  const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
+  // const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
   const [activeTab, setActiveTab] = useState('toggle')
 
   const appSessionCountRef = useRef(null)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, allinOrFoldGameConfig, uatConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, biometricsConfig, uatConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount } = store.AppStateStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
 
@@ -77,10 +76,10 @@ export const AppDebug = observer(() => {
     store.AppStaticConfigStore.toggleUAT()
   }
 
-  const onPressToggleMMKVStorage = () => {
-    setMmkvEnabled(!mmkvEnabled)
-    Storage.enableMMKVStorage(!mmkvEnabled)
-  }
+  // const onPressToggleMMKVStorage = () => {
+  //   setMmkvEnabled(!mmkvEnabled)
+  //   Storage.enableMMKVStorage(!mmkvEnabled)
+  // }
 
   const handleResetAsyncStorage = useRef(async () => {
     try {
@@ -102,6 +101,11 @@ export const AppDebug = observer(() => {
       }
     }
   }).current
+
+  const openNps = () => {
+    store.DebuggerStore.setShowDebugModal(false)
+    navigation.navigate('NpsHomeScreen')
+  }
 
   const openVideoPlayer = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
@@ -164,13 +168,13 @@ export const AppDebug = observer(() => {
       value: uatConfig.uatEnabled,
       disabled: Device.isProd && !uatConfig.uatEnabled,
     },
-    {
-      key: 'mmkv-storage',
-      type: 'toggle',
-      title: 'MMKV Storage',
-      onPress: onPressToggleMMKVStorage,
-      value: mmkvEnabled
-    },
+    // {
+    //   key: 'mmkv-storage',
+    //   type: 'toggle',
+    //   title: 'MMKV Storage',
+    //   onPress: onPressToggleMMKVStorage,
+    //   value: mmkvEnabled
+    // },
     {
       key: 'app-session-count',
       type: 'toggle',
@@ -185,20 +189,20 @@ export const AppDebug = observer(() => {
       onPress: onPressMoM3,
       value: isM0M3User
     },
-    {
-      key: 'all-in-or-fold',
-      type: 'toggle',
-      title: 'All-In or Fold',
-      onPress: store.AppStaticConfigStore.toggleAllinOrFoldGame,
-      value: allinOrFoldGameConfig.allinOrFoldGameEnabled
-    },
-    {
-      key: 'flash',
-      type: 'toggle',
-      title: 'Flash',
-      onPress: store.AppStaticConfigStore.toggleZoomGame,
-      value: zoomGameConfig.zoomGameEnabled
-    },
+    // {
+    //   key: 'all-in-or-fold',
+    //   type: 'toggle',
+    //   title: 'All-In or Fold',
+    //   onPress: store.AppStaticConfigStore.toggleAllinOrFoldGame,
+    //   value: allinOrFoldGameConfig.allinOrFoldGameEnabled
+    // },
+    // {
+    //   key: 'flash',
+    //   type: 'toggle',
+    //   title: 'Flash',
+    //   onPress: store.AppStaticConfigStore.toggleZoomGame,
+    //   value: zoomGameConfig.zoomGameEnabled
+    // },
     {
       key: 'rewards',
       type: 'toggle',
@@ -262,6 +266,20 @@ export const AppDebug = observer(() => {
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
       value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
+    {
+      key: 'enable-nps',
+      type: 'toggle',
+      title: 'Enable NPS',
+      onPress: store.AppStaticConfigStore.toggleNpsEnable,
+      value: store.AppStaticConfigStore.npsConfig?.npsEnabled
+    },
+    {
+      key: 'enable-nps-remote-video',
+      type: 'toggle',
+      title: 'Enable NPS Remote Video',
+      onPress: store.AppStaticConfigStore.toggleNpsVideoState,
+      value: store.AppStaticConfigStore.npsConfig?.enableUseNpsRemoteVideo
+    }
   ]
 
   const navigationItems = [
@@ -307,6 +325,13 @@ export const AppDebug = observer(() => {
       onPress: openTutorial
     },
     {
+      key: 'national-poker-series',
+      type: 'navigation',
+      title: 'National Poker Series',
+      redirectionType: 'SCREEN',
+      onPress: openNps
+    },
+    {
       key: 'open-floating-player',
       type: 'navigation',
       title: 'Open Floating Player',
@@ -336,15 +361,25 @@ export const AppDebug = observer(() => {
     }
   ]
 
+  const gameTableComponents = Object.keys(store.AppStaticConfigStore.gameTableComponentsConfig).map(key => ({
+    key,
+    type: 'toggle',
+    title: key.charAt(0).toUpperCase() + key.replace(/([A-Z])/g, " $1").slice(1),
+    value: store.AppStaticConfigStore.gameTableComponentsConfig[key],
+    onPress: () => store.AppStaticConfigStore.toggleGameTableComponents(key)
+  }))
+
   const tabs = [
     { key: 'toggle', title: 'Toggle', selected: activeTab === 'toggle' },
     { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
+    { key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' },
     { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
   ]
 
   const menuItems = {
     toggle: toggleItems,
     navigation: navigationItems,
+    gameTable: gameTableComponents,
     custom: customItems
   }
 

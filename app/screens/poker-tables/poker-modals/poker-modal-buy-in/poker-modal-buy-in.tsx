@@ -12,7 +12,7 @@ import {
   RangeSlider,
   SwipeModal,
 } from '@components'
-import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -244,7 +244,7 @@ const PokerModalBuyInComponent = memo(
     const onPressBuyIn = useRef(async () => {
       buyInButtonLoaderToggle(true)
       validateBuyInAmount()
-      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
         screenName: store.NavigationState.currentRouteName || "",
         gameType: GameVariants[gameId],
         listType,

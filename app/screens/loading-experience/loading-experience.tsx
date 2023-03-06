@@ -5,17 +5,16 @@ import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { images, AndroidUtils } from '@utils'
+import { images, AndroidUtils, animateTiming } from '@utils'
 import React, { observer } from 'mobx-react-lite'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../poker-tables/poker-table-view-new/blocks'
 import { styles } from './loading-experience.styles'
 
 interface LoadingExperienceProps {
   route?: any
 }
 
-export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = observer((props) => {
+export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const { isProPlayer } = store.AppStateStore
