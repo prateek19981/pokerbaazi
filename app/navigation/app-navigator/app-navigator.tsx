@@ -6,10 +6,12 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 import { useNavigation } from '@react-navigation/native'
+import RNBootSplash from 'react-native-bootsplash'
 
 import { useStores } from '@models'
 import { Device, getBranchInstallParams, images, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackPokerSchoolEvent } from '@utils'
 import { useTheme } from '@theme'
+import { Sentry } from '@services'
 import * as Screens from '@screens'
 
 import {
@@ -18,7 +20,6 @@ import {
   BannerModal,
   BonusModal,
   CustomImage,
-  CustomImageBackground,
   CustomLottieView,
   CustomText,
   HeadToPracticeTableModal,
@@ -40,7 +41,6 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
-import { Sentry } from '@services'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -658,9 +658,17 @@ const SwitchTabsNavigator = observer((props) => {
     }
   }
 
+  const hideSplash = async () => {
+    const splashVisibilityStatus = await RNBootSplash.getVisibilityStatus()
+    if (splashVisibilityStatus === 'visible') {
+      RNBootSplash.hide({ fade: true })
+    }
+  }
+
   useEffect(() => {
     trackCustomEventFirebase(TRACK_EVENTS.APP_OPEN, store.AuthStore)
     appOpenScript()
+    hideSplash()
   }, [])
 
   useEffect(() => {
