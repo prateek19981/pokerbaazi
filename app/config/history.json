@@ -1,12 +1,12 @@
 [
   {
-    "time": "2023-03-03T13:54:49.054Z",
-    "version": "3.5.2+staging-test.soft",
+    "time": "2023-03-06T06:44:14.899Z",
+    "version": "3.5.3+staging-prod.hard",
     "changes": [
-      "AOF Leaderboard added"
+      "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.5.2.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.5.3.apk"
   },
   {
     "time": "2023-03-01T13:47:56.575Z",
