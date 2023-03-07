@@ -39,6 +39,14 @@ const APP_LAUNCH_PROGRESS = {
   SESSION: { START: 80, END: 100, TEXT: 'Logging you in...' }
 }
 
+const LAUNCH_METRICS = {
+  NATIVE_SPLASH: 0,
+  INITIALIZE: 0,
+  MAINTENANCE: 0,
+  UPDATES: 0,
+  SESSION: 0
+}
+
 const LOGO_POSITION = (-Device.screenHeight / 2) + (Device.insetTop + 30) + (LOGO_HEIGHT / 2)
 
 interface AppLaunchMainProps {}
@@ -171,7 +179,9 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
 
     setProgress(APP_LAUNCH_PROGRESS.SESSION.END)
+    LAUNCH_METRICS.SESSION = Date.now() - time
     console.log(`Check Session END, ${Date.now() - time}ms`)
+    console.info(JSON.stringify(LAUNCH_METRICS, null, 2))
     await isWait()
     await delay(250)
     if (checkSessionComplete) {
@@ -186,11 +196,12 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
     setLoadingText(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
-    StatusBar.setBarStyle('light-content', false)
+    StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', true)
     RNBootSplash.hide({ fade: true })
     animateLogo()
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.END)
 
+    LAUNCH_METRICS.NATIVE_SPLASH = Date.now() - time
     console.log(`Hiding BootSplash END, ${Date.now() - time}ms`)
   }
 
@@ -213,6 +224,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
+    LAUNCH_METRICS.INITIALIZE = Date.now() - time
     console.info(`Initialise App END, ${Date.now() - time}ms`)
   }
 
@@ -223,14 +235,13 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setLoadingText(APP_LAUNCH_PROGRESS.MAINTENANCE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.START)
     let maintenanceData: MaintenanceDataInterface = null
-    if (!Device.isDebug) {
-      try {
-        maintenanceData = await checkAppMaintenance()
-      } catch (err) {
-        Sentry.log(`Error in fetching maintenance: ${err}`)
-      }
+    try {
+      maintenanceData = await checkAppMaintenance()
+    } catch (err) {
+      Sentry.log(`Error in fetching maintenance: ${err}`)
     }
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.END)
+    LAUNCH_METRICS.MAINTENANCE = Date.now() - time
     console.log(`Check For Maintenance END, ${Date.now() - time}ms`)
     if (maintenanceData?.enabled) {
       navigation.navigate('AppLaunchMaintenance', { maintenanceData })
@@ -249,6 +260,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.START)
     const appUpdate = await appUpdaterRef.current?.checkForUpdate() || {}
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.END)
+    LAUNCH_METRICS.UPDATES = Date.now() - time
     console.log(`Check For Updates END, ${Date.now() - time}ms`)
     if (appUpdate.networkError) {
       networkError('App Update')
