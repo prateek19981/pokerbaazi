@@ -493,10 +493,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           await animateTiming(seat.openProgress, 1, { duration })
         }
 
-        if (seat.openRef.current) {
-          animate && await animateOpenProgress()
-          return
-        }
+        if (seat.openRef.current) return
         // if (seat.openProgress.value) {
         //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
         //     seat.openProgress.value = 0.2
