@@ -66,6 +66,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
   const store = useStores()
+  const { promotionTitle, promotionType, selectedPromotionIndex } = route.params
   const { filterDetails, filteredStakes } = store.LeaderboardStore
 
   const onBackButtonPress = () => {
@@ -100,7 +101,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
       }
     })
 
-    navigation.navigate('CashLeaderboardListing', { title: headerTitle, promotionType: 'TestType', selectedPromotionIndex: 0 })
+    navigation.navigate('CashLeaderboardListing', { ...route.params, title: headerTitle })
   }
 
   return (

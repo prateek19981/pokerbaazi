@@ -378,6 +378,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
               component={Screens.LeaderboardDashboard.cashLeaderboard}
               options={styles.mainScreenConfig}
             />
+        <LobbyStack.Screen name="AllLeaderboards" component={Screens.AllLeaderboards} options={styles.mainScreenConfig} />
             <LobbyStack.Screen
               name="MyLeaderboards"
               component={Screens.LeaderboardDashboard.myLeaderBoard}

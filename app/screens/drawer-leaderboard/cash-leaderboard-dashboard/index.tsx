@@ -58,8 +58,6 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   }
   const store = useStores()
 
-  // const { cashLeaderboardData } = store.LeaderboardStore
-
   useEffect(() => {
     (async () => {
       setIsLoading(true)
@@ -69,12 +67,12 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   }, [])
 
   const onTabPress = (type) => {
-    navigation.navigate('StakesSelection', { ...route.params, gameType: type })
+    navigation.navigate('AllLeaderboards', { ...route.params, gameType: type })
   }
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Cash Leader Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
+      <ScreenHeader title={'Cash Leaderboard Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
 
       <View style={styles.rowDirection}>
         <CashLeaderboardDashboardListingItem tab={tabs[0]} onPress={onTabPress} />

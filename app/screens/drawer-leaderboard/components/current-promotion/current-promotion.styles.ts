@@ -9,17 +9,20 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 30,
     flexDirection: 'row',
     marginRight: 15,
+    marginTop: 0.5,
   } as ViewStyle,
   InnerContainer: {
     flex: 1,
     height: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    borderTopWidth: 1,
-    borderRightWidth: 1,
+    borderTopWidth: 1.5,
+    borderBottomWidth: 0.2,
+    borderRightWidth: 2,
     borderColor: colors.palette.white25,
     paddingHorizontal: 20,
+    borderTopRightRadius: 30,
+    borderBottomRightRadius: 30,
   } as ViewStyle,
 
   CashItemContainer: {
@@ -28,11 +31,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InfoBlock: {
-    flex: 0.8,
+    flex: 1,
     paddingLeft: 10,
   },
   prizeBlock: {
-    flex: 1,
     alignItems: 'flex-end',
   },
   SmallCup: { height: 19, width: 19 },
