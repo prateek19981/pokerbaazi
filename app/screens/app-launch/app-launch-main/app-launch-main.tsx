@@ -41,7 +41,12 @@ const APP_LAUNCH_PROGRESS = {
 
 const LAUNCH_METRICS = {
   NATIVE_SPLASH: 0,
-  INITIALIZE: 0,
+  INITIALIZE: {
+    TOTAL: 0,
+    ICONS: 0,
+    ASSETS: 0,
+    STORE: 0
+  },
   MAINTENANCE: 0,
   UPDATES: 0,
   SESSION: 0
@@ -207,24 +212,30 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
   const appInitialize = async () => {
     const time = Date.now()
+    let initTime = time
     console.log('Initialise App START', time)
 
     setLoadingText(APP_LAUNCH_PROGRESS.INITIALIZE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.START)
 
     await initIcons()
+    LAUNCH_METRICS.INITIALIZE.ICONS = Date.now() - initTime
+    initTime = Date.now()
     await checkVersionAssets()
+    LAUNCH_METRICS.INITIALIZE.ASSETS = Date.now() - initTime
+    initTime = Date.now()
     initSounds()
     getCommonParams(true)
     initTheme()
     Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
     await store.AuthStore.init()
+    LAUNCH_METRICS.INITIALIZE.STORE = Date.now() - initTime
     appTrackingTransparency()
     pushNotificationPermission()
     store.AppStaticConfigStore.fetchAppStaticConfig()
 
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
-    LAUNCH_METRICS.INITIALIZE = Date.now() - time
+    LAUNCH_METRICS.INITIALIZE.TOTAL = Date.now() - time
     console.info(`Initialise App END, ${Date.now() - time}ms`)
   }
 
