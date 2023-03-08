@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, CustomImage, CustomText, LeaderboardDailyWinnings, LoadProgress, ScreenHeader, TinyCarousel } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
-import { LeaderboardGameType } from '@constants'
+import { CASH_LEADERBOARD_TABS, LeaderboardGameType } from '@constants'
 import { useTheme } from '@theme'
 
 import { styles } from './all-leaderboards.styles'
@@ -19,11 +19,9 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   const store = useStores()
   const navigation = useNavigation()
 
-  const { colors, isDark } = useTheme()
-
   const [isLoading, setIsLoading] = useState(true)
 
-  const { cashLeaderboardData } = store.LeaderboardStore
+  const { filterDetails, filteredPromotions } = store.LeaderboardStore
   const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
   useEffect(() => {
@@ -61,7 +59,6 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
     )
   }
 
-  console.log(cashLeaderboardData)
   return (
     <View style={styles.Container}>
       <ScreenHeader title="All Leaderboards" containerStyle={styles.HeaderContainer} />
@@ -74,7 +71,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
             {/* <View style={styles.DailyWinningWidgetContainer}>
               <LeaderboardDailyWinnings type={'leaderboard'}/>
             </View> */}
-            <FlatList data={cashLeaderboardData} keyExtractor={(item) => item.promotionName} renderItem={renderItem} />
+            <FlatList data={filteredPromotions} keyExtractor={(item) => item.promotionName} renderItem={renderItem} />
             <FloatingRedirection type={'cash'} />
           </>
         )}

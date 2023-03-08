@@ -108,7 +108,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     <View style={styles.Container}>
       <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
       {tabs.map((item) => (
-        <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
+        filteredStakes[item.name] && <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
       ))}
     </View>
   )

@@ -57,6 +57,7 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
     }
   }
   const store = useStores()
+  const { filterDetails, filteredStakes } = store.LeaderboardStore
 
   useEffect(() => {
     (async () => {
@@ -67,6 +68,11 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   }, [])
 
   const onTabPress = (type) => {
+    store.LeaderboardStore.filterDetails.applyFilter({
+      ...filterDetails.filterData,
+      gameTypeTexas: type === CASH_LEADERBOARD_TABS.holdem.name,
+      gameTypePlo: type === CASH_LEADERBOARD_TABS.plo.name,
+    })
     navigation.navigate('AllLeaderboards', { ...route.params, gameType: type })
   }
 

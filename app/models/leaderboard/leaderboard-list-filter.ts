@@ -163,8 +163,6 @@ export const LeaderboardListFilterModel = types
     filterByTime: (data: any = []) => {
       const promotion = data[self.filterData.activeIndex]
 
-      console.log(self?.filterData)
-      console.log(promotion?.leaderboardGroup)
       const slots = filterConfig.filter((item) => {
         return self.filterData[item.key]
       })
@@ -184,8 +182,6 @@ export const LeaderboardListFilterModel = types
             // return self.getTimebasedResult(item, slots)
           })
           .sort(sortComparator)
-
-        console.log(copy)
         return copy
       }
       return []
@@ -194,8 +190,6 @@ export const LeaderboardListFilterModel = types
       const stakes = {}
       let length = 0
       const promotion = data[self.filterData.activeIndex]
-      console.log(promotion)
-
       if (promotion?.leaderboardGroup?.length) {
         promotion.leaderboardGroup.forEach(item => {
           if (!stakes[item.stakesGroup]) {
@@ -205,11 +199,17 @@ export const LeaderboardListFilterModel = types
         })
       }
       return stakes
+    },
+    filterPromotions: (data: any = []) => {
+      const gameType = self.filterData.gameTypeTexas ? GAME_TYPE.TEXAS : GAME_TYPE.PLO
+      const result = data.filter(item => {
+        return item.leaderboardGroup.some(element => element.gameType === gameType)
+      })
+      return result
     }
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {
-      console.log("APPLY : ", selectedFilter)
       self.filterData = { ...selectedFilter }
     },
     updateSelectedPromotion: (activeIndex, promotionType) => {
@@ -233,6 +233,9 @@ export const LeaderboardListFilterModel = types
         timeSlot4: false,
         promotionType: '',
         activeIndex: 0,
+        current: false,
+        recent: false,
+        most: false,
         stakes: {}
       }
     },

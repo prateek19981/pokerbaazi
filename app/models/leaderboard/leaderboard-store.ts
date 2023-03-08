@@ -361,5 +361,9 @@ export const LeaderboardModel = types
 
     get myRecentLeaderboards() {
       return self.filterDetails.filterRecentLeaderboard(self.cashLeaderboardData)
+    },
+
+    get filteredPromotions() {
+      return self.filterDetails.filterPromotions(self.cashLeaderboardData)
     }
   }))
