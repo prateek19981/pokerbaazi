@@ -363,6 +363,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
     await blocks.dealCards?.current?.dealCards(false, userSeats.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(false, userSeats.userSeats, 0, 'classic')
+    Promise.all([blocks.dealCards?.current?.reset(false)])
 
     await blocks.dealCards?.current?.dealCards(true, userSeats1.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(true, userSeats1.userSeats, 0, 'classic')
