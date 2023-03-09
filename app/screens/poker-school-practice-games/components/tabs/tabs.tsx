@@ -22,12 +22,7 @@ const getPracticeTabLabel = (index) => {
 }
 
 export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
-  const {
-    state,
-    descriptors,
-    navigation,
-    position,
-  } = props
+  const { state, descriptors, navigation, position } = props
 
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
@@ -83,14 +78,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
               style={styles.ButtonContainer}
             >
               <CustomAnimatedText style={[styles.LabelStyle, { opacity }]}>{getPracticeTabLabel(index)}</CustomAnimatedText>
-              <Animated.View style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]} />
+              <Animated.View style={[index === 0 ? styles.IndicatorStyle : styles.IndicatorHiddenStyle, { transform: [{ translateX }] }]} />
             </CustomTouchableOpacity>
           )
         })}
       </CardView>
 
       <View style={styles.CarouselContainer}>
-        <TinyCarousel tournamentBanners={store?.AppConfigStore?.freerRollList} />
+        <TinyCarousel items={store?.AppConfigStore?.freerRollList} />
       </View>
 
     </View>

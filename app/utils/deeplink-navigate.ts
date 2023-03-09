@@ -153,14 +153,13 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       }
     }
   } else if (item.redirectionType === 'TOURNAMENT') {
-    if (item.redirectionParams.tournamentId && item.redirectionParams.tournamentServerId && item.redirectionParams.tournamentServerUrl) {
+    const tourneyId = item.redirectionParams.tournamentId || item.redirectionParams.extraParams.tournamentId
+    const serverId = item.redirectionParams.tournamentServerId || item.redirectionParams.extraParams.tournamentServerId
+    const serverUrl = item.redirectionParams.tournamentServerUrl || item.redirectionParams.extraParams.tournamentServerUrl
+    const tourneyName = item.redirectionParams.tournamentName || item.redirectionParams.extraParams.tournamentName || 'Tournament'
+    if (tourneyId && serverId && serverUrl && tourneyName) {
       navigation.navigate('HomeTourneyDetails', {
-        tourney: {
-          tourneyId: item.redirectionParams.tournamentId,
-          serverId: item.redirectionParams.tournamentServerId,
-          serverUrl: item.redirectionParams.tournamentServerUrl,
-          tourneyName: item.redirectionParams.tournamentName ? item.redirectionParams.tournamentName : 'Tournament'
-        },
+        tourney: { tourneyId, serverId, serverUrl, tourneyName },
         ...item.redirectionParams.extraParams
       })
     }

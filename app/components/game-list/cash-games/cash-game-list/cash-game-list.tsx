@@ -85,7 +85,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const HeaderComponent = useMemo(() => {
     return (
       <>
-        {banners ? <TinyCarouselReanimated tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
+        {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
         <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
       </>

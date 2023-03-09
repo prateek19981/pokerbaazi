@@ -164,7 +164,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
             </CustomTouchableOpacity>
           )}
-          {Device.isFull && store.AppStaticConfigStore.npsConfig.npsEnabled && (
+          {Device.isFull && store.AppStaticConfigStore.specialSeriesConfig.specialSeriesEnabled && (
             <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('LobbyWinners')}>
               <IconFooter icon={'footer-winners'} active={isDark} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>

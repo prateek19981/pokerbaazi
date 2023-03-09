@@ -248,9 +248,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? (
         <View style={styles.HeaderContainer}>
-          <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
+          <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
         </View>
-      ) : <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid}/>
+      ) : <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid}/>
     } else {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? <View style={styles.HeaderContainer} /> : null
     }

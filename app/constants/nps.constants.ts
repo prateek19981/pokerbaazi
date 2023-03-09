@@ -241,8 +241,9 @@ export const NPS_PODIUM_BANNERS = [
 
 export const NPS_SCHEDULE_TAB = [
   {
-    id: 'day1',
+    id: '2023-03-29',
     title: 'Day 1: 29th March 2023 (Wednesday)',
+    date: '2023-03-29',
     content: [
       {
         'DAY': 'Wednesday',
@@ -313,8 +314,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day2',
+    id: '2023-03-30',
     title: 'Day 2: 30th March 2023 (Thursday)',
+    date: '2023-03-30',
     content: [
       {
         'DAY': 'Thursday',
@@ -394,8 +396,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day3',
+    id: '2023-03-31',
     title: 'Day 3: 31st March 2023 (Friday)',
+    date: '2023-03-31',
     content: [
       {
         'DAY': 'Friday',
@@ -471,8 +474,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day4',
+    id: '2023-04-01',
     title: 'Day 4: 1st April 2023 (Saturday)',
+    date: '2023-04-1',
     content: [
       {
         'DAY': 'Saturday',
@@ -551,8 +555,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day5',
+    id: '2023-04-02',
     title: 'Day 5: 2nd April 2023 (Sunday)',
+    date: '2023-04-2',
     content: [
       {
         'DAY': 'Sunday',
@@ -632,8 +637,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day6',
+    id: '2023-04-03',
     title: 'Day 6: 3rd April 2023 (Monday)',
+    date: '2023-04-3',
     content: [
       {
         'DAY': 'Monday',
@@ -701,8 +707,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day7',
+    id: '2023-04-04',
     title: 'Day 7: 4th April 2023 (Tuesday)',
+    date: '2023-04-4',
     content: [
       {
         'DAY': 'Tuesday',
@@ -771,8 +778,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day8',
+    id: '2023-04-05',
     title: 'Day 8: 5th April 2023 (Wednesday)',
+    date: '2023-04-5',
     content: [
       {
         'DAY': 'Wednesday',
@@ -849,8 +857,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day9',
+    id: '2023-04-06',
     title: 'Day 9: 6th April 2023 (Thursday)',
+    date: '2023-04-6',
     content: [
       {
         'DAY': 'Thursday',
@@ -938,8 +947,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day10',
+    id: '2023-04-07',
     title: 'Day 10: 7th April 2023 (Friday)',
+    date: '2023-04-7',
     content: [
       {
         'DAY': 'Friday',
@@ -1032,14 +1042,15 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'breakDay',
+    id: '2023-04-08',
     title: 'BREAK DAY',
     DATE: 45024,
     content: [],
   },
   {
-    id: 'day11',
+    id: '2023-04-09',
     title: 'Day 11: 9th April 2023 (Sunday)',
+    date: '2023-04-9',
     content: [
       {
         'DAY': 'Sunday',
@@ -1127,8 +1138,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day12',
+    id: '2023-04-10',
     title: 'Day 12: 10th April 2023 (Monday)',
+    date: '2023-04-10',
     content: [
       {
         'DAY': 'Monday',
@@ -1224,8 +1236,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day13',
+    id: '2023-04-11',
     title: 'Day 13: 11th April 2023 (Tuesday)',
+    date: '2023-04-11',
     content: [
       {
         'DAY': 'Tuesday',
@@ -1311,8 +1324,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day14',
+    id: '2023-04-12',
     title: 'Day 14: 12th April 2023 (Wednesday)',
+    date: '2023-04-12',
     content: [
       {
         'DAY': 'Wednesday',
@@ -1398,8 +1412,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day15',
+    id: '2023-04-13',
     title: 'Day 15: 13th April 2023 (Thursday)',
+    date: '2023-04-13',
     content: [
       {
         'DAY': 'Thursday',
@@ -1494,8 +1509,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day16',
+    id: '2023-04-14',
     title: 'Day 16: 14th April 2023 (Friday)',
+    date: '2023-04-14',
     content: [
       {
         'DAY': 'Friday',
@@ -1590,8 +1606,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day17',
+    id: '2023-04-15',
     title: 'Day 17: 15th April 2023 (Saturday)',
+    date: '2023-04-15',
     content: [
       {
         'DAY': 'Saturday',
@@ -1684,8 +1701,9 @@ export const NPS_SCHEDULE_TAB = [
     ],
   },
   {
-    id: 'day18',
+    id: '2023-04-16',
     title: 'Day 18: 16th April 2023 (Sunday)',
+    date: '2023-04-16',
     content: [
       {
         'DAY': 'Sunday',
@@ -1804,8 +1822,9 @@ export const NPS_SCHEDULE_TAB = [
 
 export const NPS_FREEROLLS_TAB = [
   {
-    id: 'day1',
+    id: '2023-03-27',
     title: 'Day 1: 27th March 2023 (Monday)',
+    date: '2023-03-27',
     content: [
       {
         DATE: '27th Mar',
@@ -1830,8 +1849,9 @@ export const NPS_FREEROLLS_TAB = [
     ],
   },
   {
-    id: 'day2',
+    id: '2023-03-28',
     title: 'Day 2: 28th March 2023 (Tuesday)',
+    date: '2023-03-28',
     content: [
       {
         DATE: '28th Mar',
@@ -1856,7 +1876,7 @@ export const NPS_FREEROLLS_TAB = [
     ],
   },
   {
-    id: 'day3',
+    id: 'MULTIPLE',
     title: 'Top 20 in each Freeroll Tournament Win a package worth 50K+',
     content: [
       {

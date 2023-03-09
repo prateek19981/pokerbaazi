@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth,
     height: Device.screenHeight / 1.44,
     alignItems: 'flex-start',
-    marginBottom: 40 * Device.tableScale,
+    marginBottom: 40,
   },
 
   VideoBackground: {
@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     height: '100%',
-    zIndex: 10,
+    zIndex: 1,
   },
 
   VideoShort: {
@@ -79,6 +79,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth,
     alignItems: 'center',
     flexDirection: 'row',
+    zIndex: 2
   },
 
   LeftCTAButtonContainer: {
@@ -92,7 +93,9 @@ export const styles = StyleSheet.create({
     right: 2,
   },
 
-  RegisterCTAButtonContainer: {},
+  RegisterCTAButtonContainer: {
+    alignSelf: 'center'
+  },
 
   LeftCTAButton: {
     width: Device.screenWidth / 1.88,
@@ -111,25 +114,50 @@ export const styles = StyleSheet.create({
     marginBottom: 10 * Device.tableScale,
   },
 
-  BannerStyle1: {
+  StaticBannerStyle: {
     width: Device.screenWidth / 1.1,
     height: Device.screenWidth / 1.95,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+  } as ImageStyle,
+
+  TourneyBannersContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    justifyContent: 'space-evenly',
+    padding: 5,
+    zIndex: -1
+  } as ViewStyle,
+
+  TourneyPopularBackgroundContainer: {
+    width: Device.screenWidth,
+    justifyContent: 'center'
   },
 
-  BannerStyle2: {
-    width: Device.screenWidth / 1.1,
-    height: Device.screenWidth / 1.95,
+  TourneyPopularBackground: {
+    width: Device.screenWidth,
+    height: Device.screenWidth * 171 / 376,
+    position: 'absolute'
   },
 
-  BannerStyle3: {
-    width: Device.screenWidth / 1.1,
-    height: Device.screenWidth / 1.95,
+  TourneyPopular: {
+    width: Device.screenWidth - 150,
+    height: (Device.screenWidth - 150) * 67 / 213,
+    alignSelf: 'center',
+    marginVertical: 30
   },
 
-  BannerStyle4: {
+  TourneyMainBanner: {
     width: Device.screenWidth / 1.1,
-    height: Device.screenWidth / 1.79,
-    zIndex: 1,
+    height: Device.screenWidth / 2.8,
+  },
+
+  TourneyBanner: {
+    width: Device.screenWidth / 2.3,
+    height: Device.screenWidth / 3.2,
+    marginBottom: 10
   },
 
   BackShadow: {
@@ -143,41 +171,6 @@ export const styles = StyleSheet.create({
   PopularTournaments: {
     width: Device.screenWidth / 1.6,
     height: Device.screenWidth / 5,
-  },
-
-  TournamentsContainer: {
-    width: Device.screenWidth / 1.1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 11 * Device.tableScale,
-  },
-
-  TournamentImage: {
-    width: Device.screenWidth / 2.3,
-    height: Device.screenWidth / 3.2
-  },
-
-  BannerStyle5: {
-    width: Device.screenWidth / 1.1,
-    height: Device.screenWidth / 2.8,
-    marginTop: -45 * Device.tableScale,
-    marginBottom: 6 * Device.tableScale
-  },
-
-  BannerStyle6: {
-    width: Device.screenWidth / 1.1,
-    height: Device.screenWidth / 2,
-  },
-
-  BannerStyle7: {
-    width: Device.screenWidth / 1.1,
-    height: Device.screenWidth / 2,
-  },
-
-  BannerStyle8: {
-    width: Device.screenWidth / 1.1,
-    height: Device.screenWidth / 2,
-    alignItems: 'center'
   },
 
   TnCContainer: {
@@ -216,22 +209,25 @@ export const styles = StyleSheet.create({
   },
 
   YoutubeVideoContainer: {
-    width: Device.screenWidth / 1.1,
+    width: Device.screenWidth - 40,
     height: Device.screenWidth / 1.95,
     borderRadius: 16,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: colors.palette.yellowC0E,
+    marginTop: 13,
+    marginBottom: 15,
+    marginHorizontal: 20,
+  } as ViewStyle,
+
+  YoutubeVideoPlaceholderImage: {
+    width: '100%',
+    height: '100%',
   } as ViewStyle,
 
   VideoMargin1: {
     marginTop: 15 * Device.tableScale,
     marginBottom: 14 * Device.tableScale,
-  },
-
-  VideoMargin2: {
-    marginTop: 13 * Device.tableScale,
-    marginBottom: 15 * Device.tableScale,
   },
 
   VideoErrorMessage: {
@@ -240,15 +236,8 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   } as ViewStyle,
 
-  IconContainer: {
-    position: 'absolute',
-    bottom: 20 * Device.tableScale,
-    flexDirection: "row",
-    alignItems: "center",
-    marginHorizontal: 16,
-  } as ViewStyle,
-
   SocialMediaIconContainer: {
+    marginBottom: 30,
     marginHorizontal: 8,
   } as ViewStyle,
 
@@ -256,5 +245,30 @@ export const styles = StyleSheet.create({
     width: 35,
     height: 35,
   } as ImageStyle,
+
+  HorizontalListItemContainer: {
+    width: Device.screenWidth,
+    paddingHorizontal: 10,
+  },
+
+  HorizontalListImage: {
+    height: 70,
+    width: '100%',
+    borderRadius: 8,
+    overflow: 'hidden',
+    marginBottom: 10
+  },
+
+  SectionBannerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  SectionBannersScrollableView: {
+    marginTop: 16,
+    flexGrow: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
 
 })

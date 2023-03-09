@@ -1,28 +1,44 @@
-import { CustomAnimatedTabs, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { palette } from '@theme'
-import React, { observer } from 'mobx-react-lite'
-import { FunctionComponent, useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View, ScrollView, Animated, Easing, BackHandler } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import React, { observer } from 'mobx-react-lite'
 import Accordion from 'react-native-collapsible/Accordion'
-import { NPS_SCHEDULE_LIST_TRANSLATEX, styles } from './nps-schedule.styles'
-import Money from './assets/money.svg'
+
+import { CustomAnimatedTabs, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { NPS_FREEROLLS_TAB, NPS_SCHEDULE_TAB, SCHEDULE_TABS } from '@constants'
-import DownArrow from './assets/down-arrow.svg'
+import { DATE_FORMAT, getFormattedCurrentDateTime } from '@utils'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
-interface NpsScheduleProps {}
+import Money from './assets/money.svg'
+import DownArrow from './assets/down-arrow.svg'
 
-const DEFAULT_DAY_SELECTED = 'day1'
+import { NPS_SCHEDULE_LIST_TRANSLATEX, styles } from './nps-schedule.styles'
 
-export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props) => {
+export const NpsSchedule = observer(() => {
   const navigation = useNavigation()
+  const { colors } = useTheme()
+
   const store = useStores()
+
   const [selectedTab, setSelectedTab] = useState('schedule')
-  const [activeSections, setActiveSections] = useState([])
-  const [daySelected, setDaySelected] = useState('')
-  const [listRendered, setListRendered] = useState(false)
+
+  const [scheduleDaySelected, setScheduleDaySelected] = useState(getFormattedCurrentDateTime(DATE_FORMAT.YYYY_MM_DD))
+  const [freerollDaySelected, setFreerollDaySelected] = useState(getFormattedCurrentDateTime(DATE_FORMAT.YYYY_MM_DD))
+
+  const daySelected = selectedTab === 'schedule' ? scheduleDaySelected : freerollDaySelected
+  const setDaySelected = selectedTab === 'schedule' ? setScheduleDaySelected : setFreerollDaySelected
+
   const scheduleList = useRef(new Animated.Value(0)).current
+
+  const sections = useMemo(() => {
+    return selectedTab === 'schedule' ? NPS_SCHEDULE_TAB : NPS_FREEROLLS_TAB
+  }, [selectedTab])
+
+  const activeSections = useMemo(() => {
+    const index = sections.findIndex(section => section.id === daySelected)
+    return index >= 0 ? [index] : []
+  }, [sections, daySelected])
 
   const scheduleListStyle = useMemo(() => {
     return {
@@ -50,41 +66,29 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
       easing: Easing.linear,
       useNativeDriver: true,
     }).start()
-    setActiveSections([0])
-    setDaySelected(DEFAULT_DAY_SELECTED)
-    setListRendered(true)
   }).current
 
-  useFocusEffect(
-    useCallback(() => {
-      handleAnimation()
-      const onHardwareBackButtonPress = () => {
-        onBackButtonPress()
-        return true
-      }
+  useEffect(() => {
+    handleAnimation()
+    const onHardwareBackButtonPress = () => {
+      onBackButtonPress()
+      return true
+    }
 
-      BackHandler.addEventListener('hardwareBackPress', onHardwareBackButtonPress)
+    BackHandler.addEventListener('hardwareBackPress', onHardwareBackButtonPress)
 
-      return () => BackHandler.removeEventListener('hardwareBackPress', onHardwareBackButtonPress)
-    }, []),
-  )
+    return () => BackHandler.removeEventListener('hardwareBackPress', onHardwareBackButtonPress)
+  })
 
-  const changeSelectedTab = useCallback((id: string) => {
-    setSelectedTab(id)
-    setActiveSections([0])
-    setDaySelected(DEFAULT_DAY_SELECTED)
-  }, [])
+  const changeSelectedTab = useRef((id: string) => setSelectedTab(id)).current
 
   const handleOpenSchedule = useCallback((activeSections: any, sectionId: string, index: number) => {
-    if (!listRendered) return
     if (activeSections.includes(index)) {
-      setActiveSections([])
       setDaySelected('')
     } else {
-      setActiveSections([index])
       setDaySelected(sectionId)
     }
-  }, [activeSections])
+  }, [setDaySelected])
 
   const renderItem = useCallback((item) => {
     if (!item) return null
@@ -119,7 +123,7 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
           <CustomTouchableOpacity activeOpacity={0.8} onPress={() => handleOpenSchedule(activeSections, section.id, index)}>
             <View style={styles.QuestionContainer}>
               <CustomText style={styles.QuestionText}>{section.title}</CustomText>
-              <DownArrow style={[styles.ExpandIcon, transformStyle]} color={palette.yellowE31} />
+              <DownArrow style={[styles.ExpandIcon, transformStyle]} color={colors.palette.yellowE31} />
             </View>
           </CustomTouchableOpacity>
         </Animated.View>
@@ -136,26 +140,16 @@ export const NpsSchedule: FunctionComponent<NpsScheduleProps> = observer((props)
     [selectedTab, activeSections],
   )
 
-  const _renderContent = useCallback(
-    (section: any) => {
-      if (daySelected !== section.id) return null
-      return (
+  const _renderContent = useCallback((section: any) => {
+    if (daySelected !== section.id) return null
+    return (
         <Animated.View style={[styles.AnswerContainer, scheduleListStyle]}>
           {section.content?.map((item) => {
             return renderItem(item)
           })}
         </Animated.View>
-      )
-    },
-    [activeSections],
-  )
-
-  const sections = useMemo(() => {
-    if (selectedTab === 'schedule') {
-      return NPS_SCHEDULE_TAB
-    }
-    return NPS_FREEROLLS_TAB
-  }, [selectedTab])
+    )
+  }, [activeSections])
 
   return (
     <View style={styles.Container}>
