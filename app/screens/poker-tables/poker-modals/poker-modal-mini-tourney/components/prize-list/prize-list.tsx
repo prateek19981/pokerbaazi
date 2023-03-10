@@ -17,7 +17,9 @@ const ListHeader = () => (
 )
 
 const EmptyList = () => (
-    <CustomText style={styles.EmptyList}>No records available</CustomText>
+  <View style={styles.EmptyListContainer}>
+    <CustomText style={styles.EmptyListText}>Survivors will qualify for the Final</CustomText>
+  </View>
 )
 
 export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ prizeList, playerEntriesList }) => {
@@ -48,16 +50,17 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ prizeLis
   }
 
   return (
-    <>
-      <ListHeader />
-      <FlatList
-        data={prizeList || []}
-        renderItem={renderItem}
-        keyExtractor={item => String(item.rank || item.label)}
-        ListEmptyComponent={EmptyList}
-        style={styles.ListContainer}
-        contentContainerStyle={styles.FlatListContentContainer}
-      />
-    </>
+    prizeList?.length ? (
+      <>
+        <ListHeader />
+        <FlatList
+          data={prizeList}
+          renderItem={renderItem}
+          keyExtractor={item => String(item.rank || item.label)}
+          style={styles.ListContainer}
+          contentContainerStyle={styles.FlatListContentContainer}
+        />
+      </>
+    ) : <EmptyList/>
   )
 }
