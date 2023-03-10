@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.purple26B,
+    // backgroundColor: colors.palette.purple26B,
     height: 24,
     width: 24,
     borderRadius: 10,

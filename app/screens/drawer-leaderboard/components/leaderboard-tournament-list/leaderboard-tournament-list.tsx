@@ -10,6 +10,7 @@ import { config } from '@config'
 import { LeaderboardGameType } from '@constants'
 
 import { makeStyles } from './leaderboard-tournament-list-styles'
+import { CurrentPromotion } from '../current-promotion/current-promotion'
 
 enum BUTTON_TEXT {
   ACTIVE = 'Active Now',
@@ -182,8 +183,29 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
     [],
   )
 
+  const onPress = (item) => {
+    const { text, isIntervalActive = false, finished = false, isAfterStartTime } = getLeaderboardTournamentDetails(item, isDark)
+    navigation.navigate('LeaderboardInfo', {
+      gameType: listType,
+      startingIn: text,
+      isIntervalActive,
+      leaderBoardFinished: finished,
+      isAfterStartTime,
+      groupId: item.id,
+      stakesGroup: 'high'
+    })
+  }
+
   const renderItem = useRef(({ item }) => {
-    return <LeaderboardTournamentListItem item={item} listType={listType}/>
+    console.log(item)
+    return <CurrentPromotion
+    title={item.name}
+    subTitle={'Play and win'}
+    icon={item.imageUrl}
+    prize={item.prizePool}
+    onPress={() => onPress(item)}
+  />
+    // return <LeaderboardTournamentListItem item={item} listType={listType}/>
   }).current
 
   return (

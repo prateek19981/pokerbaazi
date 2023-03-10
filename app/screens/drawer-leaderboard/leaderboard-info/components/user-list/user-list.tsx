@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useCallback, useRef } from 'react'
+import React, { Children, forwardRef, memo, Ref, useCallback, useRef } from 'react'
 import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -11,12 +11,15 @@ import { config } from '@config'
 import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
 import LeaderboardOne from '../../../assets/winner-one-icon.svg'
 import LeaderboardThree from '../../../assets/winner-three-icon.svg'
+import isLive from '../../../assets/live-game.json'
+import blueBird from '../../../assets/blue-bird.json'
 import { UserRank } from '../user-rank/user-rank'
 
 import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles.v2'
 import { WinnersDefault } from './winners-default'
 import { FlashList, FlashListProps } from '@shopify/flash-list'
+import { STAKES_IMAGE_BACKGROUND } from '@constants'
 
 const badgesIndexImages = {
   3: images.image_leaderboard_badge_one,
@@ -121,7 +124,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
   const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
     store.LeaderboardStore
 
-  const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo.split('\n') ?? []
+  const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo?.split('\n') ?? []
   const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
   const promotionUri =
     leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
@@ -155,13 +158,14 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
     })
   }
 
-  const ListEmptyComponent = () => (
+  const ListEmptyComponent = ({ stakesGroup, children }) => (
+    <View style={styles.Flex}>
     <GenericErrorLottie
       detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
-      lottieSource={isActive ? images.image_is_live_in : images.image_leaderboard_not_started}
+      lottieSource={isActive ? isLive : blueBird }
       style={styles.ErrorMessageImageSize}
-      isLottie={false}
-      isImage={true}
+      isLottie={true}
+      isImage={false}
       info={
         isActive
           ? updateNote || (gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes')
@@ -169,7 +173,13 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
       }
       actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
       onPress={() => navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })}
+      backgroundImage={images[STAKES_IMAGE_BACKGROUND[stakesGroup].backgroundContainer]}
+      errorDetailStyle={styles.ErrorDetailText}
+      errorInfoStyle={styles.ErrorInfoText}
+      buttonStyle={styles.ErrorButton}
     />
+    {children}
+    </View>
   )
 
   // const WinnersDefault = () => (
@@ -461,7 +471,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
     if (item.section === 'licComponent') {
       return null
     } else if (item.section === 'emptyComponent') {
-      return <ListEmptyComponent />
+      return <ListEmptyComponent stakesGroup={stakesGroup}/>
     } else if (item.section === 'rank' && !isPodium) {
       return promotionType === 'lic' ? (
         <WinnersLic />
@@ -506,8 +516,10 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
 
   return (
     <>
+      {/* {data.length === 2 && !!promotionType && <LicComponent />} */}
+      {data.length === 2 && gameType === 'cash' && <ListEmptyComponent stakesGroup={stakesGroup}>
       {data.length === 2 && !!promotionType && <LicComponent />}
-      {data.length === 2 && gameType === 'cash' && <ListEmptyComponent />}
+        </ListEmptyComponent>}
       {((gameType === 'cash' && data.length > 2) || gameType === 'tournament') && (
         <FlashList
           onViewableItemsChanged={onViewableItemsChanged}

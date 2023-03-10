@@ -58,7 +58,7 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
         navigation.navigate('MyLeaderboards', { listType: type })
         break
       case LEADERBOARD_TABS.tournaments.name:
-        navigation.navigate('Tournament', { listType: type })
+        navigation.navigate('TournamentLeaderboard', { listType: type })
         break
       case LEADERBOARD_TABS.cashGames.name:
         navigation.navigate('CashLeaderboards', { listType: type })

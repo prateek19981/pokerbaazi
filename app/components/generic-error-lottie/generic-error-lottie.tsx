@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { ImageBackground, View } from 'react-native'
 
 import { useTheme } from '@theme'
 
@@ -24,14 +24,18 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     lottieRef,
     imageRef,
     info,
-    style
+    style,
+    backgroundImage,
+    errorDetailStyle = {},
+    errorInfoStyle = {},
+    buttonStyle = {}
   } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <View style={[styles.Container, containerStyle]}>
+    <ImageBackground source={backgroundImage || null} style={[styles.Container, containerStyle]}>
       {
         title && <CustomText style={styles.ErrorTitle}>{title}</CustomText>
       }
@@ -42,19 +46,19 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
         isImage && <CustomImage ref={imageRef} resizeMode={'contain'} style={{ ...styles.CustomLottieView, ...style }} source={lottieSource as any} {...props} />
       }
       {
-        detail && <CustomText style={styles.ErrorDetail}>{`${detail}`}</CustomText>
+        detail && <CustomText style={{ ...styles.ErrorDetail, ...errorDetailStyle }}>{`${detail}`}</CustomText>
       }
       {
-        info && <CustomText style={styles.ErrorInfo}>{info}</CustomText>
+        info && <CustomText style={{ ...styles.ErrorInfo, ...errorInfoStyle }}>{info}</CustomText>
       }
       {
         actionText &&
         (
-          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onPress} >
+          <CustomTouchableOpacity style={{ ...styles.ButtonContainer, ...buttonStyle }} onPress={onPress} >
             <CustomText style={styles.ButtonText}>{actionText}</CustomText>
           </CustomTouchableOpacity>
         )
       }
-    </View>
+    </ImageBackground>
   )
 }

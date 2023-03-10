@@ -48,10 +48,10 @@ export const STAKE_TYPES = {
 // ]
 
 export const STAKES_IMAGE_BACKGROUND = {
-  micro: { winnerBackground: 'image_micro_stake_background', rankBackground: 'image_user_rank_winning_micro' },
-  low: { winnerBackground: 'image_low_stake_background', rankBackground: 'image_user_rank_winning_low' },
-  mid: { winnerBackground: 'image_mid_stake_background', rankBackground: 'image_user_rank_winning_mid' },
-  high: { winnerBackground: 'image_high_stake_background', rankBackground: 'image_user_rank_winning_high' }
+  micro: { winnerBackground: 'image_micro_stake_background', rankBackground: 'image_user_rank_winning_micro', backgroundContainer: 'micro-stake-container' },
+  low: { winnerBackground: 'image_low_stake_background', rankBackground: 'image_user_rank_winning_low', backgroundContainer: 'low-stake-container' },
+  mid: { winnerBackground: 'image_mid_stake_background', rankBackground: 'image_user_rank_winning_mid', backgroundContainer: 'mid-stake-container' },
+  high: { winnerBackground: 'image_high_stake_background', rankBackground: 'image_user_rank_winning_high', backgroundContainer: 'high-stake-container' }
 }
 
 export const STAKES_COLOR_CONFIG = {

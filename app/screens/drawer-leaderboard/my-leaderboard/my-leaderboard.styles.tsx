@@ -17,6 +17,22 @@ export const styles = StyleSheet.create({
     marginBottom: 5,
   } as ViewStyle,
 
+  ErrorDetailText: {
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    color: colors.text
+  } as TextStyle,
+  ErrorButton: {
+    marginTop: 20,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    backgroundColor: colors.palette.green22,
+    borderRadius: 4,
+  } as TextStyle,
+  ErrorInfoText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.grey909
+  } as TextStyle,
   FilterContainerBanners: {
     marginTop: 0,
   } as ViewStyle,

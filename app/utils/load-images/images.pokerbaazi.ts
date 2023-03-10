@@ -139,6 +139,11 @@ export const images = {
   'image_leaderboard_stats_money': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/money.png')),
   'image_leaderboard_stats_rank': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/rank.png')),
   'image_leaderboard_stats_trophy': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/trophy.png')),
+  'image_empty_box': getSource(require('../../screens/drawer-leaderboard/assets/empty-box.webp')),
+  'micro-stake-container': getSource(require('../../screens/drawer-leaderboard/assets/micro-stake-container.webp')),
+  'low-stake-container': getSource(require('../../screens/drawer-leaderboard/assets/low-stake-container.webp')),
+  'mid-stake-container': getSource(require('../../screens/drawer-leaderboard/assets/mid-stake-container.webp')),
+  'high-stake-container': getSource(require('../../screens/drawer-leaderboard/assets/high-stake-container.webp')),
   'image_leaderboard_stats_active_badge': getSource(
     require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/active-badge.png'),
   ),

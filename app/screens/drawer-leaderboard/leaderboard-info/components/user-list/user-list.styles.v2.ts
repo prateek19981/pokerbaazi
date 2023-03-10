@@ -283,6 +283,23 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       height: 72,
       width: 72,
     } as ViewStyle,
+    ErrorDetailText: {
+      fontFamily: fonts.medium,
+      fontSize: 18,
+      color: colors.text
+    } as TextStyle,
+    ErrorButton: {
+      marginTop: 20,
+      paddingVertical: 10,
+      paddingHorizontal: 20,
+      backgroundColor: colors.palette.green22,
+      borderRadius: 4,
+    } as TextStyle,
+    ErrorInfoText: {
+      fontFamily: fonts.regular,
+      fontSize: 10,
+      color: colors.text
+    } as TextStyle,
 
     PodiumBackground: {
       justifyContent: 'center',
@@ -331,8 +348,11 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     LICContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: isDark ? colors.palette.black1A : colors.palette.white,
-      height: 55,
+      backgroundColor: colors.palette.grey066,
+      position: 'absolute',
+      top: 0,
+      width: '100%',
+      height: 35,
       paddingHorizontal: 16,
     },
     LICImage96: {
@@ -354,9 +374,9 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     },
 
     LICText: {
-      fontFamily: fonts.medium,
+      fontFamily: fonts.regular,
       fontSize: 12,
-      color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
+      color: colors.text,
     },
     LICSubText: {
       fontFamily: fonts.regular,

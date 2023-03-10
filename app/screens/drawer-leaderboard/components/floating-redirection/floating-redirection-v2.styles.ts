@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'baseline',
     alignItems: 'baseline',
     justifyContent: 'center',
-    borderWidth: 1,
+    // borderWidth: 1,
     borderColor: colors.palette.blue2F,
     shadowColor: colors.palette.blue2F,
     shadowOffset: { width: 0, height: 0 },
@@ -57,6 +57,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 24,
     alignItems: 'center',
     backgroundColor: colors.palette.green22,
-    position: 'absolute',
+    alignSelf: 'flex-end',
   }
 })

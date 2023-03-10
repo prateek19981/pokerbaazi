@@ -16,9 +16,9 @@ interface UserRankProps {
   stakesGroup: string
 }
 
-export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, username, prize, points, isPodium, stakesGroup }) => {
-  const stopColor1 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup].userRankGradient[0]
-  const stopColor2 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup].userRankGradient[1]
+export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, username, prize, points, isPodium, stakesGroup = 'high' }) => {
+  const stopColor1 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userRankGradient[0]
+  const stopColor2 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userRankGradient[1]
   return (
     <>
       <CustomGradient start={{ x: 0.5, y: 0 }} end={{ x: 1, y: 1 }} style={styles.LinearGradientContainer} colors={[stopColor1, stopColor2]}>
@@ -35,7 +35,7 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
           <View style={styles.ThirdItemRowContent}>
             <CustomText style={styles.LinearGradientText}>{convertNumberToCommasKLC(points, true, false) ?? '-'}</CustomText>
           </View>
-          <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].rankBackground]} resizeMode="contain" style={styles.FourthItemRowContent}>
+          <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.rankBackground]} resizeMode="contain" style={styles.FourthItemRowContent}>
           <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
             {prize === '' ? (
               <CustomText style={styles.LinearGradientText}>{'\u20B9'} 0</CustomText>

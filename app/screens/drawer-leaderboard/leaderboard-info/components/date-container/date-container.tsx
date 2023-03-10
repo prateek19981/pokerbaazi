@@ -13,7 +13,7 @@ interface DateContainerProps {
 }
 
 const renderDivider = (stake) => {
-  const color = LEADERBOARD_INFO_COLOR_CONFIG[stake].timeContainer
+  const color = LEADERBOARD_INFO_COLOR_CONFIG[stake]?.timeContainer
   const colorStyle = { borderTopColor: color, borderBottomColor: color }
   return <View style={styles.DividerContainer}>
       <View style={[styles.DividerTriangle, colorStyle]}></View>
@@ -25,7 +25,7 @@ const renderDivider = (stake) => {
 const DateContainer = (props: DateContainerProps) => {
   const { date, time, onPress, stakesGroup } = props
 
-  const backgroundStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup].timeContainer }
+  const backgroundStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.timeContainer }
   return (
     <View style={styles.Container}>
       {/* <BackDrop /> */}

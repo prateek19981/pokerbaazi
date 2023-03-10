@@ -26,7 +26,6 @@ import { FloatingRedirection } from '../components/floating-redirection'
 import { makeStyles } from './leaderboard-info-v2-styles'
 import DateContainer from './components/date-container/date-container'
 import Arrow from '../assets/gradient-arrow.svg'
-import PrizeContainer from './components/prize-container/prize-container'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -104,6 +103,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     () => store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {},
     [],
   )
+
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
   const [floatView, setFloatView] = useState(true)
@@ -370,7 +370,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   return (
     <View style={styles.Container}>
-      <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]}>
+      <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.winnerBackground]}>
       <ScreenHeader
         title={title || `${leaderboardTypeDetails?.name}`}
         rightComponent={getRightComponent()}

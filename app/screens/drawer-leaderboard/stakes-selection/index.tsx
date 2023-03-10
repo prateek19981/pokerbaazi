@@ -66,7 +66,6 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
   const store = useStores()
-  const { promotionTitle, promotionType, selectedPromotionIndex } = route.params
   const { filterDetails, filteredStakes } = store.LeaderboardStore
 
   const onBackButtonPress = () => {
@@ -82,14 +81,10 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     const filters = {
       ...filterDetails.filterData,
       // all: false,
-      gameTypeTexas: route.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name,
-      gameTypePlo: route.params?.gameType === CASH_LEADERBOARD_TABS.plo.name,
       blindsMicro: stake.name === STAKE_TYPES.MICRO,
       blindsLow: stake.name === STAKE_TYPES.LOW,
       blindsMid: stake.name === STAKE_TYPES.MID,
       blindsHigh: stake.name === STAKE_TYPES.HIGH,
-      promotionType: '',
-      activeIndex: 0,
     }
 
     store.LeaderboardStore.filterDetails.applyFilter(filters)

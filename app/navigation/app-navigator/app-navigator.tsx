@@ -389,7 +389,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
               component={Screens.LeaderboardDashboard.stakesSelection}
               options={styles.mainScreenConfig}
             />
-        <LobbyStack.Screen name='Tournament' component={Screens.TournamentLeaderboardTab} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='TournamentLeaderboard' component={Screens.TournamentLeaderboardTab} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardInfo' component={Screens.LeaderboardInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardUserStats' component={Screens.LeaderboardUserStats} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardUserModal' component={Screens.LeaderboardUserModal} options={styles.baseModalConfig}/>

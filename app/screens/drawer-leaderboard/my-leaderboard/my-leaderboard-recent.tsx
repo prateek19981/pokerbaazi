@@ -9,10 +9,9 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 import { styles } from './my-leaderboard.styles'
 import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
+import { ListEmptyComponent } from './EmptyComponent'
 
 export const MyLeaderboardRecent = observer((props: any) => {
-  console.log('Props : ', props)
-
   const store = useStores()
 
   const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails, myRecentLeaderboards } = store.LeaderboardStore
@@ -20,7 +19,7 @@ export const MyLeaderboardRecent = observer((props: any) => {
   useEffect(() => {
     const filters = {
       ...filterDetails.filterData,
-      recent: true
+      recent: true,
     }
 
     filterDetails.applyFilter(filters)
@@ -28,17 +27,16 @@ export const MyLeaderboardRecent = observer((props: any) => {
 
   return (
     <View style={styles.Container}>
-
       <CurrentPromotion styles={styles.Promotion} />
 
-      <View style={styles.FlatListContainer}>
-          <LeaderboardList
-            listData={myRecentLeaderboards}
-            listType={'cash'}
-            promotionType={"TestType"}
-            selectedPromotionIndex={0}
-          />
-      </View>
+      {myRecentLeaderboards.length ? (
+        <ListEmptyComponent />
+      ) : (
+        <View style={styles.FlatListContainer}>
+          <LeaderboardList listData={myRecentLeaderboards} listType={'cash'} promotionType={'TestType'} selectedPromotionIndex={0} />
+        </View>
+      )}
+
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
     </View>
   )

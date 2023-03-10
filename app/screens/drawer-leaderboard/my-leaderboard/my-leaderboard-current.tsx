@@ -9,6 +9,7 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 import { styles } from './my-leaderboard.styles'
 import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
+import { ListEmptyComponent } from './EmptyComponent'
 
 export const MyLeaderboardCurrent = observer((props: any) => {
   console.log('Props : ', props)
@@ -22,7 +23,7 @@ export const MyLeaderboardCurrent = observer((props: any) => {
   useEffect(() => {
     const filters = {
       ...filterDetails.filterData,
-      current: true
+      current: true,
     }
 
     filterDetails.applyFilter(filters)
@@ -34,16 +35,13 @@ export const MyLeaderboardCurrent = observer((props: any) => {
 
       <CurrentPromotion styles={styles.Promotion} />
 
-      <View style={styles.FlatListContainer}>
-
-          <LeaderboardList
-            listData={filteredCashLeaderBoard}
-            listType={'cash'}
-            promotionType={"TestType"}
-            selectedPromotionIndex={0}
-          />
-
-      </View>
+      {!filteredCashLeaderBoard.length ? (
+        <ListEmptyComponent />
+      ) : (
+        <View style={styles.FlatListContainer}>
+          <LeaderboardList listData={filteredCashLeaderBoard} listType={'cash'} promotionType={'TestType'} selectedPromotionIndex={0} />
+        </View>
+      )}
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
     </View>
   )
