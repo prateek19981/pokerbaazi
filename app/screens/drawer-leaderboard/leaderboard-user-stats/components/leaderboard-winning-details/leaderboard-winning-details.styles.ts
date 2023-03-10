@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   WinningDetailsContainer: {
-    marginBottom: 20
+    marginBottom: 20,
   },
   TotalWinningContainer: {
     flexDirection: 'row',
@@ -90,6 +90,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 10,
   } as ImageStyle,
 
+  LeaderboardGroupContainer: {
+    height: 80,
+    marginVertical: 10
+  } as ViewStyle,
   LeaderboardGroupItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',

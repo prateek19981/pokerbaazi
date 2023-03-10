@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey84,
     fontSize: 12,
-    lineHeight: 18,
+    lineHeight: 18
   },
   OpacityMask: {
     flex: 1,
@@ -42,4 +42,24 @@ export const styles = StyleSheet.create({
     bottom: 0,
     opacity: 0.02,
   },
+  StatDataWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.palette.greenC36,
+    paddingHorizontal: 10,
+    padding: 2,
+    justifyContent: 'center',
+    borderRadius: 4,
+    alignSelf: 'baseline',
+    marginTop: 8
+  } as ViewStyle,
+  StatIcon: {
+    height: 16,
+    width: 16,
+    marginRight: 4,
+  } as ImageStyle,
+  StatText: {
+    fontFamily: fonts.regular,
+    color: colors.text,
+  } as TextStyle,
 })

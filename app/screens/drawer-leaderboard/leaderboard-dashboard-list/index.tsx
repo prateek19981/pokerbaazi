@@ -1,10 +1,10 @@
-import * as React from 'react'
+import React, { useRef, useEffect } from 'react'
 import { View } from 'react-native'
 import { ScreenHeader } from '@components'
 import { styles } from './leaderboard-dashboard-list.styles'
 import { useNavigation } from '@react-navigation/core'
 
-import { LEADERBOARD_TABS } from '@constants'
+import { LeaderboardGameType, LEADERBOARD_TABS } from '@constants'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 
 import Money from '../assets/money_1.svg'
@@ -12,6 +12,7 @@ import WinnerPodium from '../assets/winner-podium_1.svg'
 import Versus from '../assets/versus_1.svg'
 import Winnings from '../assets/winning-coins.svg'
 import { LeaderboardCongratulations } from '../components/leaderboard-congratulations/leaderboard-congratulations'
+import { useStores } from '@models'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -43,6 +44,20 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
+  const store = useStores()
+
+  const getLeaderboardWinningDetails = useRef(async () => {
+    // setLoading(true)
+    await store.LeaderboardStore.getLeaderboardWinningLedger(0)
+    await store.LeaderboardStore.getUserLeaderboardEarningsDetails()
+    await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+    // setLoading(false)
+  }).current
+
+  useEffect(() => {
+    getLeaderboardWinningDetails()
+  }, [])
+
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)

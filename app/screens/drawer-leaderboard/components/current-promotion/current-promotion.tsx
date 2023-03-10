@@ -8,10 +8,12 @@ import { colors } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
 export interface CurrentPromotionProps {
-  styles?: StyleProp<ViewStyle>
+  containerStyle?: ViewStyle
   title: string
+  subTitle?: string
   icon: string
   prize: string
+  prizeTitle?: string
   onPress?: () => void
 }
 
@@ -19,28 +21,29 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
 
   const navigation = useNavigation()
 
-  const { title, icon, prize, onPress } = props
+  const { containerStyle = {}, title, subTitle, icon, prize, onPress, prizeTitle = '' } = props
 
   return (
     <CustomTouchableOpacity onPress={onPress}>
-    <CustomGradient colors={[colors.palette.grey546, colors.palette.grey546 + '00']} style={styles.Container}>
-      <View style={styles.InnerContainer}>
-        <CustomImage source={{ uri: icon }} height={80} resizeMode="contain" width={60}></CustomImage>
+    <CustomGradient colors={[colors.palette.grey546, colors.palette.grey546 + '00']} style={{ ...styles.Container, ...containerStyle }}>
+      <View style={{ ...styles.InnerContainer }}>
+        <CustomImage source={{ uri: icon }} height={50} resizeMode="contain" width={50}></CustomImage>
 
         <View style={styles.InfoBlock}>
           <CustomText style={styles.Heading} numberOfLines={2}>
             {title}
           </CustomText>
-          <CustomText style={styles.SubText} numberOfLines={2}>
-            {'Play & Earn Now!'}
+          {subTitle && <CustomText style={styles.SubText} numberOfLines={2}>
+            {subTitle}
           </CustomText>
+}
         </View>
 
         <View style={styles.prizeBlock}>
           <GradientText style={styles.ValueText}>{'\u20B9'} {convertNumberToCommasKLC(prize, true, false)}</GradientText>
           <View style={styles.CashItemContainer}>
             <CustomImage source={images['image_small_cup_icon']} style={styles.SmallCup} resizeMode={'contain'} />
-            <CustomText style={styles.SubText}>{'PRIZE'}</CustomText>
+            <CustomText style={styles.SubText}>{prizeTitle || 'PRIZE'}</CustomText>
           </View>
         </View>
       </View>

@@ -46,6 +46,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
         title={item.promotionName}
         icon={item.promotionIcon}
         prize={item.promotionPrizePool}
+        subTitle={'Play and Earn Now!'}
         onPress={() =>
           navigation.navigate('StakesSelection', {
             promotionIcon: item.promotionIcon,

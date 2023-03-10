@@ -51,6 +51,7 @@ export const CashLeaderboardListing = observer((props: any) => {
         title={promotionTitle}
         icon={promotionIcon}
         prize={promotionPrize}
+        subTitle={'Play and Earn Now!'}
       />
       <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>

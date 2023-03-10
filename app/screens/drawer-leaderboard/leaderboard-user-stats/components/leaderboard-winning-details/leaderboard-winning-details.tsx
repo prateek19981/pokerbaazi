@@ -11,6 +11,7 @@ import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { makeStyles } from './leaderboard-winning-details.styles'
+import { CurrentPromotion } from '../../../components/current-promotion/current-promotion'
 
 interface LeaderboardUserStatsProps {}
 
@@ -59,32 +60,26 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
   }, [])
 
   return (
-    <CardView style={styles.LeaderboardGroupItemContainer} isTouchable={isActive} onPress={onPress}>
-      <View style={styles.LeaderboardGroupItemTitleContainer}>
-        <CustomImage style={styles.LeaderboardGroupItemImage} source={{ uri: imageSource }} />
-        <CustomText numberOfLines={2} style={styles.LeaderboardGroupItemTitle}>{title}</CustomText>
+  <View>
+    <CurrentPromotion
+      containerStyle={styles.LeaderboardGroupContainer}
+      title={title}
+      icon={imageSource}
+      prize={amount}
+      onPress={onPress}
+      prizeTitle={'Total Winnings'}
+    />
+    {isActive ? (
+      <View style={styles.ActiveBadgeContainer}>
+        <CustomImage source={images.image_leaderboard_stats_active_badge} style={styles.ActiveBadge} />
+        <Animated.View style={[styles.ActiveBadgeShimmer, { transform: [{ translateX: shineAnim }, { rotate: '30deg' }] }]} />
       </View>
-      <View style={styles.LeaderboardGroupItemAmountContainer}>
-        <View style={styles.LeaderboardGroupItemAmountSubContainer}>
-          <CustomImage style={styles.LeaderboardGroupItemMoneyImage} source={images.image_leaderboard_stats_money} />
-          <CustomText style={styles.LeaderboardGroupItemAmount}>₹ {addCommasToNumber(amount)}</CustomText>
-        </View>
-        <CustomText style={styles.LeaderboardGroupItemAmountLabel}>Total Winnings</CustomText>
-      </View>
-      {
-        isActive
-          ? (
-            <View style={styles.ActiveBadgeContainer}>
-              <CustomImage source={images.image_leaderboard_stats_active_badge} style={styles.ActiveBadge}/>
-              <Animated.View style={[styles.ActiveBadgeShimmer, { transform: [{ translateX: shineAnim }, { rotate: '30deg' }] }]}/>
-            </View>
-            ) : null
-      }
-    </CardView>
+    ) : null}
+  </View>
   )
 }
 
-export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
+export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = () => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -189,4 +184,4 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         ) : null}
     </View>
   )
-})
+}
