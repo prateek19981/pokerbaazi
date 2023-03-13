@@ -144,6 +144,14 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
     }
   }, [])
 
+  // Home Screen NPS videos slider if playing
+  const { homeScreenNpsVideoSliderPlaying } = store.AppStateStore
+  useEffect(() => {
+    if (homeScreenNpsVideoSliderPlaying) {
+      pauseAudio()
+    }
+  }, [homeScreenNpsVideoSliderPlaying])
+
   useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio }))
 
   if (isHidden || !specialThemeAnthemConfig?.enabled) {

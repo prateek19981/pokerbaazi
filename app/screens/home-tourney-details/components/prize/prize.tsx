@@ -210,7 +210,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 contentContainerStyle={styles.FlatListContentContainer}
                 ListEmptyComponent={() => (
                   <View style={styles.EmptyList}>
-                    <CustomText style={styles.TextPrimaryBlack}>No prizes yet</CustomText>
+                    <CustomText style={styles.TextPrimaryBlack}>Survivors will qualify for the Final</CustomText>
                   </View>
                 )}
               />

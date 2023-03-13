@@ -30,6 +30,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  console.log('CashierTdsCertificate')
   const store = useStores()
   const navigation = useNavigation()
 
@@ -71,10 +72,12 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
 
   const downloadCertificate = async (fromUrl: string, toFile?: string) => {
     try {
+      console.log('downloadCertificate', { fromUrl, toFile })
       const result = await RNFileSystem.downloadFile({ fromUrl, toFile, background: true }).promise
+      console.log('downloadCertificate- result', result)
       return { ...result, toFile }
     } catch (error) {
-      Sentry.log(`TDS certificate download - ${error}`)
+      console.log(`TDS certificate download - ${error}`)
     }
     return null
   }
@@ -94,7 +97,9 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
 
   const saveCertificate = async ({ tdsUri, quarter }) => {
     const toFile = getFilePath(`Q${quarter}`, 'pdf', Device.isIOS)
+    console.log('toFile', toFile)
     const downloadedResponse = await downloadCertificate(tdsUri, toFile)
+    console.log('downloadedResponse', downloadedResponse)
 
     if (downloadedResponse?.statusCode === 200) {
       if (Device.isAndroid) {
@@ -125,7 +130,9 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
     // Wait for the completion of all files download
     Promise.all(promises).then(async (result: any[]) => {
       const targetPath = getFilePath('tds-certificates', 'zip', Device.isIOS)
+      console.log('targetPath', targetPath)
       const sourcePaths = result.map(item => item.toFile)
+      console.log('sourcePaths', sourcePaths)
       try {
         // Wrap all the files in a zip file
         const zipPath = await zip(sourcePaths, targetPath)
@@ -137,7 +144,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           showDownloadSuccess()
         }
       } catch (error) {
-        Sentry.log(`TDS certificate zip - ${error}`)
+        console.log(`TDS certificate zip - ${error}`)
         showDownloadFailed()
       }
       sourcePaths.forEach(tdsCertificatePath => RNFileSystem.unlink(tdsCertificatePath))

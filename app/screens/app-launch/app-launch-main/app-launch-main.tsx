@@ -23,7 +23,7 @@ import {
 } from '@utils'
 import { Audio } from 'expo-av'
 import RNBootSplash from 'react-native-bootsplash'
-import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
 import Loading from '../../poker-tables/poker-modals/poker-modal-player-details/assets/emoji-lotties/emoji-lottie-13.json'
@@ -61,12 +61,10 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const [showUpdateModal, setShowUpdateModal] = useState(false)
 
   const animatedLogoStyle = useAnimatedStyle(() => {
-    const scale = interpolate(animatedLogoValue.value, [0, 0.5, 1], [1, 0.5, 1])
     const translateY = animatedLogoValue.value * LOGO_POSITION
     return {
       transform: [
-        { translateY },
-        { scale }
+        { translateY }
       ]
     }
   }, [])
@@ -104,7 +102,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   }
 
   const networkError = useRef(async (from = '') => {
-    console.log('Network Error from: ', from, Date.now())
     await isWait()
     await delay(250)
     navigation.navigate('AppLaunchNetworkError')
@@ -112,8 +109,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
   const appCheckSession = async () => {
 
-    const time = Date.now()
-    console.log('Check Session START', time)
     setLoadingText(APP_LAUNCH_PROGRESS.SESSION.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.SESSION.START)
 
@@ -171,7 +166,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
 
     setProgress(APP_LAUNCH_PROGRESS.SESSION.END)
-    console.log(`Check Session END, ${Date.now() - time}ms`)
     await isWait()
     await delay(250)
     if (checkSessionComplete) {
@@ -181,22 +175,15 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   }
 
   const hideNativeSplash = () => {
-    const time = Date.now()
-    console.log('Hiding BootSplash START', Date.now())
-
     setLoadingText(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
-    StatusBar.setBarStyle('light-content', false)
+    StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', true)
     RNBootSplash.hide({ fade: true })
     animateLogo()
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.END)
-
-    console.log(`Hiding BootSplash END, ${Date.now() - time}ms`)
   }
 
   const appInitialize = async () => {
-    const time = Date.now()
-    console.log('Initialise App START', time)
 
     setLoadingText(APP_LAUNCH_PROGRESS.INITIALIZE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.START)
@@ -210,28 +197,23 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     await store.AuthStore.init()
     appTrackingTransparency()
     pushNotificationPermission()
-    store.AppStaticConfigStore.fetchAppStaticConfig()
+    store.AppStaticConfigStore.fetchDefaultAppStaticConfig()
 
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
-    console.info(`Initialise App END, ${Date.now() - time}ms`)
   }
 
   const checkForMaintenance = async () => {
-    const time = Date.now()
-    console.log('Check For Maintenance START', time)
 
     setLoadingText(APP_LAUNCH_PROGRESS.MAINTENANCE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.START)
+
     let maintenanceData: MaintenanceDataInterface = null
-    if (!Device.isDebug) {
-      try {
-        maintenanceData = await checkAppMaintenance()
-      } catch (err) {
-        Sentry.log(`Error in fetching maintenance: ${err}`)
-      }
+    try {
+      maintenanceData = await checkAppMaintenance()
+    } catch (err) {
+      Sentry.log(`Error in fetching maintenance: ${err}`)
     }
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.END)
-    console.log(`Check For Maintenance END, ${Date.now() - time}ms`)
     if (maintenanceData?.enabled) {
       navigation.navigate('AppLaunchMaintenance', { maintenanceData })
       return true
@@ -242,14 +224,11 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   }
 
   const checkForUpdates = async () => {
-    const time = Date.now()
-    console.log('Check For Updates START', time)
 
     setLoadingText(APP_LAUNCH_PROGRESS.UPDATES.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.START)
     const appUpdate = await appUpdaterRef.current?.checkForUpdate() || {}
     setProgress(APP_LAUNCH_PROGRESS.UPDATES.END)
-    console.log(`Check For Updates END, ${Date.now() - time}ms`)
     if (appUpdate.networkError) {
       networkError('App Update')
       return true
@@ -268,11 +247,9 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   }
 
   const appLaunchTasks = async () => {
-
     hideNativeSplash()
     await appInitialize()
     const isMaintenanceAvailable = await checkForMaintenance()
-
     if (!isMaintenanceAvailable) {
       const isUpdateAvailable = await checkForUpdates()
       if (!isUpdateAvailable) {

@@ -48,7 +48,7 @@ const GameListComponent: React.FunctionComponent<AofGameListProps> = (props) => 
 
   const HeaderComponent = useMemo(() => (
     banners
-      ? <TinyCarouselReanimated tournamentBanners={banners} from={GAME_LIST_TYPE.All_IN_OR_FOLD} showHowToPlay={true} showLb={false} />
+      ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.All_IN_OR_FOLD} showHowToPlay={true} showLb={false} />
       : null
   ), [])
 

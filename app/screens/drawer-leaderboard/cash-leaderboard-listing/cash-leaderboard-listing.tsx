@@ -45,9 +45,9 @@ export const CashLeaderboardListing = observer((props: any) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} />
-      {banners && <TinyCarousel tournamentBanners={banners} from={promotionType} />}
-      <View style={[styles.FilterContainer, banners && banners.length > 0 && styles.FilterContainerBanners]}>
-        <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter} />
+      { banners && <TinyCarousel items={banners} from={promotionType} /> }
+      <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
+         <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
       </View>
       <RecentWinnings title={title} promotionType={promotionType} selectedPromotionIndex={selectedPromotionIndex} />
       <View style={styles.FlatListContainer}>

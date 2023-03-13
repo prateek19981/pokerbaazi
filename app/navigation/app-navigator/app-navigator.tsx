@@ -147,8 +147,8 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         ) : (
           <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
         )}
-        {store.AppStaticConfigStore.npsConfig.npsEnabled ? (
-          <LobbyTabs.Screen name="Nps" component={Screens.NpsHomeScreen} options={getTabOptions('footer-nps', '')} />
+        {store.AppStaticConfigStore.specialSeriesConfig.specialSeriesEnabled ? (
+          <LobbyTabs.Screen name="NpsHomeScreen" component={Screens.NpsHomeScreen} options={getTabOptions('footer-nps', '')} />
         ) : (
           <LobbyTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
         )}
@@ -443,11 +443,10 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='PersonalisedTargetSummary' component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PersonalisedTargetDetails' component={Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='VideoPlayer' component={Screens.VideoPlayer} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='NpsHomeScreen' component={Screens.NpsHomeScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsSchedule' component={Screens.NpsSchedule} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsLeaderboard' component={Screens.NpsLeaderboard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsTermsAndConditions' component={Screens.NpsTermsAndConditions} options={styles.mainScreenConfig}/>
-        {store.AppStaticConfigStore.npsConfig?.npsEnabled && (
+        {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled && (
           <LobbyStack.Screen name="LobbyWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />
         )}
         {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}

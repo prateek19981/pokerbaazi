@@ -14,7 +14,7 @@ import { LeaderboardDailyWinningsCashList } from '../leaderboard-daily-winnings'
 import { styles } from './tiny-carousel.styles'
 
 export interface TinyCarouselProps {
-  tournamentBanners?: any
+  items?: any
   height?: number
   width?: number
   showPaginationDots?: boolean
@@ -36,7 +36,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const store = useStores()
 
   const {
-    tournamentBanners,
+    items,
     height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
@@ -47,17 +47,17 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
 
   const itemHeight = height || (width / 5)
 
-  let banners = tournamentBanners
+  let banners = items
   const { leaderboardConfig } = store.AppStaticConfigStore
   if (showHowToPlay && store?.AppStateStore?.isM0M3User) {
     const homeHowToPlayBanners = store?.AppConfigStore?.homeBanners?.homeHowToPlay || []
-    banners = homeHowToPlayBanners.concat(tournamentBanners)
+    banners = homeHowToPlayBanners.concat(items)
   } else if (showLb && leaderboardConfig?.showBannerOnCashListing) {
     banners = [
       { itemType: LEADERBOARD_TYPE[0] },
       { itemType: LEADERBOARD_TYPE[1] },
       { itemType: LEADERBOARD_TYPE[2] }
-    ].concat(tournamentBanners)
+    ].concat(items)
   }
 
   const renderTinyItem = ({ item }) => {

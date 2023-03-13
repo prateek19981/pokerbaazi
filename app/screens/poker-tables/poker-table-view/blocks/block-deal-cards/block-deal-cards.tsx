@@ -4,7 +4,7 @@ import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, E
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
-import { Device, animateTiming } from '@utils'
+import { Device, animateTiming, AsyncQueue } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { cards, SHOW_CARD_ICON, ALL_DECKS, ALL_CARDS, DeckType, CardType } from './block-deal-cards.assets'
 import { CustomFastImage, CustomFastImageProps } from '../../../../../components/custom-fast-image'
@@ -312,6 +312,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   const { points, blocksNotInitialized, onCardPress, duration: DURATION, table } = props
 
+  const animQueue = new AsyncQueue()
+
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
   const showCardDetails = useRef({})
@@ -400,56 +402,115 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     return { openProgress, openBool, openRef, isUserCurrentRef, visible, blackout, isUserCurrent, scaleProgress, style }
   })
 
-  const isLock = useRef<boolean>(false)
-  const queueRef = useRef<((value: unknown) => void)[]>([])
-  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
+  const _dealCards = async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
 
-  useImperativeHandle(ref, () => ({
+    showCardDetailsValue.current = false
+    // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
 
-    dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
-      await isWait()
+    const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
 
-      showCardDetailsValue.current = false
-      // console.log('  dealCards/userSeats: ', userSeats, userCurrentSeatId)
+    // console.log('  dealCards/seatIds: ', seatIds)
 
-      const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
+    if (!seatIds.length) {
+      animQueue.acknowledgement('Deal Cards - Deal Cards')
+      return null
+    }
 
-      // console.log('  dealCards/seatIds: ', seatIds)
+    dealing.value = 0
+    seatValues.forEach((seat) => {
+      if (!seat.openRef.current) {
+        seat.openBool.value = 0
+        seat.openProgress.value = 0
+        seat.visible.value = 0
+        seat.blackout.value = 0
+        seat.isUserCurrent.value = 0
+        seat.isUserCurrentRef.current = false
+      }
+    })
 
-      if (!seatIds.length) return null
+    const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length + points.numberOfCards)
 
-      dealing.value = 0
-      seatValues.forEach((seat) => {
-        if (!seat.openRef.current) {
-          seat.openBool.value = 0
-          seat.openProgress.value = 0
-          seat.visible.value = 0
-          seat.blackout.value = 0
-          seat.isUserCurrent.value = 0
-          seat.isUserCurrentRef.current = false
-        }
+    seatIds.forEach(seatId => {
+      const seat = seatValues[seatId]
+
+      if (!seat) return
+
+      if (seat.openRef.current) return
+
+      seat.visible.value = 1
+
+      if (userCurrentSeatId === seatId) {
+        seat.isUserCurrent.value = 1
+        seat.isUserCurrentRef.current = true
+      }
+
+      Array(points.numberOfCards).fill(0).forEach((v, cardIndex) => {
+        const cardId = seatId + cardIndex * points.numberOfSeats
+        const cardRef = cardRefs.current[cardId]
+        const point = points.seats[seatId]
+
+        const coords = getPointCoordinates(
+          point.params.value,
+          points.seatShiftActual,
+          points.seatShiftTarget,
+          points.seatShiftTimeline,
+          points.spreadingTimeline,
+        )
+
+        cardRef.setCard('CB')
+        cardRef.setDeck(backDeckType)
+        cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
       })
+    })
 
-      const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length + points.numberOfCards)
+    const end = () => onFinished && onFinished()
 
-      seatIds.forEach(seatId => {
-        const seat = seatValues[seatId]
+    if (animate) {
+      await animateTiming(dealing, 1, { duration, easing: Easing.linear }, end)
+    } else {
+      dealing.value = 1
+      end()
+    }
 
-        if (!seat) return
+    animQueue.acknowledgement('Deal Cards - Deal Cards')
 
-        if (seat.openRef.current) return
+  }
 
-        seat.visible.value = 1
+  const _openCards = async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
+    const duration = DURATION.DEAL_CARDS_OPEN
 
-        if (userCurrentSeatId === seatId) {
-          seat.isUserCurrent.value = 1
-          seat.isUserCurrentRef.current = true
-        }
+    await Promise.all(userSeats.map(async info => {
+      const seat = seatValues[info.seatId]
+      const cards = info.cards.filter((card) => (card !== 'CB'))
+      if (cards.length <= 0) return
 
-        Array(points.numberOfCards).fill(0).forEach((v, cardIndex) => {
-          const cardId = seatId + cardIndex * points.numberOfSeats
+      if (!seat.isUserCurrentRef.current && userCurrentSeatId === info.seatId) {
+        seat.isUserCurrent.value = 1
+        seat.isUserCurrentRef.current = true
+      }
+
+      const animateOpenProgress = async (update?: () => void) => {
+        await animateTiming(seat.openProgress, 0.5, { duration }, update)
+        await animateTiming(seat.openProgress, 1, { duration })
+      }
+
+      if (seat.openRef.current) return
+      // if (seat.openProgress.value) {
+      //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
+      //     seat.openProgress.value = 0.2
+      //     showCardDetailsValue.current = true
+      //     await animateTiming(seat.openProgress, 1, { duration })
+      //   }
+      //   return
+      // }
+
+      const update = () => {
+        seat.openBool.value = 1
+        seat.openRef.current = true
+        info.cards.forEach((card, index) => {
+          const cardId = info.seatId + index * points.numberOfSeats
           const cardRef = cardRefs.current[cardId]
-          const point = points.seats[seatId]
+          const point = points.seats[info.seatId]
 
           const coords = getPointCoordinates(
             point.params.value,
@@ -458,92 +519,131 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             points.seatShiftTimeline,
             points.spreadingTimeline,
           )
-
-          cardRef.setCard('CB')
-          cardRef.setDeck(backDeckType)
-          cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
+          cardRef?.setPosition({ y: coords.translateY, x: coords.translateX })
+          cardRef?.setCard(card)
+          if (card && card !== 'CB') {
+            cardRef?.setDeck(frontDeckType)
+          }
         })
-      })
+      }
 
-      const end = () => onFinished && onFinished()
+      seat.visible.value = 1
 
       if (animate) {
-        await animateTiming(dealing, 1, { duration, easing: Easing.linear }, end)
-      } else {
-        dealing.value = 1
-        end()
+        await animateOpenProgress(update)
+        return null
       }
+
+      update()
+
+      seat.openProgress.value = 1
+      seat.openBool.value = 1
+      seat.openRef.current = true
+    }))
+
+    onFinished && onFinished()
+
+    animQueue.acknowledgement('Deal Cards - Open Cards')
+
+  }
+
+  const _removeCards = async (animate = true, seatId: number) => {
+    const duration = DURATION.DEAL_CARDS_REMOVE
+    const seat = seatValues[seatId]
+
+    if (!seat) {
+      animQueue.acknowledgement('Deal Cards - Remove Cards')
+      return
+    }
+
+    const end = () => {
+      seat.openBool.value = 0
+      seat.openRef.current = false
+      seat.openProgress.value = 0
+      seat.visible.value = 0
+      seat.blackout.value = 0
+      seat.isUserCurrent.value = 0
+      seat.isUserCurrentRef.current = false
+    }
+    if (animate) {
+      await animateTiming(seat.visible, 0, { duration }, end)
+    } else {
+      seat.visible.value = 0
+      end()
+    }
+
+    animQueue.acknowledgement('Deal Cards - Remove Cards')
+
+  }
+
+  const _reset = async (animate = true) => {
+    showCardDetailsValue.current = false
+
+    const duration = DURATION.RESET
+
+    await Promise.all(
+      seatValues.map(async (seat) => {
+        const end = () => {
+          seat.openBool.value = 0
+          seat.openRef.current = false
+          seat.openProgress.value = 0
+          seat.visible.value = 0
+          seat.blackout.value = 0
+          seat.isUserCurrent.value = 0
+          seat.isUserCurrentRef.current = false
+        }
+
+        if (animate) {
+          return animateTiming(seat.visible, 0, { duration }, end)
+        }
+
+        seat.visible.value = 0
+        end()
+
+      }).concat(
+        handStrengthRefs.current.map((percentage) => percentage.reset(animate))
+      )
+    )
+
+    showCardDetails.current = {}
+
+    cardRefs.current.forEach((card) => {
+      card?.setShowCardIcon(0)
+    })
+
+    dealing.value = 0
+
+    animQueue.acknowledgement('Deal Cards - Reset')
+
+  }
+
+  const _dimCards = async (animate = true, seatId) => {
+
+    const duration = DURATION.DEAL_CARDS_DIM
+    const seat = seatValues[seatId]
+    if (!seat) {
+      animQueue.acknowledgement('Deal Cards - dimCards')
+      return
+    }
+
+    if (animate) {
+      await animateTiming(seat.blackout, 1, { duration })
+    } else {
+      seat.blackout.value = 1
+    }
+
+    animQueue.acknowledgement('Deal Cards - dimCards')
+
+  }
+
+  useImperativeHandle(ref, () => ({
+
+    dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
+      animQueue.enqueue(_dealCards.bind(null, animate, userSeats, userCurrentSeatId, backDeckType, onFinished), 'Deal Card - dealCards')
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
-      const duration = DURATION.DEAL_CARDS_OPEN
-
-      await Promise.all(userSeats.map(async info => {
-        const seat = seatValues[info.seatId]
-        const cards = info.cards.filter((card) => (card !== 'CB'))
-        if (cards.length <= 0) return
-
-        if (!seat.isUserCurrentRef.current && userCurrentSeatId === info.seatId) {
-          seat.isUserCurrent.value = 1
-          seat.isUserCurrentRef.current = true
-        }
-
-        const animateOpenProgress = async (update?: () => void) => {
-          await animateTiming(seat.openProgress, 0.5, { duration }, update)
-          await animateTiming(seat.openProgress, 1, { duration })
-        }
-
-        if (seat.openRef.current) {
-          animate && await animateOpenProgress()
-          return
-        }
-        // if (seat.openProgress.value) {
-        //   if ((seat.isUserCurrent.value && Object.keys(showCardDetails.current).length > 0) && !showCardDetailsValue.current) {
-        //     seat.openProgress.value = 0.2
-        //     showCardDetailsValue.current = true
-        //     await animateTiming(seat.openProgress, 1, { duration })
-        //   }
-        //   return
-        // }
-
-        const update = () => {
-          seat.openBool.value = 1
-          seat.openRef.current = true
-          info.cards.forEach((card, index) => {
-            const cardId = info.seatId + index * points.numberOfSeats
-            const cardRef = cardRefs.current[cardId]
-            const point = points.seats[info.seatId]
-
-            const coords = getPointCoordinates(
-              point.params.value,
-              points.seatShiftActual,
-              points.seatShiftTarget,
-              points.seatShiftTimeline,
-              points.spreadingTimeline,
-            )
-            cardRef?.setPosition({ y: coords.translateY, x: coords.translateX })
-            cardRef?.setCard(card)
-            if (card && card !== 'CB') {
-              cardRef?.setDeck(frontDeckType)
-            }
-          })
-        }
-
-        seat.visible.value = 1
-
-        if (animate) {
-          await animateOpenProgress(update)
-          return null
-        }
-
-        update()
-
-        seat.openProgress.value = 1
-        seat.openBool.value = 1
-        seat.openRef.current = true
-      }))
-
-      onFinished && onFinished()
+      animQueue.enqueue(_openCards.bind(null, animate, userSeats, userCurrentSeatId, frontDeckType, onFinished), 'Deal Card - openCards')
     },
 
     bump: async (animate = true, userSeats = []): Promise<void> => {
@@ -566,87 +666,16 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     removeCards: async (animate = true, seatId: number) => {
-      const duration = DURATION.DEAL_CARDS_REMOVE
-      const seat = seatValues[seatId]
-
-      if (!seat) return
-
-      const end = () => {
-        seat.openBool.value = 0
-        seat.openRef.current = false
-        seat.openProgress.value = 0
-        seat.visible.value = 0
-        seat.blackout.value = 0
-        seat.isUserCurrent.value = 0
-        seat.isUserCurrentRef.current = false
-      }
-      if (animate) {
-        await animateTiming(seat.visible, 0, { duration }, end)
-      } else {
-        seat.visible.value = 0
-        end()
-      }
-
+      animQueue.enqueue(_removeCards.bind(null, animate, seatId), 'Deal Card - removeCards')
     },
 
     reset: async (animate = true) => {
-      isLock.current = true
-      showCardDetailsValue.current = false
-
-      const duration = DURATION.RESET
-
-      await Promise.all(
-        seatValues.map(async (seat) => {
-          const end = () => {
-            seat.openBool.value = 0
-            seat.openRef.current = false
-            seat.openProgress.value = 0
-            seat.visible.value = 0
-            seat.blackout.value = 0
-            seat.isUserCurrent.value = 0
-            seat.isUserCurrentRef.current = false
-          }
-
-          if (animate) {
-            return animateTiming(seat.visible, 0, { duration }, end)
-          }
-
-          seat.visible.value = 0
-          end()
-
-        }).concat(
-          handStrengthRefs.current.map((percentage) => percentage.reset(animate))
-        )
-      )
-
-      showCardDetails.current = {}
-
-      cardRefs.current.forEach((card) => {
-        card?.setShowCardIcon(0)
-      })
-
-      dealing.value = 0
-
-      isLock.current = false
-
-      queueRef.current.forEach(resolve => resolve(true))
-
-      queueRef.current = []
+      animQueue.flush()
+      animQueue.enqueue(_reset.bind(null, animate), 'Deal Card - reset ')
     },
 
     dimCards: async (animate = true, seatId) => {
-      await isWait()
-
-      const duration = DURATION.DEAL_CARDS_DIM
-      const seat = seatValues[seatId]
-      if (!seat) return
-
-      if (animate) {
-        await animateTiming(seat.blackout, 1, { duration })
-      } else {
-        seat.blackout.value = 1
-      }
-
+      animQueue.enqueue(_dimCards.bind(null, animate, seatId), 'Deal Cards - dimCards')
     },
 
     updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => {

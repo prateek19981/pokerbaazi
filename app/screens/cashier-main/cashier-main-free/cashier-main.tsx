@@ -166,7 +166,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
                 playStoreHideDetails ? null
                   : (
                     <>
-                      <TinyCarousel tournamentBanners={cashierBanners} from={screenId}/>
+                      <TinyCarousel items={cashierBanners} from={screenId}/>
                       <CashBalanceSection/>
                     </>
                     )

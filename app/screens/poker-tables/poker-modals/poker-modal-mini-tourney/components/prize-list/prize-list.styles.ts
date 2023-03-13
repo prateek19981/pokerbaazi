@@ -37,13 +37,19 @@ export const styles = StyleSheet.create({
     height: 30,
   } as ViewStyle,
 
-  EmptyList: {
-    textAlign: 'center',
+  EmptyListContainer: {
+    width: MODAL_WIDTH,
+    flex: 1,
+    backgroundColor: colors.palette.black2F,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingBottom: 100
+  } as ViewStyle,
+
+  EmptyListText: {
     fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.palette.white,
-    marginVertical: 30,
-    width: MODAL_WIDTH,
   } as TextStyle,
 
   ListContainer: {

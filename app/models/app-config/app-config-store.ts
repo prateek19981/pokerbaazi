@@ -39,6 +39,7 @@ const appStaticActions = self => ({
         if (data.rafTestimonial) self.rafTestimonial = data.rafTestimonial
         if (data.cashierBanners) self.cashierBanners = data.cashierBanners
         if (data.appAllGames) self.appAllGames = data.appAllGames
+        if (data.npsNativeScreen) self.npsNativeScreen = data.npsNativeScreen
 
         const homeBanners: any = {}
 
@@ -191,6 +192,7 @@ export const AppConfigModel = types
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
     appAllGames: types.maybe(types.frozen()),
+    npsNativeScreen: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
     userCurrentSegment: types.maybe(types.frozen({ segmentKey: DEFAULT_SEGMENT_KEY }))
   })

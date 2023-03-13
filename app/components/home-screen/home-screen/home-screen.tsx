@@ -1,6 +1,6 @@
 import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -30,6 +30,7 @@ export interface HomeScreenProps {
 }
 
 const SCROLL_THRESHOLD = 300
+const NPS_VIDEO_SLIDER_THRESHOLD = 300
 
 const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
   const navigation = useNavigation()
@@ -103,6 +104,42 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
   }).current
 
+  // update home screen focus state
+  useFocusEffect(
+    useCallback(() => {
+      store.AppStateStore.setHomeScreenFocused(true)
+      return () => {
+        // pause video on home screen de focused
+        store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(false)
+        store.AppStateStore.setHomeScreenFocused(false)
+      }
+    }, []),
+  )
+
+  function handleNPSVideoSliderVisiblity(nativeEvent: NativeScrollEvent) {
+    const { homeScreenNpsVideoSliderLayout, homeScreenNpsVideoSliderPlaying, homeScreenFocused } = store.AppStateStore
+
+    if (!nativeEvent || !homeScreenFocused) {
+      return
+    }
+    const {
+      contentOffset: { y },
+      layoutMeasurement: { height },
+    } = nativeEvent
+
+    // check if nps slider is visible on screen
+    if (
+      y < homeScreenNpsVideoSliderLayout.y + NPS_VIDEO_SLIDER_THRESHOLD &&
+      y + height > homeScreenNpsVideoSliderLayout.y + NPS_VIDEO_SLIDER_THRESHOLD
+    ) {
+      if (!homeScreenNpsVideoSliderPlaying) {
+        store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(true)
+      }
+    } else if (homeScreenNpsVideoSliderPlaying) {
+      store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(false)
+    }
+  }
+
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const showScrollToTop = e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD
     if (showScrollToTop !== isScrollToTopVisible.current) {
@@ -113,6 +150,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         scrollButtonRef.current?.hide()
       }
     }
+
+    // nps video slider playback check
+    handleNPSVideoSliderVisiblity(e?.nativeEvent)
   }
 
   if (isLoading) {

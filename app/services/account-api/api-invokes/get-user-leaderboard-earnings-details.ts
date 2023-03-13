@@ -28,18 +28,18 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       currentWeekEarnings: 0,
       currentMonthEarnings: 0,
       earningSince: '',
-      promotionEarnings: { cashAnniversary: null, cashSmash: null, lic: null, cashRoyale: null },
+      promotionEarnings: { cashAnniversary: null, cashSmash: null, lic: null, cashRoyale: null, aof: null },
     }
 
     const promotionWiseEarningPresets = {
       'cash_anniversary': 'cashAnniversary',
       'cash_royale': 'cashRoyale',
       'cash': 'cashSmash',
-      'lic': 'lic'
+      'lic': 'lic',
+      'aof': 'aof'
     }
 
     const data = response?.data
-
     if (data) {
       result.totalEarnings = data?.total_earnings || 0
       result.currentDayEarnings = data?.current_day_earnings || 0

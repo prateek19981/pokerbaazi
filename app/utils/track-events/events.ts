@@ -253,6 +253,11 @@ export const TRACK_EVENTS = {
   DEPOSIT_CODE_BANNER_CLICKED: 'deposit_code_banner_clicked',
   UPDATE_YOUR_KYC_BANNER_CLICKED: 'update_your_kyc_banner_clicked',
 
+  // nps event
+  NPS_SCHEDULE_BUTTON_CLICK: 'nps_schedule_button_click',
+  NPS_LEADERBOARD_CLICK: 'nps_leaderboard_click',
+  NPS_REG_NOW_CLICK: 'nps_reg_now_click',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

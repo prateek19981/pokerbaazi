@@ -103,7 +103,7 @@ export default {
 
   ENABLE_SHIMMER_PLACEHOLDER: true,
   PAYMENT_CONFIG: {
-    EMAIL_ID: 'dummy@xxx.com'
+    EMAIL_ID: '__USERID__@mobile.com'
   }
 
 }

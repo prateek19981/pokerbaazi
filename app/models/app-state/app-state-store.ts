@@ -40,6 +40,9 @@ export const AppStateModel = types
     isTutorialClosed: false,
     showNpsShortVideo: false,
     appLaunchChecksComplete: false,
+    homeScreenNpsVideoSliderPlaying: false,
+    homeScreenNpsVideoSliderLayout: {},
+    homeScreenFocused: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -259,6 +262,16 @@ export const AppStateModel = types
       self.showHowToUnlockFtd = true
       self.achievedMilestone = null
       self.isTutorialClosed = false
+    },
+
+    setHomeScreenNpsVideoSliderPlaying: (value: boolean) => {
+      self.homeScreenNpsVideoSliderPlaying = value
+    },
+    setHomeScreenNpsVideoSliderLayout: (layout: any) => {
+      self.homeScreenNpsVideoSliderLayout = layout
+    },
+    setHomeScreenFocused: (value: any) => {
+      self.homeScreenFocused = value
     }
 
   }))

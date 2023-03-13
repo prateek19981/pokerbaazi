@@ -315,7 +315,7 @@ export const homeConfig = {
       "marginBottom": 16,
       "showTitle": false,
       "buttonTextStyle": null,
-      "itemsKey": "homeLobbyBannerss",
+      "itemsKey": "homeLobbyBanners",
       "items": []
     },
     {

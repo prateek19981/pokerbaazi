@@ -56,7 +56,14 @@ export const RazorpayPayment = {
       const response = await Razorpay.open(payload)
       RazorpayPayment.successHandler({ ...response, orderId: RazorpayPayment.orderDetails.txnId })
     } catch (e) {
-      const errorMessage = typeof e?.description === 'string' ? JSON.parse(e?.description) : e?.description
+      let errorMessage
+      // Two formats of error messages are received.
+      // Error description is in JSON format on Android vs string format on iOS
+      try {
+        errorMessage = JSON.parse(e?.description)
+      } catch (err) {
+        errorMessage = e
+      }
       const description = errorMessage?.error?.description || "Something went wrong"
       let aborted = false
       let customError = ''
