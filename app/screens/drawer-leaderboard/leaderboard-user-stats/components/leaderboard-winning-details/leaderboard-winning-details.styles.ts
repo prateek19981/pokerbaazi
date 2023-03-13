@@ -45,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green22,
     alignSelf: 'center',
     borderRadius: 4,
-    paddingVertical: 10,
+    paddingVertical: 6,
     paddingHorizontal: 20,
     alignItems: 'center',
     marginTop: 10,

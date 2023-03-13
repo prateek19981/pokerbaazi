@@ -15,6 +15,7 @@ import { Icon } from '../icon'
 
 import { styles } from './leaderboard-winnings.styles'
 import { CustomGradient } from '../custom-gradient'
+import { GradientText } from '../gradient-text'
 
 type DailyWinningsProps = {
   type: 'home' | 'leaderboard'
@@ -120,62 +121,39 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
   const onContainerPress = () => navigation.navigate('LeaderboardUserStats')
 
   const NoWinningView = () => (
-    <View style={styles.ImageBgContentContainer}>
+    <CustomGradient colors={[colors.palette.grey25A, colors.palette.greyC37]} style={styles.NoWinningContainer}>
       <Image source={images.image_leaderboard_daily_winnings_no_winning} style={styles.NoWinningHeaderIcon} />
       <View style={styles.NoWinningTitleContainer}>
         <CustomText style={styles.TitleText}>Play More, Rank Higher, Earn Bigger</CustomText>
         <CustomText style={styles.NoWinningSubTitleText}>Click here and view all winnings</CustomText>
       </View>
-    </View>
+    </CustomGradient>
   )
 
-  const WinningView = () => (
-    <View style={styles.ImageBgContentContainer}>
-      <Image resizeMode={'contain'} source={images.image_leaderboard_daily_winnings_banner} style={styles.WinningHeaderIcon} />
-      <View style={styles.WinningTitleContainer}>
-        <CustomText style={styles.TitleText}>Winnings Today</CustomText>
-        <CustomText style={styles.WinningSubTitleText}>Click here and view all winnings</CustomText>
-      </View>
-      <View style={styles.DailyEarningsContainer}>
-        <Image source={images.image_money} style={styles.DailyEarningsIcon} />
-        <CustomText style={styles.DailyEarningsText}>{`₹${convertNumberToCommasKLC(dailyLbWinnings)}`}</CustomText>
-      </View>
-    </View>
-  )
-
-  return (
-    <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
-      {/* <ImageBackground
-        source={images.image_leaderboard_daily_winnings_background}
-        style={styles.ImageBgStyle}
-        imageStyle={styles.ImageBgImageStyle}
-      >
-        {lifetimeLbWinnings ? <WinningView /> : <NoWinningView />}
-      </ImageBackground> */}
-      <View style={styles.Layer1Container}>
-        <View style={styles.RankContainer}>
-          <CustomText style={styles.WinningSubTitleText}>RANK-47</CustomText>
-        </View>
-        <CustomText style={styles.WinningSubTitleText}>updated 30 minutes ago</CustomText>
+  const NoWinningRank = () => (
+    <CustomGradient colors={[colors.palette.purple381, colors.palette.purple6E0, colors.palette.purple6E0]} style={styles.Layer2Container}>
         <View style={styles.TimeContainer}>
           <CustomText style={styles.WinningSubTitleText}>
             ENDS IN: <CustomText>1H 35M</CustomText>
           </CustomText>
         </View>
-      </View>
-
-      <CustomGradient colors={[colors.palette.grey25A, colors.palette.greyC37]} style={styles.Layer2Container}>
-        <View style={styles.Layer2Sections}>
-          <CustomText style={styles.CointText}>
-            <CustomImage source={images['image_coin_stack_icon']} height={12} width={12}></CustomImage> 500
-          </CustomText>
-          <CustomText style={styles.WinningSubTitleText}>My Coins</CustomText>
+        <View style={styles.FlexSmall}>
+          <GradientText style={styles.RankText}>
+            #47
+          </GradientText>
+          <CustomText style={styles.WinningSubTitleText}>My Rank</CustomText>
         </View>
-        <View style={styles.Layer2Sections}>
-          <CustomText style={styles.TitleText}>
-            <CustomImage source={images['image_cash']} height={12} width={12}></CustomImage> 55,000
-          </CustomText>
-          <CustomText style={styles.WinningSubTitleText}>Winnings</CustomText>
+        <View style={styles.FlexSmall}>
+        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
+        </View>
+        <View style={styles.FlexSmall}>
+          <GradientText style={styles.RankText}>
+            #500
+          </GradientText>
+          <CustomText style={styles.WinningSubTitleText}>Paid Ranks</CustomText>
+        </View>
+        <View style={styles.FlexSmall}>
+        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
         </View>
         <View style={styles.Layer2Sections}>
           <View style={styles.WinningContainer}>
@@ -189,6 +167,56 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           <CustomText style={styles.WinningSubTitleText}>TOP PRIZE</CustomText>
         </View>
       </CustomGradient>
+  )
+
+  const WinningView = () => (
+    <CustomGradient colors={[colors.palette.blueDA1, colors.palette.blue0DF]} style={styles.Layer2Container}>
+        <View style={styles.RankContainer}>
+          <CustomText style={styles.WinningSubTitleText}>RANK-47</CustomText>
+        </View>
+
+        <View style={styles.TimeContainer}>
+          <CustomText style={styles.WinningSubTitleText}>
+            ENDS IN: <CustomText>1H 35M</CustomText>
+          </CustomText>
+        </View>
+        <View style={styles.FlexSmall}>
+          <CustomText style={styles.CoinText}>
+            <CustomImage source={images['image_coin_stack_icon']} height={12} width={12}></CustomImage> 500
+          </CustomText>
+          <CustomText style={styles.WinningSubTitleText}>My Coins</CustomText>
+        </View>
+        <View style={styles.FlexSmall}>
+        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
+        </View>
+        <View style={styles.FlexSmall}>
+          <CustomText style={styles.TitleText}>
+            55,000
+          </CustomText>
+          <CustomText style={styles.WinningSubTitleText}>Winnings</CustomText>
+        </View>
+        <View style={styles.FlexSmall}>
+        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
+        </View>
+        <View style={styles.Layer2Sections}>
+          <View style={styles.WinningContainer}>
+            <View style={styles.CupContainer}>
+              <CustomImage source={images['image_award_cup']} height={14} width={14}></CustomImage>
+            </View>
+            <View style={styles.WinningTitleContainer}>
+              <CustomText style={styles.TitleText}>55,000</CustomText>
+            </View>
+          </View>
+          <CustomText style={styles.WinningSubTitleText}>TOP PRIZE</CustomText>
+        </View>
+      </CustomGradient>
+  )
+
+  return (
+    <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
+      {/* <NoWinningView/> */}
+      {/* <NoWinningRank/> */}
+      <WinningView/>
       <BannerFooter config={config} />
     </CardView>
   )

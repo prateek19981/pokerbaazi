@@ -12,25 +12,47 @@ export const styles = StyleSheet.create({
   RankContainer: {
     paddingHorizontal: 20,
     backgroundColor: colors.palette.green48,
-    paddingVertical: 4,
+    paddingVertical: 3,
     marginRight: 10,
     overflow: 'hidden',
     borderTopLeftRadius: 10,
+    position: 'absolute',
+    left: 0,
+    top: 0
   },
   TimeContainer: {
     paddingHorizontal: 20,
     backgroundColor: colors.palette.red06,
-    paddingVertical: 4,
+    paddingVertical: 3,
+    borderTopRightRadius: 10,
+    borderBottomLeftRadius: 10,
+    position: 'absolute',
+    right: 0,
+    top: 0
+  },
+  NoWinningContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 20,
+    paddingLeft: 15,
+    borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },
   Layer2Container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 15,
-    // justifyContent: 'space-around',
+    // paddingVertical: 20,
+    paddingTop: 30,
+    paddingBottom: 10,
+    paddingLeft: 15,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
   },
   Layer2Sections: {
     flex: 1,
+  },
+  FlexSmall: {
+    flex: 0.5,
   },
   CupContainer: {
     padding: 2,
@@ -43,10 +65,17 @@ export const styles = StyleSheet.create({
     marginRight: -13,
     zIndex: 1,
   },
-  CointText: {
+  CoinText: {
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.text,
+    lineHeight: 19.2
+  },
+  RankText: {
+    fontSize: 16,
+    fontFamily: fonts.semibold,
+    color: colors.text,
+    lineHeight: 19.2
   },
   NoWinningHeaderIcon: {
     width: 48,

@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   ListFooter: {
     top: -1,
     height: 100,
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: colors.palette.black24,
   } as ViewStyle,
 
   LedgerHeaderContainer: {

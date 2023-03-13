@@ -42,14 +42,9 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   useEffect(() => {
     InteractionManager.runAfterInteractions(() => {
       right.value = withRepeat(
-        withDelay(2000, withRepeat(withSequence(withTiming(-90, { duration: 500 }), withDelay(1000, withTiming(0, { duration: 500 }))), 1)),
+        withDelay(2000, withRepeat(withSequence(withTiming(-120, { duration: 500 }), withDelay(1000, withTiming(0, { duration: 500 }))), 1)),
         -1,
       )
-
-      // width.value = withRepeat(
-      //   withDelay(2000, withRepeat(withSequence(withTiming(0, { duration: 500 }), withDelay(1000, withTiming(100, { duration: 500 }))), 1)),
-      //   -1,
-      // )
     })
 
     return () => cancelAnimation(right)
@@ -59,18 +54,19 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
     return {
       ...styles.TextContainer,
       right: right.value,
-      // width: `${width.value}%`
     }
   })
 
   return (
     <CustomTouchableOpacity style={[styles.StickyFooterContainer, isBottomTab && styles.StickyFooterContainerBottom]} onPress={onPress}>
+      <View style={styles.IconContainer}>
+        <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.arrowBack} />
+      </View>
+
       <Animated.View style={animatedText}>
         <CustomText style={styles.StickyFooterText} numberOfLines={1}>{title}</CustomText>
-      </Animated.View>
-      <View style={styles.IconContainer}>
         <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
-      </View>
+      </Animated.View>
     </CustomTouchableOpacity>
   )
 }

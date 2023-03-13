@@ -31,7 +31,6 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.semibold,
     color: colors.palette.white,
-    alignSelf: 'stretch'
   } as TextStyle,
 
   IconBack: {
@@ -39,24 +38,31 @@ export const styles = StyleSheet.create({
     width: 16,
     transform: [{ rotate: '180deg' }]
   } as ViewStyle,
+  arrowBack: {
+    height: 16,
+    width: 16,
+  },
   IconContainer: {
     height: 36,
+    width: 30,
     position: 'absolute',
     right: 0,
     borderTopLeftRadius: 100,
     borderBottomLeftRadius: 100,
-    // backgroundColor: colors.palette.red,
+    backgroundColor: colors.palette.green22,
     justifyContent: 'center',
     alignItems: 'center'
   },
   TextContainer: {
+    flexDirection: 'row',
     height: 36,
     borderTopLeftRadius: 100,
     borderBottomLeftRadius: 100,
     justifyContent: 'center',
     paddingHorizontal: 24,
+    paddingRight: 10,
     alignItems: 'center',
     backgroundColor: colors.palette.green22,
-    alignSelf: 'flex-end',
+    // alignSelf: 'flex-end',
   }
 })
