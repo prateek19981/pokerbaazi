@@ -109,6 +109,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     useCallback(() => {
       store.AppStateStore.setHomeScreenFocused(true)
       return () => {
+        // pause video on home screen de focused
+        store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(false)
         store.AppStateStore.setHomeScreenFocused(false)
       }
     }, []),

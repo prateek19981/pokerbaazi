@@ -1,7 +1,6 @@
-import { colors } from '@theme'
 import { StyleSheet } from 'react-native'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     margin: 16,
   },
@@ -28,7 +27,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.palette.brownB5,
-    backgroundColor: colors.palette.brownFFF,
+    backgroundColor: isDark ? colors.palette.black101 : colors.palette.brownFFF,
     padding: 16,
   },
   TabTitleContainer: {
@@ -40,9 +39,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden'
   },
-  TabTitleContainerProgress: {
-    position: 'absolute',
-    height: '100%',
+  TabTitleContainerActive: {
     backgroundColor: colors.palette.brown0F,
   },
   TabTitle: {
@@ -50,6 +47,9 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.brown0F,
     marginHorizontal: 12,
+  },
+  TabTitleActive: {
+    color: colors.palette.white,
   },
   Video: {
     width: '100%',
@@ -91,18 +91,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  IconMute: {
+    position: 'absolute',
+    right: 32,
+    top: 80,
+    padding: 8,
+    borderRadius: 50,
+    backgroundColor: colors.palette.white03,
+  }
 })
-
-export const progressTextColors = [
-  '#B56B0F',
-  '#C97D20',
-  '#D68B2D',
-  '#E4A557',
-  '#F2BC79',
-  '#FDCF97',
-  '#FFDBAD',
-  '#FFDBAD',
-  '#FFDBAD',
-  '#FFDBAD',
-  '#FFFFFF',
-]
