@@ -39,12 +39,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TimerText: {
     color: colors.palette.goldE3,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.bold,
     fontSize: 35
   } as TextStyle,
 
   TimerUnitText: {
-    fontSize: 8,
+    fontSize: 12,
     textAlign: 'center'
   } as TextStyle,
 

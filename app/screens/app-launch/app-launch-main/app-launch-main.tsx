@@ -197,7 +197,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     await store.AuthStore.init()
     appTrackingTransparency()
     pushNotificationPermission()
-    store.AppStaticConfigStore.fetchAppStaticConfig()
+    store.AppStaticConfigStore.fetchDefaultAppStaticConfig()
 
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
   }

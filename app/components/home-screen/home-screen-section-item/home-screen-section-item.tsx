@@ -26,7 +26,7 @@ const Timer = ({ styles, timestamp }) => {
 
   const secondsLeft = getDateDifferenceWithInputFormat(timestamp, null, TIME_HANDS.HOURS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
   const formattedTime = secondsToDhms(secondsLeft * 60 * 60)
-  const timeItems = formattedTime?.split(': ')
+  const timeItems = formattedTime?.split(': ').filter(item => item)
 
   if (!timeItems?.length) return null
 
@@ -44,7 +44,7 @@ const Timer = ({ styles, timestamp }) => {
             return (
               <View key={`Timer-${time}-${unit}`}>
                 <CustomText style={styles.TimerText}>{time}
-                  <CustomText style={styles.TimerUnitText}> {unit}</CustomText>
+                  <CustomText style={styles.TimerUnitText}> {unit} </CustomText>
                 </CustomText>
               </View>
             )
