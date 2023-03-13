@@ -10,6 +10,7 @@ export const useDeposit = () => {
   const [depositInProcess, setDepositProcessStatus] = useState(false)
   const store = useStores()
   const { amount, selectedPaymentMode, customerId, appliedDepositCode } = store.PaymentStore
+  const { userId } = store.AuthStore
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
@@ -30,7 +31,7 @@ export const useDeposit = () => {
       const { orderId = '', customerDetails = {}, amount = 0, txnId = '' } = orderInfo
       // Need customer mobile, email and id for RazorPay payments
       const { email, mobile = '' } = customerDetails
-      const emailId = email || config.PAYMENT_CONFIG.EMAIL_ID
+      const emailId = email || config.PAYMENT_CONFIG.EMAIL_ID.replace('__USERID__', userId)
       PaymentService.setAdditionalInfo({ email: emailId, mobile, id: customerId }, { amount, txnId })
       await cb?.(null, orderId)
     } else {

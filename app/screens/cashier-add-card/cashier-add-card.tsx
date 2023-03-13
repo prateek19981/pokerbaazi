@@ -5,8 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, getCardType } from '@utils'
-import { DIALOG_STATE, PaymentModes } from '@constants'
+import { convertNumberToCommasKLC, Device, getCardType, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { DIALOG_STATE, PaymentMethods, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
 import InfoIcon from './assets/info.svg'
@@ -61,7 +61,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
   const { depositInProcess, onDeposit } = useDeposit()
 
-  const { amount, selectedPaymentMode } = store.PaymentStore
+  const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isRazorPay = selectedPaymentMode === PaymentModes.RAZORPAY
@@ -102,6 +102,14 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         store.PaymentStore.addNewCard(card)
       }
       store.PaymentStore.updateSelectedPaymentMethod('card')
+      trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+        {
+          clicked_item_text: 'PROCEED',
+          selected_amount: amount,
+          payment_method: PaymentMethods.CARD,
+          deposit_code: appliedDepositCode || ""
+        }
+      )
       await onDeposit(async (clientAuthToken, orderId) => {
         return await PaymentService.addNewCard(orderId, clientAuthToken, cvv, cardNo, expiry, saveCard)
       })

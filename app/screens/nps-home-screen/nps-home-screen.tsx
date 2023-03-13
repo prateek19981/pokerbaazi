@@ -299,18 +299,17 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
     )
   }
 
-  const renderSections = useCallback(
-    (section, index) => {
-      if (section.enabled) {
-        switch (section.type) {
-          case 'CAROUSAL':
-            return <TinyCarouselReanimated key={`${section.type}-${index}`} items={section.items} />
+  const renderSections = useCallback((section, index) => {
+    if (section.enabled) {
+      switch (section.type) {
+        case 'CAROUSAL':
+          return <TinyCarouselReanimated key={`${section.type}-${index}`} items={section.items} />
 
-          case 'MAIN_VIDEO':
-            return MainVideosSection
+        case 'MAIN_VIDEO':
+          return MainVideosSection
 
-          case 'HORIZONTAL_LIST':
-            return (
+        case 'HORIZONTAL_LIST':
+          return (
               <CustomHorizontalList
                 containerStyle={styles.SectionBannerContainer}
                 keyExtractor={(item, index) => `${String(section.key)}-${String(index)}`}
@@ -320,28 +319,26 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
                 showIndicator={section.items?.length > 1}
                 scrollEnabled={section.items?.length > 1}
               />
-            )
+          )
 
-          case 'YOUTUBE_VIDEOS':
-            return <YouTubeVideos key={`${section.type}-${index}`} section={section} />
+        case 'YOUTUBE_VIDEOS':
+          return <YouTubeVideos key={`${section.type}-${index}`} section={section} />
 
-          case 'STATIC_BANNERS':
-            return <StaticBanners key={`${section.type}-${index}`} section={section} />
+        case 'STATIC_BANNERS':
+          return <StaticBanners key={`${section.type}-${index}`} section={section} />
 
-          case 'SOCIAL_MEDIA':
-            return <SocialMediaIcons key={`${section.type}-${index}`} section={section} />
+        case 'SOCIAL_MEDIA':
+          return <SocialMediaIcons key={`${section.type}-${index}`} section={section} />
 
-          case 'TOURNEY_BANNERS':
-            return <TourneyBanners key={`${section.type}-${index}`} />
+        case 'TOURNEY_BANNERS':
+          return <TourneyBanners key={`${section.type}-${index}`} />
 
-          case 'TNC':
-            return <TermsAndConditions key={`${section.type}-${index}`} />
-        }
+        case 'TNC':
+          return <TermsAndConditions key={`${section.type}-${index}`} />
       }
-      return null
-    },
-    [homeScreenConfig],
-  )
+    }
+    return null
+  }, [homeScreenConfig])
 
   return (
     <View style={styles.Container}>

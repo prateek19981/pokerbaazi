@@ -1,12 +1,15 @@
 import React, { FunctionComponent, memo, useCallback } from 'react'
+import { View } from 'react-native'
+
+import { useTheme } from '@theme'
+import { Device } from '@utils'
+
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 import { RecentlyPlayedGames } from '../../recently-played-games'
 import { SngListCompact } from '../../sng/sng-list-compact/sng-list-compact'
-import { View } from 'react-native'
 import { HomeScreenSectionItem } from '../home-screen-section-item/home-screen-section-item'
-import { useTheme } from '@theme'
+
 import { makeStyles } from './home-screen-section-body.styles'
-import { Device } from '@utils'
 
 export interface HomeScreenSectionBodyProps {
   section: any
@@ -32,30 +35,37 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
 
   const renderItem = useCallback(({ item }, section) => {
     return (
-        <HomeScreenSectionItem
-          item={item}
-          section={section}
-          appLanguage={appLanguage}
-          screenMargin={screenMargin}
-          customButtonTextStyle={customButtonTextStyle}
-          navigateTo={navigateTo}
-        />
+      <HomeScreenSectionItem
+        item={item}
+        section={section}
+        appLanguage={appLanguage}
+        screenMargin={screenMargin}
+        customButtonTextStyle={customButtonTextStyle}
+        navigateTo={navigateTo}
+      />
     )
   }, [isDark, appLanguage])
 
   const RenderSectionBody = (props: any) => {
     const { section } = props
     if (section.isHorizontal) {
-      return (
-        <CustomHorizontalList
-          containerStyle={styles.SectionBannerContainer}
-          keyExtractor={(item, index) => `${String(section.key)}-${String(index)}`}
-          data={section.items}
-          showIndicator={section.showCustomScrollbar}
-          renderItem={(item) => renderItem(item, section)}
-          contentContainerStyle={styles.SectionBannersScrollableView}
-        />
-      )
+      if (section.items?.length) {
+        if (section.items.length > 1) {
+          return (
+            <CustomHorizontalList
+              containerStyle={styles.SectionBannerContainer}
+              keyExtractor={(item, index) => `${String(section.key)}-${String(index)}`}
+              data={section.items}
+              showIndicator={section.showCustomScrollbar}
+              renderItem={(item) => renderItem(item, section)}
+              contentContainerStyle={styles.SectionBannersScrollableView}
+            />
+          )
+        } else {
+          return renderItem({ item: section.items[0] }, section)
+        }
+      }
+      return null
     } else {
       let itemsPerRow = section.itemsPerRow
       if (Device.screenWidth > 500) {

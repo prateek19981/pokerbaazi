@@ -411,7 +411,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     // console.log('  dealCards/seatIds: ', seatIds)
 
-    if (!seatIds.length) return null
+    if (!seatIds.length) {
+      animQueue.acknowledgement('Deal Cards - Deal Cards')
+      return null
+    }
 
     dealing.value = 0
     seatValues.forEach((seat) => {
@@ -548,7 +551,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     const duration = DURATION.DEAL_CARDS_REMOVE
     const seat = seatValues[seatId]
 
-    if (!seat) return
+    if (!seat) {
+      animQueue.acknowledgement('Deal Cards - Remove Cards')
+      return
+    }
 
     const end = () => {
       seat.openBool.value = 0
@@ -615,7 +621,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     const duration = DURATION.DEAL_CARDS_DIM
     const seat = seatValues[seatId]
-    if (!seat) return
+    if (!seat) {
+      animQueue.acknowledgement('Deal Cards - dimCards')
+      return
+    }
 
     if (animate) {
       await animateTiming(seat.blackout, 1, { duration })
@@ -634,7 +643,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
-      console.log('assa')
       animQueue.enqueue(_openCards.bind(null, animate, userSeats, userCurrentSeatId, frontDeckType, onFinished), 'Deal Card - openCards')
     },
 
