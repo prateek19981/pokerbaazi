@@ -26,6 +26,7 @@ export class GetProfileDetails implements BaseApiHandler {
       pan_detail: panDetail,
       address_proof: addressProof,
       support_docs: supportDocs,
+      current_lb_stats: currentLBStats,
       daily_lb_winnings: dailyLbWinnings,
       lifetime_lb_winnings: lifetimeLbWinnings,
       ftd_details: ftdDetails,
@@ -116,6 +117,19 @@ export class GetProfileDetails implements BaseApiHandler {
         }
       })
       resultantObject = { ...resultantObject, supportedDocuments }
+    }
+    if (currentLBStats) {
+      const currentLBWinnings = {
+        leaderboardId: currentLBStats.leaderboard_id,
+        leaderboardGroupId: currentLBStats.leaderboard_group_id,
+        paidPlaces: currentLBStats.paid_places,
+        lbEndTime: currentLBStats.lb_end_time,
+        topPrize: currentLBStats.top_prize,
+        rank: currentLBStats.rank,
+        coins: currentLBStats.coins,
+        winning: currentLBStats.winning
+      }
+      resultantObject = { ...resultantObject, currentLBWinnings }
     }
     if (ftdDetails) {
       const ftdBonus = {

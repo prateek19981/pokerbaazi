@@ -17,5 +17,6 @@ export interface GenericErrorLottieStateProps {
   backgroundImage?: ImageSourcePropType,
   errorDetailStyle?: TextStyle,
   errorInfoStyle?: TextStyle,
-  buttonStyle?: ViewStyle
+  buttonStyle?: ViewStyle,
+  lottieStyle?: ViewStyle
 }

@@ -165,7 +165,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   EmptyViewContainer: {
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: colors.palette.grey845,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     // height: 250,

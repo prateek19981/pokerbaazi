@@ -841,6 +841,8 @@ export const images = {
   'image_dark_yellow_oval_shape': getSource(require('../../screens/drawer-leaderboard/assets/dark-yellow-oval-shape.webp')),
   'image_red_oval_shape': getSource(require('../../screens/drawer-leaderboard/assets/red-oval-shape.webp')),
   'image_congratulations': getSource(require('../../screens/drawer-leaderboard/assets/congratulations.webp')),
+  'image_sun_rays': getSource(require('../../screens/drawer-leaderboard/assets/sun-rays.webp')),
+  'image_big_arrow': getSource(require('../../screens/drawer-leaderboard/assets/big-arrow.webp')),
 
   'image_extra_time': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-icon.png')),
   'show_rank': getSource(require('../../screens/poker-tables/poker-table-view/assets/rank.webp')),

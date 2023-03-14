@@ -410,4 +410,8 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       alignItems: 'center',
       marginRight: 8,
     },
+    LiveLottieStyle: {
+      marginRight: 10,
+      height: 60
+    }
   })

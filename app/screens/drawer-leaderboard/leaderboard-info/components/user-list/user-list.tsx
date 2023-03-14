@@ -12,7 +12,7 @@ import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
 import LeaderboardOne from '../../../assets/winner-one-icon.svg'
 import LeaderboardThree from '../../../assets/winner-three-icon.svg'
 import isLive from '../../../assets/live-game.json'
-import blueBird from '../../../assets/blue-bird.json'
+import notStarted from '../../../assets//lottie/leaderboard-not-started.json'
 import { UserRank } from '../user-rank/user-rank'
 
 import { ListItemProps, UserListProps } from './user-list.props'
@@ -162,8 +162,9 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
     <View style={styles.Flex}>
     <GenericErrorLottie
       detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
-      lottieSource={isActive ? isLive : blueBird }
+      lottieSource={isActive ? isLive : notStarted }
       style={styles.ErrorMessageImageSize}
+      lottieStyle={isActive ? styles.LiveLottieStyle : null}
       isLottie={true}
       isImage={false}
       info={

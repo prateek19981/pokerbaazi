@@ -159,6 +159,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     return <HomeScreenLoader />
   }
 
+  console.log(fullHomeConfig?.homeConfig)
   return (
     <>
       <ScrollView

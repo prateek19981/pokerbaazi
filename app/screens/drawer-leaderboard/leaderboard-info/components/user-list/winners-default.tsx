@@ -1,13 +1,15 @@
 import React from 'react'
 import { convertNumberToCommasKLC, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomImage, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
+import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
 import { ImageBackground, Text, View } from 'react-native'
 import backDrop from '../../../assets/leaderboard-info-prize-bg.png'
 import StakeBackground from '../../../assets/winner-info-micro-back.svg'
 import WinnerGlow from '../../../assets/leaderboard-winner-glow.svg'
 import Podium from '../../../assets/leaderboard-podium.svg'
 
-import Arrow from '../../../assets/gradient-arrow.svg'
+import SilverRank from '../../../assets/lottie/silver-medal.json'
+import BronzeRank from '../../../assets/lottie/bronze-medal.json'
+import GoldRank from '../../../assets/lottie/gold-medal.json'
 
 import { fonts } from '@theme'
 import { images, DATE_FORMAT } from '@utils'
@@ -30,13 +32,20 @@ interface WinnersDefaultProps {
   stakesGroup: string
 }
 
-const AvatarInfo = ({ avatar, points, winning, size, marginTop }) => {
+const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, rank }) => {
   const marginStyle = { marginBottom: -marginTop }
   const sizeStyle = { height: size, width: size }
+  const animationSize = rank ? size + 120 : size + 80
   return (
     <View style={[styles.Avatar, marginStyle]}>
-      {/* <IconAvatar icon={avatar.image} style={{ height: size, width: size, marginBottom: 20 }} /> */}
-      <CustomImage source={images['image_avatar_1']} style={[styles.AvatarImage, sizeStyle]} />
+      <View style={styles.AvatarLottieContainer}>
+        {/* <CustomLottieView style={{height: animationSize, width: animationSize, position: 'absolute', marginTop:4, marginLeft: rank ? -2 : 0 }} source={lottie} autoPlay loop /> */}
+        <CustomImage source={images['image_avatar_1']} style={[styles.AvatarImage, sizeStyle]} />
+      </View>
+      {/* <View style={{ justifyContent: 'center', alignItems: 'center', marginBottom: 20}}>
+        <CustomLottieView style={{height: 120, width: 120, position: 'absolute'}} source={SilverRank} autoPlay loop />
+        <CustomImage source={images['image_avatar_1']} style={{height: size, width: size, marginBottom: 15}} />
+      </View> */}
       <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
       <CustomText style={styles.PointsText}>{points}</CustomText>
       <GradientText style={styles.PrizeText}>
@@ -56,32 +65,38 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
 
   return (
     <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
-      <WinnerGlow />
+      {/* <WinnerGlow /> */}
+      <CustomImage source={ images['image_sun_rays']} height={200} width={200} />
       <View style={styles.Podium}>
         <Podium />
       </View>
 
       <View style={styles.AvatarInfo}>
-        <AvatarInfo
-          avatar={topUsers?.rank2}
-          points={points + convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
-          winning={isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
-          size={40}
-          marginTop={80}
-        />
+          <AvatarInfo
+            avatar={topUsers?.rank2}
+            points={points + convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
+            winning={isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
+            size={40}
+            marginTop={70}
+            lottie={SilverRank}
+          />
+
         <AvatarInfo
           avatar={topUsers?.rank1}
           points={points + convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
           winning={isPodium ? topUsers?.rank1?.prize : convertNumberToCommasKLC(topUsers?.rank1?.prize.split(' ')[0], true, false)}
           size={70}
           marginTop={0}
+          lottie={GoldRank}
+          rank={'1'}
         />
         <AvatarInfo
           avatar={topUsers?.rank3}
           points={points + convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
           winning={isPodium ? topUsers?.rank3?.prize : convertNumberToCommasKLC(topUsers?.rank3?.prize.split(' ')[0], true, false)}
           size={40}
-          marginTop={100}
+          marginTop={80}
+          lottie={BronzeRank}
         />
       </View>
 

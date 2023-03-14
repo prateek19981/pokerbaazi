@@ -16,7 +16,7 @@ const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 const userActions = self => ({
 
   updateUserDetail: (data) => {
-    const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus, userNameDetails, postSignupBonusCode, personalisedTargets } = data
+    const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus, userNameDetails, postSignupBonusCode, personalisedTargets, currentLBWinnings } = data
     if (personalInformation) {
       self.personalInformation = personalInformation
       if (personalInformation.username) {
@@ -60,6 +60,9 @@ const userActions = self => ({
         self.isPersonalisedTargetModalSeen = activeTarget.isSeen
         self.isModalDataLoading = false
       }
+    }
+    if (currentLBWinnings) {
+      self.currentLBWinnings = currentLBWinnings
     }
   },
 

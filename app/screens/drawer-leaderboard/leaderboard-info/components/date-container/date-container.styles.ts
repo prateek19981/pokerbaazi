@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 20,
+    height: '100%'
   },
   timeContainer: {
     flex: 1,
@@ -44,5 +45,11 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 32,
     borderLeftWidth: 20,
     borderLeftColor: colors.transparent,
+  },
+  DividerImage: {
+    alignSelf: 'center',
+    position: 'absolute',
+    left: 0,
+    transform: [{ translateX: -40 }]
   }
 })

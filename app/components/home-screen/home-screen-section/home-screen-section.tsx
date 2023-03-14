@@ -274,6 +274,10 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
 
       case 'NPS_VIDEO_SLIDER' :
         return <HomeScreenNpsVideoSlider />
+      case 'CURRENT_LB_WINNING' :
+        return <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+        <LeaderboardWinnings type={'home'} />
+      </View>
       default:
         if (section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (

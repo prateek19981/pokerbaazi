@@ -28,7 +28,8 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     backgroundImage,
     errorDetailStyle = {},
     errorInfoStyle = {},
-    buttonStyle = {}
+    buttonStyle = {},
+    lottieStyle = {}
   } = props
 
   const { colors, isDark } = useTheme()
@@ -40,7 +41,7 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
         title && <CustomText style={styles.ErrorTitle}>{title}</CustomText>
       }
       {
-        isLottie && <CustomLottieView ref={lottieRef} style={styles.CustomLottieView} source={lottieSource} autoPlay loop />
+        isLottie && <CustomLottieView ref={lottieRef} style={[styles.CustomLottieView, lottieStyle]} source={lottieSource} autoPlay loop />
       }
       {
         isImage && <CustomImage ref={imageRef} resizeMode={'contain'} style={{ ...styles.CustomLottieView, ...style }} source={lottieSource as any} {...props} />

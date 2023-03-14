@@ -3,7 +3,7 @@ import { View, ImageBackground, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate, images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
@@ -108,17 +108,40 @@ const BannerFooter = ({ config }) => {
     </View>
   )
 }
+
+const getCountDown = (startTime, endTime) => {
+  const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
+  const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
+  return countDownTime
+}
+// const currentLBWinnings = {
+//     "leaderboardId": 36623,
+//     "leaderboardGroupId": 1253,
+//     "paidPlaces": 90,
+//     "lbEndTime": "2023-03-15 12:00:00",
+//     "topPrize": "1600",
+//     "rank": 100,
+//     "coins": 0.4,
+//     "winning": "1600"
+// }
+
 export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
   const navigation = useNavigation()
   const store = useStores()
 
   const { type = 'home' } = props
 
-  const { dailyLbWinnings, lifetimeLbWinnings } = store.UserStore
+  const { dailyLbWinnings, lifetimeLbWinnings, currentLBWinnings } = store.UserStore
 
   const config = buttonsConfig[type][dailyLbWinnings ? 'winButtons' : 'notWinButtons']
 
   const onContainerPress = () => navigation.navigate('LeaderboardUserStats')
+
+  const getData = () => {
+    const { lbEndTime } = currentLBWinnings
+    const countDownTime = getCountDownTime(lbEndTime)
+    return { ...currentLBWinnings, countDownTime }
+  }
 
   const NoWinningView = () => (
     <CustomGradient colors={[colors.palette.grey25A, colors.palette.greyC37]} style={styles.NoWinningContainer}>
@@ -130,16 +153,17 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
     </CustomGradient>
   )
 
-  const NoWinningRank = () => (
-    <CustomGradient colors={[colors.palette.purple381, colors.palette.purple6E0, colors.palette.purple6E0]} style={styles.Layer2Container}>
+  const NoWinningRank = () => {
+    const { rank, paidPlaces, topPrize, countDownTime } = getData()
+    return <CustomGradient colors={[colors.palette.purple381, colors.palette.purple6E0, colors.palette.purple6E0]} style={styles.Layer2Container}>
         <View style={styles.TimeContainer}>
           <CustomText style={styles.WinningSubTitleText}>
-            ENDS IN: <CustomText>1H 35M</CustomText>
+            ENDS IN: <CustomText>{countDownTime}</CustomText>
           </CustomText>
         </View>
         <View style={styles.FlexSmall}>
           <GradientText style={styles.RankText}>
-            #47
+            #{rank}
           </GradientText>
           <CustomText style={styles.WinningSubTitleText}>My Rank</CustomText>
         </View>
@@ -148,7 +172,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
         </View>
         <View style={styles.FlexSmall}>
           <GradientText style={styles.RankText}>
-            #500
+            #{paidPlaces}
           </GradientText>
           <CustomText style={styles.WinningSubTitleText}>Paid Ranks</CustomText>
         </View>
@@ -161,28 +185,30 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
               <CustomImage source={images['image_award_cup']} height={14} width={14}></CustomImage>
             </View>
             <View style={styles.WinningTitleContainer}>
-              <CustomText style={styles.TitleText}>55,000</CustomText>
+              <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(topPrize, false, true)}</CustomText>
             </View>
           </View>
           <CustomText style={styles.WinningSubTitleText}>TOP PRIZE</CustomText>
         </View>
       </CustomGradient>
-  )
+  }
 
-  const WinningView = () => (
-    <CustomGradient colors={[colors.palette.blueDA1, colors.palette.blue0DF]} style={styles.Layer2Container}>
+  const WinningView = () => {
+    const { rank, topPrize, winning, coins, countDownTime } = getData()
+    // const countDownTime = getCountDownTime(lb_end_time)
+    return <CustomGradient colors={[colors.palette.blueDA1, colors.palette.blue0DF]} style={styles.Layer2Container}>
         <View style={styles.RankContainer}>
-          <CustomText style={styles.WinningSubTitleText}>RANK-47</CustomText>
+          <CustomText style={styles.WinningSubTitleText}>RANK-{rank}</CustomText>
         </View>
 
         <View style={styles.TimeContainer}>
           <CustomText style={styles.WinningSubTitleText}>
-            ENDS IN: <CustomText>1H 35M</CustomText>
+            ENDS IN: <CustomText>{countDownTime}</CustomText>
           </CustomText>
         </View>
         <View style={styles.FlexSmall}>
           <CustomText style={styles.CoinText}>
-            <CustomImage source={images['image_coin_stack_icon']} height={12} width={12}></CustomImage> 500
+            <CustomImage source={images['image_coin_stack_icon']} height={12} width={12}></CustomImage> {convertNumberToCommasKLC(coins, false, true)}
           </CustomText>
           <CustomText style={styles.WinningSubTitleText}>My Coins</CustomText>
         </View>
@@ -191,7 +217,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
         </View>
         <View style={styles.FlexSmall}>
           <CustomText style={styles.TitleText}>
-            55,000
+            {convertNumberToCommasKLC(winning, false, true)}
           </CustomText>
           <CustomText style={styles.WinningSubTitleText}>Winnings</CustomText>
         </View>
@@ -204,19 +230,20 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
               <CustomImage source={images['image_award_cup']} height={14} width={14}></CustomImage>
             </View>
             <View style={styles.WinningTitleContainer}>
-              <CustomText style={styles.TitleText}>55,000</CustomText>
+              <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(topPrize, false, true)}</CustomText>
             </View>
           </View>
           <CustomText style={styles.WinningSubTitleText}>TOP PRIZE</CustomText>
         </View>
       </CustomGradient>
-  )
+  }
 
+  if (!currentLBWinnings) return null
   return (
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
-      {/* <NoWinningView/> */}
-      {/* <NoWinningRank/> */}
-      <WinningView/>
+     {!currentLBWinnings?.rank ? <NoWinningView/> : null }
+     {currentLBWinnings?.rank && currentLBWinnings?.rank < currentLBWinnings?.paidPlaces && <WinningView/> }
+     {currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces && <NoWinningRank/> }
       <BannerFooter config={config} />
     </CardView>
   )
