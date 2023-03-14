@@ -148,7 +148,7 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
   const { homeScreenNpsVideoSliderPlaying } = store.AppStateStore
   useEffect(() => {
     if (homeScreenNpsVideoSliderPlaying) {
-      pauseAudio()
+      store.AudioPlayerStore.setPlaying(false)
     }
   }, [homeScreenNpsVideoSliderPlaying])
 
