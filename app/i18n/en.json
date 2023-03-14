@@ -305,7 +305,8 @@
     "somethingWentWrong": "Something went wrong. Please try again",
     "cashierWithdrawRemoveFeeText": "Remove this fee by playing more",
     "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby.",
-    "TournamentPopupHeader": "All Tickets"
+    "TournamentPopupHeader": "All Tickets",
+    "registeredViaPhone": "Please login using your registered phone number and OTP."
   },
 
   "authApi": {
