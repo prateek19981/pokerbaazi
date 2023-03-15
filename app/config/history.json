@@ -1,12 +1,13 @@
 [
   {
-    "time": "2023-03-14T10:36:24.837Z",
-    "version": "3.5.16+staging-prod.soft",
+    "time": "2023-03-15T13:08:35.708Z",
+    "version": "3.6.0+release.hard",
     "changes": [
-      "Performance improvements & bug fixes"
+      "NPS starting from 29th March. Save the date 🗓️",
+      "Minor bugs & issues fixed for the best Poker experience 🛠️"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.5.16.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.6.0.apk"
   },
   {
     "time": "2023-03-01T13:47:56.575Z",
