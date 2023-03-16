@@ -44,7 +44,8 @@ const INTERACTIVE_TUTORIAL_EVENTS = {
   INTERACTIVE_TUTORIAL_BANNER_CLICKED: 'tutorial_banner_clicked',
   INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED: 'tutorial_poker_level_selected',
   INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED: 'tutorial_lang_changed',
-  INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'tutorial_continue_second_hand'
+  INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'tutorial_continue_second_hand',
+  INTERACTIVE_TUTORIAL_VIDEO_VIEWED: 'tutorial_video_viewed',
 }
 
 const PERSONALISED_TARGET_EVENTS = {
