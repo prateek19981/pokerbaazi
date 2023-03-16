@@ -483,6 +483,12 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
+          <>
+            <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
+          </>
+      ) : null}
         <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
@@ -551,6 +557,12 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} networkActivityIndicatorVisible={true} />
       <LobbySchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
+          <>
+            <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
+          </>
+      ) : null}
         <LobbySchoolStack.Screen name='LobbyNavigator' component={LobbySchoolTabsNavigator} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='DrawerMyInfo' component={Screens.DrawerMyInfo} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='DrawerMyInfoModal' component={Screens.DrawerMyInfoModal} options={styles.baseModalConfig} />
@@ -585,6 +597,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       {/* <PokerSchoolWelcomeModal/> */}
       <AppBlockModal />
       <BannerModal />
+      <StartTutorialModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
