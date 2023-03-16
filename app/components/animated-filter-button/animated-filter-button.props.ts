@@ -9,4 +9,6 @@ export interface AnimatedFilterButtonProps {
 
   iconPosition?: any
 
+  selectedColor?: string
+
 }

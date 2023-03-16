@@ -80,7 +80,6 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
   const onTabPress = (stake) => {
     const filters = {
       ...filterDetails.filterData,
-      // all: false,
       blindsMicro: stake.name === STAKE_TYPES.MICRO,
       blindsLow: stake.name === STAKE_TYPES.LOW,
       blindsMid: stake.name === STAKE_TYPES.MID,

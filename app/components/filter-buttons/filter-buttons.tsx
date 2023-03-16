@@ -14,8 +14,10 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { filters = [], onFilterPress, style } = props
-  const buttons = useRef(filters.map(filter => new Animated.Value(filter.name === 'all' ? 1 : 0))).current
+  const { filters = [], onFilterPress, style, selectedColor } = props
+  const buttons = useRef(filters.map(filter => {
+    return new Animated.Value(filter.selected ? 1 : 0)
+  })).current
 
   const previousFilters = useRef(filters)
 
@@ -63,6 +65,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
               isSelected={buttons[index]}
               onPress={() => onAnimatedButtonPress(index)}
               title={filterItem.title}
+              selectedColor={selectedColor}
             />
           ))
         }

@@ -54,7 +54,7 @@ export const CashLeaderboardListing = observer((props: any) => {
         subTitle={'Play and Earn Now!'}
       />
       <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
-         <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
+         <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilters} selectedColor={colors.palette.whiteEA}/>
       </View>
       <View style={styles.FlatListContainer}>
         {isLoading ? (

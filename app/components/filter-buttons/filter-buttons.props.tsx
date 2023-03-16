@@ -5,4 +5,5 @@ export interface FilterButtonsProps {
   onFilterPress?: (filterPressed, index) => void
   style?: StyleProp<ViewStyle>
   onPress?: (arg) => void
+  selectedColor?: string
 }

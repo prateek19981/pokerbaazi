@@ -119,15 +119,16 @@ export const LeaderboardListFilterModel = types
       const promotion = data[self.filterData.activeIndex]
 
       if (promotion?.leaderboardGroup?.length) {
+        const slots = filterConfig.filter((item) => {
+          return self.filterData[item.key]
+        })
         return promotion.leaderboardGroup
           .filter((item) => {
             let isAllowed = true
             if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
             if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-            if (isAllowed) {
-              if (!self.filterData.current) return true
-              return item.isActive
-            }
+            if (isAllowed && self.filterData.all) return true
+            if (isAllowed) isAllowed = self.getTimebasedResult(item, slots)
             return isAllowed
           })
           .sort(sortComparator)
@@ -211,6 +212,24 @@ export const LeaderboardListFilterModel = types
   .actions((self) => ({
     applyFilter: (selectedFilter) => {
       self.filterData = { ...selectedFilter }
+    },
+    applyFilters: (selectedFilter) => {
+      const updatedFilterData:any = { ...self.filterData }
+
+      if (selectedFilter.key !== 'all') {
+        updatedFilterData.all = false
+      } else if (selectedFilter.key === 'all') {
+        updatedFilterData.timeSlot1 = false
+        updatedFilterData.timeSlot2 = false
+        updatedFilterData.timeSlot3 = false
+        updatedFilterData.timeSlot4 = false
+      }
+      updatedFilterData[selectedFilter.key] = !updatedFilterData[selectedFilter.key]
+
+      if (!updatedFilterData.timeSlot1 && !updatedFilterData.timeSlot2 && !updatedFilterData.timeSlot3 && !updatedFilterData.timeSlot4) {
+        updatedFilterData.all = true
+      }
+      self.filterData = updatedFilterData
     },
     updateSelectedPromotion: (activeIndex, promotionType) => {
       if (self.filterData.activeIndex !== activeIndex) {
