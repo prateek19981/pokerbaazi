@@ -358,7 +358,7 @@ export const CashierPaymentStatus = observer(() => {
               <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
             </CustomTouchableOpacity>
           </View>
-          {!tickets.length && <RecommendedGames />}
+          {!tickets.length ? <RecommendedGames /> : <React.Fragment></React.Fragment> }
         </CardView>
         <View style={styles.SecondaryCard}></View>
       </View>
