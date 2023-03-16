@@ -203,7 +203,7 @@ export const CashierPaymentStatus = observer(() => {
     return (
       <>
         <CustomText style={styles.TicketHeader}>
-          Ticket for Tournament <CustomText style={styles.Registered}>(Registered)</CustomText>
+          Ticket for Tournament <CustomText style={styles.Registered}>Registered</CustomText>
         </CustomText>
         <CustomText style={styles.BalanceHeader}>
               Total Balance <CustomText style={styles.Registered}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
@@ -351,7 +351,7 @@ export const CashierPaymentStatus = observer(() => {
               Total Balance <CustomText style={styles.Registered}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
             </CustomText> }
           </View>
-          {tickets.length && <Tickets />}
+          {!!tickets.length && <Tickets />}
           <View style={styles.ButtonContainer}>
             <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={ () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME }) } } >
               <CustomText style={styles.ButtonText}>PLAY CASH GAMES</CustomText>

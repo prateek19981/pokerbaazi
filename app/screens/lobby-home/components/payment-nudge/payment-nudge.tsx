@@ -39,11 +39,11 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
 
   useEffect (() => {
     let timer
-    if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 5) {
+    if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 60) {
       timer = setTimeout(async () => {
         await store.PaymentStore.getPaymentStatus()
       }, 5000)
-    } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 5) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
+    } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 60) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
       store.PaymentStore.clearPaymentState(false, false)
     }
     return () => {
@@ -66,7 +66,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
 
     return response
   }, [lastTransaction])
-
+  console.log('--lastTransaction--', lastTransaction)
   return (
     <Nudge
       title={nudgePaymentStatus?.title}
