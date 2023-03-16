@@ -1,5 +1,5 @@
-import React from 'react'
-import { View } from 'react-native'
+import React, { useEffect } from 'react'
+import { View, BackHandler } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { AppLogo, CustomText, CustomPressable, StatusBar, ButtonType } from "@components"
@@ -19,6 +19,18 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
       title: 'Contact Us',
     })
   }
+
+  const handleBackPress = () => {
+    navigation.navigate('GuestLoginMobileNumber')
+    return true
+  }
+
+  useEffect(() => {
+    BackHandler.addEventListener("hardwareBackPress", handleBackPress)
+    return () => {
+      BackHandler.removeEventListener("hardwareBackPress", handleBackPress)
+    }
+  }, [])
 
   return (
     <View style={styles.Wrapper}>
