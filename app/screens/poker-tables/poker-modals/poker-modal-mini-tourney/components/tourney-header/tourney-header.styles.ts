@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
   },
 
   ContentFirstRowContainer: {
-    flex: 5,
+    flex: 1,
   },
 
   EntrantsContainer: {
@@ -73,7 +73,6 @@ export const styles = StyleSheet.create({
   },
 
   InnerContainer: {
-    flex: 1,
     flexDirection: 'row',
     backgroundColor: colors.palette.black10
   },
@@ -102,7 +101,6 @@ export const styles = StyleSheet.create({
   },
 
   BountyContainer: {
-    flex: 0.1,
     paddingTop: 5,
     backgroundColor: colors.palette.black11,
   },
@@ -185,7 +183,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BiggerContainer: {
-    flex: 1.2,
+    flex: 1.4,
   } as ViewStyle,
 
   TourneyNameHeader: {
