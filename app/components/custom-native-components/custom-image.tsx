@@ -59,6 +59,6 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
 
 export type CustomImageStyle = ImageStyle
 export type CustomImageSource = Source
-
+export const CustomImagePreload = CustomFastImage.preload
 export const ReanimatedCustomImage = Reanimated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
 export const AnimatedCustomImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)

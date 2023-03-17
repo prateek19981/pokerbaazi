@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
-import { CustomImageSource } from '@components'
+import { CustomImagePreload, CustomImageSource } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 // TODO: remove Device.isProd check when BO code moves to prod
@@ -81,7 +81,7 @@ const appStaticActions = self => ({
         })
 
         if (bannersToPreload?.length) {
-          // CustomImage.preload(bannersToPreload)
+          CustomImagePreload(bannersToPreload)
         }
 
         self.homeBanners = homeBanners
