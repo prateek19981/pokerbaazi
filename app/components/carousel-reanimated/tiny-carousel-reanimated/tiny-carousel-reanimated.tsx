@@ -16,7 +16,7 @@ import { useSharedValue } from 'react-native-reanimated'
 import Pagination from './pagination/pagination/pagination'
 
 export interface TinyCarouselReanimatedComponentProps {
-  tournamentBanners?: any
+  items?: any
   height?: number
   width?: number
   showPaginationDots?: boolean
@@ -63,7 +63,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
   const progressValue = useSharedValue<number>(0)
 
   const {
-    tournamentBanners,
+    items,
     height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
@@ -79,17 +79,17 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
 
   const itemHeight = height || (width / 5)
 
-  let banners = tournamentBanners
+  let banners = items
   const { leaderboardConfig } = store.AppStaticConfigStore
   if (showHowToPlay && store?.AppStateStore?.isM0M3User) {
     const homeHowToPlayBanners = store?.AppConfigStore?.homeBanners?.homeHowToPlay || []
-    banners = homeHowToPlayBanners.concat(tournamentBanners)
+    banners = homeHowToPlayBanners.concat(items)
   } else if (showLb && leaderboardConfig?.showBannerOnCashListing) {
     banners = [
       { itemType: LEADERBOARD_TYPE[0] },
       { itemType: LEADERBOARD_TYPE[1] },
       { itemType: LEADERBOARD_TYPE[2] }
-    ].concat(tournamentBanners)
+    ].concat(items)
   }
 
   const renderTinyItem = useRef(({ item }) => {

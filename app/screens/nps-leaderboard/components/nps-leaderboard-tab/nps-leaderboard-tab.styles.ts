@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.black00,
+    paddingBottom: 10
   } as ViewStyle,
 
   PodiumImage: {

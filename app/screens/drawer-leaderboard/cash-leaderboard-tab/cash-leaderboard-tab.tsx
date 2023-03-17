@@ -71,7 +71,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
 
   return (
     <View style={styles.Container}>
-      {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} from={'cashLeaderboard'} />}
+      {leaderboardCashListBanners && <TinyCarousel items={leaderboardCashListBanners} from={'cashLeaderboard'} />}
       <View style={styles.FlatListContainer}>
         {isLoading ? (
           <LoadProgress visible={true} />

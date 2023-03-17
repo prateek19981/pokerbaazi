@@ -6,7 +6,7 @@ import { Device } from '@utils'
 
 const CustomVideoAndroid = forwardRef((props:any, ref) => {
 
-  const { shouldPlay, isLooping, useNativeControls, style, ...rest } = props
+  const { shouldPlay, isLooping, isMuted, useNativeControls, style, ...rest } = props
   const videoRef = useRef(null)
 
   const onVideoPlaybackStateChanged = ({ nativeEvent }) => {
@@ -30,6 +30,10 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
     presentFullscreenPlayer: () => {
       videoRef.current?.presentFullscreenPlayer()
     },
+    // TO BE ADDED
+    // seekTo: (seconds: number) => {
+    //   videoRef.current?.seek(seconds)
+    // }
 
   }))
 
@@ -39,7 +43,7 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
       style={style}
       controls={useNativeControls}
       paused={!shouldPlay}
-      mute={!shouldPlay}
+      muted={!shouldPlay || isMuted}
       repeat={isLooping}
       onVideoPlaybackStateChanged={onVideoPlaybackStateChanged}
       {...rest}/>

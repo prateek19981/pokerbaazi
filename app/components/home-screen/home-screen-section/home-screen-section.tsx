@@ -12,6 +12,7 @@ import { PersonalisedTargetsHomeScreenTile } from '../../../components/personali
 import { HomeFAQ } from '../home-faq/home-faq'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
+import HomeScreenNpsVideoSlider from '../home-screen-nps-video-slider/home-screen-nps-video-slider'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -274,6 +275,8 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         }
         return null
 
+      case 'NPS_VIDEO_SLIDER' :
+        return <HomeScreenNpsVideoSlider />
       default:
         if (section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (

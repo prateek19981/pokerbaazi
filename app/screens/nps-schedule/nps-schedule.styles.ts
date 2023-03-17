@@ -1,10 +1,14 @@
-import { Device } from "@baazi-games/rn-utils-device"
-import { colors, fonts } from "@theme"
-import { StyleSheet, ViewStyle, TextStyle } from "react-native"
+import { Device } from '@baazi-games/rn-utils-device'
+import { colors, fonts } from '@theme'
+import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
+
+export const NPS_SCHEDULE_LIST_TRANSLATEX = Device.screenWidth / 2
+
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.black00,
+    paddingBottom: 10
   } as ViewStyle,
 
   HeaderStyle: {
@@ -19,7 +23,6 @@ export const styles = StyleSheet.create({
   ScrollViewContainer: {
     flex: 1,
     marginTop: 20,
-    marginBottom: 10
   },
 
   FlatList: {
@@ -32,7 +35,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 3
+    marginTop: 3,
+    backgroundColor: colors.palette.blackFF
   } as ViewStyle,
 
   Title: {
@@ -77,7 +81,8 @@ export const styles = StyleSheet.create({
 
   AnswerContainer: {
     paddingHorizontal: 20,
-    marginBottom: 8
+    marginBottom: 8,
+    left: NPS_SCHEDULE_LIST_TRANSLATEX,
   } as ViewStyle,
 
   Name: {
@@ -117,6 +122,9 @@ export const styles = StyleSheet.create({
 
   width100: {
     width: '100%'
-  }
+  },
 
+  LeftPosition: {
+    left: NPS_SCHEDULE_LIST_TRANSLATEX,
+  },
 })

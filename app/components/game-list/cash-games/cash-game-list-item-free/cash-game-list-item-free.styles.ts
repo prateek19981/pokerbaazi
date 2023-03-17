@@ -117,4 +117,53 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 8,
   } as ImageStyle,
 
+  GameTypeBadge: {
+    minWidth: 64,
+    height: 20,
+    position: 'absolute',
+    top: -10,
+    left: 14,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+  } as ViewStyle,
+
+  GameTypeBadgeText: {
+    lineHeight: 19,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    textTransform: 'uppercase'
+  } as TextStyle,
+
+  BottomContentFree: {
+    // width: 80,
+    flexDirection: 'column',
+    marginRight: 30,
+  } as ViewStyle,
+
+  BigLabelContentValue: {
+    textAlign: 'center',
+    fontSize: 14,
+    lineHeight: 24,
+    fontFamily: fonts.medium,
+    opacity: 0.9,
+    color: colors.palette.white
+  } as TextStyle,
+
+  BigLabelContentText: {
+    textAlign: 'center',
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
+  } as TextStyle,
+
+  BigLabelContainer: {
+    backgroundColor: colors.palette.green04,
+    borderRadius: 4,
+    marginVertical: 6,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
 })

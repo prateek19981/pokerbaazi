@@ -187,6 +187,16 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             onPress={() => onPressLeaderboardGroupItem(promotionEarnings.lic.id)}
           />
         ) : null}
+      {
+        promotionEarnings?.aof ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.aof.label || 'AOF'}
+            amount={promotionEarnings.aof.earnings || '0' }
+            isActive={promotionEarnings.aof.isActive}
+            imageSource={promotionEarnings.aof.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof.id)}
+          />
+        ) : null}
     </View>
   )
 })

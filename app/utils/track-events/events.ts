@@ -44,7 +44,8 @@ const INTERACTIVE_TUTORIAL_EVENTS = {
   INTERACTIVE_TUTORIAL_BANNER_CLICKED: 'tutorial_banner_clicked',
   INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED: 'tutorial_poker_level_selected',
   INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED: 'tutorial_lang_changed',
-  INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'tutorial_continue_second_hand'
+  INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND: 'tutorial_continue_second_hand',
+  INTERACTIVE_TUTORIAL_VIDEO_VIEWED: 'tutorial_video_viewed',
 }
 
 const PERSONALISED_TARGET_EVENTS = {
@@ -252,6 +253,11 @@ export const TRACK_EVENTS = {
   GAME_QUESTIONMARK_CLICKED: 'game_questionmark_clicked',
   DEPOSIT_CODE_BANNER_CLICKED: 'deposit_code_banner_clicked',
   UPDATE_YOUR_KYC_BANNER_CLICKED: 'update_your_kyc_banner_clicked',
+
+  // nps event
+  NPS_SCHEDULE_BUTTON_CLICK: 'nps_schedule_button_click',
+  NPS_LEADERBOARD_CLICK: 'nps_leaderboard_click',
+  NPS_REG_NOW_CLICK: 'nps_reg_now_click',
 
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,

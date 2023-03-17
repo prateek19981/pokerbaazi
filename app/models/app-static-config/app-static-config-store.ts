@@ -51,6 +51,9 @@ import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 import { snowfallConfig } from './snowfall-config'
 import { sessionConfig } from './session-config'
 import { achievementsConfig } from './achievements-config'
+import { specialSeriesConfig } from './special-series-config'
+import { gameTableComponentsConfig } from './game-table-components-config'
+
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
@@ -105,7 +108,9 @@ export const AppStaticConfigData = {
   snowfallConfig,
   sessionConfig,
   homeFaqConfig,
-  achievementsConfig
+  achievementsConfig,
+  specialSeriesConfig,
+  gameTableComponentsConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -128,6 +133,7 @@ const staticConfigActions = (self) => ({
       self.tutorialConfig = AppStaticConfigData.tutorialConfig
       self.tutorialUsersData = AppStaticConfigData.tutorialUsersData
       self.achievementsConfig = AppStaticConfigData.achievementsConfig
+      self.specialSeriesConfig = AppStaticConfigData.specialSeriesConfig
 
       const response = yield Api.getAppStaticConfig(segmentKey)
       const data = response?.msg
@@ -204,6 +210,8 @@ const staticConfigActions = (self) => ({
         if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
 
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
+
+        if (data.specialSeriesConfig) self.specialSeriesConfig = data.specialSeriesConfig
 
         const homeConfig = data.homeConfig
 
@@ -359,22 +367,10 @@ export const AppStaticConfigModel = types
     homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
     achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
+    specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
 
-    blockTimeExtraEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timeExtra),
-    blockHandStrengthEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.handStrength),
-    blockDetailsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.details),
-    blockRitEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.rit),
-    blockBankChipsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.moveChips),
-    blockOpenCardsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.openCards),
-    blockDealersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.dealer),
-    blockDealCardsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.dealCards),
-    blockUserChipsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.moveChips),
-    blockPlayersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.player),
-    blockTimingsEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.timing),
-    blockWinnersEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.winner),
-    blockChatsBubbleEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.chatBubble),
-    blockEmojisEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.emoji),
-    blockStatusesEnabled: types.optional(types.boolean, config.ENABLED_BLOCKS.statuses),
+    gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
+
   })
   .volatile(() => ({
     isDefaultConfigFetched: false
@@ -465,68 +461,16 @@ export const AppStaticConfigModel = types
       self.drawerStatus = status
     },
 
-    toggleBlockTimeExtraEnabled: () => {
-      self.blockTimeExtraEnabled = !self.blockTimeExtraEnabled
-    },
-
-    toggleBlockHandStrengthEnabled: () => {
-      self.blockHandStrengthEnabled = !self.blockHandStrengthEnabled
-    },
-
-    toggleBlockDetailsEnabled: () => {
-      self.blockDetailsEnabled = !self.blockDetailsEnabled
-    },
-
-    toggleBlockRitEnabled: () => {
-      self.blockRitEnabled = !self.blockRitEnabled
-    },
-
-    toggleBlockBankChipsEnabled: () => {
-      self.blockBankChipsEnabled = !self.blockBankChipsEnabled
-    },
-
-    toggleBlockOpenCardsEnabled: () => {
-      self.blockOpenCardsEnabled = !self.blockOpenCardsEnabled
-    },
-
-    toggleBlockDealersEnabled: () => {
-      self.blockDealersEnabled = !self.blockDealersEnabled
-    },
-
-    toggleBlockDealCardsEnabled: () => {
-      self.blockDealCardsEnabled = !self.blockDealCardsEnabled
-    },
-
-    toggleBlockUserChipsEnabled: () => {
-      self.blockUserChipsEnabled = !self.blockUserChipsEnabled
-    },
-
-    toggleBlockPlayersEnabled: () => {
-      self.blockPlayersEnabled = !self.blockPlayersEnabled
-    },
-
-    toggleBlockTimingsEnabled: () => {
-      self.blockTimingsEnabled = !self.blockTimingsEnabled
-    },
-
-    toggleBlockWinnersEnabled: () => {
-      self.blockWinnersEnabled = !self.blockWinnersEnabled
-    },
-
-    toggleBlockChatsBubbleEnabled: () => {
-      self.blockChatsBubbleEnabled = !self.blockChatsBubbleEnabled
-    },
-
-    toggleBlockEmojisEnabled: () => {
-      self.blockEmojisEnabled = !self.blockEmojisEnabled
-    },
-
-    toggleBlockStatusesEnabled: () => {
-      self.blockStatusesEnabled = !self.blockStatusesEnabled
-    },
-
     toggleEnableTutorial: () => {
       self.tutorialEnableConfig = { enableTutorial: !self.tutorialEnableConfig.enableTutorial }
+    },
+
+    toggleNpsEnable: () => {
+      self.specialSeriesConfig = { ...self.specialSeriesConfig, specialSeriesEnabled: !self.specialSeriesConfig.specialSeriesEnabled }
+    },
+
+    toggleGameTableComponents: (componentName) => {
+      self.gameTableComponentsConfig = { ...self.gameTableComponentsConfig, [componentName]: !self.gameTableComponentsConfig[componentName] }
     },
 
   }))

@@ -1,7 +1,7 @@
 import { CustomImage, CustomText } from '@components'
 import { NPS_PODIUM_BANNERS, NPS_PODIUM_RULES_LIST } from '@constants'
 import { translate } from '@translate'
-import { animateTiming, images } from '@utils'
+import { images, animateTiming } from '@utils'
 import React, { observer } from 'mobx-react-lite'
 import { forwardRef, useImperativeHandle } from 'react'
 import { View } from 'react-native'

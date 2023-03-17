@@ -130,7 +130,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
               />
             </CustomTouchableOpacity>
           )}
-          {leaderboard.banners && <TinyCarousel tournamentBanners={leaderboard.banners} />}
+          {leaderboard.banners && <TinyCarousel items={leaderboard.banners} />}
           <View style={styles.FilterButtonsView}>
             {segments.map((segment, index) => {
               return (

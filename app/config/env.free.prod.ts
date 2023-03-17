@@ -19,6 +19,7 @@ export const envFree = {
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     configFileName: 'app-static-config-free.json',
+    stagingConfigFileName: 'app-static-config-free.json',
     timeout: 5000,
   },
 

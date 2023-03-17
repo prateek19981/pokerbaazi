@@ -48,8 +48,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   EmptyList: {
-    flex: 1,
-    alignItems: 'center'
+    height: 200,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   TextPrimary: {

@@ -142,6 +142,8 @@ export class GameState {
 
   isTutorial = false
 
+  handStrength = null
+
   setGameState = this.setState
 
   updatePlayerUserNotes(params) {

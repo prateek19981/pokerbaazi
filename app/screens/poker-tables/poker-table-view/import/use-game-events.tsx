@@ -432,7 +432,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               ])
             }
 
-            if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+            if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible() && !table.isTableAllInFold) {
               modals.playerAction?.current?.updateCallAmountText()
               modals.raiseAction?.current?.updateStack()
             }

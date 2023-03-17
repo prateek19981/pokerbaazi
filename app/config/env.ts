@@ -1,7 +1,3 @@
-const enableBlocks = true
-const enableMainModals = true
-const enableViewModals = true
-
 export default {
   BUTTON_ACTIVE_OPACITY: 0.6,
   PARTNER_ID: '10001',
@@ -57,71 +53,6 @@ export default {
 
   // ENABLE_QUEUE: false,
   ENABLE_AUDIO: true,
-  ENABLE_LAZY_MODALS: true,
-  ENABLED_BLOCKS: {
-    timeExtra: enableBlocks && true,
-    dealCards: enableBlocks && true,
-    moveChips: enableBlocks && true,
-    openCards: enableBlocks && true,
-    player: enableBlocks && true,
-    timing: enableBlocks && true,
-    winner: enableBlocks && true,
-    dealer: enableBlocks && true,
-    chatBubble: enableBlocks && true,
-    emoji: enableBlocks && true,
-    handStrength: enableBlocks && true,
-    bountyChips: enableBlocks && true,
-    details: enableBlocks && true,
-    rit: enableBlocks && true,
-    handStrengthMeter: enableBlocks && true,
-    throwingObjects: enableBlocks && true,
-    statuses: enableBlocks && true,
-  },
-
-  ENABLED_MODALS: {
-    // Table Specific Modals
-    userActionMain: enableViewModals && true,
-    userTutorialAction: enableViewModals && true,
-    userActionRaise: enableViewModals && true,
-    userActionAdvance: enableViewModals && true,
-    userPostBlinds: enableViewModals && true,
-    joinWaitingList: enableViewModals && true,
-    tourneyBreak: enableViewModals && true,
-    reJoinTable: enableViewModals && true,
-    addOnModal: enableViewModals && true,
-    winnerModal: enableViewModals && true,
-    reBuyModal: enableViewModals && true,
-    tourneyAddOnAction: enableViewModals && true,
-    tourneyMessageModal: enableViewModals && true,
-    commonModal: enableViewModals && true,
-    dealAction: enableViewModals && true,
-    pokerModalDeal: enableViewModals && true,
-    pokerModalMeter: enableViewModals && true,
-    findingOpponents: enableViewModals && true,
-    handId: enableViewModals && true,
-    removeChips: enableViewModals && true,
-    narratorText: enableViewModals && true,
-    reviewHandRanking: enableViewModals && true,
-    closeTutorial: enableViewModals && true,
-    personalisedTarget: enableViewModals && true,
-    tooltip: enableViewModals && true,
-    tableTutorialAnimations: enableViewModals && true,
-    tutorialSecondHand: enableViewModals && true,
-
-    // Common Modals
-    pokerModalMenu: enableMainModals && true,
-    pokerModalSettings: enableMainModals && true,
-    pokerModalTheme: enableMainModals && true,
-    pokerModalPlayerDetails: enableMainModals && true,
-    pokerModalGameTableStats: enableMainModals && true,
-    pokerModalMiniTourney: enableMainModals && true,
-    pokerModalHandHistory: enableMainModals && true,
-    pokerModalChat: enableMainModals && true,
-    pokerModalBuyIn: enableMainModals && true,
-    pokerModalRemoveChips: enableMainModals && true,
-    pokerModalTopUp: enableMainModals && true,
-    zoomModalBuyIn: enableMainModals && true,
-  },
 
   // M-SITE PAGES
   BALANCE_MECHANICS: 'https://mobile.pokerbaazi.com/static-web/faq.html',
@@ -171,5 +102,8 @@ export default {
   },
 
   ENABLE_SHIMMER_PLACEHOLDER: true,
+  PAYMENT_CONFIG: {
+    EMAIL_ID: '__USERID__@mobile.com'
+  }
 
 }

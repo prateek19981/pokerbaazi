@@ -59,8 +59,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
     }
     trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
-    !Device.isFree && !gameState?.isTourney && !gameState.isTutorial && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
-
   }, [])
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {

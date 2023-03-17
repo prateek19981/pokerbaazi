@@ -1,9 +1,10 @@
 import React, { memo, useRef } from 'react'
-import { Device } from '@utils'
+import { Device, getDateDifferenceWithInputFormat, secondsToDhms, TIME_HANDS, DATE_FORMAT } from '@utils'
 import { useTheme } from '@theme'
 
 import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
+import { View } from 'react-native'
 
 export interface HomeScreenSectionItemProps {
   item: any
@@ -14,15 +15,48 @@ export interface HomeScreenSectionItemProps {
   navigateTo: FunctionType
 }
 
+const TIME_UNITS = {
+  d: 'Days',
+  h: 'Hours',
+  m: 'Minutes',
+  s: 'Seconds'
+}
+
+const Timer = ({ styles, timestamp }) => {
+
+  const secondsLeft = getDateDifferenceWithInputFormat(timestamp, null, TIME_HANDS.HOURS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
+  const formattedTime = secondsToDhms(secondsLeft * 60 * 60)
+  const timeItems = formattedTime?.split(': ').filter(item => item)
+
+  if (!timeItems?.length) return null
+
+  return (
+    <View style={styles.TimerContainer}>
+      <View style={styles.TimerSubContainer}>
+        {
+          timeItems.map((item) => {
+
+            if (!item) return null
+            const time = item.substring(0, item.length - 1).padStart(2, '0')
+            let unit = TIME_UNITS[item.substring(item.length - 1, item.length)]
+            unit = Number(1) !== 1 ? unit.substring(0, unit.length - 1) : unit
+
+            return (
+              <View key={`Timer-${time}-${unit}`}>
+                <CustomText style={styles.TimerText}>{time}
+                  <CustomText style={styles.TimerUnitText}> {unit} </CustomText>
+                </CustomText>
+              </View>
+            )
+          })
+        }
+      </View>
+      <CustomText style={styles.TimerDescription}>Till NPS begins</CustomText>
+    </View>
+  )
+}
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
-  const {
-    item,
-    section,
-    appLanguage,
-    screenMargin,
-    customButtonTextStyle,
-    navigateTo,
-  } = props
+  const { item, section, appLanguage, screenMargin, customButtonTextStyle, navigateTo } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -77,6 +111,12 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
           {item.buttonText}
         </CustomText>
       ) : null}
+
+      {
+        item.redirectionParams?.extraParams?.startTime
+          ? <Timer timestamp={item.redirectionParams?.extraParams?.startTime} styles={styles}/>
+          : null
+      }
     </CustomPressable>
   )
 }

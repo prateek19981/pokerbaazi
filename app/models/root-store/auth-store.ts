@@ -354,7 +354,6 @@ const authSessionActions = (self) => ({
                 return { success: false, message: translate('authApi.getUserInfoFailed') }
               }
 
-              if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
@@ -1210,6 +1209,13 @@ const userPassword = (self) => ({
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.forgotPasswordWrongOtp',
+            }, { priority: ToasterPriority.HIGH })
+            return result.msg.errCode
+          }
+          case ERROR_CODES.REGISTERED_VIA_PHONE_NUMBER: {
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: 'accountApi.registeredViaPhone',
             }, { priority: ToasterPriority.HIGH })
             return result.msg.errCode
           }

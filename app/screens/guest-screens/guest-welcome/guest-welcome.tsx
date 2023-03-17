@@ -48,22 +48,26 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   }, [])
 
   const BackgroundComponent = useCallback(() => {
-    return isFocused
-      ? <>
-          <Video
-            ref={videoRef}
-            source={require('./assets/guest-video.mp4')}
-            style={styles.VideoStyle}
-            paused={false}
-            muted={true}
-            repeat={true}
-            resizeMode={'cover'}
-            controls={false}
-            playInBackground={true}
-          />
-          <View style={styles.VideoOverlay} />
-        </>
-      : null
+    return isFocused ? (
+      <>
+        <Video
+          ref={videoRef}
+          source={require('./assets/guest-video.mp4')}
+          style={styles.VideoStyle}
+          paused={false}
+          muted={true}
+          repeat={true}
+          resizeMode={'cover'}
+          controls={false}
+          playInBackground={true}
+          shouldPlay={true}
+          isMuted={true}
+          isLooping={true}
+          useNativeControls={false}
+        />
+        <View style={styles.VideoOverlay} />
+      </>
+    ) : null
   }, [isFocused])
 
   return (
