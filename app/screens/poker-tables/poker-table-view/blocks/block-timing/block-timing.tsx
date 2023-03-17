@@ -57,14 +57,22 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   //   height: finishing.value ? TIMING_HEIGHT : TIMING_CUTOFF,
   // }))
 
+  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+  const params = point.params
+  const seatShiftActual = point.seatShiftActual
+  const seatShiftTarget = point.seatShiftTarget
+  const seatShiftTimeline = point.seatShiftTimeline
+  const spreadingTimeline = point.spreadingTimeline
+
   const tickerContainerStyle = useAnimatedStyle(() => {
 
     const coords = getPointCoordinates(
-      point.params.value,
-      point.points.seatShiftActual,
-      point.points.seatShiftTarget,
-      point.points.seatShiftTimeline,
-      point.points.spreadingTimeline,
+      params.value,
+      seatShiftActual,
+      seatShiftTarget,
+      seatShiftTimeline,
+      spreadingTimeline,
     )
 
     return Device.isIOS || blocksNotInitialized.value ? {
