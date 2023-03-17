@@ -115,9 +115,26 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   return YES;
 }
 
+- (BOOL) application:(UIApplication *)application
+    openURL:(NSURL *)url
+    sourceApplication:(NSString *)sourceApplication
+    annotation:(id)annotation {
+      [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:sourceApplication];
+      return YES;
+}
+
 - (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
   [RNBranch application:app openURL:url options:options];
+  [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:nil];
   return YES;
+}
+
+- (void)openURL:(NSURL*)url options:(NSDictionary<NSString *, id> *)options
+completionHandler:(void (^ __nullable)(BOOL success))completion {
+    [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:nil];
+    if (completion) {
+        completion(YES);
+    }
 }
 
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
