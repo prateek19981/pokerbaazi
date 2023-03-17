@@ -54,7 +54,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   let store = rootStoreRef.current
 
   setRootNavigation(appNavRef)
-  useBackButtonHandler(appNavRef, canExit)
+  // useBackButtonHandler(appNavRef, canExit)
   useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
