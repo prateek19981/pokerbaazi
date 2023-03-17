@@ -19,10 +19,21 @@ export interface StaticPoint {
 
 abstract class BasePoint {
 
+  private _spreadingTimeline: SharedValue<number>
+  private _emergenceTimeline: SharedValue<number>
+  private _seatShiftTimeline: SharedValue<number>
+  private _seatShiftActual: SharedValue<number>
+  private _seatShiftTarget: SharedValue<number>
+
   protected readonly _points: PlayerPoints
   protected readonly _params: SharedValue<PointParams>
 
-  public get points() { return this._points }
+  public get spreadingTimeline(): SharedValue<number> { return this._spreadingTimeline }
+  public get emergenceTimeline(): SharedValue<number> { return this._emergenceTimeline }
+  public get seatShiftTimeline(): SharedValue<number> { return this._seatShiftTimeline }
+  public get seatShiftActual(): SharedValue<number> { return this._seatShiftActual }
+  public get seatShiftTarget(): SharedValue<number> { return this._seatShiftTarget }
+
   public get params() { return this._params }
 
   protected constructor
@@ -30,20 +41,16 @@ abstract class BasePoint {
     points: PlayerPoints,
     params: SharedValue<PointParams>,
   ) {
-    this._points = points
+    // We duplicate references to all table-shift animations,
+    // since using points was causing circular reference problem
+    // after upgrading to reanimated 3.0.2.
+    this._spreadingTimeline = points.spreadingTimeline
+    this._emergenceTimeline = points.emergenceTimeline
+    this._seatShiftTimeline = points.seatShiftTimeline
+    this._seatShiftActual = points.seatShiftActual
+    this._seatShiftTarget = points.seatShiftTarget
     this._params = params
   }
-
-  // public getPointValues() {
-  //   'worklet'
-  //   return getPointCoordinates
-  //   (
-  //     this._params.value,
-  //     this._points.seatShiftTimeline,
-  //     this._points.seatShiftActual,
-  //     this._points.seatShiftTarget,
-  //   )
-  // }
 
 }
 
@@ -65,8 +72,12 @@ export class AnimatedPoint extends BasePoint {
 
   public static create(points: PlayerPoints, tableId: string, layoutType: LayoutType): AnimatedPoint[] {
     const config = points.tableConfig[layoutType]
+    // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+    // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+    const seatShiftActual = points.seatShiftActual
+    const seatShiftTarget = points.seatShiftTarget
     return config.layout.map(function(seatValue, seatId) {
-      const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId, points.seatShiftActual, points.seatShiftTarget))
+      const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId, seatShiftActual, seatShiftTarget))
       return new AnimatedPoint(points, params, seatId)
     })
   }
@@ -92,8 +103,12 @@ export class FloatingPoint extends BasePoint {
 
   public static create(points: PlayerPoints, tableId: string, layoutType: LayoutType, numberOfPoints: number): FloatingPoint[] {
     return Array(numberOfPoints).fill(0).map(function() {
+      // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+      // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+      const seatShiftActual = points.seatShiftActual
+      const seatShiftTarget = points.seatShiftTarget
       const seatId = useSharedValue(0)
-      const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId.value, points.seatShiftActual, points.seatShiftTarget))
+      const params = useDerivedValue(() => initializePoint(tableId, layoutType, seatId.value, seatShiftActual, seatShiftTarget))
       return new FloatingPoint(points, params, seatId)
     })
   }

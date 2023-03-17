@@ -55,10 +55,10 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
 
       const coords = getPointCoordinates(
         point.params.value,
-        point.points.seatShiftActual,
-        point.points.seatShiftTarget,
-        point.points.seatShiftTimeline,
-        point.points.spreadingTimeline,
+        point.seatShiftActual,
+        point.seatShiftTarget,
+        point.seatShiftTimeline,
+        point.spreadingTimeline,
       )
       if (message.length > MAX_MESSAGE_LENGTH) {
         message = message.substring(0, MAX_MESSAGE_LENGTH - 3).replace(/\s*$/, '') + '...'
