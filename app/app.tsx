@@ -1,3 +1,4 @@
+import 'react-native-reanimated'
 import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
