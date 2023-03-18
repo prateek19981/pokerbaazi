@@ -682,7 +682,7 @@ export const images = {
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/player.webp')),
   'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-timing/assets/time-frame.png')),
 
-  'image_nps_bottom_icon': getSource(require('../../components/nps-tab-bar-icon/assets/nps-bottom-icon.png')),
+  'image_nps_bottom_icon': getSource(require('../../components/nps-tab-bar-icon/assets/nps-bottom-icon.webp')),
   'image_nps_default_video_banner': getSource(require('../../screens/nps-home-screen/assets/default-video-banner.webp')),
   'image_nps_video_error': getSource(require('../../screens/nps-home-screen/assets/nps-video-error.webp')),
   'image_back_shadow': getSource(require('../../screens/nps-home-screen/assets/back-shadow.webp')),
