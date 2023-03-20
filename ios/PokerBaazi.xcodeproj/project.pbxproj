@@ -128,9 +128,6 @@
 		B478CC0366694FDEA53616CA /* FiraSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 36ACF3C20A4A42D894693584 /* FiraSans-Regular.ttf */; };
 		B70298F2ECBED0831FD72615 /* Pods_PokerBaazi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA2FC29161DE71CC5ACDD36C /* Pods_PokerBaazi.framework */; };
 		B8347328283CDA37007515DE /* TruecallerAuthModule.m in Sources */ = {isa = PBXBuildFile; fileRef = B8347327283CDA37007515DE /* TruecallerAuthModule.m */; };
-		B8E78FDF289C76C3007FF107 /* chip@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = B8E78FDC289C76C2007FF107 /* chip@2x.png */; };
-		B8E78FE0289C76C3007FF107 /* chip@4x.png in Resources */ = {isa = PBXBuildFile; fileRef = B8E78FDD289C76C2007FF107 /* chip@4x.png */; };
-		B8E78FE1289C76C3007FF107 /* chip@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = B8E78FDE289C76C3007FF107 /* chip@3x.png */; };
 		B8E78FE728A3754B007FF107 /* AppUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE628A3754B007FF107 /* AppUtil.m */; };
 		B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE828A37585007FF107 /* AppUtil.swift */; };
 		BB3BE2A3282B80B800853717 /* ShieldModule.m in Sources */ = {isa = PBXBuildFile; fileRef = BB3BE2A2282B80B800853717 /* ShieldModule.m */; };
@@ -308,9 +305,6 @@
 		B8347327283CDA37007515DE /* TruecallerAuthModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TruecallerAuthModule.m; sourceTree = "<group>"; };
 		B8692EADE9F1858710473177 /* Pods-PokerBaazi-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		B87ED6792836222D00045FD6 /* TruecallerAuthModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TruecallerAuthModule.h; sourceTree = "<group>"; };
-		B8E78FDC289C76C2007FF107 /* chip@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "chip@2x.png"; path = "PokerBaazi/chip@2x.png"; sourceTree = "<group>"; };
-		B8E78FDD289C76C2007FF107 /* chip@4x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "chip@4x.png"; path = "PokerBaazi/chip@4x.png"; sourceTree = "<group>"; };
-		B8E78FDE289C76C3007FF107 /* chip@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "chip@3x.png"; path = "PokerBaazi/chip@3x.png"; sourceTree = "<group>"; };
 		B8E78FE628A3754B007FF107 /* AppUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppUtil.m; sourceTree = "<group>"; };
 		B8E78FE828A37585007FF107 /* AppUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUtil.swift; sourceTree = "<group>"; };
 		BB3BE2A1282B803700853717 /* ShieldModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShieldModule.h; sourceTree = "<group>"; };
@@ -352,9 +346,6 @@
 		13B07FAE1A68108700A75B9A /* PokerBaazi */ = {
 			isa = PBXGroup;
 			children = (
-				B8E78FDC289C76C2007FF107 /* chip@2x.png */,
-				B8E78FDE289C76C3007FF107 /* chip@3x.png */,
-				B8E78FDD289C76C2007FF107 /* chip@4x.png */,
 				8418B15D26146AD800D35369 /* PokerBaaziStagingProd.entitlements */,
 				8418B15C26146ABA00D35369 /* PokerBaaziDebugProd.entitlements */,
 				A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */,
@@ -714,7 +705,6 @@
 				2459E98229A24F81009CFC5E /* h1d15_en.mp3 in Resources */,
 				2459E9A329A24F81009CFC5E /* winner_aof.mp3 in Resources */,
 				2459E97A29A24F81009CFC5E /* h2d3_en.mp3 in Resources */,
-				B8E78FE0289C76C3007FF107 /* chip@4x.png in Resources */,
 				2459E9B029A24F81009CFC5E /* h1d1_hi.mp3 in Resources */,
 				2459E9A629A24F81009CFC5E /* h1d18_hi.mp3 in Resources */,
 				2459E98029A24F81009CFC5E /* h1d19_en.mp3 in Resources */,
@@ -771,9 +761,7 @@
 				2459E99729A24F81009CFC5E /* h2d9_hi.mp3 in Resources */,
 				2459E97229A24F81009CFC5E /* h1d21_en.mp3 in Resources */,
 				2459E96D29A24F81009CFC5E /* h1d2_hi.mp3 in Resources */,
-				B8E78FDF289C76C3007FF107 /* chip@2x.png in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
-				B8E78FE1289C76C3007FF107 /* chip@3x.png in Resources */,
 				2459E9BE29A24F81009CFC5E /* h2d6_hi.mp3 in Resources */,
 				54AA154D27109A4C00297375 /* NewPokerSchoolSplash.storyboard in Resources */,
 				2459E9C729A24F81009CFC5E /* player_action_fold_voice.mp3 in Resources */,
