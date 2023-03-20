@@ -2,13 +2,12 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { Device, images } from '@utils'
+import { Device, images, animateSpring } from '@utils'
 import { CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
-import { animateSpring } from '../../poker-table-view/blocks'
 
 export const handStrengthDetails = [
   {
