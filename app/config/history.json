@@ -1,14 +1,14 @@
 [
   {
-    "time": "2023-03-20T15:28:57.677Z",
-    "version": "3.6.4+staging-test.hard",
+    "time": "2023-03-20T15:49:55.723Z",
+    "version": "3.6.5+staging-prod.hard",
     "changes": [
       "Card fan on table added",
       "Commision config added",
       "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.6.4.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.6.5.apk"
   },
   {
     "time": "2023-03-15T13:08:35.708Z",
