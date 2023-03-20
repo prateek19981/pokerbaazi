@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { Keyboard, ScrollView, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -15,14 +15,6 @@ import { AddedCardList, AddNewButton, Loader, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
 import { useDeposit } from './deposit-hook'
-
-const InternetBanking = [
-  { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
-  // { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI', transactionSuccessRate: TransactionSuccessRate.GOOD },
-  { img: images['image_kotak'], name: 'KOTAK', code: 'NB_KOTAK', transactionSuccessRate: TransactionSuccessRate.GOOD },
-  { img: images['image_yes'], name: 'YES', code: 'NB_YESB', transactionSuccessRate: TransactionSuccessRate.GOOD },
-  // { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI', transactionSuccessRate: TransactionSuccessRate.GOOD },
-]
 
 const ScreenId = 'Cashier.AddCashMethod'
 
@@ -43,7 +35,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
   const [isDeletingCard, setIsDeletingCard] = useState(false)
   const { amount, paymentUrl, paymentParameters, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp } = store.PaymentStore
+  const { recommendedPaymentModes } = store.AppStaticConfigStore.cashierConfig || {}
   const { depositInProcess, onDeposit } = useDeposit()
+
+  const internetBanking = useMemo(() => recommendedPaymentModes?.netBanking.map(option => ({ ...option, img: images[option.imageId] })), [recommendedPaymentModes?.netBanking]) || []
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
   const paytmWallet = ((walletsList || []).filter(({ name }) => (name || '').toLowerCase().includes('paytm')) || [])[0]
@@ -91,7 +86,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   useEffect(() => {
     bankList.forEach((bank) => {
       const { label, value, transactionSuccessRate } = bank
-      InternetBanking.forEach((quickBank) => {
+      internetBanking.forEach((quickBank) => {
         if (((label || '').toUpperCase()).includes(quickBank.name.toUpperCase())) {
           quickBank.code = value
           quickBank.transactionSuccessRate = transactionSuccessRate
@@ -369,14 +364,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             {!cardList?.length ? <CardPaymentMethod title={'CREDIT / DEBIT CARDS'}/> : null}
 
             {
-              InternetBanking?.length ? (
+              internetBanking?.length ? (
               <>
                 <CustomText style={styles.SectionTitleText}>NET BANKING</CustomText>
                 <PayOption
                   onMorePress={() => { navigation.navigate('CashierNetBanking') }}
-                  optionList={InternetBanking}
+                  optionList={internetBanking}
                   onOptionPress={onNetBankingPress}
-                  blockedOption={getBlockedOptions(InternetBanking)}
+                  blockedOption={getBlockedOptions(internetBanking)}
                 />
               </>
               ) : null

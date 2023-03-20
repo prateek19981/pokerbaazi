@@ -9,6 +9,7 @@ import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { useTheme } from '@theme'
+import { translate } from '@translate'
 
 import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog'
 import TDSIcon from './assets/tds-icon.svg'
@@ -37,6 +38,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const { kycRemainingSteps, personalInformation } = store.UserStore
   const { commission } = store.CashierStore
+  const { isCommissionWithdrawEnabled, messages } = store.AppStaticConfigStore.cashierConfig || {}
 
   const {
     withdrawDone,
@@ -311,7 +313,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             <CardView style={styles.CommissionInputCard}>
               <BetterInput
                 placeholder={'Amount'}
-                descriptiveText={'You can either withdraw all with 5% tds or transfer to poker wallet'}
+                descriptiveText={messages?.commissionEnterAmountDescription || ''}
                 maxLength={Math.max(String(commission).length, 6)}
                 returnKeyType={'done'}
                 keyboardType={'number-pad'}
@@ -332,42 +334,50 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               />
               <View style={styles.CommissionButtonContainer}>
                 <CustomTouchableOpacity style={styles.TransferButton} onPress={() => onTransaction()}>
-                  <CustomText style={styles.ButtonText}>TRANSFER</CustomText>
+                  <CustomText style={styles.ButtonText}>{translate('cashier.transfer')}</CustomText>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={styles.WithdrawButton} onPress={() => onTransaction(true)}>
-                  <CustomText style={styles.ButtonText}>WITHDRAW</CustomText>
-                </CustomTouchableOpacity>
+                {
+                  isCommissionWithdrawEnabled ? (
+                    <CustomTouchableOpacity style={styles.WithdrawButton} onPress={() => onTransaction(true)}>
+                      <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
+                    </CustomTouchableOpacity>
+                  ) : null
+                }
               </View>
             </CardView>
-            <CardView style={styles.WithdrawLimitContainer}>
-              <View style={styles.WithdrawLimitHeaderView}>
-                <CustomText style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</CustomText>
-                <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)}</CustomText>
-              </View>
-              <View style={styles.WithdrawLimitSlider}>
-                <LinearProgress
-                  width={Device.screenWidth - 50}
-                  progress={0}
-                  startColor={colors.palette.green0F}
-                  endColor={colors.palette.greyEB}
-                  limit={0}
-                />
-              </View>
-              <View style={styles.WithdrawLimitDivider} />
-              <View style={styles.WithdrawLimitHeaderView}>
-                <CustomText style={styles.WithdrawLimitHeadingText}>Daily Limit</CustomText>
-                <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)}</CustomText>
-              </View>
-              <View style={styles.WithdrawLimitSlider}>
-                <LinearProgress
-                  width={Device.screenWidth - 50}
-                  progress={(dailyTransactionAmountLimitUsedCommission === 0) ? 0 : (dailyTransactionAmountLimitUsedCommission / dailyTransactionAmountLimitCommission)}
-                  startColor={colors.palette.green0F}
-                  endColor={colors.palette.greyEB}
-                  limit={dailyTransactionAmountLimitUsedCommission}
-                />
-              </View>
-            </CardView>
+            {
+              isCommissionWithdrawEnabled ? (
+                <CardView style={styles.WithdrawLimitContainer}>
+                  <View style={styles.WithdrawLimitHeaderView}>
+                    <CustomText style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</CustomText>
+                    <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)}</CustomText>
+                  </View>
+                  <View style={styles.WithdrawLimitSlider}>
+                    <LinearProgress
+                      width={Device.screenWidth - 50}
+                      progress={0}
+                      startColor={colors.palette.green0F}
+                      endColor={colors.palette.greyEB}
+                      limit={0}
+                    />
+                  </View>
+                  <View style={styles.WithdrawLimitDivider} />
+                  <View style={styles.WithdrawLimitHeaderView}>
+                    <CustomText style={styles.WithdrawLimitHeadingText}>Daily Limit</CustomText>
+                    <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)}</CustomText>
+                  </View>
+                  <View style={styles.WithdrawLimitSlider}>
+                    <LinearProgress
+                      width={Device.screenWidth - 50}
+                      progress={(dailyTransactionAmountLimitUsedCommission === 0) ? 0 : (dailyTransactionAmountLimitUsedCommission / dailyTransactionAmountLimitCommission)}
+                      startColor={colors.palette.green0F}
+                      endColor={colors.palette.greyEB}
+                      limit={dailyTransactionAmountLimitUsedCommission}
+                    />
+                  </View>
+                </CardView>
+              ) : null
+            }
             <CardView style={styles.KycStatusContainer}>
               <View style={styles.BalanceDetails}>
                 <CustomText style={styles.KycStatusLabel}>KYC Status</CustomText>
