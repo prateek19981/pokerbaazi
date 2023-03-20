@@ -286,15 +286,22 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     Promise.all(blocks.player?.current?.getAll()?.map((player, seatId) => {
       const user = seats.find(seat => seat.seatId === seatId)
       if (user) {
-        player.setUsername(user.username)
-        player.setBalance(user.stake)
-        player.setAvatar(user.avatarId)
-        return Promise.all([
-          updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId),
-          player.getSeat().setVisibility(false, true),
-          player.setVisibility(false, true),
-          statusUpdate(false, user.seatId, user.state, user.isSitOut),
-        ])
+        if (player) {
+          player.setUsername(user.username)
+          player.setBalance(user.stake)
+          player.setAvatar(user.avatarId)
+          return Promise.all([
+            updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId),
+            player.getSeat().setVisibility(false, true),
+            player.setVisibility(false, true),
+            statusUpdate(false, user.seatId, user.state, user.isSitOut),
+          ])
+        }
+        else {
+          table.setPlayersVisibility(false)
+          Sentry.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
+          return Promise.resolve()
+        }
       } else {
         return Promise.all([
           player.getSeat().setVisibility(false, true),
@@ -966,6 +973,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         ])?.catch(onCatch)
 
       } else if (event === 'table-player-init') {
+        let arePlayersVisible = true
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
           return { ...user, stake }
@@ -978,16 +986,23 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           seats.map(user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
             if (!player) return Promise.resolve()
+            const animArray = [
+              player.getSeat().setVisibility(false, true),
+              statusUpdate(false, user.seatId, user.state, user.isSitOut),
+              updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId)
+            ]
+            if (!table.playersVisibleOnTable) {
+              arePlayersVisible = false
+              animArray.splice(1, 0, player.setVisibility(false, true))
+            }
             player.setUsername(user.username)
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
-            return Promise.all([
-              player.getSeat().setVisibility(false, false),
-              statusUpdate(false, user.seatId, user.state, user.isSitOut),
-              updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId),
-            ])
+            return Promise.all(animArray)
           })
         )?.catch(onCatch)
+        !arePlayersVisible && table.setPlayersVisibility(true)
+
       } else if (event === 'table-player-init-clear') {
         shiftSeats(true, params.userSeatId)
 
