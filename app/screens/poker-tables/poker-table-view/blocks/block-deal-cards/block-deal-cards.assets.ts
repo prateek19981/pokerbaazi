@@ -292,6 +292,33 @@ export const cards: CardMap = {
 
 }
 
+export const cardFans = {
+  classic: {
+    2: images.image_deck_1_fan_2,
+    4: images.image_deck_1_fan_4,
+    5: images.image_deck_1_fan_5,
+    6: images.image_deck_1_fan_6,
+  },
+  bigFoot: {
+    2: images.image_deck_2_fan_2,
+    4: images.image_deck_2_fan_4,
+    5: images.image_deck_2_fan_5,
+    6: images.image_deck_2_fan_6,
+  },
+  fourColor: {
+    2: images.image_deck_3_fan_2,
+    4: images.image_deck_3_fan_4,
+    5: images.image_deck_3_fan_5,
+    6: images.image_deck_3_fan_6,
+  },
+  fullColor: {
+    2: images.image_deck_4_fan_2,
+    4: images.image_deck_4_fan_4,
+    5: images.image_deck_4_fan_5,
+    6: images.image_deck_4_fan_6,
+  }
+}
+
 export const ALL_DECKS = Object.keys(cards) as DeckType[]
 export const ALL_CARDS = Object.keys(cards['classic']) as CardType[]
 export const SHOW_CARD_ICON = images['show_card_icon']

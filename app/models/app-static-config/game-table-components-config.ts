@@ -8,6 +8,7 @@ export const gameTableComponentsConfig = {
   blockOpenCards: true,
   blockDealers: true,
   blockDealCards: true,
+  blockDealCardsFan: true,
   blockUserChips: true,
   blockPlayers: true,
   blockTimings: true,
