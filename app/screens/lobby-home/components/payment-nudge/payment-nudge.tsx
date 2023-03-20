@@ -22,7 +22,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { paymentStatusInfo, lastTransaction, pollingCount, hidePaymentNudge } = store.PaymentStore
+  const { paymentStatusInfo, lastTransaction, pollingCount, clearGetPaymentStatusPolling, hidePaymentNudge } = store.PaymentStore
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
 
   // const { showPendingDeposit, pendingDeposits, } = store.CashierStore
@@ -30,26 +30,39 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
 
   const onClosePress = useRef(() => {
     store.CashierStore.setShowPendingDeposit(false)
-    hidePaymentNudge()
+    store.PaymentStore.clearGetPaymentStatusPolling()
+    store.PaymentStore.hidePaymentNudge(false)
   }).current
 
-  useEffect(() => {
-    store.PaymentStore.getPaymentStatus()
-  }, [])
+  // useEffect(() => {
+  //   store.PaymentStore.getPaymentStatus()
+  // }, [])
 
-  useEffect (() => {
-    let timer
-    if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 60) {
-      timer = setTimeout(async () => {
-        await store.PaymentStore.getPaymentStatus()
-      }, 5000)
-    } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 60) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
-      store.PaymentStore.clearPaymentState(false, false)
-    }
-    return () => {
-      timer && clearTimeout(timer)
-    }
+  // useEffect (() => {
+  //   let timer
+  //   if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 5) {
+  //     timer = setTimeout(async () => {
+  //       await store.PaymentStore.getPaymentStatus()
+  //     }, 5000)
+  //   } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 5) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
+  //     store.PaymentStore.clearPaymentState(false, false)
+  //   }
+  //   return () => {
+  //     timer && clearTimeout(timer)
+  //   }
+  // }, [paymentStatus])
+
+  useEffect(() => {
+    store.PaymentStore.startPaymentStatusPolling()
   }, [paymentStatus])
+
+  // useEffect(() => {
+  //   store.PaymentStore.startPaymentStatusPolling()
+  // }, [paymentStatus])
+
+  // useEffect(() => {
+  //   store.PaymentStore.startPaymentStatusPolling()
+  // }, [])
 
   const onRetryPress = () => {
     navigation.navigate('CashierAddCash')
@@ -67,6 +80,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
     return response
   }, [lastTransaction])
   console.log('--lastTransaction--', lastTransaction)
+
   return (
     <Nudge
       title={nudgePaymentStatus?.title}

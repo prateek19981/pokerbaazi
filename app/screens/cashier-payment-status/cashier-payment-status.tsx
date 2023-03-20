@@ -49,7 +49,7 @@ const getLottieSource = (status) => {
   }
 }
 
-const PaymentPending = memo(() => {
+const PaymentPending = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   return (
@@ -76,7 +76,7 @@ export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const [isCopied, setIsCopied] = useState(false)
-  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction, pollingCount } = store.PaymentStore
+  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction, isPolling } = store.PaymentStore
   const { totalBalance } = store.CashierStore
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
@@ -135,23 +135,58 @@ export const CashierPaymentStatus = observer(() => {
     })
   }
 
-  useEffect(() => {
-    store.PaymentStore.getPaymentStatus()
-  }, [])
+  // useEffect(() => {
+  //   // console.log('---polling payment status useeffect--')
+  //   store.PaymentStore.getPaymentStatus()
+  // }, [])
 
-  useEffect (() => {
-    let timer
-    if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 60) {
-      timer = setTimeout(async () => {
-        await store.PaymentStore.getPaymentStatus()
-      }, 5000)
-    } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 60) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
-      store.PaymentStore.clearPaymentState(false, false)
-    }
-    return () => {
-      timer && clearTimeout(timer)
-    }
-  }, [paymentStatus])
+  // useEffect(() => {
+  //   if (paymentStatus === PAYMENT_STATUS.PENDING) {
+  //     store.PaymentStore.startPaymentStatusPolling()
+  //   }
+  // }, [])
+
+  useEffect(() => {
+    // console.log('---polling payment status useeffect--')
+    store.PaymentStore.startPaymentStatusPolling()
+  }, [])
+  console.log('--oayment status', paymentStatus)
+  // useEffect(() => {
+  //   // console.log('---polling payment status useeffect--')
+  //   store.PaymentStore.startPaymentStatusPolling()
+  // }, [paymentStatus])
+
+  // useEffect(() => {
+  //   store.PaymentStore.startPaymentStatusPolling()
+  // }, [])
+
+  // useEffect (() => {
+  //   let timer
+  //   if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 5) {
+  //     timer = setTimeout(async () => {
+  //       await store.PaymentStore.getPaymentStatus()
+  //     }, 5000)
+  //   } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 5) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
+  //     store.PaymentStore.clearPaymentState(false, false)
+  //   }
+  //   return () => {
+  //     timer && clearTimeout(timer)
+  //   }
+  // }, [paymentStatus])
+
+  // useEffect (() => {
+  //   let timer
+  //   if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 5) {
+  //     timer = setTimeout(async () => {
+  //       await store.PaymentStore.getPaymentStatus()
+  //     }, 5000)
+  //   } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 5) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
+  //     store.PaymentStore.clearPaymentState(false, false)
+  //   }
+  //   return () => {
+  //     timer && clearTimeout(timer)
+  //   }
+  // }, [paymentStatus])
 
   useEffect(() => {
     if (lastTransaction?.paymentStatus) {
@@ -371,10 +406,13 @@ export const CashierPaymentStatus = observer(() => {
     )
   }
   const isRcbExist = !!(rcb + '').trim()
+
+  console.log('---last transaction--', lastTransaction)
+
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader title={'Payment Status'} leftComponent={<View />} rightComponent={(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <RightHeader/> : null } />
-      {((isGettingPaymentStatus || fppBonus) && !(pollingCount)) ? (
+      {((isGettingPaymentStatus || fppBonus) && !(isPolling)) ? (
         <LoadProgress visible={true} />
       ) : (
         <View style={styles.FullFlex}>

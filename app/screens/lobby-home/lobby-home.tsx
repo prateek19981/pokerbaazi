@@ -98,7 +98,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const paymentStatus = store.PaymentStore.paymentStatusInfo.paymentStatus
+  // const paymentStatus = store.PaymentStore.paymentStatusInfo.paymentStatus
   const { lastTransaction, showPaymentNudge } = store.PaymentStore
 
   const [isRefreshing, setRefreshing] = useState(false)

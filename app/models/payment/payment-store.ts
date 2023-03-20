@@ -8,6 +8,9 @@ import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
+const MAX_POLLING_TIMER = 30 // seconds
+const POLLING_INTERVAL = 5 // seconds
+
 const defaultPaymentStatusInfo = {
   amount: '',
   createdDate: '',
@@ -26,7 +29,6 @@ const defaultPaymentStatusInfo = {
   userSelectedState: '',
   digiLockerUrlError: '',
   fppBonus: 0,
-  pollingCount: 0,
 }
 
 const updateDataActions = (self) => ({
@@ -97,7 +99,7 @@ const updateDataActions = (self) => ({
       paymentStatus: !isDetailsSubmitted && !isAborted ? 'Failed' : '',
       minDepositForAppliedCode: self.minDepositForAppliedCode,
     }
-    self.pollingCount = 0
+    // self.pollingCount = 0
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
@@ -111,8 +113,8 @@ const updateDataActions = (self) => ({
     self.lastTransaction = {}
   },
 
-  hidePaymentNudge: () => {
-    self.showPaymentNudge = false
+  hidePaymentNudge: (value) => {
+    self.showPaymentNudge = value
   },
 
   clearPaymentData: () => {
@@ -272,7 +274,7 @@ const paymentActions = (self) => ({
       self.paymentStatusInfo.paymentStatus = ''
       const payload = { txn_id: self.paymentParameters.txnid }
       const result = yield Api.getPaymentStatus(payload)
-      self.pollingCount = self.pollingCount + 1
+      // self.pollingCount = self.pollingCount + 1
       result.msg.rcb = result.msg.rcb + ''
       self.paymentStatusInfo = result.msg
       self.lastTransaction = {
@@ -280,12 +282,13 @@ const paymentActions = (self) => ({
         paymentStatus: self.paymentStatusInfo?.paymentStatus,
         txnid: self.paymentStatusInfo?.txnid,
       }
-      if (self.pollingCount > 60) {
-        self.paymentStatusInfo.paymentStatus = 'Failed'
-      }
-      self.showPaymentNudge = true
       self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
       self.isGettingPaymentStatus = false
+
+      if (['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus)) {
+        self.clearGetPaymentStatusPolling() // clear polling for success or failed payment status
+      }
+      console.log('---paymetnStatus: ' + self.paymentStatusInfo.paymentStatus)
     } catch (error) {
       self.showPaymentNudge = false
       self.isGettingPaymentStatus = false
@@ -296,6 +299,44 @@ const paymentActions = (self) => ({
       })
     }
   }),
+
+  updatePollingTimeLeft: function() {
+
+    self.pollingTimeLeft -= 1
+    console.log('---updating polling time left')
+    if (self.pollingTimeLeft <= 0) {
+      // set payment status to failed if polling timeout
+      console.log('--pollingtime 0')
+      self.paymentStatusInfo.paymentStatus = 'Failed'
+      self.clearPaymentState(false, false)
+      self.clearGetPaymentStatusPolling()
+    }
+
+    if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus))) {
+      self.getPaymentStatus()
+      // self.clearGetPaymentStatusPolling()
+    }
+  },
+
+  startPaymentStatusPolling: function () {
+    // initialise polling timer
+    self.pollingTimeLeft = MAX_POLLING_TIMER
+    self.isPolling = true
+
+    self.pollingTimer = setInterval(() => {
+      self.updatePollingTimeLeft()
+    }, 1000)
+  },
+
+  clearGetPaymentStatusPolling: function () {
+    // reset polling states
+    self.isPolling = false
+    clearInterval(self.pollingTimer)
+    // if (self.pollingTimer) {
+    //   clearInterval(self.pollingTimer)
+    // }
+
+  },
 
   getWithdrawPaymentStatus: flow(function* (txnId: string) {
     try {
@@ -443,8 +484,8 @@ export const PaymentModel = types
   .views(views)
   .volatile(() => ({
     amount: 0,
-    pollingCount: 0,
     minDepositForAppliedCode: 0,
+    // pollingTime: 500,
     paymentUrl: '',
     newUPI: '',
     customerId: null,
@@ -485,4 +526,8 @@ export const PaymentModel = types
     lastUsed: null,
     searchedBankText: '',
     lastBankUpdatedTimeStamp: 0,
+    isPolling: false,
+    // pollingCount: 0,
+    pollingTimer: '',
+    pollingTimeLeft: 0
   }))
