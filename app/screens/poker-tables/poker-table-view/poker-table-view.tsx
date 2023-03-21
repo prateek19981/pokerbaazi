@@ -6,7 +6,7 @@ import { autorun } from 'mobx'
 // import { detach } from 'mobx-state-tree'
 
 import { useStores } from '@models'
-import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -132,7 +132,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         table.eventQueueManager.executeEventQueue(true)
       }
 
-      if (table.isReady && !table.playersVisibleOnTable) {
+      if (!table.isTutorial && table.isReady && !table.playersVisibleOnTable) {
         table.showInvisiblePlayers()
       }
 

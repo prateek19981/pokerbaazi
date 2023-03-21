@@ -1071,7 +1071,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
-        if (currentUserData) await blocks.player?.current?.showPlaceholder(currentUserData)
+        if (!table.isTutorial && currentUserData) await blocks.player?.current?.showPlaceholder(currentUserData)
 
         shiftSeats(false, params.userSeatId)
 
