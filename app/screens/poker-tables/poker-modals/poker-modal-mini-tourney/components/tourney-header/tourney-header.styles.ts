@@ -3,9 +3,6 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  Flex: {
-    flex: 1
-  },
   Arrow: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
@@ -43,24 +40,6 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
   },
 
-  ContentContainer: {
-    flex: 1,
-  },
-
-  ContentHeader: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    // opacity: 0.6,
-    // backgroundColor: colors.palette.black11,
-  },
-
-  ContentFirstRowContainer: {
-    flex: 1,
-  },
-
   EntrantsContainer: {
     alignItems: 'center',
     flex: 1,
@@ -69,20 +48,13 @@ export const styles = StyleSheet.create({
   EntrantsContainerFlexRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
 
   InnerContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.black10
-  },
-
-  TourneyBreakRowContainer: {
-    flex: 1.3
-  },
-
-  InnerLevel: {
-    paddingTop: 12,
+    backgroundColor: colors.palette.black10,
+    paddingVertical: 5,
   },
 
   LateRegContainer: {
@@ -101,7 +73,6 @@ export const styles = StyleSheet.create({
   },
 
   BountyContainer: {
-    paddingTop: 5,
     backgroundColor: colors.palette.black11,
   },
 
@@ -112,15 +83,9 @@ export const styles = StyleSheet.create({
 
   NextLevelContainer: { alignItems: 'center', flex: 1 },
 
-  MiddleRowContainer: {
-    paddingTop: 12,
-    flex: 1.5,
-    justifyContent: 'center',
-  },
-
   RankingContainer: { alignItems: 'center', flex: 1 },
 
-  PrizeAmtContainer: { alignItems: 'center', flex: 1.2, paddingTop: 5 },
+  PrizeAmtContainer: { alignItems: 'center', flex: 1.2 },
 
   CupImage: {
     width: 29,
@@ -138,10 +103,6 @@ export const styles = StyleSheet.create({
   Separator: {
     height: 8,
     backgroundColor: colors.palette.black2EE6,
-  },
-
-  PD8: {
-    paddingVertical: 8,
   },
 
   InnerHeader: {
@@ -178,12 +139,7 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    flex: 1,
     backgroundColor: colors.palette.black28,
-  } as ViewStyle,
-
-  BiggerContainer: {
-    flex: 1.4,
   } as ViewStyle,
 
   TourneyNameHeader: {
