@@ -134,7 +134,7 @@ export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :Forward
 
   return (
     <Animated.View style={[styles.CardFan, cardStyle]} pointerEvents={'none'}>
-      <CustomImage style={styles.CardFan} resizeMode={'stretch'} source={source} />
+      <CustomImage style={styles.CardFan} resizeMode={'contain'} source={source} />
     </Animated.View>
   )
 })
@@ -163,6 +163,7 @@ export interface BlockDealCardProps {
   isUserCurrent: SharedValue<number>
   showCardDetails: any,
   showBezel?: boolean
+  enableCardFan: boolean
   blocksNotInitialized: Animated.SharedValue<boolean>,
   onPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }
@@ -181,6 +182,8 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
     seatBlackout,
     isUserCurrent,
     showBezel,
+    enableCardFan,
+    blocksNotInitialized,
     position = { x: 0, y: 0 },
     onPress,
   } = props
@@ -225,22 +228,29 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
     const translateY = -1 * positionY.value * (1 - move) // + (open * badgeY)
     const translateX = -1 * positionX.value * (1 - move) + offsetPointCard
 
-    return {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       backgroundColor: seatBlackout.value ? colors.palette.black00 : 'transparent',
-      transform: Device.isIOS ? [
+      transform: enableCardFan ? [
+        { translateX },
+        { translateY },
+        { scale }
+      ] : [
         { translateX },
         { translateY: translateY + angleOffset },
         { rotate: `${rotate}deg` },
         { translateY: -angleOffset },
         { scale }
-      ] : [
-        // Rotation is causing memory leaks in Android devices so removed
-        { translateY },
-        { translateX },
-        { scale }
       ]
+    } : {
+      opacity,
+      backgroundColor: seatBlackout.value ? colors.palette.black00 : 'transparent',
+      translateY,
+      translateX,
+      scaleX: scale,
+      scaleY: scale,
     }
+
   })
 
   const cardStyle = useAnimatedStyle(() => {
@@ -795,6 +805,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           seatBlackout={seat.blackout}
           isUserCurrent={seat.isUserCurrent}
           blocksNotInitialized={blocksNotInitialized}
+          enableCardFan={enableCardFan}
           ref={(ref) => { cardRefs.current[cardId] = ref }}
         />
       )
