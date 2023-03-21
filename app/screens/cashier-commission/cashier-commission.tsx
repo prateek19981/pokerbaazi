@@ -56,7 +56,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
-  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsDetails
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0, tdsPercent = 0 } = tdsDetails
 
   useEffect(() => {
     store.WithDrawStore.getWithdrawLimits()
@@ -378,12 +378,17 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 </CardView>
               ) : null
             }
-            <CardView style={styles.KycStatusContainer}>
-              <View style={styles.BalanceDetails}>
-                <CustomText style={styles.KycStatusLabel}>KYC Status</CustomText>
-                <CustomText style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</CustomText>
-              </View>
-            </CardView>
+            {
+              isCommissionWithdrawEnabled ? (
+                <CardView style={styles.KycStatusContainer}>
+                  <View style={styles.BalanceDetails}>
+                    <CustomText style={styles.KycStatusLabel}>KYC Status</CustomText>
+                    <CustomText style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</CustomText>
+                  </View>
+                </CardView>
+              ) : null
+            }
+
             <CardView isTouchable={true} style={styles.TdsCardContainer} onPress={goToTdsPolicy}>
               <View style={styles.TdsCard}>
                 <View style={styles.TdsPolicyLabelContainer}>
@@ -419,7 +424,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
           { info: 'Fee', value: addCommasToNumber(fee) },
           { info: 'TDS - TDS applicable on winnings', value: addCommasToNumber(tds) },
-          { info: '', value: taxableAmount > 0 ? `(5% of ${addCommasToNumber(taxableAmount)})` : '' },
+          { info: '', value: taxableAmount > 0 ? `(${tdsPercent}% of ${addCommasToNumber(taxableAmount)})` : '' },
         ]}
         buttons={[{ actionText: 'PROCEED', action: onTdsProceed, style: { button: {}, text: {} } }]}
       />
