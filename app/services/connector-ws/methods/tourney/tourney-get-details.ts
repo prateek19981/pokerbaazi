@@ -20,6 +20,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.dealMakingEnabled = this.parseBool(source.dealMakingEnabled)
   data.dealDone = this.parseBool(source.dealMakingProcessed)
   data.isBonusChipsAllowed = this.parseBool(1)
+  data.isFinalDay = this.parseBool(source.childTournamentDetails) && !this.parseBool(source.parentTournamentDetails)
 
   data.playerEntriesList = source.tournamentPlayerList.map(entry => ({
     rank: this.parseInt(entry.rank),
