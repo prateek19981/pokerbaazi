@@ -568,14 +568,14 @@ export class SfsConnector extends SfSBaseConnector {
     return this.connected
   }
 
-  async initSFS(userId?:number, username?:string, firebaseToken?:string) {
+  async initSFS(username?, firebaseToken?) {
     if (firebaseToken && username) {
       if (firebaseToken === sfsLoginDetails.firebaseToken && this.willReconnect) {
         this.willReconnect = false
         this.disconnect()
         return
       }
-      sfsLoginDetails.setCredential(userId, username, firebaseToken)
+      sfsLoginDetails.setCredential(username, firebaseToken)
     }
 
     Logger.log(`InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
@@ -619,7 +619,7 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  async makeConnectionToServer(userId = null, username = null, firebaseToken = null) {
+  async makeConnectionToServer(username = null, firebaseToken = null) {
 
     return new Promise((resolve, reject) => {
       if (!this.sfs?.isConnected || !this.isConnected) {
@@ -660,7 +660,7 @@ export class SfsConnector extends SfSBaseConnector {
         this.once('connection_failed', listeners.failure)
         this.on('login_failure', listeners.failure)
 
-        this.initSFS(userId, username, firebaseToken)
+        this.initSFS(username, firebaseToken)
 
       } else {
         resolve({ isSuccess: true })
@@ -807,9 +807,9 @@ export class SfsConnector extends SfSBaseConnector {
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
       if (sfsLoginDetails.sessionId && this.address !== config.SFS_SERVER.address) {
-        this.loginRequest(sfsLoginDetails.userId, sfsLoginDetails.username, sfsLoginDetails.sessionId, sfsLoginDetails.firebaseToken)
+        this.loginRequest(sfsLoginDetails.username, sfsLoginDetails.sessionId, sfsLoginDetails.firebaseToken)
       } else {
-        this.loginRequest(sfsLoginDetails.userId, sfsLoginDetails.username, null, sfsLoginDetails.firebaseToken)
+        this.loginRequest(sfsLoginDetails.username, null, sfsLoginDetails.firebaseToken)
       }
       Logger.log(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {

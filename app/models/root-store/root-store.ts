@@ -187,7 +187,7 @@ const rootAppStateActions = (self) => {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
               setAuthToken(firebaseIdToken)
               if (firebaseIdToken) {
-                self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userId, self.AuthStore.userNickname, firebaseIdToken)
+                self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
             } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened) {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)

@@ -157,7 +157,7 @@ const authSessionActions = (self) => ({
       const sfsConnector = self.env.getSfsLobbyConnector()
       self.rootStore.setSfsMainLobbyConnector(sfsConnector)
       try {
-        yield sfsConnector.makeConnectionToServer(self.userId, self.userNickname, yield self.getFirebaseIdToken())
+        yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
         if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
           sfsConnector.on('lobby-auto-logout', self.eject)
         }
