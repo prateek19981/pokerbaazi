@@ -103,6 +103,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 0,
     includeFontPadding: false,
     top: PERCENTAGE_HEIGHT / 2,
+    left: 0
   },
 
   ShowCardIcon: {

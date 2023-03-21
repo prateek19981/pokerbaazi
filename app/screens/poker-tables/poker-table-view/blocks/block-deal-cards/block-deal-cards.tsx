@@ -3,7 +3,7 @@ import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 
 import { Device, animateTiming, AsyncQueue } from '@utils'
-import { ReanimatedCustomImage } from '@components'
+import { CustomImage, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { DURATION_TYPE } from '../../poker-table-view.config'
@@ -72,9 +72,10 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
         point.spreadingTimeline,
       )
 
-      positionX.value = (coords.translateX <= 0
-        ? (numberOfCards * DEAL_CARD_OFFSET_HORIZONTAL) + (PERCENTAGE_WIDTH / 2)
-        : (PERCENTAGE_WIDTH * -1) + (2.5 * Device.tableScale)) + (2.5 * Device.tableScale * (isUserCurrent ? 1 : 0))
+      const scale = isUserCurrent ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN
+      positionX.value = coords.translateX <= 0
+        ? (numberOfCards) * (CARD_WIDTH / 2) + (CARD_WIDTH * scale) / 2
+        : -PERCENTAGE_WIDTH + 2.5 * Device.tableScale
 
       percentageRef?.current?.setNativeProps({ text: `${text}` })
       percentageColor.value = maxWinPercent ? colors.palette.green0F : colors.palette.red121
@@ -95,7 +96,6 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
     <AnimatedTextInput
       editable={false}
       underlineColorAndroid={null}
-      key={'player-percentage'}
       ref={percentageRef}
       style={[styles.Percentage, percentageStyle]}
       pointerEvents={'none'}
@@ -119,8 +119,6 @@ export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :Forward
 
   const [source, setSource] = useState(cardFans['classic'][numberOfCards])
 
-  const cardFanRef = useRef<any>(null)
-
   const cardStyle = useAnimatedStyle(() => {
     return {
       opacity: fanCardOpen.value,
@@ -135,13 +133,9 @@ export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :Forward
   }))
 
   return (
-    <ReanimatedCustomImage
-      ref={cardFanRef}
-      style={[styles.CardFan, cardStyle]}
-      resizeMode={'stretch'}
-      source={source}
-      pointerEvents={'none'}
-    />
+    <Animated.View style={[styles.CardFan, cardStyle]} pointerEvents={'none'}>
+      <CustomImage style={styles.CardFan} resizeMode={'stretch'} source={source} />
+    </Animated.View>
   )
 })
 
@@ -224,18 +218,17 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
     const scale = interpolate(open, [0, 1], [DEAL_CARD_SCALE, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
 
     const rotate = (open <= 0.5 ? dealAngle : 0)
-    // const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
     const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
     const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
     const angleOffset = (CARD_HEIGHT / 2) * scale
-    // const badgeY = 25 - (CARD_HEIGHT * scale) / 2
 
     const translateY = -1 * positionY.value * (1 - move) // + (open * badgeY)
     const translateX = -1 * positionX.value * (1 - move) + offsetPointCard
 
     return {
       opacity,
-      transform: !Device.isIOS ? [
+      backgroundColor: seatBlackout.value ? colors.palette.black00 : 'transparent',
+      transform: Device.isIOS ? [
         { translateX },
         { translateY: translateY + angleOffset },
         { rotate: `${rotate}deg` },
@@ -247,12 +240,6 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
         { translateX },
         { scale }
       ]
-    }
-  })
-
-  const backgroundStyle = useAnimatedStyle(() => {
-    return {
-      backgroundColor: seatBlackout.value ? colors.palette.black00 : 'transparent'
     }
   })
 
@@ -325,7 +312,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
   }, [])
 
   return (
-    <AnimatedPress style={[styles.Container, styles.Shadow, backgroundStyle, containerStyle]} onPress={onHandlerPress}>
+    <AnimatedPress style={[styles.Container, styles.Shadow, containerStyle]} onPress={onHandlerPress}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
       <ReanimatedCustomImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
       {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} />}
@@ -537,17 +524,18 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   const _openCards = async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
     const duration = DURATION.DEAL_CARDS_OPEN
 
-    Object.values(seatValues).forEach((seat, seatId) => {
-      if (!userSeats.find(userSeat => userSeat.seatId === seatId)) {
-        seat.fanCardOpenValue = true
-      }
-    })
-
+    if (enableCardFan) {
+      Object.values(seatValues).forEach((seat, seatId) => {
+        if (!userSeats.find(userSeat => userSeat.seatId === seatId)) {
+          seat.fanCardOpenValue = true
+        }
+      })
+    }
     await Promise.all(userSeats.map(async info => {
       const seat = seatValues[info.seatId]
       const cards = info.cards.filter((card) => (card !== 'CB'))
 
-      if (cards.length <= 0 && seat.fanCardOpenValue) return
+      if (cards.length <= 0 && (!enableCardFan || seat.fanCardOpenValue)) return
 
       if (!seat.isUserCurrentValue && userCurrentSeatId === info.seatId) {
         seat.isUserCurrent.value = 1
@@ -760,7 +748,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       const seat = seatValues[seatId]
       if (!seat || !percentage) return
 
-      await percentage.show(text, !seat.isUserCurrentValue, maxWinPercent, animate)
+      await percentage.show(text, seat.isUserCurrentValue, maxWinPercent, animate)
     },
 
     hidePercentage: async (animation = true) => {
