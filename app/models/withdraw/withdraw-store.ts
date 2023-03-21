@@ -42,6 +42,8 @@ const withdrawActions = self => ({
     self.feePercentage = data.fee_percentage
     self.winBalance = data.win_balance
     self.tdsPercentage = data.tds_percent
+    self.withdrawTdsPercent = data.withdraw_tds_percent || 0
+    self.commissionTdsPercent = data.commission_tds_percent || 0
     self.minimumWithdrawLimit = data.min_withdrawable_amount_limit ?? 50
     self.minimumCommissionWithdrawLimit = data.min_comm_withdrawable_amount_limit ?? 50
   },
@@ -200,7 +202,6 @@ export const WithdrawModel = types
     winBalance: 0,
     tdsPercentage: 0,
     tdsDetails: {
-      tdsRequired: false,
       amount: 0,
       taxableAmount: 0,
       nonTaxableAmount: 0,
