@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
@@ -43,7 +43,7 @@ export const PokerModalAddon = memo(
         setAddOnData(data)
       } else {
         hide()
-        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${data.message}` }, { translate: false })
+        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${data.message}` }, { translate: false, priority: ToasterPriority.HIGH })
       }
     }
 
