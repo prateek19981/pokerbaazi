@@ -482,7 +482,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     if (!table.isAlive) return
 
-    const onCatch = (err) => console.log(`Error in use game events roomId: ${roomId}`, event, params, err)
+    const onCatch = (err) => Logger.log(`Error in use game events roomId: ${roomId} Event -${event} Params - ${params}  Error - ${JSON.stringify(err)}`)
 
     try {
       const gameState = table?.c?.gameState
@@ -512,7 +512,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       }
 
-      Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
+      Logger.log(`Frontend - Event - ${event} shouldAnimate - ${shouldAnimate} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
         tableInit(params, onCatch)
