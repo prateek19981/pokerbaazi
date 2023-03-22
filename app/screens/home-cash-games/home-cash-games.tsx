@@ -121,6 +121,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       ? store?.AppConfigStore?.allinOrFoldList
       : store?.AppConfigStore?.freeRollList
 
+  const funBanners = store?.AppConfigStore?.homeBanners.homeFunFormats
+
   const BuyInContainer: any = Device.isAndroid && isPracticeGames ? Portal : Fragment
   const buyInContainerProps: any = Device.isAndroid && isPracticeGames ? { hostName: 'PracticeGames' } : {}
 
@@ -349,6 +351,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
                 filterDetails={filterDetails}
                 banners={(listBanners && showBanners) ? listBanners : null}
+                funBanners={funBanners}
                 activeLeaderboards={activeLeaderboards}
               />
             )

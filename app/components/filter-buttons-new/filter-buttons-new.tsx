@@ -145,7 +145,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
         }) }
       </ScrollView>
     )
-  }, [filters])
+  }, [filters, filterDetails])
 
   return (
     <View style={styles.Container}>
