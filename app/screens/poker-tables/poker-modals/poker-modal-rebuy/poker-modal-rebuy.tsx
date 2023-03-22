@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { CircularProgress, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -104,7 +104,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       reBuyRef?.current && reBuyRef.current.show()
     } else {
       hide()
-      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${data.message}` }, { translate: false })
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${data.message}` }, { translate: false, priority: ToasterPriority.HIGH })
     }
   }
 
