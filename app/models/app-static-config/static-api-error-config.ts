@@ -211,12 +211,12 @@ export const apiErrorConfig = {
     'maximumLimitOfVerificationIsExceeded': 'You have exceeded the OTP verification limit. Please try again in sometime',
   },
   '422057': {
-    'fallbackMessage': 'Congratulations! Your transaction has been processed succesfully',
-    'thereIsNotAPendingWithdrawTransactionWithThisReferenceNo': 'Congratulations! Your transaction has been processed succesfully',
+    'fallbackMessage': 'Congratulations! Your transaction has been processed successfully',
+    'thereIsNotAPendingWithdrawTransactionWithThisReferenceNo': 'Congratulations! Your transaction has been processed successfully',
   },
   '422058': {
-    'fallbackMessage': 'We are facing troubles with your withdrawal request. Please contact playerrelations@pokerbaazi.com for further assisstance',
-    'wrongBalanceTypeWithdrawInCommission': 'Congratulations! Your transaction has been processed succesfully',
+    'fallbackMessage': 'We are facing troubles with your withdrawal request. Please contact playerrelations@pokerbaazi.com for further assistance',
+    'wrongBalanceTypeWithdrawInCommission': 'Congratulations! Your transaction has been processed successfully',
   },
   '422075': {
     'fallbackMessage': 'Something went wrong. Please try again',
