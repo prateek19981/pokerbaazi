@@ -34,6 +34,7 @@ export const images = {
 
   'image_welcome_background': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
   'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo-school.webp')),
+  'image_cash_games_blinds_icon': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/cash-games-blinds-icon.png')),
 
   'poker_school_thank_you_bg': getSource(require('../../screens/poker-school-video-player/assets/thank-you-bg.webp')),
   'poker_school_freerolls_card': getSource(require('../../screens/poker-school-video-player/assets/freerolls.webp')),

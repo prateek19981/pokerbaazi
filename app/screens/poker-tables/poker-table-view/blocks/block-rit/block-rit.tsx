@@ -3,8 +3,8 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { StyleProp, ViewStyle } from 'react-native'
 import { images, Device, animateTiming } from '@utils'
 import { styles } from './block-rit.styles'
-import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { DURATION_TYPE } from '../../poker-table-view.config'
+import { ReanimatedCustomImage } from '@components'
 
 export interface BlockRitRef {
   show: (animate?: boolean) => Promise<void>
@@ -55,6 +55,6 @@ export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((prop
   }))
 
   return (
-    <ReanimatedFastImage style={[styles.Container, styles.Image, containerStyle]} source={images['image_rit_background'] } />
+    <ReanimatedCustomImage style={[styles.Container, styles.Image, containerStyle]} source={images['image_rit_background'] } />
   )
 })

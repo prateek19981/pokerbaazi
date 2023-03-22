@@ -6,8 +6,8 @@ import { animateTiming } from '../common/common'
 import { styles, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-user-chips.style'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
 import { Device, images } from '@utils'
-import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+import { ReanimatedCustomImage } from '@components'
 
 export interface BlockUserChipRef {
   betProgress: SharedValue<number>,
@@ -34,14 +34,22 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   const amountRef = useRef(null)
   const betProgress = useSharedValue<number>(0, true) // 0-1 -BET, 1-2 BUMP
 
+  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+  const params = point.params
+  const seatShiftActual = point.seatShiftActual
+  const seatShiftTarget = point.seatShiftTarget
+  const seatShiftTimeline = point.seatShiftTimeline
+  const spreadingTimeline = point.spreadingTimeline
+
   const containerStyle = useAnimatedStyle(() => {
 
     const coords = getPointCoordinates(
-      point.params.value,
-      point.points.seatShiftActual,
-      point.points.seatShiftTarget,
-      point.points.seatShiftTimeline,
-      point.points.spreadingTimeline,
+      params.value,
+      seatShiftActual,
+      seatShiftTarget,
+      seatShiftTimeline,
+      spreadingTimeline,
     )
 
     const opacity = interpolate(betProgress.value - collectProgress.value, [0, 0.75, 1], [0, 0, 1], Extrapolate.CLAMP)
@@ -120,7 +128,7 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
 
   return (
     <Animated.View style={[styles.Container, containerStyle, style]}>
-      <ReanimatedFastImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
+      <ReanimatedCustomImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
       <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
     </Animated.View>
   )

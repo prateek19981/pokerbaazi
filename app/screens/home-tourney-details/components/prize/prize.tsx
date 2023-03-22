@@ -64,7 +64,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { prizeList, prizeAmount, playerEntriesList, isLoading } = store.HomeTourneysDetails
+  const { prizeList, prizeAmount, playerEntriesList, isLoading, isFinalDay } = store.HomeTourneysDetails
   const currentUser = prizeList?.find(item => item.userId === store.AuthStore.userId)
 
   const onItemPress = useRef((userId, userName) => {
@@ -210,7 +210,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 contentContainerStyle={styles.FlatListContentContainer}
                 ListEmptyComponent={() => (
                   <View style={styles.EmptyList}>
-                    <CustomText style={styles.TextPrimaryBlack}>Survivors will qualify for the Final</CustomText>
+                    <CustomText style={styles.TextPrimaryBlack}>{isFinalDay ? "" : "Survivors will qualify for the Final"}</CustomText>
                   </View>
                 )}
               />

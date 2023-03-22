@@ -2,11 +2,10 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
-import { CustomFastImage, Source } from '@components'
+import { CustomImagePreload, CustomImageSource } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
-// TODO: remove Device.isProd check when BO code moves to prod
-export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? 'base' : 'default') : ''
+export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
 
 const appStaticActions = self => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
@@ -16,7 +15,7 @@ const appStaticActions = self => ({
 
       if (data) {
 
-        const bannersToPreload: Source[] = []
+        const bannersToPreload: CustomImageSource[] = []
 
         if (data.tournamentList) self.tournamentList = data.tournamentList
         if (data.sitAndGoList) self.sitAndGoList = data.sitAndGoList
@@ -81,7 +80,7 @@ const appStaticActions = self => ({
         })
 
         if (bannersToPreload?.length) {
-          CustomFastImage.preload(bannersToPreload)
+          CustomImagePreload(bannersToPreload)
         }
 
         self.homeBanners = homeBanners

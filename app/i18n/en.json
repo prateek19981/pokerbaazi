@@ -216,7 +216,6 @@
     "panNotVerified": "You cannot move further until pan is verified",
     "failedToCreateOrder": "Failed to create order",
     "commissionInfoHeader": "Commission Balance",
-    "commissionInfoMessage": "This represents the amount of withdrawable rewards received, subject to 5% TDS.\nThis can also be transferred to your cash",
     "leaderboardFailedToLoad": "Unable to fetch leaderboards",
     "userCoinEnquiry": "Unable to fetch details. Please try again later",
     "userDateSelectionError": "Maximum duration allowed is 3 months",
@@ -305,7 +304,8 @@
     "somethingWentWrong": "Something went wrong. Please try again",
     "cashierWithdrawRemoveFeeText": "Remove this fee by playing more",
     "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby.",
-    "TournamentPopupHeader": "All Tickets"
+    "TournamentPopupHeader": "All Tickets",
+    "registeredViaPhone": "Please login using your registered phone number and OTP."
   },
 
   "authApi": {
@@ -654,6 +654,7 @@
     "realCashBonus": "Real Cash Bonus",
     "addCash": "ADD CASH",
     "withdraw": "WITHDRAW",
+    "transfer": "TRANSFER",
     "verifyAccountMessage": "Verify your account before making a withdrawal",
     "commissionBalance": "Commission Balance",
     "otherBalances": "Other Balances",
@@ -675,9 +676,9 @@
     "ftdBonusAmount": "Releasable Bonus",
     "lockedFtdBonusInfoHeader": "Releasable Bonus",
     "lockedFtdBonusInfoMessage": "The bonus that will be available to withdraw as the coin criteria associated with bonus code used is met",
-    "unlockedTooltipContent": "Total amount that has been released out of the total available bonus.",
-    "availableBonusTooltipContent": "Total bonus availed after using welcome bonus code.",
-    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger."
+    "unlockedTooltipContent": "Total amount that has been released out of the total available bonus",
+    "availableBonusTooltipContent": "Total bonus availed after using welcome bonus code",
+    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger"
   },
 
   "pokerSchoolApi": {

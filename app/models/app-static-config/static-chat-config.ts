@@ -1,9 +1,17 @@
-export const chatPhrases = [
-  'Thanks Bro',
-  'I won. Wow!',
-  'I wanna go all-in',
-  'Such a big fish',
-  'Lucky you',
-  'Impossible Call !',
-]
-export const voiceMaxDuration = 10
+export const chatConfig = {
+  chatPhrases: [
+    "👋 I'm out 👋",
+    "🙏 Mat socho, fold kardo 🙏",
+    "😛 Ye sab doglapan hai 😛",
+    "🥴 Khelne to do yaar 🥴",
+    "🤷🏻 Bhai tu kar kya raha hai ‍🤷🏻‍",
+    "😡 Mera Khoon Khaul Raha hai 😡",
+    "🤗 Tum kamal ke bande ho yaar 🤗",
+    "😐 Ye baat main digest hi nahi kr paa raha hoon 😐",
+    "🔥 Nice hand boss 🔥",
+    "🤞🏼 JMD all-in 🤞🏼",
+    "🐠 Machhli No. 1 🐠",
+    "🦈 Yahan ke shark hum hain 🙋🏽‍"
+  ],
+  voiceMaxDuration: 6
+}

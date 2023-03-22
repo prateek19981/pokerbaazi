@@ -1,6 +1,6 @@
 import { FunctionComponent, useCallback, useEffect } from 'react'
 import { BackHandler, View } from 'react-native'
-import { CustomFastImage, CustomImage, CustomImageBackground, CustomText } from '@components'
+import { CustomImage, CustomImageBackground, CustomImagePreload, CustomText } from '@components'
 import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
@@ -49,7 +49,7 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   useEffect(() => {
     (async () => {
       if (!isProPlayer) {
-        CustomFastImage.preload([images['image_background_tutorial_1'], images['image_desk_tutorial_1']])
+        CustomImagePreload([images['image_background_tutorial_1'], images['image_desk_tutorial_1']])
       }
       animateTiming(progress, 1, { duration: 5000 }).then(() => {
         store.AuthStore.setTutorialShow(false)

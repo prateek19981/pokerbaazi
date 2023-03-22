@@ -61,20 +61,7 @@ export const NewTableAnimationStory = (props) => {
 
     const TABLE_DESK_TYPE = 'classic'
 
-    const SEAT_IDS = Array(NUMBER_OF_SEATS)
-      .fill(0)
-      .reduce((prev) => {
-        const randomUnique = (prev, min, max) => {
-          const number = random(min, max)
-          if (prev.includes(number)) {
-            return randomUnique(prev, min, max)
-          }
-          return number
-        }
-        const number = randomUnique(prev, 0, NUMBER_OF_SEATS - 1)
-        prev.push(number)
-        return prev
-      }, [])
+    const SEAT_IDS = Array(NUMBER_OF_SEATS).fill(0).map((_, i) => i)
 
     const USER_INFO = {
       avatarId: 1,
@@ -477,13 +464,26 @@ export const NewTableAnimationStory = (props) => {
   }
 
   const DealCardsUseCase = () => {
-    const dealAndOpen = async (animation = true) => {
-      const user = USERS.map((user, i) => ({
+
+    const dealCards = async (animation = true) => {
+      const users = USERS.map((user) => ({
         ...user,
-        cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+        cards: Array(NUMBER_OF_CARDS).fill('CB'),
       }))
-      await blocks.dealCards.current.dealCards(animation, user, 0, 'classic')
-      await blocks.dealCards.current.openCards(animation, user, 0, 'classic')
+      await blocks.dealCards.current.dealCards(animation, users, 0, 'classic')
+    }
+
+    const openCards = async (animation = true, seatIds = [0, 1]) => {
+      const users = USERS.map((user, i) => ({
+        ...user,
+        cards: Array(NUMBER_OF_CARDS).fill(seatIds.includes(i) ? 'AS' : 'CB')
+      }))
+      await blocks.dealCards.current.openCards(animation, users, 0, 'classic')
+    }
+
+    const dealAndOpen = async (animation = true) => {
+      await dealCards(animation)
+      await openCards(animation)
     }
     const updateCards = () => {
       const types: DeckType[] = ['classic', 'bigFoot', 'fourColor', 'fullColor']
@@ -493,6 +493,7 @@ export const NewTableAnimationStory = (props) => {
 
       blocks.dealCards.current.updateCards(frontDeckType, backDeckType)
     }
+
     return (
       <UseCase text="Should play deal cards animation">
          <View style={styles.Column}>
@@ -567,16 +568,7 @@ export const NewTableAnimationStory = (props) => {
             type={'solid'}
             title={'Open'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => {
-              blocks.dealCards.current.openCards(
-                true,
-                USERS.map((user, i) => ({
-                  ...user,
-                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
-                })),
-                0, 'bigFoot'
-              )
-            }}
+            onPress={() => openCards(true, [1, 2, 4])}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -584,16 +576,7 @@ export const NewTableAnimationStory = (props) => {
             type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() =>
-              blocks.dealCards.current.openCards(
-                false,
-                USERS.map((user, i) => ({
-                  ...user,
-                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
-                })),
-                0, 'classic'
-              )
-            }
+            onPress={() => openCards(false, [1, 2, 4])}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />

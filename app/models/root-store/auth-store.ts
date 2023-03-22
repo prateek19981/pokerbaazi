@@ -1212,6 +1212,13 @@ const userPassword = (self) => ({
             }, { priority: ToasterPriority.HIGH })
             return result.msg.errCode
           }
+          case ERROR_CODES.REGISTERED_VIA_PHONE_NUMBER: {
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: 'accountApi.registeredViaPhone',
+            }, { priority: ToasterPriority.HIGH })
+            return result.msg.errCode
+          }
           default: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,

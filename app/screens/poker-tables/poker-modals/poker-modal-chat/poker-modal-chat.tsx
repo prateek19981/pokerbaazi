@@ -4,12 +4,12 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
-import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedFastImage, SwipeModal, Icon } from '@components'
+import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedCustomImage, SwipeModal, Icon } from '@components'
 import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase, animateTiming } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { SnackbarStatus } from '@constants'
+import { SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger } from '@services'
 
 import { MODAL_WIDTH } from '../constants'
@@ -529,7 +529,7 @@ const PokerModalChatComponent = memo(
         if (result === RESULTS.GRANTED) {
           await onLongPressAudioRecord()
         } else {
-          store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'Microphone Permission denied' }, { translate: false })
+          store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'Microphone Permission denied' }, { translate: false, priority: ToasterPriority.HIGH })
         }
       })
     }
@@ -541,7 +541,7 @@ const PokerModalChatComponent = memo(
             case RESULTS.UNAVAILABLE:
               store.ToasterStore.showSnackbar(
                 { status: SnackbarStatus.FAILURE, error: 'Microphone Permission not available on this device' },
-                { translate: false }
+                { translate: false, priority: ToasterPriority.HIGH }
               )
               break
             case RESULTS.DENIED:
@@ -554,7 +554,7 @@ const PokerModalChatComponent = memo(
               await onLongPressAudioRecord()
               break
             case RESULTS.BLOCKED:
-              store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'Microphone Permission denied' }, { translate: false })
+              store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'Microphone Permission denied' }, { translate: false, priority: ToasterPriority.HIGH })
               break
           }
         })
@@ -563,7 +563,7 @@ const PokerModalChatComponent = memo(
           if (await AndroidUtils.checkMultiplePermissions([AndroidUtils.RECORD_AUDIO, AndroidUtils.WRITE_EXTERNAL_STORAGE])) {
             await onLongPressAudioRecord()
           } else {
-            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.permissionDenied' })
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.permissionDenied' }, { priority: ToasterPriority.HIGH })
           }
 
         } catch (err) {
@@ -709,7 +709,7 @@ const PokerModalChatComponent = memo(
                         style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]}
                         onPress={checkPermissionAudio}
                       >
-                        <ReanimatedFastImage
+                        <ReanimatedCustomImage
                           source={images['image_audio_note']}
                           style={[styles.StartRecordButton, audioButtonStyle]}
                           resizeMode="contain"
@@ -718,7 +718,7 @@ const PokerModalChatComponent = memo(
                     )}
                     <CustomPressable
                       animationType={AnimationType.OPACITY} style={[styles.SendButtonContainer, sendButtonStyle]} onPress={submitText}>
-                      <ReanimatedFastImage
+                      <ReanimatedCustomImage
                         source={images['image_send_button']}
                         style={[styles.SendButton, sendButtonImageStyle]}
                         resizeMode="contain"

@@ -1,4 +1,4 @@
-export const socialMedia = [
+export const socialMediaConfig = [
   {
     title: 'Facebook',
     key: 'facebook',

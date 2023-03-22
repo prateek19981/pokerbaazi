@@ -16,5 +16,5 @@ export enum HAND_RANK {
   FullHouse = 'Full house',
   FourOfAKind = 'Four of a kind',
   StraightFlush = 'Straight flush',
-  RoyalFlush = 'Royal flush',
+  RoyalFlush = 'Royal Flush',
 }

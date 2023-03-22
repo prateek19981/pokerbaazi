@@ -1,11 +1,10 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
-import { ReanimatedFastImage } from '../../../../../../components/custom-fast-image'
 import { styles, PLAYER_WIDTH } from './status-labels.styles'
-import { images, animateTiming } from '@utils'
+import { Device, images, animateTiming } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view.config'
-import { Device } from '@baazi-games/rn-utils-device'
+import { ReanimatedCustomImage } from '@components'
 
 export interface StatusLabelsVars {
   actionProgress: SharedValue<number>,
@@ -229,8 +228,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   return (
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
-      <ReanimatedFastImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
-      <ReanimatedFastImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
+      <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
+      <ReanimatedCustomImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
       <AnimatedTextInput ref={badgeRef} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
       {props.children}

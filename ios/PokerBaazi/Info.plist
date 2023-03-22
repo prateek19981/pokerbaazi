@@ -14,18 +14,6 @@
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIcons</key>
 	<dict>
-		<key>CFBundleAlternateIcons</key>
-		<dict>
-			<key>chip</key>
-			<dict>
-				<key>CFBundleIconFiles</key>
-				<array>
-					<string>chip</string>
-				</array>
-				<key>UIPrerenderedIcon</key>
-				<false/>
-			</dict>
-		</dict>
 		<key>CFBundlePrimaryIcon</key>
 		<dict>
 			<key>CFBundleIconFiles</key>
@@ -227,7 +215,5 @@
 	<string>$(SHIELD_SECRET_KEY)</string>
 	<key>shield_site_id</key>
 	<string>$(SHIELD_SITE_ID)</string>
-	<key>supportsAlternateIcons</key>
-	<true/>
 </dict>
 </plist>

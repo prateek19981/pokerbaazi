@@ -1,3 +1,4 @@
+import 'react-native-reanimated'
 import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
@@ -7,11 +8,27 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster, CustomFastImage } from '@components'
+import {
+  AudioPlayerComponent,
+  CustomImagePreload,
+  CustomSafeAreaAssets,
+  CustomThemeProvider,
+  FloatingVideo,
+  Toaster,
+} from '@components'
 import { canExit, RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
-import { Biometrics, Device, handleNotification, handleNotificationClicked, setRootNavigation, Storage, useBackButtonHandler, images } from '@utils'
+import {
+  Biometrics,
+  Device,
+  handleNotification,
+  handleNotificationClicked,
+  images,
+  setRootNavigation,
+  Storage,
+  useBackButtonHandler,
+} from '@utils'
 import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 
@@ -38,7 +55,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   let store = rootStoreRef.current
 
   setRootNavigation(appNavRef)
-  useBackButtonHandler(appNavRef, canExit)
+  // useBackButtonHandler(appNavRef, canExit)
   useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
@@ -79,7 +96,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
-    CustomFastImage.preload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
+    CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
 
     setCanRenderApp(true)
 

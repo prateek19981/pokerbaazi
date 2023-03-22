@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomFastImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -23,14 +23,14 @@ export const TableStub: React.FunctionComponent = observer(() => {
 
     <View style={styles.Container}>
 
-      <CustomFastImage
+      <CustomImage
         source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
         style={StyleSheet.absoluteFill}
       />
 
       <View style={styles.TableContainer}>
 
-        <CustomFastImage
+        <CustomImage
           source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
           style={styles.TableBackground}
           resizeMode={'contain'}

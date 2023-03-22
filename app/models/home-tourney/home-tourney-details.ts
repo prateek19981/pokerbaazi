@@ -55,7 +55,8 @@ const initialState = {
   success: true,
   dealMakingEnabled: false,
   dealMakingContinue: false,
-  dealDone: false
+  dealDone: false,
+  isFinalDay: false
 }
 
 export const HomeTourneyDetailsModel = types

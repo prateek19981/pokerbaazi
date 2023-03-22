@@ -58,14 +58,29 @@ export const CleverTap: any = {
       CleverTapService.getAllDisplayUnits((error, response:any) => {
         if (response) {
           if (Device.isIOS) {
-            resolve(StyleSheet.flatten(response)?.custom_kv?.USER_SEGMENT_ID)
+            const flatten = StyleSheet.flatten(response)
+            const clevertapUserSegment = flatten?.custom_kv?.USER_SEGMENT_ID
+            const displayUnitId = flatten?.wzrk_id
+            CleverTap.pushNotificationViewedEventForNativeDisplay(displayUnitId)
+            resolve(clevertapUserSegment)
           } else {
-            resolve(response.length ? (JSON.parse(response)?.custom_kv?.USER_SEGMENT_ID) : (''))
+            if (response.length) {
+              const flatten = JSON.parse(response)
+              const clevertapUserSegment = flatten?.custom_kv?.USER_SEGMENT_ID
+              const displayUnitId = flatten?.wzrk_id
+              CleverTap.pushNotificationViewedEventForNativeDisplay(displayUnitId)
+              resolve(clevertapUserSegment)
+            } else {
+              resolve(null)
+            }
           }
         } else {
           resolve(error)
         }
       })
     })
+  },
+  pushNotificationViewedEventForNativeDisplay: (displayUnitId: string) => {
+    CleverTapService.pushDisplayUnitViewedEventForID(displayUnitId)
   }
 }

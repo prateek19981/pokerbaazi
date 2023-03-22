@@ -5,7 +5,7 @@ import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-
 
 import { useStores } from '@models'
 import { AudioRecorderPlayer, Device, getAvatarIcon, images, animateSpring, animateTiming } from '@utils'
-import { CircularProgress, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedFastImage } from '@components'
+import { CircularProgress, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './chat-item.style'
@@ -115,7 +115,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
         minDurationMs={800}
       >
         <View style={styles.ChatMessageBlock}>
-          <ReanimatedFastImage
+          <ReanimatedCustomImage
             source={images['image_reply_chat']}
             style={[styles.ReplyChatImg, replyChatStyle]}
           />

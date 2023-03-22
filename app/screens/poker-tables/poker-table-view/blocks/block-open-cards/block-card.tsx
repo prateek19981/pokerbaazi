@@ -2,11 +2,11 @@ import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } fro
 import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate, cancelAnimation } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
-import { CustomFastImage, ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
 import { Device, TOGGLE, RANDOM, AnimationConfig, animateTiming } from '@utils'
 import { styles } from './block-card.styles'
 import { StaticPoint } from '../../import/use-game-points'
+import { CustomImage, ReanimatedCustomImage } from '@components'
 
 // Explicitly allow shadowOffset.
 // https://github.com/nandorojo/moti/issues/155#issuecomment-1018630111
@@ -496,16 +496,16 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       {supportFlip ? <>
         {
           supportDoubleFace && (
-            <ReanimatedFastImage style={[styles.CardSide, backFlipStyle, shadowStyle, sizeStyle, styles.Backer]} resizeMode={'contain'} ref={backImageRef} source={backImageSource} />
+            <ReanimatedCustomImage style={[styles.CardSide, backFlipStyle, shadowStyle, sizeStyle, styles.Backer]} resizeMode={'contain'} ref={backImageRef} source={backImageSource} />
           )
         }
         <Animated.View style={[styles.CardSide, cardFlipStyle, shadowStyle]}>
-          {cardImageSource && <CustomFastImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
+          {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
           {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]} />}
           {supportShade && <Animated.View style={[sizeStyle, styles.Shade, shadeStyle]} />}
         </Animated.View>
       </> : <>
-        {cardImageSource && <CustomFastImage style={styles.Backer} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
+        {cardImageSource && <CustomImage style={styles.Backer} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
         {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]} />}
         {supportShade && <Animated.View style={[sizeStyle, styles.Shade, shadeStyle]} />}
       </>}

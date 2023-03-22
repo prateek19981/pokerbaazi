@@ -2,11 +2,11 @@ import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } fro
 import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-open-cards-tutorial.assets'
-import { CustomFastImage } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
 import { styles } from './block-open-cards-tutorial.styles'
 import { StaticPoint } from '../../import/use-game-points'
 import { Device, images, TOGGLE, RANDOM, AnimationConfig, animateTiming } from '@utils'
+import { CustomImage } from '@components'
 
 // Explicitly allow shadowOffset.
 // https://github.com/nandorojo/moti/issues/155#issuecomment-1018630111
@@ -523,7 +523,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
           {Array(5)
             .fill('')
             .map((_, index) => (
-              <CustomFastImage key={index} source={images['image_shadow_card']} style={shadowCardDimensions} resizeMode={'contain'}/>
+              <CustomImage key={index} source={images['image_shadow_card']} style={shadowCardDimensions} resizeMode={'contain'}/>
             ))}
         </Animated.View>
       )}
@@ -531,7 +531,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
         {
           <>
             {cardImageSource && (
-              <CustomFastImage style={styles.Backer} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />
+              <CustomImage style={styles.Backer} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />
             )}
             <Animated.View style={[bezelSize, styles.Bezel, highlightBezelStyle]} />
           </>

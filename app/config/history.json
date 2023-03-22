@@ -1,12 +1,26 @@
 [
   {
-    "time": "2023-03-13T10:23:05.327Z",
-    "version": "3.5.12+staging-prod.soft",
+    "time": "2023-03-22T10:07:33.378Z",
+    "version": "3.6.13+staging-test.soft",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Fixed Mini Tourney UI",
+      "Fixed Royal Flush hand strength showing as undefined",
+      "Removed error messages from game table",
+      "Cyclic Tab Implementation swithed to Reanimated for iOS",
+      "Updated commission screen limit exceeded messages"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.6.13.apk"
+  },
+  {
+    "time": "2023-03-15T13:08:35.708Z",
+    "version": "3.6.0+release.hard",
+    "changes": [
+      "NPS starting from 29th March. Save the date 🗓️",
+      "Minor bugs & issues fixed for the best Poker experience 🛠️"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.5.12.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.6.0.apk"
   },
   {
     "time": "2023-03-01T13:47:56.575Z",

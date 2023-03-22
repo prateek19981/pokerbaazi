@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TableLabel: {
-    flex: 0.08,
+    flex: 0.15,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,

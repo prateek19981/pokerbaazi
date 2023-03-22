@@ -29,8 +29,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TimerContainer: {
     position: 'absolute',
-    bottom: 10,
+    bottom: 0,
+    top: 0,
     right: 10,
+    justifyContent: 'center'
   } as ViewStyle,
 
   TimerSubContainer: {
@@ -40,7 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimerText: {
     color: colors.palette.goldE3,
     fontFamily: fonts.bold,
-    fontSize: 35
+    fontSize: 32
   } as TextStyle,
 
   TimerUnitText: {

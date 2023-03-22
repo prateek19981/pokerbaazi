@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -286,15 +286,22 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     Promise.all(blocks.player?.current?.getAll()?.map((player, seatId) => {
       const user = seats.find(seat => seat.seatId === seatId)
       if (user) {
-        player.setUsername(user.username)
-        player.setBalance(user.stake)
-        player.setAvatar(user.avatarId)
-        return Promise.all([
-          updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId),
-          player.getSeat().setVisibility(false, true),
-          player.setVisibility(false, true),
-          statusUpdate(false, user.seatId, user.state, user.isSitOut),
-        ])
+        if (player) {
+          player.setUsername(user.username)
+          player.setBalance(user.stake)
+          player.setAvatar(user.avatarId)
+          return Promise.all([
+            updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId),
+            player.getSeat().setVisibility(false, true),
+            player.setVisibility(false, true),
+            statusUpdate(false, user.seatId, user.state, user.isSitOut),
+          ])
+        }
+        else {
+          table.setPlayersVisibility(false)
+          Sentry.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
+          return Promise.resolve()
+        }
       } else {
         return Promise.all([
           player.getSeat().setVisibility(false, true),
@@ -432,7 +439,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               ])
             }
 
-            if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible()) {
+            if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible() && !table.isTableAllInFold) {
               modals.playerAction?.current?.updateCallAmountText()
               modals.raiseAction?.current?.updateStack()
             }
@@ -966,6 +973,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         ])?.catch(onCatch)
 
       } else if (event === 'table-player-init') {
+        let arePlayersVisible = true
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState?.gameBigBlind, gameState?.isTourney)
           return { ...user, stake }
@@ -978,16 +986,23 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           seats.map(user => {
             const player = blocks.player?.current?.getByIndex(user.seatId)
             if (!player) return Promise.resolve()
+            const animArray = [
+              player.getSeat().setVisibility(false, true),
+              statusUpdate(false, user.seatId, user.state, user.isSitOut),
+              updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId)
+            ]
+            if (!table.playersVisibleOnTable) {
+              arePlayersVisible = false
+              animArray.splice(1, 0, player.setVisibility(false, true))
+            }
             player.setUsername(user.username)
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
-            return Promise.all([
-              player.getSeat().setVisibility(false, false),
-              statusUpdate(false, user.seatId, user.state, user.isSitOut),
-              updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId),
-            ])
+            return Promise.all(animArray)
           })
         )?.catch(onCatch)
+        !arePlayersVisible && table.setPlayersVisibility(true)
+
       } else if (event === 'table-player-init-clear') {
         shiftSeats(true, params.userSeatId)
 
@@ -1056,7 +1071,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
-        if (currentUserData) await blocks.player?.current?.showPlaceholder(currentUserData)
+        if (!table.isTutorial && currentUserData) await blocks.player?.current?.showPlaceholder(currentUserData)
 
         shiftSeats(false, params.userSeatId)
 
@@ -1352,20 +1367,21 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         )?.catch(onCatch)
         // blocks.dealHandStrength?.current?.showPercentage(true, winPercentagesInfo)
       } else if (event === 'table-top-up-show-status') {
+        console.log('event', event, params)
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
           error: `${params.topUpMessage}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-rebuy-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
           error: `${params.reBuyMessage}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-add-on-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
           error: `${params.addOnMessage}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-user-update-player-notes') {
         const { userName, userId, userNotes } = params
         const { userSeats = [] } = gameState
@@ -1622,7 +1638,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
           error: `${params.message}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-closed-message') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,

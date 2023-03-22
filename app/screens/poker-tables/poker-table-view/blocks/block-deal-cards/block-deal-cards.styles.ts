@@ -45,6 +45,12 @@ export const styles = StyleSheet.create({
     position: 'absolute',
   },
 
+  CardFan: {
+    width: 40,
+    height: 29,
+    zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
+  },
+
   Bezel: {
     position: 'absolute',
     top: 0,
@@ -97,6 +103,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 0,
     includeFontPadding: false,
     top: PERCENTAGE_HEIGHT / 2,
+    left: 0
   },
 
   ShowCardIcon: {

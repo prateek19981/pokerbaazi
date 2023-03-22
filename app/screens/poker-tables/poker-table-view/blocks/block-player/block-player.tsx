@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 
 
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { CustomTextInput, CustomFastImage } from "@components"
+import { CustomImage, CustomTextInput } from '@components'
 import { Device, images, getAvatarIcon, TOGGLE, animateTiming } from '@utils'
 
 import { styles, PLAYER_HEIGHT } from './block-player.styles'
@@ -100,14 +100,22 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const avatarValueRef = useRef<number>(avatar)
   const visibilityValueRef = useRef<boolean>(visibility)
 
+  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+  const params = point.params
+  const seatShiftActual = point.seatShiftActual
+  const seatShiftTarget = point.seatShiftTarget
+  const seatShiftTimeline = point.seatShiftTimeline
+  const spreadingTimeline = point.spreadingTimeline
+
   const containerStyle = useAnimatedStyle(() => {
 
     const coords = getPointCoordinates(
-      point.params.value,
-      point.points.seatShiftActual,
-      point.points.seatShiftTarget,
-      point.points.seatShiftTimeline,
-      point.points.spreadingTimeline,
+      params.value,
+      seatShiftActual,
+      seatShiftTarget,
+      seatShiftTimeline,
+      spreadingTimeline,
     )
     const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
 
@@ -273,18 +281,18 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
         <SeatButton duration={DURATION} ref={seatRef} blocksNotInitialized={blocksNotInitialized} />
         <Animated.View style={[styles.TypesContainer, typesStyle]}>
-          <CustomFastImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
+          <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
           <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
-          <CustomFastImage style={styles.TypesDivider} source={dividerWinnerSource} />
+          <CustomImage style={styles.TypesDivider} source={dividerWinnerSource} />
         </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
           <Animated.View style={[styles.Avatar, avatarStyle]}>
-            <CustomFastImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
-            <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
+            <CustomImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
+            <CustomImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
           </Animated.View >
           <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>
             <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
-            <CustomFastImage source={dividerSource} style={styles.Divider} />
+            <CustomImage source={dividerSource} style={styles.Divider} />
             <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
           </Animated.View>
         </Animated.View>
@@ -368,12 +376,12 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
   return (
     <View ref={containerRef} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
       <View style={[styles.Avatar, { transform: [{ translateY: -0.0125 }] }]}>
-        <CustomFastImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
-        <CustomFastImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
+        <CustomImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
+        <CustomImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
       </View >
       <View style={styles.Badge} pointerEvents={'none'}>
         <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
-        <CustomFastImage source={dividerSource} style={styles.Divider} />
+        <CustomImage source={dividerSource} style={styles.Divider} />
         <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
       </View>
     </View>

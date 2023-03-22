@@ -1,8 +1,7 @@
 import React from 'react'
 import { Animated, TextStyle, View } from 'react-native'
-import { ImageStyle } from 'react-native-fast-image'
 
-import { CustomImage, CustomText } from '@components'
+import { CustomImage, CustomImageStyle, CustomText } from '@components'
 import { images } from '@utils'
 
 import { styles } from './app-logo.styles'
@@ -11,7 +10,7 @@ interface AppLogoProps {
   pbIcon? : 'normal' | 'white' | 'black'
   animated? : boolean
   showSubTitle? : boolean
-  logoStyle? : ImageStyle
+  logoStyle? : CustomImageStyle
   subTitleStyle? : TextStyle
   containerStyle? : any
 }

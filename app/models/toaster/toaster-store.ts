@@ -183,7 +183,7 @@ const toasterActions = self => ({
     let { status, error, dynamicValues = {} } = data
     const { autoHide = true, duration = SnackbarDuration.MEDIUM, translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
-    if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+    if (!Device.isDebug && (stack?.[0] === 'GuestStack' || self.rootStore.isTableFocused) && priority !== ToasterPriority.HIGH) {
       return null
     }
     if (error) {

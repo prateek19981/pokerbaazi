@@ -1,7 +1,7 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { Text, View } from 'react-native'
 
-import { CustomFastImage, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './poker-tutorial-second-hand-modal.styles'
@@ -87,7 +87,7 @@ export const PokerTutorialSecondHandModal = observer(
           <Text style={styles.Title}>{translate('tutorial.congratulations').toUpperCase()}</Text>
           <Text style={styles.SubTitle}>{translate('tutorial.nowStartPlaying')}</Text>
           <View style={styles.Image}>
-            <CustomFastImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
+            <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
           </View>
           <CustomTouchableOpacity style={[styles.ButtonContainer, styles.GreenButton]} onPress={navigateToPracticeGames}>
             <Text style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</Text>

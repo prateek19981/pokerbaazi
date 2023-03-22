@@ -109,7 +109,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
-    marginRight: 10,
   } as ViewStyle,
 
   WithdrawButton: {

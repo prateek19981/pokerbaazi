@@ -30,13 +30,13 @@ export class PostWithdrawAmount implements BaseApiHandler {
     }
     const data = get(result, ['response', 'data'], {})
     return {
-      tdsRequired: data.tds_requied || false,
       amount: data.amount || 0,
       taxableAmount: data.taxable_amount || 0,
       nonTaxableAmount: data.non_taxable_amount || 0,
       tds: data.tds,
       fee: data.fee || 0,
-      feeApplicableAmount: data.fee_applicable_amount || 0
+      feeApplicableAmount: data.fee_applicable_amount || 0,
+      tdsPercent: data.tds_percent || 0
     }
   }
 }

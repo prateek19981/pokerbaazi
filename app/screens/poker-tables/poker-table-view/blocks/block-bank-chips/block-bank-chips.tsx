@@ -6,8 +6,8 @@ import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-bank-chips.style'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { useStores } from '@models'
+import { ReanimatedCustomImage } from '@components'
 
 export interface BlockBankWinRef {
   timeline: SharedValue<number>
@@ -57,7 +57,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
   useImperativeHandle(ref, () => ({ timeline, position }))
 
   return (
-    <ReanimatedFastImage style={[styles.Container, styles.Chip, ContainerStyle]} source={chipImageSource} resizeMode={'contain'} />
+    <ReanimatedCustomImage style={[styles.Container, styles.Chip, ContainerStyle]} source={chipImageSource} resizeMode={'contain'} />
   )
 })
 
@@ -314,7 +314,7 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   return (
     <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
       <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
-      <ReanimatedFastImage pointerEvents={'none'} /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
+      <ReanimatedCustomImage pointerEvents={'none'} /* animatedProps={chipImageProps} */ ref={chipImageRef} style={[styles.Chip, innerStyle]} source={images[type]} resizeMode={'contain'} />
     </AnimatedPress>
   )
 })
@@ -486,12 +486,21 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       await Promise.all(chips.map(async ({ seatId }) => {
         const chip = winChips[Number(seatId)]
         const point = points.seats[Number(seatId)]
+
+        // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+        const params = point.params
+        const seatShiftActual = point.seatShiftActual
+        const seatShiftTarget = point.seatShiftTarget
+        const seatShiftTimeline = point.seatShiftTimeline
+        const spreadingTimeline = point.spreadingTimeline
+
         const coords = getPointCoordinates(
-          point.params.value,
-          point.points.seatShiftActual,
-          point.points.seatShiftTarget,
-          point.points.seatShiftTimeline,
-          point.points.spreadingTimeline,
+          params.value,
+          seatShiftActual,
+          seatShiftTarget,
+          seatShiftTimeline,
+          spreadingTimeline,
         )
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: false, active: true }
         play(soundName)
@@ -614,12 +623,20 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         const chip = winChips[Number(seatId)]
         const point = points.chips[Number(seatId)]
 
+        // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+        const params = point.params
+        const seatShiftActual = point.seatShiftActual
+        const seatShiftTarget = point.seatShiftTarget
+        const seatShiftTimeline = point.seatShiftTimeline
+        const spreadingTimeline = point.spreadingTimeline
+
         const coords = getPointCoordinates(
-          point.params.value,
-          point.points.seatShiftActual,
-          point.points.seatShiftTarget,
-          point.points.seatShiftTimeline,
-          point.points.spreadingTimeline,
+          params.value,
+          seatShiftActual,
+          seatShiftTarget,
+          seatShiftTimeline,
+          spreadingTimeline,
         )
 
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }

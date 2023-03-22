@@ -15,6 +15,7 @@ export interface BlockEmojiRef {
 }
 
 export interface BlockEmojiProps {
+  points: PlayerPoints
   ref?: Ref<BlockEmojiRef>
   point: AnimatedPoint
   duration: DURATION_TYPE
@@ -23,7 +24,7 @@ export interface BlockEmojiProps {
 
 export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((props, ref) => {
 
-  const { point, duration: DURATION, blocksNotInitialized } = props
+  const { points, point, duration: DURATION, blocksNotInitialized } = props
 
   const lottieRef = useRef(null)
   const containerRef = useRef(null)
@@ -45,10 +46,10 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
       const coords = getPointCoordinates(
         point.params.value,
-        point.points.seatShiftActual,
-        point.points.seatShiftTarget,
-        point.points.seatShiftTimeline,
-        point.points.spreadingTimeline,
+        point.seatShiftActual,
+        point.seatShiftTarget,
+        point.seatShiftTimeline,
+        point.spreadingTimeline,
       )
 
       lottieRef.current?.reset()
@@ -76,18 +77,18 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
       const coords = getPointCoordinates(
         point.params.value,
-        point.points.seatShiftActual,
-        point.points.seatShiftTarget,
-        point.points.seatShiftTimeline,
-        point.points.spreadingTimeline,
+        point.seatShiftActual,
+        point.seatShiftTarget,
+        point.seatShiftTimeline,
+        point.spreadingTimeline,
       )
 
       const coordsTarget = getPointCoordinates(
-        point.points.seats[toSeatId].params.value,
-        point.points.seatShiftActual,
-        point.points.seatShiftTarget,
-        point.points.seatShiftTimeline,
-        point.points.spreadingTimeline,
+        points.seats[toSeatId].params.value,
+        point.seatShiftActual,
+        point.seatShiftTarget,
+        point.seatShiftTimeline,
+        point.spreadingTimeline,
       )
 
       lottieRef.current?.reset()
@@ -206,6 +207,7 @@ export const BlockEmojis: React.FunctionComponent<BlockEmojisProps> = forwardRef
           key={`player-emoji-${seatId}`}
           duration={duration}
           point={point}
+          points={points}
         />
       ))}
     </>

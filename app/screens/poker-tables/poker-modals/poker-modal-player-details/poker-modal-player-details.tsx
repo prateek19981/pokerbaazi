@@ -4,7 +4,7 @@ import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE, SNACKBAR_STATUS } from '@constants'
+import { GAME_LIST_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
@@ -181,7 +181,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       id: screenId,
       status: SNACKBAR_STATUS.ERROR,
       error: 'pokerTable.playerNotesUpdateFail'
-    })
+    }, { priority: ToasterPriority.HIGH })
     return false
 
   }, [])

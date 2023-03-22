@@ -6,8 +6,7 @@ import { autorun } from 'mobx'
 // import { detach } from 'mobx-state-tree'
 
 import { useStores } from '@models'
-import { CustomFastImage } from './../../../components/custom-fast-image/custom-fast-image'
-import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -24,7 +23,7 @@ import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './/components/table-remove-chips/table-remove-chips'
 import { TableCloseButton } from './/components/table-close-button/table-close-button'
-import { CustomPressable } from '@components'
+import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
 import { LOBBY_ID } from '@constants'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
@@ -60,8 +59,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
     }
     trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
-    !Device.isFree && !gameState?.isTourney && !gameState.isTutorial && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
-
   }, [])
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {
@@ -133,6 +130,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         !store.PokerTables.isJoinSimilarInProgress
       ) {
         table.eventQueueManager.executeEventQueue(true)
+      }
+
+      if (!table.isTutorial && table.isReady && !table.playersVisibleOnTable) {
+        table.showInvisiblePlayers()
       }
 
       // Case - When game started event comes after Table is Ready and before executing Event queue
@@ -407,7 +408,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   return (
     <View style={styles.Container}>
 
-      <CustomFastImage
+      <CustomImage
         ref={(ref) => { sharedComponents.background.current[roomId] = ref }}
         source={tableBackgrounds['classic']}
         style={StyleSheet.absoluteFill}
@@ -429,7 +430,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
-        <CustomFastImage
+        <CustomImage
           ref={(ref) => { sharedComponents.desk.current[roomId] = ref }}
           source={tableDesks['classic']}
           style={styles.TableBackground}

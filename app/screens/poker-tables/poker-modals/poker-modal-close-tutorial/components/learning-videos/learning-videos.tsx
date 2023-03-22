@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomVideo } from '@components'
 import { styles } from './learning-videos.styles'
-import { images } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { View } from 'react-native'
@@ -19,11 +19,16 @@ export const LearningVideos = observer((props: LearningVideosProps) => {
 
   const { videoRef } = props
 
+  const uri = appLanguage === AppLanguage.HINDI ? learnVideoConfig?.videoUrlHi : learnVideoConfig?.videoUrlEn
+
   const onPress = useRef(() => {
     setShowVideo(!showVideo)
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_VIDEO_VIEWED, store.AuthStore, {
+      video_name: learnVideoConfig?.videoTitle,
+      app_language: appLanguage,
+      video_url: uri
+    })
   }).current
-
-  const uri = appLanguage === AppLanguage.HINDI ? learnVideoConfig?.videoUrlHi : learnVideoConfig?.videoUrlEn
 
   return (
     <View style={styles.Container}>

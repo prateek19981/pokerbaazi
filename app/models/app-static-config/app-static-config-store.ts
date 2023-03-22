@@ -10,11 +10,11 @@ import { Device } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-import { chatPhrases, voiceMaxDuration } from './static-chat-config'
+import { chatConfig } from './static-chat-config'
 import { homeFaqConfig } from './static-home-faq-config'
-import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
+import { cashierConfig } from './static-cashier-config'
 import { registerScreenConfig } from './static-auth-config'
-import { socialMedia } from './social-media-config'
+import { socialMediaConfig } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
 import { homeConfig } from './static-home-config'
 import { apiErrorConfig } from './static-api-error-config'
@@ -57,14 +57,12 @@ import { gameTableComponentsConfig } from './game-table-components-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
-  chatPhrases,
-  voiceMaxDuration,
-  bannedState,
-  suggestedAddCashAmounts,
+  chatConfig,
+  cashierConfig,
   registerScreenConfig,
   mainBannersDefault,
   apiErrorConfig,
-  socialMedia,
+  socialMediaConfig,
   specialThemeAnthemConfig,
   satelliteDescriptionConfig,
   kycConfig,
@@ -113,13 +111,6 @@ export const AppStaticConfigData = {
   gameTableComponentsConfig
 }
 
-const SocialMedia = types.model('SocialMedia', {
-  key: types.string,
-  title: types.string,
-  imageUrl: types.string,
-  redirectionUrl: types.string,
-})
-
 export enum AppTheme {
   DEFAULT = 'default',
   LIGHT = 'light',
@@ -139,17 +130,18 @@ const staticConfigActions = (self) => ({
       const data = response?.msg
 
       if (data) {
-        const { chatConfig, cashierConfig, socialLinkConfig } = data
-        if (chatConfig?.chatPhrases) self.chatPhrases = chatConfig?.chatPhrases
-        if (chatConfig?.voiceMaxDuration) self.voiceMaxDuration = chatConfig?.voiceMaxDuration
-        if (cashierConfig?.bannedStates) self.bannedState = cashierConfig?.bannedStates
-        if (cashierConfig?.suggestedAddCashAmounts) self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
-        if (socialLinkConfig) self.socialMedia = socialLinkConfig
 
         self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
+
         self.sessionConfig = data.sessionConfig || AppStaticConfigData.sessionConfig
 
         if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
+
+        if (data.chatConfig) self.chatConfig = data.chatConfig
+
+        if (data.socialLinkConfig) self.socialLinkConfig = data.socialLinkConfig
+
+        if (data.cashierConfig) self.cashierConfig = data.cashierConfig
 
         if (data.kycConfig) self.kycConfig = data.kycConfig
 
@@ -180,8 +172,6 @@ const staticConfigActions = (self) => ({
         if (data.sitAndGoConfig) self.sitAndGoConfig = data.sitAndGoConfig
 
         if (data.cashGameConfig) self.cashGameConfig = data.cashGameConfig
-
-        if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
 
         if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
@@ -318,17 +308,15 @@ const staticConfigActions = (self) => ({
 
 export const AppStaticConfigModel = types
   .model('AppStaticConfig', {
-    chatPhrases: types.frozen<string[]>(AppStaticConfigData.chatPhrases),
-    voiceMaxDuration: types.frozen<number>(AppStaticConfigData.voiceMaxDuration),
-    bannedState: types.frozen<string[]>(AppStaticConfigData.bannedState),
-    suggestedAddCashAmounts: types.frozen<number[]>(AppStaticConfigData.suggestedAddCashAmounts),
     mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
     registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
+    chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
+    cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : (Device.isFree ? AppTheme.DARK : AppTheme.LIGHT)),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
-    socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
+    socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
@@ -368,7 +356,6 @@ export const AppStaticConfigModel = types
     achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
     specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
-
     gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
 
   })
@@ -415,6 +402,21 @@ export const AppStaticConfigModel = types
     },
     get newGameServerEnabled () {
       return self.zoomGameConfig.zoomGameEnabled || self.allinOrFoldGameConfig.allinOrFoldGameEnabled
+    },
+    get bannedState () {
+      return self.cashierConfig?.bannedState || AppStaticConfigData.cashierConfig.bannedState
+    },
+    get suggestedAddCashAmounts () {
+      return self.cashierConfig?.suggestedAddCashAmounts || AppStaticConfigData.cashierConfig.suggestedAddCashAmounts
+    },
+    get chatPhrases () {
+      return self.chatConfig?.chatPhrases || AppStaticConfigData.chatConfig.chatPhrases
+    },
+    get voiceMaxDuration () {
+      return self.chatConfig?.voiceMaxDuration || AppStaticConfigData.chatConfig.voiceMaxDuration
+    },
+    get socialMedia () {
+      return self.socialMediaConfig
     }
   }))
   .actions((self) => ({

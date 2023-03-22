@@ -2,7 +2,7 @@ import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
 import { DummyRoomHandler } from '@services'
 import { CONNECT_STATUS, GAME_ID, LOBBY_ID, NUMBER_OF_CARDS } from '@constants'
-import { Logger, Timer, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { Logger, Timer } from '@utils'
 import { roomManager } from '../../services/connector-dummy/room-manager'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -75,6 +75,8 @@ const pokerTableGameState = (self) => ({
   isJoiningSimilarTable: false,
 
   replacingTableData: null,
+
+  playersVisibleOnTable: true
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -204,7 +206,7 @@ const pokerTableModelHooks = (self) => ({
 
       /** Handling all the delay of events */
       if (delay === Number.MAX_VALUE || self.pauseGameplay) {
-        await new Promise((resolve, reject) => {
+        await new Promise((resolve) => {
           self.room.attachClickEventHandler(resolve)
         })
         self.room.detachClickEventHandler()
@@ -486,6 +488,10 @@ const pokerTableSetActions = (self) => ({
 
   setTableExited(value: boolean) {
     self.tableExited = value
+  },
+
+  setPlayersVisibility(value:boolean) {
+    if (value !== self.playersVisibleOnTable) self.playersVisibleOnTable = value
   }
 
 })
