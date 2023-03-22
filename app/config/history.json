@@ -1,16 +1,12 @@
 [
   {
-    "time": "2023-03-22T10:07:33.378Z",
-    "version": "3.6.13+staging-test.soft",
+    "time": "2023-03-22T16:21:51.405Z",
+    "version": "3.6.14+staging-prod.soft",
     "changes": [
-      "Fixed Mini Tourney UI",
-      "Fixed Royal Flush hand strength showing as undefined",
-      "Removed error messages from game table",
-      "Cyclic Tab Implementation swithed to Reanimated for iOS",
-      "Updated commission screen limit exceeded messages"
+      "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.6.13.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.6.14.apk"
   },
   {
     "time": "2023-03-15T13:08:35.708Z",
