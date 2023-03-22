@@ -7,8 +7,8 @@ import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Container: {
-    position: 'relative',
-    display: 'none',
+    position: 'absolute',
+    display: 'flex',
     bottom: Device.verticalScale(15),
     marginBottom: Device.insetBottom,
     zIndex: Z_INDEX_MODALS.REJOIN,

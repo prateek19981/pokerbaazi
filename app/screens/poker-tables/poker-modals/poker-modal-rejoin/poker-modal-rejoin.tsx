@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 
 import { CustomPressable, CustomText } from '@components'
 
@@ -9,40 +9,19 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
   forwardRef((props, ref) => {
     const { table } = props
 
-    const [isAutoSitout, setAutoSitOut] = useState(false)
-    const containerRef = useRef(null)
+    const [isAutoSitout, setAutoSitOut] = useState<boolean>(false)
+    const [showRejoin, setShowRejoin] = useState<boolean>(false)
 
     const gameState = table?.c?.gameState
-
-    const setVisible = useRef((visible: boolean) => {
-      if (containerRef.current) {
-        containerRef.current.setNativeProps({
-          display: visible ? 'flex' : 'none',
-          pointerEvents: visible ? 'auto' : 'none',
-          style: {
-            position: visible ? 'absolute' : 'relative'
-          }
-        })
-      }
-    }).current
-
-    const start = useCallback((show: boolean) => {
-      if (show) {
-        setVisible(true)
-      }
-      if (!show) {
-        setVisible(false)
-      }
-    }, [])
 
     const setData = useRef((isAutoSitout: boolean) => setAutoSitOut(isAutoSitout)).current
 
     const show = useRef((data) => {
-      start(true)
+      setShowRejoin(true)
       setData(data)
     }).current
 
-    const hide = useRef(() => start(false)).current
+    const hide = useRef(() => setShowRejoin(false)).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
@@ -62,8 +41,10 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
       }
     }
 
+    if (!showRejoin) return null
+
     return (
-      <CustomPressable useRn={true} ref={containerRef} style={styles.Container} onPress={onReJoinPress}>
+      <CustomPressable useRn={true} style={styles.Container} onPress={onReJoinPress}>
         <CustomText style={styles.ReJoinButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</CustomText>
       </CustomPressable>
     )
