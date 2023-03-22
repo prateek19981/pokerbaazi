@@ -2,7 +2,7 @@ import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry } from '@services'
@@ -1367,20 +1367,21 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         )?.catch(onCatch)
         // blocks.dealHandStrength?.current?.showPercentage(true, winPercentagesInfo)
       } else if (event === 'table-top-up-show-status') {
+        console.log('event', event, params)
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
           error: `${params.topUpMessage}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-rebuy-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
           error: `${params.reBuyMessage}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-add-on-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,
           error: `${params.addOnMessage}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-user-update-player-notes') {
         const { userName, userId, userNotes } = params
         const { userSeats = [] } = gameState
@@ -1637,7 +1638,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
           error: `${params.message}`,
-        }, { translate: false })
+        }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-closed-message') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
