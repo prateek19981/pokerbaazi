@@ -17,7 +17,7 @@ import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
 import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
-import { GameListFunFormats } from '../../game-list-fun-formats/game-list-fun-formats'
+import { GameListFunFormats } from '../../game-list-fun-formats'
 
 export interface GameListProps {
   isLoading: boolean
