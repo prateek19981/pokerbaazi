@@ -54,5 +54,6 @@ export const cashGameConfig = {
       bigBlind: 5,
       zoom: false
     }
-  ]
+  ],
+  funBannersEnabled: true,
 }
